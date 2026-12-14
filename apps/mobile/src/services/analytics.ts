@@ -9,7 +9,12 @@ export type AnalyticsEvent =
   | { name: 'cosmetic_previewed'; slug: string; type: string }
   | { name: 'cosmetic_purchase_started'; slug: string; currency: 'coins' | 'egp' }
   | { name: 'cosmetic_purchased'; slug: string }
-  | { name: 'cosmetic_equipped'; slug: string };
+  | { name: 'cosmetic_equipped'; slug: string }
+  | { name: 'build_viewed'; buildId: string; mine: boolean }
+  | { name: 'build_saved'; heroId: string; isNew: boolean; synced: boolean }
+  | { name: 'build_deleted' }
+  | { name: 'build_shared'; method: 'share' | 'copy_code' }
+  | { name: 'build_imported'; heroId: string };
 
 export interface AnalyticsService {
   track(event: AnalyticsEvent): void;

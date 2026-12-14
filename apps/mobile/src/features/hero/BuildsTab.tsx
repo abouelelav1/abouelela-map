@@ -102,7 +102,7 @@ export function BuildsTab({ hero, onQuickView, onOpenHero }: BuildsTabProps) {
   );
 }
 
-function GuideCard({
+export function GuideCard({
   build,
   items,
   spares,

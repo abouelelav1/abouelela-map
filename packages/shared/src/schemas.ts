@@ -256,6 +256,7 @@ export type Emblem = z.infer<typeof emblemSchema>;
 export type BattleSpell = z.infer<typeof battleSpellSchema>;
 export type Build = z.infer<typeof buildSchema>;
 export type DatasetMeta = z.infer<typeof datasetMetaSchema>;
+export type SkillUpgradeSlot = z.infer<typeof skillUpgradeSlotSchema>;
 export type LaneGuide = z.infer<typeof laneGuideSchema>;
 export type GameDataset = z.infer<typeof gameDatasetSchema>;
 

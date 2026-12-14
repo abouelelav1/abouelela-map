@@ -189,5 +189,36 @@ await expectError('store receipt replay rejected', async () => {
   check('soft-deleted lane guide hidden from guests', (await as('anon', null, `select lane from public.lane_guides`)).rows.length === 0);
 }
 
+// ---------- 006 save_my_build / delete_my_build ----------
+{
+  const ids = ['sb-a1', 'sb-a2', 'sb-a3', 'sb-a4', 'sb-a5', 'sb-a6', 'sb-boots1', 'sb-boots2', 'sb-spare'];
+  await db.exec(`insert into public.items (id, name, category, price, game_version_id) values ${ids
+    .map((id) => `('${id}', '{"en":"${id}","ar":"${id}"}', '${id.includes('boots') ? 'movement' : 'attack'}', 100, '1.9.62')`)
+    .join(', ')}`);
+  const payload = (over = {}) => JSON.stringify({
+    id: '22222222-2222-4222-8222-222222222222',
+    heroId: 'layla', title: { en: 'Crit Layla', ar: 'Crit Layla' }, notes: null, lane: 'gold',
+    emblemId: null, emblemTalentIds: [], battleSpellId: null,
+    itemIds: ['sb-a1', 'sb-a2', 'sb-a3', 'sb-a4', 'sb-a5', 'sb-boots1'], spareItemIds: ['sb-spare'], skillPriority: ['ultimate', 's1'],
+    gameVersionId: '1.9.62', ...over,
+  }).replace(/'/g, "''");
+  await expectError('guests cannot save builds', () => as('anon', null, `select public.save_my_build('${payload()}')`));
+  const saved = await as('authenticated', USER, `select public.save_my_build('${payload()}') as id`);
+  const savedId = saved.rows[0].id;
+  const parts = await as('authenticated', USER, `select (select count(*)::int from public.build_items where build_id = '${savedId}') as items, (select count(*)::int from public.build_spare_items where build_id = '${savedId}') as spares, (select author_id from public.builds where id = '${savedId}') as author, (select data_source from public.builds where id = '${savedId}') as src`);
+  check('save_my_build writes 6 items + spares atomically as a community build', parts.rows[0].items === 6 && parts.rows[0].spares === 1 && parts.rows[0].author === USER && parts.rows[0].src === 'community');
+  await as('authenticated', USER, `select public.save_my_build('${payload({ itemIds: ['sb-a6', 'sb-a2', 'sb-a3', 'sb-a4', 'sb-a5', 'sb-boots1'], spareItemIds: [] })}')`);
+  const updated = await as('authenticated', USER, `select item_id from public.build_items where build_id = '${savedId}' and slot = 1`);
+  check('saving again updates the same build in place', updated.rows[0].item_id === 'sb-a6');
+  await expectError('a build cannot have two boots', () => as('authenticated', USER, `select public.save_my_build('${payload({ id: '33333333-3333-4333-8333-333333333333', itemIds: ['sb-a1', 'sb-a2', 'sb-a3', 'sb-a4', 'sb-boots1', 'sb-boots2'] })}')`));
+  await expectError('a build needs 6 different items', () => as('authenticated', USER, `select public.save_my_build('${payload({ id: '33333333-3333-4333-8333-333333333333', itemIds: ['sb-a1', 'sb-a1', 'sb-a3', 'sb-a4', 'sb-a5', 'sb-boots1'] })}')`));
+  const halfWritten = await db.query(`select count(*)::int as n from public.builds where id = '33333333-3333-4333-8333-333333333333'`);
+  check('rejected saves leave nothing behind', halfWritten.rows[0].n === 0);
+  await expectError('players cannot overwrite another player\'s build', () => as('authenticated', OTHER, `select public.save_my_build('${payload({ title: { en: 'hijack', ar: 'hijack' } })}')`));
+  check('another player cannot delete it', (await as('authenticated', OTHER, `select public.delete_my_build('${savedId}') as ok`)).rows[0].ok === false);
+  check('owner deletes the build and its items', (await as('authenticated', USER, `select public.delete_my_build('${savedId}') as ok`)).rows[0].ok === true
+    && (await db.query(`select count(*)::int as n from public.build_items where build_id = '${savedId}'`)).rows[0].n === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

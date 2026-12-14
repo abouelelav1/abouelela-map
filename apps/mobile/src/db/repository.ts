@@ -260,6 +260,11 @@ export async function getBuildsForHero(db: SqlExecutor, heroId: string): Promise
   return parse<Build>(await db.getAllAsync<DataRow>('SELECT data FROM builds WHERE hero_id = ? ORDER BY id', [heroId])).map(normalizeBuild);
 }
 
+/** Every editorial build in the offline dataset (builds browser). */
+export async function getAllBuilds(db: SqlExecutor): Promise<Build[]> {
+  return parse<Build>(await db.getAllAsync<DataRow>('SELECT data FROM builds ORDER BY hero_id', [])).map(normalizeBuild);
+}
+
 export async function getBuild(db: SqlExecutor, id: string): Promise<Build | null> {
   const build = parseOne<Build>(await db.getFirstAsync<DataRow>('SELECT data FROM builds WHERE id = ?', [id]));
   return build ? normalizeBuild(build) : null;

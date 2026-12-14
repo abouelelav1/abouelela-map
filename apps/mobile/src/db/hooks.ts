@@ -101,6 +101,11 @@ export function useHeroBuilds(heroId: string | undefined) {
   });
 }
 
+export function useAllBuilds() {
+  const db = useGameDb();
+  return useQuery({ queryKey: gameKeys.allBuilds(), queryFn: () => repo.getAllBuilds(db), ...local });
+}
+
 export function useBuild(id: string | undefined) {
   const db = useGameDb();
   return useQuery({
