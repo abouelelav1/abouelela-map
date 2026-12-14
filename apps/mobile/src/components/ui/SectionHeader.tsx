@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { forwardChevron } from '@/lib/rtl';
@@ -16,7 +17,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, subtitle, actionLabel, onAction, accent = colors.gold }: SectionHeaderProps) {
   return (
     <View style={styles.row}>
-      <View style={[styles.bar, { backgroundColor: accent }]} />
+      <LinearGradient colors={[accent, `${accent}33`]} style={styles.bar} />
       <View style={styles.text}>
         <Text style={styles.title} accessibilityRole="header">
           {title}

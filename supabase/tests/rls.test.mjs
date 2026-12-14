@@ -2,10 +2,11 @@
 // and asserts the RLS policies, constraints and triggers behave as intended.
 // Run: npm run test:db
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const file = process.argv[2] ?? fileURLToPath(new URL('../migrations/001_v1_schema.sql', import.meta.url));
+const migrationsDir = fileURLToPath(new URL('../migrations/', import.meta.url));
+const files = process.argv[2] ? [process.argv[2]] : readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort().map((f) => migrationsDir + f);
 const db = new PGlite();
 await db.exec(`
   create role anon nologin; create role authenticated nologin;
@@ -15,7 +16,9 @@ await db.exec(`
   grant usage on schema public, auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
 `);
-try { await db.exec(readFileSync(file, 'utf8')); } catch (e) { console.error('MIGRATION ERROR:', e.message, 'pos', e.position, e.where ?? ''); const s = readFileSync(file, 'utf8'); if (e.position) console.error(s.slice(Math.max(0, e.position - 200), Number(e.position) + 100)); process.exit(1); }
+for (const file of files) {
+  try { await db.exec(readFileSync(file, 'utf8')); } catch (e) { console.error('MIGRATION ERROR in', file, e.message, 'pos', e.position, e.where ?? ''); const s = readFileSync(file, 'utf8'); if (e.position) console.error(s.slice(Math.max(0, e.position - 200), Number(e.position) + 100)); process.exit(1); }
+}
 // Supabase default grants
 await db.exec(`grant select, insert, update, delete on all tables in schema public to anon, authenticated;
   revoke insert, update, delete on public.audit_logs from anon, authenticated;`);
@@ -65,6 +68,12 @@ const buildId = b.rows[0].id;
 await as('authenticated', USER, `insert into public.build_items (build_id, slot, item_id) values ('${buildId}', 1, 'blade-of-despair')`);
 check('private build hidden from anon', (await as('anon', null, `select * from public.builds`)).rows.length === 0);
 check('owner sees own build items', (await as('authenticated', USER, `select * from public.build_items`)).rows.length === 1);
+await as('authenticated', USER, `insert into public.build_spare_items (build_id, slot, item_id) values ('${buildId}', 1, 'blade-of-despair')`);
+check('owner sees own spare items', (await as('authenticated', USER, `select * from public.build_spare_items`)).rows.length === 1);
+check('anon cannot see private spare items', (await as('anon', null, `select * from public.build_spare_items`)).rows.length === 0);
+await expectError('stranger cannot add spare items', () => as('authenticated', ADMIN.replace(/1$/, '3'), `insert into public.build_spare_items (build_id, slot, item_id) values ('${buildId}', 2, 'blade-of-despair')`));
+await as('authenticated', USER, `update public.builds set skill_priority = '{ultimate,s1,s2}' where id = '${buildId}'`);
+await expectError('passive cannot be in skill priority', () => as('authenticated', USER, `update public.builds set skill_priority = '{passive}' where id = '${buildId}'`));
 await expectError('player cannot create editorial build', () => as('authenticated', USER, `insert into public.builds (hero_id, title, data_source, game_version_id) values ('layla', '{"en":"x"}', 'editorial', '1.9.62')`));
 await as('authenticated', ADMIN, `insert into public.builds (hero_id, title, data_source, is_public, game_version_id) values ('layla', '{"en":"Editorial","ar":"تحريري"}', 'editorial', true, '1.9.62')`);
 check('editorial build audited', (await db.query(`select 1 from public.audit_logs where table_name='builds'`)).rows.length === 1);

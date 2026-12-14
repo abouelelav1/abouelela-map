@@ -32,6 +32,8 @@ export const laneSchema = z.enum(LANES);
 export const difficultySchema = z.enum(DIFFICULTIES);
 export const itemCategorySchema = z.enum(ITEM_CATEGORIES);
 export const skillSlotSchema = z.enum(SKILL_SLOTS);
+/** Slots that can be levelled up (the passive cannot). */
+export const skillUpgradeSlotSchema = z.enum(['s1', 's2', 's3', 'ultimate']);
 export const dataSourceSchema = z.enum(DATA_SOURCES);
 
 export const STAT_KEYS = [
@@ -191,6 +193,10 @@ export const buildSchema = z.object({
   emblemTalentIds: z.array(slugSchema),
   battleSpellId: slugSchema.nullable(),
   itemIds: z.array(slugSchema).length(6),
+  /** Situational swaps shown as "Spare Items" next to the core six. */
+  spareItemIds: z.array(slugSchema).max(2).default([]),
+  /** Skill upgrade order, e.g. ULT → S1 → S2 (empty when the build gives no guidance). */
+  skillPriority: z.array(skillUpgradeSlotSchema).max(3).default([]),
   ...provenance,
 });
 
@@ -312,6 +318,11 @@ export function findDatasetIntegrityIssues(data: GameDataset): string[] {
     if (build.battleSpellId && !spellIds.has(build.battleSpellId)) issues.push(`${where}: unknown spell "${build.battleSpellId}"`);
     build.itemIds.forEach((id) => itemIds.has(id) || issues.push(`${where}: unknown item "${id}"`));
     if (new Set(build.itemIds).size !== build.itemIds.length) issues.push(`${where}: duplicate items`);
+    build.spareItemIds.forEach((id) => {
+      if (!itemIds.has(id)) issues.push(`${where}: unknown spare item "${id}"`);
+      if (build.itemIds.includes(id)) issues.push(`${where}: spare item "${id}" is already in the core build`);
+    });
+    if (new Set(build.skillPriority).size !== build.skillPriority.length) issues.push(`${where}: duplicate skill priority`);
     const allowed = build.emblemId ? talentIds.get(build.emblemId) : undefined;
     build.emblemTalentIds.forEach((id) => allowed?.has(id) || issues.push(`${where}: talent "${id}" not in emblem`));
   }

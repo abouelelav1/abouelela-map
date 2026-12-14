@@ -1,10 +1,11 @@
 import type { Hero } from '@abouelela/shared';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocalized } from '@/hooks/useLocalized';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } from '@/theme';
 
 import { HeroAvatar } from './HeroAvatar';
 import { RoleBadge } from './RoleBadge';
@@ -49,7 +50,7 @@ export function HeroCard({ hero, onPress, variant = 'grid', trailing, selected =
         accessibilityState={{ selected }}
         style={({ pressed }) => [styles.row, selected && styles.selected, pressed && styles.pressed, style]}
       >
-        <HeroAvatar hero={hero} size={52} />
+        <HeroAvatar hero={hero} size={50} />
         <View style={styles.rowBody}>
           <View style={styles.nameLine}>
             <Text style={styles.name} numberOfLines={1}>
@@ -81,17 +82,24 @@ export function HeroCard({ hero, onPress, variant = 'grid', trailing, selected =
       accessibilityState={{ selected }}
       style={({ pressed }) => [styles.tile, selected && styles.selected, pressed && styles.pressed, style]}
     >
+      <LinearGradient
+        colors={[`${roleColors[hero.roles[0] ?? 'fighter']}33`, 'rgba(20,18,34,0)']}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 0.75 }}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
       <View style={styles.tileTop}>
         {hero.isMeta ? (
-          <View style={styles.metaFlag}>
+          <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.metaFlag}>
             <Text style={styles.metaText}>{t('ui.meta')}</Text>
-          </View>
+          </LinearGradient>
         ) : (
           <View />
         )}
         <TierBadge tier={hero.tier} />
       </View>
-      <HeroAvatar hero={hero} size={64} />
+      <HeroAvatar hero={hero} size={62} ringColor={hero.isMeta ? colors.goldHighlight : undefined} />
       <Text style={[styles.name, styles.center]} numberOfLines={1}>
         {name}
       </Text>
@@ -110,6 +118,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radius.lg,
     padding: spacing.md,
+    overflow: 'hidden',
   },
   tileTop: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
   row: {
@@ -130,8 +139,8 @@ const styles = StyleSheet.create({
   name: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left', flexShrink: 1 },
   center: { textAlign: 'center' },
   title: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
-  metaFlag: { backgroundColor: colors.goldMuted, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 2 },
-  metaText: { color: colors.goldHighlight, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1 },
+  metaFlag: { borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 2 },
+  metaText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1 },
   difficulty: { flexDirection: 'row', gap: 3, alignItems: 'center' },
   diffDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
   diffDotOn: { backgroundColor: colors.gold },

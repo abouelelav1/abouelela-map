@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -64,10 +65,18 @@ function Chip({ label, selected, color = colors.primary, onPress }: { label: str
       accessibilityState={{ checked: selected }}
       style={({ pressed }) => [
         styles.chip,
-        selected && { backgroundColor: `${color}2E`, borderColor: color },
+        selected && { borderColor: color },
         pressed && styles.pressed,
       ]}
     >
+      {selected ? (
+        <LinearGradient
+          colors={[`${color}66`, `${color}1A`]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
       <Text style={[styles.label, selected && { color: colors.text }]} numberOfLines={1}>
         {label}
       </Text>
@@ -84,6 +93,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm - 2,
+    overflow: 'hidden',
   },
   pressed: { opacity: 0.8 },
   label: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },

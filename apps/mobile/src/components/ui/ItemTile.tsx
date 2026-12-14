@@ -1,33 +1,45 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { Item } from '@abouelela/shared';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocalized } from '@/hooks/useLocalized';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, glow, gradients, radius, spacing } from '@/theme';
 
+import { GlowRing } from './GlowRing';
 import { ITEM_CATEGORY_VISUALS } from './itemVisuals';
 
 interface ItemIconProps {
   item: Pick<Item, 'category' | 'tier'>;
   size?: number;
+  /** Glowing frame (gold for tier-3 items, category colour otherwise). */
+  glow?: boolean;
 }
 
-export function ItemIcon({ item, size = 44 }: ItemIconProps) {
+/** Circular item icon in a glowing SVG frame (item artwork is Moonton IP and not bundled). */
+export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconProps) {
   const visual = ITEM_CATEGORY_VISUALS[item.category];
+  const final = item.tier === 3;
   return (
-    <View
-      style={[
-        styles.icon,
-        {
-          width: size,
-          height: size,
-          borderColor: item.tier === 3 ? colors.gold : `${visual.color}66`,
-          backgroundColor: `${visual.color}1F`,
-        },
-      ]}
-    >
-      <Ionicons name={visual.icon} size={size * 0.5} color={visual.color} />
+    <GlowRing size={size} color={final ? glow.gold : visual.color} colorEnd={final ? glow.purple : undefined} glow={withGlow}>
+      <LinearGradient
+        colors={[`${visual.color}4D`, `${visual.color}14`, colors.background]}
+        start={{ x: 0.2, y: 0 }}
+        end={{ x: 0.8, y: 1 }}
+        style={styles.iconFill}
+      >
+        <Ionicons name={visual.icon} size={size * 0.44} color={visual.color} />
+      </LinearGradient>
+    </GlowRing>
+  );
+}
+
+/** Dark pill with gold price text that overlaps the bottom edge of an item circle. */
+export function PricePill({ price }: { price: number }) {
+  return (
+    <View style={styles.pricePill}>
+      <Text style={styles.pricePillText}>{price}</Text>
     </View>
   );
 }
@@ -35,34 +47,34 @@ export function ItemIcon({ item, size = 44 }: ItemIconProps) {
 interface ItemTileProps {
   item: Item;
   onPress?: () => void;
-  /** `tile` = square grid cell, `row` = list row with category and price, `chip` = tiny inline slot. */
-  variant?: 'tile' | 'row' | 'chip';
-  /** Small number shown on the icon, e.g. the build slot or component quantity. */
+  /**
+   * `grid` = items-guide cell (circle + price pill, name + passive summary beside it),
+   * `slot` = build slot circle with price pill only, `row` = list row, `chip` = tiny inline slot.
+   */
+  variant?: 'grid' | 'slot' | 'row' | 'chip';
+  /** Small label shown on the icon, e.g. the build slot number. */
   badge?: string;
+  /** Diameter of the circle for `slot` / `grid`. */
+  size?: number;
   style?: StyleProp<ViewStyle>;
 }
 
-export function ItemTile({ item, onPress, variant = 'tile', badge, style }: ItemTileProps) {
+export function ItemTile({ item, onPress, variant = 'grid', badge, size, style }: ItemTileProps) {
   const { t } = useTranslation();
   const l = useLocalized();
   const name = l(item.name);
   const a11y = `${name}, ${t(`itemCategory.${item.category}`)}, ${t('ui.gold', { price: item.price })}`;
+  const summary = item.passive ? l(item.passive.name) : t(`itemCategory.${item.category}`);
 
-  const icon = (size: number) => (
-    <View>
-      <ItemIcon item={item} size={size} />
+  const circle = (diameter: number, withPrice: boolean) => (
+    <View style={styles.circleWrap}>
+      <ItemIcon item={item} size={diameter} />
+      {withPrice ? <PricePill price={item.price} /> : null}
       {badge ? (
-        <View style={styles.badge}>
+        <LinearGradient colors={gradients.primary} style={styles.badge}>
           <Text style={styles.badgeText}>{badge}</Text>
-        </View>
+        </LinearGradient>
       ) : null}
-    </View>
-  );
-
-  const price = (
-    <View style={styles.price}>
-      <View style={styles.coin} />
-      <Text style={styles.priceText}>{item.price}</Text>
     </View>
   );
 
@@ -73,10 +85,18 @@ export function ItemTile({ item, onPress, variant = 'tile', badge, style }: Item
     accessibilityLabel: a11y,
   };
 
+  if (variant === 'slot') {
+    return (
+      <Pressable {...common} style={({ pressed }) => [styles.slot, pressed && styles.pressed, style]}>
+        {circle(size ?? 56, true)}
+      </Pressable>
+    );
+  }
+
   if (variant === 'chip') {
     return (
       <Pressable {...common} style={({ pressed }) => [styles.chip, pressed && styles.pressed, style]}>
-        {icon(40)}
+        {circle(size ?? 40, false)}
         <Text style={styles.chipName} numberOfLines={2}>
           {name}
         </Text>
@@ -86,56 +106,77 @@ export function ItemTile({ item, onPress, variant = 'tile', badge, style }: Item
 
   if (variant === 'row') {
     return (
-      <Pressable {...common} style={({ pressed }) => [styles.row, pressed && styles.pressed, style]}>
-        {icon(48)}
-        <View style={styles.rowBody}>
+      <Pressable {...common} style={({ pressed }) => [styles.row, pressed && styles.pressedBg, style]}>
+        {circle(size ?? 46, false)}
+        <View style={styles.body}>
           <Text style={styles.name} numberOfLines={1}>
             {name}
           </Text>
-          <Text style={styles.meta} numberOfLines={1}>
-            {t(`itemCategory.${item.category}`)} · {t('ui.tierLevel', { tier: item.tier })}
+          <Text style={styles.summary} numberOfLines={1}>
+            {summary}
           </Text>
         </View>
-        {price}
+        <View style={styles.inlinePrice}>
+          <View style={styles.coin} />
+          <Text style={styles.inlinePriceText}>{item.price}</Text>
+        </View>
       </Pressable>
     );
   }
 
   return (
-    <Pressable {...common} style={({ pressed }) => [styles.tile, pressed && styles.pressed, style]}>
-      {icon(52)}
-      <Text style={[styles.name, styles.center]} numberOfLines={2}>
-        {name}
-      </Text>
-      {price}
+    <Pressable {...common} style={({ pressed }) => [styles.grid, pressed && styles.pressedBg, style]}>
+      {circle(size ?? 52, true)}
+      <View style={styles.body}>
+        <Text style={styles.name} numberOfLines={2}>
+          {name}
+        </Text>
+        <Text style={styles.summary} numberOfLines={2}>
+          {summary}
+        </Text>
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  icon: { borderRadius: radius.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  iconFill: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, alignItems: 'center', justifyContent: 'center' },
+  circleWrap: { alignItems: 'center', paddingBottom: 8 },
+  pricePill: {
+    position: 'absolute',
+    bottom: 0,
+    alignSelf: 'center',
+    minWidth: 40,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(9,9,15,0.92)',
+    borderWidth: 1,
+    borderColor: 'rgba(245,158,11,0.55)',
+    alignItems: 'center',
+  },
+  pricePillText: { color: colors.goldHighlight, fontSize: 11, fontWeight: fontWeight.black, letterSpacing: 0.3 },
   badge: {
     position: 'absolute',
-    top: -6,
-    end: -6,
+    top: 0,
+    end: 0,
     minWidth: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
   badgeText: { color: colors.text, fontSize: 10, fontWeight: fontWeight.bold },
-  tile: {
+  grid: {
+    flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.lg,
-    padding: spacing.md,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.xs,
+    borderRadius: radius.md,
   },
+  slot: { alignItems: 'center' },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -144,16 +185,16 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: radius.lg,
-    padding: spacing.md,
+    padding: spacing.sm,
   },
-  rowBody: { flex: 1, gap: spacing.xxs },
+  body: { flex: 1, gap: 2 },
   chip: { width: 64, alignItems: 'center', gap: spacing.xs },
   chipName: { color: colors.textSecondary, fontSize: 10, textAlign: 'center' },
   pressed: { opacity: 0.8 },
+  pressedBg: { backgroundColor: colors.surfaceAlt },
   name: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
-  center: { textAlign: 'center' },
-  meta: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
-  price: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  summary: { color: '#A78BFA', fontSize: fontSize.xs, lineHeight: 16, textAlign: 'left' },
+  inlinePrice: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   coin: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.gold, borderWidth: 1.5, borderColor: colors.goldHighlight },
-  priceText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  inlinePriceText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
 });

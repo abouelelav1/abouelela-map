@@ -4726,6 +4726,15 @@
         "immortality",
         "oracle"
       ],
+      "spareItemIds": [
+        "tough-boots",
+        "magic-shoes"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -4755,6 +4764,15 @@
         "antique-cuirass",
         "oracle",
         "immortality"
+      ],
+      "spareItemIds": [
+        "tough-boots",
+        "magic-shoes"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -4786,6 +4804,15 @@
         "antique-cuirass",
         "immortality"
       ],
+      "spareItemIds": [
+        "oracle",
+        "blade-of-despair"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -4815,6 +4842,15 @@
         "antique-cuirass",
         "athenas-shield",
         "immortality"
+      ],
+      "spareItemIds": [
+        "oracle",
+        "tough-boots"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s2",
+        "s1"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -4846,6 +4882,15 @@
         "sea-halberd",
         "immortality"
       ],
+      "spareItemIds": [
+        "antique-cuirass",
+        "berserkers-fury"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -4875,6 +4920,15 @@
         "blade-of-despair",
         "malefic-roar",
         "immortality"
+      ],
+      "spareItemIds": [
+        "sea-halberd",
+        "athenas-shield"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s2",
+        "s1"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -4906,6 +4960,15 @@
         "athenas-shield",
         "immortality"
       ],
+      "spareItemIds": [
+        "enchanted-talisman",
+        "dominance-ice"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -4935,6 +4998,15 @@
         "genius-wand",
         "holy-crystal",
         "immortality"
+      ],
+      "spareItemIds": [
+        "athenas-shield",
+        "dominance-ice"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -4966,6 +5038,15 @@
         "malefic-roar",
         "immortality"
       ],
+      "spareItemIds": [
+        "sea-halberd",
+        "athenas-shield"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -4995,6 +5076,15 @@
         "sea-halberd",
         "malefic-roar",
         "immortality"
+      ],
+      "spareItemIds": [
+        "blade-of-despair",
+        "athenas-shield"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -5026,6 +5116,15 @@
         "athenas-shield",
         "immortality"
       ],
+      "spareItemIds": [
+        "antique-cuirass",
+        "magic-shoes"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
     },
@@ -5055,6 +5154,15 @@
         "athenas-shield",
         "antique-cuirass",
         "immortality"
+      ],
+      "spareItemIds": [
+        "dominance-ice",
+        "magic-shoes"
+      ],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GradientBackground } from '@/components/ui/GradientBackground';
+
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
 
 interface ScreenProps {
@@ -32,6 +34,7 @@ export function Screen({ title, subtitle, headerAccessory, children, scroll = tr
     ) : null;
 
   return (
+    <GradientBackground>
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
       {scroll ? (
         <ScrollView
@@ -49,16 +52,17 @@ export function Screen({ title, subtitle, headerAccessory, children, scroll = tr
         </View>
       )}
     </SafeAreaView>
+    </GradientBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   fill: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.lg },
   staticHeader: { paddingHorizontal: spacing.lg, paddingTop: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerText: { flex: 1, gap: spacing.xs },
-  title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
+  title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left', letterSpacing: 0.3 },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
 });

@@ -1,45 +1,61 @@
 import type { Hero } from '@abouelela/shared';
+import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useLocalized } from '@/hooks/useLocalized';
 import { stripDirectionMarks } from '@/lib/rtl';
 import { colors, fontWeight, roleColors } from '@/theme';
 
+import { GlowRing } from './GlowRing';
+import { RoleIcon } from './RoleIcon';
+
 interface HeroAvatarProps {
   hero: Pick<Hero, 'name' | 'roles'>;
   size?: number;
+  /** Glowing gradient frame (default) — turn off in dense lists. */
+  glow?: boolean;
+  /** Ring colour override (e.g. gold for the selected / featured hero). */
+  ringColor?: string;
+  /** Shows the primary role icon as a badge above the portrait (counter screen layout). */
+  showRoleBadge?: boolean;
 }
 
 /**
- * Monogram portrait tinted with the hero's primary role colour.
+ * Circular hero portrait: glowing SVG ring + role-tinted gradient monogram.
  * (Official hero artwork is Moonton IP and is not bundled with this independent app.)
  */
-export function HeroAvatar({ hero, size = 56 }: HeroAvatarProps) {
+export function HeroAvatar({ hero, size = 56, glow = true, ringColor, showRoleBadge = false }: HeroAvatarProps) {
   const l = useLocalized();
   const primary = hero.roles[0] ?? 'fighter';
   const secondary = hero.roles[1] ?? primary;
   const color = roleColors[primary];
-  const name = stripDirectionMarks(l(hero.name));
-  const initials = name.slice(0, 2).toUpperCase();
+  const initials = stripDirectionMarks(l(hero.name)).slice(0, 2).toUpperCase();
+  const badge = Math.max(18, Math.round(size * 0.34));
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[
-        styles.ring,
-        { width: size, height: size, borderRadius: size / 2, borderColor: color, backgroundColor: `${roleColors[secondary]}22` },
-      ]}
-    >
-      <View style={[styles.inner, { borderRadius: size / 2, backgroundColor: `${color}33` }]}>
-        <Text style={[styles.initials, { fontSize: size * 0.34, color }]}>{initials}</Text>
-      </View>
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.wrap}>
+      <GlowRing size={size} color={ringColor ?? color} colorEnd={ringColor ? colors.gold : roleColors[secondary]} glow={glow}>
+        <LinearGradient
+          colors={[`${color}55`, `${roleColors[secondary]}22`, colors.background]}
+          start={{ x: 0.2, y: 0 }}
+          end={{ x: 0.8, y: 1 }}
+          style={styles.fill}
+        >
+          <Text style={[styles.initials, { fontSize: size * 0.32, color }]}>{initials}</Text>
+        </LinearGradient>
+      </GlowRing>
+      {showRoleBadge ? (
+        <View style={[styles.roleBadge, { top: -badge * 0.35 }]}>
+          <RoleIcon role={primary} size={badge} badge />
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  ring: { borderWidth: 2, padding: 3, backgroundColor: colors.surfaceAlt },
-  inner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  wrap: { alignItems: 'center' },
+  fill: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, alignItems: 'center', justifyContent: 'center' },
   initials: { fontWeight: fontWeight.black, letterSpacing: 0.5 },
+  roleBadge: { position: 'absolute', alignSelf: 'center' },
 });
