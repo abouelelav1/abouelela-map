@@ -9,6 +9,10 @@ export const colors = {
   surface: '#141222', // Deep Dark Violet (cards / elevated)
   surfaceAlt: '#1C1930', // pressed / nested surface
   border: '#2A2444',
+  /** Thin glowing border for featured cards. */
+  glowBorder: 'rgba(124, 58, 237, 0.45)',
+  /** Dark chip / badge surface with readable text. */
+  chip: '#1E1B2E',
   primary: '#7C3AED', // Electric Purple
   primaryHover: '#9333EA',
   primaryMuted: 'rgba(124, 58, 237, 0.16)',
@@ -48,13 +52,15 @@ export const gradients = {
   /** Full-screen background: deep violet top fading into obsidian. */
   screen: ['#16102B', '#09090F'] as Stops,
   /** Highlight / featured card. */
-  highlight: ['#7C3AED', '#4C1D95'] as Stops,
+  highlight: ['#12101E', '#09090F'] as Stops,
+  /** Purple accent gradient — buttons and badges only, never large surfaces. */
+  accent: ['#7C3AED', '#4C1D95'] as Stops,
   /** Active tab / primary button. */
   primary: ['#9333EA', '#7C3AED', '#5B21B6'] as Stops,
   /** Gold accents (price pills, tier S, milestones). */
   gold: ['#FBBF24', '#F59E0B', '#B45309'] as Stops,
   /** Subtle card sheen over #141222. */
-  card: ['#1B1730', '#141222'] as Stops,
+  card: ['#12101E', '#09090F'] as Stops,
   /** Fades any banner into the obsidian background. */
   fadeToBackground: ['rgba(9,9,15,0)', 'rgba(9,9,15,0.65)', '#09090F'] as Stops,
 } as const;

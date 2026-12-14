@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { Hero, HeroSkill, SkillSlot } from '@abouelela/shared';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { EmptyState, ErrorState, SkeletonList } from '@/components/ui';
@@ -10,14 +10,10 @@ import { forwardChevron } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { Card, cardStyles } from './Card';
+import { SLOT_COLORS } from './skillVisuals';
 
-const SLOT_COLORS: Record<SkillSlot, string> = {
-  passive: colors.textSecondary,
-  s1: '#38BDF8',
-  s2: colors.success,
-  s3: colors.primaryHover,
-  ultimate: colors.goldHighlight,
-};
+
+import { Text } from '@/components/ui/AppText';
 
 export function SkillsTab({ hero }: { hero: Hero }) {
   const { t } = useTranslation();

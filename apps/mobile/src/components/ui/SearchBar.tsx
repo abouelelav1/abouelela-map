@@ -1,9 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentRef, Ref } from 'react';
-import { I18nManager, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, radius, spacing } from '@/theme';
+import { bodyFont } from '@/theme/typography';
+import { Text } from './AppText';
 
 interface SearchBarProps extends Pick<TextInputProps, 'autoFocus' | 'onSubmitEditing' | 'returnKeyType'> {
   value?: string;
@@ -44,7 +47,7 @@ export function SearchBar({ value = '', onChangeText, placeholder, onPress, ref,
         placeholder={hint}
         placeholderTextColor={colors.textMuted}
         selectionColor={colors.primary}
-        style={[styles.input, { textAlign: I18nManager.isRTL ? 'right' : 'left' }]}
+        style={[styles.input, bodyFont('500'), { textAlign: isRTL() ? 'right' : 'left' }]}
         autoCorrect={false}
         autoCapitalize="none"
         returnKeyType="search"

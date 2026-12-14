@@ -1,8 +1,9 @@
 import type { StatValue } from '@abouelela/shared';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 export function formatStat(stat: StatValue): string {
   const sign = stat.value > 0 ? '+' : '';
@@ -16,7 +17,7 @@ export function StatList({ stats }: { stats: StatValue[] }) {
       {stats.map((stat) => (
         <View key={stat.stat} style={styles.row}>
           <Text style={styles.label}>{t(`stats.${stat.stat}`)}</Text>
-          <Text style={styles.value}>{formatStat(stat)}</Text>
+          <Text numeric style={styles.value}>{formatStat(stat)}</Text>
         </View>
       ))}
     </View>

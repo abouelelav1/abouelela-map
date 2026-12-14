@@ -236,12 +236,21 @@ export async function getBattleSpell(db: SqlExecutor, id: string): Promise<Battl
   return parseOne<BattleSpell>(await db.getFirstAsync<DataRow>('SELECT data FROM battle_spells WHERE id = ?', [id]));
 }
 
+/**
+ * Rows written by an older dataset schema may lack fields added later (spare items, skill
+ * priority). Fill the defaults the Zod schema would apply so screens never see `undefined`.
+ */
+function normalizeBuild(build: Build): Build {
+  return { ...build, spareItemIds: build.spareItemIds ?? [], skillPriority: build.skillPriority ?? [] };
+}
+
 export async function getBuildsForHero(db: SqlExecutor, heroId: string): Promise<Build[]> {
-  return parse<Build>(await db.getAllAsync<DataRow>('SELECT data FROM builds WHERE hero_id = ? ORDER BY id', [heroId]));
+  return parse<Build>(await db.getAllAsync<DataRow>('SELECT data FROM builds WHERE hero_id = ? ORDER BY id', [heroId])).map(normalizeBuild);
 }
 
 export async function getBuild(db: SqlExecutor, id: string): Promise<Build | null> {
-  return parseOne<Build>(await db.getFirstAsync<DataRow>('SELECT data FROM builds WHERE id = ?', [id]));
+  const build = parseOne<Build>(await db.getFirstAsync<DataRow>('SELECT data FROM builds WHERE id = ?', [id]));
+  return build ? normalizeBuild(build) : null;
 }
 
 // ------------------------------------------------------------------ global search

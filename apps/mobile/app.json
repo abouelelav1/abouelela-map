@@ -28,7 +28,9 @@
             "en"
           ]
         }
-      ]
+      ],
+      "expo-image",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true

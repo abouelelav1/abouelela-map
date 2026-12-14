@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Screen } from '@/components/layout/Screen';
 import { OfflineDataCard } from '@/components/OfflineDataCard';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();

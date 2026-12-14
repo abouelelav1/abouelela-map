@@ -1,21 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
-import { GAME_PHASES, type Hero, type HeroRatings } from '@abouelela/shared';
-import { StyleSheet, Text, View } from 'react-native';
+import { GAME_PHASES, type Hero } from '@abouelela/shared';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocalized } from '@/hooks/useLocalized';
-import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { Card, cardStyles } from './Card';
+import { Text } from '@/components/ui/AppText';
 
 const PHASE_ICONS = { early: 'sunny-outline', mid: 'partly-sunny-outline', late: 'moon-outline' } as const;
 const PHASE_COLORS = { early: colors.success, mid: colors.goldHighlight, late: colors.primaryHover } as const;
-const RATING_KEYS: (keyof HeroRatings)[] = ['durability', 'offense', 'control', 'mobility', 'support'];
 
 export function OverviewTab({ hero }: { hero: Hero }) {
   const { t } = useTranslation();
   const l = useLocalized();
-  const accent = roleColors[hero.roles[0] ?? 'fighter'];
 
   return (
     <View style={styles.stack}>
@@ -36,19 +35,6 @@ export function OverviewTab({ hero }: { hero: Hero }) {
             </View>
           ))}
         </View>
-      </Card>
-
-      <Card title={t('heroDetail.ratings')}>
-        {RATING_KEYS.map((key) => (
-          <View key={key} style={styles.rating} accessible accessibilityLabel={`${t(`heroDetail.rating.${key}`)} ${hero.ratings[key]}/100`}>
-            <Text style={styles.ratingLabel}>{t(`heroDetail.rating.${key}`)}</Text>
-            <View style={styles.track}>
-              <View style={[styles.fill, { width: `${hero.ratings[key]}%`, backgroundColor: accent }]} />
-            </View>
-            <Text style={styles.ratingValue}>{hero.ratings[key]}</Text>
-          </View>
-        ))}
-        <Text style={cardStyles.muted}>{t('heroDetail.ratingsNote')}</Text>
       </Card>
 
       <Card title={t('heroDetail.tips')}>

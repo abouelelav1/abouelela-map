@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { colors, fontSize, fontWeight, radius } from '@/theme';
+import { Text } from './AppText';
 
 const TIER_COLORS: Record<string, string> = {
   S: colors.goldHighlight,
@@ -19,7 +20,7 @@ export function TierBadge({ tier }: { tier: string | null | undefined }) {
       style={[styles.badge, { borderColor: color, backgroundColor: `${color}22` }]}
       accessibilityLabel={t('ui.tier', { tier })}
     >
-      <Text style={[styles.text, { color }]}>{tier}</Text>
+      <Text numeric style={[styles.text, { color }]}>{tier}</Text>
     </View>
   );
 }

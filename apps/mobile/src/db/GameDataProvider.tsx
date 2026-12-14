@@ -1,7 +1,7 @@
 import seed from '@abouelela/shared/seed/mlbb-seed.json';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -12,6 +12,7 @@ import { gameKeys } from './queryKeys';
 import { createSupabaseSyncSource } from './remoteSource';
 import { syncGameData, type SyncResult } from './sync';
 import type { SqlDatabase } from './types';
+import { Text } from '@/components/ui/AppText';
 
 interface GameDataContextValue {
   db: SqlDatabase;

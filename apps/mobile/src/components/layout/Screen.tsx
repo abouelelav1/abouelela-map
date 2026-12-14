@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GradientBackground } from '@/components/ui/GradientBackground';
 
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 interface ScreenProps {
   title?: string;

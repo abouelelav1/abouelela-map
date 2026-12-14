@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link, type Href } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { forwardChevron } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 

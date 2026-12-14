@@ -11,6 +11,7 @@ import { createNodeSqlDatabase } from './nodeSqlite';
 
 const seedPath = new URL('../../../../../packages/shared/seed/mlbb-seed.json', import.meta.url);
 const loadSeed = (): GameDataset => JSON.parse(readFileSync(seedPath, 'utf8')) as GameDataset;
+const SEED_VERSION = loadSeed().meta.dataVersion;
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 async function seededDb() {
@@ -23,7 +24,7 @@ function fakeSource(payload: unknown, overrides: Partial<{ version: number; chec
   let payloadFetches = 0;
   const source: SyncSource = {
     fetchLatestVersion: async () => ({
-      version: overrides.version ?? 2,
+      version: overrides.version ?? SEED_VERSION + 1,
       schemaVersion: overrides.schemaVersion ?? 1,
       gameVersionId: '1.9.62',
       checksum: overrides.checksum ?? sha256(canonicalJson(payload)),
@@ -38,6 +39,30 @@ function fakeSource(payload: unknown, overrides: Partial<{ version: number; chec
 }
 
 describe('bootstrap', () => {
+  it('fills defaults for build rows stored by an older dataset schema', async () => {
+    const db = await seededDb();
+    const [first] = await repo.getBuildsForHero(db, 'layla');
+    assert.ok(first);
+    const legacy: Record<string, unknown> = { ...first };
+    delete legacy.spareItemIds;
+    delete legacy.skillPriority;
+    await db.runAsync('UPDATE builds SET data = ? WHERE id = ?', [JSON.stringify(legacy), first.id]);
+    const [reloaded] = await repo.getBuildsForHero(db, 'layla');
+    assert.deepEqual(reloaded?.spareItemIds, []);
+    assert.deepEqual(reloaded?.skillPriority, []);
+    assert.deepEqual((await repo.getBuild(db, first.id))?.spareItemIds, []);
+  });
+
+  it('ships spare items and a skill priority for every bundled build', async () => {
+    const db = await seededDb();
+    for (const hero of await repo.getHeroes(db)) {
+      for (const build of await repo.getBuildsForHero(db, hero.id)) {
+        assert.equal(build.spareItemIds.length, 2, build.id);
+        assert.equal(build.skillPriority[0], 'ultimate', build.id);
+      }
+    }
+  });
+
   it('imports the bundled seed on first launch only', async () => {
     const db = createNodeSqlDatabase();
     const first = await bootstrapGameDatabase(db, loadSeed());
@@ -45,7 +70,7 @@ describe('bootstrap', () => {
     const second = await bootstrapGameDatabase(db, loadSeed());
     assert.equal(second.seeded, false);
     const info = await repo.getDataInfo(db);
-    assert.equal(info?.dataVersion, 1);
+    assert.equal(info?.dataVersion, SEED_VERSION);
     assert.equal(info?.origin, 'bundled');
     assert.equal((await repo.getHeroes(db)).length, 12);
   });
@@ -53,10 +78,10 @@ describe('bootstrap', () => {
   it('re-imports when an app update bundles a newer seed', async () => {
     const db = await seededDb();
     const newer = loadSeed();
-    newer.meta.dataVersion = 3;
+    newer.meta.dataVersion = SEED_VERSION + 2;
     const result = await bootstrapGameDatabase(db, newer);
     assert.equal(result.seeded, true);
-    assert.equal((await repo.getDataInfo(db))?.dataVersion, 3);
+    assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION + 2);
   });
 });
 
@@ -134,11 +159,11 @@ describe('sync', () => {
   it('applies a newer verified dataset atomically', async () => {
     const db = await seededDb();
     const next = loadSeed();
-    next.meta.dataVersion = 2;
+    next.meta.dataVersion = SEED_VERSION + 1;
     next.heroes = next.heroes.map((h) => (h.id === 'layla' ? { ...h, tier: 'A' } : h));
     const { source } = fakeSource(next);
     const result = await syncGameData(db, source);
-    assert.deepEqual(result, { status: 'updated', fromVersion: 1, toVersion: 2 });
+    assert.deepEqual(result, { status: 'updated', fromVersion: SEED_VERSION, toVersion: SEED_VERSION + 1 });
     assert.equal((await repo.getHero(db, 'layla'))?.tier, 'A');
     const info = await repo.getDataInfo(db);
     assert.equal(info?.origin, 'remote');
@@ -148,7 +173,7 @@ describe('sync', () => {
 
   it('skips the download when already up to date', async () => {
     const db = await seededDb();
-    const { source, payloadFetches } = fakeSource(loadSeed(), { version: 1 });
+    const { source, payloadFetches } = fakeSource(loadSeed(), { version: SEED_VERSION });
     assert.equal((await syncGameData(db, source)).status, 'up-to-date');
     assert.equal(payloadFetches(), 0);
   });
@@ -156,22 +181,22 @@ describe('sync', () => {
   it('rejects checksum mismatches without touching local data', async () => {
     const db = await seededDb();
     const next = loadSeed();
-    next.meta.dataVersion = 2;
+    next.meta.dataVersion = SEED_VERSION + 1;
     const { source } = fakeSource(next, { checksum: 'deadbeef' });
     assert.equal((await syncGameData(db, source)).status, 'error');
-    assert.equal((await repo.getDataInfo(db))?.dataVersion, 1);
+    assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION);
   });
 
   it('rejects datasets with broken references', async () => {
     const db = await seededDb();
     const broken = loadSeed();
-    broken.meta.dataVersion = 2;
+    broken.meta.dataVersion = SEED_VERSION + 1;
     broken.builds[0] = { ...broken.builds[0]!, heroId: 'not-a-hero' };
     const { source } = fakeSource(broken);
     const result = await syncGameData(db, source);
     assert.equal(result.status, 'error');
     assert.equal((await repo.getHeroes(db)).length, 12);
-    assert.equal((await repo.getDataInfo(db))?.dataVersion, 1);
+    assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION);
   });
 
   it('refuses dataset schemas newer than the app supports', async () => {
@@ -183,7 +208,7 @@ describe('sync', () => {
   it('rolls back a failed import mid-transaction', async () => {
     const db = await seededDb();
     const next = loadSeed();
-    next.meta.dataVersion = 2;
+    next.meta.dataVersion = SEED_VERSION + 1;
     const { source } = fakeSource(next);
     const original = db.transaction;
     db.transaction = async (task) =>
@@ -193,7 +218,7 @@ describe('sync', () => {
       });
     assert.equal((await syncGameData(db, source)).status, 'error');
     db.transaction = original;
-    assert.equal((await repo.getDataInfo(db))?.dataVersion, 1);
+    assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION);
     assert.equal((await repo.getHeroes(db)).length, 12);
   });
 });

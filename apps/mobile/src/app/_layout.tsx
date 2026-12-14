@@ -1,4 +1,14 @@
+import { Cairo_400Regular } from '@expo-google-fonts/cairo/400Regular';
+import { Cairo_500Medium } from '@expo-google-fonts/cairo/500Medium';
+import { Cairo_600SemiBold } from '@expo-google-fonts/cairo/600SemiBold';
+import { Cairo_700Bold } from '@expo-google-fonts/cairo/700Bold';
+import { Cairo_800ExtraBold } from '@expo-google-fonts/cairo/800ExtraBold';
+import { Cairo_900Black } from '@expo-google-fonts/cairo/900Black';
+import { Rajdhani_500Medium } from '@expo-google-fonts/rajdhani/500Medium';
+import { Rajdhani_600SemiBold } from '@expo-google-fonts/rajdhani/600SemiBold';
+import { Rajdhani_700Bold } from '@expo-google-fonts/rajdhani/700Bold';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
 import { Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -18,6 +28,19 @@ void SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const hasHydrated = useSettingsStore((s) => s.hasHydrated);
   const [ready, setReady] = useState(false);
+  // A font load failure must never block the app: it falls back to the system font.
+  const [fontsLoaded, fontError] = useFonts({
+    Cairo_400Regular,
+    Cairo_500Medium,
+    Cairo_600SemiBold,
+    Cairo_700Bold,
+    Cairo_800ExtraBold,
+    Cairo_900Black,
+    Rajdhani_500Medium,
+    Rajdhani_600SemiBold,
+    Rajdhani_700Bold,
+  });
+  const fontsReady = fontsLoaded || Boolean(fontError);
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(colors.background);
@@ -41,10 +64,10 @@ export default function RootLayout() {
   }, [hasHydrated]);
 
   useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
+    if (ready && fontsReady) void SplashScreen.hideAsync();
+  }, [ready, fontsReady]);
 
-  if (!ready) return null;
+  if (!ready || !fontsReady) return null;
 
   return (
     <SafeAreaProvider>

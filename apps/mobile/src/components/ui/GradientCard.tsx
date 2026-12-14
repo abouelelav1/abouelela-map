@@ -6,7 +6,7 @@ import { colors, gradients, radius, shadow, spacing } from '@/theme';
 
 interface GradientCardProps {
   children: ReactNode;
-  /** `surface` = #141222 card with #2A2444 border; `highlight` = purple gradient banner card. */
+  /** `surface` = obsidian card with #2A2444 border; `highlight` = obsidian card with a thin glowing purple border and corner glow. */
   variant?: 'surface' | 'highlight';
   /** Adds the purple glow halo. */
   glow?: boolean;
@@ -25,6 +25,7 @@ export function GradientCard({ children, variant = 'surface', glow = false, styl
         style={[styles.inner, contentStyle]}
       >
         {highlight ? <View pointerEvents="none" style={styles.sheen} /> : null}
+        {highlight ? <View pointerEvents="none" style={styles.sheenGold} /> : null}
         {children}
       </LinearGradient>
     </View>
@@ -34,7 +35,7 @@ export function GradientCard({ children, variant = 'surface', glow = false, styl
 const styles = StyleSheet.create({
   outer: { borderRadius: radius.lg, borderWidth: 1, backgroundColor: colors.surface },
   surfaceBorder: { borderColor: colors.border },
-  highlightBorder: { borderColor: 'rgba(196,181,253,0.35)' },
+  highlightBorder: { borderColor: colors.glowBorder },
   inner: { borderRadius: radius.lg - 1, padding: spacing.lg, gap: spacing.md, overflow: 'hidden' },
   sheen: {
     position: 'absolute',
@@ -43,6 +44,15 @@ const styles = StyleSheet.create({
     width: 180,
     height: 180,
     borderRadius: 90,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: 'rgba(124,58,237,0.16)',
+  },
+  sheenGold: {
+    position: 'absolute',
+    bottom: -80,
+    start: -60,
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(245,158,11,0.06)',
   },
 });

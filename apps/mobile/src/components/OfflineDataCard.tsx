@@ -1,8 +1,9 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useDataInfo, useGameDataSync, type SyncResult } from '@/db';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 function syncMessageKey(result: SyncResult) {
   switch (result.status) {
@@ -44,7 +45,7 @@ export function OfflineDataCard() {
         rows.map(([label, value]) => (
           <View key={label} style={styles.row}>
             <Text style={styles.muted}>{label}</Text>
-            <Text style={styles.value}>{value}</Text>
+            <Text numeric style={styles.value}>{value}</Text>
           </View>
         ))
       )}

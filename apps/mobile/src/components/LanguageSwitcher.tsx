@@ -1,9 +1,10 @@
 import { LOCALES, type Locale } from '@abouelela/shared';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocale } from '@/hooks/useLocale';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 export function LanguageSwitcher() {
   const { t } = useTranslation();

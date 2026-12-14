@@ -3,7 +3,7 @@ import type { Hero, HeroCounter } from '@abouelela/shared';
 import { useRouter, type Href } from 'expo-router';
 import { useMemo } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,6 +16,7 @@ import {
   GradientBackground,
   GradientButton,
   GradientCard,
+  HeroArtwork,
   HeroAvatar,
   HeroCard,
   RatingRing,
@@ -29,8 +30,9 @@ import {
 import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes, useItems } from '@/db';
 import { heroGuideScore } from '@/features/hero/score';
 import { useLocalized } from '@/hooks/useLocalized';
-import { useSettingsStore } from '@/stores/settingsStore';
+import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -47,7 +49,6 @@ export default function HomeScreen() {
         <SearchBar onPress={() => router.push('/search')} placeholder={t('search.placeholder')} />
         <Spotlight onOpen={openHero} />
         <KpiRow />
-        <GuestBanner onBrowse={() => router.push('/heroes')} />
         <QuickAccess />
         <FeaturedHeroes onOpen={openHero} />
         <TopCounters onOpen={openHero} />
@@ -73,6 +74,15 @@ function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
     <Pressable onPress={() => onOpen(hero.id)} accessibilityRole="button" accessibilityLabel={`${t('home.spotlight')}: ${l(hero.name)}`}>
       {({ pressed }) => (
         <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlight}>
+          <View style={styles.spotlightArt} pointerEvents="none">
+            <HeroArtwork hero={hero} width={260} height={220} shape="banner" />
+            <LinearGradient
+              colors={['rgba(9,9,15,0)', 'rgba(9,9,15,0.9)']}
+              start={{ x: isRTL() ? 1 : 0, y: 0 }}
+              end={{ x: isRTL() ? 0 : 1, y: 0 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </View>
           <View style={styles.spotlightText}>
             <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.spotlightTag}>
               <Text style={styles.spotlightTagText}>{t('home.spotlight')}</Text>
@@ -144,30 +154,6 @@ function Header() {
         </View>
       ) : null}
     </View>
-  );
-}
-
-function GuestBanner({ onBrowse }: { onBrowse: () => void }) {
-  const { t } = useTranslation();
-  const dismissed = useSettingsStore((s) => s.guestBannerDismissed);
-  const dismiss = useSettingsStore((s) => s.dismissGuestBanner);
-  if (dismissed) return null;
-  return (
-    <GradientCard glow contentStyle={styles.banner}>
-      <View style={styles.bannerTop}>
-        <GlowRing size={44} color={colors.goldHighlight} colorEnd={colors.primary}>
-          <Ionicons name="game-controller" size={20} color={colors.goldHighlight} />
-        </GlowRing>
-        <View style={styles.flex}>
-          <Text style={styles.bannerTitle}>{t('home.guestTitle')}</Text>
-          <Text style={styles.bannerBody}>{t('home.guestBody')}</Text>
-        </View>
-      </View>
-      <View style={styles.bannerActions}>
-        <GradientButton label={t('home.guestCta')} onPress={onBrowse} />
-        <GradientButton label={t('home.guestDismiss')} onPress={dismiss} variant="ghost" />
-      </View>
-    </GradientCard>
   );
 }
 
@@ -326,6 +312,7 @@ const styles = StyleSheet.create({
   welcome: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   appName: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
   spotlight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+  spotlightArt: { position: 'absolute', top: 0, bottom: 0, start: 0, width: 260, opacity: 0.5 },
   spotlightText: { flex: 1, gap: spacing.xs, alignItems: 'flex-start' },
   spotlightTag: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
   spotlightTagText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },

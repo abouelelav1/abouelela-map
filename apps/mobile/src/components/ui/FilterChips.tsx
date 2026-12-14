@@ -1,7 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from './AppText';
 
 export interface FilterOption<T extends string> {
   value: T;

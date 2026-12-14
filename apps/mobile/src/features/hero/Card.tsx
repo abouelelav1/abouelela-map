@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 /** Surface card used by the hero detail sections. */
 export function Card({ title, children, style, accent }: { title?: string; children: ReactNode; style?: StyleProp<ViewStyle>; accent?: string }) {

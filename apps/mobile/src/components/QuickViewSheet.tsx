@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BattleSpell, Emblem, Item } from '@abouelela/shared';
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,6 +10,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { StatList } from './StatList';
+import { Text } from '@/components/ui/AppText';
 
 export type QuickViewTarget =
   | { type: 'item'; item: Item }

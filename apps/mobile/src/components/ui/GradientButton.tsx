@@ -1,7 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { Text } from './AppText';
 
 interface GradientButtonProps {
   label: string;

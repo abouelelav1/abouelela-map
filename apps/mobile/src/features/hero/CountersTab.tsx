@@ -1,6 +1,6 @@
 import type { Hero, HeroSkill, Item } from '@abouelela/shared';
 import { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { QuickViewTarget } from '@/components/QuickViewSheet';
@@ -19,6 +19,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { cardStyles } from './Card';
+import { Text } from '@/components/ui/AppText';
 
 interface CountersTabProps {
   hero: Hero;
@@ -88,7 +89,7 @@ export function CountersTab({ hero, onOpenHero, onQuickView }: CountersTabProps)
               hero={target}
               variant="row"
               onPress={() => onOpenHero(target.id)}
-              trailing={<Text style={[styles.score, { color: colors.success }]}>{counter.effectiveness}</Text>}
+              trailing={<Text numeric style={[styles.score, { color: colors.success }]}>{counter.effectiveness}</Text>}
             />
           ))}
         </View>

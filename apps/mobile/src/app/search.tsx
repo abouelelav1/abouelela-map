@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { Keyboard, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -22,6 +22,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { forwardChevron } from '@/lib/rtl';
 import { useSearchStore } from '@/stores/searchStore';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 const SUGGESTIONS = ['Saber', 'Layla', 'ليلى', 'Blade of Despair', 'Flicker', 'Tank'];
 

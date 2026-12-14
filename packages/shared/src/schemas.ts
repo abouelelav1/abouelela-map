@@ -110,6 +110,8 @@ export const heroSchema = z.object({
   recommendedSpellIds: z.array(slugSchema),
   tier: z.enum(['S', 'A', 'B', 'C']).nullable(),
   isMeta: z.boolean(),
+  /** Licensed portrait / splash art. Null until rights are cleared — the app draws SVG art instead. */
+  imageUrl: z.url().nullable().default(null),
   ...provenance,
 });
 
@@ -146,6 +148,8 @@ export const itemSchema = z.object({
   whenToBuy: localizedTextSchema.nullable(),
   whenNotToBuy: localizedTextSchema.nullable(),
   alternativeItemIds: z.array(slugSchema),
+  /** Licensed item icon. Null until rights are cleared — the app draws a category icon instead. */
+  iconUrl: z.url().nullable().default(null),
   ...provenance,
 });
 

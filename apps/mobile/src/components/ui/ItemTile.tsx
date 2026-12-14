@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { Item } from '@abouelela/shared';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocalized } from '@/hooks/useLocalized';
@@ -9,6 +9,7 @@ import { colors, fontSize, fontWeight, glow, gradients, radius, spacing } from '
 
 import { GlowRing } from './GlowRing';
 import { ITEM_CATEGORY_VISUALS } from './itemVisuals';
+import { Text } from './AppText';
 
 interface ItemIconProps {
   item: Pick<Item, 'category' | 'tier'>;
@@ -39,7 +40,7 @@ export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconPro
 export function PricePill({ price }: { price: number }) {
   return (
     <View style={styles.pricePill}>
-      <Text style={styles.pricePillText}>{price}</Text>
+      <Text numeric style={styles.pricePillText}>{price}</Text>
     </View>
   );
 }
@@ -72,7 +73,7 @@ export function ItemTile({ item, onPress, variant = 'grid', badge, size, style }
       {withPrice ? <PricePill price={item.price} /> : null}
       {badge ? (
         <LinearGradient colors={gradients.primary} style={styles.badge}>
-          <Text style={styles.badgeText}>{badge}</Text>
+          <Text numeric style={styles.badgeText}>{badge}</Text>
         </LinearGradient>
       ) : null}
     </View>
@@ -118,7 +119,7 @@ export function ItemTile({ item, onPress, variant = 'grid', badge, size, style }
         </View>
         <View style={styles.inlinePrice}>
           <View style={styles.coin} />
-          <Text style={styles.inlinePriceText}>{item.price}</Text>
+          <Text numeric style={styles.inlinePriceText}>{item.price}</Text>
         </View>
       </Pressable>
     );

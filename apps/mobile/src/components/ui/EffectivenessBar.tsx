@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from './AppText';
 
 interface EffectivenessBarProps {
   /** 0–100 */
@@ -51,9 +52,9 @@ export function EffectivenessBar({ value, label, showValue = true, height = 8 }:
         <View style={styles.header}>
           {label ? <Text style={styles.label}>{label}</Text> : <View />}
           {showValue ? (
-            <Text style={[styles.value, { color }]}>
+            <Text numeric style={[styles.value, { color }]}>
               {clamped}
-              <Text style={styles.unit}>/100</Text>
+              <Text numeric style={styles.unit}>/100</Text>
             </Text>
           ) : null}
         </View>

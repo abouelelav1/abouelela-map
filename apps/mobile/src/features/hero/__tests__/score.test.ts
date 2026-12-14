@@ -3,8 +3,20 @@ import { test } from 'node:test';
 
 import { heroGuideScore } from '../score';
 
-test('guide score is the mean of the three strongest editorial ratings on a 0–10 scale', () => {
-  assert.equal(heroGuideScore({ ratings: { durability: 90, offense: 30, control: 90, mobility: 45, support: 70 } }), 8.3);
-  assert.equal(heroGuideScore({ ratings: { durability: 0, offense: 0, control: 0, mobility: 0, support: 0 } }), 0);
-  assert.equal(heroGuideScore({ ratings: { durability: 100, offense: 100, control: 100, mobility: 100, support: 100 } }), 10);
+const ratings = (best: number) => ({ durability: best, offense: 20, control: 20, mobility: 20, support: 20 });
+
+test('tier sets the baseline and the strongest editorial rating moves it by up to ±1', () => {
+  assert.equal(heroGuideScore({ tier: 'S', ratings: ratings(100) }), 9.5);
+  assert.equal(heroGuideScore({ tier: 'B', ratings: ratings(95) }), 7.4);
+  assert.equal(heroGuideScore({ tier: 'C', ratings: ratings(50) }), 5.5);
+  assert.equal(heroGuideScore({ tier: null, ratings: { durability: 0, offense: 0, control: 0, mobility: 0, support: 0 } }), 5);
+});
+
+test('score stays inside 0–10', () => {
+  for (const tier of ['S', 'A', 'B', 'C', null] as const) {
+    for (const best of [0, 50, 100]) {
+      const score = heroGuideScore({ tier, ratings: ratings(best) });
+      assert.ok(score >= 0 && score <= 10, `${tier} ${best} -> ${score}`);
+    }
+  }
 });

@@ -1,7 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
+import { Text } from './AppText';
 
 export interface CategoryTab<T extends string> {
   value: T;

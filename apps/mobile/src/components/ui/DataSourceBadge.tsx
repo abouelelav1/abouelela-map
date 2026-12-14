@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { DataSource } from '@abouelela/shared';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from './AppText';
 
 /** Every piece of game knowledge shows where it came from and which patch it targets. */
 export function DataSourceBadge({ source, gameVersionId }: { source: DataSource; gameVersionId: string }) {

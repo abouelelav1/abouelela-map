@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { forwardChevron } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
+import { Text } from './AppText';
 
 interface SectionHeaderProps {
   title: string;

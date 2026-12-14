@@ -1,4 +1,4 @@
-import { I18nManager, type TextStyle, type ViewStyle } from 'react-native';
+import { I18nManager, Platform, type TextStyle, type ViewStyle } from 'react-native';
 
 /**
  * RTL-safe layout helpers.
@@ -32,18 +32,20 @@ export function stripDirectionMarks(text: string): string {
 }
 
 export function isRTL(): boolean {
+  // The web preview flips `document.dir` instead of the native layout direction.
+  if (Platform.OS === 'web' && typeof document !== 'undefined') return document.documentElement.dir === 'rtl';
   return I18nManager.isRTL;
 }
 
 /** Horizontally-directional icons (chevrons, arrows) must be mirrored in RTL. */
 export function directionalIconStyle(): ViewStyle {
-  return I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : {};
+  return isRTL() ? { transform: [{ scaleX: -1 }] } : {};
 }
 
 /** Name of the "forward" chevron for the current direction. */
 export function forwardChevron(): 'chevron-forward' | 'chevron-back' {
   // Icon fonts are never mirrored by React Native, so pick the glyph explicitly.
-  return I18nManager.isRTL ? 'chevron-back' : 'chevron-forward';
+  return isRTL() ? 'chevron-back' : 'chevron-forward';
 }
 
 /** Text that should start at the reading edge regardless of direction. */

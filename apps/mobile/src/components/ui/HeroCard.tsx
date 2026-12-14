@@ -1,7 +1,7 @@
 import type { Hero } from '@abouelela/shared';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLocalized } from '@/hooks/useLocalized';
@@ -10,6 +10,7 @@ import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } 
 import { HeroAvatar } from './HeroAvatar';
 import { RoleBadge } from './RoleBadge';
 import { TierBadge } from './TierBadge';
+import { Text } from './AppText';
 
 interface HeroCardProps {
   hero: Hero;

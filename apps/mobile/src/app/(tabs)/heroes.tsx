@@ -1,7 +1,8 @@
 import { DIFFICULTIES, HERO_ROLES, LANES, type Difficulty, type Hero, type HeroRole, type Lane } from '@abouelela/shared';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +18,7 @@ import {
 import { useHeroes, type HeroFilters } from '@/db';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { colors, fontSize, fontWeight, roleColors, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
 
 const COLUMNS = 3;
 
@@ -115,21 +117,17 @@ export default function HeroesScreen() {
 
   return (
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
-      <FlatList
+      <FlashList
         data={heroes.data ?? []}
         keyExtractor={(hero) => hero.id}
         renderItem={renderItem}
         numColumns={COLUMNS}
-        columnWrapperStyle={styles.columns}
         ListHeaderComponent={header}
+        ListHeaderComponentStyle={styles.listHeader}
         ListEmptyComponent={empty}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        initialNumToRender={12}
-        maxToRenderPerBatch={12}
-        windowSize={7}
-        removeClippedSubviews
         showsVerticalScrollIndicator={false}
       />
     </SafeAreaView>
@@ -147,7 +145,7 @@ function FilterRow({ label, children }: { label: string; children: ReactNode }) 
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.md },
+  content: { paddingHorizontal: spacing.lg - 3, paddingTop: spacing.lg, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md, marginBottom: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
@@ -163,7 +161,7 @@ const styles = StyleSheet.create({
   },
   clear: { alignSelf: 'flex-start' },
   clearText: { color: colors.primaryHover, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
-  columns: { gap: spacing.sm },
+  listHeader: { marginBottom: spacing.md },
   // flex:1 shares the row; maxWidth keeps a short last row from stretching.
-  cell: { flex: 1, maxWidth: '32%' },
+  cell: { flex: 1, paddingHorizontal: spacing.xs / 2 + 1, paddingBottom: spacing.sm },
 });

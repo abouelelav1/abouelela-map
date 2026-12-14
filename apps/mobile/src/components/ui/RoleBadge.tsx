@@ -1,10 +1,11 @@
 import type { HeroRole } from '@abouelela/shared';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
 
 import { RoleIcon } from './RoleIcon';
+import { Text } from './AppText';
 
 interface RoleBadgeProps {
   role: HeroRole;
@@ -18,11 +19,11 @@ export function RoleBadge({ role, size = 'sm' }: RoleBadgeProps) {
   const md = size === 'md';
   return (
     <View
-      style={[styles.badge, md && styles.badgeMd, { backgroundColor: `${color}1F`, borderColor: `${color}66` }]}
+      style={[styles.badge, md && styles.badgeMd, { borderColor: color }]}
       accessibilityLabel={t(`roles.${role}`)}
     >
       <RoleIcon role={role} size={md ? 16 : 12} />
-      <Text style={[styles.text, md && styles.textMd, { color }]} numberOfLines={1}>
+      <Text style={[styles.text, md && styles.textMd]} numberOfLines={1}>
         {t(`roles.${role}`)}
       </Text>
     </View>
@@ -36,11 +37,12 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: spacing.xs,
     borderWidth: 1,
+    backgroundColor: colors.chip,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
   badgeMd: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 1 },
-  text: { fontSize: fontSize.xs, fontWeight: fontWeight.semibold },
+  text: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   textMd: { fontSize: fontSize.sm, fontWeight: fontWeight.bold },
 });

@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from './AppText';
 
 interface StatTileProps {
   value: string | number;
@@ -21,7 +22,7 @@ export function StatTile({ value, label, icon, accent = colors.primaryHover, sty
           <Ionicons name={icon} size={14} color={accent} />
         </View>
       ) : null}
-      <Text style={styles.value} numberOfLines={1}>
+      <Text numeric style={styles.value} numberOfLines={1}>
         {value}
       </Text>
       <Text style={styles.label} numberOfLines={1}>

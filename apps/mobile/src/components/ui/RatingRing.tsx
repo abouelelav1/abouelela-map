@@ -1,8 +1,9 @@
 import { useId } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 import { colors, fontWeight, glow } from '@/theme';
+import { Text } from './AppText';
 
 interface RatingRingProps {
   /** 0–10 score shown in the centre. */
@@ -59,7 +60,7 @@ export function RatingRing({ score, label, size = 168, innerValues = [] }: Ratin
         })}
       </Svg>
       <View style={styles.center} pointerEvents="none">
-        <Text style={[styles.score, { fontSize: size * 0.24 }]}>{clamped.toFixed(1)}</Text>
+        <Text numeric style={[styles.score, { fontSize: size * 0.24 }]}>{clamped.toFixed(1)}</Text>
         <Text style={[styles.label, { fontSize: Math.max(10, size * 0.075) }]} numberOfLines={1}>
           {label}
         </Text>
