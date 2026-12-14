@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { Item } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -12,7 +14,7 @@ import { ITEM_CATEGORY_VISUALS } from './itemVisuals';
 import { Text } from './AppText';
 
 interface ItemIconProps {
-  item: Pick<Item, 'category' | 'tier'>;
+  item: Pick<Item, 'category' | 'tier'> & { iconUrl?: string | null };
   size?: number;
   /** Glowing frame (gold for tier-3 items, category colour otherwise). */
   glow?: boolean;
@@ -22,6 +24,8 @@ interface ItemIconProps {
 export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconProps) {
   const visual = ITEM_CATEGORY_VISUALS[item.category];
   const final = item.tier === 3;
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(item.iconUrl) && !failed;
   return (
     <GlowRing size={size} color={final ? glow.gold : visual.color} colorEnd={final ? glow.purple : undefined} glow={withGlow}>
       <LinearGradient
@@ -31,6 +35,16 @@ export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconPro
         style={styles.iconFill}
       >
         <Ionicons name={visual.icon} size={size * 0.44} color={visual.color} />
+        {showImage ? (
+          <Image
+            source={{ uri: item.iconUrl! }}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            transition={160}
+            cachePolicy="memory-disk"
+            onError={() => setFailed(true)}
+          />
+        ) : null}
       </LinearGradient>
     </GlowRing>
   );

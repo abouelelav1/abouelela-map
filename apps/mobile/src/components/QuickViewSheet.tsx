@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { BattleSpell, Emblem, Item } from '@abouelela/shared';
 import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -37,6 +38,19 @@ export function QuickViewSheet({ target, onClose }: QuickViewSheetProps) {
           {target?.type === 'emblem' ? <EmblemBody emblem={target.emblem} /> : null}
           {target?.type === 'spell' ? <SpellBody spell={target.spell} /> : null}
         </ScrollView>
+        {target?.type === 'item' ? (
+          <Pressable
+            onPress={() => {
+              const id = target.item.id;
+              onClose();
+              router.push({ pathname: '/items/[id]', params: { id } });
+            }}
+            accessibilityRole="link"
+            style={styles.guideButton}
+          >
+            <Text style={styles.guideText}>{t('quickView.openGuide')}</Text>
+          </Pressable>
+        ) : null}
         <Pressable onPress={onClose} accessibilityRole="button" style={styles.closeButton}>
           <Text style={styles.closeText}>{t('common.close')}</Text>
         </Pressable>
@@ -214,6 +228,8 @@ const styles = StyleSheet.create({
   talent: { gap: 2 },
   talentName: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   talentTier: { color: colors.textMuted, fontWeight: fontWeight.regular },
+  guideButton: { alignItems: 'center', paddingVertical: spacing.md, marginHorizontal: spacing.lg, marginBottom: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: colors.glowBorder },
+  guideText: { color: colors.primaryHover, fontSize: fontSize.md, fontWeight: fontWeight.bold },
   closeButton: {
     backgroundColor: colors.primary,
     borderRadius: radius.md,

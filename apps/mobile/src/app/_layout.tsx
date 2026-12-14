@@ -89,6 +89,8 @@ export default function RootLayout() {
               <Stack.Screen name="counters" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="counters/[heroId]" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
+              <Stack.Screen name="items" options={{ animation: 'slide_from_right' }} />
+              <Stack.Screen name="items/[id]" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="cosmetics" options={{ animation: 'slide_from_bottom' }} />
             </Stack>
           </GameDataProvider>

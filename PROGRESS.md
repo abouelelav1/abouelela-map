@@ -91,3 +91,10 @@
 - `/compare?a=&b=`: VS slots with pickers and swap, verdict card, mirrored stat bars, edges, head-to-head reasons with source badges, shared roles/lanes; same-hero / empty / loading / error states. Hero Details Counters tab now uses the same expandable cards + "Compare" button. Compete tab links are live.
 - `HeroArtwork` gains `monogram={false}` for banners under big titles (Counters header, Hero Details, Home Meta hero).
 - Checked in AR (RTL): picker, Layla counters, Saber vs Layla.
+
+## Task 10 — Items & Equipment Guide (2026-12-14)
+- `domain/items/guide.ts`: guide tabs (Attack · Magic · Defense · Movement · Jungle/Roam), tier filter, sorting (final items first / cheapest / most expensive), Arabic + English search across tabs, recipe cost (components + combine gold, never negative) and a cycle-safe upgrade tree. 6 new unit tests incl. seed component integrity (40 total).
+- `/items` (ref 04): gradient category tabs, tier + sort chips, count, 2-column glowing item grid (circle icon with overlapping gold price pill, name + passive summary), skeleton/empty/error.
+- `/items/[id]`: highlight header (96px glowing icon + price pill, category/tier tags), attributes, passive, upgrade path tree (components with quantities and their own components, combine cost, "builds into"), when to buy / when NOT to buy, alternatives, source/patch badge.
+- `ItemIcon` now shows a licensed `iconUrl` through expo-image (cached, cross-fade) and falls back to the category glyph on error. Item quick view gains "Open full item guide". Explore → Items is live.
+- Checked in AR (RTL): grid and Blade of Despair details.
