@@ -1,0 +1,116 @@
+/**
+ * ABOUELELA MAP — Gaming Premium design tokens (dark mode default).
+ * Every color used in the app must come from here; never hard-code hex values in screens.
+ */
+import type { HeroRole } from '@abouelela/shared';
+
+export const colors = {
+  background: '#09090F', // Obsidian Black
+  surface: '#141222', // Deep Dark Violet (cards / elevated)
+  surfaceAlt: '#1C1930', // pressed / nested surface
+  border: '#2A2444',
+  primary: '#7C3AED', // Electric Purple
+  primaryHover: '#9333EA',
+  primaryMuted: 'rgba(124, 58, 237, 0.16)',
+  gold: '#F59E0B', // Championship Gold
+  goldHighlight: '#FBBF24',
+  goldMuted: 'rgba(245, 158, 11, 0.14)',
+  text: '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textMuted: '#64748B',
+  success: '#10B981',
+  danger: '#EF4444',
+  warning: '#F59E0B',
+  successMuted: 'rgba(16, 185, 129, 0.14)',
+  dangerMuted: 'rgba(239, 68, 68, 0.14)',
+  overlay: 'rgba(9, 9, 15, 0.82)',
+  skeleton: '#1F1B33',
+  skeletonHighlight: '#2A2444',
+  transparent: 'transparent',
+} as const;
+
+/** Accent per hero role — used by RoleBadge, cards and filters. */
+export const roleColors: Record<HeroRole, string> = {
+  tank: '#38BDF8',
+  fighter: '#F97316',
+  assassin: '#EF4444',
+  mage: '#A855F7',
+  marksman: '#FBBF24',
+  support: '#10B981',
+};
+
+export const spacing = {
+  xxs: 2,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  xxxl: 32,
+} as const;
+
+export const radius = {
+  sm: 6,
+  md: 10,
+  lg: 14,
+  xl: 20,
+  pill: 999,
+} as const;
+
+export const fontSize = {
+  xs: 11,
+  sm: 13,
+  md: 15,
+  lg: 17,
+  xl: 20,
+  xxl: 24,
+  display: 30,
+} as const;
+
+export const fontWeight = {
+  regular: '400',
+  medium: '500',
+  semibold: '600',
+  bold: '700',
+  black: '900',
+} as const;
+
+export const shadow = {
+  card: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  glow: {
+    shadowColor: colors.primary,
+    shadowOpacity: 0.45,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 8,
+  },
+} as const;
+
+export const theme = { colors, roleColors, spacing, radius, fontSize, fontWeight, shadow } as const;
+export type Theme = typeof theme;
+
+/** Navigation theme consumed by Expo Router / React Navigation. */
+export const navigationTheme = {
+  dark: true,
+  colors: {
+    primary: colors.primary,
+    background: colors.background,
+    card: colors.surface,
+    text: colors.text,
+    border: colors.border,
+    notification: colors.gold,
+  },
+  fonts: {
+    regular: { fontFamily: 'System', fontWeight: '400' },
+    medium: { fontFamily: 'System', fontWeight: '500' },
+    bold: { fontFamily: 'System', fontWeight: '700' },
+    heavy: { fontFamily: 'System', fontWeight: '900' },
+  },
+} as const;

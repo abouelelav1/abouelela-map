@@ -1,0 +1,49 @@
+/**
+ * Domain constants shared by the mobile app, the admin dashboard and the seed tooling.
+ * Values are stable identifiers stored in the database — never translate them.
+ * Display labels live in the i18n resources of each app.
+ */
+
+export const APP_NAME = 'ABOUELELA MAP' as const;
+
+/** Legal notice shown wherever game data is presented. */
+export const DISCLAIMER_EN =
+  'ABOUELELA MAP is an independent fan-made companion and is not affiliated with or endorsed by Moonton.' as const;
+export const DISCLAIMER_AR =
+  'ABOUELELA MAP منصة مستقلة من صنع المجتمع وغير تابعة أو معتمدة من Moonton.' as const;
+
+export const LOCALES = ['ar', 'en'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'ar';
+export const RTL_LOCALES: readonly Locale[] = ['ar'];
+
+export const HERO_ROLES = ['tank', 'fighter', 'assassin', 'mage', 'marksman', 'support'] as const;
+export type HeroRole = (typeof HERO_ROLES)[number];
+
+export const LANES = ['exp', 'gold', 'mid', 'jungle', 'roam'] as const;
+export type Lane = (typeof LANES)[number];
+
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+export const ITEM_CATEGORIES = ['attack', 'magic', 'defense', 'movement', 'jungle', 'roam'] as const;
+export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
+
+export const SKILL_SLOTS = ['passive', 's1', 's2', 's3', 'ultimate'] as const;
+export type SkillSlot = (typeof SKILL_SLOTS)[number];
+
+/** Where a piece of game knowledge came from. Always shown to users. */
+export const DATA_SOURCES = ['editorial', 'community'] as const;
+export type DataSource = (typeof DATA_SOURCES)[number];
+
+export const GAME_PHASES = ['early', 'mid', 'late'] as const;
+export type GamePhase = (typeof GAME_PHASES)[number];
+
+export const ADMIN_ROLES = ['super_admin', 'content_editor'] as const;
+export type AdminRole = (typeof ADMIN_ROLES)[number];
+
+export const DRAFT_SIDES = ['ally', 'enemy'] as const;
+export type DraftSide = (typeof DRAFT_SIDES)[number];
+
+export const DRAFT_ACTIONS = ['pick', 'ban'] as const;
+export type DraftAction = (typeof DRAFT_ACTIONS)[number];

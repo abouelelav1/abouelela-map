@@ -1,0 +1,28 @@
+node_modules/
+.expo/
+dist/
+web-build/
+build/
+.next/
+out/
+*.log
+npm-debug.*
+*.tsbuildinfo
+.DS_Store
+# env
+.env
+.env.*
+!.env.example
+# native
+android/
+ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+# supabase local
+supabase/.branches
+supabase/.temp
+# local tooling
+overnight.log

@@ -1,0 +1,21 @@
+# Supabase CLI project configuration (local development).
+project_id = "abouelela-map"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "abouelelamap://"
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false

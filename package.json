@@ -1,0 +1,17 @@
+{
+  "name": "abouelela-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ABOUELELA MAP — independent MLBB companion platform (not affiliated with Moonton).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm --workspace @abouelela/mobile run start",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
