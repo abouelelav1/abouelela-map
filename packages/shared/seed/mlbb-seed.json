@@ -1,0 +1,5063 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "dataVersion": 1,
+    "gameVersionId": "1.9.62",
+    "generatedAt": "2026-12-14T00:00:00Z",
+    "disclaimer": {
+      "en": "Editorial baseline dataset written by the ABOUELELA MAP team. Values are approximate guidance, not official Moonton data, and may change with balance patches.",
+      "ar": "بيانات تحريرية أساسية من فريق ABOUELELA MAP. القيم إرشادية تقريبية وليست بيانات رسمية من Moonton وممكن تتغير مع الباتشات."
+    }
+  },
+  "gameVersions": [
+    {
+      "id": "1.9.62",
+      "name": {
+        "en": "Patch 1.9.62 (editorial baseline)",
+        "ar": "باتش 1.9.62 (أساس تحريري)"
+      },
+      "releasedAt": "2026-11-20",
+      "isCurrent": true,
+      "notes": {
+        "en": "Baseline used for the first offline dataset of ABOUELELA MAP v1.0.",
+        "ar": "الأساس المستخدم في أول بيانات أوفلاين لـ ABOUELELA MAP v1.0."
+      }
+    }
+  ],
+  "heroes": [
+    {
+      "id": "tigreal",
+      "name": {
+        "en": "Tigreal",
+        "ar": "تيجريال"
+      },
+      "title": {
+        "en": "Warrior of Dawn",
+        "ar": "محارب الفجر"
+      },
+      "roles": [
+        "tank"
+      ],
+      "lanes": [
+        "roam"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Initiator",
+          "ar": "بادئ الفايت"
+        },
+        {
+          "en": "Crowd Control",
+          "ar": "تحكم بالحشود"
+        }
+      ],
+      "overview": {
+        "en": "A sturdy frontliner whose ultimate pulls the entire enemy team together — the classic team-fight starter.",
+        "ar": "تانك متين الألتميت بتاعه بيسحب فريق الخصم كله في نقطة واحدة — بادئ الفايتات الكلاسيكي."
+      },
+      "ratings": {
+        "durability": 90,
+        "offense": 30,
+        "control": 90,
+        "mobility": 45,
+        "support": 70
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Stay with your Gold Lane or jungler, block skillshots and secure vision around the first Turtle.",
+          "ar": "خليك مع الـ Gold Lane أو الجانجلر، اصد المهارات وأمّن الرؤية حوالين أول Turtle."
+        },
+        "mid": {
+          "en": "Look for flank angles from bushes; wait for your damage dealers to be in range before you engage.",
+          "ar": "دوّر على زوايا من الأحراش؛ استنى الضرر بتاع فريقك يبقى في المدى قبل ما تبدأ."
+        },
+        "late": {
+          "en": "One perfect Implosion wins the Lord fight — never engage into a fight 4v5.",
+          "ar": "Implosion واحد مظبوط بيكسب فايت الـ Lord — متبدأش فايت وانتو 4 ضد 5."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Sacred Hammer dash, recast to knock up, then Implosion and Attack Wave to slow.",
+            "ar": "Sacred Hammer وإعادة الضغط للرفع، بعدها Implosion وبعدها Attack Wave للتبطيء."
+          }
+        },
+        {
+          "sequence": [
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Flicker + Implosion from fog to catch the whole enemy back line.",
+            "ar": "Flicker + Implosion من الضباب علشان تمسك الصف الخلفي كله."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "tank-emblem",
+        "support-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "vengeance"
+      ],
+      "tier": "A",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "franco",
+      "name": {
+        "en": "Franco",
+        "ar": "فرانكو"
+      },
+      "title": {
+        "en": "Frozen Warrior",
+        "ar": "محارب الجليد"
+      },
+      "roles": [
+        "tank"
+      ],
+      "lanes": [
+        "roam"
+      ],
+      "difficulty": "medium",
+      "specialties": [
+        {
+          "en": "Guard",
+          "ar": "حماية"
+        },
+        {
+          "en": "Crowd Control",
+          "ar": "تحكم بالحشود"
+        }
+      ],
+      "overview": {
+        "en": "A hook tank who drags one enemy out of position and suppresses them. Brutal in coordinated pick-offs.",
+        "ar": "تانك بالخطاف بيسحب خصم واحد من مكانه ويعمل عليه Suppress. مدمّر في الاصطياد المنظم."
+      },
+      "ratings": {
+        "durability": 85,
+        "offense": 40,
+        "control": 85,
+        "mobility": 35,
+        "support": 60
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Hide in bushes near the river and threaten hooks on the enemy roamer and marksman.",
+          "ar": "استخبى في الأحراش جنب النهر وهدّد بالخطاف على الرومر والماركسمان بتوع الخصم."
+        },
+        "mid": {
+          "en": "Hook only targets your team can follow up on; a hook without damage wastes your cooldown.",
+          "ar": "اسحب بس الأهداف اللي فريقك يقدر يكمل عليها؛ الخطاف من غير ضرر بيضيّع الـ Cooldown."
+        },
+        "late": {
+          "en": "Guard your carry — threaten hooks on any diver that jumps on them.",
+          "ar": "احمي الكاري — هدّد بالخطاف أي حد يغطس عليه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Iron Hook, Bloody Hunt to suppress, then Fury Shock while the target is locked.",
+            "ar": "Iron Hook، بعدها Bloody Hunt للـ Suppress، وبعدها Fury Shock والهدف متثبت."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "tank-emblem",
+        "support-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "petrify"
+      ],
+      "tier": "B",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "chou",
+      "name": {
+        "en": "Chou",
+        "ar": "تشو"
+      },
+      "title": {
+        "en": "Kung Fu Boy",
+        "ar": "فتى الكونغ فو"
+      },
+      "roles": [
+        "fighter"
+      ],
+      "lanes": [
+        "exp",
+        "roam"
+      ],
+      "difficulty": "medium",
+      "specialties": [
+        {
+          "en": "Charge",
+          "ar": "اقتحام"
+        },
+        {
+          "en": "Crowd Control",
+          "ar": "تحكم بالحشود"
+        }
+      ],
+      "overview": {
+        "en": "A mobile fighter who can kick a priority target into his own team. Rewards precise timing.",
+        "ar": "فايتر سريع يقدر يركل الهدف المهم لحد فريقه. بيكافئ التوقيت الدقيق."
+      },
+      "ratings": {
+        "durability": 65,
+        "offense": 70,
+        "control": 80,
+        "mobility": 90,
+        "support": 30
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Trade with the third stage of Jeet Kune Do and keep Shunpo for the enemy's crowd control.",
+          "ar": "اضرب بالمرحلة التالتة من Jeet Kune Do وخلي Shunpo للـ CC بتاع الخصم."
+        },
+        "mid": {
+          "en": "Rotate to Turtle fights and look to kick the enemy mage or marksman into your team.",
+          "ar": "روح فايتات الـ Turtle ودوّر تركل ميدج أو ماركسمان الخصم لعند فريقك."
+        },
+        "late": {
+          "en": "Wait for the enemy to use their big crowd control before you commit The Way of Dragon.",
+          "ar": "استنى الخصم يستخدم الـ CC الكبير بتاعه قبل ما تستخدم The Way of Dragon."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Jeet Kune Do to close distance, kick the target into your team with The Way of Dragon, Shunpo to stay safe.",
+            "ar": "Jeet Kune Do علشان تقرب، اركل الهدف لفريقك بـ The Way of Dragon، و Shunpo علشان تفضل آمن."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "fighter-emblem",
+        "tank-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "vengeance",
+        "execute"
+      ],
+      "tier": "A",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "balmond",
+      "name": {
+        "en": "Balmond",
+        "ar": "بالموند"
+      },
+      "title": {
+        "en": "Bloody Beast",
+        "ar": "الوحش الدموي"
+      },
+      "roles": [
+        "fighter"
+      ],
+      "lanes": [
+        "jungle",
+        "exp"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Charge",
+          "ar": "اقتحام"
+        },
+        {
+          "en": "Damage",
+          "ar": "ضرر"
+        }
+      ],
+      "overview": {
+        "en": "A beginner-friendly brawler with huge sustain and a true-damage finisher.",
+        "ar": "فايتر سهل للمبتدئين بعلاج قوي وألتميت ضرر True للتشطيب."
+      },
+      "ratings": {
+        "durability": 80,
+        "offense": 70,
+        "control": 35,
+        "mobility": 50,
+        "support": 20
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Clear camps fast with Cyclone Sweep and gank lanes that have no escape skills.",
+          "ar": "كلّر الوحوش بسرعة بـ Cyclone Sweep واعمل جانك على اللاينات اللي ملهاش مهارات هروب."
+        },
+        "mid": {
+          "en": "Push towers and dive low-HP targets — your passive heals you after every kill.",
+          "ar": "ادفع التاورات واغطس على الأهداف الواطية — الـ Passive بيعالجك بعد كل Kill."
+        },
+        "late": {
+          "en": "Save Lethal Counter to finish, not to start fights.",
+          "ar": "خلّي Lethal Counter للتشطيب مش للبداية."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Soul Lock to charge in, Cyclone Sweep while chasing, Lethal Counter to finish.",
+            "ar": "Soul Lock علشان تدخل، Cyclone Sweep وانت بتطارد، و Lethal Counter للتشطيب."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "fighter-emblem"
+      ],
+      "recommendedSpellIds": [
+        "retribution",
+        "execute"
+      ],
+      "tier": "B",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "saber",
+      "name": {
+        "en": "Saber",
+        "ar": "سيبر"
+      },
+      "title": {
+        "en": "Spacetime Swordmaster",
+        "ar": "سيد السيف"
+      },
+      "roles": [
+        "assassin"
+      ],
+      "lanes": [
+        "jungle",
+        "roam"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Chase",
+          "ar": "مطاردة"
+        },
+        {
+          "en": "Burst",
+          "ar": "ضرر لحظي"
+        }
+      ],
+      "overview": {
+        "en": "A lock-down assassin: his ultimate suppresses and bursts a single marksman or mage before they can react.",
+        "ar": "أساسن تثبيت: الألتميت بتاعه بيعمل Suppress وبيقتل ماركسمان أو ميدج قبل ما يلحق يتصرف."
+      },
+      "ratings": {
+        "durability": 35,
+        "offense": 85,
+        "control": 70,
+        "mobility": 75,
+        "support": 10
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Farm quickly and gank mid or gold once you have your ultimate at level 4.",
+          "ar": "فارم بسرعة واعمل جانك على الميد أو الجولد أول ما الألتميت يفتح في مستوى 4."
+        },
+        "mid": {
+          "en": "Flank from fog and delete the enemy marksman before the team fight starts.",
+          "ar": "اطلع من الضباب واقتل ماركسمان الخصم قبل ما الفايت يبدأ."
+        },
+        "late": {
+          "en": "Wait for the enemy's protective crowd control before diving — you are fragile.",
+          "ar": "استنى الـ CC الحمائي بتاع الخصم يخلص قبل ما تغطس — انت ضعيف."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Charge in, Triple Sweep to suppress the carry, Orbiting Swords for the finish.",
+            "ar": "Charge علشان تدخل، Triple Sweep للـ Suppress على الكاري، و Orbiting Swords للتشطيب."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "assassin-emblem"
+      ],
+      "recommendedSpellIds": [
+        "retribution",
+        "execute"
+      ],
+      "tier": "S",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "ling",
+      "name": {
+        "en": "Ling",
+        "ar": "لينج"
+      },
+      "title": {
+        "en": "Cloud Walker",
+        "ar": "ماشي السحاب"
+      },
+      "roles": [
+        "assassin"
+      ],
+      "lanes": [
+        "jungle"
+      ],
+      "difficulty": "hard",
+      "specialties": [
+        {
+          "en": "Chase",
+          "ar": "مطاردة"
+        },
+        {
+          "en": "Burst",
+          "ar": "ضرر لحظي"
+        }
+      ],
+      "overview": {
+        "en": "A wall-hopping crit assassin with outstanding mobility. Very hard to catch, very hard to master.",
+        "ar": "أساسن Crit بينط على الحيطان بحركة خرافية. صعب تمسكه وصعب تتقنه."
+      },
+      "ratings": {
+        "durability": 30,
+        "offense": 90,
+        "control": 30,
+        "mobility": 100,
+        "support": 10
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Farm safely; Ling is weak before his crit item. Use walls to escape early ganks.",
+          "ar": "فارم بأمان؛ لينج ضعيف قبل أيتم الـ Crit. استخدم الحيطان للهروب من الجانك الأول."
+        },
+        "mid": {
+          "en": "Hunt isolated backliners from the walls and steal the Turtle with Retribution.",
+          "ar": "اصطاد الصف الخلفي المعزول من فوق الحيطان واسرق الـ Turtle بالـ Retribution."
+        },
+        "late": {
+          "en": "Enter fights after the enemy crowd control is used; Tempest of Blades makes you immune to it.",
+          "ar": "ادخل الفايت بعد ما الـ CC بتاع الخصم يتصرف؛ Tempest of Blades بيديك مناعة منه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Finch Poise onto a wall, Defiant Sword onto the target, Tempest of Blades to finish while immune.",
+            "ar": "Finch Poise على الحيطة، Defiant Sword على الهدف، و Tempest of Blades للتشطيب وانت محصّن."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "assassin-emblem"
+      ],
+      "recommendedSpellIds": [
+        "retribution"
+      ],
+      "tier": "A",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "eudora",
+      "name": {
+        "en": "Eudora",
+        "ar": "يودورا"
+      },
+      "title": {
+        "en": "Lightning Sorceress",
+        "ar": "ساحرة البرق"
+      },
+      "roles": [
+        "mage"
+      ],
+      "lanes": [
+        "mid"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Burst",
+          "ar": "ضرر لحظي"
+        },
+        {
+          "en": "Crowd Control",
+          "ar": "تحكم بالحشود"
+        }
+      ],
+      "overview": {
+        "en": "A point-and-click burst mage: stun, then delete any squishy target with Thunder's Wrath.",
+        "ar": "ميدج Burst سهل: Stun وبعدها امسح أي هدف ضعيف بـ Thunder's Wrath."
+      },
+      "ratings": {
+        "durability": 25,
+        "offense": 90,
+        "control": 65,
+        "mobility": 20,
+        "support": 20
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Clear waves with Forked Lightning and rotate to help your jungler at the first Turtle.",
+          "ar": "كلّر الويف بـ Forked Lightning وروح ساعد الجانجلر في أول Turtle."
+        },
+        "mid": {
+          "en": "Hide in bushes and one-shot assassins who dive your marksman.",
+          "ar": "استخبى في الأحراش واقتل الأساسن اللي بيغطس على الماركسمان بضربة واحدة."
+        },
+        "late": {
+          "en": "Never show yourself first in late fights — one stun on you loses the fight.",
+          "ar": "متظهرش الأول في فايتات آخر الماتش — Stun واحد عليك بيخسّركم الفايت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Ball Lightning to stun, Forked Lightning, Thunder's Wrath while the target is marked.",
+            "ar": "Ball Lightning للـ Stun، بعدها Forked Lightning، و Thunder's Wrath والهدف معلّم."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "mage-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "flameshot"
+      ],
+      "tier": "B",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "kagura",
+      "name": {
+        "en": "Kagura",
+        "ar": "كاجورا"
+      },
+      "title": {
+        "en": "Onmyouji Master",
+        "ar": "سيدة الأونميوجي"
+      },
+      "roles": [
+        "mage"
+      ],
+      "lanes": [
+        "mid"
+      ],
+      "difficulty": "hard",
+      "specialties": [
+        {
+          "en": "Poke",
+          "ar": "استنزاف"
+        },
+        {
+          "en": "Burst",
+          "ar": "ضرر لحظي"
+        }
+      ],
+      "overview": {
+        "en": "A high-skill umbrella mage with mobility, poke and a game-changing displacement ultimate.",
+        "ar": "ميدج بالشمسية محتاج مهارة عالية، فيها حركة واستنزاف وألتميت بيغيّر الفايت."
+      },
+      "ratings": {
+        "durability": 35,
+        "offense": 85,
+        "control": 70,
+        "mobility": 75,
+        "support": 20
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Poke with Seimei Umbrella Open and hold Rasho Umbrella Flee to escape ganks.",
+          "ar": "استنزف بـ Seimei Umbrella Open وخلّي Rasho Umbrella Flee للهروب من الجانك."
+        },
+        "mid": {
+          "en": "Control the river: umbrella placement creates vision and threat around objectives.",
+          "ar": "سيطر على النهر: مكان الشمسية بيدّي رؤية وتهديد حوالين الأهداف."
+        },
+        "late": {
+          "en": "Use Yin Yang Overturn to peel divers off your marksman or to pull enemies into your team.",
+          "ar": "استخدم Yin Yang Overturn علشان تبعد الغطّاسين عن الماركسمان أو تسحب الأعداء لفريقك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Throw the umbrella, blink to it with Rasho, then Yin Yang Overturn on the target.",
+            "ar": "ارمي الشمسية، انتقل ليها بـ Rasho، وبعدها Yin Yang Overturn على الهدف."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "mage-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker"
+      ],
+      "tier": "A",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "layla",
+      "name": {
+        "en": "Layla",
+        "ar": "ليلى"
+      },
+      "title": {
+        "en": "Malefic Gunner",
+        "ar": "المدفعية الشريرة"
+      },
+      "roles": [
+        "marksman"
+      ],
+      "lanes": [
+        "gold"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Damage",
+          "ar": "ضرر"
+        },
+        {
+          "en": "Poke",
+          "ar": "استنزاف"
+        }
+      ],
+      "overview": {
+        "en": "A long-range marksman with very high late-game damage and no escape skills. Positioning is everything.",
+        "ar": "ماركسمان مدى بعيد ضرره عالي جداً في آخر الماتش ومفيهاش مهارات هروب. التمركز هو كل حاجة."
+      },
+      "ratings": {
+        "durability": 20,
+        "offense": 95,
+        "control": 20,
+        "mobility": 10,
+        "support": 10
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Farm safely under your turret and poke with Malefic Bomb; avoid trades in the river.",
+          "ar": "فارمي بأمان تحت التاور واستنزفي بـ Malefic Bomb؛ تجنّبي الاشتباك في النهر."
+        },
+        "mid": {
+          "en": "Group with your tank and hit whatever is in front of you — your range is your defense.",
+          "ar": "اتجمعي مع التانك واضربي اللي قدامك — المدى هو دفاعك."
+        },
+        "late": {
+          "en": "Stay at max range behind your frontline and buy Immortality for team fights.",
+          "ar": "خليكي على أقصى مدى ورا الصف الأمامي واشتري Immortality للفايتات."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Void Projectile to slow, Malefic Bomb, then Destruction Rush to finish from range.",
+            "ar": "Void Projectile للتبطيء، Malefic Bomb، وبعدها Destruction Rush للتشطيب من بعيد."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "marksman-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "aegis"
+      ],
+      "tier": "B",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "miya",
+      "name": {
+        "en": "Miya",
+        "ar": "ميا"
+      },
+      "title": {
+        "en": "Moonlight Archer",
+        "ar": "رامية ضوء القمر"
+      },
+      "roles": [
+        "marksman"
+      ],
+      "lanes": [
+        "gold"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Finisher",
+          "ar": "تشطيب"
+        },
+        {
+          "en": "Damage",
+          "ar": "ضرر"
+        }
+      ],
+      "overview": {
+        "en": "An attack-speed marksman who melts frontliners in long fights and escapes with stealth.",
+        "ar": "ماركسمان سرعة هجوم بتدوّب الصف الأمامي في الفايتات الطويلة وبتهرب بالتخفي."
+      },
+      "ratings": {
+        "durability": 25,
+        "offense": 90,
+        "control": 40,
+        "mobility": 45,
+        "support": 10
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Farm minions with Moon Arrow; root and run with Arrow of Eclipse if the enemy jungler shows.",
+          "ar": "فارمي بـ Moon Arrow؛ ثبّتي واهربي بـ Arrow of Eclipse لو جانجلر الخصم ظهر."
+        },
+        "mid": {
+          "en": "Take towers fast — Miya's attack speed is excellent for split pushing.",
+          "ar": "خدي التاورات بسرعة — سرعة هجوم ميا ممتازة في الـ Split Push."
+        },
+        "late": {
+          "en": "Use Hidden Moonlight to remove slows and reposition, not just to escape.",
+          "ar": "استخدمي Hidden Moonlight علشان تشيلي الـ Slow وتغيّري مكانك، مش للهروب بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Arrow of Eclipse to root, Hidden Moonlight to reposition, Moon Arrow while attacking.",
+            "ar": "Arrow of Eclipse للتثبيت، Hidden Moonlight لتغيير المكان، و Moon Arrow وانتي بتضربي."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "marksman-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "sprint",
+        "inspire"
+      ],
+      "tier": "C",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "rafaela",
+      "name": {
+        "en": "Rafaela",
+        "ar": "رافاييلا"
+      },
+      "title": {
+        "en": "Wings of Holiness",
+        "ar": "أجنحة القداسة"
+      },
+      "roles": [
+        "support"
+      ],
+      "lanes": [
+        "roam"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Regen",
+          "ar": "علاج"
+        },
+        {
+          "en": "Support",
+          "ar": "دعم"
+        }
+      ],
+      "overview": {
+        "en": "A healer who speeds up her team and lands a long stun with her ultimate.",
+        "ar": "سابورت بتعالج وبتسرّع فريقها وبتعمل Stun طويل بالألتميت."
+      },
+      "ratings": {
+        "durability": 30,
+        "offense": 35,
+        "control": 60,
+        "mobility": 55,
+        "support": 95
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Stick with your marksman, heal through lane trades and help secure the first Turtle.",
+          "ar": "خليكي مع الماركسمان، عالجي في الاشتباكات وساعدي تأمين أول Turtle."
+        },
+        "mid": {
+          "en": "Use Holy Healing's speed boost to rotate the team quickly between objectives.",
+          "ar": "استخدمي سرعة Holy Healing علشان تنقلي الفريق بسرعة بين الأهداف."
+        },
+        "late": {
+          "en": "Hold Holy Baptism to stop divers on your carries.",
+          "ar": "خلي Holy Baptism علشان توقفي الغطّاسين على الكاري."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s1",
+            "s2"
+          ],
+          "description": {
+            "en": "Holy Baptism to stun, Light of Retribution to slow, Holy Healing to sustain.",
+            "ar": "Holy Baptism للـ Stun، Light of Retribution للتبطيء، Holy Healing للعلاج."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "support-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "aegis"
+      ],
+      "tier": "B",
+      "isMeta": false,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "estes",
+      "name": {
+        "en": "Estes",
+        "ar": "إستس"
+      },
+      "title": {
+        "en": "The Moon Elf King",
+        "ar": "ملك جن القمر"
+      },
+      "roles": [
+        "support"
+      ],
+      "lanes": [
+        "roam"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Regen",
+          "ar": "علاج"
+        },
+        {
+          "en": "Support",
+          "ar": "دعم"
+        }
+      ],
+      "overview": {
+        "en": "The strongest sustained healer — makes team fights almost unwinnable for poke compositions.",
+        "ar": "أقوى معالج مستمر — بيخلي الفايتات شبه مستحيلة على تشكيلات الاستنزاف."
+      },
+      "ratings": {
+        "durability": 30,
+        "offense": 25,
+        "control": 50,
+        "mobility": 25,
+        "support": 100
+      },
+      "phaseTips": {
+        "early": {
+          "en": "Link to your marksman with Moonlight Immersion and keep them topped up in lane.",
+          "ar": "اربط نفسك بالماركسمان بـ Moonlight Immersion وخليه دايماً فل."
+        },
+        "mid": {
+          "en": "Use Domain of Moon Goddess to block chokepoints and protect objectives.",
+          "ar": "استخدم Domain of Moon Goddess علشان تقفل الممرات وتحمي الأهداف."
+        },
+        "late": {
+          "en": "Blessing of Moon Goddess turns a lost fight around — save it for the decisive clash.",
+          "ar": "Blessing of Moon Goddess بيقلب فايت خسران — خليه للاشتباك الحاسم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Domain to slow divers, Moonlight Immersion on the carry, Blessing for the mass heal.",
+            "ar": "Domain علشان تبطّئ الغطّاسين، Moonlight Immersion على الكاري، و Blessing للعلاج الجماعي."
+          }
+        }
+      ],
+      "recommendedEmblemIds": [
+        "support-emblem"
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "aegis"
+      ],
+      "tier": "A",
+      "isMeta": true,
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "heroSkills": [
+    {
+      "id": "tigreal-passive",
+      "heroId": "tigreal",
+      "slot": "passive",
+      "name": {
+        "en": "Fearless",
+        "ar": "بلا خوف"
+      },
+      "description": {
+        "en": "Tigreal gains a Fearless stack whenever he uses a skill or is hit by a basic attack. At full stacks, he blocks the damage of the next incoming basic attack.",
+        "ar": "تيجريال بياخد Stack من Fearless كل ما يستخدم مهارة أو ياخد هجمة عادية. لما يكمل، بيصد ضرر الهجمة العادية الجاية."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "defense"
+      ]
+    },
+    {
+      "id": "tigreal-s1",
+      "heroId": "tigreal",
+      "slot": "s1",
+      "name": {
+        "en": "Attack Wave",
+        "ar": "موجة الهجوم"
+      },
+      "description": {
+        "en": "Slams the ground in a fan, dealing physical damage and slowing enemies.",
+        "ar": "يخبط الأرض على شكل مروحة ويعمل ضرر Physical ويبطّئ الأعداء."
+      },
+      "cooldownSeconds": 7,
+      "manaCost": 60,
+      "tags": [
+        "damage",
+        "slow"
+      ]
+    },
+    {
+      "id": "tigreal-s2",
+      "heroId": "tigreal",
+      "slot": "s2",
+      "name": {
+        "en": "Sacred Hammer",
+        "ar": "المطرقة المقدسة"
+      },
+      "description": {
+        "en": "Dashes forward pushing enemies along. Recast to knock them airborne.",
+        "ar": "يندفع لقدّام ويزق الأعداء معاه. اضغط تاني علشان يرفعهم في الهوا."
+      },
+      "cooldownSeconds": 12,
+      "manaCost": 70,
+      "tags": [
+        "dash",
+        "knock-up"
+      ]
+    },
+    {
+      "id": "tigreal-ultimate",
+      "heroId": "tigreal",
+      "slot": "ultimate",
+      "name": {
+        "en": "Implosion",
+        "ar": "الانفجار الداخلي"
+      },
+      "description": {
+        "en": "Pulls nearby enemies to Tigreal, then deals physical damage and stuns them.",
+        "ar": "يسحب الأعداء القريبين لتيجريال ويعمل ضرر Physical ويعملهم Stun."
+      },
+      "cooldownSeconds": 40,
+      "manaCost": 100,
+      "tags": [
+        "pull",
+        "stun",
+        "aoe"
+      ]
+    },
+    {
+      "id": "franco-passive",
+      "heroId": "franco",
+      "slot": "passive",
+      "name": {
+        "en": "Wasteland Force",
+        "ar": "قوة الأرض القاحلة"
+      },
+      "description": {
+        "en": "When Franco hasn't taken damage for a while, he regenerates a portion of Max HP per second.",
+        "ar": "لما فرانكو ميخدش ضرر لفترة بيستعيد جزء من الـ Max HP كل ثانية."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "regen"
+      ]
+    },
+    {
+      "id": "franco-s1",
+      "heroId": "franco",
+      "slot": "s1",
+      "name": {
+        "en": "Iron Hook",
+        "ar": "الخطاف الحديدي"
+      },
+      "description": {
+        "en": "Throws a hook that pulls the first enemy hit back to Franco and deals physical damage.",
+        "ar": "يرمي خطاف بيسحب أول عدو يخبطه لعند فرانكو ويعمل ضرر Physical."
+      },
+      "cooldownSeconds": 12,
+      "manaCost": 80,
+      "tags": [
+        "pull",
+        "skillshot"
+      ]
+    },
+    {
+      "id": "franco-s2",
+      "heroId": "franco",
+      "slot": "s2",
+      "name": {
+        "en": "Fury Shock",
+        "ar": "صدمة الغضب"
+      },
+      "description": {
+        "en": "Releases a shockwave that damages and slows nearby enemies.",
+        "ar": "يطلع موجة صدمة بتضر وتبطّئ الأعداء القريبين."
+      },
+      "cooldownSeconds": 8,
+      "manaCost": 60,
+      "tags": [
+        "damage",
+        "slow"
+      ]
+    },
+    {
+      "id": "franco-ultimate",
+      "heroId": "franco",
+      "slot": "ultimate",
+      "name": {
+        "en": "Bloody Hunt",
+        "ar": "الصيد الدموي"
+      },
+      "description": {
+        "en": "Suppresses a target and strikes them repeatedly with physical damage.",
+        "ar": "يعمل Suppress على الهدف ويضربه كذا مرة بضرر Physical."
+      },
+      "cooldownSeconds": 45,
+      "manaCost": 100,
+      "tags": [
+        "suppress",
+        "single-target"
+      ]
+    },
+    {
+      "id": "chou-passive",
+      "heroId": "chou",
+      "slot": "passive",
+      "name": {
+        "en": "Only Fast",
+        "ar": "السرعة فقط"
+      },
+      "description": {
+        "en": "Chou gains Movement Speed after moving for a while; his next basic attack deals extra damage.",
+        "ar": "تشو بياخد سرعة حركة بعد ما يتحرك فترة؛ والهجمة العادية الجاية بتعمل ضرر إضافي."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "mobility"
+      ]
+    },
+    {
+      "id": "chou-s1",
+      "heroId": "chou",
+      "slot": "s1",
+      "name": {
+        "en": "Jeet Kune Do",
+        "ar": "جيت كون دو"
+      },
+      "description": {
+        "en": "A three-stage dash; the third hit knocks enemies airborne.",
+        "ar": "اندفاع على 3 مراحل؛ الضربة التالتة بترفع الأعداء في الهوا."
+      },
+      "cooldownSeconds": 9,
+      "manaCost": 0,
+      "tags": [
+        "dash",
+        "knock-up"
+      ]
+    },
+    {
+      "id": "chou-s2",
+      "heroId": "chou",
+      "slot": "s2",
+      "name": {
+        "en": "Shunpo",
+        "ar": "شونبو"
+      },
+      "description": {
+        "en": "Dashes a short distance, gains a shield and becomes immune to crowd control briefly.",
+        "ar": "يندفع لمسافة قصيرة وياخد درع ومناعة من الـ CC لفترة قصيرة."
+      },
+      "cooldownSeconds": 11,
+      "manaCost": 0,
+      "tags": [
+        "shield",
+        "cc-immune"
+      ]
+    },
+    {
+      "id": "chou-ultimate",
+      "heroId": "chou",
+      "slot": "ultimate",
+      "name": {
+        "en": "The Way of Dragon",
+        "ar": "طريق التنين"
+      },
+      "description": {
+        "en": "Kicks a target back. Recast to dash after them and kick them airborne.",
+        "ar": "يركل الهدف لورا. اضغط تاني علشان يجري وراه ويرفعه في الهوا."
+      },
+      "cooldownSeconds": 35,
+      "manaCost": 0,
+      "tags": [
+        "displace",
+        "knock-up"
+      ]
+    },
+    {
+      "id": "balmond-passive",
+      "heroId": "balmond",
+      "slot": "passive",
+      "name": {
+        "en": "Bloodthirst",
+        "ar": "العطش للدم"
+      },
+      "description": {
+        "en": "Killing enemy heroes or minions restores Balmond's HP.",
+        "ar": "قتل الأبطال أو المينيونز بيرجّع HP لبالموند."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "regen"
+      ]
+    },
+    {
+      "id": "balmond-s1",
+      "heroId": "balmond",
+      "slot": "s1",
+      "name": {
+        "en": "Soul Lock",
+        "ar": "قفل الروح"
+      },
+      "description": {
+        "en": "Charges forward, damaging and slowing enemies at the destination.",
+        "ar": "يندفع لقدّام ويضر ويبطّئ الأعداء عند النهاية."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 60,
+      "tags": [
+        "dash",
+        "slow"
+      ]
+    },
+    {
+      "id": "balmond-s2",
+      "heroId": "balmond",
+      "slot": "s2",
+      "name": {
+        "en": "Cyclone Sweep",
+        "ar": "دوامة الكنس"
+      },
+      "description": {
+        "en": "Spins his axe for a few seconds, dealing continuous physical damage around him.",
+        "ar": "بيلف بالفاس كام ثانية ويعمل ضرر Physical مستمر حواليه."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 70,
+      "tags": [
+        "aoe",
+        "damage"
+      ]
+    },
+    {
+      "id": "balmond-ultimate",
+      "heroId": "balmond",
+      "slot": "ultimate",
+      "name": {
+        "en": "Lethal Counter",
+        "ar": "الضربة المميتة"
+      },
+      "description": {
+        "en": "Slams the ground in a line, dealing true damage that increases with the target's lost HP.",
+        "ar": "يخبط الأرض في خط ويعمل ضرر True بيزيد مع الـ HP المفقودة للهدف."
+      },
+      "cooldownSeconds": 40,
+      "manaCost": 100,
+      "tags": [
+        "true-damage",
+        "execute"
+      ]
+    },
+    {
+      "id": "saber-passive",
+      "heroId": "saber",
+      "slot": "passive",
+      "name": {
+        "en": "Enemy Bane",
+        "ar": "لعنة الأعداء"
+      },
+      "description": {
+        "en": "Each skill hit reduces the target's Physical Defense, stacking.",
+        "ar": "كل ضربة مهارة بتقلل الـ Physical Defense بتاعة الهدف وبتتراكم."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "armor-shred"
+      ]
+    },
+    {
+      "id": "saber-s1",
+      "heroId": "saber",
+      "slot": "s1",
+      "name": {
+        "en": "Orbiting Swords",
+        "ar": "السيوف الدوّارة"
+      },
+      "description": {
+        "en": "Summons swords that orbit Saber; launch them to deal damage and boost his next attacks.",
+        "ar": "بيستدعي سيوف بتلف حواليه؛ يرميهم علشان يعمل ضرر ويقوّي ضرباته الجاية."
+      },
+      "cooldownSeconds": 8,
+      "manaCost": 50,
+      "tags": [
+        "damage"
+      ]
+    },
+    {
+      "id": "saber-s2",
+      "heroId": "saber",
+      "slot": "s2",
+      "name": {
+        "en": "Charge",
+        "ar": "الاندفاع"
+      },
+      "description": {
+        "en": "Dashes forward, dealing physical damage to enemies along the path.",
+        "ar": "يندفع لقدّام ويعمل ضرر Physical على الأعداء في الطريق."
+      },
+      "cooldownSeconds": 7,
+      "manaCost": 60,
+      "tags": [
+        "dash"
+      ]
+    },
+    {
+      "id": "saber-ultimate",
+      "heroId": "saber",
+      "slot": "ultimate",
+      "name": {
+        "en": "Triple Sweep",
+        "ar": "الضربة الثلاثية"
+      },
+      "description": {
+        "en": "Locks onto a target, suppressing them while striking three times with heavy physical damage.",
+        "ar": "يثبت على هدف ويعمل عليه Suppress ويضربه 3 مرات بضرر Physical كبير."
+      },
+      "cooldownSeconds": 30,
+      "manaCost": 100,
+      "tags": [
+        "suppress",
+        "burst"
+      ]
+    },
+    {
+      "id": "ling-passive",
+      "heroId": "ling",
+      "slot": "passive",
+      "name": {
+        "en": "Lightness",
+        "ar": "الخفة"
+      },
+      "description": {
+        "en": "While on walls Ling regenerates Lightness energy; his attacks have higher crit chance.",
+        "ar": "وهو على الحيطان لينج بيستعيد طاقة Lightness؛ وضرباته فرصة الـ Crit فيها أعلى."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "mobility",
+        "crit"
+      ]
+    },
+    {
+      "id": "ling-s1",
+      "heroId": "ling",
+      "slot": "s1",
+      "name": {
+        "en": "Finch Poise",
+        "ar": "وقفة العصفور"
+      },
+      "description": {
+        "en": "Leaps onto a nearby wall and can move along walls.",
+        "ar": "ينط على أقرب حيطة ويقدر يتحرك عليها."
+      },
+      "cooldownSeconds": 3,
+      "manaCost": 0,
+      "tags": [
+        "mobility"
+      ]
+    },
+    {
+      "id": "ling-s2",
+      "heroId": "ling",
+      "slot": "s2",
+      "name": {
+        "en": "Defiant Sword",
+        "ar": "السيف المتحدي"
+      },
+      "description": {
+        "en": "Dashes forward with his sword, dealing physical damage to enemies along the path.",
+        "ar": "يندفع بالسيف ويعمل ضرر Physical على الأعداء في الطريق."
+      },
+      "cooldownSeconds": 5,
+      "manaCost": 0,
+      "tags": [
+        "dash",
+        "damage"
+      ]
+    },
+    {
+      "id": "ling-ultimate",
+      "heroId": "ling",
+      "slot": "ultimate",
+      "name": {
+        "en": "Tempest of Blades",
+        "ar": "عاصفة الشفرات"
+      },
+      "description": {
+        "en": "Lands and unleashes a sword storm, becoming immune to crowd control while dealing heavy damage.",
+        "ar": "ينزل ويطلع عاصفة سيوف ويبقى محصّن من الـ CC وهو بيعمل ضرر كبير."
+      },
+      "cooldownSeconds": 30,
+      "manaCost": 0,
+      "tags": [
+        "cc-immune",
+        "aoe"
+      ]
+    },
+    {
+      "id": "eudora-passive",
+      "heroId": "eudora",
+      "slot": "passive",
+      "name": {
+        "en": "Superconductor",
+        "ar": "الموصل الفائق"
+      },
+      "description": {
+        "en": "Skills mark enemies with Superconductor; Thunder's Wrath deals extra damage to marked targets.",
+        "ar": "المهارات بتعلّم الأعداء بـ Superconductor؛ و Thunder's Wrath بيعمل ضرر إضافي على المعلّمين."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "burst"
+      ]
+    },
+    {
+      "id": "eudora-s1",
+      "heroId": "eudora",
+      "slot": "s1",
+      "name": {
+        "en": "Forked Lightning",
+        "ar": "البرق المتشعب"
+      },
+      "description": {
+        "en": "Releases a fan of lightning dealing magic damage.",
+        "ar": "يطلع برق على شكل مروحة بيعمل ضرر Magic."
+      },
+      "cooldownSeconds": 6,
+      "manaCost": 70,
+      "tags": [
+        "aoe",
+        "damage"
+      ]
+    },
+    {
+      "id": "eudora-s2",
+      "heroId": "eudora",
+      "slot": "s2",
+      "name": {
+        "en": "Ball Lightning",
+        "ar": "كرة البرق"
+      },
+      "description": {
+        "en": "Throws a ball of lightning at a target, dealing magic damage and stunning them.",
+        "ar": "يرمي كرة برق على الهدف تعمل ضرر Magic و Stun."
+      },
+      "cooldownSeconds": 9,
+      "manaCost": 80,
+      "tags": [
+        "stun",
+        "single-target"
+      ]
+    },
+    {
+      "id": "eudora-ultimate",
+      "heroId": "eudora",
+      "slot": "ultimate",
+      "name": {
+        "en": "Thunder's Wrath",
+        "ar": "غضب الرعد"
+      },
+      "description": {
+        "en": "Calls down a thunderbolt on a target for massive magic damage.",
+        "ar": "ينزّل صاعقة على الهدف بضرر Magic ضخم."
+      },
+      "cooldownSeconds": 30,
+      "manaCost": 120,
+      "tags": [
+        "burst",
+        "single-target"
+      ]
+    },
+    {
+      "id": "kagura-passive",
+      "heroId": "kagura",
+      "slot": "passive",
+      "name": {
+        "en": "Yin Yang Gathering",
+        "ar": "تجمع الين يانغ"
+      },
+      "description": {
+        "en": "When the umbrella returns to Kagura she gains a magic shield.",
+        "ar": "لما الشمسية ترجع لكاجورا بتاخد درع ماجك."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "shield"
+      ]
+    },
+    {
+      "id": "kagura-s1",
+      "heroId": "kagura",
+      "slot": "s1",
+      "name": {
+        "en": "Seimei Umbrella Open",
+        "ar": "فتح الشمسية"
+      },
+      "description": {
+        "en": "Throws the umbrella to a location, dealing magic damage and slowing enemies on the way.",
+        "ar": "ترمي الشمسية لمكان وتعمل ضرر Magic وتبطّئ الأعداء في الطريق."
+      },
+      "cooldownSeconds": 7,
+      "manaCost": 75,
+      "tags": [
+        "poke",
+        "slow"
+      ]
+    },
+    {
+      "id": "kagura-s2",
+      "heroId": "kagura",
+      "slot": "s2",
+      "name": {
+        "en": "Rasho Umbrella Flee",
+        "ar": "هروب الشمسية"
+      },
+      "description": {
+        "en": "Removes debuffs and blinks Kagura to the umbrella's position (or away if it is with her).",
+        "ar": "تشيل الـ Debuffs وتنتقل لمكان الشمسية (أو لبعيد لو الشمسية معاها)."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 60,
+      "tags": [
+        "blink",
+        "cleanse"
+      ]
+    },
+    {
+      "id": "kagura-ultimate",
+      "heroId": "kagura",
+      "slot": "ultimate",
+      "name": {
+        "en": "Yin Yang Overturn",
+        "ar": "انقلاب الين يانغ"
+      },
+      "description": {
+        "en": "Pulls enemies toward the umbrella, or repels and roots them if the umbrella is with Kagura.",
+        "ar": "بتسحب الأعداء ناحية الشمسية، أو تزقهم وتثبتهم لو الشمسية معاها."
+      },
+      "cooldownSeconds": 32,
+      "manaCost": 100,
+      "tags": [
+        "pull",
+        "displace"
+      ]
+    },
+    {
+      "id": "layla-passive",
+      "heroId": "layla",
+      "slot": "passive",
+      "name": {
+        "en": "Malefic Gun",
+        "ar": "المسدس الشرير"
+      },
+      "description": {
+        "en": "Layla's attack range and damage grow as her skills level up; attacks deal more damage the farther the target.",
+        "ar": "مدى ليلى وضررها بيزيدوا مع تطوير المهارات؛ وضرباتها أقوى كل ما الهدف أبعد."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "range"
+      ]
+    },
+    {
+      "id": "layla-s1",
+      "heroId": "layla",
+      "slot": "s1",
+      "name": {
+        "en": "Malefic Bomb",
+        "ar": "القنبلة الشريرة"
+      },
+      "description": {
+        "en": "Fires an energy bomb in a line, dealing more damage at the far end.",
+        "ar": "تضرب قنبلة طاقة في خط، ضررها أكبر في الآخر."
+      },
+      "cooldownSeconds": 6,
+      "manaCost": 60,
+      "tags": [
+        "poke"
+      ]
+    },
+    {
+      "id": "layla-s2",
+      "heroId": "layla",
+      "slot": "s2",
+      "name": {
+        "en": "Void Projectile",
+        "ar": "قذيفة الفراغ"
+      },
+      "description": {
+        "en": "Fires an energy ball that slows and explodes after a short delay.",
+        "ar": "تضرب كرة طاقة بتبطّئ وتنفجر بعد شوية."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 70,
+      "tags": [
+        "slow",
+        "aoe"
+      ]
+    },
+    {
+      "id": "layla-ultimate",
+      "heroId": "layla",
+      "slot": "ultimate",
+      "name": {
+        "en": "Destruction Rush",
+        "ar": "اندفاع الدمار"
+      },
+      "description": {
+        "en": "Fires a long-range beam that deals heavy physical damage in a line.",
+        "ar": "تضرب شعاع مدى طويل بضرر Physical كبير في خط."
+      },
+      "cooldownSeconds": 40,
+      "manaCost": 100,
+      "tags": [
+        "long-range",
+        "aoe"
+      ]
+    },
+    {
+      "id": "miya-passive",
+      "heroId": "miya",
+      "slot": "passive",
+      "name": {
+        "en": "Moon Blessing",
+        "ar": "بركة القمر"
+      },
+      "description": {
+        "en": "Each basic attack grants stacking Attack Speed.",
+        "ar": "كل هجمة عادية بتديها سرعة هجوم بتتراكم."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "attack-speed"
+      ]
+    },
+    {
+      "id": "miya-s1",
+      "heroId": "miya",
+      "slot": "s1",
+      "name": {
+        "en": "Moon Arrow",
+        "ar": "سهم القمر"
+      },
+      "description": {
+        "en": "Basic attacks split into extra arrows that hit nearby enemies for a few seconds.",
+        "ar": "الهجمات العادية بتتقسم لأسهم إضافية بتضرب الأعداء القريبين لكام ثانية."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 50,
+      "tags": [
+        "aoe"
+      ]
+    },
+    {
+      "id": "miya-s2",
+      "heroId": "miya",
+      "slot": "s2",
+      "name": {
+        "en": "Arrow of Eclipse",
+        "ar": "سهم الكسوف"
+      },
+      "description": {
+        "en": "Fires a volley at an area, damaging, slowing and briefly rooting enemies at the center.",
+        "ar": "تضرب مجموعة أسهم على منطقة تضر وتبطّئ وتثبت الأعداء في النص."
+      },
+      "cooldownSeconds": 10,
+      "manaCost": 70,
+      "tags": [
+        "root",
+        "slow"
+      ]
+    },
+    {
+      "id": "miya-ultimate",
+      "heroId": "miya",
+      "slot": "ultimate",
+      "name": {
+        "en": "Hidden Moonlight",
+        "ar": "ضوء القمر الخفي"
+      },
+      "description": {
+        "en": "Removes slows, becomes invisible and gains Movement Speed for a few seconds.",
+        "ar": "تشيل الـ Slow وتختفي وتاخد سرعة حركة لكام ثانية."
+      },
+      "cooldownSeconds": 40,
+      "manaCost": 100,
+      "tags": [
+        "stealth",
+        "cleanse"
+      ]
+    },
+    {
+      "id": "rafaela-passive",
+      "heroId": "rafaela",
+      "slot": "passive",
+      "name": {
+        "en": "Deliverance",
+        "ar": "الخلاص"
+      },
+      "description": {
+        "en": "When Rafaela dies she leaves a holy light that heals nearby allies.",
+        "ar": "لما رافاييلا تموت بتسيب نور مقدس بيعالج الحلفاء القريبين."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "heal"
+      ]
+    },
+    {
+      "id": "rafaela-s1",
+      "heroId": "rafaela",
+      "slot": "s1",
+      "name": {
+        "en": "Light of Retribution",
+        "ar": "نور القصاص"
+      },
+      "description": {
+        "en": "Strikes nearby enemies with holy light, dealing magic damage and slowing them.",
+        "ar": "تضرب الأعداء القريبين بنور مقدس يعمل ضرر Magic ويبطّئهم."
+      },
+      "cooldownSeconds": 6,
+      "manaCost": 60,
+      "tags": [
+        "damage",
+        "slow"
+      ]
+    },
+    {
+      "id": "rafaela-s2",
+      "heroId": "rafaela",
+      "slot": "s2",
+      "name": {
+        "en": "Holy Healing",
+        "ar": "العلاج المقدس"
+      },
+      "description": {
+        "en": "Heals nearby allies and grants them Movement Speed.",
+        "ar": "تعالج الحلفاء القريبين وتديهم سرعة حركة."
+      },
+      "cooldownSeconds": 12,
+      "manaCost": 80,
+      "tags": [
+        "heal",
+        "speed"
+      ]
+    },
+    {
+      "id": "rafaela-ultimate",
+      "heroId": "rafaela",
+      "slot": "ultimate",
+      "name": {
+        "en": "Holy Baptism",
+        "ar": "المعمودية المقدسة"
+      },
+      "description": {
+        "en": "Fires a holy beam in a line that deals magic damage and stuns enemies.",
+        "ar": "تضرب شعاع مقدس في خط يعمل ضرر Magic و Stun."
+      },
+      "cooldownSeconds": 40,
+      "manaCost": 100,
+      "tags": [
+        "stun",
+        "aoe"
+      ]
+    },
+    {
+      "id": "estes-passive",
+      "heroId": "estes",
+      "slot": "passive",
+      "name": {
+        "en": "Scripture of the Moon Elf",
+        "ar": "كتاب جن القمر"
+      },
+      "description": {
+        "en": "Estes' basic attacks are empowered after casting skills, dealing extra magic damage.",
+        "ar": "الهجمات العادية لإستس بتتقوّى بعد المهارات وتعمل ضرر Magic إضافي."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "damage"
+      ]
+    },
+    {
+      "id": "estes-s1",
+      "heroId": "estes",
+      "slot": "s1",
+      "name": {
+        "en": "Moonlight Immersion",
+        "ar": "الانغماس في ضوء القمر"
+      },
+      "description": {
+        "en": "Links to an ally, continuously healing them; also heals Estes.",
+        "ar": "يربط نفسه بحليف ويعالجه بشكل مستمر؛ وبيعالج إستس كمان."
+      },
+      "cooldownSeconds": 6,
+      "manaCost": 80,
+      "tags": [
+        "heal",
+        "link"
+      ]
+    },
+    {
+      "id": "estes-s2",
+      "heroId": "estes",
+      "slot": "s2",
+      "name": {
+        "en": "Domain of Moon Goddess",
+        "ar": "مملكة إلهة القمر"
+      },
+      "description": {
+        "en": "Creates a zone that damages and slows enemies; those who stay at the edge are rooted.",
+        "ar": "يعمل منطقة بتضر وتبطّئ الأعداء؛ واللي يفضل على الحافة بيتثبت."
+      },
+      "cooldownSeconds": 12,
+      "manaCost": 90,
+      "tags": [
+        "slow",
+        "root",
+        "zone"
+      ]
+    },
+    {
+      "id": "estes-ultimate",
+      "heroId": "estes",
+      "slot": "ultimate",
+      "name": {
+        "en": "Blessing of Moon Goddess",
+        "ar": "بركة إلهة القمر"
+      },
+      "description": {
+        "en": "Greatly empowers Moonlight Immersion, linking and healing multiple allies at once.",
+        "ar": "بيقوّي Moonlight Immersion جداً ويربط ويعالج كذا حليف مرة واحدة."
+      },
+      "cooldownSeconds": 50,
+      "manaCost": 120,
+      "tags": [
+        "heal",
+        "aoe"
+      ]
+    }
+  ],
+  "heroCounters": [
+    {
+      "heroId": "layla",
+      "counterHeroId": "saber",
+      "effectiveness": 90,
+      "reason": {
+        "en": "Layla has no escape; Triple Sweep suppresses and kills her through any positioning mistake.",
+        "ar": "ليلى مفيهاش هروب؛ Triple Sweep بيعمل عليها Suppress ويقتلها مع أي غلطة تمركز."
+      },
+      "keySkillIds": [
+        "saber-ultimate",
+        "saber-s2"
+      ],
+      "recommendedItemIds": [
+        "blade-of-despair",
+        "malefic-roar"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't dive while her tank is next to her — wait until she is isolated.",
+        "ar": "متغطسش والتانك بتاعها جنبها — استنى لحد ما تبقى لوحدها."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "layla",
+      "counterHeroId": "ling",
+      "effectiveness": 85,
+      "reason": {
+        "en": "Ling reaches Layla from the walls faster than she can react, and she has no crowd control to stop him.",
+        "ar": "لينج بيوصل لليلى من الحيطان أسرع ما تلحق تتصرف، ومعندهاش CC توقفه."
+      },
+      "keySkillIds": [
+        "ling-s1",
+        "ling-s2"
+      ],
+      "recommendedItemIds": [
+        "berserkers-fury",
+        "blade-of-despair"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't land in front of her frontline; enter from the side.",
+        "ar": "متنزلش قدّام الصف الأمامي بتاعها؛ ادخل من الجنب."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "layla",
+      "counterHeroId": "chou",
+      "effectiveness": 78,
+      "reason": {
+        "en": "The Way of Dragon kicks Layla out of her backline straight into your team.",
+        "ar": "The Way of Dragon بيركل ليلى من ورا لحد فريقك."
+      },
+      "keySkillIds": [
+        "chou-ultimate",
+        "chou-s1"
+      ],
+      "recommendedItemIds": [
+        "blade-of-despair"
+      ],
+      "mistakesToAvoid": {
+        "en": "Kick her toward your team, never away from it.",
+        "ar": "اركلها ناحية فريقك، مش بعيد عنه."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "miya",
+      "counterHeroId": "saber",
+      "effectiveness": 82,
+      "reason": {
+        "en": "Saber's ultimate goes through Miya's root; she can only escape if she pre-casts Hidden Moonlight.",
+        "ar": "ألتميت سيبر بيعدّي من تثبيت ميا؛ متقدرش تهرب إلا لو استخدمت Hidden Moonlight قبلها."
+      },
+      "keySkillIds": [
+        "saber-ultimate"
+      ],
+      "recommendedItemIds": [
+        "blade-of-despair",
+        "malefic-roar"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't ult her while Hidden Moonlight is ready — bait it first.",
+        "ar": "متعملش عليها ألتميت و Hidden Moonlight جاهز — خليها تستخدمه الأول."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "miya",
+      "counterHeroId": "franco",
+      "effectiveness": 76,
+      "reason": {
+        "en": "Iron Hook pulls Miya from max range; Bloody Hunt holds her while your team bursts her.",
+        "ar": "Iron Hook بيسحب ميا من أقصى مدى؛ و Bloody Hunt بيمسكها لحد ما فريقك يقتلها."
+      },
+      "keySkillIds": [
+        "franco-s1",
+        "franco-ultimate"
+      ],
+      "recommendedItemIds": [
+        "dominance-ice"
+      ],
+      "mistakesToAvoid": {
+        "en": "Hook only when your damage dealers are close enough to follow up.",
+        "ar": "اسحب بس لما الضرر بتاع فريقك يكون قريب كفاية."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "miya",
+      "counterHeroId": "eudora",
+      "effectiveness": 70,
+      "reason": {
+        "en": "Ball Lightning plus Thunder's Wrath one-shots Miya before her attack-speed stacks build up.",
+        "ar": "Ball Lightning مع Thunder's Wrath بيقتلوا ميا قبل ما سرعة هجومها تتراكم."
+      },
+      "keySkillIds": [
+        "eudora-s2",
+        "eudora-ultimate"
+      ],
+      "recommendedItemIds": [
+        "genius-wand",
+        "holy-crystal"
+      ],
+      "mistakesToAvoid": {
+        "en": "Stay hidden; if she sees you first, she will kite you.",
+        "ar": "خليك مستخبي؛ لو شافتك الأول هتعملك Kite."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "eudora",
+      "counterHeroId": "ling",
+      "effectiveness": 80,
+      "reason": {
+        "en": "Ling is too mobile for Ball Lightning and becomes immune to crowd control during his ultimate.",
+        "ar": "لينج سريع جداً على Ball Lightning وبيبقى محصّن من الـ CC في الألتميت."
+      },
+      "keySkillIds": [
+        "ling-s1",
+        "ling-ultimate"
+      ],
+      "recommendedItemIds": [
+        "berserkers-fury"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't approach from the front; wait for her stun to be on cooldown.",
+        "ar": "متقربش من قدّام؛ استنى الـ Stun بتاعها يبقى في Cooldown."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "eudora",
+      "counterHeroId": "chou",
+      "effectiveness": 74,
+      "reason": {
+        "en": "Shunpo's crowd-control immunity dodges Ball Lightning, and Chou can kick Eudora into his team.",
+        "ar": "مناعة Shunpo من الـ CC بتعدّي Ball Lightning، وتشو يقدر يركل يودورا لفريقه."
+      },
+      "keySkillIds": [
+        "chou-s2",
+        "chou-ultimate"
+      ],
+      "recommendedItemIds": [
+        "athenas-shield",
+        "tough-boots"
+      ],
+      "mistakesToAvoid": {
+        "en": "Use Shunpo when she casts Ball Lightning, not before.",
+        "ar": "استخدم Shunpo لما ترمي Ball Lightning، مش قبلها."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "eudora",
+      "counterHeroId": "kagura",
+      "effectiveness": 66,
+      "reason": {
+        "en": "Kagura out-pokes Eudora from range and blinks away from her short-range stun.",
+        "ar": "كاجورا بتستنزف يودورا من بعيد وبتنتقل بعيد عن الـ Stun القصير بتاعها."
+      },
+      "keySkillIds": [
+        "kagura-s1",
+        "kagura-s2"
+      ],
+      "recommendedItemIds": [
+        "genius-wand"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't stand in Eudora's range to finish a poke.",
+        "ar": "متقفش في مدى يودورا علشان تكمّل استنزاف."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "kagura",
+      "counterHeroId": "saber",
+      "effectiveness": 76,
+      "reason": {
+        "en": "Triple Sweep locks Kagura before she can use Rasho Umbrella Flee.",
+        "ar": "Triple Sweep بيثبت كاجورا قبل ما تستخدم Rasho Umbrella Flee."
+      },
+      "keySkillIds": [
+        "saber-ultimate",
+        "saber-s2"
+      ],
+      "recommendedItemIds": [
+        "blade-of-despair"
+      ],
+      "mistakesToAvoid": {
+        "en": "Wait until her umbrella is away from her — she cannot blink to safety.",
+        "ar": "استنى الشمسية تبعد عنها — ساعتها متقدرش تنتقل لمكان آمن."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "kagura",
+      "counterHeroId": "ling",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Ling's wall mobility lets him reach Kagura wherever she blinks.",
+        "ar": "حركة لينج على الحيطان بتخليه يوصل لكاجورا أي مكان تنتقل له."
+      },
+      "keySkillIds": [
+        "ling-s1",
+        "ling-s2",
+        "ling-ultimate"
+      ],
+      "recommendedItemIds": [
+        "berserkers-fury"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't commit while her ultimate can repel you away.",
+        "ar": "متدخلش والألتميت بتاعها جاهز يزقك."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "kagura",
+      "counterHeroId": "franco",
+      "effectiveness": 70,
+      "reason": {
+        "en": "A successful hook pulls Kagura away from her umbrella, cancelling her escape.",
+        "ar": "الخطاف الناجح بيسحب كاجورا بعيد عن الشمسية فبيلغي هروبها."
+      },
+      "keySkillIds": [
+        "franco-s1",
+        "franco-ultimate"
+      ],
+      "recommendedItemIds": [
+        "athenas-shield"
+      ],
+      "mistakesToAvoid": {
+        "en": "Aim hooks when she is moving toward her umbrella.",
+        "ar": "صوّب الخطاف لما تكون رايحة ناحية الشمسية."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "tigreal",
+      "counterHeroId": "kagura",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Kagura repels Tigreal mid-engage with Yin Yang Overturn and cleanses with Rasho.",
+        "ar": "كاجورا بتزق تيجريال وهو بيبدأ بـ Yin Yang Overturn وبتشيل الـ CC بـ Rasho."
+      },
+      "keySkillIds": [
+        "kagura-ultimate",
+        "kagura-s2"
+      ],
+      "recommendedItemIds": [
+        "genius-wand"
+      ],
+      "mistakesToAvoid": {
+        "en": "Keep your ultimate for when he dashes in, not for poke.",
+        "ar": "خلّي الألتميت لما يندفع عليكم، مش للاستنزاف."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "tigreal",
+      "counterHeroId": "estes",
+      "effectiveness": 68,
+      "reason": {
+        "en": "Estes heals his team through Tigreal's crowd control, turning the engage into a losing trade.",
+        "ar": "إستس بيعالج فريقه وسط الـ CC بتاع تيجريال فبيبقى الدخول خسارة."
+      },
+      "keySkillIds": [
+        "estes-ultimate",
+        "estes-s2"
+      ],
+      "recommendedItemIds": [
+        "oracle"
+      ],
+      "mistakesToAvoid": {
+        "en": "Stand behind your frontline; you cannot heal if you are inside Implosion.",
+        "ar": "اقف ورا الصف الأمامي؛ مش هتقدر تعالج لو انت جوا Implosion."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "tigreal",
+      "counterHeroId": "miya",
+      "effectiveness": 62,
+      "reason": {
+        "en": "Miya's root and Hidden Moonlight let her escape a bad Implosion and shred Tigreal with attack speed.",
+        "ar": "تثبيت ميا و Hidden Moonlight بيخلّوها تهرب من Implosion وتدوّب تيجريال بسرعة الهجوم."
+      },
+      "keySkillIds": [
+        "miya-s2",
+        "miya-ultimate"
+      ],
+      "recommendedItemIds": [
+        "malefic-roar"
+      ],
+      "mistakesToAvoid": {
+        "en": "Never stand clumped with your team in bushes.",
+        "ar": "متقفيش متجمعة مع فريقك في الأحراش."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "franco",
+      "counterHeroId": "chou",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Shunpo makes Chou immune to the hook's crowd control, and he punishes the missed hook immediately.",
+        "ar": "Shunpo بيدّي تشو مناعة من CC الخطاف، وبيعاقب الخطاف الضايع على طول."
+      },
+      "keySkillIds": [
+        "chou-s2",
+        "chou-s1"
+      ],
+      "recommendedItemIds": [
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't waste Shunpo before Franco throws the hook.",
+        "ar": "متضيّعش Shunpo قبل ما فرانكو يرمي الخطاف."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "franco",
+      "counterHeroId": "ling",
+      "effectiveness": 70,
+      "reason": {
+        "en": "Ling stays on walls where hooks are hard to land and outruns Franco's slow.",
+        "ar": "لينج بيفضل على الحيطان اللي صعب الخطاف يوصلها وبيسبق تبطيء فرانكو."
+      },
+      "keySkillIds": [
+        "ling-s1"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't stay in a straight line in front of Franco.",
+        "ar": "متقفش في خط مستقيم قدّام فرانكو."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "chou",
+      "counterHeroId": "tigreal",
+      "effectiveness": 70,
+      "reason": {
+        "en": "Implosion catches Chou even after Shunpo ends, and Tigreal's bulk absorbs his kicks.",
+        "ar": "Implosion بيمسك تشو حتى بعد ما Shunpo يخلص، وتيجريال تقيل كفاية يستحمل الركلات."
+      },
+      "keySkillIds": [
+        "tigreal-ultimate",
+        "tigreal-s2"
+      ],
+      "recommendedItemIds": [
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Wait for Shunpo to end before casting Implosion.",
+        "ar": "استنى Shunpo يخلص قبل ما تستخدم Implosion."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "chou",
+      "counterHeroId": "eudora",
+      "effectiveness": 64,
+      "reason": {
+        "en": "Eudora bursts Chou the moment Shunpo is on cooldown.",
+        "ar": "يودورا بتقتل تشو أول ما Shunpo يبقى في Cooldown."
+      },
+      "keySkillIds": [
+        "eudora-s2",
+        "eudora-ultimate"
+      ],
+      "recommendedItemIds": [
+        "holy-crystal"
+      ],
+      "mistakesToAvoid": {
+        "en": "Do not throw Ball Lightning into Shunpo's immunity window.",
+        "ar": "مترميش Ball Lightning وقت مناعة Shunpo."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "balmond",
+      "counterHeroId": "layla",
+      "effectiveness": 76,
+      "reason": {
+        "en": "Layla's range lets her kite Balmond, who has only one dash and no ranged pressure.",
+        "ar": "مدى ليلى بيخليها تعمل Kite على بالموند اللي عنده Dash واحد بس ومفيش ضغط من بعيد."
+      },
+      "keySkillIds": [
+        "layla-s2",
+        "layla-ultimate"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Slow him with Void Projectile before he reaches you.",
+        "ar": "بطّئيه بـ Void Projectile قبل ما يوصلك."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "balmond",
+      "counterHeroId": "miya",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Arrow of Eclipse roots Balmond out of Cyclone Sweep range, and Sea Halberd cuts his healing.",
+        "ar": "Arrow of Eclipse بيثبت بالموند بعيد عن مدى Cyclone Sweep، و Sea Halberd بيقطع العلاج بتاعه."
+      },
+      "keySkillIds": [
+        "miya-s2"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't let him reach low HP minions — his passive heals him.",
+        "ar": "متخليهوش يوصل للمينيونز الواطية — الـ Passive بيعالجه."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "balmond",
+      "counterHeroId": "kagura",
+      "effectiveness": 68,
+      "reason": {
+        "en": "Kagura kites Balmond endlessly and repels him away from her carries.",
+        "ar": "كاجورا بتعمل Kite على بالموند على طول وبتزقه بعيد عن الكاري."
+      },
+      "keySkillIds": [
+        "kagura-s1",
+        "kagura-ultimate"
+      ],
+      "recommendedItemIds": [
+        "genius-wand"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't blink into him with Rasho.",
+        "ar": "متنتقليش عليه بـ Rasho."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "saber",
+      "counterHeroId": "tigreal",
+      "effectiveness": 74,
+      "reason": {
+        "en": "Tigreal peels for his carry: Implosion stops Saber the moment he lands his ultimate.",
+        "ar": "تيجريال بيحمي الكاري: Implosion بيوقف سيبر أول ما يستخدم الألتميت."
+      },
+      "keySkillIds": [
+        "tigreal-ultimate",
+        "tigreal-s2"
+      ],
+      "recommendedItemIds": [
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Stay close to your carry instead of roaming alone late game.",
+        "ar": "خليك جنب الكاري بدل ما تتمشى لوحدك في آخر الماتش."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "saber",
+      "counterHeroId": "chou",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Chou out-trades Saber early and kicks him away from the backline.",
+        "ar": "تشو بيكسب سيبر في الاشتباك بدري وبيركله بعيد عن الصف الخلفي."
+      },
+      "keySkillIds": [
+        "chou-ultimate",
+        "chou-s2"
+      ],
+      "recommendedItemIds": [
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Use Shunpo after his ultimate ends, not during it.",
+        "ar": "استخدم Shunpo بعد ما الألتميت بتاعه يخلص، مش أثناءه."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "saber",
+      "counterHeroId": "rafaela",
+      "effectiveness": 66,
+      "reason": {
+        "en": "Holy Baptism stuns Saber as he dives, and Holy Healing undoes his burst.",
+        "ar": "Holy Baptism بيعمل Stun على سيبر وهو بيغطس، و Holy Healing بيلغي الضرر بتاعه."
+      },
+      "keySkillIds": [
+        "rafaela-ultimate",
+        "rafaela-s2"
+      ],
+      "recommendedItemIds": [
+        "athenas-shield"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't waste Holy Baptism on the frontline.",
+        "ar": "متضيّعيش Holy Baptism على الصف الأمامي."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "ling",
+      "counterHeroId": "saber",
+      "effectiveness": 78,
+      "reason": {
+        "en": "Triple Sweep catches Ling as soon as he leaves the walls.",
+        "ar": "Triple Sweep بيمسك لينج أول ما ينزل من الحيطة."
+      },
+      "keySkillIds": [
+        "saber-ultimate"
+      ],
+      "recommendedItemIds": [
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't ult him while he is on a wall — wait for him to land.",
+        "ar": "متعملش عليه ألتميت وهو على الحيطة — استنى لما ينزل."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "ling",
+      "counterHeroId": "franco",
+      "effectiveness": 72,
+      "reason": {
+        "en": "Franco's hook plus suppression is lethal on a squishy Ling who lands near your team.",
+        "ar": "خطاف فرانكو مع الـ Suppress قاتل على لينج الضعيف لما ينزل جنب فريقك."
+      },
+      "keySkillIds": [
+        "franco-s1",
+        "franco-ultimate"
+      ],
+      "recommendedItemIds": [
+        "dominance-ice",
+        "antique-cuirass"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't throw the hook while he is on a wall.",
+        "ar": "مترميش الخطاف وهو على الحيطة."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "ling",
+      "counterHeroId": "eudora",
+      "effectiveness": 68,
+      "reason": {
+        "en": "A hidden Eudora stuns and bursts Ling the moment he lands.",
+        "ar": "يودورا المستخبية بتعمل Stun وتقتل لينج أول ما ينزل."
+      },
+      "keySkillIds": [
+        "eudora-s2",
+        "eudora-ultimate"
+      ],
+      "recommendedItemIds": [
+        "athenas-shield"
+      ],
+      "mistakesToAvoid": {
+        "en": "Wait for him to land before you show yourself.",
+        "ar": "استنى لحد ما ينزل قبل ما تظهر."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "rafaela",
+      "counterHeroId": "saber",
+      "effectiveness": 82,
+      "reason": {
+        "en": "Rafaela cannot save herself from Triple Sweep; killing the healer first wins fights.",
+        "ar": "رافاييلا متقدرش تحمي نفسها من Triple Sweep؛ قتل المعالج الأول بيكسب الفايت."
+      },
+      "keySkillIds": [
+        "saber-ultimate",
+        "saber-s2"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Kill her before the fight starts, not in the middle.",
+        "ar": "اقتلها قبل ما الفايت يبدأ، مش في النص."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "rafaela",
+      "counterHeroId": "ling",
+      "effectiveness": 74,
+      "reason": {
+        "en": "Ling dives Rafaela from the walls before she can heal.",
+        "ar": "لينج بيغطس على رافاييلا من الحيطان قبل ما تعالج."
+      },
+      "keySkillIds": [
+        "ling-s2",
+        "ling-ultimate"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't fight inside Holy Healing's area.",
+        "ar": "متقاتلش جوا منطقة Holy Healing."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "estes",
+      "counterHeroId": "saber",
+      "effectiveness": 84,
+      "reason": {
+        "en": "Triple Sweep deletes Estes instantly; without him the enemy team loses all sustain.",
+        "ar": "Triple Sweep بيقتل إستس فوراً؛ ومن غيره فريق الخصم بيخسر كل العلاج."
+      },
+      "keySkillIds": [
+        "saber-ultimate"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd",
+        "blade-of-despair"
+      ],
+      "mistakesToAvoid": {
+        "en": "Buy Sea Halberd early — anti-heal is mandatory versus Estes.",
+        "ar": "اشتري Sea Halberd بدري — الـ Anti-Heal إجباري ضد إستس."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "estes",
+      "counterHeroId": "franco",
+      "effectiveness": 78,
+      "reason": {
+        "en": "A hook pulls Estes out of his team; suppression stops all his healing.",
+        "ar": "الخطاف بيسحب إستس بعيد عن فريقه، والـ Suppress بيوقف كل العلاج."
+      },
+      "keySkillIds": [
+        "franco-s1",
+        "franco-ultimate"
+      ],
+      "recommendedItemIds": [
+        "dominance-ice"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't hook the tank — save it for Estes.",
+        "ar": "متسحبش التانك — خلّيه لإستس."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "heroId": "estes",
+      "counterHeroId": "ling",
+      "effectiveness": 74,
+      "reason": {
+        "en": "Ling reaches Estes over walls and his ultimate ignores the Domain's root.",
+        "ar": "لينج بيوصل لإستس من فوق الحيطان والألتميت بتاعه بيتجاهل تثبيت الـ Domain."
+      },
+      "keySkillIds": [
+        "ling-s1",
+        "ling-ultimate"
+      ],
+      "recommendedItemIds": [
+        "sea-halberd"
+      ],
+      "mistakesToAvoid": {
+        "en": "Don't stand inside Domain of Moon Goddess at its edge.",
+        "ar": "متقفش على حافة Domain of Moon Goddess."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "items": [
+    {
+      "id": "dagger",
+      "name": {
+        "en": "Dagger",
+        "ar": "الخنجر"
+      },
+      "category": "attack",
+      "tier": 1,
+      "price": 250,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 15,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Cheap early power for physical heroes.",
+        "ar": "قوة رخيصة في أول الماتش للأبطال الـ Physical."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "legion-sword",
+      "name": {
+        "en": "Legion Sword",
+        "ar": "سيف الفيلق"
+      },
+      "category": "attack",
+      "tier": 2,
+      "price": 910,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 60,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Mid-tier component toward Blade of Despair, Berserker's Fury and Sea Halberd.",
+        "ar": "مكوّن متوسط لـ Blade of Despair و Berserker's Fury و Sea Halberd."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "book-of-sages",
+      "name": {
+        "en": "Book of Sages",
+        "ar": "كتاب الحكماء"
+      },
+      "category": "magic",
+      "tier": 1,
+      "price": 300,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 20,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "First buy for mages when you can't afford a full component.",
+        "ar": "أول شراء للميدج لو مش معاك فلوس لمكوّن كامل."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "power-crystal",
+      "name": {
+        "en": "Power Crystal",
+        "ar": "بلورة القوة"
+      },
+      "category": "magic",
+      "tier": 2,
+      "price": 980,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 45,
+          "unit": "flat"
+        },
+        {
+          "stat": "mana",
+          "value": 200,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Strong mid-tier magic component.",
+        "ar": "مكوّن ماجك قوي في المرحلة المتوسطة."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "vitality-crystal",
+      "name": {
+        "en": "Vitality Crystal",
+        "ar": "بلورة الحيوية"
+      },
+      "category": "defense",
+      "tier": 1,
+      "price": 300,
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 230,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Early HP to survive lane pressure.",
+        "ar": "HP بدري علشان تستحمل ضغط اللاين."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "leather-jerkin",
+      "name": {
+        "en": "Leather Jerkin",
+        "ar": "السترة الجلدية"
+      },
+      "category": "defense",
+      "tier": 1,
+      "price": 220,
+      "stats": [
+        {
+          "stat": "physical_defense",
+          "value": 15,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Cheap armor against physical lanes.",
+        "ar": "دفاع رخيص ضد اللاينات الـ Physical."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "magic-resist-cloak",
+      "name": {
+        "en": "Magic Resist Cloak",
+        "ar": "عباءة مقاومة السحر"
+      },
+      "category": "defense",
+      "tier": 1,
+      "price": 220,
+      "stats": [
+        {
+          "stat": "magic_defense",
+          "value": 15,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Cheap magic defense against mage lanes.",
+        "ar": "دفاع Magic رخيص ضد الميدج."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "boots",
+      "name": {
+        "en": "Boots",
+        "ar": "الحذاء"
+      },
+      "category": "movement",
+      "tier": 1,
+      "price": 320,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 20,
+          "unit": "flat"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Buy early for faster rotations; upgrade later.",
+        "ar": "اشتريه بدري لروتيشن أسرع وطوّره بعدين."
+      },
+      "whenNotToBuy": null,
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "blade-of-despair",
+      "name": {
+        "en": "Blade of Despair",
+        "ar": "Blade of Despair — نصل اليأس"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 3010,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 160,
+          "unit": "flat"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Despair",
+          "ar": "اليأس"
+        },
+        "description": {
+          "en": "Dealing damage to enemies below 50% HP increases your Physical Attack by 25% for 2 seconds.",
+          "ar": "ضرب الأعداء اللي الـ HP بتاعتهم تحت 50% بيزوّد الـ Physical Attack بنسبة 25% لمدة ثانيتين."
+        }
+      },
+      "whenToBuy": {
+        "en": "Your last big damage item when you are the team's main physical carry.",
+        "ar": "آخر أيتم ضرر كبير لما تكون الكاري الـ Physical الأساسي."
+      },
+      "whenNotToBuy": {
+        "en": "Too expensive to rush before your core attack-speed or sustain item.",
+        "ar": "غالي جداً إنك تجيبه بدري قبل أيتم سرعة الهجوم أو الـ Sustain الأساسي."
+      },
+      "alternativeItemIds": [
+        "malefic-roar",
+        "endless-battle"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "berserkers-fury",
+      "name": {
+        "en": "Berserker's Fury",
+        "ar": "Berserker's Fury — غضب المحارب"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 2350,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 65,
+          "unit": "flat"
+        },
+        {
+          "stat": "crit_chance",
+          "value": 25,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Doom",
+          "ar": "الهلاك"
+        },
+        "description": {
+          "en": "Critical hits increase your Physical Attack by 5% for 2 seconds.",
+          "ar": "الضربة الحرجة (Crit) بتزوّد الـ Physical Attack بنسبة 5% لمدة ثانيتين."
+        }
+      },
+      "whenToBuy": {
+        "en": "Core crit item for marksmen and crit-based assassins like Ling.",
+        "ar": "أيتم Crit أساسي للماركسمان وللأساسن اللي معتمد على الـ Crit زي Ling."
+      },
+      "whenNotToBuy": {
+        "en": "Skip it on skill-based heroes that rarely basic attack.",
+        "ar": "متجيبهوش للأبطال اللي معتمدين على المهارات ونادراً ما بيضربوا هجمات عادية."
+      },
+      "alternativeItemIds": [
+        "windtalker"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "windtalker",
+      "name": {
+        "en": "Windtalker",
+        "ar": "Windtalker — محدّث الرياح"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 1820,
+      "stats": [
+        {
+          "stat": "attack_speed",
+          "value": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 20,
+          "unit": "flat"
+        },
+        {
+          "stat": "crit_chance",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Typhoon",
+          "ar": "الإعصار"
+        },
+        "description": {
+          "en": "Every few seconds your next Basic Attack deals bonus magic damage to up to 3 enemies.",
+          "ar": "كل كام ثانية الهجمة العادية الجاية بتعمل ضرر Magic إضافي لحد 3 أعداء."
+        }
+      },
+      "whenToBuy": {
+        "en": "First item for marksmen to clear waves fast and kite.",
+        "ar": "أول أيتم للماركسمان علشان يكلّر الويفات بسرعة ويعمل Kite."
+      },
+      "whenNotToBuy": {
+        "en": "Not useful on heroes that don't rely on basic attacks.",
+        "ar": "مش مفيد للأبطال اللي مش معتمدين على الهجمات العادية."
+      },
+      "alternativeItemIds": [
+        "berserkers-fury"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "sea-halberd",
+      "name": {
+        "en": "Sea Halberd",
+        "ar": "Sea Halberd — رمح البحر"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 2050,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 80,
+          "unit": "flat"
+        },
+        {
+          "stat": "attack_speed",
+          "value": 25,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Life Drain",
+          "ar": "استنزاف الحياة"
+        },
+        "description": {
+          "en": "Dealing damage to enemy heroes reduces their HP regen and healing received for a few seconds (anti-heal).",
+          "ar": "ضرر الأبطال بيقلل العلاج والـ HP Regen بتاعهم لثواني (Anti-Heal)."
+        }
+      },
+      "whenToBuy": {
+        "en": "Buy it early when the enemy has Estes, Rafaela or lifesteal fighters.",
+        "ar": "اشتريه بدري لو الخصم عنده Estes أو Rafaela أو فايترز معتمدين على الـ Lifesteal."
+      },
+      "whenNotToBuy": {
+        "en": "Wasted gold if the enemy team has no meaningful healing.",
+        "ar": "فلوس ضايعة لو الخصم مفيهوش علاج مؤثر."
+      },
+      "alternativeItemIds": [
+        "dominance-ice"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "endless-battle",
+      "name": {
+        "en": "Endless Battle",
+        "ar": "Endless Battle — المعركة اللانهائية"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 2470,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 65,
+          "unit": "flat"
+        },
+        {
+          "stat": "hp",
+          "value": 250,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "spell_vamp",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Divine Justice",
+          "ar": "العدالة الإلهية"
+        },
+        "description": {
+          "en": "After casting a skill, your next Basic Attack deals bonus true damage.",
+          "ar": "بعد ما تستخدم مهارة، الهجمة العادية الجاية بتعمل ضرر True إضافي."
+        }
+      },
+      "whenToBuy": {
+        "en": "Great on skill-weaving fighters and assassins that mix skills and basic attacks.",
+        "ar": "ممتاز للفايتر والأساسن اللي بيدمجوا المهارات مع الهجمات العادية."
+      },
+      "whenNotToBuy": {
+        "en": "Inefficient on pure attack-speed marksmen.",
+        "ar": "مش فعّال للماركسمان المعتمد على سرعة الهجوم بس."
+      },
+      "alternativeItemIds": [
+        "blade-of-despair"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "malefic-roar",
+      "name": {
+        "en": "Malefic Roar",
+        "ar": "Malefic Roar — الزئير الخبيث"
+      },
+      "category": "attack",
+      "tier": 3,
+      "price": 2060,
+      "stats": [
+        {
+          "stat": "physical_attack",
+          "value": 60,
+          "unit": "flat"
+        },
+        {
+          "stat": "physical_penetration",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Armor Buster",
+          "ar": "كاسر الدروع"
+        },
+        "description": {
+          "en": "Gain extra Physical Penetration against targets with high Physical Defense.",
+          "ar": "اختراق Physical إضافي ضد الأهداف اللي دفاعها عالي."
+        }
+      },
+      "whenToBuy": {
+        "en": "Buy it when the enemy stacks armor (Antique Cuirass, Athena's, tanky fighters).",
+        "ar": "اشتريه لما الخصم يكدّس دفاع (Antique Cuirass وأيتمز التانك والفايترز التقيلة)."
+      },
+      "whenNotToBuy": {
+        "en": "Low value against squishy teams with little Physical Defense.",
+        "ar": "قيمته قليلة ضد فريق ضعيف الدفاع."
+      },
+      "alternativeItemIds": [
+        "blade-of-despair"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "holy-crystal",
+      "name": {
+        "en": "Holy Crystal",
+        "ar": "Holy Crystal — البلورة المقدسة"
+      },
+      "category": "magic",
+      "tier": 3,
+      "price": 3000,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 185,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Mystery",
+          "ar": "الغموض"
+        },
+        "description": {
+          "en": "Increases Magic Power by a percentage that scales with hero level.",
+          "ar": "بيزوّد الـ Magic Power بنسبة بتكبر مع مستوى البطل."
+        }
+      },
+      "whenToBuy": {
+        "en": "Late-game burst amplifier for mages like Eudora and Kagura.",
+        "ar": "مضاعف ضرر في آخر الماتش للميدج زي Eudora و Kagura."
+      },
+      "whenNotToBuy": {
+        "en": "Too slow as a first item; you need mana and cooldown first.",
+        "ar": "بطيء كأول أيتم؛ محتاج Mana و Cooldown الأول."
+      },
+      "alternativeItemIds": [
+        "genius-wand"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "lightning-truncheon",
+      "name": {
+        "en": "Lightning Truncheon",
+        "ar": "Lightning Truncheon — هراوة البرق"
+      },
+      "category": "magic",
+      "tier": 3,
+      "price": 2250,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 75,
+          "unit": "flat"
+        },
+        {
+          "stat": "mana",
+          "value": 400,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Resonate",
+          "ar": "الرنين"
+        },
+        "description": {
+          "en": "Every few seconds, your next skill releases a lightning bolt that bounces between up to 3 enemies.",
+          "ar": "كل كام ثانية المهارة الجاية بتطلع برق بينط بين لحد 3 أعداء."
+        }
+      },
+      "whenToBuy": {
+        "en": "Burst-mage core for instant wave clear and team-fight damage.",
+        "ar": "أيتم أساسي لميدج الـ Burst لتكليـر الويف بسرعة وضرر الفايتات."
+      },
+      "whenNotToBuy": {
+        "en": "Weak on supports that don't deal damage.",
+        "ar": "ضعيف على السابورت اللي مش بيعمل ضرر."
+      },
+      "alternativeItemIds": [
+        "holy-crystal"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "genius-wand",
+      "name": {
+        "en": "Genius Wand",
+        "ar": "Genius Wand — عصا العبقري"
+      },
+      "category": "magic",
+      "tier": 3,
+      "price": 2000,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 75,
+          "unit": "flat"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 5,
+          "unit": "percent"
+        },
+        {
+          "stat": "magic_penetration",
+          "value": 10,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Magic Shred",
+          "ar": "تمزيق السحر"
+        },
+        "description": {
+          "en": "Magic damage reduces the target's Magic Defense, stacking a few times.",
+          "ar": "ضرر الماجك بيقلل الـ Magic Defense بتاعة الهدف وبيتراكم كذا مرة."
+        }
+      },
+      "whenToBuy": {
+        "en": "Penetration item once the enemy starts building Athena's Shield.",
+        "ar": "أيتم اختراق أول ما الخصم يبدأ يجيب Athena's Shield."
+      },
+      "whenNotToBuy": {
+        "en": "Not a priority versus squishy teams early on.",
+        "ar": "مش أولوية ضد فريق ضعيف في أول الماتش."
+      },
+      "alternativeItemIds": [
+        "holy-crystal"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "enchanted-talisman",
+      "name": {
+        "en": "Enchanted Talisman",
+        "ar": "Enchanted Talisman — التعويذة المسحورة"
+      },
+      "category": "magic",
+      "tier": 3,
+      "price": 1870,
+      "stats": [
+        {
+          "stat": "magic_power",
+          "value": 50,
+          "unit": "flat"
+        },
+        {
+          "stat": "hp",
+          "value": 250,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Mana Spring",
+          "ar": "ينبوع المانا"
+        },
+        "description": {
+          "en": "Restores a portion of Max Mana every few seconds.",
+          "ar": "بيرجّع جزء من الـ Max Mana كل كام ثانية."
+        }
+      },
+      "whenToBuy": {
+        "en": "Cooldown and mana for supports and mana-hungry mages.",
+        "ar": "Cooldown و Mana للسابورت والميدج اللي بيصرف Mana كتير."
+      },
+      "whenNotToBuy": {
+        "en": "Avoid it if you already hit the cooldown cap.",
+        "ar": "تجنبه لو وصلت للحد الأقصى من الـ Cooldown Reduction."
+      },
+      "alternativeItemIds": [
+        "lightning-truncheon"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "dominance-ice",
+      "name": {
+        "en": "Dominance Ice",
+        "ar": "Dominance Ice — جليد الهيمنة"
+      },
+      "category": "defense",
+      "tier": 3,
+      "price": 2010,
+      "stats": [
+        {
+          "stat": "physical_defense",
+          "value": 70,
+          "unit": "flat"
+        },
+        {
+          "stat": "mana",
+          "value": 500,
+          "unit": "flat"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Arctic Cold",
+          "ar": "البرد القطبي"
+        },
+        "description": {
+          "en": "Reduces the Attack Speed and shield/healing of nearby enemies (anti-heal aura).",
+          "ar": "بيقلل سرعة هجوم الأعداء القريبين والعلاج والدروع بتاعتهم (Anti-Heal)."
+        }
+      },
+      "whenToBuy": {
+        "en": "Tanks versus marksmen, and anytime the enemy relies on healing.",
+        "ar": "للتانك ضد الماركسمان، وأي وقت الخصم معتمد على العلاج."
+      },
+      "whenNotToBuy": {
+        "en": "Low value versus mage-heavy teams with no healing.",
+        "ar": "قيمته قليلة ضد فريق ميدجات من غير علاج."
+      },
+      "alternativeItemIds": [
+        "antique-cuirass",
+        "sea-halberd"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "antique-cuirass",
+      "name": {
+        "en": "Antique Cuirass",
+        "ar": "Antique Cuirass — الدرع العتيق"
+      },
+      "category": "defense",
+      "tier": 3,
+      "price": 2170,
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 920,
+          "unit": "flat"
+        },
+        {
+          "stat": "physical_defense",
+          "value": 54,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Deter",
+          "ar": "الردع"
+        },
+        "description": {
+          "en": "Taking damage from an enemy hero reduces their Physical Attack, stacking.",
+          "ar": "لما بطل يضربك بيقل الـ Physical Attack بتاعه، وبيتراكم."
+        }
+      },
+      "whenToBuy": {
+        "en": "Against physical burst heroes like Saber, Chou and Balmond.",
+        "ar": "ضد أبطال الضرر الـ Physical زي Saber و Chou و Balmond."
+      },
+      "whenNotToBuy": {
+        "en": "Skip versus magic damage lineups — buy Athena's Shield instead.",
+        "ar": "متجيبوش ضد تشكيلة Magic — هات Athena's Shield بداله."
+      },
+      "alternativeItemIds": [
+        "dominance-ice"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "athenas-shield",
+      "name": {
+        "en": "Athena's Shield",
+        "ar": "Athena's Shield — درع أثينا"
+      },
+      "category": "defense",
+      "tier": 3,
+      "price": 2150,
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 900,
+          "unit": "flat"
+        },
+        {
+          "stat": "magic_defense",
+          "value": 62,
+          "unit": "flat"
+        },
+        {
+          "stat": "hp_regen",
+          "value": 2,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Shield",
+          "ar": "الدرع"
+        },
+        "description": {
+          "en": "When you take magic damage you gain a temporary magic shield (has a cooldown).",
+          "ar": "لما تاخد ضرر Magic بيطلعلك درع ماجك مؤقت (ليه Cooldown)."
+        }
+      },
+      "whenToBuy": {
+        "en": "First defensive item when Eudora, Kagura or another burst mage is fed.",
+        "ar": "أول أيتم دفاعي لما Eudora أو Kagura أو ميدج Burst يكون فيد."
+      },
+      "whenNotToBuy": {
+        "en": "Not needed against all-physical teams.",
+        "ar": "مش محتاجه ضد فريق كله Physical."
+      },
+      "alternativeItemIds": [
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "immortality",
+      "name": {
+        "en": "Immortality",
+        "ar": "Immortality — الخلود"
+      },
+      "category": "defense",
+      "tier": 3,
+      "price": 2120,
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 800,
+          "unit": "flat"
+        },
+        {
+          "stat": "physical_defense",
+          "value": 22,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Immortal",
+          "ar": "خالد"
+        },
+        "description": {
+          "en": "Revive a few seconds after death with partial HP and a shield (long cooldown).",
+          "ar": "بترجع للحياة بعد ما تموت بكام ثانية بجزء من الـ HP ودرع (Cooldown طويل)."
+        }
+      },
+      "whenToBuy": {
+        "en": "Late-game insurance for carries that decide team fights.",
+        "ar": "تأمين آخر الماتش للكاري اللي بيحسم الفايتات."
+      },
+      "whenNotToBuy": {
+        "en": "Buying it too early delays your damage spikes.",
+        "ar": "لو جبته بدري هيأخر قوة الضرر بتاعتك."
+      },
+      "alternativeItemIds": [
+        "athenas-shield"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "oracle",
+      "name": {
+        "en": "Oracle",
+        "ar": "Oracle — العرّافة"
+      },
+      "category": "defense",
+      "tier": 3,
+      "price": 2060,
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 850,
+          "unit": "flat"
+        },
+        {
+          "stat": "magic_defense",
+          "value": 42,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Bless",
+          "ar": "البركة"
+        },
+        "description": {
+          "en": "Increases shield absorption and HP regeneration received.",
+          "ar": "بيزوّد امتصاص الدروع والعلاج اللي بتاخده."
+        }
+      },
+      "whenToBuy": {
+        "en": "Fighters and supports that rely on shields and self-healing.",
+        "ar": "للفايتر والسابورت المعتمدين على الدروع والعلاج الذاتي."
+      },
+      "whenNotToBuy": {
+        "en": "Weak on heroes with no healing or shields.",
+        "ar": "ضعيف على الأبطال اللي مفيهمش علاج أو دروع."
+      },
+      "alternativeItemIds": [
+        "athenas-shield"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "swift-boots",
+      "name": {
+        "en": "Swift Boots",
+        "ar": "Swift Boots — الحذاء السريع"
+      },
+      "category": "movement",
+      "tier": 2,
+      "price": 710,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 40,
+          "unit": "flat"
+        },
+        {
+          "stat": "attack_speed",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Standard boots for marksmen and attack-speed users.",
+        "ar": "الحذاء الأساسي للماركسمان ومستخدمي سرعة الهجوم."
+      },
+      "whenNotToBuy": {
+        "en": "Swap to Tough Boots if the enemy has heavy CC.",
+        "ar": "بدّله بـ Tough Boots لو الخصم عنده CC كتير."
+      },
+      "alternativeItemIds": [
+        "tough-boots"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "tough-boots",
+      "name": {
+        "en": "Tough Boots",
+        "ar": "Tough Boots — الحذاء المتين"
+      },
+      "category": "movement",
+      "tier": 2,
+      "price": 720,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 40,
+          "unit": "flat"
+        },
+        {
+          "stat": "magic_defense",
+          "value": 22,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Fortitude",
+          "ar": "الثبات"
+        },
+        "description": {
+          "en": "Reduces the duration of crowd control effects.",
+          "ar": "بيقلل مدة تأثيرات الـ CC."
+        }
+      },
+      "whenToBuy": {
+        "en": "Against crowd-control heavy lineups and magic damage.",
+        "ar": "ضد التشكيلات اللي فيها CC كتير وضرر Magic."
+      },
+      "whenNotToBuy": {
+        "en": "Marksmen with no CC threat should keep Swift Boots.",
+        "ar": "الماركسمان من غير تهديد CC يفضل Swift Boots."
+      },
+      "alternativeItemIds": [
+        "swift-boots"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "magic-shoes",
+      "name": {
+        "en": "Magic Shoes",
+        "ar": "Magic Shoes — الحذاء السحري"
+      },
+      "category": "movement",
+      "tier": 2,
+      "price": 710,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 40,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "passive": null,
+      "whenToBuy": {
+        "en": "Cooldown boots for mages and skill-based supports.",
+        "ar": "حذاء Cooldown للميدج والسابورت المعتمد على المهارات."
+      },
+      "whenNotToBuy": {
+        "en": "Avoid if the enemy CC is your main problem — take Tough Boots.",
+        "ar": "تجنبه لو الـ CC بتاع الخصم هو مشكلتك — خد Tough Boots."
+      },
+      "alternativeItemIds": [
+        "tough-boots"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "ice-retribution",
+      "name": {
+        "en": "Ice Retribution",
+        "ar": "Ice Retribution — ريتريبيوشن الجليد"
+      },
+      "category": "jungle",
+      "tier": 2,
+      "price": 800,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 40,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Ice Blessing",
+          "ar": "بركة الجليد"
+        },
+        "description": {
+          "en": "Retribution also steals Movement Speed from the target and increases Turtle/Lord damage.",
+          "ar": "الـ Retribution كمان بيسرق سرعة حركة الهدف وبيزوّد ضررك على الـ Turtle والـ Lord."
+        }
+      },
+      "whenToBuy": {
+        "en": "Junglers who need to chase or fight early around objectives.",
+        "ar": "للجانجلر اللي محتاج يطارد أو يقاتل بدري حوالين الأهداف."
+      },
+      "whenNotToBuy": {
+        "en": "Only works with the Retribution battle spell.",
+        "ar": "مش بيشتغل غير مع الـ Battle Spell بتاع Retribution."
+      },
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "conceal",
+      "name": {
+        "en": "Conceal (Roaming)",
+        "ar": "Conceal — بركة التخفي (رومر)"
+      },
+      "category": "roam",
+      "tier": 2,
+      "price": 720,
+      "stats": [
+        {
+          "stat": "movement_speed",
+          "value": 40,
+          "unit": "flat"
+        }
+      ],
+      "passive": {
+        "name": {
+          "en": "Conceal",
+          "ar": "التخفي"
+        },
+        "description": {
+          "en": "Allies near you become hidden from enemy vision while out of combat; also shares gold and EXP with the lowest-economy ally.",
+          "ar": "الحلفاء اللي جنبك بيستخبوا من رؤية الخصم وهم خارج القتال؛ وكمان بيقسم الذهب والـ EXP مع أقل حليف في الاقتصاد."
+        }
+      },
+      "whenToBuy": {
+        "en": "Roamers who set up surprise ganks and invades.",
+        "ar": "للرومر اللي بيجهز جانكات مفاجئة واقتحامات."
+      },
+      "whenNotToBuy": {
+        "en": "Do not buy it as a core-lane hero: it shares your gold and EXP.",
+        "ar": "متشتريهوش لو انت في لاين أساسي: بيقسم الذهب والـ EXP بتوعك."
+      },
+      "alternativeItemIds": [],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "itemComponents": [
+    {
+      "itemId": "blade-of-despair",
+      "componentItemId": "legion-sword",
+      "quantity": 2
+    },
+    {
+      "itemId": "berserkers-fury",
+      "componentItemId": "legion-sword",
+      "quantity": 1
+    },
+    {
+      "itemId": "berserkers-fury",
+      "componentItemId": "dagger",
+      "quantity": 1
+    },
+    {
+      "itemId": "windtalker",
+      "componentItemId": "dagger",
+      "quantity": 2
+    },
+    {
+      "itemId": "sea-halberd",
+      "componentItemId": "legion-sword",
+      "quantity": 1
+    },
+    {
+      "itemId": "sea-halberd",
+      "componentItemId": "dagger",
+      "quantity": 1
+    },
+    {
+      "itemId": "endless-battle",
+      "componentItemId": "legion-sword",
+      "quantity": 1
+    },
+    {
+      "itemId": "endless-battle",
+      "componentItemId": "vitality-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "malefic-roar",
+      "componentItemId": "legion-sword",
+      "quantity": 1
+    },
+    {
+      "itemId": "holy-crystal",
+      "componentItemId": "power-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "holy-crystal",
+      "componentItemId": "book-of-sages",
+      "quantity": 2
+    },
+    {
+      "itemId": "lightning-truncheon",
+      "componentItemId": "power-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "genius-wand",
+      "componentItemId": "power-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "enchanted-talisman",
+      "componentItemId": "book-of-sages",
+      "quantity": 1
+    },
+    {
+      "itemId": "enchanted-talisman",
+      "componentItemId": "vitality-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "dominance-ice",
+      "componentItemId": "leather-jerkin",
+      "quantity": 2
+    },
+    {
+      "itemId": "antique-cuirass",
+      "componentItemId": "vitality-crystal",
+      "quantity": 2
+    },
+    {
+      "itemId": "antique-cuirass",
+      "componentItemId": "leather-jerkin",
+      "quantity": 1
+    },
+    {
+      "itemId": "athenas-shield",
+      "componentItemId": "vitality-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "athenas-shield",
+      "componentItemId": "magic-resist-cloak",
+      "quantity": 2
+    },
+    {
+      "itemId": "immortality",
+      "componentItemId": "vitality-crystal",
+      "quantity": 2
+    },
+    {
+      "itemId": "immortality",
+      "componentItemId": "leather-jerkin",
+      "quantity": 1
+    },
+    {
+      "itemId": "oracle",
+      "componentItemId": "vitality-crystal",
+      "quantity": 1
+    },
+    {
+      "itemId": "oracle",
+      "componentItemId": "magic-resist-cloak",
+      "quantity": 1
+    },
+    {
+      "itemId": "swift-boots",
+      "componentItemId": "boots",
+      "quantity": 1
+    },
+    {
+      "itemId": "tough-boots",
+      "componentItemId": "boots",
+      "quantity": 1
+    },
+    {
+      "itemId": "magic-shoes",
+      "componentItemId": "boots",
+      "quantity": 1
+    },
+    {
+      "itemId": "ice-retribution",
+      "componentItemId": "boots",
+      "quantity": 1
+    },
+    {
+      "itemId": "conceal",
+      "componentItemId": "boots",
+      "quantity": 1
+    }
+  ],
+  "emblems": [
+    {
+      "id": "tank-emblem",
+      "name": {
+        "en": "Tank Emblem",
+        "ar": "إمبلم التانك"
+      },
+      "description": {
+        "en": "Extra HP, hybrid defense and HP regen for frontliners who start fights.",
+        "ar": "HP ودفاع ورجوع HP إضافي للي بيبدأ الفايت في الصف الأمامي."
+      },
+      "recommendedRoles": [
+        "tank",
+        "support"
+      ],
+      "attributes": [
+        {
+          "stat": "hp",
+          "value": 270,
+          "unit": "flat"
+        },
+        {
+          "stat": "hybrid_defense",
+          "value": 10,
+          "unit": "flat"
+        },
+        {
+          "stat": "hp_regen",
+          "value": 4,
+          "unit": "flat"
+        }
+      ],
+      "talents": [
+        {
+          "id": "vitality",
+          "tier": 1,
+          "name": {
+            "en": "Vitality",
+            "ar": "الحيوية"
+          },
+          "description": {
+            "en": "+225 Max HP.",
+            "ar": "+225 HP كحد أقصى."
+          }
+        },
+        {
+          "id": "tenacity",
+          "tier": 2,
+          "name": {
+            "en": "Tenacity",
+            "ar": "الصمود"
+          },
+          "description": {
+            "en": "Gain extra Physical and Magic Defense when HP is below 50%.",
+            "ar": "دفاع Physical و Magic إضافي لما الـ HP تقل عن 50%."
+          }
+        },
+        {
+          "id": "concussive-blast",
+          "tier": 3,
+          "name": {
+            "en": "Concussive Blast",
+            "ar": "الانفجار الارتجاجي"
+          },
+          "description": {
+            "en": "Periodically, your next Basic Attack deals bonus magic damage around the target based on your Max HP.",
+            "ar": "كل فترة، الهجمة العادية الجاية بتعمل ضرر Magic حوالين الهدف حسب الـ Max HP بتاعك."
+          }
+        },
+        {
+          "id": "focusing-mark",
+          "tier": 3,
+          "name": {
+            "en": "Focusing Mark",
+            "ar": "علامة التركيز"
+          },
+          "description": {
+            "en": "Damaging an enemy hero marks them; allies deal extra damage to the marked target.",
+            "ar": "لما تضرب بطل بيتعلّم عليه، وفريقك بيعمل ضرر أعلى عليه."
+          }
+        },
+        {
+          "id": "brave-smite",
+          "tier": 3,
+          "name": {
+            "en": "Brave Smite",
+            "ar": "الضربة الشجاعة"
+          },
+          "description": {
+            "en": "Dealing skill damage to enemy heroes restores a portion of Max HP.",
+            "ar": "ضرر المهارات على الأبطال بيرجّعلك جزء من الـ Max HP."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "fighter-emblem",
+      "name": {
+        "en": "Fighter Emblem",
+        "ar": "إمبلم الفايتر"
+      },
+      "description": {
+        "en": "Spell vamp, adaptive attack and defense for sustained duels.",
+        "ar": "Spell Vamp و Attack ودفاع للدويلات الطويلة."
+      },
+      "recommendedRoles": [
+        "fighter"
+      ],
+      "attributes": [
+        {
+          "stat": "spell_vamp",
+          "value": 5,
+          "unit": "percent"
+        },
+        {
+          "stat": "adaptive_attack",
+          "value": 22,
+          "unit": "flat"
+        },
+        {
+          "stat": "hybrid_defense",
+          "value": 6,
+          "unit": "flat"
+        }
+      ],
+      "talents": [
+        {
+          "id": "rupture",
+          "tier": 1,
+          "name": {
+            "en": "Rupture",
+            "ar": "الاختراق"
+          },
+          "description": {
+            "en": "+5 Adaptive Penetration.",
+            "ar": "+5 Adaptive Penetration."
+          }
+        },
+        {
+          "id": "festival-of-blood",
+          "tier": 2,
+          "name": {
+            "en": "Festival of Blood",
+            "ar": "مهرجان الدم"
+          },
+          "description": {
+            "en": "Gain Spell Vamp, increased further by hero kills and assists.",
+            "ar": "Spell Vamp بيزيد مع كل Kill و Assist."
+          }
+        },
+        {
+          "id": "tenacity",
+          "tier": 2,
+          "name": {
+            "en": "Tenacity",
+            "ar": "الصمود"
+          },
+          "description": {
+            "en": "Gain extra Physical and Magic Defense when HP is below 50%.",
+            "ar": "دفاع Physical و Magic إضافي لما الـ HP تقل عن 50%."
+          }
+        },
+        {
+          "id": "brave-smite",
+          "tier": 3,
+          "name": {
+            "en": "Brave Smite",
+            "ar": "الضربة الشجاعة"
+          },
+          "description": {
+            "en": "Dealing skill damage to enemy heroes restores a portion of Max HP.",
+            "ar": "ضرر المهارات على الأبطال بيرجّعلك جزء من الـ Max HP."
+          }
+        },
+        {
+          "id": "killing-spree",
+          "tier": 3,
+          "name": {
+            "en": "Killing Spree",
+            "ar": "سلسلة القتل"
+          },
+          "description": {
+            "en": "Killing an enemy restores lost HP and grants a burst of Movement Speed.",
+            "ar": "لما تقتل خصم بترجع جزء من الـ HP المفقودة وتاخد سرعة حركة مؤقتة."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "assassin-emblem",
+      "name": {
+        "en": "Assassin Emblem",
+        "ar": "إمبلم الأساسن"
+      },
+      "description": {
+        "en": "Penetration, movement speed and adaptive attack to pick off isolated targets.",
+        "ar": "اختراق وسرعة حركة و Attack علشان تصطاد الأهداف المعزولة."
+      },
+      "recommendedRoles": [
+        "assassin"
+      ],
+      "attributes": [
+        {
+          "stat": "adaptive_penetration",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "adaptive_attack",
+          "value": 16,
+          "unit": "flat"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 3,
+          "unit": "percent"
+        }
+      ],
+      "talents": [
+        {
+          "id": "rupture",
+          "tier": 1,
+          "name": {
+            "en": "Rupture",
+            "ar": "الاختراق"
+          },
+          "description": {
+            "en": "+5 Adaptive Penetration.",
+            "ar": "+5 Adaptive Penetration."
+          }
+        },
+        {
+          "id": "agility",
+          "tier": 1,
+          "name": {
+            "en": "Agility",
+            "ar": "الرشاقة"
+          },
+          "description": {
+            "en": "+4% Movement Speed.",
+            "ar": "+4% سرعة حركة."
+          }
+        },
+        {
+          "id": "seasoned-hunter",
+          "tier": 2,
+          "name": {
+            "en": "Seasoned Hunter",
+            "ar": "الصياد المحترف"
+          },
+          "description": {
+            "en": "Deal more damage to the Lord and Turtle.",
+            "ar": "ضرر أعلى على الـ Lord والـ Turtle."
+          }
+        },
+        {
+          "id": "killing-spree",
+          "tier": 3,
+          "name": {
+            "en": "Killing Spree",
+            "ar": "سلسلة القتل"
+          },
+          "description": {
+            "en": "Killing an enemy restores lost HP and grants a burst of Movement Speed.",
+            "ar": "لما تقتل خصم بترجع جزء من الـ HP المفقودة وتاخد سرعة حركة مؤقتة."
+          }
+        },
+        {
+          "id": "lethal-ignition",
+          "tier": 3,
+          "name": {
+            "en": "Lethal Ignition",
+            "ar": "الاشتعال القاتل"
+          },
+          "description": {
+            "en": "Hitting an enemy hero 3 times in a short window ignites them for extra adaptive damage.",
+            "ar": "ضرب نفس البطل 3 مرات في وقت قصير بيولّع فيه ويعمل ضرر إضافي."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "mage-emblem",
+      "name": {
+        "en": "Mage Emblem",
+        "ar": "إمبلم الميدج"
+      },
+      "description": {
+        "en": "Magic power, penetration and cooldown reduction for burst casters.",
+        "ar": "Magic Power واختراق وتقليل Cooldown للميدج اللي بيعمل Burst."
+      },
+      "recommendedRoles": [
+        "mage"
+      ],
+      "attributes": [
+        {
+          "stat": "magic_power",
+          "value": 30,
+          "unit": "flat"
+        },
+        {
+          "stat": "adaptive_penetration",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "cooldown_reduction",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "talents": [
+        {
+          "id": "inspire-talent",
+          "tier": 1,
+          "name": {
+            "en": "Inspire",
+            "ar": "الإلهام"
+          },
+          "description": {
+            "en": "+5% Cooldown Reduction.",
+            "ar": "+5% تقليل وقت التبريد (CDR)."
+          }
+        },
+        {
+          "id": "weapons-master",
+          "tier": 2,
+          "name": {
+            "en": "Weapons Master",
+            "ar": "سيد الأسلحة"
+          },
+          "description": {
+            "en": "Physical and magic attributes from equipment are increased.",
+            "ar": "زيادة الـ Attack والـ Magic Power اللي جاية من الأيتمز."
+          }
+        },
+        {
+          "id": "festival-of-blood",
+          "tier": 2,
+          "name": {
+            "en": "Festival of Blood",
+            "ar": "مهرجان الدم"
+          },
+          "description": {
+            "en": "Gain Spell Vamp, increased further by hero kills and assists.",
+            "ar": "Spell Vamp بيزيد مع كل Kill و Assist."
+          }
+        },
+        {
+          "id": "impure-rage",
+          "tier": 3,
+          "name": {
+            "en": "Impure Rage",
+            "ar": "الغضب النجس"
+          },
+          "description": {
+            "en": "Skill hits deal extra magic damage based on the target's Max HP and restore mana.",
+            "ar": "ضرب المهارات بيعمل ضرر Magic إضافي حسب Max HP الهدف ويرجّع Mana."
+          }
+        },
+        {
+          "id": "lethal-ignition",
+          "tier": 3,
+          "name": {
+            "en": "Lethal Ignition",
+            "ar": "الاشتعال القاتل"
+          },
+          "description": {
+            "en": "Hitting an enemy hero 3 times in a short window ignites them for extra adaptive damage.",
+            "ar": "ضرب نفس البطل 3 مرات في وقت قصير بيولّع فيه ويعمل ضرر إضافي."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "marksman-emblem",
+      "name": {
+        "en": "Marksman Emblem",
+        "ar": "إمبلم الماركسمان"
+      },
+      "description": {
+        "en": "Attack speed, lifesteal and adaptive attack for sustained damage.",
+        "ar": "سرعة هجوم و Lifesteal و Attack للضرر المستمر."
+      },
+      "recommendedRoles": [
+        "marksman"
+      ],
+      "attributes": [
+        {
+          "stat": "adaptive_attack",
+          "value": 16,
+          "unit": "flat"
+        },
+        {
+          "stat": "attack_speed",
+          "value": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "lifesteal",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "talents": [
+        {
+          "id": "agility",
+          "tier": 1,
+          "name": {
+            "en": "Agility",
+            "ar": "الرشاقة"
+          },
+          "description": {
+            "en": "+4% Movement Speed.",
+            "ar": "+4% سرعة حركة."
+          }
+        },
+        {
+          "id": "weapons-master",
+          "tier": 2,
+          "name": {
+            "en": "Weapons Master",
+            "ar": "سيد الأسلحة"
+          },
+          "description": {
+            "en": "Physical and magic attributes from equipment are increased.",
+            "ar": "زيادة الـ Attack والـ Magic Power اللي جاية من الأيتمز."
+          }
+        },
+        {
+          "id": "festival-of-blood",
+          "tier": 2,
+          "name": {
+            "en": "Festival of Blood",
+            "ar": "مهرجان الدم"
+          },
+          "description": {
+            "en": "Gain Spell Vamp, increased further by hero kills and assists.",
+            "ar": "Spell Vamp بيزيد مع كل Kill و Assist."
+          }
+        },
+        {
+          "id": "weakness-finder",
+          "tier": 3,
+          "name": {
+            "en": "Weakness Finder",
+            "ar": "كاشف الضعف"
+          },
+          "description": {
+            "en": "Basic Attacks have a chance to slow the target's Movement and Attack Speed.",
+            "ar": "الهجمات العادية ممكن تبطّئ حركة الهدف وسرعة هجومه."
+          }
+        },
+        {
+          "id": "quantum-charge",
+          "tier": 3,
+          "name": {
+            "en": "Quantum Charge",
+            "ar": "الشحنة الكمية"
+          },
+          "description": {
+            "en": "Basic Attack damage grants Movement Speed and HP regeneration.",
+            "ar": "ضرر الهجمات العادية بيديلك سرعة حركة واستعادة HP."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "support-emblem",
+      "name": {
+        "en": "Support Emblem",
+        "ar": "إمبلم السابورت"
+      },
+      "description": {
+        "en": "Healing effect, cooldown reduction and movement speed to keep allies alive.",
+        "ar": "زيادة العلاج وتقليل Cooldown وسرعة حركة علشان تحمي فريقك."
+      },
+      "recommendedRoles": [
+        "support",
+        "tank"
+      ],
+      "attributes": [
+        {
+          "stat": "cooldown_reduction",
+          "value": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "movement_speed",
+          "value": 6,
+          "unit": "percent"
+        },
+        {
+          "stat": "hp_regen",
+          "value": 6,
+          "unit": "flat"
+        }
+      ],
+      "talents": [
+        {
+          "id": "agility",
+          "tier": 1,
+          "name": {
+            "en": "Agility",
+            "ar": "الرشاقة"
+          },
+          "description": {
+            "en": "+4% Movement Speed.",
+            "ar": "+4% سرعة حركة."
+          }
+        },
+        {
+          "id": "pull-yourself-together",
+          "tier": 2,
+          "name": {
+            "en": "Pull Yourself Together",
+            "ar": "لملم نفسك"
+          },
+          "description": {
+            "en": "Battle Spell and item active cooldowns are reduced.",
+            "ar": "تقليل الـ Cooldown بتاع الـ Battle Spell وأيتمز الـ Active."
+          }
+        },
+        {
+          "id": "focusing-mark",
+          "tier": 3,
+          "name": {
+            "en": "Focusing Mark",
+            "ar": "علامة التركيز"
+          },
+          "description": {
+            "en": "Damaging an enemy hero marks them; allies deal extra damage to the marked target.",
+            "ar": "لما تضرب بطل بيتعلّم عليه، وفريقك بيعمل ضرر أعلى عليه."
+          }
+        },
+        {
+          "id": "brave-smite",
+          "tier": 3,
+          "name": {
+            "en": "Brave Smite",
+            "ar": "الضربة الشجاعة"
+          },
+          "description": {
+            "en": "Dealing skill damage to enemy heroes restores a portion of Max HP.",
+            "ar": "ضرر المهارات على الأبطال بيرجّعلك جزء من الـ Max HP."
+          }
+        }
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "battleSpells": [
+    {
+      "id": "flicker",
+      "name": {
+        "en": "Flicker",
+        "ar": "Flicker — فليكر"
+      },
+      "description": {
+        "en": "Instantly teleport a short distance in the chosen direction and gain a brief defense boost.",
+        "ar": "انتقال فوري لمسافة قصيرة في الاتجاه اللي تختاره مع دفاع إضافي لحظي."
+      },
+      "cooldownSeconds": 120,
+      "recommendedRoles": [
+        "mage",
+        "marksman",
+        "tank",
+        "support",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "mid",
+        "gold",
+        "roam",
+        "exp"
+      ],
+      "tips": {
+        "en": "The safest all-round spell: use it to escape ganks or to extend a stun combo.",
+        "ar": "أأمن Spell في اللعبة: للهروب من الجانك أو لتكملة كومبو الـ Stun."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "retribution",
+      "name": {
+        "en": "Retribution",
+        "ar": "Retribution — ريتريبيوشن"
+      },
+      "description": {
+        "en": "Deal true damage to a creep or monster. Required to buy jungle equipment.",
+        "ar": "ضرر True على الكريبس أو الوحوش. لازم علشان تشتري أيتمز الجانجل."
+      },
+      "cooldownSeconds": 35,
+      "recommendedRoles": [
+        "assassin",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "jungle"
+      ],
+      "tips": {
+        "en": "Save it for the Turtle and Lord steals instead of using it on cooldown.",
+        "ar": "احتفظ بيه لسرقة الـ Turtle والـ Lord بدل ما تستخدمه أول ما يجهز."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "execute",
+      "name": {
+        "en": "Execute",
+        "ar": "Execute — إكسكيوت"
+      },
+      "description": {
+        "en": "Deal true damage to an enemy hero, increased by their lost HP. A kill resets part of the cooldown.",
+        "ar": "ضرر True على بطل خصم بيزيد كل ما الـ HP بتاعته تقل. الـ Kill بيرجّع جزء من الـ Cooldown."
+      },
+      "cooldownSeconds": 90,
+      "recommendedRoles": [
+        "fighter",
+        "assassin"
+      ],
+      "recommendedLanes": [
+        "exp"
+      ],
+      "tips": {
+        "en": "Only press it when the target is low — it is a finisher, not an opener.",
+        "ar": "استخدمه بس لما الهدف يكون واطي — ده للتشطيب مش للبداية."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "purify",
+      "name": {
+        "en": "Purify",
+        "ar": "Purify — بيوريفاي"
+      },
+      "description": {
+        "en": "Remove all negative effects and become immune to crowd control briefly.",
+        "ar": "يشيل كل الـ Debuffs ويديك مناعة من الـ CC لفترة قصيرة."
+      },
+      "cooldownSeconds": 90,
+      "recommendedRoles": [
+        "marksman",
+        "mage",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "gold",
+        "exp"
+      ],
+      "tips": {
+        "en": "Pick it into heavy-CC enemy drafts (Tigreal, Franco, Saber).",
+        "ar": "اختاره لو الخصم عنده CC كتير (Tigreal و Franco و Saber)."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "sprint",
+      "name": {
+        "en": "Sprint",
+        "ar": "Sprint — سبرينت"
+      },
+      "description": {
+        "en": "Greatly increase Movement Speed and ignore slows for a few seconds.",
+        "ar": "زيادة كبيرة في سرعة الحركة وتتجاهل الـ Slow لثواني."
+      },
+      "cooldownSeconds": 100,
+      "recommendedRoles": [
+        "marksman",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "gold",
+        "exp"
+      ],
+      "tips": {
+        "en": "Great for split-pushers and for rotating to objectives first.",
+        "ar": "ممتاز للـ Split Push وللوصول للأهداف قبل الخصم."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "vengeance",
+      "name": {
+        "en": "Vengeance",
+        "ar": "Vengeance — فينجنس"
+      },
+      "description": {
+        "en": "Reflect a portion of incoming damage back to attackers and reduce damage taken.",
+        "ar": "يعكس جزء من الضرر على المهاجم ويقلل الضرر اللي بتاخده."
+      },
+      "cooldownSeconds": 75,
+      "recommendedRoles": [
+        "tank",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "exp",
+        "roam"
+      ],
+      "tips": {
+        "en": "Activate right as the enemy assassin commits to you.",
+        "ar": "فعّله في اللحظة اللي الأساسن يهجم عليك فيها."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "aegis",
+      "name": {
+        "en": "Aegis",
+        "ar": "Aegis — إيجيس"
+      },
+      "description": {
+        "en": "Gain a shield that absorbs damage; the shield also covers the nearest low-HP ally.",
+        "ar": "درع بيمتص الضرر، وكمان بيحمي أقرب حليف الـ HP بتاعه قليلة."
+      },
+      "cooldownSeconds": 90,
+      "recommendedRoles": [
+        "support",
+        "tank",
+        "marksman"
+      ],
+      "recommendedLanes": [
+        "roam",
+        "gold"
+      ],
+      "tips": {
+        "en": "Strong in early skirmishes when your carry is the main target.",
+        "ar": "قوي في الفايتات الأولى لما الكاري بتاعك هو الهدف."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "petrify",
+      "name": {
+        "en": "Petrify",
+        "ar": "Petrify — بيتريفاي"
+      },
+      "description": {
+        "en": "Deal magic damage to nearby enemies and petrify them briefly.",
+        "ar": "ضرر Magic على الأعداء القريبين ويحجّرهم لفترة قصيرة."
+      },
+      "cooldownSeconds": 90,
+      "recommendedRoles": [
+        "tank",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "roam",
+        "exp"
+      ],
+      "tips": {
+        "en": "Use it after an initiation to chain more crowd control.",
+        "ar": "استخدمه بعد ما تبدأ الفايت علشان تكمل سلسلة CC أطول."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "flameshot",
+      "name": {
+        "en": "Flameshot",
+        "ar": "Flameshot — فليم شوت"
+      },
+      "description": {
+        "en": "Fire a long-range flaming shot that damages and knocks back the first enemy hit.",
+        "ar": "طلقة نار بعيدة المدى بتضر وبتزق أول عدو تخبطه."
+      },
+      "cooldownSeconds": 50,
+      "recommendedRoles": [
+        "mage",
+        "marksman"
+      ],
+      "recommendedLanes": [
+        "mid",
+        "gold"
+      ],
+      "tips": {
+        "en": "Finish fleeing enemies or push divers away from you.",
+        "ar": "شطّب على اللي بيهرب أو ابعد اللي بيغطس عليك."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "inspire",
+      "name": {
+        "en": "Inspire",
+        "ar": "Inspire — إنسباير"
+      },
+      "description": {
+        "en": "Greatly boost Attack Speed and restore HP with basic attacks for a few seconds.",
+        "ar": "زيادة ضخمة في سرعة الهجوم ورجوع HP مع الهجمات العادية لثواني."
+      },
+      "cooldownSeconds": 75,
+      "recommendedRoles": [
+        "marksman",
+        "fighter"
+      ],
+      "recommendedLanes": [
+        "gold",
+        "exp"
+      ],
+      "tips": {
+        "en": "Pop it before a turret dive or a decisive duel.",
+        "ar": "استخدمه قبل الدايف على التاور أو قبل دويل حاسم."
+      },
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "builds": [
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000001",
+      "heroId": "tigreal",
+      "title": {
+        "en": "Frontline Initiator",
+        "ar": "بادئ الفايت الأمامي"
+      },
+      "notes": {
+        "en": "Roam boots first, then stack defenses based on the enemy damage type.",
+        "ar": "حذاء الرومر الأول، وبعدها دفاع حسب نوع ضرر الخصم."
+      },
+      "lane": "roam",
+      "emblemId": "tank-emblem",
+      "emblemTalentIds": [
+        "vitality",
+        "tenacity",
+        "concussive-blast"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "conceal",
+        "dominance-ice",
+        "antique-cuirass",
+        "athenas-shield",
+        "immortality",
+        "oracle"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000002",
+      "heroId": "franco",
+      "title": {
+        "en": "Hook & Hold",
+        "ar": "اسحب وامسك"
+      },
+      "notes": {
+        "en": "Dominance Ice early to slow the enemy marksman you catch.",
+        "ar": "Dominance Ice بدري علشان تبطّئ الماركسمان اللي تمسكه."
+      },
+      "lane": "roam",
+      "emblemId": "tank-emblem",
+      "emblemTalentIds": [
+        "vitality",
+        "tenacity",
+        "focusing-mark"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "conceal",
+        "dominance-ice",
+        "athenas-shield",
+        "antique-cuirass",
+        "oracle",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000003",
+      "heroId": "chou",
+      "title": {
+        "en": "Bruiser Kicker",
+        "ar": "الفايتر الراكل"
+      },
+      "notes": {
+        "en": "One damage item, then defense so you survive after the kick.",
+        "ar": "أيتم ضرر واحد، وبعدها دفاع علشان تعيش بعد الركلة."
+      },
+      "lane": "exp",
+      "emblemId": "fighter-emblem",
+      "emblemTalentIds": [
+        "rupture",
+        "festival-of-blood",
+        "brave-smite"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "tough-boots",
+        "endless-battle",
+        "dominance-ice",
+        "athenas-shield",
+        "antique-cuirass",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000004",
+      "heroId": "balmond",
+      "title": {
+        "en": "Sustain Jungler",
+        "ar": "جانجلر العلاج"
+      },
+      "notes": {
+        "en": "Ice Retribution for chases; Sea Halberd adds damage and anti-heal.",
+        "ar": "Ice Retribution للمطاردة؛ و Sea Halberd بيزوّد الضرر والـ Anti-Heal."
+      },
+      "lane": "jungle",
+      "emblemId": "fighter-emblem",
+      "emblemTalentIds": [
+        "rupture",
+        "festival-of-blood",
+        "killing-spree"
+      ],
+      "battleSpellId": "retribution",
+      "itemIds": [
+        "ice-retribution",
+        "sea-halberd",
+        "dominance-ice",
+        "antique-cuirass",
+        "athenas-shield",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000005",
+      "heroId": "saber",
+      "title": {
+        "en": "One-Shot Assassin",
+        "ar": "أساسن الضربة الواحدة"
+      },
+      "notes": {
+        "en": "Endless Battle first, then pure burst. Immortality as late-game insurance.",
+        "ar": "Endless Battle الأول، وبعدها ضرر خالص. Immortality تأمين لآخر الماتش."
+      },
+      "lane": "jungle",
+      "emblemId": "assassin-emblem",
+      "emblemTalentIds": [
+        "rupture",
+        "seasoned-hunter",
+        "killing-spree"
+      ],
+      "battleSpellId": "retribution",
+      "itemIds": [
+        "ice-retribution",
+        "endless-battle",
+        "blade-of-despair",
+        "malefic-roar",
+        "sea-halberd",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000006",
+      "heroId": "ling",
+      "title": {
+        "en": "Crit Wall-Runner",
+        "ar": "عدّاء الحيطان Crit"
+      },
+      "notes": {
+        "en": "Crit chance from Windtalker and Berserker's Fury powers Tempest of Blades.",
+        "ar": "فرصة الـ Crit من Windtalker و Berserker's Fury بتقوّي Tempest of Blades."
+      },
+      "lane": "jungle",
+      "emblemId": "assassin-emblem",
+      "emblemTalentIds": [
+        "agility",
+        "seasoned-hunter",
+        "killing-spree"
+      ],
+      "battleSpellId": "retribution",
+      "itemIds": [
+        "ice-retribution",
+        "windtalker",
+        "berserkers-fury",
+        "blade-of-despair",
+        "malefic-roar",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000007",
+      "heroId": "eudora",
+      "title": {
+        "en": "Burst Mage",
+        "ar": "ميدج الضرر اللحظي"
+      },
+      "notes": {
+        "en": "Lightning Truncheon first for wave clear and burst.",
+        "ar": "Lightning Truncheon الأول لتكليـر الويف والضرر اللحظي."
+      },
+      "lane": "mid",
+      "emblemId": "mage-emblem",
+      "emblemTalentIds": [
+        "inspire-talent",
+        "weapons-master",
+        "lethal-ignition"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "magic-shoes",
+        "lightning-truncheon",
+        "genius-wand",
+        "holy-crystal",
+        "athenas-shield",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000008",
+      "heroId": "kagura",
+      "title": {
+        "en": "Umbrella Control",
+        "ar": "تحكم الشمسية"
+      },
+      "notes": {
+        "en": "Enchanted Talisman fixes mana and cooldowns for constant umbrella pressure.",
+        "ar": "Enchanted Talisman بيحل مشكلة الـ Mana والـ Cooldown لضغط مستمر بالشمسية."
+      },
+      "lane": "mid",
+      "emblemId": "mage-emblem",
+      "emblemTalentIds": [
+        "inspire-talent",
+        "weapons-master",
+        "impure-rage"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "magic-shoes",
+        "enchanted-talisman",
+        "lightning-truncheon",
+        "genius-wand",
+        "holy-crystal",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000009",
+      "heroId": "layla",
+      "title": {
+        "en": "Long-Range Carry",
+        "ar": "كاري المدى البعيد"
+      },
+      "notes": {
+        "en": "Windtalker for waves, crit for damage, Immortality to survive dives.",
+        "ar": "Windtalker للويفات، Crit للضرر، و Immortality للنجاة من الغطس."
+      },
+      "lane": "gold",
+      "emblemId": "marksman-emblem",
+      "emblemTalentIds": [
+        "agility",
+        "weapons-master",
+        "weakness-finder"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "swift-boots",
+        "windtalker",
+        "berserkers-fury",
+        "blade-of-despair",
+        "malefic-roar",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000010",
+      "heroId": "miya",
+      "title": {
+        "en": "Attack-Speed Melter",
+        "ar": "مدوّبة الصف الأمامي"
+      },
+      "notes": {
+        "en": "Sea Halberd keeps the enemy's sustained fighters from healing.",
+        "ar": "Sea Halberd بيمنع الفايترز بتوع الخصم من العلاج."
+      },
+      "lane": "gold",
+      "emblemId": "marksman-emblem",
+      "emblemTalentIds": [
+        "agility",
+        "festival-of-blood",
+        "quantum-charge"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "swift-boots",
+        "windtalker",
+        "berserkers-fury",
+        "sea-halberd",
+        "malefic-roar",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000011",
+      "heroId": "rafaela",
+      "title": {
+        "en": "Speed Healer",
+        "ar": "معالجة السرعة"
+      },
+      "notes": {
+        "en": "Cooldown and mana first, then protective items for the team.",
+        "ar": "Cooldown و Mana الأول، وبعدها أيتمز حماية للفريق."
+      },
+      "lane": "roam",
+      "emblemId": "support-emblem",
+      "emblemTalentIds": [
+        "agility",
+        "pull-yourself-together",
+        "focusing-mark"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "conceal",
+        "enchanted-talisman",
+        "oracle",
+        "dominance-ice",
+        "athenas-shield",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "id": "b1d0c0de-0000-4000-8000-000000000012",
+      "heroId": "estes",
+      "title": {
+        "en": "Unkillable Team",
+        "ar": "الفريق اللي مبيموتش"
+      },
+      "notes": {
+        "en": "Oracle boosts the healing you receive; stack defense to stay alive in fights.",
+        "ar": "Oracle بيزوّد العلاج اللي بتاخده؛ كدّس دفاع علشان تعيش في الفايتات."
+      },
+      "lane": "roam",
+      "emblemId": "support-emblem",
+      "emblemTalentIds": [
+        "agility",
+        "pull-yourself-together",
+        "brave-smite"
+      ],
+      "battleSpellId": "flicker",
+      "itemIds": [
+        "conceal",
+        "enchanted-talisman",
+        "oracle",
+        "athenas-shield",
+        "antique-cuirass",
+        "immortality"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ]
+}

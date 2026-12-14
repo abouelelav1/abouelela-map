@@ -22,3 +22,9 @@
 - RLS on every table: anon/auth read published knowledge; only `admin_roles` members write it; profiles, game accounts and drafts are owner-only; builds public/owner/admin; audit logs admin-read, trigger-written only.
 - Triggers: profile auto-creation on sign-up, `updated_at`, audit trail (actor = `auth.uid()`), players can't self-verify MLBB accounts, max 5 picks/bans per side, single current patch.
 - `npm run test:db` applies the migration to in-memory Postgres (PGlite) and runs 25 RLS/constraint assertions — all passing.
+
+## Task 4 — Bilingual seed dataset (2026-12-14)
+- `packages/shared/seed/mlbb-seed.json`: 12 heroes (Tigreal, Franco, Chou, Balmond, Saber, Ling, Eudora, Kagura, Layla, Miya, Rafaela, Estes) with ratings, Early/Mid/Late tips, combos and 48 skills; 33 counter relationships (effectiveness, reason, key skills, counter items, mistakes); 20 core items + 8 components with passives, when/when-not to buy, alternatives and 29 recipe links; 6 emblems with talents; 10 battle spells; 12 editorial builds.
+- Everything is AR/EN, labelled `editorial` + patch `1.9.62`, with an explicit "not official Moonton data" disclaimer in `meta`.
+- `packages/shared/src/schemas.ts`: Zod schemas + inferred types for the whole dataset and `findDatasetIntegrityIssues()` (broken IDs, duplicates, missing passive/ultimate, foreign key skills, emblem talents). Seed passes with zero issues.
+- Shared package exports the seed at `@abouelela/shared/seed/mlbb-seed.json`.

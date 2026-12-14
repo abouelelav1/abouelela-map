@@ -13,5 +13,10 @@
   },
   "devDependencies": {
     "typescript": "~6.0.3"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./seed/mlbb-seed.json": "./seed/mlbb-seed.json",
+    "./package.json": "./package.json"
   }
 }
