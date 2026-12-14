@@ -39,6 +39,32 @@ export const roleColors: Record<HeroRole, string> = {
   support: '#10B981',
 };
 
+/**
+ * Gradient stops from DESIGN_SPEC.md. Typed as tuples so they can be passed straight to
+ * expo-linear-gradient's `colors` prop.
+ */
+type Stops = readonly [string, string, ...string[]];
+export const gradients = {
+  /** Full-screen background: deep violet top fading into obsidian. */
+  screen: ['#16102B', '#09090F'] as Stops,
+  /** Highlight / featured card. */
+  highlight: ['#7C3AED', '#4C1D95'] as Stops,
+  /** Active tab / primary button. */
+  primary: ['#9333EA', '#7C3AED', '#5B21B6'] as Stops,
+  /** Gold accents (price pills, tier S, milestones). */
+  gold: ['#FBBF24', '#F59E0B', '#B45309'] as Stops,
+  /** Subtle card sheen over #141222. */
+  card: ['#1B1730', '#141222'] as Stops,
+  /** Fades any banner into the obsidian background. */
+  fadeToBackground: ['rgba(9,9,15,0)', 'rgba(9,9,15,0.65)', '#09090F'] as Stops,
+} as const;
+
+/** Glow colours used for SVG rings and shadow halos. */
+export const glow = {
+  purple: '#9333EA',
+  gold: '#FBBF24',
+} as const;
+
 export const spacing = {
   xxs: 2,
   xs: 4,
@@ -93,7 +119,7 @@ export const shadow = {
   },
 } as const;
 
-export const theme = { colors, roleColors, spacing, radius, fontSize, fontWeight, shadow } as const;
+export const theme = { colors, gradients, glow, roleColors, spacing, radius, fontSize, fontWeight, shadow } as const;
 export type Theme = typeof theme;
 
 /** Navigation theme consumed by Expo Router / React Navigation. */
