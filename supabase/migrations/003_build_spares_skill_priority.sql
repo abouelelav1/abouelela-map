@@ -1,5 +1,5 @@
 -- =====================================================================================
--- ABOUELELA MAP — 002: spare items + skill upgrade priority on builds
+-- ABOUELELA MAP — 003: spare items + skill upgrade priority on builds
 -- Hero Details shows "Spare Items" (up to 2 situational swaps) and a skill upgrade
 -- order (ULT → S1 → S2) for every build.
 -- =====================================================================================
