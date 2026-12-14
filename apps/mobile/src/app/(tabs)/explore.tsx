@@ -1,0 +1,19 @@
+import { useTranslation } from 'react-i18next';
+
+import { FeatureLinkCard } from '@/components/layout/FeatureLinkCard';
+import { Screen } from '@/components/layout/Screen';
+import { colors, roleColors } from '@/theme';
+
+export default function ExploreScreen() {
+  const { t } = useTranslation();
+
+  return (
+    <Screen title={t('explore.title')} subtitle={t('explore.subtitle')}>
+      <FeatureLinkCard title={t('explore.items')} description={t('explore.itemsDesc')} icon="cube" accent={colors.gold} />
+      <FeatureLinkCard title={t('explore.builds')} description={t('explore.buildsDesc')} icon="hammer" accent={colors.primary} />
+      <FeatureLinkCard title={t('explore.emblems')} description={t('explore.emblemsDesc')} icon="ribbon" accent={roleColors.mage} />
+      <FeatureLinkCard title={t('explore.spells')} description={t('explore.spellsDesc')} icon="flash" accent={roleColors.tank} />
+      <FeatureLinkCard title={t('explore.lanes')} description={t('explore.lanesDesc')} icon="map" accent={colors.success} />
+    </Screen>
+  );
+}

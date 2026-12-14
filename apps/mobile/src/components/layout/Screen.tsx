@@ -1,0 +1,64 @@
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { colors, fontSize, fontWeight, spacing } from '@/theme';
+
+interface ScreenProps {
+  title?: string;
+  subtitle?: string;
+  /** Rendered at the end (trailing edge) of the title row. */
+  headerAccessory?: ReactNode;
+  children: ReactNode;
+  /** Wrap content in a ScrollView (default). Use `false` for screens that own a FlatList. */
+  scroll?: boolean;
+  contentStyle?: ViewStyle;
+}
+
+export function Screen({ title, subtitle, headerAccessory, children, scroll = true, contentStyle }: ScreenProps) {
+  const header =
+    title || headerAccessory ? (
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          {title ? (
+            <Text style={styles.title} accessibilityRole="header">
+              {title}
+            </Text>
+          ) : null}
+          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        </View>
+        {headerAccessory}
+      </View>
+    ) : null;
+
+  return (
+    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+      {scroll ? (
+        <ScrollView
+          contentContainerStyle={[styles.content, contentStyle]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {header}
+          {children}
+        </ScrollView>
+      ) : (
+        <View style={[styles.fill, contentStyle]}>
+          {header ? <View style={styles.staticHeader}>{header}</View> : null}
+          {children}
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  fill: { flex: 1 },
+  content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.lg },
+  staticHeader: { paddingHorizontal: spacing.lg, paddingTop: spacing.lg },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  headerText: { flex: 1, gap: spacing.xs },
+  title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
+  subtitle: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
+});
