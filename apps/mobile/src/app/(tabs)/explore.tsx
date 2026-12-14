@@ -13,6 +13,8 @@ export default function ExploreScreen() {
       <FeatureLinkCard title={t('explore.builds')} description={t('explore.buildsDesc')} icon="hammer" accent={colors.primary} />
       <FeatureLinkCard title={t('explore.emblems')} description={t('explore.emblemsDesc')} icon="ribbon" accent={roleColors.mage} />
       <FeatureLinkCard title={t('explore.spells')} description={t('explore.spellsDesc')} icon="flash" accent={roleColors.tank} />
+      <FeatureLinkCard title={t('profile.stores')} description={t('profile.storesDesc')} icon="storefront" accent={colors.goldHighlight} href="/stores" />
+      <FeatureLinkCard title={t('profile.shop')} description={t('profile.shopDesc')} icon="diamond" accent={colors.primaryHover} href="/cosmetics" />
       <FeatureLinkCard title={t('explore.lanes')} description={t('explore.lanesDesc')} icon="map" accent={colors.success} />
     </Screen>
   );

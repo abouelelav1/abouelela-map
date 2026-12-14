@@ -1,0 +1,47 @@
+{
+  "$comment": "FICTIONAL demo catalogue shown only when no Supabase backend is configured. Every entry is flagged isSample and labelled 'Sample' in the UI. Do not replace with real businesses here — real partners live in Supabase.",
+  "partners": [
+    { "id": "sample-arena-hub", "slug": "sample-arena-hub", "kind": "store", "name": { "en": "Arena Hub (Sample)", "ar": "أرينا هَب (تجريبي)" },
+      "tagline": { "en": "Gaming gear & top-ups", "ar": "إكسسوارات جيمنج وشحن" }, "logoUrl": null, "coverUrl": null, "websiteUrl": null, "whatsappE164": null,
+      "governorate": "Cairo", "city": "Nasr City", "countryCode": "EG", "isVerified": true, "sortOrder": 10, "isSample": true },
+    { "id": "sample-pixel-corner", "slug": "sample-pixel-corner", "kind": "store", "name": { "en": "Pixel Corner (Sample)", "ar": "بيكسل كورنر (تجريبي)" },
+      "tagline": { "en": "Phone accessories for mobile gamers", "ar": "إكسسوارات موبايل للجيمرز" }, "logoUrl": null, "coverUrl": null, "websiteUrl": null, "whatsappE164": null,
+      "governorate": "Alexandria", "city": "Smouha", "countryCode": "EG", "isVerified": false, "sortOrder": 20, "isSample": true },
+    { "id": "sample-nile-cafe", "slug": "sample-nile-cafe", "kind": "gaming_cafe", "name": { "en": "Nile Gaming Café (Sample)", "ar": "كافيه النيل للجيمنج (تجريبي)" },
+      "tagline": { "en": "Fast Wi-Fi, cold drinks, scrim nights", "ar": "واي فاي سريع ومشروبات وسهرات سكريم" }, "logoUrl": null, "coverUrl": null, "websiteUrl": null, "whatsappE164": null,
+      "governorate": "Giza", "city": "Dokki", "countryCode": "EG", "isVerified": true, "sortOrder": 30, "isSample": true }
+  ],
+  "offers": [
+    { "id": "sample-offer-diamonds", "partnerId": "sample-arena-hub", "title": { "en": "10% off diamond top-ups", "ar": "خصم 10% على شحن الدايموند" },
+      "description": { "en": "Show the code at checkout to get 10% off any top-up package.", "ar": "ورّي الكود وانت بتدفع وخد خصم 10% على أي باقة شحن." },
+      "terms": { "en": "Demo offer for preview only.", "ar": "عرض تجريبي للعرض بس." }, "category": "diamonds", "discountType": "percent", "discountValue": 10,
+      "priceEgp": null, "originalPriceEgp": null, "promoCode": "DEMO10", "redeemUrl": null, "imageUrl": null,
+      "startsAt": "2026-01-01T00:00:00Z", "endsAt": null, "sortOrder": 10, "isSample": true },
+    { "id": "sample-offer-triggers", "partnerId": "sample-pixel-corner", "title": { "en": "Shoulder triggers bundle", "ar": "باكدج تريجرز للموبايل" },
+      "description": { "en": "Triggers + finger sleeves for faster skill combos.", "ar": "تريجرز وجوانتي صوابع علشان الكومبو يبقى أسرع." },
+      "terms": { "en": "Demo offer for preview only.", "ar": "عرض تجريبي للعرض بس." }, "category": "gaming_gear", "discountType": "fixed_egp", "discountValue": 75,
+      "priceEgp": 275, "originalPriceEgp": 350, "promoCode": "DEMOGEAR", "redeemUrl": null, "imageUrl": null,
+      "startsAt": "2026-01-01T00:00:00Z", "endsAt": null, "sortOrder": 20, "isSample": true },
+    { "id": "sample-offer-cooler", "partnerId": "sample-pixel-corner", "title": { "en": "Phone cooler + free cable", "ar": "مروحة تبريد موبايل + كابل هدية" },
+      "description": { "en": "Keep 60 FPS in long ranked sessions.", "ar": "حافظ على 60 FPS في الرانكد الطويل." },
+      "terms": null, "category": "mobile_accessories", "discountType": "gift", "discountValue": null,
+      "priceEgp": 420, "originalPriceEgp": null, "promoCode": null, "redeemUrl": null, "imageUrl": null,
+      "startsAt": "2026-01-01T00:00:00Z", "endsAt": null, "sortOrder": 30, "isSample": true },
+    { "id": "sample-offer-cafe", "partnerId": "sample-nile-cafe", "title": { "en": "2 hours for the price of 1", "ar": "ساعتين بسعر ساعة" },
+      "description": { "en": "Squad nights every Thursday — bring your five-stack.", "ar": "سهرة سكواد كل خميس — هات الفايف ستاك بتاعك." },
+      "terms": { "en": "Demo offer for preview only.", "ar": "عرض تجريبي للعرض بس." }, "category": "cafe_time", "discountType": "bundle", "discountValue": null,
+      "priceEgp": 60, "originalPriceEgp": 120, "promoCode": "DEMOSQUAD", "redeemUrl": null, "imageUrl": null,
+      "startsAt": "2026-01-01T00:00:00Z", "endsAt": null, "sortOrder": 40, "isSample": true },
+    { "id": "sample-offer-cup", "partnerId": "sample-nile-cafe", "title": { "en": "Weekend 5v5 cup entry", "ar": "اشتراك بطولة 5v5 آخر الأسبوع" },
+      "description": { "en": "Discounted team entry for the café's monthly cup.", "ar": "اشتراك مخفّض للتيم في بطولة الكافيه الشهرية." },
+      "terms": null, "category": "tournament_entry", "discountType": "percent", "discountValue": 25,
+      "priceEgp": 150, "originalPriceEgp": 200, "promoCode": "DEMOCUP", "redeemUrl": null, "imageUrl": null,
+      "startsAt": "2026-01-01T00:00:00Z", "endsAt": "2027-06-30T00:00:00Z", "sortOrder": 50, "isSample": true }
+  ],
+  "placements": [
+    { "id": "sample-placement-home", "slot": "home_banner", "partnerId": "sample-arena-hub", "offerId": "sample-offer-diamonds", "heroId": null,
+      "headline": { "en": "Top up for less", "ar": "اشحن بأقل" }, "priority": 100, "startsAt": "2026-01-01T00:00:00Z", "endsAt": null },
+    { "id": "sample-placement-featured", "slot": "stores_featured", "partnerId": "sample-nile-cafe", "offerId": "sample-offer-cafe", "heroId": null,
+      "headline": { "en": "Squad night deal", "ar": "عرض سهرة السكواد" }, "priority": 90, "startsAt": "2026-01-01T00:00:00Z", "endsAt": null }
+  ]
+}

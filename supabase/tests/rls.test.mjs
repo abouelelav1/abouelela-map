@@ -39,6 +39,17 @@ async function as(role, uid, sql) {
   try { return await db.query(sql); } finally { await db.exec('reset role;'); }
 }
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) process.exitCode = 1; };
+
+// The generated shop seed must load against the real schema and be re-runnable.
+{
+  const seedSql = readFileSync(fileURLToPath(new URL('../seed/cosmetics.sql', import.meta.url)), 'utf8');
+  const bundled = JSON.parse(readFileSync(fileURLToPath(new URL('../../packages/shared/seed/cosmetics.json', import.meta.url)), 'utf8'));
+  await db.exec(seedSql);
+  await db.exec(seedSql);
+  const { rows } = await db.query('select count(*)::int as n from public.cosmetic_items');
+  check(`cosmetics seed loads idempotently (${rows[0].n} items)`, rows[0].n >= bundled.items.length);
+  await db.exec(`delete from public.cosmetic_items where slug in (${bundled.items.map((i) => `'${i.slug}'`).join(',')})`);
+}
 const expectError = async (name, fn) => { try { await fn(); check(name + ' (expected error)', false); } catch (e) { check(name + ' -> ' + e.message.split('\n')[0], true); } };
 
 check('profile auto-created', (await db.query(`select * from public.profiles`)).rows.length === 2);
@@ -88,5 +99,74 @@ await expectError('duplicate hero in draft rejected', () => as('authenticated', 
 check('public_profiles view exposes build authors only', (await as('anon', null, 'select * from public.public_profiles')).rows.length === 0);
 await expectError('second current game version rejected', () => db.query(`insert into public.game_versions (id, name, released_at, is_current) values ('1.9.70', '{"en":"a","ar":"b"}', '2026-12-01', true)`));
 await expectError('user cannot grant self admin', () => as('authenticated', USER, `insert into public.admin_roles (user_id, role) values ('${USER}', 'super_admin')`));
+
+// ---------------------------------------------------------------- partners & monetization (002)
+const OTHER = '00000000-0000-0000-0000-000000000003';
+await db.exec(`insert into auth.users (id) values ('${OTHER}')`);
+check('wallet auto-created for new profiles', (await db.query(`select 1 from public.wallets where user_id='${OTHER}'`)).rows.length === 1);
+
+await expectError('player cannot create a partner', () => as('authenticated', USER, `insert into public.partners (slug, name) values ('fake-store', '{"en":"Fake","ar":"مزيف"}')`));
+const partner = await as('authenticated', ADMIN, `insert into public.partners (slug, name, is_verified) values ('cairo-gaming', '{"en":"Cairo Gaming","ar":"كايرو جيمنج"}', true) returning id`);
+const partnerId = partner.rows[0].id;
+check('partner insert audited', (await db.query(`select 1 from public.audit_logs where table_name='partners'`)).rows.length === 1);
+const offer = await as('authenticated', ADMIN, `insert into public.partner_offers (partner_id, title, description, category, discount_type, discount_value)
+  values ('${partnerId}', '{"en":"10% off diamonds","ar":"خصم 10% على الدايموند"}', '{"en":"x","ar":"س"}', 'diamonds', 'percent', 10) returning id`);
+const offerId = offer.rows[0].id;
+await as('authenticated', ADMIN, `insert into public.partner_offers (partner_id, title, description, category, discount_type, starts_at, ends_at)
+  values ('${partnerId}', '{"en":"Expired","ar":"منتهي"}', '{"en":"x","ar":"س"}', 'other', 'gift', now() - interval '10 days', now() - interval '1 day')`);
+await expectError('percent discount above 100 rejected', () => as('authenticated', ADMIN, `insert into public.partner_offers (partner_id, title, description, category, discount_type, discount_value)
+  values ('${partnerId}', '{"en":"x","ar":"س"}', '{"en":"x","ar":"س"}', 'diamonds', 'percent', 150)`));
+check('guests see only live offers', (await as('anon', null, `select id from public.partner_offers`)).rows.length === 1);
+await as('authenticated', ADMIN, `update public.partners set deleted_at = now() where id = '${partnerId}'`);
+check('soft-deleted partner hides partner and its offers', (await as('anon', null, `select id from public.partner_offers`)).rows.length === 0 && (await as('anon', null, `select id from public.partners`)).rows.length === 0);
+await as('authenticated', ADMIN, `update public.partners set deleted_at = null where id = '${partnerId}'`);
+const placement = await as('authenticated', ADMIN, `insert into public.sponsored_placements (slot, partner_id, offer_id) values ('home_banner', '${partnerId}', '${offerId}') returning id`);
+check('guests see live placements', (await as('anon', null, `select id from public.sponsored_placements`)).rows.length === 1);
+
+await expectError('direct click insert blocked', () => as('anon', null, `insert into public.offer_clicks (offer_id, partner_id, source) values ('${offerId}', '${partnerId}', 'stores_list')`));
+const click = await as('anon', null, `select public.record_offer_click('${offerId}', 'home_banner', '${placement.rows[0].id}', 'device-abc-123', 'ar') as id`);
+check('guest click recorded through RPC', click.rows[0].id !== null);
+const dup = await as('anon', null, `select public.record_offer_click('${offerId}', 'home_banner', null, 'device-abc-123', 'ar') as id`);
+check('rapid duplicate click ignored', dup.rows[0].id === null);
+await as('authenticated', USER, `select public.record_offer_click('${offerId}', 'offer_detail', null, 'device-user-999', 'en')`);
+check('signed-in click stamped with caller id', (await db.query(`select 1 from public.offer_clicks where user_id='${USER}'`)).rows.length === 1);
+await expectError('click on expired offer rejected', async () => {
+  const expired = await db.query(`select id from public.partner_offers where ends_at < now()`);
+  await as('anon', null, `select public.record_offer_click('${expired.rows[0].id}', 'stores_list')`);
+});
+check('players cannot read click analytics', (await as('authenticated', USER, `select * from public.offer_clicks`)).rows.length === 0);
+check('admins can read click analytics', (await as('authenticated', ADMIN, `select * from public.offer_clicks`)).rows.length === 2);
+
+const border = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins, preview_config_json)
+  values ('mythic-gold', 'avatar_border', 'ذهبي أسطوري', 'Mythic Gold', 'mythic', 500, '{"stops":["#FBBF24","#B45309"]}') returning id`);
+const borderId = border.rows[0].id;
+const border2 = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins) values ('cyber-purple', 'avatar_border', 'سايبر بنفسجي', 'Cyber Purple', 'epic', 200) returning id`);
+check('cosmetics catalogue is public', (await as('anon', null, `select * from public.cosmetic_items`)).rows.length === 2);
+await expectError('player cannot self-grant a cosmetic', () => as('authenticated', USER, `insert into public.user_cosmetics (user_id, cosmetic_id, cosmetic_type, source) values ('${USER}', '${borderId}', 'avatar_border', 'grant')`));
+await expectError('player cannot edit own wallet', async () => {
+  const r = await as('authenticated', USER, `update public.wallets set coins_balance = 999999 where user_id = '${USER}' returning *`);
+  if (r.rows.length === 0) throw new Error('update matched no rows');
+});
+await expectError('player cannot forge a transaction', () => as('authenticated', USER, `insert into public.wallet_transactions (user_id, kind, coins_delta, coins_balance_after, xp_balance_after) values ('${USER}', 'reward', 1000, 1000, 0)`));
+await expectError('player cannot credit own wallet', () => as('authenticated', USER, `select public.credit_wallet('${USER}', 'reward', 1000)`));
+await expectError('purchase without enough coins rejected', () => as('authenticated', USER, `select public.purchase_cosmetic_with_coins('${borderId}')`));
+await as('authenticated', ADMIN, `select public.credit_wallet('${USER}', 'reward', 600, 50, null, 'launch reward')`);
+check('admin credit updates balance', (await as('authenticated', USER, `select coins_balance, xp_balance from public.wallets`)).rows[0]?.coins_balance === 600);
+await as('authenticated', USER, `select public.purchase_cosmetic_with_coins('${borderId}')`);
+check('purchase debits the server price', (await as('authenticated', USER, `select coins_balance from public.wallets`)).rows[0]?.coins_balance === 100);
+check('purchase writes ledger rows', (await as('authenticated', USER, `select kind from public.wallet_transactions order by id`)).rows.map((r) => r.kind).join() === 'reward,cosmetic_purchase');
+await expectError('cannot buy the same cosmetic twice', () => as('authenticated', USER, `select public.purchase_cosmetic_with_coins('${borderId}')`));
+await expectError('cannot equip an unowned cosmetic', () => as('authenticated', USER, `select public.equip_cosmetic('${border2.rows[0].id}')`));
+await as('authenticated', USER, `select public.equip_cosmetic('${borderId}')`);
+check('equipped cosmetic visible publicly without balances', (await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows.length === 1 && !('coins_balance' in ((await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows[0] ?? {})));
+await as('authenticated', ADMIN, `select public.grant_cosmetic('${USER}', '${border2.rows[0].id}', 'reward')`);
+await as('authenticated', USER, `select public.equip_cosmetic('${border2.rows[0].id}')`);
+check('equipping swaps within a type', (await as('authenticated', USER, `select count(*)::int as n from public.user_cosmetics where is_equipped`)).rows[0].n === 1);
+check('players cannot read other wallets', (await as('authenticated', OTHER, `select * from public.wallets where user_id = '${USER}'`)).rows.length === 0);
+await expectError('store receipt replay rejected', async () => {
+  await as('authenticated', ADMIN, `select public.credit_wallet('${OTHER}', 'store_credit', 100, 0, 'GPA.1234-5678')`);
+  await as('authenticated', ADMIN, `select public.credit_wallet('${OTHER}', 'store_credit', 100, 0, 'GPA.1234-5678')`);
+});
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

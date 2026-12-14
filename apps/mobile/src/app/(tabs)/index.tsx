@@ -29,6 +29,7 @@ import {
 } from '@/components/ui';
 import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes, useItems } from '@/db';
 import { heroGuideScore } from '@/features/hero/score';
+import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } from '@/theme';
@@ -50,6 +51,7 @@ export default function HomeScreen() {
         <Spotlight onOpen={openHero} />
         <KpiRow />
         <QuickAccess />
+        <HomeSponsoredBanner />
         <FeaturedHeroes onOpen={openHero} />
         <TopCounters onOpen={openHero} />
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>

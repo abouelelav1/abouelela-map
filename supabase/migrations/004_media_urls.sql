@@ -1,11 +1,12 @@
 -- =====================================================================================
 -- ABOUELELA MAP — 004: licensed media URLs
--- Heroes and items can carry artwork URLs once rights are cleared. Until then they stay
--- null and the app renders its own SVG artwork. Only https URLs are accepted.
+-- heroes.image_url and items.image_url (001) stay null until artwork rights are cleared;
+-- the app then renders its own SVG artwork. From now on only https URLs are accepted.
+-- In the offline dataset these map to `Hero.imageUrl` and `Item.iconUrl`.
 -- =====================================================================================
 
 alter table public.heroes
-  add column image_url text check (image_url is null or image_url ~ '^https://');
+  add constraint heroes_image_url_https check (image_url is null or image_url ~ '^https://');
 
 alter table public.items
-  add column icon_url text check (icon_url is null or icon_url ~ '^https://');
+  add constraint items_image_url_https check (image_url is null or image_url ~ '^https://');
