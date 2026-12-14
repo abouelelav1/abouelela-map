@@ -8,7 +8,7 @@
 - [x] Task 5: Implement Offline SQLite engine (`/apps/mobile/src/db/`) using `expo-sqlite` that initializes from the bundled seed JSON on first launch and supports versioned sync via `data_versions`, with clean query hooks via TanStack Query.
 
 ## Phase 2: Core UI & Game Intelligence Screens (Monday Night -> Tuesday)
-- [ ] Task 6: Build reusable Gaming Premium UI kit (`/apps/mobile/src/components/ui/`): `HeroCard`, `ItemTile`, `RoleBadge`, `EffectivenessBar`, `SearchBar`, `FilterChips`, `SkeletonCard`, `EmptyState`, `SectionHeader`.
+- [x] Task 6: Build reusable Gaming Premium UI kit (`/apps/mobile/src/components/ui/`): `HeroCard`, `ItemTile`, `RoleBadge`, `EffectivenessBar`, `SearchBar`, `FilterChips`, `SkeletonCard`, `EmptyState`, `SectionHeader`.
 - [ ] Task 7: Build Home screen (global search across heroes/items/counters, quick access cards, featured meta heroes, current patch badge, guest-friendly onboarding banner) and Global Search modal.
 - [ ] Task 8: Build Heroes List screen (instant search, filter by Role/Lane/Difficulty, smooth grid) and Hero Details screen (overview, stats, skills & combos, Early/Mid/Late tips, recommended builds, emblems, spells).
 - [ ] Task 9: Build Counter Heroes System: Hero picker -> ranked Counters list with effectiveness score, reason, key skills, recommended counter items, mistakes to avoid, data source/patch badge, plus 2-Hero Comparison view.

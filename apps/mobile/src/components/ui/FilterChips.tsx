@@ -1,0 +1,91 @@
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+
+export interface FilterOption<T extends string> {
+  value: T;
+  label: string;
+  /** Accent used when selected (defaults to the primary purple). */
+  color?: string;
+}
+
+interface FilterChipsProps<T extends string> {
+  options: FilterOption<T>[];
+  selected: readonly T[];
+  onChange: (next: T[]) => void;
+  /** Allow several chips at once (default) or behave like a radio group. */
+  multiple?: boolean;
+  /** Optional "All" chip that clears the selection. */
+  allLabel?: string;
+  accessibilityLabel?: string;
+}
+
+export function FilterChips<T extends string>({
+  options,
+  selected,
+  onChange,
+  multiple = true,
+  allLabel,
+  accessibilityLabel,
+}: FilterChipsProps<T>) {
+  const toggle = (value: T) => {
+    const isOn = selected.includes(value);
+    if (multiple) onChange(isOn ? selected.filter((v) => v !== value) : [...selected, value]);
+    else onChange(isOn && allLabel ? [] : [value]);
+  };
+
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.row}
+      accessibilityLabel={accessibilityLabel}
+    >
+      {allLabel ? <Chip label={allLabel} selected={selected.length === 0} onPress={() => onChange([])} /> : null}
+      {options.map((option) => (
+        <Chip
+          key={option.value}
+          label={option.label}
+          color={option.color}
+          selected={selected.includes(option.value)}
+          onPress={() => toggle(option.value)}
+        />
+      ))}
+      <View style={styles.endSpacer} />
+    </ScrollView>
+  );
+}
+
+function Chip({ label, selected, color = colors.primary, onPress }: { label: string; selected: boolean; color?: string; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: selected }}
+      style={({ pressed }) => [
+        styles.chip,
+        selected && { backgroundColor: `${color}2E`, borderColor: color },
+        pressed && styles.pressed,
+      ]}
+    >
+      <Text style={[styles.label, selected && { color: colors.text }]} numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', gap: spacing.sm, paddingVertical: spacing.xxs },
+  chip: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm - 2,
+  },
+  pressed: { opacity: 0.8 },
+  label: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
+  endSpacer: { width: spacing.xs },
+});

@@ -37,3 +37,8 @@
 - TanStack Query hooks (`networkMode: 'always'`, keys under `['game']`, invalidated after a sync) and `GameDataProvider` with loading / error-with-retry states. Profile shows the installed data version, patch, origin and a "Check for updates" action.
 - Supabase public client (`src/lib/supabase.ts`) reads only `EXPO_PUBLIC_*` URL + anon key; app runs fully offline when unset.
 - `npm test -w @abouelela/mobile`: 15 engine tests on Node's built-in SQLite (bootstrap, filters, Arabic search, counters, recipes, search, sync update / checksum mismatch / broken refs / unsupported schema / rollback) — all passing. Typecheck covers app + tests.
+
+## Task 6 — Gaming Premium UI kit (2026-12-14)
+- `apps/mobile/src/components/ui/`: `HeroCard` (grid tile / list row, tier + META flags, difficulty pips, selected state), `HeroAvatar` (role-tinted monogram — no Moonton artwork bundled), `ItemTile` + `ItemIcon` (tile / row / chip variants, category icon + colour, tier-3 gold frame, price, slot/quantity badge), `RoleBadge`, `TierBadge`, `EffectivenessBar` (animated 0–100, colour + verbal band, RTL-safe fill, a11y progressbar), `SearchBar` (input or button mode, clear action, RTL text alignment), generic `FilterChips<T>` (multi / single with "All"), `SkeletonBlock`/`SkeletonCard`/`SkeletonList` (shared pulse, hero/row/item/detail shapes), `EmptyState`, `ErrorState`, `SectionHeader`, `DataSourceBadge` (editorial/community + patch).
+- `useLocalized()` hook picks AR/EN from `{ en, ar }` values. New `ui.*` and `itemCategory.*` strings in both languages.
+- All colours from `theme.ts`; accessibility roles/labels/states on interactive elements.

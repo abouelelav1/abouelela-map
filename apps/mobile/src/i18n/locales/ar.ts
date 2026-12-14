@@ -105,6 +105,28 @@ const ar: TranslationShape = {
     jungle: 'Jungle',
     roam: 'Roam',
   },
+  ui: {
+    meta: 'META',
+    tier: 'تير {{tier}}',
+    tierLevel: 'المستوى {{tier}}',
+    gold: '{{price}} ذهب',
+    clearSearch: 'امسح البحث',
+    effectivenessLabel: 'قوة الكاونتر',
+    effectiveness: {
+      hard: 'Hard Counter — كاونتر قوي جداً',
+      strong: 'اختيار قوي',
+      situational: 'حسب الموقف',
+      weak: 'ضعيف',
+    },
+  },
+  itemCategory: {
+    attack: 'هجوم',
+    magic: 'ماجك',
+    defense: 'دفاع',
+    movement: 'حركة',
+    jungle: 'Jungle',
+    roam: 'Roam',
+  },
   difficulty: {
     easy: 'سهل',
     medium: 'متوسط',

@@ -104,6 +104,28 @@ const en = {
     jungle: 'Jungle',
     roam: 'Roam',
   },
+  ui: {
+    meta: 'META',
+    tier: 'Tier {{tier}}',
+    tierLevel: 'Tier {{tier}}',
+    gold: '{{price}} gold',
+    clearSearch: 'Clear search',
+    effectivenessLabel: 'Counter effectiveness',
+    effectiveness: {
+      hard: 'Hard counter',
+      strong: 'Strong pick',
+      situational: 'Situational',
+      weak: 'Weak',
+    },
+  },
+  itemCategory: {
+    attack: 'Attack',
+    magic: 'Magic',
+    defense: 'Defense',
+    movement: 'Movement',
+    jungle: 'Jungling',
+    roam: 'Roaming',
+  },
   difficulty: {
     easy: 'Easy',
     medium: 'Medium',
