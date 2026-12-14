@@ -146,6 +146,10 @@ export async function importDataset(
       await tx.runAsync('INSERT INTO builds (id, hero_id, data) VALUES (?, ?, ?)', [b.id, b.heroId, JSON.stringify(b)]);
     }
 
+    for (const g of dataset.laneGuides) {
+      await tx.runAsync('INSERT INTO lane_guides (lane, data) VALUES (?, ?)', [g.lane, JSON.stringify(g)]);
+    }
+
     const meta: Record<string, string> = {
       [META_KEYS.dataVersion]: String(dataset.meta.dataVersion),
       [META_KEYS.gameVersionId]: dataset.meta.gameVersionId,

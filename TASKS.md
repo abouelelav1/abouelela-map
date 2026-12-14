@@ -13,7 +13,7 @@
 - [x] Task 8: Build Heroes List screen (instant search, filter by Role/Lane/Difficulty, smooth grid) and Hero Details screen (overview, stats, skills & combos, Early/Mid/Late tips, recommended builds, emblems, spells).
 - [x] Task 9: Build Counter Heroes System: Hero picker -> ranked Counters list with effectiveness score, reason, key skills, recommended counter items, mistakes to avoid, data source/patch badge, plus 2-Hero Comparison view.
 - [x] Task 10: Build Items & Equipment Guide (category tabs: Attack, Magic, Defense, Movement, Jungling/Roaming; item details modal/screen with price, stats, passive, upgrade path/components, when to buy, when NOT to buy, alternatives).
-- [ ] Task 11: Build Emblems, Battle Spells, and Roles & Lanes Guides (EXP, Gold, Mid, Jungle, Roam with rotation, positioning, and objectives guide).
+- [x] Task 11: Build Emblems, Battle Spells, and Roles & Lanes Guides (EXP, Gold, Mid, Jungle, Roam with rotation, positioning, and objectives guide).
 
 ## Phase 3: Interactive Tools & Player Accounts (Tuesday)
 - [ ] Task 12: Build Builds System: Browse hero builds, Build Details (ordered 6 items + emblem + spell + notes), and Builds Creator (create, save locally/to Supabase, copy/share build).

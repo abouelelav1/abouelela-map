@@ -10,6 +10,7 @@ import {
   type HeroRole,
   type HeroSkill,
   type Item,
+  type LaneGuide,
   type ItemCategory,
   type Lane,
 } from '@abouelela/shared';
@@ -226,6 +227,17 @@ export async function getEmblems(db: SqlExecutor): Promise<Emblem[]> {
 
 export async function getEmblem(db: SqlExecutor, id: string): Promise<Emblem | null> {
   return parseOne<Emblem>(await db.getFirstAsync<DataRow>('SELECT data FROM emblems WHERE id = ?', [id]));
+}
+
+const LANE_ORDER = ['exp', 'gold', 'mid', 'jungle', 'roam'];
+
+export async function getLaneGuides(db: SqlExecutor): Promise<LaneGuide[]> {
+  const guides = parse<LaneGuide>(await db.getAllAsync<DataRow>('SELECT data FROM lane_guides', []));
+  return guides.sort((a, b) => LANE_ORDER.indexOf(a.lane) - LANE_ORDER.indexOf(b.lane));
+}
+
+export async function getLaneGuide(db: SqlExecutor, lane: string): Promise<LaneGuide | null> {
+  return parseOne<LaneGuide>(await db.getFirstAsync<DataRow>('SELECT data FROM lane_guides WHERE lane = ?', [lane]));
 }
 
 export async function getBattleSpells(db: SqlExecutor): Promise<BattleSpell[]> {

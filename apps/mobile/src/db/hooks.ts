@@ -171,6 +171,21 @@ export function useBattleSpell(id: string | null | undefined) {
   });
 }
 
+export function useLaneGuides() {
+  const db = useGameDb();
+  return useQuery({ queryKey: gameKeys.laneGuides(), queryFn: () => repo.getLaneGuides(db), ...local });
+}
+
+export function useLaneGuide(lane: string | undefined) {
+  const db = useGameDb();
+  return useQuery({
+    queryKey: gameKeys.laneGuide(lane ?? ''),
+    queryFn: () => repo.getLaneGuide(db, lane ?? ''),
+    enabled: Boolean(lane),
+    ...local,
+  });
+}
+
 export function useGameSearch(query: string) {
   const db = useGameDb();
   const trimmed = query.trim();

@@ -187,6 +187,21 @@ export const battleSpellSchema = z.object({
   ...provenance,
 });
 
+/** Editorial role & lane guide (rotation, positioning, objectives) — one per lane. */
+export const laneGuideSchema = z.object({
+  lane: laneSchema,
+  title: localizedTextSchema,
+  summary: localizedTextSchema,
+  primaryRoles: z.array(heroRoleSchema).min(1),
+  rotation: z.object({ early: localizedTextSchema, mid: localizedTextSchema, late: localizedTextSchema }),
+  positioning: z.array(localizedTextSchema).min(1),
+  objectives: z.array(localizedTextSchema).min(1),
+  mistakes: z.array(localizedTextSchema),
+  recommendedSpellIds: z.array(slugSchema),
+  recommendedEmblemIds: z.array(slugSchema),
+  ...provenance,
+});
+
 export const buildSchema = z.object({
   id: z.uuid(),
   heroId: slugSchema,
@@ -223,6 +238,8 @@ export const gameDatasetSchema = z.object({
   emblems: z.array(emblemSchema),
   battleSpells: z.array(battleSpellSchema),
   builds: z.array(buildSchema),
+  /** Added in dataset v3; older remote snapshots without it still parse. */
+  laneGuides: z.array(laneGuideSchema).default([]),
 });
 
 export type GameVersion = z.infer<typeof gameVersionSchema>;
@@ -239,6 +256,7 @@ export type Emblem = z.infer<typeof emblemSchema>;
 export type BattleSpell = z.infer<typeof battleSpellSchema>;
 export type Build = z.infer<typeof buildSchema>;
 export type DatasetMeta = z.infer<typeof datasetMetaSchema>;
+export type LaneGuide = z.infer<typeof laneGuideSchema>;
 export type GameDataset = z.infer<typeof gameDatasetSchema>;
 
 /** Referential-integrity problems that Zod's per-field validation cannot catch. */
@@ -265,6 +283,13 @@ export function findDatasetIntegrityIssues(data: GameDataset): string[] {
   dupes('emblem', data.emblems.map((e) => e.id));
   dupes('battle spell', data.battleSpells.map((s) => s.id));
   dupes('build', data.builds.map((b) => b.id));
+  dupes('lane guide', data.laneGuides.map((g) => g.lane));
+  for (const guide of data.laneGuides) {
+    const where = `lane guide ${guide.lane}`;
+    if (!versionIds.has(guide.gameVersionId)) issues.push(`${where}: unknown gameVersionId "${guide.gameVersionId}"`);
+    guide.recommendedSpellIds.forEach((id) => spellIds.has(id) || issues.push(`${where}: unknown spell "${id}"`));
+    guide.recommendedEmblemIds.forEach((id) => emblemIds.has(id) || issues.push(`${where}: unknown emblem "${id}"`));
+  }
   dupes('counter', data.heroCounters.map((c) => `${c.heroId}>${c.counterHeroId}`));
   dupes('hero skill slot', data.heroSkills.map((s) => `${s.heroId}:${s.slot}`));
 

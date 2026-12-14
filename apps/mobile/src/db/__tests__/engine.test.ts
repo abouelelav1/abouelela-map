@@ -140,6 +140,25 @@ describe('repository', () => {
     assert.equal((await repo.searchGameData(db, '   ')).total, 0);
   });
 
+  it('imports editorial lane guides in lane order', async () => {
+    const db = await seededDb();
+    const guides = await repo.getLaneGuides(db);
+    assert.deepEqual(guides.map((g) => g.lane), ['exp', 'gold', 'mid', 'jungle', 'roam']);
+    assert.ok(guides.every((g) => g.dataSource === 'editorial' && g.title.ar && g.rotation.late.en));
+    assert.equal((await repo.getLaneGuide(db, 'jungle'))?.recommendedSpellIds[0], 'retribution');
+  });
+
+  it('upgrades a v1 local database to the lane-guides schema', async () => {
+    const { migrate } = await import('../schema');
+    const db = createNodeSqlDatabase();
+    await db.execAsync('PRAGMA user_version = 1');
+    await db.execAsync('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)');
+    await migrate(db);
+    const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version', []);
+    assert.equal(row?.user_version, 2);
+    assert.deepEqual(await repo.getLaneGuides(db), []);
+  });
+
   it('exposes the current patch and builds', async () => {
     const db = await seededDb();
     assert.equal((await repo.getCurrentGameVersion(db))?.id, '1.9.62');

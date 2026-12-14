@@ -25,6 +25,8 @@ export const gameKeys = {
   emblems: () => [...gameKeys.all, 'emblems'] as const,
   emblem: (id: string) => [...gameKeys.all, 'emblem', id] as const,
   battleSpells: () => [...gameKeys.all, 'battle-spells'] as const,
+  laneGuides: () => [...gameKeys.all, 'lane-guides'] as const,
+  laneGuide: (lane: string) => [...gameKeys.all, 'lane-guide', lane] as const,
   battleSpell: (id: string) => [...gameKeys.all, 'battle-spell', id] as const,
   search: (query: string) => [...gameKeys.all, 'search', query] as const,
 };

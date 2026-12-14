@@ -168,5 +168,26 @@ await expectError('store receipt replay rejected', async () => {
   await as('authenticated', ADMIN, `select public.credit_wallet('${OTHER}', 'store_credit', 100, 0, 'GPA.1234-5678')`);
 });
 
+// ---------- 005 lane guides ----------
+{
+  const L = (en, ar) => JSON.stringify({ en, ar });
+  const rotation = JSON.stringify({ early: { en: 'a', ar: 'ا' }, mid: { en: 'b', ar: 'ب' }, late: { en: 'c', ar: 'ج' } });
+  const list = JSON.stringify([{ en: 'x', ar: 'س' }]);
+  const insertGuide = (who, uid, lane, extra = '') =>
+    as(who, uid, `insert into public.lane_guides (lane, title, summary, primary_roles, rotation, positioning, objectives, game_version_id${extra ? ', is_published' : ''})
+      values ('${lane}', '${L('Jungle', 'الجانجل')}', '${L('s', 'ملخص')}', '{assassin}', '${rotation}', '${list}', '${list}', '1.9.62'${extra ? `, ${extra}` : ''})`);
+  await expectError('players cannot write lane guides', () => insertGuide('authenticated', USER, 'jungle'));
+  await insertGuide('authenticated', ADMIN, 'jungle');
+  await insertGuide('authenticated', ADMIN, 'gold', 'false');
+  await expectError('lane guide rotation must be localized', () =>
+    as('authenticated', ADMIN, `insert into public.lane_guides (lane, title, summary, primary_roles, rotation, positioning, objectives, game_version_id)
+      values ('mid', '${L('Mid', 'ميد')}', '${L('s', 'س')}', '{mage}', '{"early":{"en":"a"}}', '${list}', '${list}', '1.9.62')`));
+  check('guests read only published lane guides', (await as('anon', null, `select lane from public.lane_guides`)).rows.map((r) => r.lane).join() === 'jungle');
+  const audited = await db.query(`select count(*)::int as n from public.audit_logs where table_name = 'lane_guides'`);
+  check('lane guide writes are audited', audited.rows[0].n >= 2);
+  await as('authenticated', ADMIN, `update public.lane_guides set deleted_at = now() where lane = 'jungle'`);
+  check('soft-deleted lane guide hidden from guests', (await as('anon', null, `select lane from public.lane_guides`)).rows.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

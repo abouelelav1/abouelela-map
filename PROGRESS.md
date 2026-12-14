@@ -98,3 +98,10 @@
 - `/items/[id]`: highlight header (96px glowing icon + price pill, category/tier tags), attributes, passive, upgrade path tree (components with quantities and their own components, combine cost, "builds into"), when to buy / when NOT to buy, alternatives, source/patch badge.
 - `ItemIcon` now shows a licensed `iconUrl` through expo-image (cached, cross-fade) and falls back to the category glyph on error. Item quick view gains "Open full item guide". Explore → Items is live.
 - Checked in AR (RTL): grid and Blade of Despair details.
+
+## Task 11 — Emblems, Battle Spells and Roles & Lanes guides (2026-12-14)
+- **Lane guides are real offline game data**, not hard-coded screens: `laneGuideSchema` in shared (title, summary, main roles, early/mid/late rotation, positioning, objectives, mistakes, recommended spells/emblems, source + patch) with integrity checks; 5 editorial guides (EXP, Gold, Mid, Jungle, Roam) written in-house in English + Egyptian Arabic for patch 1.9.62; dataset bumped to v3 (`laneGuides` defaults to `[]` so older remote snapshots still parse).
+- Local SQLite schema v2 (`lane_guides` table; v1 installs migrate in place), importer, `getLaneGuides` / `getLaneGuide`, hooks. Engine tests: guides imported in lane order + v1→v2 migration (42 tests).
+- Supabase `005_lane_guides.sql`: `lane_guides` (localized JSON checks, soft delete, audit + updated_at) with `lane_guide_spells` / `lane_guide_emblems` join tables (real FKs, indexes); RLS = public reads published live guides, admin-only writes. 5 new PGlite assertions (64 total).
+- Screens: `/emblems` (role filter, attributes, talents by tier), `/spells` (lane filter, cooldown, best roles/lanes, pro tips), `/lanes?lane=` (lane tabs, summary + main roles, gold-node rotation timeline, positioning/objectives/mistakes, recommended spells & emblems → quick view, heroes for the lane). Explore links live.
+- Checked in AR (RTL); fixed the Arabic spells title wrapping with broken parentheses.

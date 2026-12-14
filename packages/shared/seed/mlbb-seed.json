@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "dataVersion": 2,
+    "dataVersion": 3,
     "gameVersionId": "1.9.62",
     "generatedAt": "2026-12-14T00:00:00Z",
     "disclaimer": {
@@ -5163,6 +5163,352 @@
         "ultimate",
         "s1",
         "s2"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    }
+  ],
+  "laneGuides": [
+    {
+      "lane": "exp",
+      "title": {
+        "en": "EXP Lane",
+        "ar": "EXP Lane — لاين الخبرة"
+      },
+      "summary": {
+        "en": "A solo lane for durable fighters and tanks. You win it by surviving the 1v1, keeping the wave under control and arriving at fights with your level lead.",
+        "ar": "لاين سولو للفايترز والتانكات اللي بيستحملوا. بتكسبه لما تعدّي الـ 1v1، تتحكم في الويف، وتدخل الفايتات وانت سابق في الليفل."
+      },
+      "primaryRoles": [
+        "fighter",
+        "tank"
+      ],
+      "rotation": {
+        "early": {
+          "en": "Clear waves and trade only when your skills are up. Track the enemy jungler before you push past the river.",
+          "ar": "نضّف الويفات واعمل Trade بس لما السكيلز تبقى جاهزة. اعرف الجانجلر بتاع الخصم فين قبل ما تزق بعد النهر."
+        },
+        "mid": {
+          "en": "Push the wave, then join your jungler on Turtle or a nearby fight. Come back before the next wave reaches your turret.",
+          "ar": "زق الويف وبعدين انزل مع الجانجلر على الترتل أو فايت قريب. ارجع قبل ما الويف الجاي يوصل للتاور بتاعك."
+        },
+        "late": {
+          "en": "Split-push a side lane to pull enemies away, or flank the backline when your team starts the fight.",
+          "ar": "اعمل Split Push في لاين جانبي علشان تشد الخصم، أو ادخل من الجنب على الباك لاين لما تيمك يبدأ الفايت."
+        }
+      },
+      "positioning": [
+        {
+          "en": "Stand between the wave and the bush so you can trade without taking minion aggro.",
+          "ar": "اقف بين الويف والبوش علشان تعمل Trade من غير ما الكريبس تضربك."
+        },
+        {
+          "en": "In team fights, enter second — after the tank — and aim for the carry, not the closest target.",
+          "ar": "في الفايت ادخل تاني واحد بعد التانك، واستهدف الكاري مش أقرب واحد ليك."
+        }
+      ],
+      "objectives": [
+        {
+          "en": "Protect your outer turret early: losing it opens your jungle.",
+          "ar": "احمي التاور الخارجي بدري: لو وقع الجانجل بتاعك بيتفتح."
+        },
+        {
+          "en": "Help secure Turtle and later Lord when the wave is pushed.",
+          "ar": "ساعد في الترتل وبعدين اللورد لما الويف يبقى مزقوق."
+        }
+      ],
+      "mistakes": [
+        {
+          "en": "Chasing low-HP enemies under their turret.",
+          "ar": "تجري ورا عدو عنده HP قليل تحت التاور بتاعه."
+        },
+        {
+          "en": "Leaving the lane with a big wave coming — you lose the turret and the EXP.",
+          "ar": "تسيب اللاين وفيه ويف كبير جاي — بتخسر التاور والـ EXP."
+        }
+      ],
+      "recommendedSpellIds": [
+        "vengeance",
+        "petrify",
+        "flicker"
+      ],
+      "recommendedEmblemIds": [
+        "fighter-emblem",
+        "tank-emblem"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "lane": "gold",
+      "title": {
+        "en": "Gold Lane",
+        "ar": "Gold Lane — لاين الجولد"
+      },
+      "summary": {
+        "en": "Home of the marksman. Farm safely, hit your item spikes and become the team’s main damage in the mid and late game.",
+        "ar": "مكان الماركسمان. افرم بأمان، وصّل لقوة الأيتمز، وبقى الضرر الأساسي للتيم في نص وآخر الجيم."
+      },
+      "primaryRoles": [
+        "marksman"
+      ],
+      "rotation": {
+        "early": {
+          "en": "Last-hit every minion and stay near your roamer. Do not fight 1v1 before your first damage item.",
+          "ar": "خد آخر ضربة في كل كريب وخليك جنب الرومر. متدخلش 1v1 قبل أول أيتم ضرر."
+        },
+        "mid": {
+          "en": "After your core items, take the enemy outer turret and move toward mid with your team.",
+          "ar": "بعد الأيتمز الأساسية، خد التاور الخارجي بتاع الخصم واتحرك ناحية الميد مع تيمك."
+        },
+        "late": {
+          "en": "Stay behind your frontline and shoot whatever is in range. Staying alive matters more than one kill.",
+          "ar": "خليك ورا الفرونت لاين واضرب أي حد في الرينج. إنك تفضل عايش أهم من كيل واحد."
+        }
+      },
+      "positioning": [
+        {
+          "en": "Always keep a tank or fighter between you and the enemy assassin.",
+          "ar": "دايماً خلي تانك أو فايتر بينك وبين الأساسن بتاع الخصم."
+        },
+        {
+          "en": "Hit from max range and keep your escape (Flicker or a dash) for the assassin, not for chasing.",
+          "ar": "اضرب من أقصى رينج وخلي الهروب (Flicker أو Dash) للأساسن مش للمطاردة."
+        }
+      ],
+      "objectives": [
+        {
+          "en": "Take turrets the moment your item spike comes online.",
+          "ar": "خد التاورز أول ما قوة الأيتمز توصل."
+        },
+        {
+          "en": "Deal Lord and Turtle damage from safe angles while the tank guards you.",
+          "ar": "اضرب اللورد والترتل من زاوية آمنة والتانك حاميك."
+        }
+      ],
+      "mistakes": [
+        {
+          "en": "Face-checking bushes alone.",
+          "ar": "تدخل بوش لوحدك من غير ما تشوف."
+        },
+        {
+          "en": "Farming the jungle while your team fights 4v5.",
+          "ar": "تفرم في الجانجل وتيمك بيضرب 4 ضد 5."
+        }
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "inspire",
+        "aegis"
+      ],
+      "recommendedEmblemIds": [
+        "marksman-emblem"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "lane": "mid",
+      "title": {
+        "en": "Mid Lane",
+        "ar": "Mid Lane — الميد"
+      },
+      "summary": {
+        "en": "The fastest route to every fight. Mid mages clear quickly and rotate to help side lanes and objectives.",
+        "ar": "أسرع طريق لأي فايت. ماج الميد بينضّف بسرعة ويلف يساعد اللاينات والأوبجكتيفز."
+      },
+      "primaryRoles": [
+        "mage"
+      ],
+      "rotation": {
+        "early": {
+          "en": "Clear the first waves fast, then help your jungler on the first Turtle or the side buffs.",
+          "ar": "نضّف أول ويفات بسرعة، وبعدين ساعد الجانجلر في أول ترتل أو البافات اللي على الجنب."
+        },
+        "mid": {
+          "en": "Clear mid, rotate to the side lane with the most pressure, and return before your turret takes damage.",
+          "ar": "نضّف الميد، لف على اللاين اللي عليه ضغط أكتر، وارجع قبل ما التاور ياخد ضرر."
+        },
+        "late": {
+          "en": "Group with your team and keep your burst for the enemy carry or the first engage.",
+          "ar": "اتجمّع مع تيمك وخلي الـ Burst بتاعك للكاري بتاع الخصم أو أول دخلة."
+        }
+      },
+      "positioning": [
+        {
+          "en": "Fight from behind your tank and use bushes to hide skill angles.",
+          "ar": "اضرب من ورا التانك واستخدم البوشات علشان تخبّي زاوية السكيلز."
+        },
+        {
+          "en": "After using your burst, step back until your skills are ready again.",
+          "ar": "بعد ما ترمي الـ Burst ارجع لورا لحد ما السكيلز ترجع."
+        }
+      ],
+      "objectives": [
+        {
+          "en": "Win the mid wave so you are first to every river fight.",
+          "ar": "اكسب ويف الميد علشان تبقى أول واحد في أي فايت في النهر."
+        },
+        {
+          "en": "Help zone the enemy away from Turtle and Lord.",
+          "ar": "ساعد تبعد الخصم عن الترتل واللورد."
+        }
+      ],
+      "mistakes": [
+        {
+          "en": "Using every skill on minions right before a fight.",
+          "ar": "ترمي كل السكيلز على الكريبس قبل الفايت على طول."
+        },
+        {
+          "en": "Standing in front of your tank.",
+          "ar": "تقف قدام التانك بتاعك."
+        }
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "flameshot",
+        "purify"
+      ],
+      "recommendedEmblemIds": [
+        "mage-emblem"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "lane": "jungle",
+      "title": {
+        "en": "Jungle",
+        "ar": "Jungle — الجانجل"
+      },
+      "summary": {
+        "en": "The jungler farms the neutral camps, sets the tempo with ganks and is responsible for Turtle and Lord with Retribution.",
+        "ar": "الجانجلر بيفرم الكامبات، بيحدد ريتم الجيم بالجانكات، ومسؤول عن الترتل واللورد بالـ Retribution."
+      },
+      "primaryRoles": [
+        "assassin",
+        "fighter"
+      ],
+      "rotation": {
+        "early": {
+          "en": "Start on a buff, clear your camps efficiently and look for a gank once your ultimate is ready.",
+          "ar": "ابدأ ببَف، نضّف الكامبات بسرعة، ودوّر على جانك أول ما الألتميت يبقى جاهز."
+        },
+        "mid": {
+          "en": "Time Turtle with your mid and roam, invade the enemy jungle only when you know where their jungler is.",
+          "ar": "ظبط الترتل مع الميد والرومر، وادخل جانجل الخصم بس لما تعرف الجانجلر بتاعهم فين."
+        },
+        "late": {
+          "en": "Keep Retribution for Lord and use your farm lead to pick off isolated enemies.",
+          "ar": "خلي الـ Retribution للورد واستغل إنك سابق في الفارم علشان تصطاد أي حد لوحده."
+        }
+      },
+      "positioning": [
+        {
+          "en": "Wait in fog or bushes and enter after the enemy uses their crowd control.",
+          "ar": "استنى في الضلمة أو البوش وادخل بعد ما الخصم يستخدم الـ CC بتاعه."
+        },
+        {
+          "en": "Do not dive the backline alone while their tank is still fresh.",
+          "ar": "متغطسش على الباك لاين لوحدك والتانك بتاعهم لسه سليم."
+        }
+      ],
+      "objectives": [
+        {
+          "en": "Secure every Turtle: it gives your whole team gold and EXP.",
+          "ar": "خد كل ترتل: بيدي التيم كله جولد و EXP."
+        },
+        {
+          "en": "Lord pushes lanes for you — take it after winning a fight.",
+          "ar": "اللورد بيزق اللاينات معاك — خده بعد ما تكسب فايت."
+        }
+      ],
+      "mistakes": [
+        {
+          "en": "Using Retribution on a minion when an objective is close.",
+          "ar": "ترمي الـ Retribution على كريب والأوبجكتيف قريب."
+        },
+        {
+          "en": "Farming while the enemy takes Turtle for free.",
+          "ar": "تفرم والخصم بياخد الترتل ببلاش."
+        }
+      ],
+      "recommendedSpellIds": [
+        "retribution"
+      ],
+      "recommendedEmblemIds": [
+        "assassin-emblem",
+        "fighter-emblem"
+      ],
+      "dataSource": "editorial",
+      "gameVersionId": "1.9.62"
+    },
+    {
+      "lane": "roam",
+      "title": {
+        "en": "Roam",
+        "ar": "Roam — الرومر"
+      },
+      "summary": {
+        "en": "Roamers protect the carry, start fights and give the team map control. Your value is your presence, not your gold.",
+        "ar": "الرومر بيحمي الكاري، بيبدأ الفايتات، وبيدي التيم سيطرة على الماب. قيمتك في وجودك مش في الجولد."
+      },
+      "primaryRoles": [
+        "tank",
+        "support"
+      ],
+      "rotation": {
+        "early": {
+          "en": "Stay with the gold lane at the start, then check bushes for the enemy jungler and help with the first Turtle.",
+          "ar": "خليك مع لاين الجولد في الأول، وبعدين افحص البوشات علشان الجانجلر بتاع الخصم وساعد في أول ترتل."
+        },
+        "mid": {
+          "en": "Move with your jungler, start fights on isolated enemies and peel for your marksman.",
+          "ar": "اتحرك مع الجانجلر، ابدأ فايتات على أي حد لوحده، واحمي الماركسمان."
+        },
+        "late": {
+          "en": "Engage on the best target or stand next to your carry and stop divers — read what your team needs.",
+          "ar": "ادخل على أحسن تارجت أو اقف جنب الكاري ووقّف اللي بيغطسوا — اقرا تيمك محتاج إيه."
+        }
+      },
+      "positioning": [
+        {
+          "en": "Walk in front of the team to scout bushes before your carries do.",
+          "ar": "امشي قدام التيم علشان تشوف البوشات قبل الكاري."
+        },
+        {
+          "en": "When you engage, look for 2–3 enemies grouped together.",
+          "ar": "لما تدخل، دوّر على 2–3 من الخصم واقفين جنب بعض."
+        }
+      ],
+      "objectives": [
+        {
+          "en": "Use your roam boots blessing and keep gold for your carries.",
+          "ar": "استخدم بركة جزمة الرومر وسيب الجولد للكاريز."
+        },
+        {
+          "en": "Hold the enemy back while your jungler takes Turtle or Lord.",
+          "ar": "عطّل الخصم وانت الجانجلر بياخد الترتل أو اللورد."
+        }
+      ],
+      "mistakes": [
+        {
+          "en": "Taking last hits from your marksman.",
+          "ar": "تاخد آخر ضربة في الكريبس من الماركسمان."
+        },
+        {
+          "en": "Engaging when your team is too far away to follow.",
+          "ar": "تدخل الفايت والتيم بعيد ومش هيلحقك."
+        }
+      ],
+      "recommendedSpellIds": [
+        "flicker",
+        "vengeance",
+        "aegis"
+      ],
+      "recommendedEmblemIds": [
+        "tank-emblem",
+        "support-emblem"
       ],
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"

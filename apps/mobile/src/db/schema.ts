@@ -5,7 +5,7 @@ import type { SqlDatabase } from './types';
  * `data`, plus a few denormalised columns used for filtering, sorting and search.
  * Bump LOCAL_SCHEMA_VERSION and add a migration step whenever the DDL changes.
  */
-export const LOCAL_SCHEMA_VERSION = 1;
+export const LOCAL_SCHEMA_VERSION = 2;
 
 /** Highest `data_versions.schema_version` this build of the app understands. */
 export const SUPPORTED_DATASET_SCHEMA_VERSION = 1;
@@ -84,7 +84,15 @@ CREATE TABLE IF NOT EXISTS builds (
 CREATE INDEX IF NOT EXISTS builds_hero_idx ON builds (hero_id);
 `;
 
-const MIGRATIONS: Record<number, string> = { 1: V1 };
+/** v2: editorial role & lane guides (dataset v3). */
+const V2 = `
+CREATE TABLE IF NOT EXISTS lane_guides (
+  lane TEXT PRIMARY KEY NOT NULL,
+  data TEXT NOT NULL
+);
+`;
+
+const MIGRATIONS: Record<number, string> = { 1: V1, 2: V2 };
 
 export async function migrate(db: SqlDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version', []);
@@ -111,4 +119,5 @@ export const GAME_TABLES = [
   'emblems',
   'battle_spells',
   'builds',
+  'lane_guides',
 ] as const;
