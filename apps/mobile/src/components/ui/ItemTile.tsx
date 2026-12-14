@@ -128,7 +128,6 @@ const styles = StyleSheet.create({
   },
   badgeText: { color: colors.text, fontSize: 10, fontWeight: fontWeight.bold },
   tile: {
-    flex: 1,
     alignItems: 'center',
     gap: spacing.sm,
     backgroundColor: colors.surface,

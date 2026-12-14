@@ -86,6 +86,13 @@ describe('repository', () => {
     assert.ok(strong.some((c) => c.hero.id === 'layla'));
   });
 
+  it('looks up skills by id', async () => {
+    const db = await seededDb();
+    const skills = await repo.getSkillsByIds(db, ['saber-ultimate', 'franco-s1', 'missing']);
+    assert.deepEqual(skills.map((s) => s.id).sort(), ['franco-s1', 'saber-ultimate']);
+    assert.deepEqual(await repo.getSkillsByIds(db, []), []);
+  });
+
   it('resolves item recipes in both directions', async () => {
     const db = await seededDb();
     const recipe = await repo.getItemRecipe(db, 'blade-of-despair');

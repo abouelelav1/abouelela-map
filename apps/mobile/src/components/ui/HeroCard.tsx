@@ -103,7 +103,6 @@ export function HeroCard({ hero, onPress, variant = 'grid', trailing, selected =
 
 const styles = StyleSheet.create({
   tile: {
-    flex: 1,
     alignItems: 'center',
     gap: spacing.sm,
     backgroundColor: colors.surface,

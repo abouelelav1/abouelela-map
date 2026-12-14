@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Updates from 'expo-updates';
-import { DevSettings, I18nManager } from 'react-native';
+import { DevSettings, I18nManager, Platform } from 'react-native';
 
 const RELOAD_GUARD_KEY = 'abouelela.rtl-reload-guard';
 const RELOAD_GUARD_WINDOW_MS = 15_000;
@@ -27,8 +27,17 @@ async function reloadApp(): Promise<void> {
  * @returns `true` if a reload was triggered.
  */
 export async function applyLayoutDirection(wantRTL: boolean): Promise<boolean> {
+  if (Platform.OS === 'web') {
+    // The web preview has no native layout direction: flip the document instead (no reload).
+    if (typeof document !== 'undefined') {
+      document.documentElement.dir = wantRTL ? 'rtl' : 'ltr';
+      document.documentElement.lang = wantRTL ? 'ar' : 'en';
+    }
+    return false;
+  }
+
   I18nManager.allowRTL(true);
-  I18nManager.swapLeftAndRightInRTL(true);
+  if (typeof I18nManager.swapLeftAndRightInRTL === 'function') I18nManager.swapLeftAndRightInRTL(true);
   if (directionMatches(wantRTL)) return false;
 
   const target = wantRTL ? 'rtl' : 'ltr';

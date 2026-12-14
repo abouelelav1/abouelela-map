@@ -2,6 +2,7 @@ import type { Hero } from '@abouelela/shared';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useLocalized } from '@/hooks/useLocalized';
+import { stripDirectionMarks } from '@/lib/rtl';
 import { colors, fontWeight, roleColors } from '@/theme';
 
 interface HeroAvatarProps {
@@ -18,7 +19,7 @@ export function HeroAvatar({ hero, size = 56 }: HeroAvatarProps) {
   const primary = hero.roles[0] ?? 'fighter';
   const secondary = hero.roles[1] ?? primary;
   const color = roleColors[primary];
-  const name = l(hero.name);
+  const name = stripDirectionMarks(l(hero.name));
   const initials = name.slice(0, 2).toUpperCase();
 
   return (

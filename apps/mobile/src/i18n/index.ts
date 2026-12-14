@@ -28,12 +28,20 @@ export function detectDeviceLocale(): Locale {
   return DEFAULT_LOCALE;
 }
 
+/** Prefix Arabic UI strings with a right-to-left mark so lines that start with an English game term stay RTL. */
+const rtlMarkPostProcessor = {
+  type: 'postProcessor' as const,
+  name: 'rtlMark',
+  process: (value: string, _key: string | string[], _options: unknown, translator: { language?: string }) =>
+    translator.language === 'ar' && value.length > 0 && !value.startsWith('\u200F') ? `\u200F${value}` : value,
+};
+
 let initialized = false;
 
 export function initI18n(locale: Locale): typeof i18n {
   if (!initialized) {
     initialized = true;
-    void i18n.use(initReactI18next).init({
+    void i18n.use(initReactI18next).use(rtlMarkPostProcessor).init({
       resources,
       lng: locale,
       fallbackLng: 'en',
@@ -41,6 +49,7 @@ export function initI18n(locale: Locale): typeof i18n {
       interpolation: { escapeValue: false },
       returnNull: false,
       initAsync: false,
+      postProcess: ['rtlMark'],
     });
   } else if (i18n.language !== locale) {
     void i18n.changeLanguage(locale);

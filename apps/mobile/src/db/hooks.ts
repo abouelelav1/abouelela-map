@@ -61,6 +61,11 @@ export function useHeroSkills(heroId: string | undefined) {
   });
 }
 
+export function useSkillsByIds(ids: readonly string[]) {
+  const db = useGameDb();
+  return useQuery({ queryKey: gameKeys.skillsByIds(ids), queryFn: () => repo.getSkillsByIds(db, ids), ...local });
+}
+
 export function useCountersFor(heroId: string | undefined) {
   const db = useGameDb();
   return useQuery({

@@ -29,9 +29,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 60 + insets.bottom,
+          height: 66 + insets.bottom,
           paddingTop: 6,
-          paddingBottom: Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 10),
         },
         sceneStyle: { backgroundColor: colors.background },
         tabBarIcon: ({ focused, color, size }) => {

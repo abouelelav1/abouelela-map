@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   quickTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   quickDesc: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   hRow: { flexDirection: 'row', gap: spacing.md },
-  featuredCard: { width: 136, flex: 0 },
+  featuredCard: { width: 136 },
   counterCard: {
     backgroundColor: colors.surface,
     borderColor: colors.border,

@@ -17,6 +17,20 @@ export function ltr(term: string): string {
   return `${LRI}${term}${PDI}`;
 }
 
+/** Right-to-left mark: forces an RTL paragraph even when Arabic text starts with an English term. */
+export const RLM = '\u200F';
+
+/** Prefix Arabic display text so mixed Arabic/English lines (e.g. "Void Projectile للتبطيء") keep RTL order. */
+export function withBaseDirection(text: string, locale: string): string {
+  if (locale !== 'ar' || text.length === 0 || text.startsWith(RLM)) return text;
+  return `${RLM}${text}`;
+}
+
+/** Remove direction marks (e.g. before taking initials or comparing strings). */
+export function stripDirectionMarks(text: string): string {
+  return text.replace(/[\u200e\u200f\u2066-\u2069]/g, '');
+}
+
 export function isRTL(): boolean {
   return I18nManager.isRTL;
 }
