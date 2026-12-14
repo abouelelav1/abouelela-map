@@ -9,9 +9,13 @@
   ],
   "scripts": {
     "mobile": "npm --workspace @abouelela/mobile run start",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:db": "node supabase/tests/rls.test.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
   }
 }

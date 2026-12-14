@@ -15,3 +15,10 @@
 - `LanguageSwitcher` segmented control (Profile → Settings). `expo-localization` plugin with `supportsRTL`.
 - Tabs: Home, Heroes, Compete, Explore, Profile (Ionicons, gold active tint). Compete/Explore hubs list upcoming tools with a "Coming soon" badge until their tasks land.
 - Verified: `tsc --noEmit` clean; Android bundle exports.
+
+## Task 3 — Supabase schema + RLS (2026-12-14)
+- `supabase/migrations/001_v1_schema.sql`: enums (roles, lanes, difficulty, item categories, skill slots, data source, admin role, draft side/action, locale) and all 16 tables plus `data_versions` (offline snapshot feed) and a `public_profiles` view for build author names.
+- Game knowledge uses stable slug PKs, bilingual jsonb validated by `is_localized()`, and always carries `data_source` + `game_version_id`.
+- RLS on every table: anon/auth read published knowledge; only `admin_roles` members write it; profiles, game accounts and drafts are owner-only; builds public/owner/admin; audit logs admin-read, trigger-written only.
+- Triggers: profile auto-creation on sign-up, `updated_at`, audit trail (actor = `auth.uid()`), players can't self-verify MLBB accounts, max 5 picks/bans per side, single current patch.
+- `npm run test:db` applies the migration to in-memory Postgres (PGlite) and runs 25 RLS/constraint assertions — all passing.
