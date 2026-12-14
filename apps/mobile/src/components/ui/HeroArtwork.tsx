@@ -25,6 +25,8 @@ interface HeroArtworkProps {
   height: number;
   /** `circle` portraits clip to a circle; `banner` fills a rectangle (hero header). */
   shape?: 'circle' | 'banner';
+  /** Draw the name monogram in the SVG fallback (turn off under a large title). Default true. */
+  monogram?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -34,14 +36,14 @@ interface HeroArtworkProps {
  * radial backdrop, rune rings, energy slashes, the role silhouette and a Rajdhani monogram.
  * The same component falls back automatically if the image fails to load.
  */
-export function HeroArtwork({ hero, width, height, shape = 'circle', style }: HeroArtworkProps) {
+export function HeroArtwork({ hero, width, height, shape = 'circle', monogram = true, style }: HeroArtworkProps) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(hero.imageUrl) && !failed;
   const radius = shape === 'circle' ? Math.min(width, height) / 2 : 0;
 
   return (
     <View style={[{ width, height, borderRadius: radius, overflow: 'hidden', backgroundColor: colors.background }, style]}>
-      <FallbackArt hero={hero} width={width} height={height} shape={shape} />
+      <FallbackArt hero={hero} width={width} height={height} shape={shape} monogram={monogram} />
       {showImage ? (
         <Image
           source={{ uri: hero.imageUrl! }}
@@ -58,7 +60,7 @@ export function HeroArtwork({ hero, width, height, shape = 'circle', style }: He
   );
 }
 
-function FallbackArt({ hero, width, height, shape }: Omit<HeroArtworkProps, 'style'>) {
+function FallbackArt({ hero, width, height, shape, monogram }: Omit<HeroArtworkProps, 'style'>) {
   const l = useLocalized();
   const uid = useId().replace(/:/g, '');
   const primary = hero.roles[0] ?? 'fighter';
@@ -137,6 +139,7 @@ function FallbackArt({ hero, width, height, shape }: Omit<HeroArtworkProps, 'sty
       })}
 
       {/* Monogram */}
+      {monogram ? (
       <SvgText
         x={cx}
         y={cy + size * (banner ? 0.1 : 0.12)}
@@ -152,6 +155,7 @@ function FallbackArt({ hero, width, height, shape }: Omit<HeroArtworkProps, 'sty
       >
         {initials}
       </SvgText>
+      ) : null}
     </Svg>
   );
 }

@@ -160,7 +160,7 @@ function HeroBanner({ hero, topInset }: { hero: Hero; topInset: number }) {
 
   return (
     <View style={{ height }}>
-      <HeroArtwork hero={hero} width={width} height={height} shape="banner" />
+      <HeroArtwork hero={hero} width={width} height={height} shape="banner" monogram={false} />
       <LinearGradient colors={['rgba(9,9,15,0.55)', 'rgba(9,9,15,0)']} style={styles.topShade} pointerEvents="none" />
       <LinearGradient colors={gradients.fadeToBackground} locations={[0.35, 0.72, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <Animated.View entering={FadeInUp.duration(380)} style={styles.bannerText}>

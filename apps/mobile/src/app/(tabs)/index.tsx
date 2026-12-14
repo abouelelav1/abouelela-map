@@ -77,7 +77,7 @@ function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
       {({ pressed }) => (
         <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlight}>
           <View style={styles.spotlightArt} pointerEvents="none">
-            <HeroArtwork hero={hero} width={260} height={220} shape="banner" />
+            <HeroArtwork hero={hero} width={260} height={220} shape="banner" monogram={false} />
             <LinearGradient
               colors={['rgba(9,9,15,0)', 'rgba(9,9,15,0.9)']}
               start={{ x: isRTL() ? 1 : 0, y: 0 }}
