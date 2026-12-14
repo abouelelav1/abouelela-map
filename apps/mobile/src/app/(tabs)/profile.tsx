@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Screen } from '@/components/layout/Screen';
+import { OfflineDataCard } from '@/components/OfflineDataCard';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 export default function ProfileScreen() {
@@ -30,6 +31,8 @@ export default function ProfileScreen() {
         <Text style={styles.label}>{t('profile.language')}</Text>
         <LanguageSwitcher />
       </View>
+
+      <OfflineDataCard />
 
       <Text style={styles.section}>{t('profile.about')}</Text>
       <View style={styles.card}>

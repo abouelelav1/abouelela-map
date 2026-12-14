@@ -5,7 +5,7 @@
 - [x] Task 2: Configure bilingual i18n (`ar` RTL / `en` LTR) with language switcher, RTL-safe layout helpers, and base 5-tab navigation shell (Home, Heroes, Compete/Draft, Explore/Items, Profile).
 - [x] Task 3: Write complete Supabase PostgreSQL migrations (`/supabase/migrations/001_v1_schema.sql`) and RLS policies for: `profiles`, `game_accounts`, `game_versions`, `heroes`, `hero_skills`, `hero_counters`, `items`, `item_components`, `emblems`, `battle_spells`, `builds`, `build_items`, `drafts`, `draft_picks`, `admin_roles`, `audit_logs`.
 - [x] Task 4: Create realistic bilingual (AR/EN) seed dataset (`/packages/shared/seed/mlbb-seed.json`) with 12 iconic MLBB heroes (across Tank, Fighter, Assassin, Mage, Marksman, Support), their skills, counter relationships with explanations, 20 core items with components/passives, emblems, battle spells, and sample builds.
-- [ ] Task 5: Implement Offline SQLite engine (`/apps/mobile/src/db/`) using `expo-sqlite` that initializes from the bundled seed JSON on first launch and supports versioned sync via `data_versions`, with clean query hooks via TanStack Query.
+- [x] Task 5: Implement Offline SQLite engine (`/apps/mobile/src/db/`) using `expo-sqlite` that initializes from the bundled seed JSON on first launch and supports versioned sync via `data_versions`, with clean query hooks via TanStack Query.
 
 ## Phase 2: Core UI & Game Intelligence Screens (Monday Night -> Tuesday)
 - [ ] Task 6: Build reusable Gaming Premium UI kit (`/apps/mobile/src/components/ui/`): `HeroCard`, `ItemTile`, `RoleBadge`, `EffectivenessBar`, `SearchBar`, `FilterChips`, `SkeletonCard`, `EmptyState`, `SectionHeader`.

@@ -28,3 +28,12 @@
 - Everything is AR/EN, labelled `editorial` + patch `1.9.62`, with an explicit "not official Moonton data" disclaimer in `meta`.
 - `packages/shared/src/schemas.ts`: Zod schemas + inferred types for the whole dataset and `findDatasetIntegrityIssues()` (broken IDs, duplicates, missing passive/ultimate, foreign key skills, emblem talents). Seed passes with zero issues.
 - Shared package exports the seed at `@abouelela/shared/seed/mlbb-seed.json`.
+
+## Task 5 — Offline SQLite engine (2026-12-14)
+- `apps/mobile/src/db/`: local schema with `PRAGMA user_version` migrations; validated dataset records stored as JSON plus indexed columns (roles/lanes/difficulty/tier, normalised AR/EN `search_text`).
+- `bootstrap.ts` imports the bundled `mlbb-seed.json` on first launch (or when an app update ships a newer seed); never downgrades a remotely synced dataset.
+- `sync.ts` pulls the newest published Supabase `data_versions` snapshot: schema-version gate, SHA-256 over `canonicalJson(payload)` (expo-crypto), Zod + referential-integrity validation, then an atomic transactional import.
+- `repository.ts` queries: hero filters, featured/meta heroes, skills, countered-by / strong-against, items + recipes (both directions), emblems, spells, builds, current patch, data info, and global search across heroes/counters/items/emblems/spells with Arabic spelling normalisation.
+- TanStack Query hooks (`networkMode: 'always'`, keys under `['game']`, invalidated after a sync) and `GameDataProvider` with loading / error-with-retry states. Profile shows the installed data version, patch, origin and a "Check for updates" action.
+- Supabase public client (`src/lib/supabase.ts`) reads only `EXPO_PUBLIC_*` URL + anon key; app runs fully offline when unset.
+- `npm test -w @abouelela/mobile`: 15 engine tests on Node's built-in SQLite (bootstrap, filters, Arabic search, counters, recipes, search, sync update / checksum mismatch / broken refs / unsupported schema / rollback) — all passing. Typecheck covers app + tests.
