@@ -66,6 +66,12 @@ const ar: TranslationShape = {
     guestBody: 'كل أدلة الأبطال والكاونترات والأيتمز شغالة أوفلاين من غير حساب. تسجيل الدخول لحفظ البيلدات والدرافت جاي قريب.',
     guestCta: 'تصفح الأبطال',
     guestDismiss: 'إخفاء',
+    spotlight: 'بطل في الضوء',
+    openGuide: 'افتح دليل البطل',
+    editorialScore: 'تقييم تحريري',
+    kpiHeroes: 'أبطال',
+    kpiItems: 'معدات',
+    kpiMatchups: 'مواجهات',
     noFeatured: 'مفيش أبطال مميزين في البيانات دي لسه.',
   },
   heroes: {

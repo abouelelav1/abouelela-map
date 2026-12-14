@@ -66,6 +66,12 @@ const en = {
     guestCta: 'Browse heroes',
     guestDismiss: 'Dismiss',
     noFeatured: 'No featured heroes in this dataset yet.',
+    spotlight: 'Hero spotlight',
+    openGuide: 'Open hero guide',
+    editorialScore: 'Editorial score',
+    kpiHeroes: 'Heroes',
+    kpiItems: 'Items',
+    kpiMatchups: 'Matchups',
   },
   heroes: {
     title: 'Heroes',

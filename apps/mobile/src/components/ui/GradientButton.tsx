@@ -1,17 +1,32 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
 
 interface GradientButtonProps {
   label: string;
-  onPress: () => void;
+  /** Omit to render a purely visual button inside an already-pressable parent (no nested buttons). */
+  onPress?: () => void;
   variant?: 'primary' | 'gold' | 'ghost';
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
 }
 
 export function GradientButton({ label, onPress, variant = 'primary', style, disabled }: GradientButtonProps) {
+  if (!onPress) {
+    return (
+      <View style={[variant === 'primary' && shadow.glow, style]} importantForAccessibility="no-hide-descendants">
+        <LinearGradient
+          colors={variant === 'gold' ? gradients.gold : gradients.primary}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.base}
+        >
+          <Text style={[styles.text, variant === 'gold' && styles.goldText]}>{label}</Text>
+        </LinearGradient>
+      </View>
+    );
+  }
   if (variant === 'ghost') {
     return (
       <Pressable

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { Hero, HeroCounter } from '@abouelela/shared';
 import { useRouter, type Href } from 'expo-router';
 import { useMemo } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,17 +12,25 @@ import {
   EffectivenessBar,
   EmptyState,
   ErrorState,
+  GlowRing,
+  GradientBackground,
+  GradientButton,
+  GradientCard,
   HeroAvatar,
   HeroCard,
+  RatingRing,
+  RoleBadge,
   SearchBar,
   SectionHeader,
   SkeletonBlock,
   SkeletonCard,
+  StatTile,
 } from '@/components/ui';
-import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes } from '@/db';
+import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes, useItems } from '@/db';
+import { heroGuideScore } from '@/features/hero/score';
 import { useLocalized } from '@/hooks/useLocalized';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } from '@/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -31,10 +40,13 @@ export default function HomeScreen() {
   const openHero = (id: string) => router.push({ pathname: '/hero/[id]', params: { id } });
 
   return (
+    <GradientBackground>
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Header />
         <SearchBar onPress={() => router.push('/search')} placeholder={t('search.placeholder')} />
+        <Spotlight onOpen={openHero} />
+        <KpiRow />
         <GuestBanner onBrowse={() => router.push('/heroes')} />
         <QuickAccess />
         <FeaturedHeroes onOpen={openHero} />
@@ -42,6 +54,73 @@ export default function HomeScreen() {
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </ScrollView>
     </SafeAreaView>
+    </GradientBackground>
+  );
+}
+
+/** Featured banner card: top meta hero on the purple highlight gradient with its editorial rating ring. */
+function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
+  const { t } = useTranslation();
+  const l = useLocalized();
+  const featured = useFeaturedHeroes(6);
+  const hero = featured.data?.[0];
+
+  if (featured.isPending) return <SkeletonBlock height={188} rounded={radius.xl} />;
+  if (featured.isError) return <ErrorState onRetry={() => void featured.refetch()} />;
+  if (!hero) return null;
+
+  return (
+    <Pressable onPress={() => onOpen(hero.id)} accessibilityRole="button" accessibilityLabel={`${t('home.spotlight')}: ${l(hero.name)}`}>
+      {({ pressed }) => (
+        <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlight}>
+          <View style={styles.spotlightText}>
+            <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.spotlightTag}>
+              <Text style={styles.spotlightTagText}>{t('home.spotlight')}</Text>
+            </LinearGradient>
+            <Text style={styles.spotlightName} numberOfLines={1} adjustsFontSizeToFit>
+              {l(hero.name)}
+            </Text>
+            <Text style={styles.spotlightTitle} numberOfLines={1}>
+              {l(hero.title)}
+            </Text>
+            <View style={styles.badgeRow}>
+              {hero.roles.map((role) => (
+                <RoleBadge key={role} role={role} />
+              ))}
+            </View>
+            <GradientButton label={t('home.openGuide')} variant="gold" style={styles.spotlightCta} />
+          </View>
+          <View style={styles.spotlightRing}>
+            <RatingRing
+              score={heroGuideScore(hero)}
+              label={t('home.editorialScore')}
+              size={118}
+              innerValues={[
+                { value: hero.ratings.offense, color: colors.danger },
+                { value: hero.ratings.durability, color: colors.success },
+              ]}
+            />
+          </View>
+        </GradientCard>
+      )}
+    </Pressable>
+  );
+}
+
+/** 3-column compact KPI cards with real offline dataset counts. */
+function KpiRow() {
+  const { t } = useTranslation();
+  const heroes = useHeroes();
+  const items = useItems();
+  const counters = useAllCounters();
+  const value = (q: { isPending: boolean; isError: boolean; data?: readonly unknown[] }) =>
+    q.isPending ? '…' : q.isError || !q.data ? '—' : q.data.length;
+  return (
+    <View style={styles.kpiRow}>
+      <StatTile value={value(heroes)} label={t('home.kpiHeroes')} icon="people" accent={colors.primaryHover} />
+      <StatTile value={value(items)} label={t('home.kpiItems')} icon="cube" accent={colors.gold} />
+      <StatTile value={value(counters)} label={t('home.kpiMatchups')} icon="flash" accent={colors.danger} />
+    </View>
   );
 }
 
@@ -74,25 +153,21 @@ function GuestBanner({ onBrowse }: { onBrowse: () => void }) {
   const dismiss = useSettingsStore((s) => s.dismissGuestBanner);
   if (dismissed) return null;
   return (
-    <View style={styles.banner}>
+    <GradientCard glow contentStyle={styles.banner}>
       <View style={styles.bannerTop}>
-        <View style={styles.bannerIcon}>
-          <Ionicons name="game-controller" size={22} color={colors.goldHighlight} />
-        </View>
+        <GlowRing size={44} color={colors.goldHighlight} colorEnd={colors.primary}>
+          <Ionicons name="game-controller" size={20} color={colors.goldHighlight} />
+        </GlowRing>
         <View style={styles.flex}>
           <Text style={styles.bannerTitle}>{t('home.guestTitle')}</Text>
           <Text style={styles.bannerBody}>{t('home.guestBody')}</Text>
         </View>
       </View>
       <View style={styles.bannerActions}>
-        <Pressable onPress={onBrowse} accessibilityRole="button" style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}>
-          <Text style={styles.primaryBtnText}>{t('home.guestCta')}</Text>
-        </Pressable>
-        <Pressable onPress={dismiss} accessibilityRole="button" style={({ pressed }) => [styles.ghostBtn, pressed && styles.pressed]}>
-          <Text style={styles.ghostBtnText}>{t('home.guestDismiss')}</Text>
-        </Pressable>
+        <GradientButton label={t('home.guestCta')} onPress={onBrowse} />
+        <GradientButton label={t('home.guestDismiss')} onPress={dismiss} variant="ghost" />
       </View>
-    </View>
+    </GradientCard>
   );
 }
 
@@ -117,9 +192,16 @@ function QuickAccess() {
             accessibilityLabel={`${tile.title}, ${tile.desc}`}
             style={({ pressed }) => [styles.quickTile, { borderColor: `${tile.color}55` }, pressed && styles.pressed]}
           >
-            <View style={[styles.quickIcon, { backgroundColor: `${tile.color}22` }]}>
-              <Ionicons name={tile.icon} size={22} color={tile.color} />
-            </View>
+            <LinearGradient
+              colors={[`${tile.color}2E`, 'rgba(20,18,34,0)']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill}
+              pointerEvents="none"
+            />
+            <GlowRing size={40} color={tile.color} style={styles.quickIcon}>
+              <Ionicons name={tile.icon} size={18} color={tile.color} />
+            </GlowRing>
             <Text style={styles.quickTitle}>{tile.title}</Text>
             <Text style={styles.quickDesc} numberOfLines={1}>
               {tile.desc}
@@ -214,11 +296,11 @@ function TopCounters({ onOpen }: { onOpen: (id: string) => void }) {
         style={({ pressed }) => [styles.counterCard, pressed && styles.pressed]}
       >
         <View style={styles.counterHead}>
-          <HeroAvatar hero={counter} size={40} />
+          <HeroAvatar hero={counter} size={40} showRoleBadge />
           <Text style={styles.counterTitle} numberOfLines={1}>
             {t('home.counterLine', { counter: l(counter.name), hero: l(hero.name) })}
           </Text>
-          <HeroAvatar hero={hero} size={40} />
+          <HeroAvatar hero={hero} size={40} ringColor={colors.danger} />
         </View>
         <EffectivenessBar value={c.effectiveness} />
         <Text style={styles.counterReason} numberOfLines={2}>
@@ -237,12 +319,22 @@ function TopCounters({ onOpen }: { onOpen: (id: string) => void }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.xl },
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   welcome: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   appName: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
+  spotlight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+  spotlightText: { flex: 1, gap: spacing.xs, alignItems: 'flex-start' },
+  spotlightTag: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
+  spotlightTagText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },
+  spotlightName: { color: colors.text, fontSize: fontSize.display, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
+  spotlightTitle: { color: '#DDD6FE', fontSize: fontSize.sm, textAlign: 'left' },
+  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
+  spotlightCta: { marginTop: spacing.sm },
+  spotlightRing: { alignItems: 'center', justifyContent: 'center' },
+  kpiRow: { flexDirection: 'row', gap: spacing.sm },
   patchBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -256,30 +348,11 @@ const styles = StyleSheet.create({
   },
   patchDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.success },
   patchText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
-  banner: {
-    backgroundColor: colors.surface,
-    borderColor: colors.primary,
-    borderWidth: 1,
-    borderRadius: radius.xl,
-    padding: spacing.lg,
-    gap: spacing.md,
-  },
-  bannerTop: { flexDirection: 'row', gap: spacing.md },
-  bannerIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.md,
-    backgroundColor: colors.goldMuted,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  banner: { gap: spacing.md },
+  bannerTop: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
   bannerTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   bannerBody: { color: colors.textSecondary, fontSize: fontSize.sm, lineHeight: 20, textAlign: 'left' },
   bannerActions: { flexDirection: 'row', gap: spacing.sm },
-  primaryBtn: { backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm + 2 },
-  primaryBtnText: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
-  ghostBtn: { borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm + 2, borderWidth: 1, borderColor: colors.border },
-  ghostBtnText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   pressed: { opacity: 0.82 },
   section: { gap: spacing.md },
   quickGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md },
@@ -290,8 +363,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: spacing.md,
     gap: spacing.xs,
+    overflow: 'hidden',
   },
-  quickIcon: { width: 40, height: 40, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xs },
+  quickIcon: { marginBottom: spacing.xs },
   quickTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   quickDesc: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   hRow: { flexDirection: 'row', gap: spacing.md },
