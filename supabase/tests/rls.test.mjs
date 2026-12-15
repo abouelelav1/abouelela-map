@@ -560,5 +560,58 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('010: closed tickets take no more player messages', () => as('authenticated', u1, `insert into public.support_ticket_messages (ticket_id, author_id, body) values ('${tk.id}', '${u1}', 'one more thing')`));
 }
 
+// =====================================================================================
+// MOBA PRO 013: reference game facts (dataset schema v2) load into the database
+// =====================================================================================
+{
+  const tips = `'{"early":{"en":"a","ar":"ا"},"mid":{"en":"b","ar":"ب"},"late":{"en":"c","ar":"ج"}}'`;
+  await expectError('013: editorial heroes still need an overview', () => db.query(`insert into public.heroes (id, name, title, roles, lanes, difficulty, overview, phase_tips, game_version_id) values ('x-ed', '{"en":"X","ar":"س"}', '{"en":"X","ar":"س"}', '{tank}', '{roam}', 'easy', null, ${tips}, '1.9.62')`));
+  await expectError('013: editorial heroes cannot hold an empty rating', () => db.query(`insert into public.heroes (id, name, title, roles, lanes, difficulty, overview, phase_tips, ratings, game_version_id) values ('x-ed2', '{"en":"X","ar":"س"}', '{"en":"X","ar":"س"}', '{tank}', '{roam}', 'easy', '{"en":"o","ar":"و"}', ${tips}, '{"mobility":null}', '1.9.62')`));
+  check('013: a facts-only reference hero loads without overview / tips', (await db.query(`insert into public.heroes (id, name, title, roles, lanes, difficulty, overview, phase_tips, ratings, data_source, editorial_status, translation_status, game_version_id, is_published)
+    values ('x-ref', '{"en":"X","ar":"س"}', '{"en":"X","ar":"س"}', '{mage}', '{mid}', 'hard', null, null, '{"durability":30,"offense":70,"control":10,"mobility":null,"support":null}', 'reference', 'facts', 'draft', '1.9.62', true) returning id`)).rows.length === 1);
+  await expectError('013: editorial counters still need a reason', () => db.query(`insert into public.hero_counters (hero_id, counter_hero_id, effectiveness, reason, game_version_id) values ('x-ref', 'tigreal', 70, null, '1.9.62')`));
+  check('013: an official reference matchup loads without a reason', (await db.query(`insert into public.hero_counters (hero_id, counter_hero_id, effectiveness, reason, data_source, game_version_id) values ('x-ref', 'tigreal', 70, null, 'reference', '1.9.62') returning id`)).rows.length === 1);
+  await expectError('013: editorial item passives still need a description', () => db.query(`insert into public.items (id, name, category, tier, price, passive, game_version_id) values ('x-item', '{"en":"X","ar":"س"}', 'attack', 3, 100, '{"name":{"en":"P","ar":"ب"},"description":null}', '1.9.62')`));
+  check('013: a reference item may know only the passive name', (await db.query(`insert into public.items (id, name, category, tier, price, passive, data_source, translation_status, game_version_id) values ('x-item', '{"en":"X","ar":"س"}', 'attack', 3, 100, '{"name":{"en":"P","ar":"ب"},"description":null}', 'reference', 'draft', '1.9.62') returning id`)).rows.length === 1);
+
+  // The real bundled dataset loads row by row (what the admin snapshot import will do).
+  const seed = JSON.parse(readFileSync(fileURLToPath(new URL('../../packages/shared/seed/mlbb-seed.json', import.meta.url)), 'utf8'));
+  for (const v of seed.gameVersions) await db.query(`insert into public.game_versions (id, name, released_at, is_current) values ($1, $2, $3, false) on conflict (id) do nothing`, [v.id, JSON.stringify(v.name), v.releasedAt]);
+  for (const s of seed.battleSpells) await db.query(`insert into public.battle_spells (id, name, description, cooldown_seconds, recommended_roles, recommended_lanes, tips, data_source, translation_status, game_version_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (id) do nothing`,
+    [s.id, JSON.stringify(s.name), JSON.stringify(s.description), s.cooldownSeconds, `{${s.recommendedRoles.join(',')}}`, `{${s.recommendedLanes.join(',')}}`, s.tips ? JSON.stringify(s.tips) : null, s.dataSource, s.translationStatus ?? 'reviewed', s.gameVersionId]);
+  let heroes = 0;
+  for (const h of seed.heroes) {
+    await db.query(`insert into public.heroes (id, name, title, roles, lanes, difficulty, specialties, overview, ratings, phase_tips, combos, recommended_emblem_ids, recommended_spell_ids, tier, is_meta, image_url, data_source, editorial_status, translation_status, game_version_id)
+      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20) on conflict (id) do nothing`,
+      [h.id, JSON.stringify(h.name), JSON.stringify(h.title), `{${h.roles.join(',')}}`, `{${h.lanes.join(',')}}`, h.difficulty, JSON.stringify(h.specialties), h.overview ? JSON.stringify(h.overview) : null,
+       JSON.stringify(h.ratings), h.phaseTips ? JSON.stringify(h.phaseTips) : null, JSON.stringify(h.combos), `{${h.recommendedEmblemIds.join(',')}}`, `{${h.recommendedSpellIds.join(',')}}`,
+       h.tier, h.isMeta, h.imageUrl ?? null, h.dataSource, h.editorialStatus ?? 'full', h.translationStatus ?? 'reviewed', h.gameVersionId]);
+    heroes++;
+  }
+  let skills = 0;
+  for (const s of seed.heroSkills) {
+    await db.query(`insert into public.hero_skills (id, hero_id, slot, name, description, cooldown_seconds, mana_cost, tags, translation_status) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (id) do nothing`,
+      [s.id, s.heroId, s.slot, JSON.stringify(s.name), JSON.stringify(s.description), s.cooldownSeconds, s.manaCost, `{${s.tags.map((t) => `"${t}"`).join(',')}}`, s.translationStatus ?? 'reviewed']);
+    skills++;
+  }
+  let items = 0;
+  for (const i of seed.items) {
+    await db.query(`insert into public.items (id, name, category, tier, price, stats, passive, when_to_buy, when_not_to_buy, alternative_item_ids, data_source, translation_status, game_version_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) on conflict (id) do nothing`,
+      [i.id, JSON.stringify(i.name), i.category, i.tier, i.price, JSON.stringify(i.stats), i.passive ? JSON.stringify(i.passive) : null, i.whenToBuy ? JSON.stringify(i.whenToBuy) : null,
+       i.whenNotToBuy ? JSON.stringify(i.whenNotToBuy) : null, `{${i.alternativeItemIds.join(',')}}`, i.dataSource, i.translationStatus ?? 'reviewed', i.gameVersionId]);
+    items++;
+  }
+  let counters = 0;
+  for (const c of seed.heroCounters) {
+    await db.query(`insert into public.hero_counters (hero_id, counter_hero_id, effectiveness, reason, key_skill_ids, recommended_item_ids, mistakes_to_avoid, data_source, game_version_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (hero_id, counter_hero_id) do nothing`,
+      [c.heroId, c.counterHeroId, c.effectiveness, c.reason ? JSON.stringify(c.reason) : null, `{${c.keySkillIds.join(',')}}`, `{${c.recommendedItemIds.join(',')}}`, c.mistakesToAvoid ? JSON.stringify(c.mistakesToAvoid) : null, c.dataSource, c.gameVersionId]);
+    counters++;
+  }
+  const loaded = (await db.query(`select (select count(*)::int from public.heroes where editorial_status = 'facts') as facts, (select count(*)::int from public.hero_counters where data_source = 'reference') as refc`)).rows[0];
+  check(`013: the whole bundled dataset loads (${heroes} heroes, ${skills} skills, ${items} items, ${counters} counters)`, heroes === seed.heroes.length && skills === seed.heroSkills.length && items === seed.items.length && counters === seed.heroCounters.length);
+  check(`013: facts-only heroes and reference matchups are labelled (${loaded.facts} facts heroes, ${loaded.refc} reference counters)`, loaded.facts >= 100 && loaded.refc >= 1);
+  check('013: guests see published reference heroes', (await as('anon', null, `select id from public.heroes where editorial_status = 'facts'`)).rows.length >= 100);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

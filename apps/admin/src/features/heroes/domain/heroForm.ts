@@ -98,7 +98,10 @@ export interface HeroRow {
   tier: Tier | null;
   is_meta: boolean;
   image_url: string | null;
-  data_source: 'editorial' | 'community';
+  data_source: 'editorial' | 'community' | 'reference';
+  /** Migration 013: 'facts' heroes have no guide yet; saving the full form in the admin makes them 'full'. */
+  editorial_status: 'full' | 'facts';
+  translation_status: 'reviewed' | 'draft';
   game_version_id: string;
   is_published: boolean;
   deleted_at: string | null;
@@ -324,6 +327,9 @@ export function toHeroWrite(input: HeroInput): HeroWrite {
     is_meta: input.isMeta,
     image_url: input.imageUrl,
     data_source: 'editorial',
+    // Everything in the form was written or checked by an editor.
+    editorial_status: 'full',
+    translation_status: 'reviewed',
     game_version_id: input.gameVersionId,
     is_published: input.isPublished,
   };

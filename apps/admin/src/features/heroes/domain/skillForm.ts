@@ -40,7 +40,11 @@ export interface SkillRow {
   updated_at: string;
 }
 
-export type SkillWrite = Pick<SkillRow, 'id' | 'hero_id' | 'slot' | 'name' | 'description' | 'mana_cost' | 'tags'> & { cooldown_seconds: number | null };
+export type SkillWrite = Pick<SkillRow, 'id' | 'hero_id' | 'slot' | 'name' | 'description' | 'mana_cost' | 'tags'> & {
+  cooldown_seconds: number | null;
+  /** Saving in the admin marks a draft Arabic translation as reviewed (migration 013). */
+  translation_status: 'reviewed';
+};
 
 export const skillIdFor = (heroId: string, slot: SkillSlot) => `${heroId}-${slot}`;
 
@@ -124,6 +128,7 @@ export function toSkillWrite(heroId: string, input: SkillInput, existingId?: str
     cooldown_seconds: input.cooldownSeconds,
     mana_cost: input.manaCost,
     tags: input.tags,
+    translation_status: 'reviewed',
   };
 }
 
