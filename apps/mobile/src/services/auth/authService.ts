@@ -1,5 +1,8 @@
 import type { Locale } from '@abouelela/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
+
+import type { RecoveryLink } from '@/domain/account/recovery';
 
 import { AuthFailure, toAuthFailure } from '@/domain/account/authErrors';
 
@@ -14,9 +17,16 @@ export interface AuthService {
   signIn(email: string, password: string): Promise<void>;
   /** Returns true when the project requires e-mail confirmation before the first sign-in. */
   signUp(input: { email: string; password: string; displayName: string; locale: Locale }): Promise<{ needsConfirmation: boolean }>;
+  /** E-mails a reset link that opens the app at /auth/reset. */
   sendPasswordReset(email: string): Promise<void>;
+  /** Signs in with the recovery link so the password can be changed. */
+  beginRecovery(link: RecoveryLink): Promise<void>;
+  updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;
 }
+
+/** Deep link the reset e-mail returns to. Add it to Supabase → Auth → URL configuration → Redirect URLs. */
+export const passwordResetRedirect = () => Linking.createURL('/auth/reset');
 
 class SupabaseAuthService implements AuthService {
   readonly available = true;
@@ -39,7 +49,27 @@ class SupabaseAuthService implements AuthService {
   }
 
   async sendPasswordReset(email: string) {
-    const { error } = await this.client.auth.resetPasswordForEmail(normalizeEmail(email)).catch((e: unknown) => ({ error: e }));
+    const { error } = await this.client.auth
+      .resetPasswordForEmail(normalizeEmail(email), { redirectTo: passwordResetRedirect() })
+      .catch((e: unknown) => ({ error: e }));
+    if (error) throw toAuthFailure(error);
+  }
+
+  async beginRecovery(link: RecoveryLink) {
+    if (link.kind === 'error') throw new AuthFailure(link.reason === 'expired' ? 'reset_link_expired' : 'reset_link_invalid');
+    if (link.kind === 'none') throw new AuthFailure('reset_link_invalid');
+    const { error } =
+      link.kind === 'tokens'
+        ? await this.client.auth.setSession({ access_token: link.accessToken, refresh_token: link.refreshToken }).catch((e: unknown) => ({ error: e }))
+        : await this.client.auth.exchangeCodeForSession(link.code).catch((e: unknown) => ({ error: e }));
+    if (error) {
+      const failure = toAuthFailure(error);
+      throw failure.code === 'unknown' ? new AuthFailure('reset_link_invalid') : failure;
+    }
+  }
+
+  async updatePassword(password: string) {
+    const { error } = await this.client.auth.updateUser({ password }).catch((e: unknown) => ({ error: e }));
     if (error) throw toAuthFailure(error);
   }
 
@@ -60,6 +90,12 @@ class UnavailableAuthService implements AuthService {
     this.fail();
   }
   async sendPasswordReset() {
+    this.fail();
+  }
+  async beginRecovery() {
+    this.fail();
+  }
+  async updatePassword() {
     this.fail();
   }
   async signOut() {}

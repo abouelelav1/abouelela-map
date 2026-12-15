@@ -1,4 +1,4 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
-import { hasErrors, validateEmail, validateLogin, type FormErrors, type LoginForm } from '@/domain/account/validation';
+import { hasErrors, validateLogin, type FormErrors, type LoginForm } from '@/domain/account/validation';
 import { authStyles } from '@/features/account/authStyles';
 import { finishAuth } from '@/features/account/useAuthRedirect';
 import { getAuthService, toAuthFailure, type AuthErrorCode } from '@/services/auth/authService';
@@ -22,7 +22,6 @@ export default function LoginScreen() {
   const [errors, setErrors] = useState<FormErrors<LoginForm>>({});
   const [failure, setFailure] = useState<AuthErrorCode | null>(auth.available ? null : 'unavailable');
   const [busy, setBusy] = useState(false);
-  const [resetSent, setResetSent] = useState(false);
 
   const set = (key: keyof LoginForm) => (value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -45,16 +44,8 @@ export default function LoginScreen() {
     }
   };
 
-  const reset = async () => {
-    const emailError = validateEmail(form.email);
-    if (emailError) return setErrors({ email: emailError });
-    try {
-      await auth.sendPasswordReset(form.email);
-      setResetSent(true);
-    } catch (error) {
-      setFailure(toAuthFailure(error).code);
-    }
-  };
+  // The reset screen sends the e-mail; the typed address is carried over.
+  const openForgot = () => router.push({ pathname: '/auth/forgot', params: form.email.trim() ? { email: form.email.trim() } : {} });
 
   return (
     <GradientBackground>
@@ -65,10 +56,9 @@ export default function LoginScreen() {
             <GradientCard contentStyle={styles.card}>
               <FormField label={t('account.email')} value={form.email} onChangeText={set('email')} error={errors.email && t(`account.errors.${errors.email}`)} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" ltr returnKeyType="next" />
               <FormField label={t('account.password')} value={form.password} onChangeText={set('password')} error={errors.password && t(`account.errors.${errors.password}`)} secure autoComplete="current-password" textContentType="password" ltr returnKeyType="go" onSubmitEditing={() => void submit()} />
-              <Pressable onPress={() => void reset()} accessibilityRole="button" style={styles.forgot}>
+              <Pressable onPress={openForgot} accessibilityRole="link" style={styles.forgot}>
                 <Text style={styles.link}>{t('account.forgotPassword')}</Text>
               </Pressable>
-              {resetSent ? <Text style={styles.success}>{t('account.resetSent')}</Text> : null}
               {failure ? (
                 <Text style={styles.failure} accessibilityLiveRegion="assertive">
                   {t(`account.errors.${failure}`)}

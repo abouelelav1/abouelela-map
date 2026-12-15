@@ -8,6 +8,9 @@ export type AuthErrorCode =
   | 'rate_limited'
   | 'network'
   | 'unavailable'
+  | 'reset_link_expired'
+  | 'reset_link_invalid'
+  | 'same_password'
   | 'unknown';
 
 export class AuthFailure extends Error {
@@ -25,7 +28,10 @@ export function toAuthFailure(error: unknown): AuthFailure {
   const code = e?.code ?? '';
   if (code === 'invalid_credentials' || message.includes('invalid login credentials')) return new AuthFailure('invalid_credentials');
   if (code === 'user_already_exists' || code === 'email_exists' || message.includes('already registered')) return new AuthFailure('email_taken');
+  // Checked before weak_password: Supabase's text ("New password should be different…") also matches it.
+  if (code === 'same_password' || message.includes('different from the old password')) return new AuthFailure('same_password');
   if (code === 'weak_password' || message.includes('password should')) return new AuthFailure('weak_password');
+  if (code === 'otp_expired' || message.includes('link is invalid or has expired')) return new AuthFailure('reset_link_expired');
   if (code === 'email_not_confirmed' || message.includes('email not confirmed')) return new AuthFailure('email_not_confirmed');
   if (e?.status === 429 || code === 'over_request_rate_limit' || message.includes('rate limit')) return new AuthFailure('rate_limited');
   if (message.includes('network') || message.includes('fetch')) return new AuthFailure('network');

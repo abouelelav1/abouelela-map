@@ -14,6 +14,14 @@ describe('auth error mapping', () => {
     assert.equal(toAuthFailure(null).code, 'unknown');
   });
 
+  it('maps password-recovery errors precisely', () => {
+    assert.equal(toAuthFailure({ code: 'otp_expired', message: 'Email link is invalid or has expired' }).code, 'reset_link_expired');
+    assert.equal(toAuthFailure({ message: 'Email link is invalid or has expired' }).code, 'reset_link_expired');
+    assert.equal(toAuthFailure({ code: 'same_password', message: 'New password should be different from the old password.' }).code, 'same_password');
+    // A generic "expired" (e.g. an expired session JWT) is not a reset-link problem.
+    assert.equal(toAuthFailure({ message: 'invalid JWT: token is expired' }).code, 'unknown');
+  });
+
   it('keeps AuthFailure instances as-is', () => {
     const failure = new AuthFailure('unavailable');
     assert.equal(toAuthFailure(failure), failure);

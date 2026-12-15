@@ -1,19 +1,33 @@
 import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
-import { BadgeCheck, CalendarClock, Camera, CheckCircle2, ShieldAlert, ShieldCheck } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { BadgeCheck, CalendarClock, Camera, CheckCircle2, ImagePlus, Plus, ShieldAlert, ShieldCheck, ShieldX, X } from 'lucide-react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { HeroPickerSheet } from '@/components/HeroPicker';
 import { Screen } from '@/components/layout/Screen';
+import { HeroAvatar } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { useHeroesByIds } from '@/db';
+import {
+  validateVerificationForm,
+  VERIFICATION_LIMITS,
+  type VerificationFieldError,
+  type VerificationFormErrors,
+  type VerificationFormValues,
+  type VerificationSubmitError,
+} from '@/domain/verification/verificationForm';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import {
   fetchPlayerVerification,
   SEASON_VERIFICATION_DAYS,
   submitPlayerVerification,
+  VerificationSubmitFailure,
   type VerificationSummary,
 } from '@/services/verification/verificationService';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -26,96 +40,137 @@ const ROLES = [
   { id: 'roam', ar: 'Roam', en: 'Roam' },
 ] as const;
 
+const FIELD_MESSAGES: Record<VerificationFieldError, { ar: string; en: string }> = {
+  required: { ar: 'مطلوب.', en: 'Required.' },
+  invalid_player_id: { ar: 'الـ Player ID أرقام بس (من 4 لـ 20 رقم).', en: 'Player ID is 4–20 digits.' },
+  invalid_server_id: { ar: 'السيرفر أرقام بس (من 2 لـ 10 أرقام).', en: 'Server ID is 2–10 digits.' },
+  invalid_matches: { ar: 'اكتب عدد المباريات زي ما هو في البروفايل.', en: 'Enter the match count shown on your profile.' },
+  too_many_roles: { ar: `اختار لحد ${VERIFICATION_LIMITS.maxRoles} رولات.`, en: `Pick up to ${VERIFICATION_LIMITS.maxRoles} roles.` },
+  too_many_heroes: { ar: `اختار لحد ${VERIFICATION_LIMITS.maxHeroes} أبطال.`, en: `Pick up to ${VERIFICATION_LIMITS.maxHeroes} heroes.` },
+  screenshot_required: { ar: 'ارفع سكرين شوت البروفايل.', en: 'Upload your profile screenshot.' },
+  screenshot_type: { ar: 'الصورة لازم تكون JPG أو PNG أو WebP.', en: 'Use a JPG, PNG or WebP image.' },
+  screenshot_too_large: { ar: 'الصورة أكبر من 5 ميجا.', en: 'Image is larger than 5 MB.' },
+};
+
+const SUBMIT_MESSAGES: Record<VerificationSubmitError, { ar: string; en: string }> = {
+  offline: { ar: 'محتاج نت عشان ترفع الصورة وتبعت الطلب.', en: 'You need a connection to upload and submit.' },
+  signed_out: { ar: 'سجّل دخول الأول عشان توثّق حسابك.', en: 'Sign in first to verify your account.' },
+  pending_exists: { ar: 'عندك طلب لسه بيتراجع. استنى نتيجته.', en: 'You already have a request under review.' },
+  account_taken: { ar: 'حساب MLBB ده موثّق بالفعل على بروفايل تاني. كلّم الدعم لو ده حسابك.', en: 'This MLBB account is already verified on another profile. Contact support if it is yours.' },
+  upload_failed: { ar: 'رفع الصورة فشل. جرّب صورة تانية أو حاول تاني.', en: 'Upload failed. Try another image or try again.' },
+  rejected_by_server: { ar: 'السيرفر رفض البيانات. راجعها وجرّب تاني.', en: 'The server rejected the details. Check them and try again.' },
+  unknown: { ar: 'حصلت مشكلة. جرّب تاني.', en: 'Something went wrong. Try again.' },
+};
+
+type Screenshot = NonNullable<VerificationFormValues['screenshot']>;
+
 export default function PlayerVerificationScreen() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
+  const tx = (m: { ar: string; en: string }) => (isAr ? m.ar : m.en);
   const { userId } = useAuthSession();
 
   const [summary, setSummary] = useState<VerificationSummary | null>(null);
+  const [loading, setLoading] = useState(true);
   const [mlbbPlayerId, setMlbbPlayerId] = useState('');
   const [mlbbServerId, setMlbbServerId] = useState('');
   const [totalMatches, setTotalMatches] = useState('');
   const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
-  const [favoriteHeroesText, setFavoriteHeroesText] = useState('');
-  const [screenshotUrl, setScreenshotUrl] = useState('');
+  const [heroIds, setHeroIds] = useState<string[]>([]);
+  const [screenshot, setScreenshot] = useState<Screenshot | null>(null);
+  const [errors, setErrors] = useState<VerificationFormErrors>({});
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const heroes = useHeroesByIds(heroIds);
 
   useEffect(() => {
-    void fetchPlayerVerification(userId).then((res) => {
-      setSummary(res);
-      if (res.record) {
-        setMlbbPlayerId(res.record.mlbbPlayerId);
-        setMlbbServerId(res.record.mlbbServerId);
-        setTotalMatches(String(res.record.totalMatches));
-        setSelectedRoles(res.record.preferredRoles);
-        setFavoriteHeroesText(res.record.favoriteHeroIds.join(', '));
-        setScreenshotUrl(res.record.screenshotUrl);
-      }
-    });
+    let alive = true;
+    void fetchPlayerVerification(userId)
+      .then((res) => {
+        if (!alive) return;
+        setSummary(res);
+        if (res.record) {
+          setMlbbPlayerId(res.record.mlbbPlayerId);
+          setMlbbServerId(res.record.mlbbServerId);
+          setTotalMatches(String(res.record.totalMatches));
+          setSelectedRoles(res.record.preferredRoles.slice(0, VERIFICATION_LIMITS.maxRoles));
+          setHeroIds(res.record.favoriteHeroIds.slice(0, VERIFICATION_LIMITS.maxHeroes));
+        }
+      })
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
   }, [userId]);
+
+  const status = summary?.effectiveStatus ?? 'unverified';
+  // A new request is possible when unverified, rejected, expired, or in the renewal window.
+  const canSubmit = status === 'unverified' || status === 'rejected' || status === 'expired' || (status === 'approved' && Boolean(summary?.needsSeasonalRenewal));
+  const heroList = useMemo(() => heroIds.map((id) => heroes.data?.find((h) => h.id === id)).filter((h) => h !== undefined), [heroIds, heroes.data]);
 
   const toggleRole = (roleId: string) => {
     void Haptics.selectionAsync();
-    setSelectedRoles((prev) => (prev.includes(roleId) ? prev.filter((r) => r !== roleId) : [...prev, roleId]));
+    setSelectedRoles((prev) => {
+      if (prev.includes(roleId)) return prev.filter((r) => r !== roleId);
+      if (prev.length >= VERIFICATION_LIMITS.maxRoles) return prev;
+      return [...prev, roleId];
+    });
+  };
+
+  const pickScreenshot = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert(tx({ ar: 'محتاجين إذن الصور', en: 'Photo access needed' }), tx({ ar: 'اسمح للتطبيق يوصل للصور عشان تختار السكرين شوت.', en: 'Allow photo access to choose your screenshot.' }));
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85, allowsEditing: false, exif: false });
+    if (result.canceled || !result.assets[0]) return;
+    const asset = result.assets[0];
+    setScreenshot({ uri: asset.uri, mimeType: asset.mimeType, fileSize: asset.fileSize });
+    setErrors((e) => ({ ...e, screenshot: undefined }));
+    void Haptics.selectionAsync();
   };
 
   const handleSubmit = async () => {
-    if (!mlbbPlayerId.trim() || !mlbbServerId.trim() || !totalMatches.trim()) {
-      Alert.alert(
-        isAr ? 'بيانات ناقصة' : 'Missing Details',
-        isAr ? 'من فضلك اكتب الـ Player ID والسيرفر وإجمالي المباريات.' : 'Please enter your Player ID, Server ID, and total matches.',
-      );
+    const checked = validateVerificationForm({ mlbbPlayerId, mlbbServerId, totalMatches, roles: selectedRoles, heroIds, screenshot });
+    if (!checked.ok) {
+      setErrors(checked.errors);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
       return;
     }
-    if (!screenshotUrl.trim()) {
-      Alert.alert(
-        isAr ? 'صورة البروفايل مطلوبة' : 'Profile Screenshot Required',
-        isAr
-          ? 'ارفق رابط سكرين شوت بروفايلك داخل اللعبة عشان نقدر نراجع ونوثّق الحساب لمدة 90 يوم.'
-          : 'Please attach your in-game profile screenshot URL so we can verify your account for 90 days.',
-      );
-      return;
-    }
+    setErrors({});
     setSubmitting(true);
     try {
-      const heroIds = favoriteHeroesText
-        .split(/[,،]/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const next = await submitPlayerVerification({
-        userId,
-        mlbbPlayerId,
-        mlbbServerId,
-        totalMatches: Number(totalMatches) || 0,
-        preferredRoles: selectedRoles,
-        favoriteHeroIds: heroIds,
-        screenshotUrl,
-      });
+      const next = await submitPlayerVerification({ userId, form: checked.value });
       setSummary(next);
+      setScreenshot(null);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       Alert.alert(
-        isAr ? 'تم إرسال طلب التوثيق' : 'Verification Submitted',
-        isAr
-          ? 'طلبك قيد المراجعة الآن. بمجرد الموافقة هيتفعّل توثيق الموسم لمدة 90 يوم.'
-          : 'Your request is now under review. Once approved, your seasonal verification lasts 90 days.',
+        tx({ ar: 'تم إرسال طلب التوثيق', en: 'Verification submitted' }),
+        tx({ ar: 'طلبك قيد المراجعة. بمجرد الموافقة هيتفعّل توثيق الموسم لمدة 90 يوم.', en: 'Your request is under review. Once approved, your seasonal verification lasts 90 days.' }),
       );
     } catch (error) {
-      Alert.alert(isAr ? 'حصل خطأ' : 'Error', error instanceof Error ? error.message : String(error));
+      const code: VerificationSubmitError = error instanceof VerificationSubmitFailure ? error.code : 'unknown';
+      Alert.alert(tx({ ar: 'مقدرناش نبعت الطلب', en: 'Could not submit' }), tx(SUBMIT_MESSAGES[code]));
     } finally {
       setSubmitting(false);
     }
   };
 
-  const status = summary?.effectiveStatus ?? 'unverified';
+  const fieldError = (key: keyof VerificationFormValues) => (errors[key] ? <Text style={styles.error}>{tx(FIELD_MESSAGES[errors[key]!])}</Text> : null);
 
   return (
     <Screen title={isAr ? 'توثيق حساب اللاعب (موسمي)' : 'Seasonal Player Verification'}>
       <GradientCard variant="highlight" contentStyle={styles.statusCard}>
         <View style={styles.statusHeader}>
-          {status === 'approved' ? (
+          {loading ? (
+            <ActivityIndicator color={colors.goldHighlight} />
+          ) : status === 'approved' ? (
             <BadgeCheck size={24} color={colors.success} />
           ) : status === 'expired' ? (
             <CalendarClock size={24} color={colors.danger} />
+          ) : status === 'rejected' ? (
+            <ShieldX size={24} color={colors.danger} />
           ) : (
             <ShieldCheck size={24} color={colors.goldHighlight} />
           )}
@@ -126,21 +181,26 @@ export default function PlayerVerificationScreen() {
                   ? `حساب موثّق — متبقي ${summary?.daysRemaining ?? 0} يوم`
                   : `Verified — ${summary?.daysRemaining ?? 0} days left`
                 : status === 'pending'
-                  ? isAr
-                    ? 'طلبك قيد المراجعة'
-                    : 'Verification Pending Review'
+                  ? tx({ ar: 'طلبك قيد المراجعة', en: 'Verification pending review' })
                   : status === 'expired'
-                    ? isAr
-                      ? 'انتهى توثيق الموسم — جدد الآن'
-                      : 'Season Verification Expired — Renew Now'
-                    : isAr
-                      ? `توثيق كل موسم (${SEASON_VERIFICATION_DAYS} يوم)`
-                      : `Seasonal Verification (${SEASON_VERIFICATION_DAYS} Days)`}
+                    ? tx({ ar: 'انتهى توثيق الموسم — جدد الآن', en: 'Season verification expired — renew now' })
+                    : status === 'rejected'
+                      ? tx({ ar: 'الطلب اترفض — صحّح وابعت تاني', en: 'Request rejected — fix and resubmit' })
+                      : isAr
+                        ? `توثيق كل موسم (${SEASON_VERIFICATION_DAYS} يوم)`
+                        : `Seasonal verification (${SEASON_VERIFICATION_DAYS} days)`}
             </Text>
+            {status === 'rejected' && summary?.record?.reviewerNotes ? (
+              <Text style={styles.reason}>
+                {tx({ ar: 'السبب: ', en: 'Reason: ' })}
+                {summary.record.reviewerNotes}
+              </Text>
+            ) : null}
             <Text style={styles.muted}>
-              {isAr
-                ? 'ارفع سكرين شوت بروفايلك داخل اللعبة (ID + السيرفر + إجمالي الأجيام) لتأكيد هويتك في البطولات، ويتجدد كل 90 يوم.'
-                : 'Submit your in-game profile screenshot (ID + Server + Total Matches) to unlock verified badges & tournaments. Renews every 90 days.'}
+              {tx({
+                ar: 'ارفع سكرين شوت بروفايلك داخل اللعبة (ID + السيرفر + إجمالي الأجيام + الرولات + الأبطال) لتأكيد هويتك في البطولات، ويتجدد كل 90 يوم.',
+                en: 'Upload your in-game profile screenshot (ID + Server + Total Matches + Roles + Main Heroes) to unlock verified badges & tournaments. Renews every 90 days.',
+              })}
             </Text>
           </View>
         </View>
@@ -149,43 +209,51 @@ export default function PlayerVerificationScreen() {
       <GradientCard contentStyle={styles.formCard}>
         <View style={styles.row}>
           <View style={styles.flex}>
-            <Text style={styles.label}>{isAr ? 'Player ID' : 'Player ID'}</Text>
+            <Text style={styles.label}>Player ID</Text>
             <TextInput
               value={mlbbPlayerId}
               onChangeText={setMlbbPlayerId}
               placeholder="123456789"
               placeholderTextColor={colors.textMuted}
               keyboardType="number-pad"
-              style={styles.input}
+              editable={canSubmit}
+              style={[styles.input, errors.mlbbPlayerId && styles.inputError]}
             />
+            {fieldError('mlbbPlayerId')}
           </View>
           <View style={styles.serverBox}>
-            <Text style={styles.label}>{isAr ? 'السيرفر' : 'Server'}</Text>
+            <Text style={styles.label}>{tx({ ar: 'السيرفر', en: 'Server' })}</Text>
             <TextInput
               value={mlbbServerId}
               onChangeText={setMlbbServerId}
               placeholder="4021"
               placeholderTextColor={colors.textMuted}
               keyboardType="number-pad"
-              style={styles.input}
+              editable={canSubmit}
+              style={[styles.input, errors.mlbbServerId && styles.inputError]}
             />
+            {fieldError('mlbbServerId')}
           </View>
         </View>
 
         <View>
-          <Text style={styles.label}>{isAr ? 'إجمالي المباريات (Total Matches)' : 'Total Matches'}</Text>
+          <Text style={styles.label}>{tx({ ar: 'إجمالي المباريات (Total Matches)', en: 'Total Matches' })}</Text>
           <TextInput
             value={totalMatches}
             onChangeText={setTotalMatches}
             placeholder="2450"
             placeholderTextColor={colors.textMuted}
             keyboardType="number-pad"
-            style={styles.input}
+            editable={canSubmit}
+            style={[styles.input, errors.totalMatches && styles.inputError]}
           />
+          {fieldError('totalMatches')}
         </View>
 
         <View style={styles.sectionGap}>
-          <Text style={styles.label}>{isAr ? 'الرولات اللي بتلعبها' : 'Preferred Roles'}</Text>
+          <Text style={styles.label}>
+            {tx({ ar: 'الرولات اللي بتلعبها', en: 'Preferred roles' })} ({selectedRoles.length}/{VERIFICATION_LIMITS.maxRoles})
+          </Text>
           <View style={styles.chipsWrap}>
             {ROLES.map((r) => {
               const active = selectedRoles.includes(r.id);
@@ -193,6 +261,9 @@ export default function PlayerVerificationScreen() {
                 <Pressable
                   key={r.id}
                   onPress={() => toggleRole(r.id)}
+                  disabled={!canSubmit}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: active, disabled: !canSubmit }}
                   style={[styles.chip, active && styles.chipActive]}
                 >
                   {active ? <CheckCircle2 size={14} color={colors.goldHighlight} /> : null}
@@ -201,71 +272,115 @@ export default function PlayerVerificationScreen() {
               );
             })}
           </View>
+          {fieldError('roles')}
         </View>
 
-        <View>
-          <Text style={styles.label}>{isAr ? 'أبطالك الأساسيين (مثال: Hayabusa, Tigreal)' : 'Main Heroes (e.g. Hayabusa, Tigreal)'}</Text>
-          <TextInput
-            value={favoriteHeroesText}
-            onChangeText={setFavoriteHeroesText}
-            placeholder={isAr ? 'اكتب أسماء أبطالك مفصولة بفاصلة' : 'Comma-separated hero names'}
-            placeholderTextColor={colors.textMuted}
-            style={styles.input}
-          />
+        <View style={styles.sectionGap}>
+          <Text style={styles.label}>
+            {tx({ ar: 'أبطالك الأساسيين', en: 'Main heroes' })} ({heroIds.length}/{VERIFICATION_LIMITS.maxHeroes})
+          </Text>
+          <View style={styles.chipsWrap}>
+            {heroList.map((hero) => (
+              <View key={hero.id} style={styles.heroChip}>
+                <HeroAvatar hero={hero} size={26} glow={false} />
+                <Text style={styles.chipTextActive}>{isAr ? hero.name.ar : hero.name.en}</Text>
+                {canSubmit ? (
+                  <Pressable
+                    onPress={() => setHeroIds((ids) => ids.filter((id) => id !== hero.id))}
+                    accessibilityRole="button"
+                    accessibilityLabel={tx({ ar: 'شيل', en: 'Remove' })}
+                    hitSlop={8}
+                  >
+                    <X size={14} color={colors.textSecondary} />
+                  </Pressable>
+                ) : null}
+              </View>
+            ))}
+            {canSubmit && heroIds.length < VERIFICATION_LIMITS.maxHeroes ? (
+              <Pressable onPress={() => setPickerOpen(true)} accessibilityRole="button" style={styles.chip}>
+                <Plus size={14} color={colors.goldHighlight} />
+                <Text style={styles.chipText}>{tx({ ar: 'ضيف بطل', en: 'Add hero' })}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+          {fieldError('heroIds')}
         </View>
 
         <View>
           <View style={styles.labelRow}>
             <Camera size={15} color={colors.goldHighlight} />
-            <Text style={styles.label}>{isAr ? 'رابط سكرين شوت البروفايل' : 'Profile Screenshot URL'}</Text>
+            <Text style={styles.label}>{tx({ ar: 'سكرين شوت البروفايل', en: 'Profile screenshot' })}</Text>
           </View>
-          <TextInput
-            value={screenshotUrl}
-            onChangeText={setScreenshotUrl}
-            placeholder="https://..."
-            placeholderTextColor={colors.textMuted}
-            autoCapitalize="none"
-            keyboardType="url"
-            style={styles.input}
-          />
+          {screenshot ? (
+            <View style={styles.previewWrap}>
+              <Image source={{ uri: screenshot.uri }} style={styles.preview} contentFit="contain" accessibilityLabel={tx({ ar: 'السكرين شوت المختار', en: 'Selected screenshot' })} />
+              <Pressable onPress={() => void pickScreenshot()} style={styles.changeShot} accessibilityRole="button">
+                <Text style={styles.chipTextActive}>{tx({ ar: 'غيّر الصورة', en: 'Change image' })}</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable
+              onPress={() => void pickScreenshot()}
+              disabled={!canSubmit}
+              accessibilityRole="button"
+              style={[styles.pickBox, errors.screenshot && styles.inputError, !canSubmit && styles.disabled]}
+            >
+              <ImagePlus size={26} color={colors.goldHighlight} />
+              <Text style={styles.chipTextActive}>{tx({ ar: 'اختار السكرين شوت من الصور', en: 'Choose screenshot from gallery' })}</Text>
+              <Text style={styles.hint}>JPG · PNG · WebP — {tx({ ar: 'لحد 5 ميجا', en: 'up to 5 MB' })}</Text>
+            </Pressable>
+          )}
+          {fieldError('screenshot')}
           <Text style={styles.hint}>
-            {isAr
-              ? 'تأكد إن السكرين شوت واضح فيه الـ ID والسيرفر وعدد الأجيام الكلي.'
-              : 'Make sure your Player ID, Server ID, and Total Matches are clearly visible.'}
+            {tx({
+              ar: 'لازم يبان في الصورة الـ ID والسيرفر وعدد الأجيام الكلي والرولات والأبطال الأساسيين. الصورة بتتحفظ بشكل خاص ومحدش يشوفها غير فريق المراجعة.',
+              en: 'Your Player ID, Server, Total Matches, Roles and Main Heroes must be visible. The image is stored privately and only the review team can see it.',
+            })}
           </Text>
         </View>
 
-        <GradientButton
-          label={
-            submitting
-              ? isAr
-                ? 'جاري الإرسال...'
-                : 'Submitting...'
-              : status === 'expired'
-                ? isAr
-                  ? 'تجديد التوثيق للموسم الجديد'
-                  : 'Renew Verification for New Season'
-                : isAr
-                  ? 'إرسال طلب التوثيق'
-                  : 'Submit Verification'
-          }
-          onPress={() => void handleSubmit()}
-          disabled={submitting}
-        />
+        {canSubmit ? (
+          <GradientButton
+            label={
+              submitting
+                ? tx({ ar: 'جاري الرفع والإرسال...', en: 'Uploading & submitting...' })
+                : status === 'expired' || status === 'approved'
+                  ? tx({ ar: 'تجديد التوثيق للموسم الجديد', en: 'Renew verification for the new season' })
+                  : tx({ ar: 'إرسال طلب التوثيق', en: 'Submit verification' })
+            }
+            onPress={() => void handleSubmit()}
+            disabled={submitting}
+          />
+        ) : (
+          <Text style={styles.lockedNote}>
+            {status === 'pending'
+              ? tx({ ar: 'طلبك بيتراجع دلوقتي — هتقدر تعدّل لو اترفض.', en: 'Your request is being reviewed — you can edit if it is rejected.' })
+              : tx({ ar: 'توثيقك ساري. التجديد بيتفتح في آخر 10 أيام من الموسم.', en: 'You are verified. Renewal opens in the last 10 days of the season.' })}
+          </Text>
+        )}
       </GradientCard>
 
       <View style={styles.noteRow}>
         <ShieldAlert size={15} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          {isAr
-            ? 'MOBA PRO لا يطلب كلمة سر حسابك أبداً. التوثيق يتم فقط بصورة البروفايل.'
-            : 'MOBA PRO never asks for your game password. Verification uses profile screenshot only.'}
+          {tx({
+            ar: 'MOBA PRO لا يطلب كلمة سر حسابك أبداً. التوثيق يتم فقط بصورة البروفايل.',
+            en: 'MOBA PRO never asks for your game password. Verification uses your profile screenshot only.',
+          })}
         </Text>
       </View>
 
       <Pressable onPress={() => router.back()} style={styles.backLink}>
-        <Text style={styles.muted}>{isAr ? 'رجوع للملف الشخصي' : 'Back to Profile'}</Text>
+        <Text style={styles.muted}>{tx({ ar: 'رجوع للملف الشخصي', en: 'Back to profile' })}</Text>
       </Pressable>
+
+      <HeroPickerSheet
+        visible={pickerOpen}
+        title={tx({ ar: 'اختار بطل أساسي', en: 'Pick a main hero' })}
+        disabledIds={new Set(heroIds)}
+        onClose={() => setPickerOpen(false)}
+        onSelect={(hero) => setHeroIds((ids) => [...new Set([...ids, hero.id])].slice(0, VERIFICATION_LIMITS.maxHeroes))}
+      />
     </Screen>
   );
 }
@@ -275,6 +390,7 @@ const styles = StyleSheet.create({
   statusCard: { padding: spacing.lg },
   statusHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   statusTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, marginBottom: 4, textAlign: 'left' },
+  reason: { color: colors.danger, fontSize: fontSize.sm, fontWeight: fontWeight.semibold, marginBottom: 4, textAlign: 'left' },
   muted: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   formCard: { padding: spacing.lg, gap: spacing.md },
   row: { flexDirection: 'row', gap: spacing.sm },
@@ -291,6 +407,8 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: fontSize.md,
   },
+  inputError: { borderColor: colors.danger },
+  error: { color: colors.danger, fontSize: fontSize.xs, marginTop: 4, textAlign: 'left' },
   sectionGap: { gap: spacing.xs },
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: {
@@ -306,8 +424,36 @@ const styles = StyleSheet.create({
   },
   chipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.primaryMuted },
   chipText: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
-  chipTextActive: { color: colors.text },
+  chipTextActive: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  heroChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingStart: 4,
+    paddingEnd: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primaryMuted,
+    borderWidth: 1,
+    borderColor: colors.goldHighlight,
+  },
+  pickBox: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: spacing.lg,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+  },
+  disabled: { opacity: 0.5 },
+  previewWrap: { gap: spacing.xs },
+  preview: { width: '100%', height: 200, borderRadius: radius.md, backgroundColor: colors.background },
+  changeShot: { alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: colors.chip },
   hint: { color: colors.textMuted, fontSize: fontSize.xs, marginTop: 6, textAlign: 'left' },
+  lockedNote: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'center' },
   noteRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.xs },
   noteText: { flex: 1, color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   backLink: { alignItems: 'center', paddingVertical: spacing.sm },
