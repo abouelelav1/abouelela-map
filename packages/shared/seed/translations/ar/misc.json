@@ -1,0 +1,76 @@
+{
+  "specialties": {
+    "Burst": {
+      "src": "8c775d7308",
+      "name": "ضرر مفاجئ (Burst)"
+    },
+    "Charge": {
+      "src": "c5181ecd9b",
+      "name": "اندفاع (Charge)"
+    },
+    "Chase": {
+      "src": "2c525d7880",
+      "name": "مطاردة (Chase)"
+    },
+    "Control": {
+      "src": "ce90dcd786",
+      "name": "تحكم (Control)"
+    },
+    "Crowd Control": {
+      "src": "3c6143559c",
+      "name": "تحكم بالحشود (CC)"
+    },
+    "Damage": {
+      "src": "7b518b0f73",
+      "name": "ضرر (Damage)"
+    },
+    "Finisher": {
+      "src": "38a6b77fc3",
+      "name": "قاضي على الأعداء (Finisher)"
+    },
+    "Guard": {
+      "src": "7fa14d1741",
+      "name": "حماية (Guard)"
+    },
+    "Initiator": {
+      "src": "044af339b9",
+      "name": "بادئ الفايت (Initiator)"
+    },
+    "Magic Damage": {
+      "src": "13eb156f13",
+      "name": "ضرر سحري (Magic Damage)"
+    },
+    "Mixed Damage": {
+      "src": "667b0b92d6",
+      "name": "ضرر مختلط (Mixed Damage)"
+    },
+    "Poke": {
+      "src": "a46918873c",
+      "name": "ضرب من بعيد (Poke)"
+    },
+    "Push": {
+      "src": "34b9f5d445",
+      "name": "دفع اللين (Push)"
+    },
+    "Regen": {
+      "src": "d8bb81f427",
+      "name": "استعادة HP (Regen)"
+    },
+    "Support": {
+      "src": "95ec828e5f",
+      "name": "دعم (Support)"
+    }
+  },
+  "spells": {
+    "arrival": {
+      "src": "e240e714c8",
+      "name": "Arrival — الوصول",
+      "description": "بعد 3 ثواني تجهيز، بيتنقل للبرج أو القاعدة أو الـ Minion أو الفخ الحليف اللي اخترته، وبياخد 60% Movement Speed إضافية بتقل تدريجياً على 3 ثواني."
+    },
+    "revitalize": {
+      "src": "76616fb831",
+      "name": "Revitalize — الإنعاش",
+      "description": "بيستدعي ينبوع شفاء حوالين البطل لمدة 4 ثواني، بيرجّع 2.5% من الـ Max HP كل 0.4 ثانية للأبطال الحلفاء اللي جواه (ومنهم نفسه)، وبيزوّد تأثير الـ Shield والـ HP Regen اللي بياخدوه بنسبة 20% (التأثير ده مبيتراكمش)."
+    }
+  }
+}

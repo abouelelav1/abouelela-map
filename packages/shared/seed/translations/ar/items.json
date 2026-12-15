@@ -1,0 +1,364 @@
+{
+  "items": {
+    "allow-throw": {
+      "src": "f0ba0b9477",
+      "name": "Allow Throw — رمية الأمان",
+      "passive": "الثقة"
+    },
+    "arcane-boots": {
+      "src": "bb4217459c",
+      "name": "Arcane Boots — الحذاء السحري الغامض",
+      "passive": "اختراق سحري"
+    },
+    "ares-belt": {
+      "src": "b6874ebf23",
+      "name": "Ares Belt — حزام آريس"
+    },
+    "azure-blade": {
+      "src": "0f2eea6356",
+      "name": "Azure Blade — النصل اللازوردي",
+      "passive": "الحكم"
+    },
+    "black-ice-shield": {
+      "src": "083ea6b5b5",
+      "name": "Black Ice Shield — درع الجليد الأسود",
+      "passive": "درع الحصن"
+    },
+    "blade-armor": {
+      "src": "5368417c26",
+      "name": "Blade Armor — درع النصال",
+      "passive": "الدرع المسنّن"
+    },
+    "blade-of-the-heptaseas": {
+      "src": "6a936b09eb",
+      "name": "Blade of the Heptaseas — نصل البحار السبعة",
+      "passive": "الكمين"
+    },
+    "blood-wings": {
+      "src": "4c65da7c3b",
+      "name": "Blood Wings — أجنحة الدم",
+      "passive": "الحماية"
+    },
+    "bloody-retribution": {
+      "src": "c2f66ee17a",
+      "name": "Bloody Retribution — ريتريبيوشن الدم",
+      "passive": "انتقام الدم"
+    },
+    "broken-heart": {
+      "src": "81c9ea3eed",
+      "name": "Broken Heart — القلب المكسور",
+      "passive": "القلب المكسور"
+    },
+    "brute-force-breastplate": {
+      "src": "f1d675a6ff",
+      "name": "Brute Force Breastplate — درع القوة الغاشمة",
+      "passive": "القوة الغاشمة"
+    },
+    "chastise-pauldron": {
+      "src": "ba1ab6abf7",
+      "name": "Chastise Pauldron — كتّافة العقاب",
+      "passive": "العقاب"
+    },
+    "clock-of-destiny": {
+      "src": "9e5aff1fb9",
+      "name": "Clock of Destiny — ساعة القدر",
+      "passive": "القدر"
+    },
+    "concentrated-energy": {
+      "src": "a86fd9c59b",
+      "name": "Concentrated Energy — الطاقة المركّزة",
+      "passive": "إعادة الشحن"
+    },
+    "corrosion-scythe": {
+      "src": "315bc30417",
+      "name": "Corrosion Scythe — منجل التآكل",
+      "passive": "التآكل"
+    },
+    "cursed-helmet": {
+      "src": "9f76e8668a",
+      "name": "Cursed Helmet — الخوذة الملعونة",
+      "passive": "الروح المحترقة"
+    },
+    "demon-boots": {
+      "src": "8d10d87601",
+      "name": "Demon Boots — حذاء الشيطان",
+      "passive": "الغموض"
+    },
+    "demon-hunter-sword": {
+      "src": "d5343f7e2c",
+      "name": "Demon Hunter Sword — سيف صياد الشياطين",
+      "passive": "الابتلاع"
+    },
+    "dire-hit": {
+      "src": "b5675e268b",
+      "name": "Dire Hit — الضربة القاضية",
+      "passive": "Passive — الضربة القاضية"
+    },
+    "divine-glaive": {
+      "src": "78155e0034",
+      "name": "Divine Glaive — الرمح الإلهي",
+      "passive": "كاسر السحر"
+    },
+    "dreadnaught-armor": {
+      "src": "f4180845f8",
+      "name": "Dreadnaught Armor — درع المدرّعة",
+      "passive": "الردع"
+    },
+    "elegant-gem": {
+      "src": "2785b0f70d",
+      "name": "Elegant Gem — الجوهرة الأنيقة",
+      "passive": "الهدية"
+    },
+    "encourage": {
+      "src": "39fa0cf5ca",
+      "name": "Encourage — التشجيع (رومر)",
+      "passive": "Passive — التشجيع"
+    },
+    "exotic-veil": {
+      "src": "5586b7de72",
+      "name": "Exotic Veil — الحجاب الغريب"
+    },
+    "expert-gloves": {
+      "src": "3fe48a665a",
+      "name": "Expert Gloves — قفازات الخبير"
+    },
+    "favor": {
+      "src": "756bf554ae",
+      "name": "Favor — الفضل (رومر)",
+      "passive": "Passive — الفضل"
+    },
+    "feather-of-heaven": {
+      "src": "4895710d30",
+      "name": "Feather of Heaven — ريشة السماء",
+      "passive": "البلاء"
+    },
+    "flame-retribution": {
+      "src": "6bc0b88dca",
+      "name": "Flame Retribution — ريتريبيوشن اللهب",
+      "passive": "انتقام اللهب"
+    },
+    "flask-of-the-oasis": {
+      "src": "ee10990bc8",
+      "name": "Flask of the Oasis — قارورة الواحة",
+      "passive": "البركة"
+    },
+    "fleeting-time": {
+      "src": "74226927ca",
+      "name": "Fleeting Time — الوقت العابر",
+      "passive": "تيار الزمن"
+    },
+    "flower-of-hope": {
+      "src": "e8691330b2",
+      "name": "Flower of Hope — زهرة الأمل",
+      "passive": "زهرة الأمل"
+    },
+    "fury-hammer": {
+      "src": "52eaf9b2f1",
+      "name": "Fury Hammer — مطرقة الغضب"
+    },
+    "glowing-wand": {
+      "src": "1fd433aac6",
+      "name": "Glowing Wand — العصا المتوهجة",
+      "passive": "الحرق"
+    },
+    "golden-staff": {
+      "src": "f8cc7e52be",
+      "name": "Golden Staff — العصا الذهبية",
+      "passive": "السرعة"
+    },
+    "great-dragon-spear": {
+      "src": "d324e069a8",
+      "name": "Great Dragon Spear — رمح التنين العظيم",
+      "passive": "المحارب الأعظم"
+    },
+    "guardian-helmet": {
+      "src": "b6fb33fddc",
+      "name": "Guardian Helmet — خوذة الحارس",
+      "passive": "التعافي"
+    },
+    "haass-claws": {
+      "src": "50674fcd9b",
+      "name": "Haas's Claws — مخالب هاس",
+      "passive": "الهياج"
+    },
+    "healing-necklace": {
+      "src": "fb472aaef0",
+      "name": "Healing Necklace — قلادة الشفاء"
+    },
+    "heros-ring": {
+      "src": "940518ec5a",
+      "name": "Hero's Ring — خاتم البطل"
+    },
+    "hunter-strike": {
+      "src": "3eb76dffd9",
+      "name": "Hunter Strike — ضربة الصياد",
+      "passive": "الانتقام"
+    },
+    "ice-queen-wand": {
+      "src": "ae6746d6e2",
+      "name": "Ice Queen Wand — عصا ملكة الجليد",
+      "passive": "قيد الجليد"
+    },
+    "iron-hunting-bow": {
+      "src": "cad6971b63",
+      "name": "Iron Hunting Bow — قوس الصيد الحديدي"
+    },
+    "javelin": {
+      "src": "e9a84d7014",
+      "name": "Javelin — الرمح الخفيف"
+    },
+    "knife": {
+      "src": "c1b6c63810",
+      "name": "Knife — السكينة"
+    },
+    "lantern-of-hope": {
+      "src": "59498588a4",
+      "name": "Lantern of Hope — فانوس الأمل",
+      "passive": "فانوس الأمل"
+    },
+    "magic-blade": {
+      "src": "cdc50477ef",
+      "name": "Magic Blade — النصل السحري",
+      "passive": "طوق النجاة"
+    },
+    "magic-necklace": {
+      "src": "234501a8b9",
+      "name": "Magic Necklace — القلادة السحرية"
+    },
+    "magic-potion": {
+      "src": "b4e4b4bbdc",
+      "name": "Magic Potion — جرعة السحر",
+      "passive": "زيادة القوة"
+    },
+    "magic-wand": {
+      "src": "8db976a6fb",
+      "name": "Magic Wand — العصا السحرية"
+    },
+    "malefic-gun": {
+      "src": "05d3cbcb21",
+      "name": "Malefic Gun — المسدس الشرير",
+      "passive": "كاسر الدروع"
+    },
+    "molten-essence": {
+      "src": "213c07af86",
+      "name": "Molten Essence — الجوهر المنصهر",
+      "passive": "الروح المحترقة"
+    },
+    "mystery-codex": {
+      "src": "8c628fef12",
+      "name": "Mystery Codex — مخطوطة الغموض"
+    },
+    "mystic-container": {
+      "src": "9c1198681a",
+      "name": "Mystic Container — الوعاء الغامض"
+    },
+    "ogre-tomahawk": {
+      "src": "d3a0b92a81",
+      "name": "Ogre Tomahawk — فأس الغول"
+    },
+    "power-potion": {
+      "src": "215dbdb689",
+      "name": "Power Potion — جرعة القوة",
+      "passive": "زيادة القوة"
+    },
+    "queens-wings": {
+      "src": "23bf35b58e",
+      "name": "Queen's Wings — أجنحة الملكة",
+      "passive": "التحوّل الشيطاني"
+    },
+    "radiant-armor": {
+      "src": "37d7e51d6c",
+      "name": "Radiant Armor — الدرع المشع",
+      "passive": "البركة المقدسة"
+    },
+    "rapid-boots": {
+      "src": "20fd8e227e",
+      "name": "Rapid Boots — الحذاء السريع جداً",
+      "passive": "سرعة حركة عالية"
+    },
+    "regular-spear": {
+      "src": "3363fa8f98",
+      "name": "Regular Spear — الرمح العادي"
+    },
+    "rock-potion": {
+      "src": "c3d885cd03",
+      "name": "Rock Potion — جرعة الصخر",
+      "passive": "زيادة القوة"
+    },
+    "rogue-meteor": {
+      "src": "66e24c8097",
+      "name": "Rogue Meteor — النيزك الشارد"
+    },
+    "rose-gold-meteor": {
+      "src": "3de855dc79",
+      "name": "Rose Gold Meteor — نيزك الذهب الوردي",
+      "passive": "حراشف التنين"
+    },
+    "silence-robe": {
+      "src": "9581dda5cc",
+      "name": "Silence Robe — رداء الصمت"
+    },
+    "sky-piercer": {
+      "src": "b02a61f4f4",
+      "name": "Sky Piercer — خارق السماء",
+      "passive": "الفتك"
+    },
+    "starlium-scythe": {
+      "src": "451f1e56ca",
+      "name": "Starlium Scythe — منجل الستارليوم",
+      "passive": "الأزمة"
+    },
+    "steel-legplates": {
+      "src": "bfd5319006",
+      "name": "Steel Legplates — واقيات الأرجل الفولاذية"
+    },
+    "swift-crossbow": {
+      "src": "4ba55c712d",
+      "name": "Swift Crossbow — القوس السريع",
+      "passive": "القوس"
+    },
+    "throw-forbidden": {
+      "src": "a7ee1c70aa",
+      "name": "Throw Forbidden — الرمية المحرّمة",
+      "passive": "الجبل الثقيل"
+    },
+    "thunder-belt": {
+      "src": "84d90c0b38",
+      "name": "Thunder Belt — حزام الرعد",
+      "passive": "الصاعقة"
+    },
+    "tome-of-evil": {
+      "src": "accef13b74",
+      "name": "Tome of Evil — كتاب الشر"
+    },
+    "vampire-mallet": {
+      "src": "e177cc32e1",
+      "name": "Vampire Mallet — مطرقة مصاص الدماء"
+    },
+    "war-axe": {
+      "src": "efe45a888e",
+      "name": "War Axe — فأس الحرب",
+      "passive": "روح القتال"
+    },
+    "warrior-boots": {
+      "src": "1a35967001",
+      "name": "Warrior Boots — حذاء المحارب",
+      "passive": "الشجاعة"
+    },
+    "wind-of-nature": {
+      "src": "b71ac71069",
+      "name": "Wind of Nature — رياح الطبيعة",
+      "passive": "ترنيمة الرياح"
+    },
+    "winter-crown": {
+      "src": "71cc53d8d9",
+      "name": "Winter Crown — تاج الشتاء",
+      "passive": "التجميد"
+    },
+    "wishing-lantern": {
+      "src": "9845e9e636",
+      "name": "Wishing Lantern — فانوس الأمنيات",
+      "passive": "إلهة الفراشات"
+    }
+  }
+}

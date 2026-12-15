@@ -3,6 +3,8 @@ import { z } from 'zod';
 import {
   DATA_SOURCES,
   DIFFICULTIES,
+  EDITORIAL_STATUSES,
+  TRANSLATION_STATUSES,
   HERO_ROLES,
   ITEM_CATEGORIES,
   LANES,
@@ -35,6 +37,10 @@ export const skillSlotSchema = z.enum(SKILL_SLOTS);
 /** Slots that can be levelled up (the passive cannot). */
 export const skillUpgradeSlotSchema = z.enum(['s1', 's2', 's3', 'ultimate']);
 export const dataSourceSchema = z.enum(DATA_SOURCES);
+export const editorialStatusSchema = z.enum(EDITORIAL_STATUSES);
+export const translationStatusSchema = z.enum(TRANSLATION_STATUSES);
+/** Defaults keep older datasets (all editorial, all reviewed) valid. */
+const translation = { translationStatus: translationStatusSchema.default('reviewed') };
 
 export const STAT_KEYS = [
   'physical_attack',
@@ -81,12 +87,16 @@ export const gameVersionSchema = z.object({
 
 const rating = z.number().int().min(0).max(100);
 
+/**
+ * 0–100 per axis. Editorial heroes have all five. Facts-only heroes take durability / offense /
+ * control from Moonton's official hero stats and leave axes without a source as null (never guessed).
+ */
 export const heroRatingsSchema = z.object({
-  durability: rating,
-  offense: rating,
-  control: rating,
-  mobility: rating,
-  support: rating,
+  durability: rating.nullable(),
+  offense: rating.nullable(),
+  control: rating.nullable(),
+  mobility: rating.nullable(),
+  support: rating.nullable(),
 });
 
 export const heroComboSchema = z.object({
@@ -102,9 +112,10 @@ export const heroSchema = z.object({
   lanes: z.array(laneSchema).min(1).max(3),
   difficulty: difficultySchema,
   specialties: z.array(localizedTextSchema),
-  overview: localizedTextSchema,
+  /** Null only for facts-only heroes (guide not written yet). */
+  overview: localizedTextSchema.nullable(),
   ratings: heroRatingsSchema,
-  phaseTips: z.object({ early: localizedTextSchema, mid: localizedTextSchema, late: localizedTextSchema }),
+  phaseTips: z.object({ early: localizedTextSchema, mid: localizedTextSchema, late: localizedTextSchema }).nullable(),
   combos: z.array(heroComboSchema),
   recommendedEmblemIds: z.array(slugSchema),
   recommendedSpellIds: z.array(slugSchema),
@@ -112,7 +123,17 @@ export const heroSchema = z.object({
   isMeta: z.boolean(),
   /** Licensed portrait / splash art. Null until rights are cleared — the app draws SVG art instead. */
   imageUrl: z.url().nullable().default(null),
+  editorialStatus: editorialStatusSchema.default('full'),
+  ...translation,
   ...provenance,
+}).superRefine((hero, ctx) => {
+  if (hero.editorialStatus !== 'full') return;
+  // A full editorial guide is complete: overview, tips and all five ratings.
+  if (!hero.overview) ctx.addIssue({ code: 'custom', path: ['overview'], message: 'required for editorial heroes' });
+  if (!hero.phaseTips) ctx.addIssue({ code: 'custom', path: ['phaseTips'], message: 'required for editorial heroes' });
+  for (const [key, value] of Object.entries(hero.ratings)) {
+    if (value === null) ctx.addIssue({ code: 'custom', path: ['ratings', key], message: 'required for editorial heroes' });
+  }
 });
 
 export const heroSkillSchema = z.object({
@@ -124,18 +145,20 @@ export const heroSkillSchema = z.object({
   cooldownSeconds: z.number().nonnegative().nullable(),
   manaCost: z.number().int().nonnegative().nullable(),
   tags: z.array(z.string()),
+  ...translation,
 });
 
 export const heroCounterSchema = z.object({
   heroId: slugSchema,
   counterHeroId: slugSchema,
   effectiveness: z.number().int().min(0).max(100),
-  reason: localizedTextSchema,
+  /** Our explanation. Null only for reference matchups (official relation, explanation not written yet). */
+  reason: localizedTextSchema.nullable(),
   keySkillIds: z.array(slugSchema),
   recommendedItemIds: z.array(slugSchema),
   mistakesToAvoid: localizedTextSchema.nullable(),
   ...provenance,
-});
+}).refine((c) => c.reason !== null || c.dataSource === 'reference', { path: ['reason'], message: 'required unless dataSource is reference' });
 
 export const itemSchema = z.object({
   id: slugSchema,
@@ -144,12 +167,14 @@ export const itemSchema = z.object({
   tier: z.number().int().min(1).max(3),
   price: z.number().int().nonnegative(),
   stats: z.array(statValueSchema),
-  passive: z.object({ name: localizedTextSchema, description: localizedTextSchema }).nullable(),
+  /** Description is null when only the ability name is known (reference items). */
+  passive: z.object({ name: localizedTextSchema, description: localizedTextSchema.nullable() }).nullable(),
   whenToBuy: localizedTextSchema.nullable(),
   whenNotToBuy: localizedTextSchema.nullable(),
   alternativeItemIds: z.array(slugSchema),
   /** Licensed item icon. Null until rights are cleared — the app draws a category icon instead. */
   iconUrl: z.url().nullable().default(null),
+  ...translation,
   ...provenance,
 });
 
@@ -184,6 +209,7 @@ export const battleSpellSchema = z.object({
   recommendedRoles: z.array(heroRoleSchema),
   recommendedLanes: z.array(laneSchema),
   tips: localizedTextSchema.nullable(),
+  ...translation,
   ...provenance,
 });
 

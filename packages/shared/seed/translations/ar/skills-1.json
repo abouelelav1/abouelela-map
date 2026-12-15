@@ -1,0 +1,304 @@
+{
+  "skills": {
+    "aamon-passive": {
+      "src": "76a72daddd",
+      "name": "Invisible Armor — الدرع الخفي",
+      "description": "كل ما آمون يصيب عدو بمهارة بيدخل حالة Camouflage: محدش يقدر يستهدفه، وبيرجّع HP قدّ 25 (+15% Total Magic Power) (+3% من الـ HP اللي خسرها) كل 0.5 ثانية، وبياخد 80% Movement Speed بتقل بسرعة على 3 ثواني.\n\nلما يخرج من الـ Camouflage، الـ Cooldown بتاع الـ Basic Attack بيتصفّر وهجماته العادية بتتقوّى لمدة 3 ثواني. كل هجمة متقوّية بتعمل 70 (+100% Total Physical Attack) (+115% Total Magic Power) Magic Damage. أول هجمة بعد ما يخرج بإيده من الـ Camouflage بتعمل بدل كده 84 (+120% Total Physical Attack) (+138% Total Magic Power) وبتقلّل كل الـ Cooldowns بتاعة مهاراته ثانية واحدة."
+    },
+    "aamon-s1": {
+      "src": "b0a5c114e6",
+      "name": "Soul Shards — شظايا الروح",
+      "description": "Passive: آمون بيشحن درعه بالهجمات المتقوّية أو وهو في الـ Camouflage. لما يوصل 5 شحنات، بيرمي 6 شظايا على الهدف في الهجمة الجاية، كل شظية بتعمل 50 (+15% Total Magic Power) Magic Damage، وبعدين بتتفرّق حوالين الهدف.\n\nActive: آمون بيرمي شظية على عدو قريب بتعمل 175 (+60% Total Magic Power) Magic Damage."
+    },
+    "aamon-s2": {
+      "src": "16eaecdb06",
+      "name": "Slayer Shards — شظايا القاتل",
+      "description": "آمون بيرمي شظية لقدّام بتعمل 120 (+50% Total Magic Power) Magic Damage وبتبطّئ اللي تصيبه 50% لمدة ثانيتين. الشظية بترجعله بعد شوية وبتدخّله حالة Camouflage.\n\nلو الشظية أصابت عدو مش Minion بترجع على طول."
+    },
+    "aamon-ultimate": {
+      "src": "ebc199cbc8",
+      "name": "Endless Shards — شظايا بلا نهاية",
+      "description": "آمون بيرمي كل الشظايا على عدو محدد وبيبطّئه 30% لمدة 1.5 ثانية. بعد لحظة الشظايا بتطير تاني لمكان العدو، كل واحدة بتعمل من 35 (+10% Total Magic Power) لـ 70 (+20% Total Magic Power) Magic Damage.\n\nعدد الشظايا بيزيد مع شحنات درع آمون والشظايا اللي على الأرض (من 8 لـ 25).\nالضرر بيزيد كل ما الهدف خسر HP أكتر، ويوصل لأقصاه لما الـ HP بتاعه يبقى أقل من 30%."
+    },
+    "akai-passive": {
+      "src": "f08a48c379",
+      "name": "Tai Chi — تاي تشي",
+      "description": "أكاي بياخد Shield قدّ 25 (+5% Max HP) لمدة 4 ثواني مع كل مهارة يستخدمها.\n\nمهاراته بتحط Mark على الأهداف. أول Basic Attack بعدها على هدف متعلّم بتعمل 35 (+6% Max HP) Physical Damage زيادة."
+    },
+    "akai-s1": {
+      "src": "8e1838f80a",
+      "name": "Headbutt — نطحة الراس",
+      "description": "أكاي بيندفع في الاتجاه اللي تختاره ويعمل 300 (+50% Total Physical Attack) Physical Damage للأعداء اللي في طريقه.\n\nلو خبط بطل عدو، بيطيّره في الهوا 0.5 ثانية ويقدر يتدحرج مرة واحدة في اتجاه الجويستيك.\n\nأكاي يقدر يستخدم Headbutt وهو بيعمل Heavy Spin عشان يغيّر مكانه بسرعة."
+    },
+    "akai-s2": {
+      "src": "56085d8cec",
+      "name": "Body Slam — ضربة الجسم",
+      "description": "أكاي بيرمي جسمه على الأرض ويعمل 270 (+6% Max HP) Physical Damage للأعداء القريبين ويبطّئهم 45% لمدة ثانيتين."
+    },
+    "akai-ultimate": {
+      "src": "b265c3e766",
+      "name": "Heavy Spin — الدوران التقيل",
+      "description": "أكاي بيلف 4 ثواني، بيعمل باستمرار 100 (+50% Total Physical Attack) Physical Damage للأعداء القريبين وبيزقّهم لبرّه. أبطال العدو اللي اتزقّوا بيزقّوا كمان أي بطل عدو يخبطوا فيه.\n\nأول ما يستخدمها بيشيل كل الـ Debuffs وبيبقى مناعة ضد التبطيء. وهو بيلف الـ Movement Speed بتاعه بيزيد تدريجياً لحد 70%.\n\nالمهارة دي مفيش حاجة تقطعها غير الـ Suppression."
+    },
+    "aldous-passive": {
+      "src": "373a961b8d",
+      "name": "Contract: Transform — العقد: التحوّل",
+      "description": "كل 8 ثواني، ألدوس بياخد Shield قدّ 350 (+3 لكل Stack من Soul Steal) لمدة 3 ثواني مع الـ Basic Attack الجاية، وكمان 60% Movement Speed لمدة ثانية."
+    },
+    "aldous-s1": {
+      "src": "85f97785cc",
+      "name": "Contract: Soul Steal — العقد: سرقة الأرواح",
+      "description": "ألدوس بيقوّي الـ Basic Attack الجاية عشان تعمل 200 (+100% Total Physical Attack) (+3 لكل Stack من Soul Steal) Physical Damage.\n\nقتل Siege Minion بالهجمة دي بيديله 12 Stack، وقتل أي وحدة تانية مش بطل بيديله 5. إصابة بطل عدو بتديله 5 Stacks زيادة، وقتله بيديله 12 (لحد 1000 Stack).\n\nالهجمة دي بتعمل 300% Base Damage زيادة على الـ Minions والوحوش. ألدوس بياخد كمان 6 Stacks لما حلفاؤه يقتلوا Siege Minion قريب، و2 لما يقتلوا أي وحدة قريبة تانية مش بطل.\n\nوهو مفعّل المهارة دي بياخد 20% Movement Speed وهو رايح ناحية أبطال العدو."
+    },
+    "aldous-s2": {
+      "src": "c31d13f6c3",
+      "name": "Contract: Explosion — العقد: الانفجار",
+      "description": "ألدوس بياخد وضع دفاعي ويقلّل الضرر اللي بياخده 30% لمدة ثانيتين أو لحد ما تلغيه.\nبعدها بيعمل من 200 (+20% Total Physical Attack) لـ 400 (+40% Total Physical Attack) Physical Damage للأعداء القريبين ويعمل Stun من 0.5 لـ ثانية (على حسب مدة الوضع الدفاعي)."
+    },
+    "aldous-ultimate": {
+      "src": "46e03160ca",
+      "name": "Contract: Chase Fate — العقد: مطاردة القدر",
+      "description": "ألدوس بيشوف كل أبطال العدو على الماب لمدة 5 ثواني.\nاستخدام تاني: في الفترة دي بيندفع ناحية بطل عدو ويعمل 250 (+8% من Max HP بتاع الهدف) Physical Damage ويزقّه لورا لمدة ثانية.\nوهو مندفع يقدر يقطع الـ Recall بتاع الهدف."
+    },
+    "alice-passive": {
+      "src": "94c6adeb98",
+      "name": "Crimson Blood Banquet — وليمة الدم القرمزي",
+      "description": "أليس بتاخد Stack من Crimson كل ما مهارتها تصيب عدو، بيفضل 4 ثواني (لحد 2 Stacks). لما توصل للأقصى بيشتغل Blood Banquet.\n\nBlood Banquet: كل 0.5 ثانية أليس بتعمل 25 (+30% Total Magic Power) (+ من 0.5% لـ 2.5% من Max HP بتاع الهدف حسب الليفل) Magic Damage للأعداء القريبين، وبترجّع 10 (+3% Extra Max HP) HP وبتاخد 8% Movement Speed. المدة بتتجدد لما مهاراتها تصيب بطل عدو.\nالضرر على الوحوش أقصاه 70 (+10 × ليفل البطل) Magic Damage."
+    },
+    "alice-s1": {
+      "src": "c28f37b9b4",
+      "name": "Crimson Gleam — البريق القرمزي",
+      "description": "أليس بتطلق طاقة دم لقدّام بتعمل 100 (+50% Total Magic Power) Magic Damage للأعداء.\n\nاستخدام تاني: قبل ما طاقة الدم تختفي، تقدر تستخدم المهارة تاني كـ Scarlet Shadow وتتنقل لمكانها على طول."
+    },
+    "alice-s2": {
+      "src": "5e06d70b2e",
+      "name": "Doom Waltz — رقصة الهلاك",
+      "description": "أليس بترقص رقصة قاتلة بتعمل 350 (+130% Total Magic Power) Magic Damage للأعداء القريبين وبتبطّئهم 70% لمدة ثانية.\n\nلو Blood Banquet شغّال، المهارة كمان بتحرق الأعداء بضرر قدّ 300% من ضرر Blood Banquet وبترجّعلها HP بنفس القيمة."
+    },
+    "alice-ultimate": {
+      "src": "97ceb17e47",
+      "name": "Throne of Ruin — عرش الخراب",
+      "description": "أليس بتحاوط نفسها بالدم، وبتاخد Control Immunity و50% تقليل ضرر، بس بتبطّئ نفسها 50%.\n\nبعد 1.5 ثانية بتنزل من فوق وتعمل 500 (+200% Total Magic Power) (+20% Extra Max HP) Magic Damage لكل الأعداء في المساحة وتثبّتهم مكانهم لمدة ثانية.\n\nوهي بتشحن الألتيميت مش هتقدر تستخدم أي مهارة غير Scarlet Shadow."
+    },
+    "alpha-passive": {
+      "src": "d1f0146055",
+      "name": "Beta, Advance! — بيتا، اتقدّم!",
+      "description": "لما ألفا يستخدم مهارة، بيتا بيتستدعى يهاجم. الأعداء اللي بيتا يصيبهم مرتين بيبقوا Locked On.\n\nLocked On: بعد ما ألفا يعمل ضرر للهدف، بيتا بيضرب عليه ليزر بيعمل 60 (+50% Total Physical Attack) (+8 × ليفل البطل) True Damage وبيبطّئه جامد لثانية قصيرة.\nالمهارة دي بتعمل 75% بس من ضررها على الوحوش."
+    },
+    "alpha-s1": {
+      "src": "9166d9b3ca",
+      "name": "Rotary Impact — الضربة الدوّارة",
+      "description": "ألفا بيطلق موجة طاقة في الاتجاه اللي تختاره، بتعمل 100 (+90% Extra Physical Attack) Physical Damage للأعداء في طريقها وبتبطّئهم 40% لمدة ثانية.\n\nبعدها بيتا بيضرب الأعداء على نفس الطريق ويعمل 60 (+30% Extra Physical Attack) True Damage."
+    },
+    "alpha-s2": {
+      "src": "5b76602ecf",
+      "name": "Force Swing — الضربة القوية",
+      "description": "بعد لحظة، ألفا بيلوّح بالنصل في الاتجاه اللي تختاره ويعمل 180 (+100% Total Physical Attack) Physical Damage للأعداء في مساحة على شكل مروحة، وبيرجّع 80 (+40% Extra Physical Attack) HP عن أول عدو يصيبه (الشفاء بيقل 40% مع كل عدو زيادة).\n\nبعدها بيتا بيضرب نفس المساحة ويعمل 60 (+30% Total Physical Attack) True Damage."
+    },
+    "alpha-ultimate": {
+      "src": "4a2a83237d",
+      "name": "Spear of Alpha — رمح ألفا",
+      "description": "بيتا بينط على المكان اللي تختاره، بيعمل 100 (+20% Extra Physical Attack) Physical Damage ويعمل Stun ثانية. بعدها ألفا بيقفز لنفس المكان، بيطيّر الأعداء اللي في طريقه ويشيلهم معاه لمكان النزول، وينزل بضربة بتعمل 250 (+100% Extra Physical Attack) Physical Damage وتبطّئهم 40% لمدة 1.5 ثانية.\n\nبعدها بيتا بيضرب نفس المكان 5 مرات، كل مرة 15 (+30% Extra Physical Attack) True Damage."
+    },
+    "alucard-passive": {
+      "src": "215b103287",
+      "name": "Pursuit — المطاردة",
+      "description": "بعد كل مهارة، أول Basic Attack لألوكارد بتخليه يندفع للهدف ويعمل (125% Total Physical Attack) Physical Damage.\n\nصياد الشياطين: ألوكارد بيعمل 110% ضرر على الوحوش."
+    },
+    "alucard-s1": {
+      "src": "019b321ab4",
+      "name": "Groundsplitter — شاقّ الأرض",
+      "description": "ألوكارد بينط على المكان اللي تختاره ويضرب، بيعمل 270 (+85% Extra Physical Attack) Physical Damage للأعداء في المساحة ويبطّئهم 40% لمدة ثانيتين."
+    },
+    "alucard-s2": {
+      "src": "870683a5e2",
+      "name": "Whirling Smash — الضربة الدوّامة",
+      "description": "ألوكارد بيعمل ضربة دوّارة بتعمل 345 (+120% Extra Physical Attack) Physical Damage للأعداء القريبين."
+    },
+    "alucard-ultimate": {
+      "src": "badff29d20",
+      "name": "Fission Wave — موجة الانشطار",
+      "description": "Passive: ألوكارد بياخد 10% Hybrid Lifesteal على طول.\n\nActive: ألوكارد بيمتص طاقة الأعداء في المساحة، بيقلّل الـ Movement Speed بتاعهم 30% والـ Hybrid Defense بتاعهم 10. بياخد 10 Hybrid Defense عن كل بطل عدو يصيبه، والـ Cooldown بتاع مهاراته التانية بيبقى 50% لمدة 6 ثواني.\n\nاستخدام تاني: ألوكارد بيطلق موجة صدمة قوية لقدّام بتعمل 400 (+200% Extra Physical Attack) Physical Damage."
+    },
+    "angela-passive": {
+      "src": "e829dec3d9",
+      "name": "Smart Heart — القلب الذكي",
+      "description": "أنجيلا بتاخد 5% Movement Speed زيادة لمدة 4 ثواني كل ما تستخدم مهارة (لحد 20%). لما تكون لازقة في بطل حليف، الزيادة دي بتتنقل للحليف."
+    },
+    "angela-s1": {
+      "src": "d50123584b",
+      "name": "Love Waves — موجات الحب",
+      "description": "أنجيلا بتطلق موجات حب في الاتجاه اللي تختاره، بتعمل 170 (+80% Total Magic Power) Magic Damage للأعداء اللي تصيبهم، وبتكشف مكانهم لثواني، وبتحط Stack من Lover's Mark (لحد 5). كل Stack بيزوّد الضرر 20% وبيبطّئ 8% لمدة 3 ثواني.\nالموجات كمان بترجّع 150 (+75% Total Magic Power) HP للأبطال الحلفاء اللي تعدّي عليهم. أنجيلا تقدر تخزّن لحد 5 شحنات من المهارة، ووقت الشحن بيتأثر بالـ Cooldown Reduction.\nوهي لازقة في حليف الـ Cooldown بتاع المهارة بيقل 50%."
+    },
+    "angela-s2": {
+      "src": "6f9ba82ee7",
+      "name": "Puppet-on-a-String — دمية على خيط",
+      "description": "أنجيلا بترمي خيط دمية على عدو (مش Minion)، بيعمل 300 (+40% Total Magic Power) Magic Damage وبيبطّئه تدريجياً لحد 80%. لو العدو فضل متوصّل بالخيط بعد 3 ثواني، بيتثبّت مكانه 1.5 ثانية وبياخد 450 (+60% Total Magic Power) Magic Damage.\n\nكل Stack من Lover's Mark بيزوّد الضرر النهائي 20%."
+    },
+    "angela-ultimate": {
+      "src": "d0f087d87b",
+      "name": "Heartguard — حارسة القلب",
+      "description": "أنجيلا بتبدأ تجهيز وبتحط Shield قدّ 600 (+150% Total Magic Power) على البطل الحليف اللي تختاره مهما كان بعيد. الـ Shield بيفضل طول ما هي لازقة فيه. بعد التجهيز بتلزق في الحليف 20 ثانية، وفي الوقت ده مهاراتها مبتاخدش Mana.\nتقدر تستخدم المهارة تاني عشان تلغي التجهيز أو تفك نفسها من الحليف. اللزق بيخلص بدري لو الحليف مات."
+    },
+    "argus-passive": {
+      "src": "6dd7834fe9",
+      "name": "Warmonger — تاجر الحرب",
+      "description": "طاقة الحقد بتدي أرجوس 30% Crit Chance من الأول. بدل الضرر الحرج العادي، الـ Crits بتاعته بتتحول لـ Demonic Slash: بتتجاهل 30% من Physical Defense بتاع الهدف، وبتعمل 90 (+25% Total Physical Attack) Physical Damage، وبترجّعله 140 HP.\n\nDemonic Slash مبتعملش Crit، بس بتشغّل التأثيرات المرتبطة بالـ Crit."
+    },
+    "argus-s1": {
+      "src": "4a13fca94a",
+      "name": "Demonic Grip — القبضة الشيطانية",
+      "description": "أول استخدام: أرجوس بيمد إيد شيطانية في الاتجاه اللي تختاره، بتعمل 125 (+60% Extra Physical Attack) Physical Damage لأول بطل عدو أو وحش تصيبه وتعمله Stun 0.7 ثانية. أرجوس والهدف بيتشدّوا لبعض، والهدف بيتبطّئ 40% لمدة ثانيتين. لو مصابش حد، أرجوس بيتشد لآخر الإيد.\n\nاستخدام تاني: أرجوس بيندفع لقدّام ويعمل ضربة واسعة بتعمل 175 (+100% Extra Physical Attack) Physical Damage للأعداء في المساحة."
+    },
+    "argus-s2": {
+      "src": "ede7349182",
+      "name": "Meteoric Sword — السيف النيزكي",
+      "description": "بعد شحن قصير، أرجوس بيطعن بالسيف في الاتجاه اللي تختاره ويعمل 120 (+100% Total Physical Attack) Physical Damage للهدف.\nلو أصاب بطل عدو، بيعمله Stun 0.3 ثانية وبياخد 30% Attack Speed لمدة 3 ثواني. ضرر المهارة كمان بياخد زيادة 40% في الـ Crit Chance والـ Crit Damage.\n\nالمهارة بتتحسب Basic Attack وبتشغّل تأثيرات الهجوم. الـ Attack Speed بتقصّر وقت الشحن."
+    },
+    "argus-ultimate": {
+      "src": "f120fa1a4a",
+      "name": "Eternal Evil — الشر الأبدي",
+      "description": "أرجوس بيشيل كل تأثيرات التحكم، وبياخد Death Immunity لمدة 4 ثواني، وبيعمل 150 (+50% Total Physical Attack) Physical Damage للأعداء القريبين. الضرر ده بيزيد كل ما الـ HP بتاعه يقل، ويوصل 150% لما يبقى أقل من 30%. لما الـ Death Immunity تخلص، بيرجّع HP قدّ كل الضرر اللي عمله في أبطال العدو خلالها.\n\nPassive: لو أرجوس خد ضرر قاتل والمهارة مش في الـ Cooldown، بيشيل كل تأثيرات التحكم ويدخل Death Immunity لوحده من غير ضرر المساحة."
+    },
+    "arlott-passive": {
+      "src": "05266eb7cd",
+      "name": "Demon Gaze — نظرة الشيطان",
+      "description": "أرلوت عنده عين شيطانية بتعلّم (Mark) لمدة 7 ثواني على أي عدو قريب منه يتأثر بتحكم.\nالعين كمان بتعلّم لوحدها بطل عدو قريب في مجال الرؤية كل 7 ثواني."
+    },
+    "arlott-s1": {
+      "src": "63edb9ce2e",
+      "name": "Dauntless Strike — الضربة الجسورة",
+      "description": "أرلوت بيلوّح بالرمح لقدّام، بيعمل 200 (+60% Total Physical Attack) Physical Damage وبيعمل Stun قصير للأهداف في المساحة. اللي تصيبهم الحتة البعيدة من الضربة بياخدوا Stun ثانية بدل كده."
+    },
+    "arlott-s2": {
+      "src": "199a894ac6",
+      "name": "Vengeance — الانتقام",
+      "description": "أرلوت بيندفع ناحية عدو ويعمل 135 (+60% Total Physical Attack) Physical Damage (مفيش حاجة تقطع المهارة وهو بيتحرك).\nلو الهدف متعلّم، أرلوت بياخد دفعة Movement Speed، والمهارة بتعمل ضعف الضرر، والـ Cooldown بيتصفّر على طول، وبيرجّعله 70 (+60% Total Physical Attack) HP (50% بس من القيمة دي لو على وحدة مش بطل)."
+    },
+    "arlott-ultimate": {
+      "src": "aaa3828792",
+      "name": "Final Slash — الضربة الأخيرة",
+      "description": "Passive: كل ليفل بيقلّل الوقت بين علامات Demon Gaze ثانية.\nActive: أرلوت بيشق لقدّام ويعمل 400 (+80% Total Physical Attack) Physical Damage للأعداء في المساحة، وبيزقّهم لطرف الضربة، وبيكشف مكانهم لثواني (مفيش حاجة تقطعها غير الـ Suppression)."
+    },
+    "atlas-passive": {
+      "src": "b9181783c8",
+      "name": "Frigid Breath — النفَس المتجمد",
+      "description": "أطلس بيطلّع نفَس متجمد حواليه لمدة 4 ثواني كل ما يستخدم مهارة. الأعداء اللي فيه الـ Movement Speed بتاعهم بيقل تدريجياً على ثانيتين، وبعدها بيتجمّدوا 0.5 ثانية.\n\nأطلس بياخد 20 (+0.5% Extra Max HP) Hybrid Defense زيادة طول ما النفَس المتجمد موجود."
+    },
+    "atlas-s1": {
+      "src": "e17f9e0e02",
+      "name": "Annihilate — الإبادة",
+      "description": "أطلس بيخبط الأرض ويعمل 3 انفجارات بتعمل 400 (+100% Total Magic Power) Magic Damage للأعداء.\n\nحالة Ejected: لو أطلس خارج الروبوت بتاعه، هو والروبوت الاتنين بيستخدموا Annihilate."
+    },
+    "atlas-s2": {
+      "src": "4f4b0159f7",
+      "name": "Perfect Match — التوافق المثالي",
+      "description": "أطلس بيخرج من الروبوت (حالة Ejected)، وبياخد 30% Movement Speed ومناعة ضد التبطيء. في الحالة دي الروبوت بيمشي وراه بسرعة بتزيد (مفيش حاجة توقفه غير الـ Suppression). أول ما يتقابلوا، أطلس بيرجع للروبوت ويعمل 320 (+80% Total Magic Power) Magic Damage للأعداء القريبين ويعملهم Stun 0.8 ثانية.\nحالة Ejected: أطلس والروبوت بيشاركوا نفس الـ HP وبيقلّلوا 50% من الضرر اللي بياخدوه."
+    },
+    "atlas-ultimate": {
+      "src": "c8cd59622a",
+      "name": "Fatal Links — السلاسل القاتلة",
+      "description": "أطلس بيرمي سلاسل حواليه ويبدأ تجهيز (مفيش حاجة تقطعه غير الـ Suppression)، بيعمل 225 (+75% Total Magic Power) Magic Damage لأبطال العدو اللي يصيبهم ويبطّئهم 40% لمدة 3 ثواني.\nلو سبت المهارة وهو بيجهّز: أطلس بيشد الأهداف ناحيته ويرميهم في المكان اللي تختاره ويعمل 360 (+180% Total Magic Power) Magic Damage.\nلو استخدمتها في حالة Ejected: الروبوت بيرجعله على طول، بس الـ Stun بيتحوّل لتبطيء 40%."
+    },
+    "aulus-passive": {
+      "src": "0681060453",
+      "name": "Fighting Spirit — روح القتال",
+      "description": "كل ما أولوس يعمل ضرر بمهارة، بياخد Basic Attack متقوّية لمدة ثانيتين (لحد 4 ثواني).\nالهجمة المتقوّية: أولوس بيرفع الفاس ويخبطه في الأرض، بيعمل 120 (+12 × ليفل البطل) (+75% Total Physical Attack) Physical Damage للأعداء في خط، وبيرجّع 15 (+20% Total Physical Attack) HP. الأعداء بيتبطّئوا 10% لمدة ثانية، وأولوس بياخد 0.5 Attack Range و20% Attack Speed لمدة ثانية.\nالهجمة المتقوّية بتعمل 240 (+24 × ليفل البطل) (+75% Total Physical Attack) Physical Damage على الوحوش."
+    },
+    "aulus-s1": {
+      "src": "c993d324bf",
+      "name": "Aulus, Charge! — اهجم يا أولوس!",
+      "description": "أولوس بيبدأ يجمّع روح القتال، وبيشيل كل التبطيء، وبياخد 30% Movement Speed زيادة لمدة 5 ثواني.\n\nلو مخدش تحكم قوي خلال ثانيتين، بيدخل حالة الغضب وبياخد Control Immunity."
+    },
+    "aulus-s2": {
+      "src": "f3e7446fdd",
+      "name": "The Power of Axe — قوة الفاس",
+      "description": "أولوس بيلوّح بالفاس ويعمل 240 (+100% Total Physical Attack) Physical Damage للأعداء في مساحة على شكل مروحة ويعملهم Stun 0.3 ثانية.\n\nاستخدام تاني: أولوس بيندفع لقدّام ويخبط الأرض ويعمل 240 (+100% Total Physical Attack) Physical Damage للأعداء القريبين."
+    },
+    "aulus-ultimate": {
+      "src": "d1b91c58e1",
+      "name": "Cleaving Axe — الفاس الشاقّ",
+      "description": "أولوس بيضرب بالفاس الأعداء القريبين كذا مرة، كل مرة 150 (+60% Total Physical Attack) Physical Damage. بعد 4 ضربات بيشحن لحظة ويطلق ضربة أوسع بتعمل 450 (+180% Total Physical Attack) Physical Damage للأعداء في مساحة كبيرة.\n\nخلال المهارة أولوس بياخد 20% تقليل ضرر ودفعة Movement Speed قصيرة مع كل ضربة."
+    },
+    "aurora-passive": {
+      "src": "0ed137d712",
+      "name": "Pride of Ice — كبرياء الجليد",
+      "description": "لما أورورا تاخد ضرر قاتل، بتجمّد نفسها 1.5 ثانية، ومحدش يقدر يضرّها، وبترجّع تدريجياً 30% من الـ Max HP. التأثير ده له Cooldown 150 ثانية.\n\nتأثيرات التجميد بتاعة أورورا بتأثر كمان على الأبراج."
+    },
+    "aurora-s1": {
+      "src": "e89778d827",
+      "name": "Hailstone Blast — انفجار البَرَد",
+      "description": "أورورا بتستدعي نيزك جليدي يضرب المكان اللي تختاره، بيعمل 400 (+90% Total Magic Power) Magic Damage وبيبطّئ 40% لمدة ثانية. بعدها بتنزل 5 حبات بَرَد، كل واحدة 40 (+10% Total Magic Power) Magic Damage."
+    },
+    "aurora-s2": {
+      "src": "85e12e3a55",
+      "name": "Frosty Breeze — النسيم المتجمد",
+      "description": "أورورا بتنفخ نسيم متجمد على شكل مروحة في الاتجاه اللي تختاره، بيعمل 225 (+75% Total Magic Power) Magic Damage وبيعمل مساحة متجمدة في آخره.\n\nالمساحة بتعمل إجمالي 225 (+75% Total Magic Power) Magic Damage للأعداء جواها وبتجمّدهم ثانية (بتزيد 0.06 ثانية لكل 100 Magic Power)."
+    },
+    "aurora-ultimate": {
+      "src": "9fd4371e17",
+      "name": "Frigid Glacier — النهر الجليدي",
+      "description": "أورورا بتعمل طريق من الصقيع في الاتجاه اللي تختاره، بيعمل 100 (+40% Total Magic Power) Magic Damage للأعداء فيه وبيبطّئهم 80% لمدة 1.2 ثانية.\n\nالطريق بيكبر تدريجياً لنهر جليدي بيتكسّر لما يوصل لأقصى حجمه، بيعمل 600 (+150% Total Magic Power) Magic Damage لكل الأعداء في المساحة وبيجمّدهم ثانية (بتزيد 0.2 ثانية لكل 100 Magic Power)."
+    },
+    "badang-passive": {
+      "src": "3c603641df",
+      "name": "Chivalry Fist — قبضة الفروسية",
+      "description": "كل ما الـ Basic Attack بتاعة بادانج تصيب هدف بياخد Stack من Chivalry Fist. بعد 4 Stacks، الهجمة الجاية بتعمل 50 (+30% Total Physical Attack) Physical Damage زيادة وبتزقّ الأعداء. اللي يتزقّ ويخبط في عائق بياخد Stun 0.6 ثانية (الـ Minions والوحوش بياخدوا Stun على طول).\nرياح القبضة من مهارات بادانج بتشغّل التأثير ده على طول، ورياح الألتيميت بتخلي الـ Stun ثانية."
+    },
+    "badang-s1": {
+      "src": "bc43b35cb9",
+      "name": "Fist Wind — رياح القبضة",
+      "description": "بادانج بيطلق رياح قبضة في الاتجاه اللي تختاره، بتعمل 125 (+90% Total Physical Attack) Physical Damage، وبتبطّئ 30% لمدة 1.5 ثانية، وبتزقّ الأعداء. الرياح بتنفجر لو خبطت في عائق وتعمل 100 (+60% Total Physical Attack) Physical Damage للأعداء القريبين. بتشغّل تأثيرات الهجوم وبتدي بادانج Stack واحد من Chivalry Fist.\nبادانج يقدر يخزّن لحد شحنتين، وبترجع شحنة كل 10.4 ثانية."
+    },
+    "badang-s2": {
+      "src": "6937f83f9b",
+      "name": "Fist Break — كسر القبضة",
+      "description": "بادانج بيندفع في الاتجاه اللي تختاره، بيعمل 230 (+50% Total Physical Attack) Physical Damage للأعداء في طريقه، وبياخد Shield قدّ 350 (+150% Total Physical Attack) لمدة 5 ثواني. بيقف على طول لو خبط بطل عدو، بيزقّه شوية ويعمل وراه عائق لمدة 4 ثواني. العدو اللي يخبط في العائق بياخد 130 (+30% Total Physical Attack) Physical Damage.\n\nاستخدام تاني: بادانج بيشيل العائق."
+    },
+    "badang-ultimate": {
+      "src": "051968d298",
+      "name": "Fist Crack — صدع القبضة",
+      "description": "بادانج بيرمي سيل من اللكمات في الاتجاه اللي تختاره، كل لكمة 60 (+54% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم (بتشغّل تأثيرات الهجوم). رياح اللكمات بتنفجر لو خبطت في عائق وتعمل 30 (+27% Total Physical Attack) Physical Damage للأعداء القريبين.\nبادانج عنده مناعة ضد التحكم طول المهارة."
+    },
+    "bane-passive": {
+      "src": "0f43503f2b",
+      "name": "Shark Bite — عضة القرش",
+      "description": "بين بيشحن سلاحه بـ Stack من قوة المد كل ما يستخدم مهارة (لحد 2). كل Basic Attack بعدها بتستهلك Stack وبتعمل (95% Total Physical Attack) (+ 4 (+0.4 × ليفل البطل)% من Max HP بتاع الهدف) Physical Damage للأعداء القريبين."
+    },
+    "bane-s1": {
+      "src": "636d2d7208",
+      "name": "Crab Claw Cannon — مدفع مخلب الكابوريا",
+      "description": "بين بيضرب بمدفع مخلب الكابوريا في الاتجاه اللي تختاره، بيعمل 150 (+160% Total Physical Attack) Physical Damage لأول عدو، وبعدين 150% من الضرر لعدو عشوائي وراه (الأولوية لأبطال العدو). اللي يتصاب بيتبطّئ 10 (+10% Total Magic Power)% لمدة ثانية.\nكل 100 Physical Attack عند بين بتقلّل الـ Cooldown بتاع المهارة 8% زيادة."
+    },
+    "bane-s2": {
+      "src": "51f06375b7",
+      "name": "Sea Ink — حبر البحر",
+      "description": "بين بيشرب كوباية حبر بحر، بيرجّع HP قدّ 200 (+150% Total Magic Power) + 5 (+1.5% Total Magic Power)% من الـ HP اللي خسرها، وبياخد 50% Movement Speed بتقل على 2.5 ثانية.\n\nاستخدام تاني: بين بيبصق حبر حارق على شكل مروحة بيعمل 140 (+130% Total Magic Power) Magic Damage (لحد 200% على حسب وقت الشحن).\nكل 100 Magic Power عند بين بتقلّل الـ Cooldown بتاع المهارة 7% زيادة."
+    },
+    "bane-ultimate": {
+      "src": "86e1febd8d",
+      "name": "Deadly Catch — الصيد القاتل",
+      "description": "بين بيستدعي سرب قروش يندفع في الاتجاه اللي تختاره، بيعمل 700 (+80% Total Physical Attack) (+150% Total Magic Power) Magic Damage، وبيطيّر الأعداء في الهوا 0.6 ثانية، وبيبطّئهم 75% (بتقل على 3 ثواني).\nالمهارة بتعمل 40% بس من ضررها على الأبراج."
+    },
+    "barats-passive": {
+      "src": "b6aefe569b",
+      "name": "Big Guy — الضخم",
+      "description": "ديتونا بياخد Stack من Big Guy لمدة 12 ثانية كل ما هو أو باراتس يضرّوا عدو بمهارة (لحد 10 Stacks). كل Stack بيكبّر ديتونا وبيديله من 4 لـ 10 Hybrid Defense (على حسب ليفل الألتيميت). عند الأقصى، ديتونا بياخد 20% Resilience زيادة، والـ Basic Attack بتتحول لـ Trample: بتعمل (140% Total Physical Attack) (+3.5% Max HP) Physical Damage للأعداء في دايرة، وبتبطّئهم 40% لمدة 0.2 ثانية، وبتجدّد مدة Big Guy مع كل ضربة."
+    },
+    "barats-s1": {
+      "src": "6d6cb3bd7a",
+      "name": "So-Called Teamwork — شغل الفريق المزعوم",
+      "description": "ديتونا بيبصق زيت ملوّث في الاتجاه اللي تختاره، بيعمل 60 (+7% Max HP) Physical Damage للأعداء في مساحة على شكل مروحة. بعدها باراتس بيولّع الزيت بصاروخ ألعاب، بيعمل 120 (+180% Total Physical Attack) Physical Damage للأعداء في المساحة (50% بس على الوحوش).\n\nالمساحة بتكبر مع عدد Stacks الـ Big Guy."
+    },
+    "barats-s2": {
+      "src": "a6330061bb",
+      "name": "Missile \"Expert\" — خبير الصواريخ",
+      "description": "باراتس بيضرب صاروخين على المكان اللي تختاره، بيعملوا 100 (+75% Total Physical Attack) Physical Damage وبيبطّئوا الأعداء 40% لمدة ثانية. الصواريخ بتطلّع دخان لما تنزل، بيعمل 100 (+75% Total Physical Attack) Physical Damage للأعداء في مساحة مستطيلة وبيزقّهم ناحية باراتس."
+    },
+    "barats-ultimate": {
+      "src": "6984bd32e2",
+      "name": "Detona's Welcome — ترحيب ديتونا",
+      "description": "بعد لحظة، ديتونا بيندفع في الاتجاه اللي تختاره، بيعمل 120 (+70% Total Physical Attack) (+1.2% Max HP) Physical Damage لأول عدو، بيبلعه ويعمله Suppression لمدة 1.2 ثانية، وبعدين يبصقه. لو العدو اللي اتبصق خبط بطل عدو أو حيطة، بيحصل انفجار: الهدف والأعداء القريبين بياخدوا 180 (+105% Total Physical Attack) (+5% Max HP) Physical Damage زيادة وStun ثانية.\n\nخلال المهارة باراتس عنده مناعة ضد التحكم. لو اتلغت أو مصابتش، بيرجع 50% من الـ Cooldown. لو ديتونا بلع عدو بنجاح، بياخد أقصى Stacks من Big Guy على طول."
+    }
+  }
+}

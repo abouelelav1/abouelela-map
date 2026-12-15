@@ -1,0 +1,319 @@
+{
+  "skills": {
+    "baxia-passive": {
+      "src": "9cfe89b290",
+      "name": "Baxia Mark — علامة باكسيا",
+      "description": "باكسيا بيشغّل علامة باكسيا على طول، بتقلّل الضرر النهائي اللي بياخده بمقدار 15 (+1 × ليفل البطل).\nوفي نفس الوقت بيقلّل الـ Shield والـ HP Regen بتوع الأعداء اللي مهاراته تصيبهم 40% لمدة 4 ثواني."
+    },
+    "baxia-s1": {
+      "src": "72c329a6cf",
+      "name": "Baxia-Shield Unity — اتحاد باكسيا والدرع",
+      "description": "باكسيا بيستخبّى جوه درعه وبيتسارع لقدّام. لو خبط وحدة عدو، بيعمل 300 (+60% Total Magic Power) Magic Damage ليها وللأعداء القريبين، وبيعمل Stun للهدف 0.8 ثانية ويزقّ اللي حواليه شوية.\nوهو بيتسارع، استخدم المهارة تاني عشان يتطلّع لفوق ويعدّي العوائق والـ Minions. لو في بطل عدو تحته وهو بينط، بيضربه ويعمل 375 (+75% Total Magic Power) Magic Damage ليه وللأعداء القريبين، وبيعمله Stun 1.5 ثانية ويزقّ الباقيين شوية."
+    },
+    "baxia-s2": {
+      "src": "31dd88b2f0",
+      "name": "Shield of Spirit — درع الروح",
+      "description": "باكسيا بيرمي درعه، بيعمل 120 (+100% Total Magic Power) (+5% من Max HP بتاع الهدف) Magic Damage للأعداء في الطريق، وبيعلّمهم 5 ثواني، وبيبطّئهم 50% لمدة ثانية. الدرع بيختفي لما يخبط أول بطل عدو أو وحش.\nتقدر تستخدم المهارة تاني بعد شوية. لو أصابت بطل عدو أو وحش، الـ Cooldown بيقل لـ 15%."
+    },
+    "baxia-ultimate": {
+      "src": "87a31fe613",
+      "name": "Tortoise’s Puissance — جبروت السلحفاة",
+      "description": "باكسيا بيمسك درعه قدّامه ويجري بجنون، بياخد 30% Movement Speed زيادة لمدة 10 ثواني وبيسيب وراه طريق حمم. الأعداء اللي على الطريق بياخدوا 40 (+30% Total Magic Power) Magic Damage وبيتبطّئوا 15% لمدة 0.5 ثانية كل 0.5 ثانية.\nطول المدة دي تأثير تقليل الضرر من علامة باكسيا بيبقى 200%."
+    },
+    "beatrix-passive": {
+      "src": "cff8c9542a",
+      "name": "Mechanical Genius — العبقرية الميكانيكية",
+      "description": "موهبة بياتريكس في الميكانيكا خلّتها تصنع 4 أسلحة بقوة نار مرعبة.\n\nالـ Basic Attack بتاعة Renner (ضربة بعيدة): طلقة قوية في اتجاه الهدف بتعمل من (365% Total Physical Attack) لـ (400% Total Physical Attack) Physical Damage لأول هدف تصيبه (75% على الوحوش). الطلقة دي ممكن تتفادى أو تتصد.\n\nبياتريكس مبتعملش Crit. كل 1% Crit Chance بيتحوّل لـ 2 Physical Attack.\nبتاخد Spell Vamp قدّ 100% من الـ Lifesteal بتاعها."
+    },
+    "beatrix-s1": {
+      "src": "df6061ea1f",
+      "name": "Masterful Gunner — الرامية المحترفة",
+      "description": "Passive: بياتريكس تقدر تشيل سلاحين في نفس الوقت، وده بيزوّد الـ Physical Attack بتاعها 5.\nActive: بتاخد 0.5 ثانية تبدّل السلاح الأساسي بالاحتياطي، وبتاخد Basic Attack وألتيميت جداد."
+    },
+    "beatrix-s2": {
+      "src": "bc2c26e60e",
+      "name": "Tactical Reposition — إعادة تمركز تكتيكية",
+      "description": "بياتريكس بتتدحرج لقدّام وهي بتعمّر السلاح اللي في إيدها بالكامل."
+    },
+    "beatrix-s3": {
+      "src": "54a1b7ab53",
+      "name": "Renner's Apathy — برود Renner",
+      "description": "بياتريكس بتنصب Renner بهدوء في الساحة وتنشّن. لما تطلق المهارة بتعمل 700 (+280% Total Physical Attack) Physical Damage لأول عدو تصيبه.\n\nتقدر تنشّن لحد 8 ثواني، ولو لغت بدري الـ Cooldown بيقل 50%.\n\nالطلقة بتخترق الـ Minions وبتعمل 75% بس من ضررها على الوحدات اللي مش أبطال."
+    },
+    "beatrix-ultimate": {
+      "src": "e95c3a6bfc",
+      "name": "Need Backup — محتاجة دعم",
+      "description": "بعد ما تبعد عن القتال 3 ثواني، بياتريكس تقدر تنادي الخادم مورجان يجيبلها صندوق أسلحة.\nلازم بعدها تختار سلاحين من الصندوق يبقوا الأساسي والاحتياطي.\nاختيار السلاح بيتقطع لو عملت أي حركة أو اتعملها تحكم في الوقت ده."
+    },
+    "belerick-passive": {
+      "src": "fe43279df6",
+      "name": "Deadly Thorns — الأشواك القاتلة",
+      "description": "كل ما بيليريك ياخد 50 ضرر أو أكتر، عنده فرصة 25% يضرب أقرب وحدة عدو بـ 55 (+5 × ليفل البطل) (+1.8% من Max HP بتاعه) Magic Damage. الهجمة دي ممكن تشتغل مرة كل 0.4 ثانية.\n\nالـ HP اللي بياخده من المعدات والإمبلم بيزيد 30%."
+    },
+    "belerick-s1": {
+      "src": "d481ab71fc",
+      "name": "Ancient Seed — البذرة القديمة",
+      "description": "بيليريك بيطلق جذور في اتجاه محدد، بتعمل 200 (+50% Total Magic Power) Magic Damage للأعداء في الطريق وبتبطّئهم 25%. البذور اللي الجذور بتسيبها بتطلع أشواك بعد 0.8 ثانية، بتعمل 200 (+50% Total Magic Power) Magic Damage للأعداء في الطريق وبتعملهم Taunt لمدة 1.2 ثانية.\n\nبتعمل 80% ضرر زيادة على الـ Minions."
+    },
+    "belerick-s2": {
+      "src": "afab6c247d",
+      "name": "Nature's Strike — ضربة الطبيعة",
+      "description": "بيليريك بياخد 80% Movement Speed (بتقل على ثانيتين) وبيقوّي الـ Basic Attack الجاية.\n\nالهجمة المتقوّية بتعمل 300 (+60% Total Magic Power) Magic Damage وبتبطّئ الهدف 60% لمدة 1.4 ثانية، وبيرجّع HP قدّ 240 + 10% من الـ HP اللي خسرها.\n\nكل ما Deadly Thorns تشتغل، الـ Cooldown بتاع المهارة بيقل ثانية."
+    },
+    "belerick-ultimate": {
+      "src": "244475bb7e",
+      "name": "Wrath of Dryad — غضب الدرايد",
+      "description": "بيليريك بيطلّع جذور بتنتشر حواليه، بتعمل 100 (+30% Total Magic Power) Magic Damage للأعداء في المساحة 4 مرات وبتعملهم Taunt وتبطّئهم 1.5 ثانية."
+    },
+    "benedetta-passive": {
+      "src": "d0594b509e",
+      "name": "Elapsed Daytime — نهار انقضى",
+      "description": "اضغط مطوّل على زرار الـ Basic Attack عشان تدخل حالة Swordout وتشحن Sword Intent. لما يتملي، سيبه عشان تعمل Swordout Slash في الاتجاه اللي بتبصّله وتندفع لقدّام، بتعمل (215% Total Physical Attack) Physical Damage للأعداء في الطريق (بيتحسب ضرر Basic Attack وبيبقى 50% على الـ Minions والوحوش).\n\nبينيديتا متقدرش تعمل Swordout Slash غير لما الـ Sword Intent يكون مليان وهي في حالة Swordout.\n\nبتاخد Sword Intent كمان لما تعمل ضرر بالـ Basic Attack والمهارات."
+    },
+    "benedetta-s1": {
+      "src": "47694f6eb5",
+      "name": "Phantom Slash — الضربة الشبحية",
+      "description": "بينيديتا بتنسحب بسرعة وتسيب ظل قدّامها. بعد لحظة الظل بيضرب لقدّام في مساحة على شكل مروحة، بيعمل 200 (+75% Total Physical Attack) Physical Damage وبيبطّئ الأعداء 60% لمدة 0.5 ثانية.\n\nوفي نفس الوقت بينيديتا بتندفع لقدّام وتضرب، بتعمل 75 (+100% Total Physical Attack) Physical Damage (لو الظل أصاب الهدف، ضرر بينيديتا نفسها بيبقى 200%)."
+    },
+    "benedetta-s2": {
+      "src": "35c114ca89",
+      "name": "An Eye for An Eye — العين بالعين",
+      "description": "بينيديتا بترفع سلاحها تدافع، وبتاخد Control Immunity وبتصد أي ضرر لمدة 0.8 ثانية. بعدها بتطعن في الاتجاه اللي تختاره وتعمل 300 (+80% Total Physical Attack) Physical Damage.\n\nلو صدّت أي ضرر وهي بتدافع، الـ Sword Intent بيتملي. لو صدّت أي تحكم، الطعنة بتعمل للهدف Stun 1.5 ثانية."
+    },
+    "benedetta-ultimate": {
+      "src": "6487ee430b",
+      "name": "Alecto: Final Blow — أليكتو: الضربة الأخيرة",
+      "description": "بينيديتا بتمسك أليكتو وتندفع لقدّام (محدش يقدر يستهدفها وهي مندفعة)، وبعد لحظة بتضرب وتفجّر الـ Sword Intent على طول الطريق. لمدة 2.5 ثانية الـ Sword Intent بيعمل إجمالي لحد 1560 (+1105% Extra Physical Attack) Physical Damage للأعداء جواه وبيبطّئهم 50%."
+    },
+    "brody-passive": {
+      "src": "a6356a0e14",
+      "name": "Abyss Corrosion — تآكل الهاوية",
+      "description": "هجمات برودي العادية متناغمة مع قوة الهاوية اللي جواه، فيقدر يتحرك وهو بيجهّز الهجمة (بتتقطع لو استخدم مهارة)، بس الحركة بتاخد وقت أطول وزيادة الـ Attack Speed بتقل. كل Basic Attack بتعمل (140% Total Physical Attack) (+45 × ليفل البطل) Physical Damage (الجزء اللي بيكبر مع الليفل مبيعملش Crit)، وبتزوّد الـ Movement Speed 30% (بتقل بسرعة على 1.2 ثانية)، وبتحط Stack من Abyss Mark على العدو (لحد 4).\nكل Stack بيزوّد ضرر برودي على الهدف 5% والـ Movement Speed بتاعه 5%."
+    },
+    "brody-s1": {
+      "src": "1958d11588",
+      "name": "Abyss Impact — صدمة الهاوية",
+      "description": "برودي بيطلق موجة صدمة في الاتجاه اللي تختاره، بتعمل 200 (+170% Total Physical Attack) Physical Damage وبتبطّئ الأعداء 30% لمدة 1.2 ثانية وبتحط Stack من Abyss Mark.\n\nكل عدو تصيبه الموجة بياخد 5% تبطيء زيادة وStack زيادة من Abyss Mark (لحد 45% تبطيء و4 Stacks)."
+    },
+    "brody-s2": {
+      "src": "380461cbc4",
+      "name": "Corrosive Strike — الضربة الآكلة",
+      "description": "برودي بيندفع على عدو، بيعمل 200 (+70% Total Physical Attack) Physical Damage ويعمله Stun 0.8 ثانية ويحط عليه Stack من Abyss Mark.\nلما يصيب الهدف يقدر يتحرك مرة كمان في اتجاه الحركة، وياخد 45% Movement Speed بتقل بسرعة على 1.2 ثانية."
+    },
+    "brody-ultimate": {
+      "src": "c648826fbe",
+      "name": "Torn-Apart Memory — ذكرى ممزّقة",
+      "description": "برودي بيقفل على كل الأعداء في مدى 8 وحدات، وبيعمل 216 (+165% Extra Physical Attack) Physical Damage ليهم.\nأي هدف عليه Stacks من Abyss Mark، كل الـ Stacks بتتستهلك وبتعمل Physical Damage زيادة قدّ 94 (+72% Extra Physical Attack) (+4% من الـ HP اللي الهدف خسره) لكل Stack."
+    },
+    "bruno-passive": {
+      "src": "8a41bb242b",
+      "name": "Mecha Legs — أرجل الميكا",
+      "description": "برونو بياخد 2.5% Crit Chance زيادة كل ما يعمل ضرر بمهاراته (لحد 8 Stacks).\n\nبرونو عنده Physical Attack أعلى، بس بياخد 80% بس من أي Attack Speed زيادة."
+    },
+    "bruno-s1": {
+      "src": "91cbceb2ed",
+      "name": "Volley Shot — الضربة الطائرة",
+      "description": "برونو بيشوط كورة الطاقة مع الـ Basic Attack الجاية، وبياخد 48% Movement Speed لمدة ثانية. الكورة بتعمل 75 (+100% Total Physical Attack) Physical Damage للهدف وبتبطّئه 30% لمدة 0.5 ثانية.\n\nالكورة بعدها بترتد ناحية برونو وتنزل على الأرض. هو أو حلفاؤه يقدروا يلمّوها لهجمة تانية، وبتقلّل الـ Cooldown بتاع Slide ثانية."
+    },
+    "bruno-s2": {
+      "src": "08a6ef8b7d",
+      "name": "Slide — التزحلق",
+      "description": "برونو بيتزحلق لقدّام، بيعمل Stun قصير للأعداء في الطريق، وبياخد كورة طاقة في آخر الاندفاع."
+    },
+    "bruno-ultimate": {
+      "src": "b043f2acf6",
+      "name": "Worldie — الجون العالمي",
+      "description": "برونو بيشوط كورة طاقة على بطل عدو، بتعمل 200 (+80% Total Physical Attack) Physical Damage، وبتزقّه لطرف مدى هجوم برونو، وبتعمله Stun 0.5 ثانية وتبطّئه 80% لمدة ثانيتين.\n\nالكورة بعدها بتنط بين وحدات العدو (لحد 10 مرات) والأولوية للأبطال. كل نطة بتعمل 100 (+40% Total Physical Attack) Physical Damage."
+    },
+    "carmilla-passive": {
+      "src": "355d19aae7",
+      "name": "Vampire Pact — عهد مصاصة الدماء",
+      "description": "كل ما كارميلا تعمل ضرر لبطل عدو، بتسرق منه من 6 لـ 13 Hybrid Defense (على حسب الليفل). الدفاع المسروق بيتراكم لحد 5 مرات وبيفضل 5 ثواني. بس متقدرش تسرق من نفس البطل غير مرة كل 3 ثواني."
+    },
+    "carmilla-s1": {
+      "src": "580c5e7052",
+      "name": "Crimson Flower — الزهرة القرمزية",
+      "description": "كارميلا بتستدعي 3 زهور قرمزية بتلف حواليها 5 ثواني، كل ما تصيب عدو بتعمل 85 (+30% Total Magic Power) Magic Damage وبتبطّئه 6% لمدة 0.8 ثانية (التبطيء بيتراكم لحد 30%).\n\nكارميلا بترجّع 45 (+21% Total Magic Power) HP كل ما زهرة تعمل ضرر (30% بس من القيمة دي على الـ Minions)."
+    },
+    "carmilla-s2": {
+      "src": "4ec5a827e8",
+      "name": "Bloodbath — حمّام الدم",
+      "description": "كارميلا بتجمّع طاقة حمّام الدم، وبتاخد 70% Movement Speed بتقل على 4.5 ثانية.\n\nاستخدام تاني: بتطلق الطاقة المتجمعة على بطل عدو أو وحش، بتعمل 150 (+120% Total Magic Power) Magic Damage وStun 0.6 ثانية. الضرر ومدة الـ Stun بيزيدوا مع وقت التجميع (لحد 100%)."
+    },
+    "carmilla-ultimate": {
+      "src": "37a1d1aa72",
+      "name": "Curse of Blood — لعنة الدم",
+      "description": "كارميلا بتلقي لعنة الدم على المكان اللي تختاره، بتبطّئ الأعداء 50%. بعد 0.8 ثانية، الأعداء اللي لسه جوه المساحة بياخدوا 450 (+130% Total Magic Power) Magic Damage، وبيتثبّتوا مكانهم ثانية، وبيتبطّئوا 30%، وبيتربطوا ببعض 5 ثواني.\n\nلما عدو مربوط ياخد ضرر أو يتعمله تحكم، كل المربوطين التانيين بياخدوا 50% من الضرر ونفس التحكم بالمدة كاملة. الأعداء يقدروا يبعدوا عن بعض عشان يفكّوا الربط."
+    },
+    "cecilion-passive": {
+      "src": "6de69d9bed",
+      "name": "Overflowing — الفيضان",
+      "description": "سيسيليون بياخد 10 Max Mana زيادة وبيرجّع 10 Mana كل ما مهارته تصيب عدو. Cooldown: ثانية.\n\nسيسيليون عنده Max Mana وMana Regen أعلى، وضرر مهاراته بيكبر مع الـ Max Mana."
+    },
+    "cecilion-s1": {
+      "src": "20afc9774c",
+      "name": "Bat Impact — ضربة الوطواط",
+      "description": "سيسيليون بيأمر وطواط ضخم ينزل على المكان اللي تختاره، وبياخد 30% Movement Speed زيادة لمدة ثانية. الوطواط بيعمل 85 (+70% Total Magic Power) (+7% Total Mana) Magic Damage للأعداء في طريقه، و170 (+140% Total Magic Power) (+14% Total Mana) Magic Damage زيادة للي قريبين من مكان النزول، وبيشغّل Overflowing مرة.\n\nكل استخدام بعده خلال 6 ثواني بيزوّد Mana المهارة 1.5 مرة (لحد 4 Stacks)."
+    },
+    "cecilion-s2": {
+      "src": "ac20de0d83",
+      "name": "Sanguine Claws — المخالب الدموية",
+      "description": "سيسيليون بيستدعي مخلبين متقابلين في المكان اللي تختاره بيتقفلوا على بعض بعد لحظة، بيشدّوا الأعداء اللي في طريقهم للنص، وبيعملوا 200 (+45% Total Magic Power) (+1.2% Total Mana) Magic Damage وبيثبّتوهم مكانهم ثانية."
+    },
+    "cecilion-s3": {
+      "src": "54748aca85",
+      "name": "Bats Feast — وليمة الوطاويط",
+      "description": "سيسيليون بيطلق قوة شيطان الدم، وبياخد 60% Movement Speed (بتقل طول المدة) ومناعة ضد التبطيء لمدة 1.5 ثانية.\n\nفي نفس الوقت بيضرب 36 سهم من طاقة الدم على الأعداء القريبين، كل سهم 35 (+8% Total Magic Power) (+0.3% Total Mana) Magic Damage وبيبطّئ 3% لمدة ثانية (لحد 30% إجمالي).\nكل سهم يصيب بيرجّع HP قدّ 10 + 1% من الـ HP اللي سيسيليون خسره."
+    },
+    "cecilion-ultimate": {
+      "src": "26d1ac1e55",
+      "name": "Moonlit Waltz — رقصة ضوء القمر",
+      "description": "لما كارميلا تكون قريبة، سيسيليون يقدر يستدعيها تبقى ظل قرمزي حواليه، وده بيديله Shield من 520 لـ 800 (على حسب ليفل كارميلا).\nكارميلا تقدر تسيبه وتندفع على المكان اللي تختاره، وتاخد Shield بنفس القيمة وتعمل من 520 لـ 800 Magic Damage (على حسب الليفل) للأعداء القريبين وتبطّئهم 30% لمدة ثانية."
+    },
+    "change-passive": {
+      "src": "4262844d8f",
+      "name": "Trouble Maker — صانعة المشاكل",
+      "description": "كل ما تشانج إي تعمل ضرر لعدو، بتسيب عليه علامة بتقلّل الـ Movement Speed بتاعه 1% (لحد 20%)."
+    },
+    "change-s1": {
+      "src": "77b6e32c0b",
+      "name": "Starmoon Shockwave — موجة النجم والقمر",
+      "description": "تشانج إي بتطلق كرة طاقة في الاتجاه اللي تختاره، بتعمل 350 (+130% Total Magic Power) Magic Damage للأعداء في طريقها وبتبطّئهم 10% لمدة 1.5 ثانية.\n\nالهلال: الهلال بيطلق 4 كور طاقة زيادة مع كورتها، كل واحدة 20% من الضرر وبتبطّئ اللي تصيبه. التبطيء بيتراكم (لحد 20%)."
+    },
+    "change-s2": {
+      "src": "bfd7114c3d",
+      "name": "Crescent Moon — الهلال",
+      "description": "تشانج إي بتستدعي الهلال، وبتاخد Shield دائم قدّ 300 (+150% Total Magic Power) و10% Movement Speed لحد ما الـ Shield يتكسر. كل ما تستخدم مهارة بتاخد 50% Movement Speed زيادة بتقل على 2.5 ثانية.\nالهلال: بيقوّي هجماتها العادية عشان تعمل 20 (+35% Total Magic Power) Magic Damage زيادة مرتين.\n\nكل ما تعمل Magic Damage بالهجمات العادية أو المهارات، الـ Cooldown بتاع المهارة دي بيقل 0.2 ثانية."
+    },
+    "change-ultimate": {
+      "src": "d74cc3157e",
+      "name": "Meteor Shower — مطر النيازك",
+      "description": "تشانج إي بتاخد 10% Movement Speed لمدة 4 ثواني. في الوقت ده بتطلق 30 نيزك في الاتجاه اللي تختاره، كل واحد بيعمل 60 (+21% Total Magic Power) Magic Damage لأول عدو يصيبه. المهارة بتعمل 100% ضرر زيادة على الـ Minions والوحوش.\n\nالهلال: بيطلق نيازك معاها، كل واحد 33% من الضرر."
+    },
+    "chip-passive": {
+      "src": "05ca786da4",
+      "name": "Snack Time! — وقت السناكس!",
+      "description": "وتشيب برّه القتال، بياكل حتة شيبسي كل ثانيتين. بعد 4 حتت بيخلّص الكيس ويرجّع HP قدّ 300 (+45% من الـ HP اللي خسره).\n\nبعد ما يخلّص كيس مبيقدرش ياكل تاني 5 ثواني. (عدد الحتت بيتحفظ لو دخل قتال قبل ما يخلّص الكيس.)"
+    },
+    "chip-s1": {
+      "src": "fdb056a7d6",
+      "name": "Crash Course — الاصطدام السريع",
+      "description": "تشيب بيخبط مركبته في الأرض، بيعمل Magic Damage قدّ 100 + 4% من Max HP بتاع الهدف، وبيحط علامة تشيب على الأعداء اللي يصيبهم. بياخد Shield قدّ 300 (+60% Total Magic Power) لما يصيب بطل عدو، وبيزيد 40% مع كل بطل عدو زيادة. الـ Basic Attack الجاية بتبقى من بعيد وبتضرب كمان كل الأعداء القريبين اللي عليهم العلامة، بتفجّرها وتعمل 150 (+30% Total Magic Power) Magic Damage وStun 0.6 ثانية لكل هدف."
+    },
+    "chip-s2": {
+      "src": "f0a5ee942d",
+      "name": "Overtime — الوقت الإضافي",
+      "description": "تشيب بيجري ثانيتين وياخد لحد 65% Movement Speed زيادة، وبعدها بيفضل بأقصى سرعة ثانيتين.\n\nالـ Basic Attack الجاية بتخليه يندفع على العدو ويعمل 200 (+30% Total Magic Power) Magic Damage ويزقّه شوية."
+    },
+    "chip-s3": {
+      "src": "b52f3a5ef6",
+      "name": "Shortcut — الطريق المختصر",
+      "description": "تشيب بيرمي البوابة الرئيسية على بطل عدو، بتعمل 200 (+60% Total Magic Power) Magic Damage وبتبطّئه 25% لحظة. البوابة الرئيسية بعد لحظة بتعمل ضعف الضرر وبتثبّته مكانه ثانية. في نفس الوقت بيعمل بوابات توصيل جنب الأبطال الحلفاء اللي على بعد 10 وحدات وورا القاعدة الحليفة. البوابات بتفضل لحد 15 ثانية.\nبوابة التوصيل: الأبطال (من الفريقين) يقدروا يتنقلوا منها للبوابة الرئيسية، والأبطال الحلفاء بياخدوا دفعة Movement Speed لمدة 1.5 ثانية وShield قدّ 500.\nالبوابة الرئيسية: بتورث 70% من خصائص تشيب. الأبطال يقدروا يقفوا عليها ثانيتين عشان يرجعوا لبوابة التوصيل اللي جم منها. استخدام مهارة أو هجمة عادية بيصفّر وقت الوقوف."
+    },
+    "chip-ultimate": {
+      "src": "2ada939812",
+      "name": "Why Walk? — ليه تمشي؟",
+      "description": "تشيب عنده 4 منارات ثابتة على الماب من أول الماتش. استخدم المهارة عشان تتنقل لأي منارة تانية. (المهارة متتستخدمش وانت في قتال.)"
+    },
+    "cici-passive": {
+      "src": "d7e8fb58ba",
+      "name": "Performer's Delight — بهجة المؤدية",
+      "description": "سيسي بتاخد Stack من البهجة بعد ما تعمل ضرر، كل Stack بيزوّد الـ Movement Speed بتاعها 0.75% والـ Spell Vamp 1.25%، لحد 10 مرات، والتأثيرات بتتضاعف عند الأقصى."
+    },
+    "cici-s1": {
+      "src": "bff7228c77",
+      "name": "Yo-Yo Blitz — هجوم اليويو",
+      "description": "سيسي بتستخدم اليويو تهاجم أقرب عدو في المدى باستمرار (الأولوية للأبطال) لمدة 3.5 ثانية، لحد 10 ضربات، كل ضربة بتعمل Physical Damage قدّ 65 + 3.5 (+1.2% Extra Physical Attack)% من Max HP بتاع الهدف. تقدر تتحرك وتستخدم مهارات تانية وهي بتهاجم.\n\nلو مفيش عدو في المدى، اليويو بيهاجم الأبراج أو القاعدة.\n\nالمهارة بتعمل 20% ضرر زيادة على الـ Minions."
+    },
+    "cici-s2": {
+      "src": "8c069c58d6",
+      "name": "Buoyant Bounce — النطة المرحة",
+      "description": "سيسي بتنط على المكان اللي تختاره. لو نزلت على أي وحدة (غير الأبراج والقاعدة) تقدر تنط تاني في اتجاه الجويستيك. لو نزلت على عدو في أول نطة بتعمله 200 (+40% Total Physical Attack) Physical Damage."
+    },
+    "cici-ultimate": {
+      "src": "8b32547812",
+      "name": "Curtain Call — نزول الستارة",
+      "description": "سيسي بترمي اليويو على بطل عدو وتربطه ببطل عدو تاني قريب، بتعمل 100 (+10% Total Physical Attack) Physical Damage، وبتبطّئهم 30%، وبتشدّهم لبعض 4 ثواني.\n\nفي الوقت ده تقدر تستخدم Yo-Yo Blitz تهاجم الاتنين في نفس الوقت. لو واحد بس في المدى، بتهاجمه مرتين بس ضرر الضربة التانية بيبقى 25%."
+    },
+    "claude-passive": {
+      "src": "ac78216203",
+      "name": "Battle Side-by-side — القتال جنب لجنب",
+      "description": "ديكستر بيساعد كلود مع كل Basic Attack، بيعمل 25 (+25% Total Physical Attack) Physical Damage لنفس الهدف (بيورث جزء من تأثيرات الهجوم)."
+    },
+    "claude-s1": {
+      "src": "2dbaf710cf",
+      "name": "Art of Thievery — فن السرقة",
+      "description": "كلود بيطلق موجة تشويش في الاتجاه اللي تختاره، بتعمل 250 (+40% Total Physical Attack) Physical Damage للأعداء في مساحة على شكل مروحة، وبتقلّل الـ Movement Speed بتاعهم 20% والـ Attack Speed 10%.\nعن كل عدو يصيبه بياخد 4% Movement Speed وAttack Speed (الضعف لو أبطال) لمدة 6 ثواني (لحد 5 Stacks)."
+    },
+    "claude-s2": {
+      "src": "3042b10f39",
+      "name": "Battle Mirror Image — صورة المراية",
+      "description": "كلود بيعمل صورة مراية لديكستر في المكان اللي تختاره، بتهاجم الأعداء القريبين لوحدها لمدة 5.5 ثانية. هجماتها بتعمل 25 (+25% Total Physical Attack) Physical Damage وبتشغّل تأثيرات هجوم كلود.\nاستخدام تاني: كلود بيبدّل مكانه مع الصورة."
+    },
+    "claude-ultimate": {
+      "src": "ba4d774080",
+      "name": "Blazing Duet — الثنائي الملتهب",
+      "description": "كلود وديكستر بيضربوا نار بسرعة على الأعداء القريبين لمدة 3 ثواني، كل طلقة بتعمل 40 (+40% Total Physical Attack) Physical Damage لحد عدوين (بتتحسب ضرر Basic Attack). كلود كمان بياخد Shield قدّ 20 (+3% Total Physical Attack) كل ما الألتيميت يعمل ضرر لعدو."
+    },
+    "clint-passive": {
+      "src": "c07d620161",
+      "name": "Double Shot — الطلقة المزدوجة",
+      "description": "بعد كل مهارة، أول Basic Attack لكلينت خلال 4 ثواني بتخترق صف أعداء وتعمل 150 (+100% Total Physical Attack) Physical Damage. الضرر ده بيشغّل تأثيرات الهجوم، والجزء المرتبط بالـ Physical Attack ممكن يعمل Crit."
+    },
+    "clint-s1": {
+      "src": "f4e057f96b",
+      "name": "Quick Draw — السحب السريع",
+      "description": "كلينت بيضرب 5 رصاصات بسرعة في الاتجاه اللي تختاره، كل رصاصة 250 (+85% Total Physical Attack) Physical Damage للعدو اللي تصيبه.\nالرصاص بيتوزع بالتساوي على مساحة مروحة. العدو اللي ياخد كذا رصاصة، ضرر كل رصاصة بعد الأولى بيقل."
+    },
+    "clint-s2": {
+      "src": "b6f08f576f",
+      "name": "Trapping Recoil — شبكة الارتداد",
+      "description": "كلينت بيضرب شبكة في الاتجاه اللي تختاره وبينط لورا شوية، بيعمل 140 (+30% Total Physical Attack) (+150% Total Magic Power) Physical Damage لأول عدو ويثبّته مكانه 1.2 ثانية.\n\nلو أصاب عدو، الـ Cooldown بتاع المهارة بيقل 40%."
+    },
+    "clint-ultimate": {
+      "src": "1adb4c3c65",
+      "name": "Grenade Bombardment — قصف القنابل",
+      "description": "كلينت بيرمي قنبلة في الاتجاه اللي تختاره بتنفجر على أول عدو، بتعمل 280 (+100% Total Physical Attack) Physical Damage وبتبطّئه 50% لمدة 0.5 ثانية.\n\nكلينت بياخد شحنة قنبلة كل 10 ثواني (لحد 3)."
+    },
+    "cyclops-passive": {
+      "src": "6468b87246",
+      "name": "Starlit Hourglass — الساعة الرملية النجمية",
+      "description": "كل ما سايكلوبس يصيب عدو بمهارة، كل الـ Cooldowns بتاعة مهاراته بتقل 0.5 ثانية."
+    },
+    "cyclops-s1": {
+      "src": "36195ebd7e",
+      "name": "Stardust Shock — صدمة غبار النجوم",
+      "description": "سايكلوبس بيرمي قرصين من غبار النجوم في الاتجاه اللي تختاره، كل قرص بيعمل 240 (+60% Total Magic Power) Magic Damage للأعداء في طريقه."
+    },
+    "cyclops-s2": {
+      "src": "1810fee113",
+      "name": "Planets Attack — هجوم الكواكب",
+      "description": "سايكلوبس بيعمل كور نجمية حواليه، وبياخد 50% Movement Speed بتقل على ثانيتين.\n\nالكور بتدوّر لوحدها على الأعداء القريبين وتهاجمهم (الأولوية للأبطال) وبتنفجر لما تلمسهم وتعمل 200 (+65% Total Magic Power) Magic Damage.\nالضربات اللي بعد كده على نفس الهدف ضررها أقل."
+    },
+    "cyclops-ultimate": {
+      "src": "e105ab21eb",
+      "name": "Star Power Lockdown — حبس قوة النجوم",
+      "description": "سايكلوبس بيعمل كرة كوكبية بتطارد بطل عدو أو وحش، بتعمل 500 (+120% Total Magic Power) Magic Damage وبتثبّته مكانه من 0.75 لـ 1.5 ثانية (على حسب المسافة اللي الكرة قطعتها)."
+    },
+    "diggie-passive": {
+      "src": "3cd19da2d7",
+      "name": "Young Again — صغير تاني",
+      "description": "لما ديجي يموت، بيرجّع الزمن ويرجع بيضة، ويقدر يتحرك ويستخدم مجموعة مهارات جديدة. محدش يقدر يستهدفه وهو بيضة، وبيرجع للحياة في مكانه."
+    },
+    "diggie-s1": {
+      "src": "d133120141",
+      "name": "Auto Alarm Bomb — قنبلة الإنذار",
+      "description": "ديجي بيرمي إنذار على شكل بومة في المكان اللي تختاره، بيفضل ثابت 25 ثانية أو لحد ما أول عدو يدخل مداه، فيطارده وينفجر لما يخبطه. الانفجار بيعمل 350 (+100% Total Magic Power) Magic Damage وبيبطّئ 30%.\n\nديجي بياخد 2 Stacks من Dangerous Sparks كل ما الانفجار يصيب بطل عدو (لحد 60)، كل Stack بيزوّد ضرر المهارة 1%. بيخسر نص الـ Stacks لما يموت، بس بياخد Stack كل ما مهارته تصيب بطل عدو وهو بيضة.\n\nممكن يكون فيه لحد 5 إنذارات في نفس الوقت."
+    },
+    "diggie-s2": {
+      "src": "4bc2154469",
+      "name": "Reverse Time — رجوع الزمن",
+      "description": "ديجي بيعلّم بطل عدو 4 ثواني، ولما المدة تخلص بيشدّه لمكانه القديم، بيعمل 150 (+100% Total Magic Power) Magic Damage ويبطّئه 80% لحظة.\n\nلو العدو خرج برّه الدايرة، الشد بيحصل بدري."
+    },
+    "diggie-ultimate": {
+      "src": "bc069e1ff6",
+      "name": "Time Journey — رحلة الزمن",
+      "description": "ديجي بيشيل كل الـ Debuffs من الأبطال الحلفاء القريبين (ومنهم نفسه) وبيديهم Shield قدّ 650 (+300% Total Magic Power) وControl Immunity لمدة ثانيتين. بياخد كمان 50% Movement Speed لمدة 0.5 ثانية."
+    }
+  }
+}

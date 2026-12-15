@@ -30,3 +30,7 @@ overnight.log
 # Third-party scraped data and artwork (e.g. mlbbhub): never committed.
 # Rights not cleared; use only to cross-check facts (see CLAUDE.md, Game Data Policy).
 /raw-mlbb-assets/
+
+.env.local
+
+*.zip

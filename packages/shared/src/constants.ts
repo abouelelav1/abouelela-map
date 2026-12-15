@@ -32,8 +32,21 @@ export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 export const SKILL_SLOTS = ['passive', 's1', 's2', 's3', 'ultimate'] as const;
 export type SkillSlot = (typeof SKILL_SLOTS)[number];
 
-/** Where a piece of game knowledge came from. Always shown to users. */
-export const DATA_SOURCES = ['editorial', 'community'] as const;
+/**
+ * Where a piece of game knowledge came from. Always shown to users.
+ * - editorial: written by the ABOUELELA MAP team
+ * - community: written by players (user builds)
+ * - reference: game facts imported from a public reference pack (mlbbhub.com) — never its prose
+ */
+export const DATA_SOURCES = ['editorial', 'community', 'reference'] as const;
+
+/** `full` = our complete editorial guide; `facts` = game facts only, guide not written yet. */
+export const EDITORIAL_STATUSES = ['full', 'facts'] as const;
+export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number];
+
+/** `draft` = Arabic machine-assisted draft awaiting review by the team. */
+export const TRANSLATION_STATUSES = ['reviewed', 'draft'] as const;
+export type TranslationStatus = (typeof TRANSLATION_STATUSES)[number];
 export type DataSource = (typeof DATA_SOURCES)[number];
 
 export const GAME_PHASES = ['early', 'mid', 'late'] as const;
