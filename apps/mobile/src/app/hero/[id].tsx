@@ -203,19 +203,19 @@ function RatingPanel({ hero }: { hero: Hero }) {
           label={t('heroDetail.editorialScore')}
           size={136}
           innerValues={[
-            { value: hero.ratings.offense, color: RATING_COLORS.offense },
-            { value: hero.ratings.durability, color: RATING_COLORS.durability },
+            { value: hero.ratings.offense ?? 0, color: RATING_COLORS.offense },
+            { value: hero.ratings.durability ?? 0, color: RATING_COLORS.durability },
           ]}
         />
         <View style={styles.bars}>
           {RATING_KEYS.map((key) => (
-            <View key={key} style={styles.barRow} accessible accessibilityLabel={`${t(`heroDetail.rating.${key}`)} ${hero.ratings[key]}/100`}>
+            <View key={key} style={styles.barRow} accessible accessibilityLabel={`${t(`heroDetail.rating.${key}`)} ${hero.ratings[key] ?? 0}/100`}>
               <View style={styles.barHead}>
                 <Text style={styles.barLabel} numberOfLines={1}>
                   {t(`heroDetail.rating.${key}`)}
                 </Text>
                 <Text numeric style={[styles.barValue, { color: RATING_COLORS[key] }]}>
-                  {hero.ratings[key]}
+                  {hero.ratings[key] ?? "—"}
                 </Text>
               </View>
               <View style={styles.track}>
@@ -223,7 +223,7 @@ function RatingPanel({ hero }: { hero: Hero }) {
                   colors={[RATING_COLORS[key], `${RATING_COLORS[key]}66`]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
-                  style={[styles.fill, { width: `${hero.ratings[key]}%` }]}
+                  style={[styles.fill, { width: `${hero.ratings[key] ?? "—"}%` }]}
                 />
               </View>
             </View>

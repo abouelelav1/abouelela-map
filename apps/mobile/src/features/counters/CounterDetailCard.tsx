@@ -97,9 +97,11 @@ export const CounterDetailCard = memo(function CounterDetailCard({
 
       {expanded ? (
         <View style={styles.body}>
-          <Block icon={<Lightbulb size={14} color={colors.goldHighlight} />} title={t('heroDetail.whyCounters')}>
-            <Text style={styles.text}>{l(counter.reason)}</Text>
-          </Block>
+          {counter.reason ? (
+            <Block icon={<Lightbulb size={14} color={colors.goldHighlight} />} title={t('heroDetail.whyCounters')}>
+              <Text style={styles.text}>{l(counter.reason)}</Text>
+            </Block>
+          ) : null}
           {skills.length > 0 ? (
             <Block title={t('heroDetail.keySkills')}>
               <View style={styles.wrap}>

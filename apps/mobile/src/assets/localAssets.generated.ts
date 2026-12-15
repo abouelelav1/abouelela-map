@@ -4,6 +4,14 @@ import type { ImageSource } from 'expo-image';
 
 /** Images that really exist under assets/images/, keyed by slot path without extension. */
 export const LOCAL_ASSETS: Readonly<Record<string, ImageSource | number>> = {
+  'badges/counter-master': require('../../assets/images/badges/counter-master.png'),
+  'badges/founder': require('../../assets/images/badges/founder.png'),
+  'badges/meta-analyst': require('../../assets/images/badges/meta-analyst.png'),
+  'borders/crimson-flame': require('../../assets/images/borders/crimson-flame.png'),
+  'borders/cyber-purple': require('../../assets/images/borders/cyber-purple.png'),
+  'borders/emerald-void': require('../../assets/images/borders/emerald-void.png'),
+  'borders/mythic-gold': require('../../assets/images/borders/mythic-gold.png'),
+  'borders/polished-steel': require('../../assets/images/borders/polished-steel.png'),
   'items/magic-shoes': require('../../assets/images/items/magic-shoes.png'),
   'offers/sample-offer-cafe': require('../../assets/images/offers/sample-offer-cafe.jpg'),
   'offers/sample-offer-cooler': require('../../assets/images/offers/sample-offer-cooler.jpg'),
@@ -13,4 +21,11 @@ export const LOCAL_ASSETS: Readonly<Record<string, ImageSource | number>> = {
   'partners/sample-arena-hub-logo': require('../../assets/images/partners/sample-arena-hub-logo.png'),
   'partners/sample-nile-cafe-logo': require('../../assets/images/partners/sample-nile-cafe-logo.png'),
   'partners/sample-pixel-corner-logo': require('../../assets/images/partners/sample-pixel-corner-logo.png'),
+  'profile-banners/galaxy-stars': require('../../assets/images/profile-banners/galaxy-stars.jpg'),
+  'profile-banners/golden-dawn': require('../../assets/images/profile-banners/golden-dawn.jpg'),
+  'themes/crimson-arena': require('../../assets/images/themes/crimson-arena.jpg'),
+  'themes/emerald-jungle': require('../../assets/images/themes/emerald-jungle.jpg'),
+  'themes/golden-throne': require('../../assets/images/themes/golden-throne.jpg'),
+  'themes/obsidian-royal': require('../../assets/images/themes/obsidian-royal.jpg'),
+  'themes/purple-storm': require('../../assets/images/themes/purple-storm.jpg'),
 };

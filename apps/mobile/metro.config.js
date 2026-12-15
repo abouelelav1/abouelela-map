@@ -5,6 +5,7 @@ const config = getDefaultConfig(__dirname);
 
 // expo-sqlite on web runs SQLite as WebAssembly and needs cross-origin isolation headers.
 config.resolver.assetExts.push('wasm');
+config.resolver.unstable_enablePackageExports = false;
 config.server.enhanceMiddleware = (middleware) => (req, res, next) => {
   res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');

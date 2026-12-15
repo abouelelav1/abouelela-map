@@ -105,8 +105,8 @@ function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
                   label={t('home.scoreShort')}
                   size={74}
                   innerValues={[
-                    { value: hero.ratings.offense, color: colors.danger },
-                    { value: hero.ratings.durability, color: colors.success },
+                    { value: hero.ratings.offense ?? 0, color: colors.danger },
+                    { value: hero.ratings.durability ?? 0, color: colors.success },
                   ]}
                 />
               </View>
@@ -290,9 +290,11 @@ function TopCounters({ onOpen }: { onOpen: (id: string) => void }) {
           <HeroAvatar hero={hero} size={40} ringColor={colors.danger} />
         </View>
         <EffectivenessBar value={c.effectiveness} />
-        <Text style={styles.counterReason} numberOfLines={2}>
-          {l(c.reason)}
-        </Text>
+        {c.reason ? (
+          <Text style={styles.counterReason} numberOfLines={2}>
+            {l(c.reason)}
+          </Text>
+        ) : null}
       </Pressable>
     ));
   }

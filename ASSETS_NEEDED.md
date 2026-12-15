@@ -20,21 +20,21 @@
 
 ## الملخص
 
-- **صور أساسية ناقصة:** 16
+- **صور أساسية ناقصة:** 0
 
 | القسم | الفولدر | النسبة | المقاس | الصيغة | الموجود |
 | --- | --- | --- | --- | --- | --- |
 | صور الأبطال (بورتريه) | `heroes/` | 1:1 | 1024×1024 | .jpg | 0/133 + 🎮 133 |
 | بانر صفحة البطل (اختياري) | `heroes/` | 16:9 | 1920×1080 | .jpg | 0/133 (اختياري) |
-| أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 0/104 + 🎮 103 |
+| أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 1/104 + 🎮 103 |
 | أيقونات الإمبلم | `emblems/` | 1:1 | 512×512 | .png (شفاف) | 0/6 + 🎮 6 |
 | أيقونات سبلز المعركة | `spells/` | 1:1 | 512×512 | .png (شفاف) | 0/12 + 🎮 12 |
-| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 0/5 |
-| ثيمات البروفايل | `themes/` | 16:9 | 1920×1080 | .jpg | 0/5 |
-| بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 0/2 |
-| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 0/3 |
-| صور العروض (المتاجر الشريكة) | `offers/` | 1:1 | 800×800 | .jpg | 0/5 (اختياري) |
-| لوجوهات المتاجر الشريكة | `partners/` | 1:1 | 512×512 | .png (شفاف) | 0/3 (اختياري) |
+| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 5/5 |
+| ثيمات البروفايل | `themes/` | 16:9 | 1920×1080 | .jpg | 5/5 |
+| بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 2/2 |
+| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 3/3 |
+| صور العروض (المتاجر الشريكة) | `offers/` | 1:1 | 800×800 | .jpg | 5/5 (اختياري) |
+| لوجوهات المتاجر الشريكة | `partners/` | 1:1 | 512×512 | .png (شفاف) | 3/3 (اختياري) |
 
 ## الأصول الأساسية للهوية (موجودة — متغيرش أسماءها)
 
@@ -369,7 +369,7 @@
 | 🎮 من حزمة اللعبة | `items/oracle.png` | Oracle — العرّافة | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/swift-boots.png` | Swift Boots — الحذاء السريع | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/tough-boots.png` | Tough Boots — الحذاء المتين | تقدر تستبدلها بصورة منك في نفس المسار |
-| ⬜ ناقصة | `items/magic-shoes.png` | Magic Shoes — الحذاء السحري |  |
+| ✅ موجودة | `items/magic-shoes.png` | Magic Shoes — الحذاء السحري | 512×512 |
 | 🎮 من حزمة اللعبة | `items/ice-retribution.png` | Ice Retribution — ريتريبيوشن الجليد | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/conceal.png` | Conceal — بركة التخفي (رومر) · Conceal (Roaming) | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/allow-throw.png` | Allow Throw — رمية الأمان | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -499,11 +499,11 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `borders/mythic-gold.png` | ذهبي أسطوري · Mythic Gold |  |
-| ⬜ ناقصة | `borders/cyber-purple.png` | بنفسجي سايبر · Cyber Purple |  |
-| ⬜ ناقصة | `borders/crimson-flame.png` | لهب قرمزي · Crimson Flame |  |
-| ⬜ ناقصة | `borders/emerald-void.png` | فراغ زمردي · Emerald Void |  |
-| ⬜ ناقصة | `borders/polished-steel.png` | فولاذ لامع · Polished Steel |  |
+| ✅ موجودة | `borders/mythic-gold.png` | ذهبي أسطوري · Mythic Gold | 1024×1024 |
+| ✅ موجودة | `borders/cyber-purple.png` | بنفسجي سايبر · Cyber Purple | 1024×1024 |
+| ✅ موجودة | `borders/crimson-flame.png` | لهب قرمزي · Crimson Flame | 1024×1024 |
+| ✅ موجودة | `borders/emerald-void.png` | فراغ زمردي · Emerald Void | 1024×1024 |
+| ✅ موجودة | `borders/polished-steel.png` | فولاذ لامع · Polished Steel | 1024×1024 |
 
 ### ثيمات البروفايل — Profile themes
 
@@ -515,11 +515,11 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `themes/obsidian-royal.jpg` | أوبسيديان ملكي · Obsidian Royal |  |
-| ⬜ ناقصة | `themes/purple-storm.jpg` | عاصفة بنفسجي · Purple Storm |  |
-| ⬜ ناقصة | `themes/golden-throne.jpg` | عرش الذهب · Golden Throne |  |
-| ⬜ ناقصة | `themes/crimson-arena.jpg` | حلبة قرمزية · Crimson Arena |  |
-| ⬜ ناقصة | `themes/emerald-jungle.jpg` | أدغال الزمرد · Emerald Jungle |  |
+| ✅ موجودة | `themes/obsidian-royal.jpg` | أوبسيديان ملكي · Obsidian Royal | 1920×1080 |
+| ✅ موجودة | `themes/purple-storm.jpg` | عاصفة بنفسجي · Purple Storm | 1920×1080 |
+| ✅ موجودة | `themes/golden-throne.jpg` | عرش الذهب · Golden Throne | 1920×1080 |
+| ✅ موجودة | `themes/crimson-arena.jpg` | حلبة قرمزية · Crimson Arena | 1920×1080 |
+| ✅ موجودة | `themes/emerald-jungle.jpg` | أدغال الزمرد · Emerald Jungle | 1920×1080 |
 
 ### بانرات البروفايل — Profile banners
 
@@ -531,8 +531,8 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `profile-banners/galaxy-stars.jpg` | نجوم المجرة · Galaxy Stars |  |
-| ⬜ ناقصة | `profile-banners/golden-dawn.jpg` | شروق الذهب · Golden Dawn |  |
+| ✅ موجودة | `profile-banners/galaxy-stars.jpg` | نجوم المجرة · Galaxy Stars | 1600×400 |
+| ✅ موجودة | `profile-banners/golden-dawn.jpg` | شروق الذهب · Golden Dawn | 1600×400 |
 
 ### الشارات (Badges) — Badges
 
@@ -544,9 +544,9 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `badges/meta-analyst.png` | محلل الميتا · Meta Analyst |  |
-| ⬜ ناقصة | `badges/counter-master.png` | بطل الكاونتر · Counter Master |  |
-| ⬜ ناقصة | `badges/founder.png` | مؤسس · Founder |  |
+| ✅ موجودة | `badges/meta-analyst.png` | محلل الميتا · Meta Analyst | 256×256 |
+| ✅ موجودة | `badges/counter-master.png` | بطل الكاونتر · Counter Master | 256×256 |
+| ✅ موجودة | `badges/founder.png` | مؤسس · Founder | 256×256 |
 
 ### صور العروض (المتاجر الشريكة) — Partner offer art
 
@@ -558,11 +558,11 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `offers/sample-offer-diamonds.jpg` | خصم 10% على شحن الدايموند · 10% off diamond top-ups | تجريبي (Sample) |
-| ⬜ ناقصة | `offers/sample-offer-triggers.jpg` | باكدج تريجرز للموبايل · Shoulder triggers bundle | تجريبي (Sample) |
-| ⬜ ناقصة | `offers/sample-offer-cooler.jpg` | مروحة تبريد موبايل + كابل هدية · Phone cooler + free cable | تجريبي (Sample) |
-| ⬜ ناقصة | `offers/sample-offer-cafe.jpg` | ساعتين بسعر ساعة · 2 hours for the price of 1 | تجريبي (Sample) |
-| ⬜ ناقصة | `offers/sample-offer-cup.jpg` | اشتراك بطولة 5v5 آخر الأسبوع · Weekend 5v5 cup entry | تجريبي (Sample) |
+| ✅ موجودة | `offers/sample-offer-diamonds.jpg` | خصم 10% على شحن الدايموند · 10% off diamond top-ups | 800×800 |
+| ✅ موجودة | `offers/sample-offer-triggers.jpg` | باكدج تريجرز للموبايل · Shoulder triggers bundle | 800×800 |
+| ✅ موجودة | `offers/sample-offer-cooler.jpg` | مروحة تبريد موبايل + كابل هدية · Phone cooler + free cable | 800×800 |
+| ✅ موجودة | `offers/sample-offer-cafe.jpg` | ساعتين بسعر ساعة · 2 hours for the price of 1 | 800×800 |
+| ✅ موجودة | `offers/sample-offer-cup.jpg` | اشتراك بطولة 5v5 آخر الأسبوع · Weekend 5v5 cup entry | 800×800 |
 
 ### لوجوهات المتاجر الشريكة — Partner logos
 
@@ -574,6 +574,6 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `partners/sample-arena-hub-logo.png` | أرينا هَب (تجريبي) · Arena Hub (Sample) | تجريبي (Sample) |
-| ⬜ ناقصة | `partners/sample-pixel-corner-logo.png` | بيكسل كورنر (تجريبي) · Pixel Corner (Sample) | تجريبي (Sample) |
-| ⬜ ناقصة | `partners/sample-nile-cafe-logo.png` | كافيه النيل للجيمنج (تجريبي) · Nile Gaming Café (Sample) | تجريبي (Sample) |
+| ✅ موجودة | `partners/sample-arena-hub-logo.png` | أرينا هَب (تجريبي) · Arena Hub (Sample) | 512×512 |
+| ✅ موجودة | `partners/sample-pixel-corner-logo.png` | بيكسل كورنر (تجريبي) · Pixel Corner (Sample) | 512×512 |
+| ✅ موجودة | `partners/sample-nile-cafe-logo.png` | كافيه النيل للجيمنج (تجريبي) · Nile Gaming Café (Sample) | 512×512 |

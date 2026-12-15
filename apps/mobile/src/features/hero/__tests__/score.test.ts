@@ -20,3 +20,10 @@ test('score stays inside 0–10', () => {
     }
   }
 });
+
+test('handles nullable ratings on reference heroes safely', () => {
+  const partial = heroGuideScore({ tier: null, ratings: { durability: 70, offense: 80, control: 60, mobility: null, support: null } });
+  assert.ok(Number.isFinite(partial) && partial >= 0 && partial <= 10);
+  const allNull = heroGuideScore({ tier: null, ratings: { durability: null, offense: null, control: null, mobility: null, support: null } });
+  assert.equal(allNull, 6);
+});

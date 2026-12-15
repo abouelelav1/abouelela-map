@@ -87,7 +87,7 @@ export default function ItemDetailScreen() {
       {data.passive ? (
         <Section title={t('items.passive')} icon={<Sparkles size={15} color={colors.primaryHover} />}>
           <Text style={styles.passiveName}>{l(data.passive.name)}</Text>
-          <Text style={styles.body}>{l(data.passive.description)}</Text>
+          {data.passive.description ? <Text style={styles.body}>{l(data.passive.description)}</Text> : null}
         </Section>
       ) : null}
 

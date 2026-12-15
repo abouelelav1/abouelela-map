@@ -89,9 +89,9 @@ export function damageType(hero: Pick<Hero, 'roles'>): DamageType {
 }
 
 export const isFrontline = (h: Pick<Hero, 'roles' | 'ratings'>) =>
-  (h.roles.includes('tank') || h.roles.includes('fighter')) && h.ratings.durability >= 65;
-export const hasHardCc = (h: Pick<Hero, 'ratings'>) => h.ratings.control >= 70;
-export const isSustain = (h: Pick<Hero, 'ratings'>) => h.ratings.support >= 70;
+  (h.roles.includes('tank') || h.roles.includes('fighter')) && (h.ratings.durability ?? 0) >= 65;
+export const hasHardCc = (h: Pick<Hero, 'ratings'>) => (h.ratings.control ?? 0) >= 70;
+export const isSustain = (h: Pick<Hero, 'ratings'>) => (h.ratings.support ?? 0) >= 70;
 
 // ---------------------------------------------------------------------------------------
 // Lane assignment: maximise the number of covered lanes (5×5 — exhaustive search is cheap)
@@ -131,7 +131,10 @@ export function assignLanes(team: readonly Pick<Hero, 'id' | 'lanes'>[]): Partia
 // Team analysis
 // ---------------------------------------------------------------------------------------
 
-const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0);
+const avg = (xs: (number | null)[]) => {
+  const valid = xs.filter((v): v is number => typeof v === 'number');
+  return valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : 0;
+};
 
 export function analyzeTeam(team: readonly Hero[]): TeamAnalysis {
   const lanes = assignLanes(team);
@@ -192,8 +195,8 @@ const FIXES: Record<Weakness, (h: Hero) => boolean> = {
   no_magic_damage: (h) => damageType(h) === 'magic',
   no_physical_damage: (h) => damageType(h) === 'physical',
   no_sustain: isSustain,
-  fragile: (h) => h.ratings.durability >= 65,
-  low_mobility: (h) => h.ratings.mobility >= 70,
+  fragile: (h) => (h.ratings.durability ?? 0) >= 65,
+  low_mobility: (h) => (h.ratings.mobility ?? 0) >= 70,
 };
 const FIX_WEIGHT: Record<Weakness, number> = {
   no_frontline: 22,

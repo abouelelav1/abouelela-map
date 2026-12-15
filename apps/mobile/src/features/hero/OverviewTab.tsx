@@ -19,7 +19,7 @@ export function OverviewTab({ hero }: { hero: Hero }) {
   return (
     <View style={styles.stack}>
       <Card title={t('heroDetail.overview')}>
-        <Text style={cardStyles.body}>{l(hero.overview)}</Text>
+        {hero.overview ? <Text style={cardStyles.body}>{l(hero.overview)}</Text> : null}
         <View style={cardStyles.wrapRow}>
           {hero.specialties.map((s) => (
             <View key={s.en} style={styles.specialty}>
@@ -37,19 +37,21 @@ export function OverviewTab({ hero }: { hero: Hero }) {
         </View>
       </Card>
 
-      <Card title={t('heroDetail.tips')}>
-        {GAME_PHASES.map((phase) => (
-          <View key={phase} style={styles.phase}>
-            <View style={[styles.phaseIcon, { backgroundColor: `${PHASE_COLORS[phase]}1F` }]}>
-              <Ionicons name={PHASE_ICONS[phase]} size={18} color={PHASE_COLORS[phase]} />
+      {hero.phaseTips ? (
+        <Card title={t('heroDetail.tips')}>
+          {GAME_PHASES.map((phase) => (
+            <View key={phase} style={styles.phase}>
+              <View style={[styles.phaseIcon, { backgroundColor: `${PHASE_COLORS[phase]}1F` }]}>
+                <Ionicons name={PHASE_ICONS[phase]} size={18} color={PHASE_COLORS[phase]} />
+              </View>
+              <View style={styles.flex}>
+                <Text style={[styles.phaseTitle, { color: PHASE_COLORS[phase] }]}>{t(`heroDetail.phase.${phase}`)}</Text>
+                <Text style={cardStyles.body}>{l(hero.phaseTips![phase])}</Text>
+              </View>
             </View>
-            <View style={styles.flex}>
-              <Text style={[styles.phaseTitle, { color: PHASE_COLORS[phase] }]}>{t(`heroDetail.phase.${phase}`)}</Text>
-              <Text style={cardStyles.body}>{l(hero.phaseTips[phase])}</Text>
-            </View>
-          </View>
-        ))}
-      </Card>
+          ))}
+        </Card>
+      ) : null}
     </View>
   );
 }

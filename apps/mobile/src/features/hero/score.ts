@@ -11,7 +11,8 @@ const TIER_BASE: Record<NonNullable<Hero['tier']> | 'none', number> = { S: 8.5, 
  * It is NOT an official Moonton/in-game statistic and the UI always labels it as editorial.
  */
 export function heroGuideScore(hero: Pick<Hero, 'ratings' | 'tier'>): number {
-  const best = Math.max(...Object.values(hero.ratings));
+  const nums = Object.values(hero.ratings).filter((v): v is number => typeof v === 'number');
+  const best = nums.length ? Math.max(...nums) : 50;
   const base = TIER_BASE[hero.tier ?? 'none'];
   const score = base + (best - 50) / 50;
   return Math.round(Math.max(0, Math.min(10, score)) * 10) / 10;

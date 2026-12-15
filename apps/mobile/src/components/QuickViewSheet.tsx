@@ -99,7 +99,7 @@ function ItemBody({ item }: { item: Item }) {
       ) : null}
       {item.passive ? (
         <Block title={`${t('quickView.passive')} — ${l(item.passive.name)}`}>
-          <Text style={styles.body}>{l(item.passive.description)}</Text>
+          {item.passive.description ? <Text style={styles.body}>{l(item.passive.description)}</Text> : null}
         </Block>
       ) : null}
       {item.whenToBuy ? (

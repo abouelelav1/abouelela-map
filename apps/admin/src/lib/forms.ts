@@ -14,6 +14,10 @@ export const FIELD_ERRORS = [
   'select_lanes',
   'combo_too_short',
   'invalid_tags',
+  'same_hero',
+  'duplicate_items',
+  'select_items',
+  'invalid_json',
 ] as const;
 export type FieldError = (typeof FIELD_ERRORS)[number];
 

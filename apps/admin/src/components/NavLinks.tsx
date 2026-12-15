@@ -1,12 +1,20 @@
 'use client';
 
-import { History, LayoutDashboard, Swords } from 'lucide-react';
+import { Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { cx } from './ui';
 
-const ICONS = { overview: LayoutDashboard, heroes: Swords, audit: History } as const;
+const ICONS = {
+  overview: LayoutDashboard,
+  heroes: Swords,
+  items: Shield,
+  counters: Crosshair,
+  builds: Layers,
+  snapshots: Database,
+  audit: History,
+} as const;
 export type NavKey = keyof typeof ICONS;
 
 /** Sidebar links; a section stays highlighted on its sub-pages (/heroes/tigreal/skills → Heroes). */

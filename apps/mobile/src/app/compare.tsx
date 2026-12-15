@@ -214,7 +214,7 @@ function Matchup({ comparison, a, b }: { comparison: HeroComparison; a: Hero; b:
                   {entry.effectiveness}%
                 </Text>
               </View>
-              <Text style={styles.body}>{l(entry.reason)}</Text>
+              {entry.reason ? <Text style={styles.body}>{l(entry.reason)}</Text> : null}
               <DataSourceBadge source={entry.dataSource} gameVersionId={entry.gameVersionId} />
             </View>
           ) : null,

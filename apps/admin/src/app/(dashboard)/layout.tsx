@@ -7,8 +7,7 @@ import { getI18n } from '@/lib/i18n/server';
 
 /**
  * Admin shell. `requireAdmin()` re-validates the session and the `admin_roles` row on the server
- * for every request, independent of the proxy. Only finished sections are listed in the menu
- * (unfinished ones stay hidden until they ship): Overview, Heroes & skills, Audit log.
+ * for every request, independent of the proxy.
  */
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, role } = await requireAdmin();
@@ -17,6 +16,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const nav = [
     { key: 'overview' as const, href: '/', label: t.nav.overview },
     { key: 'heroes' as const, href: '/heroes', label: t.nav.heroes },
+    { key: 'items' as const, href: '/items', label: t.nav.items },
+    { key: 'counters' as const, href: '/counters', label: t.nav.counters },
+    { key: 'builds' as const, href: '/builds', label: t.nav.builds },
+    { key: 'snapshots' as const, href: '/snapshots', label: t.nav.snapshots },
     { key: 'audit' as const, href: '/audit', label: t.nav.audit },
   ];
 

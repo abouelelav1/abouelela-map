@@ -45,7 +45,14 @@ export function findCounter(counters: readonly HeroCounter[], target: string, co
  * editorial head-to-head counter entries; without any, it reports `no_data` rather than guessing.
  */
 export function compareHeroes(a: Hero, b: Hero, counters: readonly HeroCounter[]): HeroComparison {
-  const ratings = RATING_KEYS.map((key) => ({ key, a: a.ratings[key], b: b.ratings[key], delta: a.ratings[key] - b.ratings[key] }));
+  const ratings = RATING_KEYS.map((key) => {
+    const va = a.ratings[key];
+    const vb = b.ratings[key];
+    const aVal = va ?? 0;
+    const bVal = vb ?? 0;
+    const delta = va !== null && vb !== null ? va - vb : 0;
+    return { key, a: aVal, b: bVal, delta };
+  });
   const aCountersB = findCounter(counters, b.id, a.id);
   const bCountersA = findCounter(counters, a.id, b.id);
 

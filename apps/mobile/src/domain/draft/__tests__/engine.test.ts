@@ -92,4 +92,19 @@ describe('draft engine — suggestions', () => {
     const clean = sanitizeDraft({ allies: ['layla', 'ghost', 'layla'], enemies: ['layla', 'miya'], bans: ['miya'] }, new Set(heroes.map((h) => h.id)));
     assert.deepEqual(clean, { allies: ['layla'], enemies: [], bans: ['miya'] });
   });
+
+  it('handles reference-only heroes across the full 133-hero roster cleanly', () => {
+    const refHeroes = heroes.filter((h) => h.dataSource === 'reference');
+    assert.ok(refHeroes.length >= 100, 'expected expanded reference roster');
+    const sample = refHeroes.slice(0, 3);
+    const analysis = analyzeTeam(sample);
+    assert.ok(Number.isFinite(analysis.averages.durability));
+    assert.ok(Number.isFinite(analysis.averages.control));
+    assert.ok(Number.isFinite(analysis.averages.mobility));
+    const report = analyzeDraft(heroes, counters, { allies: [sample[0]!.id], enemies: [sample[1]!.id], bans: [sample[2]!.id] }, 10);
+    assert.ok(report.picks.length > 0);
+    assert.ok(report.picks.every((p) => Number.isFinite(p.score) && p.score >= 0 && p.score <= 100));
+    assert.ok(report.bans.every((b) => Number.isFinite(b.score) && b.score >= 0 && b.score <= 100));
+    assert.ok(Number.isFinite(report.advantage) && report.advantage >= -100 && report.advantage <= 100);
+  });
 });
