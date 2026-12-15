@@ -1,0 +1,153 @@
+{
+  "$comment": "Single source of truth for drop-in image slots under apps/mobile/assets/images/. Read by the app (src/assets/index.ts) and by scripts/asset-manifest.cjs, which builds src/assets/localAssets.generated.ts and the root ASSETS_NEEDED.md. Paths are written without extension: .jpg, .jpeg, .png and .webp are all accepted; `ext` is the recommended one.",
+  "slots": {
+    "hero": {
+      "pattern": "heroes/{id}",
+      "ext": "jpg",
+      "ratio": "1:1",
+      "size": "1024×1024",
+      "transparent": false,
+      "source": "heroes",
+      "optional": false,
+      "titleAr": "صور الأبطال (بورتريه)",
+      "titleEn": "Hero portraits",
+      "usedInAr": "كروت الأبطال، الأفاتار الدائري، الدرافت، الكاونترات، رأس صفحة البطل لو مفيش بانر",
+      "notesAr": "الوش في الثلث العلوي من الصورة (العرض بيقص من تحت). خلفية داكنة."
+    },
+    "heroBanner": {
+      "pattern": "heroes/{id}-banner",
+      "ext": "jpg",
+      "ratio": "16:9",
+      "size": "1920×1080",
+      "transparent": false,
+      "source": "heroes",
+      "optional": true,
+      "titleAr": "بانر صفحة البطل (اختياري)",
+      "titleEn": "Hero page banners (optional)",
+      "usedInAr": "رأس صفحة تفاصيل البطل. لو مش موجود بيتعرض البورتريه.",
+      "notesAr": "البطل على الشمال وفراغ داكن على اليمين علشان النص العربي."
+    },
+    "item": {
+      "pattern": "items/{id}",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "512×512",
+      "transparent": true,
+      "source": "items",
+      "optional": false,
+      "titleAr": "أيقونات المعدات",
+      "titleEn": "Item icons",
+      "usedInAr": "دليل المعدات، البيلدات، صانع البيلد، الكاونترات",
+      "notesAr": "بتتعرض جوه دايرة متوهجة، فخلي الأيقونة في النص بهامش بسيط."
+    },
+    "emblem": {
+      "pattern": "emblems/{id}",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "512×512",
+      "transparent": true,
+      "source": "emblems",
+      "optional": false,
+      "titleAr": "أيقونات الإمبلم",
+      "titleEn": "Emblem icons",
+      "usedInAr": "صفحة الإمبلمات، العرض السريع، دليل اللاينات",
+      "notesAr": "بتتعرض جوه دايرة."
+    },
+    "spell": {
+      "pattern": "spells/{id}",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "512×512",
+      "transparent": true,
+      "source": "battleSpells",
+      "optional": false,
+      "titleAr": "أيقونات سبلز المعركة",
+      "titleEn": "Battle spell icons",
+      "usedInAr": "صفحة السبلز، العرض السريع، دليل اللاينات",
+      "notesAr": "بتتعرض جوه دايرة."
+    },
+    "border": {
+      "pattern": "borders/{id}",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "1024×1024",
+      "transparent": true,
+      "source": "cosmetics:avatar_border",
+      "optional": false,
+      "titleAr": "إطارات الأفاتار (Borders)",
+      "titleEn": "Avatar borders",
+      "usedInAr": "متجر الستايل، كارت اللاعب في البروفايل",
+      "notesAr": "PNG شفاف. الدايرة الفاضية في النص قطرها حوالي 74% من عرض الصورة (الأفاتار بيظهر منها)."
+    },
+    "theme": {
+      "pattern": "themes/{id}",
+      "ext": "jpg",
+      "ratio": "16:9",
+      "size": "1920×1080",
+      "transparent": false,
+      "source": "cosmetics:profile_theme",
+      "optional": false,
+      "titleAr": "ثيمات البروفايل",
+      "titleEn": "Profile themes",
+      "usedInAr": "خلفية كارت اللاعب، كروت الثيمات في المتجر",
+      "notesAr": "خلفية داكنة من غير نص، والتفاصيل المهمة في النص (الأطراف بتتقص)."
+    },
+    "profileBanner": {
+      "pattern": "profile-banners/{id}",
+      "ext": "jpg",
+      "ratio": "4:1",
+      "size": "1600×400",
+      "transparent": false,
+      "source": "cosmetics:banner",
+      "optional": false,
+      "titleAr": "بانرات البروفايل",
+      "titleEn": "Profile banners",
+      "usedInAr": "الشريط اللي فوق كارت اللاعب، كروت البانرات في المتجر",
+      "notesAr": "شريط عريض. سيب النص الشمال أهدى شوية علشان الأفاتار بيقعد قريب منه."
+    },
+    "badge": {
+      "pattern": "badges/{id}",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "256×256",
+      "transparent": true,
+      "source": "cosmetics:badge",
+      "optional": false,
+      "titleAr": "الشارات (Badges)",
+      "titleEn": "Badges",
+      "usedInAr": "كارت اللاعب، كروت الشارات في المتجر",
+      "notesAr": "PNG شفاف، شكل واضح حتى لو اتعرض 30px."
+    },
+    "offer": {
+      "pattern": "offers/{id}",
+      "ext": "jpg",
+      "ratio": "1:1",
+      "size": "800×800",
+      "transparent": false,
+      "source": "offers",
+      "optional": true,
+      "titleAr": "صور العروض (المتاجر الشريكة)",
+      "titleEn": "Partner offer art",
+      "usedInAr": "كروت العروض في المتاجر وصفحة العرض",
+      "notesAr": "للعروض الحقيقية بعد التعاقد. العروض الحالية تجريبية (Sample) فالصور اختيارية."
+    },
+    "partnerLogo": {
+      "pattern": "partners/{id}-logo",
+      "ext": "png",
+      "ratio": "1:1",
+      "size": "512×512",
+      "transparent": true,
+      "source": "partners",
+      "optional": true,
+      "titleAr": "لوجوهات المتاجر الشريكة",
+      "titleEn": "Partner logos",
+      "usedInAr": "قسم \"عن المتجر\" في صفحة العرض",
+      "notesAr": "لوجو الشريك بإذنه بس. الشركاء الحاليين تجريبيين (Sample) فاللوجوهات اختيارية."
+    }
+  },
+  "brand": [
+    { "file": "app-icon.jpg", "ratio": "1:1", "size": "2048×2048", "usedInAr": "أيقونة التطبيق (app.json)، أيقونة أندرويد التكيفية، شاشة البداية، favicon الويب، لوجو شاشة الترحيب" },
+    { "file": "home-spotlight-banner.jpg", "ratio": "16:9", "size": "2720×1530", "usedInAr": "خلفية كارت بطل الميتا في الرئيسية" },
+    { "file": "cosmetics-store-banner.jpg", "ratio": "16:9", "size": "2720×1530", "usedInAr": "بانر متجر الستايل" }
+  ]
+}

@@ -1,3 +1,4 @@
+export { AssetImage, DarkFallback } from './AssetImage';
 export { BrandBanner } from './BrandBanner';
 export { DataSourceBadge } from './DataSourceBadge';
 export { EffectivenessBar, effectivenessColor, effectivenessLabelKey } from './EffectivenessBar';
