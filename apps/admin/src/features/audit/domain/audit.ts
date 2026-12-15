@@ -25,6 +25,12 @@ export const AUDITED_TABLES = [
   'partner_offers',
   'sponsored_placements',
   'cosmetic_items',
+  'player_verifications',
+  'payment_orders',
+  'tournaments',
+  'tournament_matches',
+  'match_disputes',
+  'xp_missions',
 ] as const;
 export type AuditedTable = (typeof AUDITED_TABLES)[number];
 

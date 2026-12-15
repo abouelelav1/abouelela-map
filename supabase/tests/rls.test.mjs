@@ -15,13 +15,26 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema public, auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
+  -- Minimal stand-in for Supabase Storage (same table / helper names, RLS on objects).
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, public boolean not null default false,
+    file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets (id),
+    name text not null, owner uuid default auth.uid(), created_at timestamptz default now(), unique (bucket_id, name));
+  create function storage.foldername(name text) returns text[] language sql immutable as
+    $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  alter table storage.objects enable row level security;
+  grant usage on schema storage to anon, authenticated;
+  grant select, insert, update, delete on storage.objects to anon, authenticated;
+  grant select on storage.buckets to anon, authenticated;
 `);
+// Supabase default privileges: every table / function created by a migration is granted to
+// anon + authenticated at creation time, so the migrations' own revokes stay in force.
+await db.exec(`alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated;
+  alter default privileges in schema public grant execute on functions to anon, authenticated;`);
 for (const file of files) {
   try { await db.exec(readFileSync(file, 'utf8')); } catch (e) { console.error('MIGRATION ERROR in', file, e.message, 'pos', e.position, e.where ?? ''); const s = readFileSync(file, 'utf8'); if (e.position) console.error(s.slice(Math.max(0, e.position - 200), Number(e.position) + 100)); process.exit(1); }
 }
-// Supabase default grants
-await db.exec(`grant select, insert, update, delete on all tables in schema public to anon, authenticated;
-  revoke insert, update, delete on public.audit_logs from anon, authenticated;`);
 console.log('MIGRATION OK');
 
 const ADMIN = '00000000-0000-0000-0000-000000000001';
@@ -319,6 +332,232 @@ await expectError('store receipt replay rejected', async () => {
   check('008: skill delete keeps a copy in the audit log', delAudit?.actor_id === ADMIN && delAudit.old_data.name.en === 'Recovery');
   check('008: admins can read the audit log', (await as('authenticated', ADMIN, `select count(*)::int as n from public.audit_logs`)).rows[0].n > 0);
   await expectError('008: audit log is append-only for admins', () => as('authenticated', ADMIN, `delete from public.audit_logs`));
+}
+
+// =====================================================================================
+// MOBA PRO 009 + 011: seasonal verification & payment orders
+// =====================================================================================
+const P = (n) => `00000000-0000-4000-9000-${String(n).padStart(12, '0')}`;
+const players = Array.from({ length: 14 }, (_, i) => P(i + 1));
+await db.exec(`insert into auth.users (id) values ${players.map((id) => `('${id}')`).join(',')};`);
+const submitVerification = (uid, mlbb = uid.slice(-6).replace(/^0+/, '') + '1234', matches = 1500) =>
+  as('authenticated', uid, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, preferred_roles, favorite_hero_ids, screenshot_url)
+    values ('${uid}', '${mlbb}', '2001', ${matches}, '{mage}', '{layla}', '${uid}/profile.jpg') returning id, status, expires_at`);
+const approve = (id) => as('authenticated', ADMIN, `select * from public.approve_player_verification('${id}', 'ok')`);
+const verifyPlayer = async (uid, mlbb, matches) => approve((await submitVerification(uid, mlbb, matches)).rows[0].id);
+{
+  const [v1, v2] = players;
+  const forged = await as('authenticated', v1, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url, status, expires_at, reviewed_by)
+    values ('${v1}', '55500011', '2001', 900, '${v1}/shot.jpg', 'approved', now() + interval '1 year', '${v1}') returning id, status, expires_at, reviewed_by`);
+  check('011: forged approval on insert is reset to pending', forged.rows[0].status === 'pending' && forged.rows[0].expires_at === null && forged.rows[0].reviewed_by === null);
+  const reqId = forged.rows[0].id;
+  await expectError('011: a player cannot approve their own verification', () => as('authenticated', v1, `select public.approve_player_verification('${reqId}')`));
+  await expectError('011: the old 3-argument approve RPC is gone', () => as('authenticated', v1, `select public.approve_player_verification('${reqId}', '${v1}', 'self')`));
+  await expectError('011: guests cannot call approve', () => as('anon', null, `select public.approve_player_verification('${reqId}')`));
+  check('011: players cannot update their verification status', (await as('authenticated', v1, `update public.player_verifications set status = 'approved' where id = '${reqId}' returning id`).catch(() => ({ rows: [] }))).rows.length === 0);
+  await expectError('011: only one pending request at a time', () => submitVerification(v1, '55500012'));
+  await expectError('011: screenshot must be an own upload, not a URL', () => as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${v2}', '55500013', '2001', 10, 'https://evil.example/x.jpg')`));
+  await expectError("011: screenshot cannot point at another player's folder", () => as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${v2}', '55500013', '2001', 10, '${v1}/shot.jpg')`));
+  check('011: other players cannot read a verification', (await as('authenticated', v2, `select id from public.player_verifications where user_id = '${v1}'`)).rows.length === 0);
+  check('011: admins read the review queue', (await as('authenticated', ADMIN, `select id from public.player_verifications where status = 'pending'`)).rows.length >= 1);
+
+  const approved = (await approve(reqId)).rows[0];
+  const days = (new Date(approved.expires_at) - new Date(approved.verified_at)) / 86400000;
+  check('011: admin approval lasts exactly 90 days and records the admin', approved.status === 'approved' && Math.round(days) === 90 && approved.reviewed_by === ADMIN);
+  check('011: approval is audited with the admin as actor', (await db.query(`select actor_id from public.audit_logs where table_name = 'player_verifications' and record_id = '${reqId}' and action = 'update' order by id desc limit 1`)).rows[0]?.actor_id === ADMIN);
+  check('010: has_active_verification is true after approval', (await as('authenticated', v1, `select public.has_active_verification('${v1}') as ok`)).rows[0].ok === true);
+  await expectError('011: approving twice is refused', () => approve(reqId));
+
+  const clash = (await submitVerification(v2, '55500011')).rows[0].id;
+  await expectError('011: one MLBB account cannot verify two profiles', () => approve(clash));
+  await expectError('011: rejection needs a reason', () => as('authenticated', ADMIN, `select public.reject_player_verification('${clash}', '')`));
+  const rejected = (await as('authenticated', ADMIN, `select * from public.reject_player_verification('${clash}', 'Account already verified')`)).rows[0];
+  check('011: admin rejection stores the reason', rejected.status === 'rejected' && rejected.reviewer_notes === 'Account already verified');
+
+  await db.exec(`update public.player_verifications set expires_at = now() - interval '1 minute' where id = '${reqId}'`);
+  check('010: verification stops counting after 90 days', (await as('authenticated', v1, `select public.has_active_verification('${v1}') as ok`)).rows[0].ok === false);
+  check('011: expiry job flips it to expired', (await as('authenticated', ADMIN, `select public.expire_player_verifications() as n`)).rows[0].n >= 1
+    && (await db.query(`select status from public.player_verifications where id = '${reqId}'`)).rows[0].status === 'expired');
+  await expectError('011: players cannot run the expiry job', () => as('authenticated', v2, `select public.expire_player_verifications()`));
+}
+
+{
+  const [buyer, other] = [players[0], players[1]];
+  const order = (await as('authenticated', buyer, `insert into public.payment_orders (user_id, channel, product_type, product_ref_id, amount_egp, status, external_transaction_id)
+    values ('${buyer}', 'web_instapay', 'pro_pass', 'pro-pass-season', 99, 'completed', 'GPA.STOLEN-1') returning id, status, external_transaction_id`)).rows[0];
+  check('011: web orders start awaiting a receipt, provider id stripped', order.status === 'awaiting_receipt' && order.external_transaction_id === null);
+  const gp = (await as('authenticated', buyer, `insert into public.payment_orders (user_id, channel, product_type, product_ref_id, amount_egp, status) values ('${buyer}', 'google_play_billing', 'cosmetic', 'mythic-gold', 49, 'verified') returning status`)).rows[0];
+  check('011: Google Play orders start pending', gp.status === 'pending');
+  check('011: players cannot mark their order completed', (await as('authenticated', buyer, `update public.payment_orders set status = 'completed' where id = '${order.id}' returning id`).catch(() => ({ rows: [] }))).rows.length === 0);
+  await expectError("011: receipt cannot point at another player's upload", () => as('authenticated', buyer, `insert into public.payment_orders (user_id, channel, product_type, product_ref_id, amount_egp, receipt_url) values ('${buyer}', 'web_fawry', 'pro_pass', 'x', 10, '${other}/r.jpg')`));
+  check('011: other players cannot see an order', (await as('authenticated', other, `select id from public.payment_orders where user_id = '${buyer}'`)).rows.length === 0);
+  check('011: admins see all orders', (await as('authenticated', ADMIN, `select id from public.payment_orders where user_id = '${buyer}'`)).rows.length === 2);
+  check('011: order creation is audited', (await db.query(`select 1 from public.audit_logs where table_name = 'payment_orders' and record_id = '${order.id}'`)).rows.length === 1);
+}
+
+// =====================================================================================
+// MOBA PRO 012: private storage buckets
+// =====================================================================================
+{
+  const [owner, stranger] = [players[2], players[3]];
+  check('012: evidence buckets are private', (await db.query(`select count(*)::int as n from storage.buckets where id in ('verification-screenshots','payment-receipts','match-evidence') and not public`)).rows[0].n === 3);
+  const up = await as('authenticated', owner, `insert into storage.objects (bucket_id, name) values ('verification-screenshots', '${owner}/profile.jpg') returning id`);
+  check('012: owner uploads into their own folder', up.rows.length === 1);
+  await expectError("012: nobody uploads into another player's folder", () => as('authenticated', stranger, `insert into storage.objects (bucket_id, name) values ('verification-screenshots', '${owner}/fake.jpg')`));
+  await expectError('012: guests cannot upload', () => as('anon', null, `insert into storage.objects (bucket_id, name) values ('payment-receipts', 'x/r.jpg')`));
+  check('012: strangers cannot read the screenshot', (await as('authenticated', stranger, `select id from storage.objects where name = '${owner}/profile.jpg'`)).rows.length === 0);
+  check('012: admins can read it', (await as('authenticated', ADMIN, `select id from storage.objects where name = '${owner}/profile.jpg'`)).rows.length === 1);
+  check('012: owners cannot delete evidence', (await as('authenticated', owner, `delete from storage.objects where name = '${owner}/profile.jpg' returning id`)).rows.length === 0);
+}
+
+// =====================================================================================
+// MOBA PRO 010: teams, LFG, tournaments, missions, support
+// =====================================================================================
+const [cap, m2, m3, m4, m5, lone, outsider, cap2, n2, n3, n4, n5] = players.slice(2);
+await expectError('010: unverified players cannot create a team', () => as('authenticated', cap, `select public.create_team('Nile Kings', 'NK')`));
+for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries()) await verifyPlayer(uid, `7770${100 + i}`, 1000 + i * 100);
+{
+  const team = (await as('authenticated', cap, `select * from public.create_team('Nile Kings', 'nk', 'Cairo squad')`)).rows[0];
+  check('010: verified captain creates a team (tag normalised)', team.tag === 'NK' && team.captain_id === cap);
+  const code = (await as('authenticated', cap, `select code from public.team_invite_codes where team_id = '${team.id}'`)).rows[0]?.code;
+  check('010: captain sees the invite code', /^[A-Z0-9]{10}$/.test(code ?? ''));
+  check('010: outsiders cannot read invite codes', (await as('authenticated', outsider, `select code from public.team_invite_codes`)).rows.length === 0);
+  check('010: teams and rosters are public', (await as('anon', null, `select id from public.teams where id = '${team.id}'`)).rows.length === 1);
+  await expectError('010: unverified players cannot join', () => as('authenticated', outsider, `select public.join_team('${code}')`));
+  for (const uid of [m2, m3, m4, m5]) await as('authenticated', uid, `select public.join_team('${code}')`);
+  await expectError('010: wrong invite code is refused', () => as('authenticated', lone, `select public.join_team('AAAAAAAAAA')`));
+  await expectError('010: players cannot add themselves to a roster directly', () => as('authenticated', lone, `insert into public.team_members (team_id, user_id) values ('${team.id}', '${lone}')`));
+  await expectError('010: captain cannot leave without transferring', () => as('authenticated', cap, `select public.leave_team('${team.id}')`));
+  await expectError('010: members cannot remove others', () => as('authenticated', m2, `select public.remove_team_member('${team.id}', '${m3}')`));
+  check('010: duplicate team name is refused', await as('authenticated', cap2, `select public.create_team('nile kings', 'NK2')`).then(() => false, () => true));
+
+  // LFG
+  const post = (await as('authenticated', lone, `insert into public.lfg_posts (user_id, kind, roles, rank, server_id, total_matches) values ('${lone}', 'player_looking_for_team', '{mage,support}', 'mythic', '9999', 999999) returning total_matches, server_id`)).rows[0];
+  check('010: LFG match count and server come from the verification', post.total_matches === 1500 && post.server_id === '2001');
+  await expectError('010: unverified players cannot post LFG', () => as('authenticated', outsider, `insert into public.lfg_posts (user_id, kind, roles, rank, server_id, total_matches) values ('${outsider}', 'player_looking_for_team', '{tank}', 'epic', '1', 1)`));
+  await expectError('010: only the captain can post for a team', () => as('authenticated', m2, `insert into public.lfg_posts (user_id, kind, team_id, roles, rank, server_id, total_matches) values ('${m2}', 'team_looking_for_player', '${team.id}', '{tank}', 'epic', '1', 1)`));
+  for (let i = 0; i < 2; i++) await as('authenticated', lone, `insert into public.lfg_posts (user_id, kind, roles, rank, server_id, total_matches) values ('${lone}', 'player_looking_for_team', '{tank}', 'epic', '1', 1)`);
+  await expectError('010: at most 3 live LFG posts', () => as('authenticated', lone, `insert into public.lfg_posts (user_id, kind, roles, rank, server_id, total_matches) values ('${lone}', 'player_looking_for_team', '{tank}', 'epic', '1', 1)`));
+  check('010: signed-in players browse LFG, guests do not', (await as('authenticated', cap, `select id from public.lfg_posts`)).rows.length === 3 && (await as('anon', null, `select id from public.lfg_posts`)).rows.length === 0);
+
+  // Team tournament registration rules
+  const teamCup = (await as('authenticated', ADMIN, `insert into public.tournaments (slug, title, team_size, max_participants, registration_opens_at, registration_closes_at, starts_at, status)
+    values ('cairo-5v5', '{"en":"Cairo 5v5","ar":"كأس القاهرة 5v5"}', 5, 8, now() - interval '1 hour', now() + interval '1 day', now() + interval '2 days', 'registration') returning id`)).rows[0].id;
+  await expectError('010: members cannot register the team', () => as('authenticated', m2, `select public.register_for_tournament('${teamCup}', '${team.id}')`));
+  await db.exec(`update public.player_verifications set expires_at = now() - interval '1 second' where user_id = '${m5}'`);
+  await expectError('010: every roster player needs an active verification', () => as('authenticated', cap, `select public.register_for_tournament('${teamCup}', '${team.id}')`));
+  await db.exec(`update public.player_verifications set expires_at = now() + interval '30 days' where user_id = '${m5}' and status = 'approved'`);
+  const teamReg = (await as('authenticated', cap, `select * from public.register_for_tournament('${teamCup}', '${team.id}')`)).rows[0];
+  check('010: verified team registers with a locked roster of 5', teamReg.status === 'registered' && teamReg.roster.length === 5);
+  const team2 = (await as('authenticated', cap2, `select * from public.create_team('Delta Wolves', 'DW')`)).rows[0];
+  const code2 = (await as('authenticated', cap2, `select code from public.team_invite_codes where team_id = '${team2.id}'`)).rows[0].code;
+  for (const uid of [n2, n3, n4, m2]) await as('authenticated', uid, `select public.join_team('${code2}')`);
+  await expectError('010: a player cannot play for two rosters in one tournament', () => as('authenticated', cap2, `select public.register_for_tournament('${teamCup}', '${team2.id}')`));
+  await expectError('010: locked rosters cannot change during the tournament', () => as('authenticated', m2, `select public.leave_team('${team.id}')`));
+}
+
+{
+  // Solo knockout: 5 players → 8-slot bracket, 3 byes.
+  const draft = (await as('authenticated', ADMIN, `insert into public.tournaments (slug, title, team_size, max_participants, best_of, registration_opens_at, registration_closes_at, starts_at)
+    values ('solo-cup', '{"en":"Solo Cup","ar":"كأس الفردي"}', 1, 5, 3, now() - interval '1 hour', now() + interval '1 day', now() + interval '2 days') returning id`)).rows[0].id;
+  check('010: draft tournaments are hidden from players', (await as('anon', null, `select id from public.tournaments where id = '${draft}'`)).rows.length === 0);
+  await expectError('010: registration is closed while in draft', () => as('authenticated', lone, `select public.register_for_tournament('${draft}')`));
+  await as('authenticated', ADMIN, `update public.tournaments set status = 'registration' where id = '${draft}'`);
+  await expectError('010: unverified players cannot register', () => as('authenticated', outsider, `select public.register_for_tournament('${draft}')`));
+  await expectError('010: players cannot insert registrations directly', () => as('authenticated', outsider, `insert into public.tournament_registrations (tournament_id, user_id, roster) values ('${draft}', '${outsider}', '{${outsider}}')`));
+  const solo = [lone, cap2, n2, n3, n4];
+  const regs = {};
+  for (const uid of solo) regs[uid] = (await as('authenticated', uid, `select id from public.register_for_tournament('${draft}')`)).rows[0].id;
+  await expectError('010: registering twice is refused', () => as('authenticated', lone, `select public.register_for_tournament('${draft}')`));
+  await expectError('010: full tournaments refuse new players', () => as('authenticated', n5, `select public.register_for_tournament('${draft}')`));
+  const withdrawn = (await as('authenticated', n4, `select status from public.withdraw_registration('${regs[n4]}')`)).rows[0].status;
+  check('010: players can withdraw before the start', withdrawn === 'withdrawn');
+  regs[n5] = (await as('authenticated', n5, `select id from public.register_for_tournament('${draft}')`)).rows[0].id;
+  check('010: a freed slot can be taken', Boolean(regs[n5]));
+  const seeds = [lone, cap2, n2, n3, n5];
+  for (const [i, uid] of seeds.entries()) await as('authenticated', ADMIN, `update public.tournament_registrations set seed = ${i + 1} where id = '${regs[uid]}'`);
+
+  await expectError('010: players cannot generate brackets', () => as('authenticated', lone, `select public.generate_tournament_bracket('${draft}')`));
+  const made = (await as('authenticated', ADMIN, `select public.generate_tournament_bracket('${draft}') as n`)).rows[0].n;
+  const matches = (await as('anon', null, `select id, round, position, participant_a, participant_b, winner_id, status, is_bye from public.tournament_matches where tournament_id = '${draft}' order by round, position`)).rows;
+  const at = (r, p) => matches.find((m) => m.round === r && m.position === p);
+  check('010: 5 players make an 8-slot bracket (7 matches)', made === 7 && matches.length === 7);
+  check('010: top 3 seeds get byes that advance at once', matches.filter((m) => m.is_bye).length === 3
+    && at(2, 0).participant_a === regs[lone] && at(2, 1).participant_a === regs[cap2] && at(2, 1).participant_b === regs[n2]);
+  check('010: seed 4 vs seed 5 is the only first-round game', at(1, 1).status === 'ready' && at(1, 1).participant_a === regs[n3] && at(1, 1).participant_b === regs[n5]);
+  check('010: round 2 match between two bye winners is ready', at(2, 1).status === 'ready' && at(2, 0).status === 'pending');
+  check('010: tournament moved to in progress', (await as('anon', null, `select status from public.tournaments where id = '${draft}'`)).rows[0].status === 'in_progress');
+  await expectError('010: registrations close once the bracket exists', () => as('authenticated', outsider, `select public.register_for_tournament('${draft}')`));
+
+  const g = at(1, 1);
+  await expectError('010: outsiders cannot report a result', () => as('authenticated', lone, `select public.report_match_result('${g.id}', '${regs[n3]}', 2::smallint, 0::smallint, '${lone}/r.jpg')`));
+  await expectError('010: a best-of-3 win needs 2 games', () => as('authenticated', n3, `select public.report_match_result('${g.id}', '${regs[n3]}', 1::smallint, 0::smallint, '${n3}/r.jpg')`));
+  await expectError('010: a result needs screenshot evidence', () => as('authenticated', n3, `select public.report_match_result('${g.id}', '${regs[n3]}', 2::smallint, 1::smallint, null)`));
+  await expectError("010: evidence cannot be someone else's upload", () => as('authenticated', n3, `select public.report_match_result('${g.id}', '${regs[n3]}', 2::smallint, 1::smallint, '${n5}/r.jpg')`));
+  check('010: players cannot write match results directly', (await as('authenticated', n3, `update public.tournament_matches set winner_id = '${regs[n3]}', status = 'completed' where id = '${g.id}' returning id`).catch(() => ({ rows: [] }))).rows.length === 0);
+  const reported = (await as('authenticated', n3, `select status from public.report_match_result('${g.id}', '${regs[n3]}', 2::smallint, 1::smallint, '${n3}/result.jpg')`)).rows[0].status;
+  check('010: a captain reports, the match waits for the opponent', reported === 'awaiting_confirmation');
+  await expectError('010: the reporter cannot confirm their own result', () => as('authenticated', n3, `select public.confirm_match_result('${g.id}')`));
+  const disputed = (await as('authenticated', n5, `select status from public.dispute_match_result('${g.id}', 'Opponent left at 1-1, screenshot is edited', '${n5}/proof.jpg')`)).rows[0].status;
+  check('010: the opponent can dispute with evidence', disputed === 'open'
+    && (await as('anon', null, `select status from public.tournament_matches where id = '${g.id}'`)).rows[0].status === 'disputed');
+  check('010: disputes are visible to the two sides and admins only', (await as('authenticated', n5, `select id from public.match_disputes`)).rows.length === 1
+    && (await as('authenticated', lone, `select id from public.match_disputes`)).rows.length === 0);
+  await expectError('010: players cannot resolve disputes', () => as('authenticated', n5, `select public.admin_resolve_match('${g.id}', '${regs[n5]}', 1::smallint, 2::smallint)`));
+  await as('authenticated', ADMIN, `select public.admin_resolve_match('${g.id}', '${regs[n5]}', 1::smallint, 2::smallint, 'Replay reviewed')`);
+  const afterResolve = (await as('anon', null, `select participant_b, status from public.tournament_matches where id = '${at(2, 0).id}'`)).rows[0];
+  check('010: admin decision completes the match and advances the winner', afterResolve.participant_b === regs[n5] && afterResolve.status === 'ready'
+    && (await db.query(`select status, resolved_by from public.match_disputes where match_id = '${g.id}'`)).rows[0].resolved_by === ADMIN);
+  check('010: match results are audited with the admin actor', (await db.query(`select actor_id from public.audit_logs where table_name = 'tournament_matches' and record_id = '${g.id}' order by id desc limit 1`)).rows[0]?.actor_id === ADMIN);
+
+  // Play out: semi-finals and final with report + confirm.
+  const play = async (matchId, winnerUid, loserUid) => {
+    const m = (await as('anon', null, `select participant_a from public.tournament_matches where id = '${matchId}'`)).rows[0];
+    const [sa, sb] = m.participant_a === regs[winnerUid] ? [2, 0] : [0, 2];
+    await as('authenticated', winnerUid, `select public.report_match_result('${matchId}', '${regs[winnerUid]}', ${sa}::smallint, ${sb}::smallint, '${winnerUid}/w.jpg')`);
+    await as('authenticated', loserUid, `select public.confirm_match_result('${matchId}')`);
+  };
+  await play(at(2, 0).id, lone, n5);
+  await play(at(2, 1).id, n2, cap2);
+  const final = (await as('anon', null, `select id, participant_a, participant_b, status from public.tournament_matches where tournament_id = '${draft}' and round = 3`)).rows[0];
+  check('010: confirmed semi-finals fill the final', final.participant_a === regs[lone] && final.participant_b === regs[n2] && final.status === 'ready');
+  await play(final.id, n2, lone);
+  const done = (await as('anon', null, `select status, winner_registration_id from public.tournaments where id = '${draft}'`)).rows[0];
+  check('010: confirming the final completes the tournament with its winner', done.status === 'completed' && done.winner_registration_id === regs[n2]);
+}
+
+{
+  // XP missions
+  const mission = (await as('authenticated', ADMIN, `insert into public.xp_missions (slug, title, cadence, event_key, target_count, xp_reward)
+    values ('open-3-heroes', '{"en":"Open 3 heroes","ar":"افتح 3 أبطال"}', 'daily', 'open_hero', 3, 40) returning id`)).rows[0].id;
+  await expectError('010: players cannot create missions', () => as('authenticated', lone, `insert into public.xp_missions (slug, title, cadence, event_key, target_count, xp_reward) values ('x', '{"en":"x","ar":"س"}', 'daily', 'open_hero', 1, 1000)`));
+  await expectError('010: server-only events cannot be reported by the app', () => as('authenticated', lone, `select public.record_mission_event('tournament_match_played')`));
+  await expectError('010: claiming before completion fails', () => as('authenticated', lone, `select public.claim_mission_reward('${mission}')`));
+  for (let i = 0; i < 5; i++) await as('authenticated', lone, `select public.record_mission_event('open_hero')`);
+  const prog = (await as('authenticated', lone, `select progress, completed_at from public.user_mission_progress where mission_id = '${mission}'`)).rows[0];
+  check('010: progress is capped at the target', prog.progress === 3 && prog.completed_at !== null);
+  check('010: players cannot edit mission progress directly', (await as('authenticated', lone, `update public.user_mission_progress set progress = 99, claimed_at = null returning progress`).catch(() => ({ rows: [] }))).rows.length === 0);
+  const before = (await as('authenticated', lone, `select xp_balance from public.wallets where user_id = '${lone}'`)).rows[0]?.xp_balance ?? 0;
+  check('010: claiming grants the mission XP', (await as('authenticated', lone, `select public.claim_mission_reward('${mission}') as xp`)).rows[0].xp === 40
+    && (await as('authenticated', lone, `select xp_balance from public.wallets where user_id = '${lone}'`)).rows[0].xp_balance === before + 40);
+  await expectError('010: a reward is claimed once per period', () => as('authenticated', lone, `select public.claim_mission_reward('${mission}')`));
+}
+
+{
+  // Support tickets
+  const [u1, u2] = [players[12], players[13]];
+  const tk = (await as('authenticated', u1, `insert into public.support_tickets (user_id, category, subject, status, priority, assigned_to)
+    values ('${u1}', 'payment', 'InstaPay transfer not credited', 'resolved', 'urgent', '${u1}') returning id, status, priority, assigned_to`)).rows[0];
+  check('010: tickets always open as open / normal / unassigned', tk.status === 'open' && tk.priority === 'normal' && tk.assigned_to === null);
+  check('010: other players cannot read a ticket', (await as('authenticated', u2, `select id from public.support_tickets where id = '${tk.id}'`)).rows.length === 0);
+  await expectError("010: nobody writes into another player's ticket", () => as('authenticated', u2, `insert into public.support_ticket_messages (ticket_id, author_id, body) values ('${tk.id}', '${u2}', 'hello')`));
+  const msg = (await as('authenticated', u1, `insert into public.support_ticket_messages (ticket_id, author_id, body, is_staff) values ('${tk.id}', '${u1}', 'Order ref attached', true) returning is_staff`)).rows[0];
+  check('010: players cannot post as staff', msg.is_staff === false);
+  const reply = (await as('authenticated', ADMIN, `insert into public.support_ticket_messages (ticket_id, author_id, body) values ('${tk.id}', '${ADMIN}', 'Checking with finance') returning is_staff`)).rows[0];
+  check('010: admin replies are marked as staff', reply.is_staff === true);
+  check('010: players cannot change ticket status directly', (await as('authenticated', u1, `update public.support_tickets set status = 'resolved' where id = '${tk.id}' returning id`).catch(() => ({ rows: [] }))).rows.length === 0);
+  await as('authenticated', u1, `select public.close_my_ticket('${tk.id}')`);
+  await expectError('010: closed tickets take no more player messages', () => as('authenticated', u1, `insert into public.support_ticket_messages (ticket_id, author_id, body) values ('${tk.id}', '${u1}', 'one more thing')`));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
