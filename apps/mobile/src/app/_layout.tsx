@@ -94,6 +94,7 @@ export default function RootLayout() {
               <Stack.Screen name="builds" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="builds/[id]" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="builds/create" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="draft" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />
