@@ -240,5 +240,29 @@ await expectError('store receipt replay rejected', async () => {
   await expectError('display name length is enforced', () => as('authenticated', USER, `update public.profiles set display_name = 'x' where id = '${USER}'`));
 }
 
+// ---------- admin dashboard gate (apps/admin proxy + requireAdmin use current_admin_role) ----------
+{
+  const EDITOR = '00000000-0000-0000-0000-000000000004';
+  await db.exec(`insert into auth.users (id) values ('${EDITOR}') on conflict do nothing;`);
+  const roleOf = async (role, uid) => (await as(role, uid, `select public.current_admin_role() as r`)).rows[0]?.r ?? null;
+  check('admin gate: super_admin resolves its role', (await roleOf('authenticated', ADMIN)) === 'super_admin');
+  check('admin gate: a player has no role', (await roleOf('authenticated', USER)) === null);
+  check('admin gate: a guest (no JWT) never gets a role', (await roleOf('anon', null)) === null);
+  await expectError('admin gate: a player cannot make themself a content_editor', () => as('authenticated', USER, `insert into public.admin_roles (user_id, role) values ('${USER}', 'content_editor')`));
+  await as('authenticated', ADMIN, `insert into public.admin_roles (user_id, role) values ('${EDITOR}', 'content_editor')`);
+  check('admin gate: super_admin grants content_editor (audited)', (await roleOf('authenticated', EDITOR)) === 'content_editor'
+    && (await db.query(`select 1 from public.audit_logs where table_name = 'admin_roles' and action = 'insert'`)).rows.length >= 1);
+  check('admin gate: content_editor sees only its own role row', (await as('authenticated', EDITOR, `select user_id from public.admin_roles`)).rows.every((r) => r.user_id === EDITOR));
+  check('admin gate: a player sees no role rows', (await as('authenticated', USER, `select * from public.admin_roles`)).rows.length === 0);
+  check('admin gate: content_editor cannot promote itself', (await as('authenticated', EDITOR, `update public.admin_roles set role = 'super_admin' where user_id = '${EDITOR}' returning user_id`)).rows.length === 0);
+  await expectError('admin gate: content_editor cannot grant roles', () => as('authenticated', EDITOR, `insert into public.admin_roles (user_id, role) values ('${USER}', 'content_editor')`));
+  check('admin gate: content_editor cannot revoke the super_admin', (await as('authenticated', EDITOR, `delete from public.admin_roles where user_id = '${ADMIN}' returning user_id`)).rows.length === 0);
+  check('admin gate: content_editor edits game data', (await as('authenticated', EDITOR, `update public.heroes set tier = 'A' where id = 'tigreal' returning id`)).rows.length === 1);
+  check('admin gate: content_editor reads the current patch', (await as('authenticated', EDITOR, `select id from public.game_versions where is_current`)).rows.length === 1);
+  await as('authenticated', ADMIN, `delete from public.admin_roles where user_id = '${EDITOR}'`);
+  check('admin gate: revoked editor loses access at once', (await roleOf('authenticated', EDITOR)) === null
+    && (await as('authenticated', EDITOR, `update public.heroes set tier = 'B' where id = 'tigreal' returning id`)).rows.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

@@ -9,7 +9,9 @@
   ],
   "scripts": {
     "mobile": "npm --workspace @abouelela/mobile run start",
+    "admin": "npm --workspace @abouelela/admin run dev",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
     "test:db": "node supabase/tests/rls.test.mjs",
     "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs"
   },

@@ -1,0 +1,33 @@
+{
+  "name": "@abouelela/admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ABOUELELA MAP admin dashboard (Next.js App Router + Supabase SSR). Independent from the mobile app; same database.",
+  "scripts": {
+    "predev": "node scripts/sync-brand.mjs",
+    "dev": "next dev --port 3100",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@abouelela/shared": "*",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.92.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "~19.3.4",
+    "@types/react-dom": "~19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3"
+  }
+}

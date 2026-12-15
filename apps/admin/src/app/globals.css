@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* ABOUELELA MAP design tokens (same as the mobile app, see CLAUDE.md "Design System"). */
+@theme {
+  --color-obsidian: #09090f;
+  --color-surface: #141222;
+  --color-surface-deep: #12101e;
+  --color-line: #2a2444;
+  --color-primary: #7c3aed;
+  --color-primary-hover: #9333ea;
+  --color-gold: #f59e0b;
+  --color-gold-hi: #fbbf24;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-faint: #64748b;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
+  --font-display: var(--font-rajdhani), var(--font-cairo), sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-obsidian);
+  }
+  body {
+    @apply min-h-dvh bg-obsidian font-sans text-ink antialiased;
+    /* Cairo needs room under Arabic glyphs. */
+    line-height: 1.7;
+  }
+  ::selection {
+    background: rgb(124 58 237 / 0.45);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-hi);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Obsidian card with the thin purple glow border. */
+  .card {
+    border-radius: 1rem;
+    border: 1px solid rgb(124 58 237 / 0.45);
+    background: linear-gradient(160deg, #12101e 0%, #09090f 100%);
+    box-shadow: 0 0 0 1px rgb(124 58 237 / 0.06), 0 18px 40px -24px rgb(124 58 237 / 0.55);
+  }
+  .card-plain {
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: linear-gradient(160deg, #141222 0%, #0d0b18 100%);
+  }
+  /* Keeps Latin terms (emails, env names, KDA) in order inside Arabic text. */
+  .ltr-term {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Soft corner glows behind the page; decorative only. */
+.backdrop-glow {
+  background:
+    radial-gradient(600px 360px at 85% -10%, rgb(124 58 237 / 0.18), transparent 70%),
+    radial-gradient(500px 320px at 0% 110%, rgb(245 158 11 / 0.08), transparent 70%);
+}
