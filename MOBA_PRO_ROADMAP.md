@@ -22,11 +22,12 @@
 - [ ] Complete passive explanations & situational tips for top 50 Meta items (expanding from 28/104).
 - [ ] Complete counter explanations for top 100 matchups (expanding from 33/214).
 - [ ] Generate & bundle 10 lightweight WebP polish graphics (3 onboarding slides, 4 empty-state illustrations, 3 section banners).
-- [ ] Add Admin Verification Review Queue page (`/verifications`) to approve/reject seasonal player screenshots in 1 click.
-- [ ] Add Forgot Password / OTP flow & Expo Push Notifications setup.
+- [x] Add Admin Verification Review Queue page (`/verifications`) to approve/reject seasonal player screenshots in 1 click. *(Engineering Phase A — Eng 3)*
+- [x] Add Forgot Password / Reset Password flow (`/auth/forgot`, `/auth/reset` deep link). *(Engineering Phase A — Eng 3)*
+- [ ] Expo Push Notifications setup. *(Engineering Phase B — Eng 4)*
 
 ## Phase 3 — Competitive Ecosystem (Tournaments, Matches & Teams)
-- [ ] Supabase schema (`010_tournaments_teams.sql`): `tournaments`, `tournament_registrations`, `tournament_matches`, `match_disputes`, `teams`, `team_members`.
+- [x] Supabase schema (`010_tournaments_teams_lfg.sql`): `tournaments`, `tournament_registrations`, `tournament_matches`, `match_disputes`, `teams`, `team_members`, `team_invite_codes`, `lfg_posts`, `xp_missions`, `user_mission_progress`, `support_tickets`, `support_ticket_messages` + RPCs. *(Engineering Phase A — Eng 1; mobile/admin UI still to build)*
 - [ ] Tournament creation, Solo/Team registration (requires active 90-day verified profile), Knockout & Double Elimination Bracket UI.
 - [ ] Match result submission with screenshot proof + opponent confirmation + Admin dispute review.
 - [ ] Teams & Clans management (create team, invite by verified MOBA PRO profile, roster roles, scrim challenges).
@@ -48,3 +49,20 @@
 - [ ] Live Streamers directory (YouTube / Facebook / TikTok Live embeds & notifications).
 - [ ] Seasonal Rankings / Leaderboards & Daily/Weekly XP Missions (XP & cosmetic badges only — zero virtual Coins).
 - [ ] In-app Support Tickets & Bug Reporting center.
+
+---
+
+## Engineering Team Plan (6 roles) — execution log
+
+### Engineering Phase A — Eng 1 (Backend & Database) + Eng 3 (Auth, Verification & Admin Ops) — COMPLETED 2026-12-15
+- [x] Eng 1.1 `010_tournaments_teams_lfg.sql`: tournaments, registrations (active 90-day verification required for the registrant **and every roster player**), single-elimination bracket with seeded byes, matches, disputes, teams (+ private invite codes), LFG (match count / server copied from the verification), XP missions + progress, support tickets + messages.
+- [x] Eng 1.2 RLS on every new table; all competitive writes only through SECURITY DEFINER RPCs (register / withdraw, generate bracket, report / confirm / dispute / admin-resolve with automatic winner advancement, finalize stale reports, mission event / claim, close ticket).
+- [x] Eng 1.3 `012_private_storage_buckets.sql`: private `verification-screenshots`, `payment-receipts`, `match-evidence` (owner uploads to `<uid>/`, owner + admin read, admin delete, no update).
+- [x] Security fix `011_verification_payments_hardening.sql`: 009's `approve_player_verification` let **any player approve themselves**; replaced by admin-only approve / reject RPCs; guard triggers for verifications and payment orders; admin read policies; audit.
+- [x] Data fix `013_reference_game_facts.sql`: the 133-hero seed (121 reference heroes) could not be stored in Postgres; added the `reference` source, editorial / translation status and conditional nullability.
+- [x] Eng 3.1 Verification screen uploads the screenshot (expo-image-picker → private bucket) instead of a typed URL.
+- [x] Eng 3.2 Admin `/verifications` review queue (signed URLs, approve 90 days, reject with reason, clash warning).
+- [x] Eng 3.3 Forgot / reset password (`/auth/forgot`, `/auth/reset`).
+
+### Engineering Phase B — Eng 2 (Payments) + Eng 4 (Sync & Notifications) — NEXT
+### Engineering Phase C — Eng 5 (Game Data) + Eng 6 (QA, Security, CI/CD) — LATER
