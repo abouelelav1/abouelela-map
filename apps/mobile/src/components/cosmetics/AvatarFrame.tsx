@@ -1,9 +1,11 @@
 import type { CosmeticPreviewConfig } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { useEffect, useId, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
 
+import { localAsset, type AssetSource } from '@/assets';
 import { colors } from '@/theme';
 
 const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
@@ -11,6 +13,8 @@ const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
 interface AvatarFrameProps {
   size: number;
   config?: CosmeticPreviewConfig | null;
+  /** Cosmetic slug: a bundled `assets/images/borders/<slug>.png` replaces the drawn frame. */
+  slug?: string | null;
   children: ReactNode;
 }
 
@@ -19,7 +23,30 @@ interface AvatarFrameProps {
  * (crown, circuit, flame, void, laurel). Animated frames slowly rotate their ornament
  * ring on the UI thread (Reanimated), so the avatar itself never re-renders.
  */
-export function AvatarFrame({ size, config, children }: AvatarFrameProps) {
+export function AvatarFrame(props: AvatarFrameProps) {
+  const image = localAsset('border', props.slug);
+  return image !== null ? <ImageFrame {...props} image={image} /> : <DrawnFrame {...props} />;
+}
+
+/** Bundled border artwork: avatar in the middle, transparent PNG frame on top. */
+function ImageFrame({ size, children, image }: AvatarFrameProps & { image: AssetSource }) {
+  const outer = size * 1.36;
+  const inner = outer * 0.7;
+  return (
+    <View style={{ width: outer, height: outer }}>
+      <View style={[styles.avatar, { width: inner, height: inner, borderRadius: inner / 2, top: (outer - inner) / 2, start: (outer - inner) / 2 }]}>
+        {children}
+      </View>
+      <Image source={image} style={StyleSheet.absoluteFill} contentFit="contain" pointerEvents="none" accessible={false} />
+    </View>
+  );
+}
+
+/**
+ * SVG frame used until a border PNG is dropped in: gradient ring + glow halo + ornament layer
+ * (crown, circuit, flame, void, laurel). Animated frames slowly rotate their ornament ring.
+ */
+function DrawnFrame({ size, config, children }: AvatarFrameProps) {
   const uid = useId().replace(/:/g, '');
   const stops = config?.stops ?? [...DEFAULT_STOPS];
   const glowColor = config?.glow ?? stops[0]!;

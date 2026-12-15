@@ -194,7 +194,8 @@ function buildDoc({ slotsSpec, subjects, files, brandInfo }) {
         missingRequired += 1;
       }
       const shown = file ? file.rel : `${slot.pattern.replace('{id}', row.id)}.${slot.ext}`;
-      return `| ${status} | \`${shown}\` | ${md(row.ar)} · ${md(row.en)} | ${note} |`;
+      const name = row.ar.includes(row.en) ? md(row.ar) : `${md(row.ar)} · ${md(row.en)}`;
+      return `| ${status} | \`${shown}\` | ${name} | ${note} |`;
     });
 
     summary.push(
@@ -234,6 +235,7 @@ function buildDoc({ slotsSpec, subjects, files, brandInfo }) {
     '3. لو `npm start` شغال: الصورة بتظهر في التطبيق لوحدها خلال ثانية. لو مش شغال: أول ما تشغله، أو شغّل `npm run assets` من `apps/mobile`.',
     '4. أي صورة لسه متنسختش بيظهر مكانها Fallback داكن أنيق، فالتطبيق شغال وكامل في الحالتين.',
     '5. بعد النسخ ارجع للملف ده: هتلاقي الصورة اتعلّم عليها ✅، ولو النسبة غلط هيظهر ⚠️.',
+    '6. لو مسحت أو غيّرت اسم صورة والتطبيق شغال، ممكن تظهر رسالة خطأ حمرا لثانية واحدة وتختفي لوحدها بعد ما الـ manifest يتحدّث.',
     '',
     '## حقوق الصور (مهم)',
     '',
@@ -336,7 +338,9 @@ function watch({ log = console.log } = {}) {
   const watcher = fs.watch(IMAGES_DIR, { recursive: true }, (_event, name) => {
     if (name && path.basename(String(name)) === '.gitkeep') return;
     clearTimeout(timer);
-    timer = setTimeout(run, 250);
+    // Short debounce: a copy of many files settles into one rebuild, and a deleted image is dropped
+    // from the manifest before Metro's own rebuild reports it as missing for long.
+    timer = setTimeout(run, 80);
     if (timer.unref) timer.unref();
   });
   watcher.unref();

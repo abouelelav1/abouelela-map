@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DataSourceBadge, ItemIcon, RoleBadge } from '@/components/ui';
+import { AssetImage, DataSourceBadge, ItemIcon, RoleBadge } from '@/components/ui';
 import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
@@ -124,7 +124,7 @@ function EmblemBody({ emblem }: { emblem: Emblem }) {
       <Header
         icon={
           <View style={styles.roundIcon}>
-            <Ionicons name="ribbon" size={28} color={colors.primaryHover} />
+            <AssetImage slot="emblem" id={emblem.id} fallback={<Ionicons name="ribbon" size={28} color={colors.primaryHover} />} style={StyleSheet.absoluteFill} />
           </View>
         }
         title={l(emblem.name)}
@@ -167,7 +167,7 @@ function SpellBody({ spell }: { spell: BattleSpell }) {
       <Header
         icon={
           <View style={styles.roundIcon}>
-            <Ionicons name="flash" size={28} color={colors.goldHighlight} />
+            <AssetImage slot="spell" id={spell.id} fallback={<Ionicons name="flash" size={28} color={colors.goldHighlight} />} style={StyleSheet.absoluteFill} />
           </View>
         }
         title={l(spell.name)}
@@ -219,6 +219,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryMuted,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
   block: { gap: spacing.sm, backgroundColor: colors.background, borderRadius: radius.md, padding: spacing.md },
   blockTitle: { fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },

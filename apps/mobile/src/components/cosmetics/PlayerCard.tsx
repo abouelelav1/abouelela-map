@@ -22,9 +22,9 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
   const badge = loadout.badge;
   return (
     <View style={[styles.card, { borderColor: loadout.profile_theme?.previewConfig.glow ? `${loadout.profile_theme.previewConfig.glow}88` : colors.glowBorder }]}>
-      <ThemeBackdrop config={loadout.profile_theme?.previewConfig} />
+      <ThemeBackdrop config={loadout.profile_theme?.previewConfig} slug={loadout.profile_theme?.slug} />
       <View style={styles.banner}>
-        <BannerArt config={loadout.banner?.previewConfig} height={86} />
+        <BannerArt config={loadout.banner?.previewConfig} slug={loadout.banner?.slug} height={86} />
         {previewLabel ? (
           <View style={styles.previewTag}>
             <Text style={styles.previewText}>{previewLabel}</Text>
@@ -33,7 +33,7 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
       </View>
       <View style={styles.body}>
         <View style={styles.avatarWrap}>
-          <AvatarFrame size={84} config={loadout.avatar_border?.previewConfig}>
+          <AvatarFrame size={84} config={loadout.avatar_border?.previewConfig} slug={loadout.avatar_border?.slug}>
             {initials ? (
               <Text numeric style={styles.initials}>
                 {initials}

@@ -1,6 +1,5 @@
 import type { Partner, PartnerOffer } from '@abouelela/shared';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BadgeCheck, Clock, Coffee, Cpu, Gem, Headphones, MapPin, Package, Smartphone, Trophy, Wifi, type LucideIcon } from 'lucide-react-native';
 import { memo } from 'react';
@@ -8,6 +7,7 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/ui/AppText';
+import { AssetImage } from '@/components/ui/AssetImage';
 import { daysLeft, discountBadge, isEndingSoon } from '@/domain/partners/offers';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -35,18 +35,20 @@ export const CATEGORY_COLORS: Record<PartnerOffer['category'], string> = {
   other: '#94A3B8',
 };
 
-/** Square offer art: remote image when set, otherwise a category emblem on a tinted gradient. */
+/** Square offer art: bundled `assets/images/offers/<id>` or remote image, otherwise a category emblem on a tinted gradient. */
 export function OfferArt({ offer, size }: { offer: PartnerOffer; size: number }) {
   const Icon = CATEGORY_ICONS[offer.category] ?? Cpu;
   const tint = CATEGORY_COLORS[offer.category];
   return (
     <View style={[styles.art, { width: size, height: size, borderColor: `${tint}66` }]}>
       <LinearGradient colors={[`${tint}55`, '#12101E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      {offer.imageUrl ? (
-        <Image source={{ uri: offer.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
-      ) : (
-        <Icon size={size * 0.44} color={tint} strokeWidth={1.8} />
-      )}
+      <AssetImage
+        slot="offer"
+        id={offer.id}
+        uri={offer.imageUrl}
+        fallback={<Icon size={size * 0.44} color={tint} strokeWidth={1.8} />}
+        style={StyleSheet.absoluteFill}
+      />
     </View>
   );
 }

@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { resolveAsset } from '@/assets';
 import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, fontWeight, glow, gradients, radius, spacing } from '@/theme';
 
@@ -14,18 +15,23 @@ import { ITEM_CATEGORY_VISUALS } from './itemVisuals';
 import { Text } from './AppText';
 
 interface ItemIconProps {
-  item: Pick<Item, 'category' | 'tier'> & { iconUrl?: string | null };
+  item: Pick<Item, 'category' | 'tier'> & { id?: string; iconUrl?: string | null };
   size?: number;
   /** Glowing frame (gold for tier-3 items, category colour otherwise). */
   glow?: boolean;
 }
 
-/** Circular item icon in a glowing SVG frame (item artwork is Moonton IP and not bundled). */
+/**
+ * Circular item icon in a glowing SVG frame. Shows the bundled `assets/images/items/<id>` file or a
+ * licensed remote `iconUrl`; until one exists, the category glyph on a dark tinted gradient.
+ */
 export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconProps) {
   const visual = ITEM_CATEGORY_VISUALS[item.category];
   const final = item.tier === 3;
-  const [failed, setFailed] = useState(false);
-  const showImage = Boolean(item.iconUrl) && !failed;
+  const resolved = resolveAsset('item', item.id, item.iconUrl);
+  const sourceKey = `${item.id ?? ''}:${item.iconUrl ?? ''}`;
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const showImage = resolved !== null && failedKey !== sourceKey;
   return (
     <GlowRing size={size} color={final ? glow.gold : visual.color} colorEnd={final ? glow.purple : undefined} glow={withGlow}>
       <LinearGradient
@@ -34,15 +40,15 @@ export function ItemIcon({ item, size = 48, glow: withGlow = true }: ItemIconPro
         end={{ x: 0.8, y: 1 }}
         style={styles.iconFill}
       >
-        <Ionicons name={visual.icon} size={size * 0.44} color={visual.color} />
+        {!showImage || resolved.origin === 'remote' ? <Ionicons name={visual.icon} size={size * 0.44} color={visual.color} /> : null}
         {showImage ? (
           <Image
-            source={{ uri: item.iconUrl! }}
+            source={resolved.source}
             style={StyleSheet.absoluteFill}
             contentFit="cover"
-            transition={160}
+            transition={resolved.origin === 'remote' ? 160 : 0}
             cachePolicy="memory-disk"
-            onError={() => setFailed(true)}
+            onError={() => setFailedKey(sourceKey)}
           />
         ) : null}
       </LinearGradient>

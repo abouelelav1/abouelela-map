@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { StatList } from '@/components/StatList';
-import { DataSourceBadge, EmptyState, ErrorState, FilterChips, RoleBadge, SkeletonList } from '@/components/ui';
+import { AssetImage, DataSourceBadge, EmptyState, ErrorState, FilterChips, RoleBadge, SkeletonList } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GlowRing } from '@/components/ui/GlowRing';
 import { GradientBackground } from '@/components/ui/GradientBackground';
@@ -67,7 +67,7 @@ function EmblemCard({ emblem }: { emblem: Emblem }) {
     <GradientCard contentStyle={styles.card}>
       <View style={styles.head}>
         <GlowRing size={58} color={color}>
-          <RoleIcon role={role} size={26} />
+          <AssetImage slot="emblem" id={emblem.id} fallback={<RoleIcon role={role} size={26} />} style={styles.slotImage} />
         </GlowRing>
         <View style={styles.flex}>
           <Text style={styles.name}>{l(emblem.name)}</Text>
@@ -107,6 +107,8 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: 2 },
+  // Fills the GlowRing interior (ring size minus its stroke).
+  slotImage: { width: 53, height: 53, borderRadius: 26.5 },
   name: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black, textAlign: 'left' },
   desc: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },

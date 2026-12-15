@@ -9,6 +9,7 @@
 3. لو `npm start` شغال: الصورة بتظهر في التطبيق لوحدها خلال ثانية. لو مش شغال: أول ما تشغله، أو شغّل `npm run assets` من `apps/mobile`.
 4. أي صورة لسه متنسختش بيظهر مكانها Fallback داكن أنيق، فالتطبيق شغال وكامل في الحالتين.
 5. بعد النسخ ارجع للملف ده: هتلاقي الصورة اتعلّم عليها ✅، ولو النسبة غلط هيظهر ⚠️.
+6. لو مسحت أو غيّرت اسم صورة والتطبيق شغال، ممكن تظهر رسالة خطأ حمرا لثانية واحدة وتختفي لوحدها بعد ما الـ manifest يتحدّث.
 
 ## حقوق الصور (مهم)
 
@@ -108,25 +109,25 @@
 | ⬜ ناقصة | `items/leather-jerkin.png` | السترة الجلدية · Leather Jerkin |  |
 | ⬜ ناقصة | `items/magic-resist-cloak.png` | عباءة مقاومة السحر · Magic Resist Cloak |  |
 | ⬜ ناقصة | `items/boots.png` | الحذاء · Boots |  |
-| ⬜ ناقصة | `items/blade-of-despair.png` | Blade of Despair — نصل اليأس · Blade of Despair |  |
-| ⬜ ناقصة | `items/berserkers-fury.png` | Berserker's Fury — غضب المحارب · Berserker's Fury |  |
-| ⬜ ناقصة | `items/windtalker.png` | Windtalker — محدّث الرياح · Windtalker |  |
-| ⬜ ناقصة | `items/sea-halberd.png` | Sea Halberd — رمح البحر · Sea Halberd |  |
-| ⬜ ناقصة | `items/endless-battle.png` | Endless Battle — المعركة اللانهائية · Endless Battle |  |
-| ⬜ ناقصة | `items/malefic-roar.png` | Malefic Roar — الزئير الخبيث · Malefic Roar |  |
-| ⬜ ناقصة | `items/holy-crystal.png` | Holy Crystal — البلورة المقدسة · Holy Crystal |  |
-| ⬜ ناقصة | `items/lightning-truncheon.png` | Lightning Truncheon — هراوة البرق · Lightning Truncheon |  |
-| ⬜ ناقصة | `items/genius-wand.png` | Genius Wand — عصا العبقري · Genius Wand |  |
-| ⬜ ناقصة | `items/enchanted-talisman.png` | Enchanted Talisman — التعويذة المسحورة · Enchanted Talisman |  |
-| ⬜ ناقصة | `items/dominance-ice.png` | Dominance Ice — جليد الهيمنة · Dominance Ice |  |
-| ⬜ ناقصة | `items/antique-cuirass.png` | Antique Cuirass — الدرع العتيق · Antique Cuirass |  |
-| ⬜ ناقصة | `items/athenas-shield.png` | Athena's Shield — درع أثينا · Athena's Shield |  |
-| ⬜ ناقصة | `items/immortality.png` | Immortality — الخلود · Immortality |  |
-| ⬜ ناقصة | `items/oracle.png` | Oracle — العرّافة · Oracle |  |
-| ⬜ ناقصة | `items/swift-boots.png` | Swift Boots — الحذاء السريع · Swift Boots |  |
-| ⬜ ناقصة | `items/tough-boots.png` | Tough Boots — الحذاء المتين · Tough Boots |  |
-| ⬜ ناقصة | `items/magic-shoes.png` | Magic Shoes — الحذاء السحري · Magic Shoes |  |
-| ⬜ ناقصة | `items/ice-retribution.png` | Ice Retribution — ريتريبيوشن الجليد · Ice Retribution |  |
+| ⬜ ناقصة | `items/blade-of-despair.png` | Blade of Despair — نصل اليأس |  |
+| ⬜ ناقصة | `items/berserkers-fury.png` | Berserker's Fury — غضب المحارب |  |
+| ⬜ ناقصة | `items/windtalker.png` | Windtalker — محدّث الرياح |  |
+| ⬜ ناقصة | `items/sea-halberd.png` | Sea Halberd — رمح البحر |  |
+| ⬜ ناقصة | `items/endless-battle.png` | Endless Battle — المعركة اللانهائية |  |
+| ⬜ ناقصة | `items/malefic-roar.png` | Malefic Roar — الزئير الخبيث |  |
+| ⬜ ناقصة | `items/holy-crystal.png` | Holy Crystal — البلورة المقدسة |  |
+| ⬜ ناقصة | `items/lightning-truncheon.png` | Lightning Truncheon — هراوة البرق |  |
+| ⬜ ناقصة | `items/genius-wand.png` | Genius Wand — عصا العبقري |  |
+| ⬜ ناقصة | `items/enchanted-talisman.png` | Enchanted Talisman — التعويذة المسحورة |  |
+| ⬜ ناقصة | `items/dominance-ice.png` | Dominance Ice — جليد الهيمنة |  |
+| ⬜ ناقصة | `items/antique-cuirass.png` | Antique Cuirass — الدرع العتيق |  |
+| ⬜ ناقصة | `items/athenas-shield.png` | Athena's Shield — درع أثينا |  |
+| ⬜ ناقصة | `items/immortality.png` | Immortality — الخلود |  |
+| ⬜ ناقصة | `items/oracle.png` | Oracle — العرّافة |  |
+| ⬜ ناقصة | `items/swift-boots.png` | Swift Boots — الحذاء السريع |  |
+| ⬜ ناقصة | `items/tough-boots.png` | Tough Boots — الحذاء المتين |  |
+| ⬜ ناقصة | `items/magic-shoes.png` | Magic Shoes — الحذاء السحري |  |
+| ⬜ ناقصة | `items/ice-retribution.png` | Ice Retribution — ريتريبيوشن الجليد |  |
 | ⬜ ناقصة | `items/conceal.png` | Conceal — بركة التخفي (رومر) · Conceal (Roaming) |  |
 
 ### أيقونات الإمبلم — Emblem icons
@@ -156,23 +157,23 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `spells/flicker.png` | Flicker — فليكر · Flicker |  |
-| ⬜ ناقصة | `spells/retribution.png` | Retribution — ريتريبيوشن · Retribution |  |
-| ⬜ ناقصة | `spells/execute.png` | Execute — إكسكيوت · Execute |  |
-| ⬜ ناقصة | `spells/purify.png` | Purify — بيوريفاي · Purify |  |
-| ⬜ ناقصة | `spells/sprint.png` | Sprint — سبرينت · Sprint |  |
-| ⬜ ناقصة | `spells/vengeance.png` | Vengeance — فينجنس · Vengeance |  |
-| ⬜ ناقصة | `spells/aegis.png` | Aegis — إيجيس · Aegis |  |
-| ⬜ ناقصة | `spells/petrify.png` | Petrify — بيتريفاي · Petrify |  |
-| ⬜ ناقصة | `spells/flameshot.png` | Flameshot — فليم شوت · Flameshot |  |
-| ⬜ ناقصة | `spells/inspire.png` | Inspire — إنسباير · Inspire |  |
+| ⬜ ناقصة | `spells/flicker.png` | Flicker — فليكر |  |
+| ⬜ ناقصة | `spells/retribution.png` | Retribution — ريتريبيوشن |  |
+| ⬜ ناقصة | `spells/execute.png` | Execute — إكسكيوت |  |
+| ⬜ ناقصة | `spells/purify.png` | Purify — بيوريفاي |  |
+| ⬜ ناقصة | `spells/sprint.png` | Sprint — سبرينت |  |
+| ⬜ ناقصة | `spells/vengeance.png` | Vengeance — فينجنس |  |
+| ⬜ ناقصة | `spells/aegis.png` | Aegis — إيجيس |  |
+| ⬜ ناقصة | `spells/petrify.png` | Petrify — بيتريفاي |  |
+| ⬜ ناقصة | `spells/flameshot.png` | Flameshot — فليم شوت |  |
+| ⬜ ناقصة | `spells/inspire.png` | Inspire — إنسباير |  |
 
 ### إطارات الأفاتار (Borders) — Avatar borders
 
 - **المسار:** `apps/mobile/assets/images/borders/{id}.png`
 - **المقاس:** 1024×1024 — **النسبة:** 1:1 — **خلفية شفافة (PNG)**
 - **بتظهر في:** متجر الستايل، كارت اللاعب في البروفايل
-- **ملاحظات:** PNG شفاف. الدايرة الفاضية في النص قطرها حوالي 74% من عرض الصورة (الأفاتار بيظهر منها).
+- **ملاحظات:** PNG شفاف. الدايرة الفاضية في النص قطرها حوالي 70% من عرض الصورة (الأفاتار بيظهر منها).
 - **لحد ما الصورة تتنسخ:** Fallback داكن أنيق بنفس شكل المكان
 
 | الحالة | المسار | الاسم | ملاحظات |
@@ -246,7 +247,7 @@
 
 - **المسار:** `apps/mobile/assets/images/partners/{id}-logo.png`
 - **المقاس:** 512×512 — **النسبة:** 1:1 — **خلفية شفافة (PNG)**
-- **بتظهر في:** قسم "عن المتجر" في صفحة العرض
+- **بتظهر في:** قسم "عن الشريك" في صفحة العرض
 - **ملاحظات:** لوجو الشريك بإذنه بس. الشركاء الحاليين تجريبيين (Sample) فاللوجوهات اختيارية.
 - **لحد ما الصورة تتنسخ:** Fallback داكن أنيق بنفس شكل المكان
 

@@ -92,7 +92,8 @@ export function DarkFallback({ icon: Icon = ImageIcon, iconScale = 0.34 }: { ico
 }
 
 const styles = StyleSheet.create({
-  root: { overflow: 'hidden' },
+  // Centres a custom fallback (icon, monogram) when no image is shown.
+  root: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   center: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, alignItems: 'center', justifyContent: 'center' },
   glow: { position: 'absolute', backgroundColor: 'rgba(124,58,237,0.14)' },
 });

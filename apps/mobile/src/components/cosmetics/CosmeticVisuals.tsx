@@ -1,4 +1,5 @@
 import type { CosmeticItem, CosmeticPreviewConfig, CosmeticRarity } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BarChart3, Crown, Shield, Sparkles, type LucideIcon } from 'lucide-react-native';
 import { useId } from 'react';
@@ -6,6 +7,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Polygon, Stop } from 'react-native-svg';
 
+import { localAsset } from '@/assets';
 import { Text } from '@/components/ui/AppText';
 import { RARITY_COLORS, cosmeticName } from '@/domain/cosmetics/catalog';
 import { useLocale } from '@/hooks/useLocale';
@@ -13,10 +15,22 @@ import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 const BADGE_ICONS: Record<string, LucideIcon> = { chart: BarChart3, shield: Shield, crown: Crown };
 
-/** Full-bleed profile theme: gradient stops + soft glow orbs. */
-export function ThemeBackdrop({ config, style }: { config?: CosmeticPreviewConfig | null; style?: StyleProp<ViewStyle> }) {
+/**
+ * Full-bleed profile theme. A bundled `assets/images/themes/<slug>` image is used when present
+ * (under a light obsidian scrim so text stays legible); otherwise gradient stops + soft glow orbs.
+ */
+export function ThemeBackdrop({ config, style, slug }: { config?: CosmeticPreviewConfig | null; style?: StyleProp<ViewStyle>; slug?: string | null }) {
   const stops = (config?.stops ?? ['#16102B', '#12101E', '#09090F']) as [string, string, ...string[]];
   const glow = config?.glow ?? colors.primary;
+  const image = localAsset('theme', slug);
+  if (image !== null) {
+    return (
+      <View style={[StyleSheet.absoluteFill, style]} pointerEvents="none">
+        <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+        <View style={[StyleSheet.absoluteFill, styles.themeScrim]} />
+      </View>
+    );
+  }
   return (
     <View style={[StyleSheet.absoluteFill, style]} pointerEvents="none">
       <LinearGradient colors={stops} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -26,8 +40,23 @@ export function ThemeBackdrop({ config, style }: { config?: CosmeticPreviewConfi
   );
 }
 
-/** Profile banner strip: gradient + star field / laurel ornament drawn in SVG. */
-export function BannerArt({ config, height }: { config?: CosmeticPreviewConfig | null; height: number }) {
+/**
+ * Profile banner strip. A bundled `assets/images/profile-banners/<slug>` image when present;
+ * otherwise gradient + star field / laurel ornament drawn in SVG.
+ */
+export function BannerArt({ config, height, slug }: { config?: CosmeticPreviewConfig | null; height: number; slug?: string | null }) {
+  const image = localAsset('profileBanner', slug);
+  if (image !== null) {
+    return (
+      <View style={[StyleSheet.absoluteFill, { height }]} pointerEvents="none">
+        <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+      </View>
+    );
+  }
+  return <DrawnBanner config={config} height={height} />;
+}
+
+function DrawnBanner({ config, height }: { config?: CosmeticPreviewConfig | null; height: number }) {
   const uid = useId().replace(/:/g, '');
   const stops = config?.stops ?? ['#1E1B4B', '#12101E'];
   const glow = config?.glow ?? '#C4B5FD';
@@ -71,8 +100,16 @@ export function TitlePlate({ item }: { item: CosmeticItem }) {
   );
 }
 
-/** Hexagonal badge with an icon (badge cosmetics). */
+/** Badge cosmetic: bundled `assets/images/badges/<slug>` PNG, or a hexagonal badge with an icon. */
 export function CosmeticBadge({ item, size = 34 }: { item: CosmeticItem; size?: number }) {
+  const image = localAsset('badge', item.slug);
+  if (image !== null) {
+    return <Image source={image} style={{ width: size, height: size }} contentFit="contain" accessible={false} />;
+  }
+  return <DrawnBadge item={item} size={size} />;
+}
+
+function DrawnBadge({ item, size }: { item: CosmeticItem; size: number }) {
   const uid = useId().replace(/:/g, '');
   const stops = item.previewConfig.stops ?? RARITY_COLORS[item.rarity].stops;
   const Icon = BADGE_ICONS[item.previewConfig.icon ?? ''] ?? Sparkles;
@@ -115,6 +152,7 @@ export function RarityTag({ rarity }: { rarity: CosmeticRarity }) {
 const styles = StyleSheet.create({
   orb: { position: 'absolute', width: 220, height: 220, borderRadius: 110 },
   orbSmall: { width: 160, height: 160, borderRadius: 80 },
+  themeScrim: { backgroundColor: 'rgba(9,9,15,0.45)' },
   title: {
     flexDirection: 'row',
     alignItems: 'center',

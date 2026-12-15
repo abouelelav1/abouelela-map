@@ -17,20 +17,20 @@ export function CosmeticThumb({ item }: { item: CosmeticItem }) {
   switch (item.type) {
     case 'avatar_border':
       return (
-        <AvatarFrame size={64} config={item.previewConfig}>
+        <AvatarFrame size={64} config={item.previewConfig} slug={item.slug}>
           <UserRound size={30} color={colors.textSecondary} />
         </AvatarFrame>
       );
     case 'profile_theme':
       return (
         <View style={styles.swatch}>
-          <ThemeBackdrop config={item.previewConfig} />
+          <ThemeBackdrop config={item.previewConfig} slug={item.slug} />
         </View>
       );
     case 'banner':
       return (
         <View style={[styles.swatch, styles.bannerSwatch]}>
-          <BannerArt config={item.previewConfig} height={52} />
+          <BannerArt config={item.previewConfig} slug={item.slug} height={52} />
         </View>
       );
     case 'title':

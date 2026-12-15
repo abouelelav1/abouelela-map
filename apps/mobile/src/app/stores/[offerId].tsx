@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/ui/AppText';
+import { AssetImage } from '@/components/ui/AssetImage';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
@@ -194,7 +195,14 @@ export default function OfferDetailScreen() {
           <GradientCard contentStyle={styles.section}>
             <Text style={styles.label}>{t('stores.detail.about')}</Text>
             <View style={styles.row}>
-              <Store size={18} color={colors.goldHighlight} />
+              <AssetImage
+                slot="partnerLogo"
+                id={partner.id}
+                uri={partner.logoUrl}
+                fallback={<Store size={18} color={colors.goldHighlight} />}
+                contentFit="contain"
+                style={styles.partnerLogo}
+              />
               <Text style={styles.partnerName}>{tx(partner.name)}</Text>
               {partner.isVerified ? <BadgeCheck size={16} color={colors.primaryHover} accessibilityLabel={t('stores.verified')} /> : null}
             </View>
@@ -308,5 +316,6 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.45 },
   section: { padding: spacing.lg, gap: spacing.sm },
   partnerName: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold },
+  partnerLogo: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   disclaimer: { color: colors.textMuted, fontSize: fontSize.xs, textAlign: 'center' },
 });

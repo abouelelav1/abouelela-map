@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { BackHeader } from '@/components/layout/BackHeader';
-import { DataSourceBadge, EmptyState, ErrorState, FilterChips, RoleBadge, SkeletonList } from '@/components/ui';
+import { AssetImage, DataSourceBadge, EmptyState, ErrorState, FilterChips, RoleBadge, SkeletonList } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GlowRing } from '@/components/ui/GlowRing';
 import { GradientBackground } from '@/components/ui/GradientBackground';
@@ -63,9 +63,16 @@ function SpellCard({ spell }: { spell: BattleSpell }) {
     <GradientCard contentStyle={styles.card}>
       <View style={styles.head}>
         <GlowRing size={54} color={glow.purple} colorEnd={glow.gold}>
-          <Text numeric style={styles.mono}>
-            {monogram}
-          </Text>
+          <AssetImage
+            slot="spell"
+            id={spell.id}
+            fallback={
+              <Text numeric style={styles.mono}>
+                {monogram}
+              </Text>
+            }
+            style={styles.slotImage}
+          />
         </GlowRing>
         <View style={styles.flex}>
           <Text style={styles.name}>{l(spell.name)}</Text>
@@ -110,6 +117,8 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.sm },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: 2 },
+  // Fills the GlowRing interior (ring size minus its stroke).
+  slotImage: { width: 49, height: 49, borderRadius: 24.5 },
   mono: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   name: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black, textAlign: 'left' },
   cd: { flexDirection: 'row', alignItems: 'center', gap: 4 },

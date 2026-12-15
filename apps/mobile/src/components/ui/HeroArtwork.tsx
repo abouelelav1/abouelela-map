@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
+import { resolveAsset } from '@/assets';
 import { useLocalized } from '@/hooks/useLocalized';
 import { stripDirectionMarks } from '@/lib/rtl';
 import { colors, roleColors } from '@/theme';
@@ -31,28 +32,33 @@ interface HeroArtworkProps {
 }
 
 /**
- * Multi-layer hero artwork. Uses the licensed `imageUrl` through expo-image when available
- * (cached, cross-faded), and otherwise renders a dramatic SVG composition: role-coloured
- * radial backdrop, rune rings, energy slashes, the role silhouette and a Rajdhani monogram.
- * The same component falls back automatically if the image fails to load.
+ * Multi-layer hero artwork. Image order: bundled `assets/images/heroes/<id>-banner` (banner shape
+ * only) → bundled `heroes/<id>` portrait → licensed remote `imageUrl`. Without any of them it
+ * renders a dramatic SVG composition: role-coloured radial backdrop, rune rings, energy slashes,
+ * the role silhouette and a Rajdhani monogram. A broken image falls back to the SVG as well.
  */
 export function HeroArtwork({ hero, width, height, shape = 'circle', monogram = true, style }: HeroArtworkProps) {
-  const [failed, setFailed] = useState(false);
-  const showImage = Boolean(hero.imageUrl) && !failed;
+  const banner = shape === 'banner';
+  const resolved = (banner ? resolveAsset('heroBanner', hero.id) : null) ?? resolveAsset('hero', hero.id, hero.imageUrl);
+  const sourceKey = `${hero.id}:${shape}:${hero.imageUrl ?? ''}`;
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const showImage = resolved !== null && failedKey !== sourceKey;
   const radius = shape === 'circle' ? Math.min(width, height) / 2 : 0;
 
   return (
     <View style={[{ width, height, borderRadius: radius, overflow: 'hidden', backgroundColor: colors.background }, style]}>
-      <FallbackArt hero={hero} width={width} height={height} shape={shape} monogram={monogram} />
+      {!showImage || resolved.origin === 'remote' ? (
+        <FallbackArt hero={hero} width={width} height={height} shape={shape} monogram={monogram} />
+      ) : null}
       {showImage ? (
         <Image
-          source={{ uri: hero.imageUrl! }}
+          source={resolved.source}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          contentPosition="top"
-          transition={220}
+          contentPosition={banner ? 'center' : 'top'}
+          transition={resolved.origin === 'remote' ? 220 : 0}
           cachePolicy="memory-disk"
-          onError={() => setFailed(true)}
+          onError={() => setFailedKey(sourceKey)}
           accessibilityIgnoresInvertColors
         />
       ) : null}
