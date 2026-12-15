@@ -1,8 +1,8 @@
 export const en = {
   app: {
-    name: 'ABOUELELA MAP',
+    name: 'MOBA PRO',
     console: 'Admin Console',
-    disclaimer: 'ABOUELELA MAP is an independent companion platform and is not affiliated with or endorsed by Moonton.',
+    disclaimer: 'MOBA PRO is an independent companion platform and is not affiliated with or endorsed by Moonton.',
   },
   login: {
     title: 'Sign in to the admin console',
@@ -247,7 +247,7 @@ export const en = {
     noVersions: 'Add a game version before creating heroes.',
     isPublished: 'Published',
     isPublishedHint: 'Visible to players with the next data snapshot.',
-    source: 'Data source: editorial (written by the ABOUELELA MAP team).',
+    source: 'Data source: editorial (written by the MOBA PRO team).',
     create: 'Create hero',
     creating: 'Creating…',
   },

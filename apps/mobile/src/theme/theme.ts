@@ -1,5 +1,5 @@
 /**
- * ABOUELELA MAP — Gaming Premium design tokens (dark mode default).
+ * MOBA PRO — Gaming Premium design tokens (dark mode default).
  * Every color used in the app must come from here; never hard-code hex values in screens.
  */
 import type { HeroRole } from '@abouelela/shared';

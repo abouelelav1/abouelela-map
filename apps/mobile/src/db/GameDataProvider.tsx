@@ -1,10 +1,15 @@
 import seed from '@abouelela/shared/seed/mlbb-seed.json';
 import { useQueryClient } from '@tanstack/react-query';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { Text } from '@/components/ui/AppText';
+import { brandImages } from '@/lib/brandImages';
+import { loadRemoteMediaMap } from '@/services/hybridMedia';
+import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
 import { bootstrapGameDatabase } from './bootstrap';
 import { openGameDatabase } from './expoDatabase';
@@ -12,7 +17,6 @@ import { gameKeys } from './queryKeys';
 import { createSupabaseSyncSource } from './remoteSource';
 import { syncGameData, type SyncResult } from './sync';
 import type { SqlDatabase } from './types';
-import { Text } from '@/components/ui/AppText';
 
 interface GameDataContextValue {
   db: SqlDatabase;
@@ -57,8 +61,9 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
         await bootstrapGameDatabase(db, seed);
         if (cancelled) return;
         setState({ status: 'ready', db });
-        // Background update check — failures (e.g. offline) never block the app.
+        // Background hybrid sync (delta dataset + CDN remote banners) — never blocks offline boot.
         void runSync(db);
+        void loadRemoteMediaMap();
       } catch (error) {
         if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : String(error) });
       }
@@ -89,11 +94,40 @@ export function useGameDb(): SqlDatabase {
 
 function BootLoading() {
   const { t } = useTranslation();
+  const pulse = useRef(new Animated.Value(0.88)).current;
+  const bar = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const pulseLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1.04, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0.92, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+      ]),
+    );
+    const barLoop = Animated.loop(
+      Animated.timing(bar, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
+    );
+    pulseLoop.start();
+    barLoop.start();
+    return () => {
+      pulseLoop.stop();
+      barLoop.stop();
+    };
+  }, [bar, pulse]);
+
+  const translateX = bar.interpolate({ inputRange: [0, 1], outputRange: [-110, 180] });
+
   return (
-    <View style={styles.center} accessibilityRole="progressbar" accessibilityLabel={t('common.loading')}>
-      <ActivityIndicator size="large" color={colors.primary} />
+    <LinearGradient colors={gradients.screen} style={styles.center} accessibilityRole="progressbar" accessibilityLabel={t('common.loading')}>
+      <Animated.View style={[styles.logoRing, { transform: [{ scale: pulse }] }]}>
+        <Image source={brandImages.logo} style={styles.logo} contentFit="cover" />
+      </Animated.View>
+      <Text style={styles.brandTitle}>MOBA PRO</Text>
       <Text style={styles.muted}>{t('data.preparing')}</Text>
-    </View>
+      <View style={styles.progressTrack}>
+        <Animated.View style={[styles.progressGlow, { transform: [{ translateX }] }]} />
+      </View>
+    </LinearGradient>
   );
 }
 
@@ -121,6 +155,42 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.xxl,
     gap: spacing.md,
+  },
+  logoRing: {
+    width: 108,
+    height: 108,
+    borderRadius: 54,
+    padding: 4,
+    borderWidth: 2,
+    borderColor: colors.goldHighlight,
+    backgroundColor: colors.surface,
+    shadowColor: colors.primary,
+    shadowOpacity: 0.65,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 10,
+  },
+  logo: { width: '100%', height: '100%', borderRadius: 50 },
+  brandTitle: {
+    color: colors.text,
+    fontSize: fontSize.xxl,
+    fontWeight: fontWeight.black,
+    letterSpacing: 3,
+    marginTop: spacing.xs,
+  },
+  progressTrack: {
+    width: 180,
+    height: 5,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceAlt,
+    overflow: 'hidden',
+    marginTop: spacing.sm,
+  },
+  progressGlow: {
+    width: 90,
+    height: '100%',
+    borderRadius: radius.pill,
+    backgroundColor: colors.goldHighlight,
   },
   title: { color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center' },
   muted: { color: colors.textSecondary, fontSize: fontSize.md, textAlign: 'center' },

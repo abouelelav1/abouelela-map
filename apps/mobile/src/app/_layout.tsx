@@ -86,6 +86,7 @@ export default function RootLayout() {
               <Stack.Screen name="auth/login" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="auth/register" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="account/edit" options={{ animation: 'slide_from_right' }} />
+              <Stack.Screen name="account/verify" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="search" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
               <Stack.Screen name="hero/[id]" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="stores" options={{ animation: 'slide_from_right' }} />

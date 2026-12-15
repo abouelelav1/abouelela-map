@@ -7,12 +7,12 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }
 
-/** ABOUELELA MAP emblem (app-icon.jpg, synced from the mobile app by scripts/sync-brand.mjs). */
+/** MOBA PRO emblem (app-icon.jpg, synced from the mobile app by scripts/sync-brand.mjs). */
 export function BrandMark({ size = 40, priority = false }: { size?: number; priority?: boolean }) {
   return (
     <Image
       src="/brand/app-icon.jpg"
-      alt="ABOUELELA MAP"
+      alt="MOBA PRO"
       width={size}
       height={size}
       priority={priority}

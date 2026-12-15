@@ -6,7 +6,7 @@ import type { TranslationShape } from './en';
  */
 const ar: TranslationShape = {
   common: {
-    appName: 'ABOUELELA MAP',
+    appName: 'MOBA PRO',
     tagline: 'رفيقك في MLBB — الأبطال، الكاونترات، الأيتمز والدرافت.',
     retry: 'حاول مرة أخرى',
     seeAll: 'عرض الكل',
@@ -16,7 +16,7 @@ const ar: TranslationShape = {
     loading: 'جارِ التحميل…',
     comingSoon: 'قريباً',
     available: 'متاح',
-    disclaimer: 'ABOUELELA MAP منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.',
+    disclaimer: 'MOBA PRO منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.',
     errorTitle: 'حدث خطأ ما',
     errorBody: 'تعذّر تحميل هذا المحتوى. تحقق من الاتصال وحاول مرة أخرى.',
     emptyTitle: 'لا يوجد شيء هنا بعد',
@@ -301,7 +301,7 @@ const ar: TranslationShape = {
     share: 'شيّر',
     copyCode: 'انسخ الكود',
     copied: 'الكود اتنسخ!',
-    shareLabels: { items: 'الأيتمز', emblem: 'الإمبلم', spell: 'السبل', cost: 'إجمالي الجولد', importHint: 'استورده في ABOUELELA MAP بالكود ده:' },
+    shareLabels: { items: 'الأيتمز', emblem: 'الإمبلم', spell: 'السبل', cost: 'إجمالي الجولد', importHint: 'استورده في MOBA PRO بالكود ده:' },
     creator: {
       titleNew: 'مصمم البيلد',
       titleEdit: 'تعديل البيلد',
@@ -432,7 +432,7 @@ const ar: TranslationShape = {
     hidePassword: 'اخفي الباسورد',
     checkEmailTitle: 'أكد إيميلك',
     checkEmailBody: 'بعتنا لينك تأكيد على {{email}}. افتحه وبعدين سجّل دخول.',
-    terms: 'بإنشاء حساب إنت موافق تستخدم ABOUELELA MAP بشكل عادل. إحنا عمرنا ما هنطلب باسورد حساب MLBB بتاعك.',
+    terms: 'بإنشاء حساب إنت موافق تستخدم MOBA PRO بشكل عادل. إحنا عمرنا ما هنطلب باسورد حساب MLBB بتاعك.',
     errors: {
       email_invalid: 'اكتب إيميل صحيح.',
       password_short: 'الباسورد لازم يكون 8 حروف على الأقل.',
@@ -544,7 +544,7 @@ const ar: TranslationShape = {
       about: 'عن الشريك',
       location: 'المكان',
       sampleNote: 'عرض تجريبي: الأكواد واللينكات مقفولة.',
-      disclaimer: 'العروض مقدمة من شركاء مستقلين. ABOUELELA MAP مش تابع لـ Moonton.',
+      disclaimer: 'العروض مقدمة من شركاء مستقلين. MOBA PRO مش تابع لـ Moonton.',
     },
   },
   cosmetics: {

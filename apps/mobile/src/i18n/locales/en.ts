@@ -4,7 +4,7 @@
  */
 const en = {
   common: {
-    appName: 'ABOUELELA MAP',
+    appName: 'MOBA PRO',
     tagline: 'Your MLBB companion — heroes, counters, items and drafts.',
     retry: 'Try again',
     seeAll: 'See all',
@@ -15,7 +15,7 @@ const en = {
     comingSoon: 'Coming soon',
     available: 'Available',
     disclaimer:
-      'ABOUELELA MAP is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.',
+      'MOBA PRO is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.',
     errorTitle: 'Something went wrong',
     errorBody: 'We could not load this content. Check your connection and try again.',
     emptyTitle: 'Nothing here yet',
@@ -300,7 +300,7 @@ const en = {
     share: 'Share',
     copyCode: 'Copy code',
     copied: 'Code copied!',
-    shareLabels: { items: 'Items', emblem: 'Emblem', spell: 'Spell', cost: 'Total gold', importHint: 'Import in ABOUELELA MAP with this code:' },
+    shareLabels: { items: 'Items', emblem: 'Emblem', spell: 'Spell', cost: 'Total gold', importHint: 'Import in MOBA PRO with this code:' },
     creator: {
       titleNew: 'Build creator',
       titleEdit: 'Edit build',
@@ -431,7 +431,7 @@ const en = {
     hidePassword: 'Hide password',
     checkEmailTitle: 'Confirm your e-mail',
     checkEmailBody: 'We sent a confirmation link to {{email}}. Open it, then log in.',
-    terms: 'By creating an account you agree to use ABOUELELA MAP fairly. We never ask for your MLBB password.',
+    terms: 'By creating an account you agree to use MOBA PRO fairly. We never ask for your MLBB password.',
     errors: {
       email_invalid: 'Enter a valid e-mail address.',
       password_short: 'Password must be at least 8 characters.',
@@ -543,7 +543,7 @@ const en = {
       about: 'About the partner',
       location: 'Location',
       sampleNote: 'Demo offer: codes and links are disabled.',
-      disclaimer: 'Offers are provided by independent partners. ABOUELELA MAP is not affiliated with Moonton.',
+      disclaimer: 'Offers are provided by independent partners. MOBA PRO is not affiliated with Moonton.',
     },
   },
   cosmetics: {

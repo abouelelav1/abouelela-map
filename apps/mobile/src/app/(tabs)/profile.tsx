@@ -1,44 +1,58 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { BadgeCheck, Gem, Hammer, LogOut, MapPin, Pencil, ShieldQuestion, Store, UserRound } from 'lucide-react-native';
-import { Pressable } from 'react-native';
-import { StyleSheet, View } from 'react-native';
+import {
+  BadgeCheck,
+  CalendarClock,
+  Gem,
+  Hammer,
+  LogOut,
+  MapPin,
+  Pencil,
+  ShieldCheck,
+  ShieldQuestion,
+  Store,
+  UserRound,
+} from 'lucide-react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
-import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
+import { XpBar } from '@/components/cosmetics/WalletPills';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Screen } from '@/components/layout/Screen';
 import { OfflineDataCard } from '@/components/OfflineDataCard';
+import { HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
+import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { StatTile } from '@/components/ui/StatTile';
+import { useHeroesByIds } from '@/db';
+import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
 import { levelFromXp } from '@/domain/cosmetics/catalog';
+import { useMyProfile, useSignOut } from '@/features/account/hooks';
+import { useMyBuilds } from '@/features/builds/hooks';
 import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
-import { GradientButton } from '@/components/ui/GradientButton';
-import { HeroAvatar, RoleBadge } from '@/components/ui';
-import { useHeroesByIds } from '@/db';
-import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
-import { useMyProfile, useSignOut } from '@/features/account/hooks';
-import { useMyBuilds } from '@/features/builds/hooks';
 import { confirmAction } from '@/lib/confirm';
 import { getAuthService } from '@/services/auth/authService';
+import { fetchPlayerVerification, type VerificationSummary } from '@/services/verification/verificationService';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
+  const { locale } = useLocale();
+  const isAr = locale === 'ar';
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const { userId } = useAuthSession();
   const { loadout, isPending } = useLoadout();
   const wallet = useWallet();
   const owned = useOwnedCosmetics();
   const xp = wallet.data?.xpBalance ?? null;
-  const coins = wallet.data?.coinsBalance ?? null;
   const signedIn = Boolean(userId);
   const profile = useMyProfile();
   const myBuilds = useMyBuilds();
@@ -46,14 +60,37 @@ export default function ProfileScreen() {
   const authAvailable = getAuthService().available;
   const displayName = profile.data?.displayName ?? t('profile.player');
   const initials = displayName.trim().slice(0, 2).toUpperCase();
+  const [verification, setVerification] = useState<VerificationSummary | null>(null);
+
+  useEffect(() => {
+    void fetchPlayerVerification(userId).then(setVerification);
+  }, [userId]);
 
   const onSignOut = async () => {
     const ok = await confirmAction(t('account.signOutConfirm'), { confirm: t('account.signOut'), cancel: t('common.cancel') });
     if (ok) signOut.mutate();
   };
 
+  const verifyStatus = verification?.effectiveStatus ?? 'unverified';
+  const verifyValue =
+    verifyStatus === 'approved'
+      ? isAr
+        ? `${verification?.daysRemaining ?? 90} يوم`
+        : `${verification?.daysRemaining ?? 90}d`
+      : verifyStatus === 'pending'
+        ? isAr
+          ? 'قيد المراجعة'
+          : 'Pending'
+        : verifyStatus === 'expired'
+          ? isAr
+            ? 'جدد الآن'
+            : 'Expired'
+          : isAr
+            ? 'غير موثق'
+            : 'Unverified';
+
   return (
-    <Screen title={t('profile.title')} headerAccessory={signedIn ? <CoinsPill coins={coins} /> : null}>
+    <Screen title={t('profile.title')}>
       {isPending ? (
         <SkeletonBlock height={170} rounded={radius.xl} />
       ) : (
@@ -72,7 +109,13 @@ export default function ProfileScreen() {
           </GradientCard>
           <View style={styles.grid}>
             <StatTile value={String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} icon="trophy" accent={colors.goldHighlight} style={styles.kpi} />
-            <StatTile value={(coins ?? 0).toLocaleString('en-US')} label={t('profile.kpiCoins')} icon="cash" accent={colors.gold} style={styles.kpi} />
+            <StatTile
+              value={verifyValue}
+              label={isAr ? 'توثيق الموسم (90 يوم)' : 'Season Verify (90d)'}
+              icon="shield-checkmark"
+              accent={verifyStatus === 'approved' ? colors.success : colors.gold}
+              style={styles.kpi}
+            />
             <StatTile value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} icon="flash" accent={colors.primaryHover} style={styles.kpi} />
             <StatTile value={String(owned.data?.length ?? 0)} label={t('profile.kpiOwned')} icon="sparkles" accent={colors.success} style={styles.kpi} />
           </View>
@@ -94,6 +137,33 @@ export default function ProfileScreen() {
           ) : null}
         </GradientCard>
       )}
+
+      {/* Seasonal 90-Day Player Verification Card */}
+      <Pressable onPress={() => router.push('/account/verify')} accessibilityRole="link" style={({ pressed }) => pressed && styles.pressed}>
+        <GradientCard variant="highlight" contentStyle={styles.rowCard}>
+          <View style={styles.rowIcon}>
+            {verifyStatus === 'expired' ? (
+              <CalendarClock size={18} color={colors.danger} />
+            ) : (
+              <ShieldCheck size={18} color={verifyStatus === 'approved' ? colors.success : colors.goldHighlight} />
+            )}
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.label}>
+              {isAr ? 'توثيق حساب MLBB الموسمي (كل 90 يوم)' : 'Seasonal MLBB Verification (90 Days)'}
+            </Text>
+            <Text style={styles.muted}>
+              {verifyStatus === 'approved'
+                ? isAr
+                  ? `موثّق — متبقي ${verification?.daysRemaining ?? 0} يوم على التجديد`
+                  : `Verified — ${verification?.daysRemaining ?? 0} days until renewal`
+                : isAr
+                  ? 'أكد الـ ID والسيرفر وإجمالي الأجيام بسكرين شوت البروفايل'
+                  : 'Verify Player ID, Server & Total Matches with a profile screenshot'}
+            </Text>
+          </View>
+        </GradientCard>
+      </Pressable>
 
       <Pressable onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })} accessibilityRole="link" style={({ pressed }) => pressed && styles.pressed}>
         <GradientCard contentStyle={styles.rowCard}>

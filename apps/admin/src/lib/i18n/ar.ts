@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const ar: Dictionary = {
   app: {
-    name: 'ABOUELELA MAP',
+    name: 'MOBA PRO',
     console: 'لوحة الإدارة',
-    disclaimer: 'ABOUELELA MAP منصة مستقلة ومش تابعة لـ Moonton ولا معتمدة منها.',
+    disclaimer: 'MOBA PRO منصة مستقلة ومش تابعة لـ Moonton ولا معتمدة منها.',
   },
   login: {
     title: 'تسجيل الدخول للوحة الإدارة',
@@ -249,7 +249,7 @@ export const ar: Dictionary = {
     noVersions: 'ضيف نسخة لعبة الأول قبل ما تعمل أبطال.',
     isPublished: 'منشور',
     isPublishedHint: 'هيظهر للاعبين مع نسخة الداتا الجاية.',
-    source: 'مصدر الداتا: editorial (مكتوبة من فريق ABOUELELA MAP).',
+    source: 'مصدر الداتا: editorial (مكتوبة من فريق MOBA PRO).',
     create: 'اعمل البطل',
     creating: 'بيتعمل…',
   },

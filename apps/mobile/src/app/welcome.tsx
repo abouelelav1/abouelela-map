@@ -42,9 +42,9 @@ export default function WelcomeScreen() {
             <LanguageSwitcher />
           </View>
           <Animated.View entering={FadeInDown.duration(400)} style={styles.brand}>
-            <Image source={brandImages.logo} style={styles.logo} contentFit="cover" accessibilityLabel="ABOUELELA MAP" />
+            <Image source={brandImages.logo} style={styles.logo} contentFit="cover" accessibilityLabel="MOBA PRO" />
             <Text numeric style={styles.appName}>
-              ABOUELELA MAP
+              MOBA PRO
             </Text>
             <Text style={styles.title} accessibilityRole="header">
               {t('account.welcomeTitle')}

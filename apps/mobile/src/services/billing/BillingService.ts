@@ -1,29 +1,44 @@
 /**
- * Payment abstraction. Screens only talk to this interface; the concrete adapter is chosen at
- * launch (RevenueCat or Google Play Billing). Receipts are NEVER trusted on the device: the
- * adapter hands the receipt id to a Supabase Edge Function, which verifies it with the store
- * and then calls `credit_wallet(..., external_ref)` / `grant_cosmetic(...)` with the service
- * role. `external_ref` is unique, so a replayed receipt can never be credited twice.
+ * MOBA PRO — Compliant Real-Money Payment Abstraction.
+ *
+ * Policy:
+ * - Zero virtual Coins currency. All purchases are direct real-money orders (EGP / local currency).
+ * - Inside the Android app: Google Play Billing handles digital items (cosmetics, Pro Pass).
+ * - On the Web portal: Egyptian local channels (InstaPay, Vodafone Cash, Fawry) handle web top-ups
+ *   and partner offers cleanly outside the Play Store in-app digital billing flow.
+ * - Receipts are NEVER trusted on the device: every receipt / transaction reference is verified
+ *   server-side in Supabase (`payment_orders`).
  */
 
-export type BillingProvider = 'unavailable' | 'revenuecat' | 'google_play';
+export type BillingProvider = 'unavailable' | 'google_play' | 'web_checkout';
+
+export type PaymentChannel =
+  | 'google_play_billing'
+  | 'web_instapay'
+  | 'web_vodafone_cash'
+  | 'web_fawry';
+
+export type DirectProductKind =
+  | 'cosmetic'
+  | 'pro_pass'
+  | 'tournament_entry'
+  | 'partner_topup';
 
 export interface BillingProduct {
-  /** Store product id, e.g. `coins_1200` or `cosmetic_mythic_gold`. */
+  /** Store SKU, e.g. `cosmetic_mythic_gold` or `moba_pro_season_pass`. */
   id: string;
-  kind: 'coins_pack' | 'cosmetic';
-  /** Localized price string from the store (e.g. "EGP 79.00"). */
+  kind: DirectProductKind;
+  /** Localized real-money price string (e.g. "EGP 79.00"). */
   priceLabel: string;
   priceEgp: number;
-  /** Coins granted by a coins pack. */
-  coins?: number;
-  /** Cosmetic slug unlocked by a cosmetic product. */
+  /** Cosmetic slug unlocked when `kind === 'cosmetic'`. */
   cosmeticSlug?: string;
 }
 
 export type PurchaseResult =
-  | { status: 'success'; productId: string; receiptId: string }
-  | { status: 'pending'; productId: string }
+  | { status: 'success'; productId: string; receiptId: string; channel: PaymentChannel }
+  | { status: 'pending'; productId: string; channel: PaymentChannel }
+  | { status: 'redirected_web'; productId: string; url: string }
   | { status: 'cancelled' }
   | { status: 'unavailable'; reason: 'not_configured' | 'not_supported_on_platform' }
   | { status: 'error'; message: string };
@@ -36,5 +51,5 @@ export interface BillingService {
   restorePurchases(): Promise<PurchaseResult[]>;
 }
 
-/** Store product id for a cosmetic sold for real money. */
+/** Store product id for a cosmetic sold directly for real money via Google Play Billing. */
 export const cosmeticProductId = (slug: string) => `cosmetic_${slug.replace(/-/g, '_')}`;

@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "ABOUELELA MAP",
-    "slug": "abouelela-map",
-    "scheme": "abouelelamap",
+    "name": "MOBA PRO",
+    "slug": "moba-pro",
+    "scheme": "mobapro",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#09090F",
     "icon": "./assets/images/app-icon.jpg",
     "android": {
-      "package": "com.abouelela.map",
+      "package": "com.mobapro.app",
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app-icon.jpg",
@@ -49,7 +49,8 @@
       "typedRoutes": true
     },
     "extra": {
-      "supportsRTL": true
+      "supportsRTL": true,
+      "webCheckoutBaseUrl": "https://mobapro.app/checkout"
     }
   }
 }
