@@ -20,7 +20,7 @@ interface HeroAvatarProps {
 
 /**
  * Circular hero portrait: glowing SVG ring around layered `HeroArtwork` (licensed image or SVG art).
- * (Official hero artwork is Moonton IP and is not bundled with this independent app.)
+ * (Hero portraits come from the bundled game icon pack — Moonton IP, credited in the in-app disclaimer.)
  */
 export function HeroAvatar({ hero, size = 56, glow = true, ringColor, showRoleBadge = false }: HeroAvatarProps) {
   const primary = hero.roles[0] ?? 'fighter';

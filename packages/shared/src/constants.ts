@@ -8,9 +8,9 @@ export const APP_NAME = 'ABOUELELA MAP' as const;
 
 /** Legal notice shown wherever game data is presented. */
 export const DISCLAIMER_EN =
-  'ABOUELELA MAP is an independent fan-made companion and is not affiliated with or endorsed by Moonton.' as const;
+  'ABOUELELA MAP is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.' as const;
 export const DISCLAIMER_AR =
-  'ABOUELELA MAP منصة مستقلة من صنع المجتمع وغير تابعة أو معتمدة من Moonton.' as const;
+  'ABOUELELA MAP منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.' as const;
 
 export const LOCALES = ['ar', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];

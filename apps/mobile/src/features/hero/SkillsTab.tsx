@@ -1,8 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { Hero, HeroSkill, SkillSlot } from '@abouelela/shared';
+import type { Hero, HeroSkill } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { skillAsset } from '@/assets';
 import { EmptyState, ErrorState, SkeletonList } from '@/components/ui';
 import { useHeroSkills } from '@/db';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -61,9 +63,13 @@ function SkillCard({ skill }: { skill: HeroSkill }) {
   const { t } = useTranslation();
   const l = useLocalized();
   const color = SLOT_COLORS[skill.slot];
+  const icon = skillAsset(skill.heroId, skill.slot);
   return (
     <View style={[styles.skill, { borderColor: `${color}55` }]}>
       <View style={styles.skillHead}>
+        {icon ? (
+          <Image source={icon} style={[styles.skillIcon, { borderColor: color }]} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
+        ) : null}
         <View style={[styles.slotBadge, { backgroundColor: `${color}22` }]}>
           <Text style={[styles.slotBadgeText, { color }]}>{t(`heroDetail.slot.${skill.slot}`)}</Text>
         </View>
@@ -102,6 +108,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   skillHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  skillIcon: { width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, backgroundColor: colors.background },
   slotBadge: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
   slotBadgeText: { fontSize: fontSize.xs, fontWeight: fontWeight.black },
   skillName: { flex: 1, color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },

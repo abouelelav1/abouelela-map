@@ -16,7 +16,7 @@ const ar: TranslationShape = {
     loading: 'جارِ التحميل…',
     comingSoon: 'قريباً',
     available: 'متاح',
-    disclaimer: 'ABOUELELA MAP منصة مستقلة من صنع المجتمع وغير تابعة أو معتمدة من Moonton.',
+    disclaimer: 'ABOUELELA MAP منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.',
     errorTitle: 'حدث خطأ ما',
     errorBody: 'تعذّر تحميل هذا المحتوى. تحقق من الاتصال وحاول مرة أخرى.',
     emptyTitle: 'لا يوجد شيء هنا بعد',

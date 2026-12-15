@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
-    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test": "node --import tsx --import ./scripts/test-setup.mjs --test \"src/**/*.test.ts\"",
     "assets": "node scripts/asset-manifest.cjs",
     "assets:check": "node scripts/asset-manifest.cjs --check",
     "assets:watch": "node scripts/asset-manifest.cjs --watch"

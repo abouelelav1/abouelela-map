@@ -8,26 +8,27 @@
 2. أي امتداد من `.jpg` / `.jpeg` / `.png` / `.webp` شغال — الاسم بس اللي لازم يطابق. الامتداد المكتوب في الجدول هو المُفضّل.
 3. لو `npm start` شغال: الصورة بتظهر في التطبيق لوحدها خلال ثانية. لو مش شغال: أول ما تشغله، أو شغّل `npm run assets` من `apps/mobile`.
 4. أي صورة لسه متنسختش بيظهر مكانها Fallback داكن أنيق، فالتطبيق شغال وكامل في الحالتين.
-5. بعد النسخ ارجع للملف ده: هتلاقي الصورة اتعلّم عليها ✅، ولو النسبة غلط هيظهر ⚠️.
+5. بعد النسخ ارجع للملف ده: هتلاقي الصورة اتعلّم عليها ✅، ولو النسبة غلط هيظهر ⚠️. الصور اللي جاية من حزمة اللعبة متعلّم عليها 🎮.
 6. لو مسحت أو غيّرت اسم صورة والتطبيق شغال، ممكن تظهر رسالة خطأ حمرا لثانية واحدة وتختفي لوحدها بعد ما الـ manifest يتحدّث.
 
 ## حقوق الصور (مهم)
 
-- **ممنوع** صور Moonton الرسمية (Splash art، أيقونات المعدات والسبلز والإمبلمات من اللعبة) إلا بعد تصريح مكتوب. استخدم رسومات أصلية أو مرخّصة بس.
+- **حزمة أيقونات اللعبة 🎮:** صور الأبطال (Portrait) والمعدات والإمبلمات والسبلز والمهارات والتالنتس مضغوطة WebP في `apps/mobile/assets/game/` من `raw-mlbb-assets/` (سكريبت `scripts/process-game-assets.ts`) بقرار من صاحب المشروع. دي صور Moonton، والتطبيق بيوضّح إنه منصة مستقلة غير رسمية وإن الصور ملك Moonton.
+- أي صورة منك في المسارات تحت بتاخد الأولوية على حزمة اللعبة. صور الـ Splash والسكنات الكبيرة **مش** جوه الـ APK.
 - لوجوهات المتاجر الشريكة بإذن الشريك بس. الشركاء والعروض الحالية **تجريبية (Sample)** فصورهم اختيارية.
 - الألقاب (Titles) نص بس — مالهاش صور.
 
 ## الملخص
 
-- **صور أساسية ناقصة:** 71
+- **صور أساسية ناقصة:** 16
 
 | القسم | الفولدر | النسبة | المقاس | الصيغة | الموجود |
 | --- | --- | --- | --- | --- | --- |
-| صور الأبطال (بورتريه) | `heroes/` | 1:1 | 1024×1024 | .jpg | 0/12 |
+| صور الأبطال (بورتريه) | `heroes/` | 1:1 | 1024×1024 | .jpg | 0/12 + 🎮 12 |
 | بانر صفحة البطل (اختياري) | `heroes/` | 16:9 | 1920×1080 | .jpg | 0/12 (اختياري) |
-| أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 0/28 |
-| أيقونات الإمبلم | `emblems/` | 1:1 | 512×512 | .png (شفاف) | 0/6 |
-| أيقونات سبلز المعركة | `spells/` | 1:1 | 512×512 | .png (شفاف) | 0/10 |
+| أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 0/28 + 🎮 27 |
+| أيقونات الإمبلم | `emblems/` | 1:1 | 512×512 | .png (شفاف) | 0/6 + 🎮 6 |
+| أيقونات سبلز المعركة | `spells/` | 1:1 | 512×512 | .png (شفاف) | 0/10 + 🎮 10 |
 | إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 0/5 |
 | ثيمات البروفايل | `themes/` | 16:9 | 1920×1080 | .jpg | 0/5 |
 | بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 0/2 |
@@ -55,18 +56,18 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `heroes/tigreal.jpg` | تيجريال · Tigreal |  |
-| ⬜ ناقصة | `heroes/franco.jpg` | فرانكو · Franco |  |
-| ⬜ ناقصة | `heroes/chou.jpg` | تشو · Chou |  |
-| ⬜ ناقصة | `heroes/balmond.jpg` | بالموند · Balmond |  |
-| ⬜ ناقصة | `heroes/saber.jpg` | سيبر · Saber |  |
-| ⬜ ناقصة | `heroes/ling.jpg` | لينج · Ling |  |
-| ⬜ ناقصة | `heroes/eudora.jpg` | يودورا · Eudora |  |
-| ⬜ ناقصة | `heroes/kagura.jpg` | كاجورا · Kagura |  |
-| ⬜ ناقصة | `heroes/layla.jpg` | ليلى · Layla |  |
-| ⬜ ناقصة | `heroes/miya.jpg` | ميا · Miya |  |
-| ⬜ ناقصة | `heroes/rafaela.jpg` | رافاييلا · Rafaela |  |
-| ⬜ ناقصة | `heroes/estes.jpg` | إستس · Estes |  |
+| 🎮 من حزمة اللعبة | `heroes/tigreal.jpg` | تيجريال · Tigreal | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/franco.jpg` | فرانكو · Franco | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/chou.jpg` | تشو · Chou | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/balmond.jpg` | بالموند · Balmond | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/saber.jpg` | سيبر · Saber | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/ling.jpg` | لينج · Ling | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/eudora.jpg` | يودورا · Eudora | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/kagura.jpg` | كاجورا · Kagura | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/layla.jpg` | ليلى · Layla | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/miya.jpg` | ميا · Miya | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/rafaela.jpg` | رافاييلا · Rafaela | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/estes.jpg` | إستس · Estes | تقدر تستبدلها بصورة منك في نفس المسار |
 
 ### بانر صفحة البطل (اختياري) — Hero page banners (optional)
 
@@ -101,34 +102,34 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `items/dagger.png` | الخنجر · Dagger |  |
-| ⬜ ناقصة | `items/legion-sword.png` | سيف الفيلق · Legion Sword |  |
-| ⬜ ناقصة | `items/book-of-sages.png` | كتاب الحكماء · Book of Sages |  |
-| ⬜ ناقصة | `items/power-crystal.png` | بلورة القوة · Power Crystal |  |
-| ⬜ ناقصة | `items/vitality-crystal.png` | بلورة الحيوية · Vitality Crystal |  |
-| ⬜ ناقصة | `items/leather-jerkin.png` | السترة الجلدية · Leather Jerkin |  |
-| ⬜ ناقصة | `items/magic-resist-cloak.png` | عباءة مقاومة السحر · Magic Resist Cloak |  |
-| ⬜ ناقصة | `items/boots.png` | الحذاء · Boots |  |
-| ⬜ ناقصة | `items/blade-of-despair.png` | Blade of Despair — نصل اليأس |  |
-| ⬜ ناقصة | `items/berserkers-fury.png` | Berserker's Fury — غضب المحارب |  |
-| ⬜ ناقصة | `items/windtalker.png` | Windtalker — محدّث الرياح |  |
-| ⬜ ناقصة | `items/sea-halberd.png` | Sea Halberd — رمح البحر |  |
-| ⬜ ناقصة | `items/endless-battle.png` | Endless Battle — المعركة اللانهائية |  |
-| ⬜ ناقصة | `items/malefic-roar.png` | Malefic Roar — الزئير الخبيث |  |
-| ⬜ ناقصة | `items/holy-crystal.png` | Holy Crystal — البلورة المقدسة |  |
-| ⬜ ناقصة | `items/lightning-truncheon.png` | Lightning Truncheon — هراوة البرق |  |
-| ⬜ ناقصة | `items/genius-wand.png` | Genius Wand — عصا العبقري |  |
-| ⬜ ناقصة | `items/enchanted-talisman.png` | Enchanted Talisman — التعويذة المسحورة |  |
-| ⬜ ناقصة | `items/dominance-ice.png` | Dominance Ice — جليد الهيمنة |  |
-| ⬜ ناقصة | `items/antique-cuirass.png` | Antique Cuirass — الدرع العتيق |  |
-| ⬜ ناقصة | `items/athenas-shield.png` | Athena's Shield — درع أثينا |  |
-| ⬜ ناقصة | `items/immortality.png` | Immortality — الخلود |  |
-| ⬜ ناقصة | `items/oracle.png` | Oracle — العرّافة |  |
-| ⬜ ناقصة | `items/swift-boots.png` | Swift Boots — الحذاء السريع |  |
-| ⬜ ناقصة | `items/tough-boots.png` | Tough Boots — الحذاء المتين |  |
+| 🎮 من حزمة اللعبة | `items/dagger.png` | الخنجر · Dagger | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/legion-sword.png` | سيف الفيلق · Legion Sword | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/book-of-sages.png` | كتاب الحكماء · Book of Sages | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/power-crystal.png` | بلورة القوة · Power Crystal | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/vitality-crystal.png` | بلورة الحيوية · Vitality Crystal | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/leather-jerkin.png` | السترة الجلدية · Leather Jerkin | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/magic-resist-cloak.png` | عباءة مقاومة السحر · Magic Resist Cloak | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/boots.png` | الحذاء · Boots | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/blade-of-despair.png` | Blade of Despair — نصل اليأس | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/berserkers-fury.png` | Berserker's Fury — غضب المحارب | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/windtalker.png` | Windtalker — محدّث الرياح | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/sea-halberd.png` | Sea Halberd — رمح البحر | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/endless-battle.png` | Endless Battle — المعركة اللانهائية | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/malefic-roar.png` | Malefic Roar — الزئير الخبيث | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/holy-crystal.png` | Holy Crystal — البلورة المقدسة | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/lightning-truncheon.png` | Lightning Truncheon — هراوة البرق | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/genius-wand.png` | Genius Wand — عصا العبقري | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/enchanted-talisman.png` | Enchanted Talisman — التعويذة المسحورة | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/dominance-ice.png` | Dominance Ice — جليد الهيمنة | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/antique-cuirass.png` | Antique Cuirass — الدرع العتيق | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/athenas-shield.png` | Athena's Shield — درع أثينا | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/immortality.png` | Immortality — الخلود | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/oracle.png` | Oracle — العرّافة | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/swift-boots.png` | Swift Boots — الحذاء السريع | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/tough-boots.png` | Tough Boots — الحذاء المتين | تقدر تستبدلها بصورة منك في نفس المسار |
 | ⬜ ناقصة | `items/magic-shoes.png` | Magic Shoes — الحذاء السحري |  |
-| ⬜ ناقصة | `items/ice-retribution.png` | Ice Retribution — ريتريبيوشن الجليد |  |
-| ⬜ ناقصة | `items/conceal.png` | Conceal — بركة التخفي (رومر) · Conceal (Roaming) |  |
+| 🎮 من حزمة اللعبة | `items/ice-retribution.png` | Ice Retribution — ريتريبيوشن الجليد | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/conceal.png` | Conceal — بركة التخفي (رومر) · Conceal (Roaming) | تقدر تستبدلها بصورة منك في نفس المسار |
 
 ### أيقونات الإمبلم — Emblem icons
 
@@ -140,12 +141,12 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `emblems/tank-emblem.png` | إمبلم التانك · Tank Emblem |  |
-| ⬜ ناقصة | `emblems/fighter-emblem.png` | إمبلم الفايتر · Fighter Emblem |  |
-| ⬜ ناقصة | `emblems/assassin-emblem.png` | إمبلم الأساسن · Assassin Emblem |  |
-| ⬜ ناقصة | `emblems/mage-emblem.png` | إمبلم الميدج · Mage Emblem |  |
-| ⬜ ناقصة | `emblems/marksman-emblem.png` | إمبلم الماركسمان · Marksman Emblem |  |
-| ⬜ ناقصة | `emblems/support-emblem.png` | إمبلم السابورت · Support Emblem |  |
+| 🎮 من حزمة اللعبة | `emblems/tank-emblem.png` | إمبلم التانك · Tank Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `emblems/fighter-emblem.png` | إمبلم الفايتر · Fighter Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `emblems/assassin-emblem.png` | إمبلم الأساسن · Assassin Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `emblems/mage-emblem.png` | إمبلم الميدج · Mage Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `emblems/marksman-emblem.png` | إمبلم الماركسمان · Marksman Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `emblems/support-emblem.png` | إمبلم السابورت · Support Emblem | تقدر تستبدلها بصورة منك في نفس المسار |
 
 ### أيقونات سبلز المعركة — Battle spell icons
 
@@ -157,16 +158,16 @@
 
 | الحالة | المسار | الاسم | ملاحظات |
 | --- | --- | --- | --- |
-| ⬜ ناقصة | `spells/flicker.png` | Flicker — فليكر |  |
-| ⬜ ناقصة | `spells/retribution.png` | Retribution — ريتريبيوشن |  |
-| ⬜ ناقصة | `spells/execute.png` | Execute — إكسكيوت |  |
-| ⬜ ناقصة | `spells/purify.png` | Purify — بيوريفاي |  |
-| ⬜ ناقصة | `spells/sprint.png` | Sprint — سبرينت |  |
-| ⬜ ناقصة | `spells/vengeance.png` | Vengeance — فينجنس |  |
-| ⬜ ناقصة | `spells/aegis.png` | Aegis — إيجيس |  |
-| ⬜ ناقصة | `spells/petrify.png` | Petrify — بيتريفاي |  |
-| ⬜ ناقصة | `spells/flameshot.png` | Flameshot — فليم شوت |  |
-| ⬜ ناقصة | `spells/inspire.png` | Inspire — إنسباير |  |
+| 🎮 من حزمة اللعبة | `spells/flicker.png` | Flicker — فليكر | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/retribution.png` | Retribution — ريتريبيوشن | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/execute.png` | Execute — إكسكيوت | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/purify.png` | Purify — بيوريفاي | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/sprint.png` | Sprint — سبرينت | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/vengeance.png` | Vengeance — فينجنس | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/aegis.png` | Aegis — إيجيس | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/petrify.png` | Petrify — بيتريفاي | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/flameshot.png` | Flameshot — فليم شوت | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `spells/inspire.png` | Inspire — إنسباير | تقدر تستبدلها بصورة منك في نفس المسار |
 
 ### إطارات الأفاتار (Borders) — Avatar borders
 

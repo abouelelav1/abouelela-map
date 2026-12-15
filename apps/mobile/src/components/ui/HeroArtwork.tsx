@@ -33,13 +33,17 @@ interface HeroArtworkProps {
 
 /**
  * Multi-layer hero artwork. Image order: bundled `assets/images/heroes/<id>-banner` (banner shape
- * only) → bundled `heroes/<id>` portrait → licensed remote `imageUrl`. Without any of them it
+ * only) → `heroes/<id>` portrait (owner drop-in, then the game icon pack — circles only) → remote
+ * `imageUrl`. Without any of them it
  * renders a dramatic SVG composition: role-coloured radial backdrop, rune rings, energy slashes,
  * the role silhouette and a Rajdhani monogram. A broken image falls back to the SVG as well.
  */
 export function HeroArtwork({ hero, width, height, shape = 'circle', monogram = true, style }: HeroArtworkProps) {
   const banner = shape === 'banner';
-  const resolved = (banner ? resolveAsset('heroBanner', hero.id) : null) ?? resolveAsset('hero', hero.id, hero.imageUrl);
+  const portrait = resolveAsset('hero', hero.id, hero.imageUrl);
+  // The game-pack portrait is a small (192 px) round icon: stretched across a banner it turns blurry,
+  // so banners use only full-size art (a banner drop-in, an owner portrait or a remote image).
+  const resolved = banner ? (resolveAsset('heroBanner', hero.id) ?? (portrait?.origin === 'game' ? null : portrait)) : portrait;
   const sourceKey = `${hero.id}:${shape}:${hero.imageUrl ?? ''}`;
   const [failedKey, setFailedKey] = useState<string | null>(null);
   const showImage = resolved !== null && failedKey !== sourceKey;

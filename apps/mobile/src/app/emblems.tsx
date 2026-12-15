@@ -1,10 +1,12 @@
 import { HERO_ROLES, type Emblem, type HeroRole } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { gameAsset } from '@/assets';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { StatList } from '@/components/StatList';
 import { AssetImage, DataSourceBadge, EmptyState, ErrorState, FilterChips, RoleBadge, SkeletonList } from '@/components/ui';
@@ -90,7 +92,12 @@ function EmblemCard({ emblem }: { emblem: Emblem }) {
           </Text>
           {talents.map((talent) => (
             <View key={talent.id} style={styles.talent}>
-              <Text style={styles.talentName}>{l(talent.name)}</Text>
+              <View style={styles.talentHead}>
+                {gameAsset('talents', talent.id) ? (
+                  <Image source={gameAsset('talents', talent.id)!} style={styles.talentIcon} contentFit="contain" accessibilityIgnoresInvertColors />
+                ) : null}
+                <Text style={styles.talentName}>{l(talent.name)}</Text>
+              </View>
               <Text style={styles.desc}>{l(talent.description)}</Text>
             </View>
           ))}
@@ -117,5 +124,7 @@ const styles = StyleSheet.create({
   tier: { gap: spacing.xs, borderStartWidth: 2, borderStartColor: colors.glowBorder, paddingStart: spacing.md },
   tierLabel: { color: colors.primaryHover, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
   talent: { backgroundColor: colors.chip, borderRadius: radius.md, padding: spacing.sm, gap: 2 },
+  talentHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  talentIcon: { width: 28, height: 28 },
   talentName: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
 });

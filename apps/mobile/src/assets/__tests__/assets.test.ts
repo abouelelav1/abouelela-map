@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
@@ -52,6 +52,49 @@ describe('asset slots', () => {
     assert.equal(resolveAssetIn(manifest, 'hero', 'layla', 'file:///etc/passwd'), null);
     assert.equal(resolveAssetIn(manifest, 'hero', 'layla', null), null);
     assert.equal(resolveAssetIn(manifest, 'hero', null), null);
+  });
+
+  it('falls back to the game icon pack before a remote URL, only for game slots', () => {
+    const drop = { 'heroes/saber': 1 };
+    const game = { 'heroes/saber': 2, 'heroes/layla': 3, 'items/boots': 4, 'borders/mythic-gold': 5 };
+    assert.deepEqual(resolveAssetIn(drop, 'hero', 'saber', null, game), { source: 1, origin: 'local' });
+    assert.deepEqual(resolveAssetIn(drop, 'hero', 'layla', 'https://cdn.example/l.jpg', game), { source: 3, origin: 'game' });
+    assert.deepEqual(resolveAssetIn(drop, 'item', 'boots', null, game), { source: 4, origin: 'game' });
+    // Cosmetics are ours: a stray key in the pack never fills them.
+    assert.equal(resolveAssetIn(drop, 'border', 'mythic-gold', null, game), null);
+    // Banners are not in the pack: the hero portrait does not leak into the banner slot.
+    assert.equal(resolveAssetIn(drop, 'heroBanner', 'layla', null, game), null);
+  });
+});
+
+describe('game icon pack', () => {
+  it('registry keys follow <kind>/<id> and point at bundled WebP files', () => {
+    const source = readFileSync(path.resolve(import.meta.dirname, '../assetRegistry.ts'), 'utf8');
+    const entries = [...source.matchAll(/^ {2}'([a-z]+)\/([a-z0-9-]+)': require\('\.\.\/\.\.\/assets\/game\/([a-z]+)\/([a-z0-9-]+)\.webp'\),$/gm)];
+    assert.ok(entries.length > 0, 'registry has entries');
+    for (const [, kind, , folder, file] of entries) {
+      assert.equal(kind, folder);
+      assert.ok(existsSync(path.resolve(import.meta.dirname, `../../../assets/game/${folder}/${file}.webp`)), `${folder}/${file}.webp exists`);
+    }
+    // Every hero and item the app ships has a bundled icon.
+    const keys = new Set(entries.map((e) => `${e[1]}/${e[2]}`));
+    for (const h of generator.loadSubjects().heroes ?? []) assert.ok(keys.has(`heroes/${h.id}`), `hero ${h.id}`);
+    for (const i of generator.loadSubjects().items ?? []) assert.ok(keys.has(`items/${i.id}`), `item ${i.id}`);
+  });
+
+  it('marks pack-covered slots with 🎮 and does not count them as missing', () => {
+    const doc = generator.buildDoc({
+      slotsSpec,
+      subjects: { heroes: [{ id: 'layla', ar: 'ليلى', en: 'Layla' }, { id: 'miya', ar: 'ميا', en: 'Miya' }] },
+      files: [],
+      gamePack: new Set(['heroes/layla']),
+      brandInfo: () => ({ present: true, size: { width: 2048, height: 2048 } }),
+    });
+    assert.match(doc, /\| 🎮 من حزمة اللعبة \| `heroes\/layla\.jpg` \| ليلى · Layla \|/);
+    assert.match(doc, /\| ⬜ ناقصة \| `heroes\/miya\.jpg` \|/);
+    assert.match(doc, /صور أساسية ناقصة:\*\* 1\b/);
+    // The banner slot shares the heroes/ folder but is never filled by the pack.
+    assert.doesNotMatch(doc, /🎮 من حزمة اللعبة \| `heroes\/layla-banner/);
   });
 });
 

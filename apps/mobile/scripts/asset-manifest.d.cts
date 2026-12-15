@@ -47,11 +47,14 @@ export const DOC_FILE: string;
 export function scanImages(imagesDir?: string): ScannedImage[];
 export function readImageSize(file: string): { width: number; height: number } | null;
 export function buildManifestSource(files: ScannedImage[]): { source: string; duplicates: string[] };
+export function scanGamePack(gameDir?: string): Set<string>;
 export function buildDoc(input: {
   slotsSpec: SlotsFile;
   subjects: Record<string, Subject[]>;
   files: ScannedImage[];
   brandInfo: (file: string) => { present: boolean; size: { width: number; height: number } | null };
+  /** Keys covered by the bundled game icon pack (e.g. heroes/layla). */
+  gamePack?: ReadonlySet<string>;
 }): string;
 export function loadSubjects(seedDir?: string): Record<string, Subject[]>;
 export function generate(options?: { write?: boolean; ensure?: boolean }): GenerateResult;

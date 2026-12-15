@@ -13,7 +13,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm test --workspaces --if-present",
     "test:db": "node supabase/tests/rls.test.mjs",
-    "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs"
+    "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs",
+    "game-assets": "tsx scripts/process-game-assets.ts"
   },
   "engines": {
     "node": ">=20"
@@ -21,6 +22,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^24.19.5",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16"
   }
 }

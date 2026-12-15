@@ -15,7 +15,7 @@ const en = {
     comingSoon: 'Coming soon',
     available: 'Available',
     disclaimer:
-      'ABOUELELA MAP is an independent fan-made companion and is not affiliated with or endorsed by Moonton.',
+      'ABOUELELA MAP is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.',
     errorTitle: 'Something went wrong',
     errorBody: 'We could not load this content. Check your connection and try again.',
     emptyTitle: 'Nothing here yet',

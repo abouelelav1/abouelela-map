@@ -5,7 +5,7 @@ import { colors, roleColors } from '@/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
-/** Icon + accent per item category (item artwork is Moonton IP and not bundled). */
+/** Icon + accent per item category — the fallback when an item has no bundled icon. */
 export const ITEM_CATEGORY_VISUALS: Record<ItemCategory, { icon: IconName; color: string }> = {
   attack: { icon: 'flame', color: roleColors.fighter },
   magic: { icon: 'sparkles', color: roleColors.mage },

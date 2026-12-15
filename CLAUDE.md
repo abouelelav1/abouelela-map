@@ -51,8 +51,12 @@ We work as a full product team building a flagship commercial product: Egypt fir
 
 ## Game Data Policy
 - Game data is written in-house as `editorial`: Egyptian colloquial Arabic plus English, tagged with the patch.
-- Never bulk-copy third-party databases or guides (e.g. mlbbhub.com, mlbb.io). Use them only to cross-check facts.
-- No Moonton artwork is bundled; image URLs are only filled once rights are cleared.
+- Never copy third-party prose (tips, explanations, lore, matchup reasons) from guides or databases (e.g. mlbbhub.com, mlbb.io). Our texts stay our own.
+- **Owner decision (2026-12-15) — game asset pack:** the owner keeps a scraped pack (`raw-mlbb-assets/`, from mlbbhub.com; git-ignored, never committed) and chose to use it despite the rights risk (Google Play IP policy, Moonton takedown):
+  - Game **icons** (hero portraits, items, emblems, talents, battle spells, skills) are bundled as compressed WebP in `apps/mobile/assets/game/` via `npx tsx scripts/process-game-assets.ts` (also writes `apps/mobile/src/assets/assetRegistry.ts`). Owner drop-ins in `assets/images/` override them.
+  - Hero **splash art and skins are never bundled** in the APK (size).
+  - Game **facts** (roles, lanes, skills, numbers, item/emblem stats, hero relations) may be imported from the pack; our AR/EN editorial texts are never overwritten.
+  - The in-app disclaimer must say the app is independent and unofficial and that the artwork belongs to Moonton.
 
 ## Monetization & Cosmetics Rules
 - Partner offers, sponsored placements and click tracking live in Supabase with RLS. Clicks are recorded by an insert-only path.
