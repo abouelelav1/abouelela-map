@@ -7,17 +7,17 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#09090F",
-    "icon": "./assets/images/app/app-icon.png",
+    "icon": "./assets/images/app-icon.jpg",
     "android": {
       "package": "com.abouelela.map",
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/app/adaptive-icon.png",
+        "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#09090F"
       }
     },
     "web": {
-      "favicon": "./assets/images/app/favicon.png"
+      "favicon": "./assets/images/app-icon.jpg"
     },
     "plugins": [
       "expo-router",
@@ -25,7 +25,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#09090F",
-          "image": "./assets/images/app/splash-icon.png",
+          "image": "./assets/images/app-icon.jpg",
           "imageWidth": 180,
           "resizeMode": "contain"
         }
