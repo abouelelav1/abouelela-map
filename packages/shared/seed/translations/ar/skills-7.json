@@ -1,0 +1,314 @@
+{
+  "skills": {
+    "odette-ultimate": {
+      "src": "74d5b7ec1c",
+      "name": "Swan Song — أغنية البجعة",
+      "description": "أوديت بتركّز وتعمل رقصة، بتاخد Shield بمقدار 1200 (+150% Total Magic Power) وبتعمل لحد 2000 (+750% Total Magic Power) Magic Damage للأعداء القريبين في مساحة كبيرة لمدة 5 ثواني. طول الوقت ده الـ Movement Speed بتاعها بيقل 40%، بس بتقدر تتحرك بحرية.\n\nاستخدم المهارة تاني عشان تلغيها. تأثيرات الكنترول العالية بس هي اللي تقدر تقطع المهارة دي."
+    },
+    "paquito-passive": {
+      "src": "2cafd36dc9",
+      "name": "Champ Stance — وقفة البطل",
+      "description": "باكيتو بياخد Stack كل مرة يستخدم مهارة. عند 3 Stacks، بيدخل وضع Champ Stance وبيقوّي مهارته الجاية.\nمهارات باكيتو المتقوّية مالهاش Cooldown وبتعمل (2 × ليفل البطل)% ضرر زيادة على الـ Minions.\n\nبعد ما يستخدم أي مهارة متقوّية، باكيتو بياخد 60% Movement Speed و(2 × ليفل البطل)% Damage Reduction لمدة 1.2 ثانية."
+    },
+    "paquito-s1": {
+      "src": "77323cd64a",
+      "name": "Heavy Left Punch — لكمة شمال تقيلة",
+      "description": "باكيتو بيوجّه لكمة في اتجاه الهدف، بيعمل 210 (+50% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم وبياخد Shield بمقدار 150 (+135% Total Physical Attack).\n\nChamp Stance: الضرر بيزيد لـ 350 (+100% Total Physical Attack) Physical Damage، وقيمة الـ Shield بتزيد لـ 140% لمدة 2.5 ثانية (الـ Shield العادي والمتقوّي بيتراكموا مع بعض)."
+    },
+    "paquito-s2": {
+      "src": "97aff4a9d9",
+      "name": "Jab — لكمة سريعة",
+      "description": "باكيتو بيعمل Dash لقدّام ويوجّه لكمة سريعة، بيعمل 200 (+165% Total Physical Attack) Physical Damage للأعداء اللي في طريقه وعند نقطة النهاية.\n\nChamp Stance: لكمة باكيتو بتبقى أعنف، بتعمل 300 (+210% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم.\nاللكمة بتقف أول ما تخبط بطل عدو أو Creep."
+    },
+    "paquito-ultimate": {
+      "src": "521f12153d",
+      "name": "Knockout Strike — الضربة القاضية",
+      "description": "باكيتو بيضرب بكوعه الأعداء في اتجاه الهدف، بيعمل 250 (+50% Total Physical Attack) Physical Damage ويزقّهم لورا لحد نقطة النهاية.\nبعدها بيوجّه لكمة قوية، بتعمل 300 (+90% Total Physical Attack) Physical Damage وبتبطّئهم 75% لمدة ثانية، وبعدين يرجع لورا بسرعة.\n\nChamp Stance: بعد ما يزقّ الأعداء لنقطة النهاية، باكيتو بيضربهم Uppercut بدل اللكمة، بيعمل 400 (+120% Total Physical Attack) Physical Damage وبيعملهم Airborne لمدة 0.5 ثانية."
+    },
+    "pharsa-passive": {
+      "src": "4af68ed60f",
+      "name": "Spiritual Unity — الاتحاد الروحي",
+      "description": "كل 5 لـ 8 ثواني (بتتغير حسب ليفل Feathered Air Strike)، Verri بيدخل حالة الصيد. في هجمة فارسا الجاية على بطل عدو، Verri بيعمل Magic Damage زيادة قدّ 8% من Max HP بتاع الهدف (+1% لكل 200 Magic Power) وبيبطّئهم 60% لمدة ثانية."
+    },
+    "pharsa-s1": {
+      "src": "a30c195d7c",
+      "name": "Curse of Crow — لعنة الغراب",
+      "description": "فارسا بتطلق موجة سحر في المكان المستهدف، بتعمل 300 (+120% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتعلّمهم لمدة 4 ثواني.\n\nلما فارسا تصيب عدو متعلّم بـ Basic Attack أو مهارة Active، العلامة بتتستهلك وبتعمله Stun لمدة ثانية.\n\nالأعداء المتعلّمين أماكنهم بتتكشف."
+    },
+    "pharsa-s2": {
+      "src": "1bff2471bb",
+      "name": "Energy Impact — صدمة الطاقة",
+      "description": "فارسا بتطلق طاقة سحرية في اتجاه الهدف، بتعمل 475 (+145% Total Magic Power) Magic Damage للأعداء اللي تصيبهم."
+    },
+    "pharsa-s3": {
+      "src": "6488212068",
+      "name": "Feathered Air Strike — القصف الجوي بالريش",
+      "description": "Passive: كل ليفل زيادة بيقلّل الفاصل الزمني بتاع Spiritual Unity بمقدار ثانية.\nActive: فارسا بتطير في الهوا لمدة 8 ثواني وتقصف المنطقة المستهدفة، بتعمل 530 (+160% Total Magic Power) Magic Damage للأعداء جواها. تقدر تستخدم المهارة لحد 4 مرات وهي طايرة."
+    },
+    "pharsa-ultimate": {
+      "src": "13924967e2",
+      "name": "Wings by Wings — جناح بجناح",
+      "description": "فارسا بتتحوّل لضباب وتلف حوالين Verri، بتاخد 150% Movement Speed زيادة (بتقل بالتدريج مع الوقت) وتقدر تطير فوق الحواجز لمدة 5 ثواني.\n\nالحالة دي بتنتهي فوراً لو اتعمل عليها كنترول أو استخدمت Basic Attack أو مهارة."
+    },
+    "phoveus-passive": {
+      "src": "231b5dd0a3",
+      "name": "Demonic Force — القوة الشيطانية",
+      "description": "الـ Basic Attack الجاية بتاعة فوفيوس بتندفع ناحية العدو، بتزقّه لورا وتعمل Magic Damage زيادة قدّ 4% - 6% من Max HP بتاع العدو (بيزيد مع الليفل)، وبياخد Shield بقيمة 8% - 12% من Max HP. الـ Cooldown: 26 ثانية لـ 14 ثانية (حسب ليفل Infernal Pursuit).\n\nنظرة Astaros: كل ما بطل عدو يعمل Blink أو Dash أو يتزقّ في نطاق 8 وحدات، الـ Cooldown بتاع Demonic Force بيقل 20% وباقي المهارات بتقل 0.5 ثانية."
+    },
+    "phoveus-s1": {
+      "src": "e680539ee7",
+      "name": "Demonic Impact — الصدمة الشيطانية",
+      "description": "فوفيوس بيخبط عموده الحجري في الأرض، بيعمل 200 (+120% Total Physical Attack) Physical Damage للأعداء في المنطقة وبيبطّئهم 70% لمدة 0.5 ثانية. لو المهارة صابت عدو، الـ Demonic Impact الجاية هتسيب وراها Astaros Eye.\n\nAstaros Eye: بتنفجر لجوه بعد تأخير بسيط، وبتعمل 100 (+60% Total Physical Attack) Magic Damage للأعداء."
+    },
+    "phoveus-s2": {
+      "src": "2cdc150894",
+      "name": "Dark Wave — الموجة المظلمة",
+      "description": "فوفيوس بينزّل عموده ويطلق قوته الشيطانية في اتجاه الهدف، بيعمل للأعداء Airborne ويسحبهم معاه، وبيعمل 250 (+100% Extra Physical Attack) Magic Damage."
+    },
+    "phoveus-ultimate": {
+      "src": "99967ec778",
+      "name": "Infernal Pursuit — المطاردة الجهنمية",
+      "description": "Passive: مهارات Demonic Force وAstaros Eye وDark Wave بيحطوا Sinner's Mark على أبطال الأعداء اللي يصيبوهم.\n\nActive: فوفيوس بينط في الهوا ويخبط بعموده على بطل العدو اللي عليه Sinner's Mark، بيعمل 250 (+100% Total Physical Attack) (+5% من Max HP بتاع الهدف) Physical Damage للأعداء في المنطقة وبيسترجع 50 (+6% من Lost HP بتاعه) HP.\n\nمينفعش تستخدم Infernal Pursuit غير لما يكون في أعداء عليهم Sinner's Mark قريبين. الـ HP المسترجع بيقل 80% لو أصاب أكتر من عدو."
+    },
+    "popol-and-kupa-passive": {
+      "src": "2e2220d29c",
+      "name": "We Are Friends — إحنا أصحاب",
+      "description": "كوبا بيسترجع 10% من Max HP كل ثانية لو مخدش ضرر لمدة 5 ثواني. لما كوبا يموت، بوبول يقدر يدعي 3 ثواني عشان يحييه تاني. الـ Cooldown: 30 ثانية.\n\nكوبا عنده 3500 (+350 × ليفل البطل) Max HP وبيورث 100% من باقي خصائص بوبول وتأثيرات الـ Equipment بتاعته.\nكوبا بيعمل 77 (+3 × ليفل البطل) True Damage زيادة على الـ Creeps."
+    },
+    "popol-and-kupa-s1": {
+      "src": "b1c531b16b",
+      "name": "Bite 'em, Kupa! — عضّهم يا كوبا!",
+      "description": "بوبول بيرمي رمح على الهدف، بيدي إشارة لكوبا يهجم وبيعمل 80 (+70% Total Physical Attack) Physical Damage. بعدها كوبا بيعضّ الهدف، بيعمل 40 (+40% Total Physical Attack) Physical Damage وبيبطّئه 99% لمدة 0.75 ثانية.\nطول ما الهدف متعلّم بالرمح، كل ما بوبول أو كوبا يضربوه بـ Basic Attack، الاتنين بياخدوا 7% Attack Speed و3% Movement Speed لمدة 4 ثواني (لحد 3 Stacks).\nوضع Alpha Wolf: كوبا بيضرب بعنف، بيعمل 120 (+140% Total Physical Attack) Physical Damage للهدف والأعداء القريبين وبيعملهم Airborne لمدة 0.5 ثانية."
+    },
+    "popol-and-kupa-s2": {
+      "src": "f8636e1ff2",
+      "name": "Kupa, Help! — الحقني يا كوبا!",
+      "description": "بوبول بينادي كوبا يرجعله وبياخد Shield بمقدار 240 (+200% Extra Physical Attack). بعدها يقدر يركب على كوبا لمدة 1.5 ثانية، بياخد 250 Movement Speed وهو راكب، وكمان كوبا بيسترجع 20% من Max HP بتاعه باستمرار.\nبوبول يقدر يستخدم Basic Attack عشان ينهي وضع الركوب بدري. بعد ما يرجع، كوبا بيمشي ورا بوبول لحد ما بوبول يهاجم عدو.\nوضع Alpha Wolf: تأثير الـ Shield بيزيد لـ 125%، وكوبا بيسترجع الـ HP بتاعه بالكامل وهو راكب عليه."
+    },
+    "popol-and-kupa-s3": {
+      "src": "401b387119",
+      "name": "Popol's Surprise — مفاجأة بوبول",
+      "description": "بوبول بيحط فخ. بعد تأخير بسيط، بيعمل Immobilize للعدو اللي يدوس عليه لمدة ثانية، وبعدين ينفجر ويعمل منطقة صقيع لمدة 4 ثواني بتبطّئ الأعداء جواها 20% باستمرار.\n\nبوبول بياخد شحنة فخ كل 22 ثانية (لحد 3 شحنات). ينفع يكون في لحد 4 فخاخ في نفس الوقت، كل واحد بيفضل لحد 60 ثانية."
+    },
+    "popol-and-kupa-ultimate": {
+      "src": "b36f7b1257",
+      "name": "We Are Angry! — إحنا غاضبين!",
+      "description": "بوبول وكوبا بيدخلوا حالة الغضب لمدة 9 ثواني.\nطول المدة دي، كوبا بيتحوّل لوضع Alpha Wolf، بيسترجع الـ HP بتاعه بالكامل فوراً وبياخد 1500 Max HP زيادة، وباقي مهاراته بتتقوّى."
+    },
+    "roger-passive": {
+      "src": "efd190158f",
+      "name": "Full Moon Curse — لعنة البدر",
+      "description": "روجر يقدر يبدّل بحرية بين هيئة الإنسان وهيئة الذئب.\nفي هيئة الإنسان، هجمات روجر بتعمل ضرر زيادة قدّ 4% من Max HP الحالي بتاع الهدف. في هيئة الذئب، هجماته بتعمل ضرر زيادة قدّ 4% من الـ Lost HP بتاع الهدف.\nالضرر الزيادة على الـ Creeps أقصاه 60."
+    },
+    "roger-s1": {
+      "src": "c0b6fcec22",
+      "name": "Open Fire — افتح النار",
+      "description": "روجر بيطلق طلقتين سراع في اتجاه الهدف، بيعملوا إجمالي 250 (+125% Total Physical Attack) Physical Damage للعدو اللي تصيبه.\nأول طلقة عبارة عن شبكة صيد بتبطّئ العدو 80% لمدة 1.5 ثانية.\nتاني طلقة رصاصة بتقلّل الـ Physical Defense بتاع العدو بمقدار 10 لمدة 5 ثواني."
+    },
+    "roger-s2": {
+      "src": "098f3dc50d",
+      "name": "Hunter's Steps — خطوات الصياد",
+      "description": "روجر بياخد 20% Movement Speed و20% Attack Speed لمدة 2.5 ثانية."
+    },
+    "roger-ultimate": {
+      "src": "93f9d53217",
+      "name": "Wolf Transformation — تحوّل الذئب",
+      "description": "روجر بينقض في اتجاه الهدف ويتحوّل لهيئة الذئب، بيعمل 150 (+100% Extra Physical Attack) Physical Damage للأعداء اللي يصيبهم وبيبطّئهم 90% لمدة 0.8 ثانية.\n\nPassive: في هيئة الذئب، روجر بياخد 20 Hybrid Defense و25 Movement Speed."
+    },
+    "ruby-passive": {
+      "src": "ef79378778",
+      "name": "Let's Dance! — يلا نرقص!",
+      "description": "مهارات روبي ليها نسبة Spell Vamp 75% (الـ Basic Attacks بتاعتها مبتفعّلش Lifesteal). لكل 1% HP ناقص، نسبة الـ Spell Vamp بتاعتها بتزيد 1%، لحد 150%.\n\nبعد كل استخدام لمهارة، روبي تقدر تعمل Dash لمكان تاني وتاخد 8-25 Hybrid Defense (بيزيد مع الليفل) لمدة 4 ثواني (بيتراكم لحد 3 مرات)."
+    },
+    "ruby-s1": {
+      "src": "f06c4e20dc",
+      "name": "Be Good! — خليك شاطر!",
+      "description": "روبي بتلوّح بمنجلها، بتعمل 280 (+110% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم. بعدها بتطلق موجة صدمة في نفس الاتجاه، بتعمل 140 (+55% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم وبتبطّئهم 40% لمدة ثانية."
+    },
+    "ruby-s2": {
+      "src": "cc21fdd5db",
+      "name": "Don't Run, Wolf King! — ماتهربش يا ملك الذئاب!",
+      "description": "روبي بتلف بمنجلها حوالين نفسها مرتين، كل لفة بتعمل 60 (+55% Total Physical Attack) Physical Damage للأعداء القريبين، وبتعملهم Stun لمدة 0.5 ثانية، وتسحبهم ناحيتها بشويش."
+    },
+    "ruby-ultimate": {
+      "src": "dfc4e7bce0",
+      "name": "I'm Offended! — أنا اتضايقت!",
+      "description": "روبي بتمسح بمنجلها في اتجاه الهدف، بتعمل 600 (+200% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم، وبتسحبهم ناحيتها وتعملهم Stun لمدة 0.5 ثانية."
+    },
+    "selena-passive": {
+      "src": "0ac2c6fd06",
+      "name": "Symbiosis — التعايش",
+      "description": "سيلينا تقدر تبدّل بحرية بين هيئتيها.\nهيئة Elven: سيلينا بتحط Abyssal Mark لما مهاراتها تعمل ضرر. العلامات بتفضل 8 ثواني وبتتراكم لحد مرتين.\nهيئة Abyssal: الـ Basic Attacks بتاعة سيلينا بتبقى قريبة وبتعمل (25% Total Magic Power) Magic Damage زيادة. مهاراتها بتعمل 240-450 (+40% Total Magic Power) Magic Damage زيادة للأعداء اللي عليهم Abyssal Mark وبتستهلك Stack واحد من العلامة. الضرر ده بيزيد لـ 250% ضد الـ Creeps والـ Minions."
+    },
+    "selena-s1": {
+      "src": "f390a635fb",
+      "name": "Abyssal Trap — فخ الهاوية",
+      "description": "سيلينا بتستدعي Abyssal Devil يستخبّى تحت الأرض. الـ Abyssal Devil بيلزق في أي عدو يقرّب، بيحط عليه Stack من Abyssal Mark وبيقلّل الـ Movement Speed بتاعه 50% لمدة ثانية. بعدها بينفجر ويعمل 350 (+150% Total Magic Power) Magic Damage للأعداء في المنطقة وبيقلّل الـ Movement Speed بتاعهم 50% لمدة ثانية.\n\nكل Abyssal Devil زيادة على نفس العدو بيزوّد الضرر النهائي 50%.\n\nكل Abyssal Devil يقدر يستخبّى لحد 60 ثانية وينفع يكون في لحد 3 في نفس الوقت."
+    },
+    "selena-s2": {
+      "src": "99da412067",
+      "name": "Abyssal Arrow — سهم الهاوية",
+      "description": "سيلينا بتطلق شبح هاوية في اتجاه الهدف بيقف أول ما يخبط بطل عدو أو Creep أو وحدة مستدعاة، بيعمل من 250 (+20% Total Magic Power) لـ 500 (+40% Total Magic Power) Magic Damage للهدف وبيعمله Stun من 0.5 ثانية لـ 2.5 ثانية مع كشف مكانه (الضرر ومدة الـ Stun بيزيدوا كل ما المسافة اللي مشيها الشبح تزيد).\n\nالشبح بياخد معاه أي Abyssal Trap يعدّي فوقه ويحطه على العدو أول ما يعملّه Stun.\n\nلو الشبح عمل Stun لعدو لمدة 0.9 ثانية أو أكتر، سيلينا بتاخد 60% Movement Speed لمدة ثانيتين."
+    },
+    "selena-ultimate": {
+      "src": "83ce310bbb",
+      "name": "Primal Darkness — الظلام البدائي",
+      "description": "Passive: سيلينا بتاخد 5 Magic Power.\nActive: سيلينا بتدخل هيئة Abyssal وبتاخد 20% Movement Speed لمدة 0.8 ثانية، وكمان بترجع الـ Cooldown بتاع Soul Eater وGarotte فوراً."
+    },
+    "silvanna-passive": {
+      "src": "2b97690c9e",
+      "name": "Knightess' Resolve — عزيمة الفارسة",
+      "description": "الـ Basic Attacks بتاعة سيلفانا بتعمل 25 (+45% Total Physical Attack)(+75% Total Magic Power) Magic Damage.\nهجمات سيلفانا بتحط علامة على أبطال الأعداء لمدة 5 ثواني عند الإصابة، كل علامة بتقلّل الـ Hybrid Defense بتاعهم بمقدار 3-6 (لحد 5 Stacks).\nمهارات سيلفانا والـ Basic Attacks بتاعتها بتعمل 30% ضرر زيادة على أبطال الأعداء اللي عليهم أقصى عدد علامات."
+    },
+    "silvanna-s1": {
+      "src": "c63cccfad6",
+      "name": "Cometic Lance — رمح المذنّب",
+      "description": "سيلفانا بتعمل Dash لقدّام. لما توصل لأقصى مدى أو تخبط عدو مش Minion، بتلوّح برمحها وتعمل 250 (+100% Total Magic Power) Magic Damage للأعداء القريبين وتعملهم Stun لمدة ثانية."
+    },
+    "silvanna-s2": {
+      "src": "80f39a5b23",
+      "name": "Spiral Strangling — الخنق الحلزوني",
+      "description": "سيلفانا بتطعن برمحها في اتجاه الهدف وتلفّه 6 مرات وهي بتاخد Shield بمقدار 350 (+150% Total Magic Power). كل لفة بتعمل 165 (+45% Total Magic Power) Magic Damage وبتسحب الأهداف شوية ناحية المركز. سيلفانا بتلف لفة زيادة لكل 50% Attack Speed زيادة عندها.\n\nالمهارة بتعمل 50% بس من ضررها على الـ Minions.\n\nSpiral Strangling بتتحسب كـ Basic Attack بس مبتعملش Crit."
+    },
+    "silvanna-ultimate": {
+      "src": "52030a85ed",
+      "name": "Imperial Justice — العدالة الإمبراطورية",
+      "description": "سيلفانا بتنط للمكان المستهدف وتعمل دايرة نور أول ما تنزل، بتعمل 350 (+110% Total Magic Power) Magic Damage للأعداء في المنطقة، وبتبطّئهم 40% لمدة 1.5 ثانية، وبتحبس أقرب بطل عدو جوه المنطقة لمدة 3.5 ثانية. (المهارة دي مينفعش تتقطع.)\n\nسيلفانا بتاخد 100% Attack Speed و40% Lifesteal طول ما هي جوه الدايرة."
+    },
+    "sora-passive": {
+      "src": "bbf3951917",
+      "name": "Mystic Surge — التدفق الغامض",
+      "description": "سورا يقدر يرتقي لـ Thunder أو Torrent باستخدام الألتيميت بتاعه. بعد الارتقاء، عمل ضرر للأبطال أو الوحدات المستدعاة بيدي Stack واحد من Cloudstep. لما يوصل لـ 5 Stacks، بيفتح الـ True Art بتاعه.\n\nThunder: بياخد أسلوب Assassin، وبيحوّل 30% من Max HP لـ Physical Attack (بيساوي 10% من Max HP).\nTorrent: بياخد أسلوب Tank، وبيحوّل 30% من Physical Attack لـ Max HP (بياخد 10 HP لكل 1 Attack)."
+    },
+    "sora-s1": {
+      "src": "8bd023faf3",
+      "name": "Sundering Strike — الضربة القاطعة",
+      "description": "سورا بيضرب مرتين، بيعمل 140 (+50% Total Physical Attack) Physical Damage، وبعدين يندفع لقدّام ويعمل 240 (+5% Max HP) Physical Damage. يقدر يعمل Dash بعد الضرب."
+    },
+    "sora-s2": {
+      "src": "d79228e9a4",
+      "name": "Windstride — خطوة الرياح",
+      "description": "سورا بينط لقدّام، بيعمل 140 (+55% Total Physical Attack) Physical Damage. لو أصاب بطل عدو أو وصل لأقصى مدى، بيخبط الأرض ويعمل 140 (+8% Max HP) Physical Damage زيادة وبيبطّئهم 40% لمدة 0.5 ثانية. الإصابات الناجحة بتقلّل الـ Cooldown بمقدار ثانيتين."
+    },
+    "sora-ultimate": {
+      "src": "81b427a5f0",
+      "name": "Shifting Skies — السماء المتقلّبة",
+      "description": "اسحب شمال عشان ترتقي لـ Thunder لمدة 10 ثواني. سورا بياخد Movement Speed زيادة لفترة قصيرة وبيبقى غير قابل للاستهداف. بعدها بيستدعي برق يضرب الأعداء القريبين 3 مرات، كل ضربة بتعمل 140 (+50% Total Physical Attack) Physical Damage.\n\nاسحب يمين عشان ترتقي لـ Torrent لمدة 10 ثواني. سورا بياخد Control Immunity. بعد تأخير بسيط، بيسحب الأعداء القريبين لجوه ويعمل 250 (+8% Max HP) Physical Damage."
+    },
+    "sun-passive": {
+      "src": "08fb476115",
+      "name": "Simian God — إله القرود",
+      "description": "الأعداء اللي يصيبهم صن أو نسخ الـ Doppelganger بتوعه الـ Physical Defense بتاعهم بيقل 5% (بيتراكم لحد 6 مرات). صن بيسترجع HP قدّ 75 زائد 15% من Physical Attack بتاع الـ Doppelganger كل مرة الـ Doppelganger يعمل ضرر.\nالـ Basic Attacks بتاعة صن أو الـ Doppelgangers بتوعه بتعمل 65 ضرر زيادة على الـ Creeps."
+    },
+    "sun-s1": {
+      "src": "9b7bab330b",
+      "name": "Endless Variety — تنوّع لا نهائي",
+      "description": "صن بيرمي عصايته الدهبية في اتجاه الهدف، بيعمل 280 (+40% Total Physical Attack) Physical Damage للأعداء اللي في طريقها.\nأول ما تخبط بطل عدو أو Creep، أو توصل لأقصى مدى، العصاية الدهبية بتتحوّل لـ Doppelganger يطارد الأعداء. الـ Doppelganger بيورث خصائص صن، بيعمل 60% من ضرر صن، وبياخد 150% ضرر لمدة 5 ثواني.\nالمهارة دي بتتشارك الليفل والـ Cooldown مع Swift Exchange."
+    },
+    "sun-s2": {
+      "src": "2d38597b98",
+      "name": "Swift Exchange — التبديل السريع",
+      "description": "صن بيرمي عصايته الدهبية في اتجاه الهدف، بيعمل 280 (+40% Total Physical Attack) Physical Damage للأعداء اللي في طريقها.\n\nبيستدعي Doppelganger في مكانه بيورث خصائصه، بيعمل 60% ضرر، وبياخد 150% ضرر لمدة 5 ثواني.\nصن بيتحوّل للعصاية الدهبية وبيختفي، ويظهر تاني عند أقصى مدى ليها."
+    },
+    "sun-s3": {
+      "src": "550f7ba874",
+      "name": "Instantaneous Move — الحركة اللحظية",
+      "description": "صن بيأمر الـ Doppelgangers بتوعه يهجموا معاه على العدو المستهدف، بيعمل 270 (+40% Total Physical Attack) Physical Damage وبيبطّئ الهدف والأعداء اللي وراه 25% (قابل للتراكم) لمدة 1.5 ثانية. الضرر ده بيتحسب كضرر Basic Attack ويقدر يفعّل Attack Effects بس مبيعملش Crit."
+    },
+    "sun-ultimate": {
+      "src": "5c74c5b942",
+      "name": "Clone Techniques — تقنيات الاستنساخ",
+      "description": "صن بيستدعي Doppelganger بيورث خصائصه، بيعمل 80% ضرر، وبياخد 120% ضرر لمدة 8 ثواني."
+    },
+    "suyou-passive": {
+      "src": "fbae456ea0",
+      "name": "Transient Immortal — الخالد العابر",
+      "description": "الضغط السريع على أي مهارة بيخلّي سويو في هيئة Mortal، بيدّيه 40 Movement Speed وبيقلّل الفاصل بين الـ Basic Attacks بتاعته.\nالضغط المطوّل على أي مهارة بيخلّي سويو في هيئة Immortal، بيزوّد ضرر الـ Basic Attack لـ 125% وبيدّيه 20% Physical Damage Reduction.\nفي الهيئة دي، سويو بياخد 1% Physical Damage Reduction لكل 20 Extra Physical Attack عنده، لحد 40%."
+    },
+    "suyou-s1": {
+      "src": "5b17fd313c",
+      "name": "Blade Surge — اندفاع النصل",
+      "description": "ضغطة سريعة: سويو بيرمي سلاحه في اتجاه الهدف، بيعمل 250 (+100% Extra Physical Attack) Physical Damage للأعداء اللي في طريقه. بعدها سويو بيعمل Blink لمكان السلاح، يمسكه، ويقطع في الاتجاه المعاكس بـ 375 (+150% Extra Physical Attack) Physical Damage.\nضغطة مطوّلة: سويو بيشحن قوة الخالد ويندفع في اتجاه الهدف، بيعمل 250 (+100% Extra Physical Attack) Physical Damage للأعداء في الطريق. أول ما يخبط بطل عدو، بيقف ويعمل Stun للأعداء في مساحة مستطيلة قدّامه لمدة 0.6 ثانية. مسافة الاندفاع بتزيد مع مدة الضغط.\nسويو ممكن يتعمل عليه كنترول وهو بيشحن، بس المهارة مبتتقطعش."
+    },
+    "suyou-s2": {
+      "src": "fc8e1d9fb6",
+      "name": "Soul Sever — قطع الروح",
+      "description": "ضغطة سريعة: سويو بيعمل ضربة كاسحة بسلاحه، بتعمل Physical Damage قدّ 280 (+200% Extra Physical Attack) (+15% من Lost HP بتاع الهدف) للأعداء في منطقة على شكل مروحة.\n\nضغطة مطوّلة: سويو بيشحن قوة الخالد عشان يعمل 3 ضربات قاطعة في منطقة على شكل مروحة. أول ضربتين بيعملوا 225 (+80% Extra Physical Attack) Physical Damage لكل واحدة، والضربة الأخيرة بتعمل 360 (+128% Extra Physical Attack) Physical Damage وبتسترجعله 150 (+50% Extra Physical Attack) HP."
+    },
+    "suyou-ultimate": {
+      "src": "9fc357f8c2",
+      "name": "Evil Queller — قاهر الشر",
+      "description": "ضغطة سريعة: سويو بيتزحلق لورا ويلوّح بسلاحه في اتجاه الهدف، بيعمل 420 (+120% Extra Physical Attack) Physical Damage للأعداء في مساحة مستطيلة وفي طريقه وهو راجع، وبيقلّل الـ Movement Speed بتاعهم 30% لمدة 1.5 ثانية.\nضغطة مطوّلة: سويو بيستخدم قوة الخالد عشان يطلق سهم قاتل في اتجاه الهدف، بيعمل 580 (+165% Extra Physical Attack) Physical Damage للهدف اللي يصيبه. المدى بيزيد مع مدة الضغط.\nسويو ممكن يتعمل عليه كنترول وهو بيشحن، بس المهارة مبتتقطعش."
+    },
+    "terizla-passive": {
+      "src": "2b0f4fc291",
+      "name": "Body of Smith — جسد الحدّاد",
+      "description": "تيريزلا بياخد 1% Damage Reduction زيادة (لحد 20 (+1 × ليفل البطل)%) لكل 2.5% HP ناقص.\nمبياخدش Extra Attack Speed وبيحوّل كل 1% Extra Attack Speed لـ 1 Physical Attack."
+    },
+    "terizla-s1": {
+      "src": "e509031f81",
+      "name": "Revenge Strike — ضربة الانتقام",
+      "description": "تيريزلا بيخبط الأرض بشاكوشه، بيبعت شق لقدّام بيعمل 300 (+80% Extra Physical Attack) Physical Damage. أول ما يصيب أول هدف، الشق بيتغلغل جواه وبيبطّئه 15%. تيريزلا كمان بياخد 15% Movement Speed لمدة 3.5 ثانية.\n\nبعدها الشق بينفجر ويعمل 300 (+80% Extra Physical Attack) (+20% من Lost HP بتاع الهدف) Physical Damage."
+    },
+    "terizla-s2": {
+      "src": "af6a83e118",
+      "name": "Execution Strike — ضربة الإعدام",
+      "description": "تيريزلا بيلوّح بشاكوشه في منطقة على شكل مروحة قدّامه. تقدر تستخدم المهارة لحد 3 مرات. أول ضربتين بيعملوا 90 (+135% Total Physical Attack) Physical Damage لكل واحدة، والتالتة بتعمل 225 (+220% Total Physical Attack) Physical Damage. الأعداء اللي يصيبهم كمان بيتبطّئوا 20% لمدة 1.25 ثانية (تأثير الـ Slow قابل للتراكم).\nبتعمل 80% بس من ضررها على الـ Minions."
+    },
+    "terizla-ultimate": {
+      "src": "4126f318f8",
+      "name": "Penalty Zone — منطقة العقاب",
+      "description": "تيريزلا بينط للمنطقة المحددة، بيعمل 300 (+100% Total Physical Attack) Physical Damage وبيعمل للأعداء Airborne لمدة 0.6 ثانية. بعدها بيستدعي Scaffold وبيبطّئ الأعداء 25%. الـ Scaffold بيبعت خطاف لأبطال الأعداء اللي في المدى ويسحبهم كذا مرة وهو بيعمل 150 (+30% Total Physical Attack) Physical Damage كل مرة."
+    },
+    "thamuz-passive": {
+      "src": "09479281d3",
+      "name": "Grand Lord Lava — سيد الحمم الأعظم",
+      "description": "الـ Basic Attacks بتاعة ثاموز ليها فرصة من 10% لـ 60% (بتزيد مع Lava's Rage) تستدعي طاقة حمم تحت الهدف تنفجر بعد تأخير بسيط، وتعمل 55 (+60% Total Physical Attack) (+8 × ليفل البطل) True Damage. الـ Basic Attacks اللي مبتفعّلش طاقة الحمم بتزوّد الـ Lava's Rage بتاع ثاموز.\n\nطول ما ثاموز من غير مناجله، بياخد 25% Movement Speed. بعد ما يسترجع مناجله، الـ Basic Attack الجاية بتبطّئ الهدف 30% ومضمون إنها تفعّل طاقة الحمم."
+    },
+    "thamuz-s1": {
+      "src": "f2f020c099",
+      "name": "Molten Scythes — المناجل المنصهرة",
+      "description": "ثاموز بيرمي مناجله في اتجاه الهدف. بعد ما تمشي مسافة معينة أو تخبط أول بطل عدو، بتعمل 120 (+60% Total Physical Attack) Physical Damage. بعدها المناجل بتبطّئ الأعداء القريبين 30% وبتعمل 45 (+20% Extra Physical Attack) Physical Damage كل 0.5 ثانية.\n\nبعد ما تسيب ثاموز بشوية أو توصل لمسافة معينة، المناجل بترجعله وتسحب الأعداء اللي في طريقها ناحيته. ثاموز يقدر يتحرك ناحية المناجل أو يستخدم المهارة تاني عشان يسترجعها."
+    },
+    "thamuz-s2": {
+      "src": "32488c3519",
+      "name": "Chasm Trample — سحق الهاوية",
+      "description": "ثاموز بينط لمنطقة محددة عشان يعمل 230 (+60% Extra Physical Attack) Physical Damage ويبطّئ وحدات العدو 25% لمدة ثانيتين أول ما ينزل.\nلو المناجل لسه ماشية في الهوا، بترجع لثاموز والـ Cooldown بتاع Molten Scythes بيرجع فوراً."
+    },
+    "thamuz-ultimate": {
+      "src": "2b6db4e3e8",
+      "name": "Cauterant Inferno — الجحيم الحارق",
+      "description": "ثاموز بيفجّر الحمم اللي جواه، بيعمل 300 (+80% Total Physical Attack) Physical Damage للأعداء القريبين وبيعمل منطقة Cauterant Zone حواليه. المنطقة بتفضل 9 ثواني وبتعمل 30 (+10% Extra Physical Attack) Physical Damage كل 0.5 ثانية للأعداء جواها.\n\nوفي نفس الوقت، ثاموز بياخد 800 (+50% Extra Max HP) Max HP، بيتعالج بنفس المقدار فوراً، وبياخد 60% Attack Speed. كل مرة الـ Basic Attacks أو مناجله يعملوا ضرر، بيسترجع 1.5% Max HP."
+    },
+    "uranus-passive": {
+      "src": "85756a2f17",
+      "name": "Radiance — الإشعاع",
+      "description": "كل مرة أورانوس ياخد ضرر، بياخد Stack من Radiance. كل Stack بيسترجع 1.2-11.2 HP (بيزيد مع الليفل) كل 0.8 ثانية لمدة 10 ثواني، لحد 20 Stack.\nالـ Basic Attacks بتاعة أورانوس بتعمل (80% Total Physical Attack) (+4-8 × عدد Stacks الـ Radiance) Magic Damage (بيزيد مع الليفل)."
+    },
+    "uranus-s1": {
+      "src": "f59c9a3b3f",
+      "name": "Ionic Edge — النصل الأيوني",
+      "description": "أورانوس بيطلق نصلين طاقة يلفّوا حواليه، بيعملوا 155 (+30% Total Magic Power) (+6 × عدد Stacks الـ Radiance) Magic Damage للأعداء اللي يصيبوهم وبيبطّئوهم 30% لمدة ثانيتين.\nكل نصل يقدر يعمل ضرر لنفس الهدف مرة واحدة بس."
+    },
+    "uranus-s2": {
+      "src": "35e2b8c92d",
+      "name": "Transcendent Ward — الحاجز المتسامي",
+      "description": "أورانوس بيندفع للمكان المستهدف، بيعمل 80 (+20% Total Magic Power) Magic Damage للأعداء في الطريق، و160 (+80% Total Magic Power) Magic Damage للأعداء في المكان المستهدف وبيبطّئهم 25%. أورانوس كمان بيعمل Shield بمقدار 300 (+200% Total Magic Power) لمدة 4 ثواني.\n\nالـ Shield بينفجر في آخر مدته أو لما يتكسّر، وبيعمل 300 (+150% Total Magic Power) Magic Damage للأعداء القريبين."
+    },
+    "uranus-ultimate": {
+      "src": "fb8e21863e",
+      "name": "Consecration — التكريس",
+      "description": "أورانوس بيطلق الطاقة المتخزّنة جوه جسمه، بيشيل تأثيرات الـ Slow من عليه، بيسترجع 200 HP، وبياخد 60% Movement Speed لمدة 8 ثواني (بتقل بالتدريج مع الوقت).\n\nأورانوس بياخد 5 Stacks من Radiance على طول، وبيزوّد الـ Shields اللي بياخدها والـ HP Regen بنسبة 20% لمدة 8 ثواني."
+    },
+    "vale-passive": {
+      "src": "debc3ba8bf",
+      "name": "Windtalk — همس الرياح",
+      "description": "فيل بياخد Stack واحد من Windtalk كل مرة يعمل Kill أو Assist، بيزوّد الـ Movement Speed بتاعه بمقدار 8. التأثير ده بيتراكم لحد 10 مرات."
+    },
+    "vale-s1": {
+      "src": "463137b52e",
+      "name": "Wind Blade — نصل الرياح",
+      "description": "فيل بيطلق نصلين رياح يمين وشمال المنطقة المستهدفة، كل واحد بيعمل 250 (+80% Total Magic Power) Magic Damage للأعداء اللي يصيبهم."
+    }
+  }
+}

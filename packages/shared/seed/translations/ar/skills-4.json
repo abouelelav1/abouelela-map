@@ -1,0 +1,314 @@
+{
+  "skills": {
+    "hanabi-s1": {
+      "src": "a62f6b81df",
+      "name": "Ninjutsu: Equinox — نينجوتسو: الاعتدال",
+      "description": "Passive: طول ما هانابي معاها Shield من أي مصدر، بتبقى محصّنة ضد تأثيرات التحكّم.\nActive: هانابي بتاخد Shield بقيمة 300 (+40% Total Physical Attack) لمدة 5 ثواني. وطول ما الـ Shield شغّال، بتاخد 20% Movement Speed و25% Attack Speed، و20% من الضرر اللي بتعمله لأبطال الأعداء بيتضاف للـ Shield ده (و10% بس من الضرر اللي بتعمله للوحدات اللي مش أبطال). الـ Shield ده مينفعش يزيد عن 50% من الـ Max HP بتاعها."
+    },
+    "hanabi-s2": {
+      "src": "6505c33aaa",
+      "name": "Ninjutsu: Soul Scroll — نينجوتسو: لفافة الروح",
+      "description": "هانابي بتطلق كوناي طاقة في الاتجاه المحدّد، بتعمل 350 (+80% Total Physical Attack) Physical Damage للأعداء في الطريق وبتقلّل الـ Movement Speed بتاعهم 60% لمدة ثانية. وحدات العدو اللي بتتصاب بتتعلّم كمان، وده بيخلّي الـ Bounce Damage الجاي من الـ Basic Attacks بتاعة هانابي يعمل عليهم 30 (+100% Total Physical Attack) Physical Damage من غير ما الضرر يقل."
+    },
+    "hanabi-ultimate": {
+      "src": "e7f5bfee5c",
+      "name": "Forbidden Jutsu: Higanbana — الجوتسو المحرّم: هيجانبانا",
+      "description": "هانابي بترمي Higanbana في الاتجاه المحدّد، بتعمل 300 (+50% Total Physical Attack) Physical Damage لأول بطل عدو تصيبه وبتعمله Immobilize لمدة 0.8 ثانية. بعد ثانية، الـ Higanbana بتتفتّح في مكان أول إصابة وتعمل 300 (+50% Total Physical Attack) Physical Damage للأعداء القريبين. الضربات اللي بعد كده على نفس الهدف ضررها بيقل لـ 30%."
+    },
+    "hanzo-passive": {
+      "src": "16123f0f16",
+      "name": "Ame no Habakiri — أمي نو هاباكيري",
+      "description": "الضرر اللي بتعمله الـ Basic Attacks ومهارات هانزو بيحط Stack من Dark Ninjutsu على الهدف، لحد 5 Stacks. مهارة Ninjutsu: Demon Feast مينفعش تتستخدم غير على أهداف عليها أقصى عدد من الـ Stacks بتاعة Dark Ninjutsu."
+    },
+    "hanzo-s1": {
+      "src": "6161e52daa",
+      "name": "Ninjutsu: Demon Feast — نينجوتسو: وليمة الشيطان",
+      "description": "المهارة دي مينفعش تتستخدم غير على أهداف عليها أقصى عدد من الـ Stacks بتاعة Dark Ninjutsu. لما يستهدف Creep، هانزو بيبلعه فوراً ويهضمه على فترة عشان يرجّع 20% HP.\nولما يستهدف الـ Turtle أو الـ Lord أو أبطال الأعداء، بيعمل 600 (+120% Extra Physical Attack) Physical Damage، ويرجّع 150 (+80% Total Physical Attack) HP، ويقلّل الـ Cooldown بتاع المهارة دي 60%."
+    },
+    "hanzo-s2": {
+      "src": "45fe01f023",
+      "name": "Ninjutsu: Dark Mist — نينجوتسو: الضباب الأسود",
+      "description": "هانزو بيعمل Dash في الاتجاه المحدّد وبيسيب قدّامه ضباب أسود بيعمل 90 (+45% Extra Physical Attack) Physical Damage للأعداء في المنطقة كل 0.5 ثانية، لحد 5 مرات (الضرر ده بيتحسب ضرر Basic Attack بس مبيعملش Crit).\nالضباب الأسود بيبطّئ الأعداء في المنطقة 40% وبيدي هانزو 20% Movement Speed."
+    },
+    "hanzo-ultimate": {
+      "src": "a9ae69f6da",
+      "name": "Kinjutsu: Pinnacle Ninja — كينجوتسو: قمة النينجا",
+      "description": "هانزو بينطلق للمعركة بهيئة Hanekage، وبيستهلك 170 Energy في الثانية. بياخد 20 Energy لما وحدة مش بطل تموت قريب منه، و200 Energy لما يكون بطل. وبياخد 15 Energy لما يضرب بطل، و45 Energy لما يضرب الـ Turtle أو الـ Lord. لما الـ Energy تخلص، جسم هانزو بيتسحب بالراحة لمكان Hanekage.\n\nوهو في هيئة Hanekage، جسم هانزو بيبقى محصّن ضد الضرر، بينما Hanekage بيعدّي العوائق وبياخد 50% Movement Speed و30% Attack Speed.\n\nاستخدم المهارة تاني أو عند الموت: Hanekage بيرجع لجسم هانزو، ويرجّع 360 (+100% Extra Physical Attack) HP ويبقى غير قابل للاستهداف وهو راجع. لو Hanekage اتقتل، هانزو بيتبطّأ 50% ويتكشف مكانه لمدة 6 ثواني، والـ Cooldown بتاع المهارة بيتضاعف."
+    },
+    "harith-passive": {
+      "src": "1274e0531d",
+      "name": "Key Insight — بصيرة المفتاح",
+      "description": "هاريث بياخد بصيرة من مفتاحه. بياخد 7% Hybrid Lifesteal على كل بطل عدو قريب منه، بتتراكم لحد 35%."
+    },
+    "harith-s1": {
+      "src": "4d22a9c6f0",
+      "name": "Synchro Fission — الانشطار المتزامن",
+      "description": "هاريث بيعمل طيف لنفسه في مكان بعيد. بعدها هاريث وطيفه بيطلقوا Synchro Fission ناحية بعض، بيعملوا 150 (+60% Total Magic Power) Magic Damage لكل وحدات العدو في الطريق.\n\nلما موجتين الطاقة يخبطوا في بعض، بينفجروا ويعملوا 450 (+180% Total Magic Power) Magic Damage لكل الأعداء في المنطقة.\nالمهارة دي بتعمل 60% ضرر زيادة على الـ Creeps (بحد أقصى 1500 ضرر)."
+    },
+    "harith-s2": {
+      "src": "baa378dadc",
+      "name": "Chrono Dash — اندفاع الزمن",
+      "description": "هاريث بيعمل Dash ناحية الاتجاه المحدّد، بياخد Shield بقيمة 120 (+120% Total Magic Power) بيتراكم لحد 3 مرات وبيقوّي الـ Basic Attack الجاي بتاعه. الـ Basic Attack المقوّى بيعمل 200 (+100% Total Physical Attack) (+60% Total Magic Power) Magic Damage وبيبطّئ الأعداء 40%. ولو أصاب عدو، الـ Cooldown بتاع Chrono Dash بيقل 3 ثواني.\n\nالـ Basic Attack المقوّى بيعمل 50 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage بس على الـ Turrets."
+    },
+    "harith-ultimate": {
+      "src": "2c9df577fa",
+      "name": "Zaman Force — قوة الزمان",
+      "description": "هاريث بيستخدم مفتاحه عشان يستدعي Zaman Force ويعمل صدع متعدّد الأبعاد. أول ما يظهر، بيقلّل الـ Cooldown بتاع Chrono Dash 4 ثواني. الصدع بيبطّئ أبطال الأعداء في المنطقة باستمرار 40%.\n\nلما هاريث يلمس الصدع باستخدام Chrono Dash، بيمتص طاقته ويقلّل الـ Cooldown بتاع Synchro Fission ثانية وChrono Dash 3 ثواني. وهاريث بياخد 15% Resilience طول ما هو على الصدع."
+    },
+    "harley-passive": {
+      "src": "cf423fb1e2",
+      "name": "Magic Master — سيّد السحر",
+      "description": "إتقان هارلي للسحر بيخلّي الـ Basic Attacks ومهاراته يقلّلوا الـ Magic Defense بتاع العدو بمقدار 2 ويزوّدوا الـ Attack Speed بتاعه 5% - 10% (بيزيد مع ليفل البطل) لمدة 3 ثواني عند الإصابة. التأثير ده بيتراكم لحد 10 مرات.\nالـ Basic Attacks بتاعة هارلي بتعمل 60 (+50% Total Physical Attack)(60% Total Magic Power) Magic Damage."
+    },
+    "harley-s1": {
+      "src": "ca5b8caf01",
+      "name": "Poker Trick — خدعة البوكر",
+      "description": "هارلي بيرمي 3 موجات من الكروت، 3 كروت في كل موجة. كل كارت بيعمل 120 (+25% Total Magic Power) Magic Damage للأعداء.\nبعد ما نفس الهدف يتصاب 3 مرات، الضرر بيقل لـ 50% في الضربات اللي بعد كده."
+    },
+    "harley-s2": {
+      "src": "6eea5f119b",
+      "name": "Space Escape — هروب الفضاء",
+      "description": "هارلي بيعمل Blink في الاتجاه المحدّد، وبيسيب قبعة سحرية في مكان البداية. الـ Movement Speed بتاعه بيزيد 60% لمدة ثانيتين، وبعدها بيرجع بسرعة للطبيعي على مدار 4 ثواني.\n\nاستخدم المهارة تاني: بيرجع لمكان القبعة."
+    },
+    "harley-ultimate": {
+      "src": "4f1ae8fbba",
+      "name": "Deadly Magic — السحر القاتل",
+      "description": "هارلي بيطلق حلقة نار سحرية على بطل عدو، بتعمل 200 (+60% Total Magic Power) Magic Damage وتأثير Slow بنسبة 40% بيقل لـ 15% بعد 1.5 ثانية. الحلقة بتفضل حوالين الهدف، وخلال الوقت ده هارلي يقدر يضرب الحلقة عشان يضرّ الهدف. الحلقة بتنفجر بعد 4 ثواني وتعمل Magic Damage يساوي 200 (+50% Total Magic Power) زائد 30% من الضرر اللي الهدف خده والحلقة شغّالة."
+    },
+    "hayabusa-passive": {
+      "src": "e499b52c91",
+      "name": "Ninjutsu: Trace of Shadow — نينجوتسو: أثر الظل",
+      "description": "ضربات هايابوسا بتحط Stack من Shadow Mark عند الإصابة (لحد 4 Stacks). كل Stack بيفضل 6 ثواني وبيزوّد ضرر هايابوسا على العدو 5%."
+    },
+    "hayabusa-s1": {
+      "src": "7891cd6385",
+      "name": "Ninjutsu: Phantom Shuriken — نينجوتسو: شوريكين الشبح",
+      "description": "Passive: هايابوسا بياخد 3% Spell Vamp بشكل دائم.\nActive: هايابوسا بيرمي 3 شوريكين راجعين في الاتجاه المحدّد، كل واحدة بتعمل 220 (+75% Extra Physical Attack) Physical Damage للأعداء اللي تصيبهم وبتبطّئهم 35% لمدة ثانيتين. الضربات اللي بعد كده على نفس العدو بتعمل 70% ضرر أقل (و50% أقل بس على الـ Creeps). وكمان بيرجّع 10 Energy لما يصيب أعداء مش Minions."
+    },
+    "hayabusa-s2": {
+      "src": "d3962d6409",
+      "name": "Ninjutsu: Quad Shadow — نينجوتسو: الظلال الأربعة",
+      "description": "هايابوسا بيعمل Dash في الاتجاه المحدّد ويطلق 4 أطياف بيمشوا في اتجاهات منفصلة. الأطياف بتفضل في آخر مسارها أو بتلزق في أول بطل عدو تصيبه، وتعمل 130 (+30% Extra Physical Attack) Physical Damage وتبطّئه 40% لمدة ثانيتين. هايابوسا بيوقف فوراً لو خبط بطل عدو وهو بيعمل Dash.\n\nاستخدم المهارة تاني: هايابوسا بينتقل لمكان طيف وبيقلّل الـ Cooldown بتاع Ninjutsu: Phantom Shuriken ثانية. لو الطيف لازق في بطل عدو، بيعمله كمان 130 (+30% Extra Physical Attack) Physical Damage."
+    },
+    "hayabusa-ultimate": {
+      "src": "83852ae229",
+      "name": "Ougi: Shadow Kill — أوجي: قتل الظل",
+      "description": "هايابوسا بيندمج في الظلال ويشن 6 هجمات فردية على الأعداء في المنطقة، كل ضربة بتعمل 130 (+30% Extra Physical Attack) Physical Damage.\n\nالهجمات بتدي أولوية للأعداء اللي عليهم Shadow Mark وكل ضربة بتستهلك علامة عشان تعمل 90 (+40% Extra Physical Attack) Physical Damage زيادة. Shadow Kill مبيحطّش Shadow Mark."
+    },
+    "helcurt-passive": {
+      "src": "15508e7d37",
+      "name": "Shadow of Styx — ظل ستيكس",
+      "description": "هيلكورت بيفضل في حالة Prowler لحد ما فريق العدو يكشفه، بياخد 15% Movement Speed زيادة، وبيرجّع باستمرار (30% Total Physical Attack) HP لو معملش أي ضرر.\nبياخد 50% Attack Speed زيادة و50% Movement Speed زيادة (بتقل مع الوقت) لمدة 4 ثواني أول ما يتكشف، وبيخرج من حالة Prowler بعدها بـ 0.75 ثانية.\nأي بطل يموت بعد ما هيلكورت يضربه بيسيب ضباب أسود بينفجر وينتشر بـ Cooldown 10 ثواني. هيلكورت بيختفي (Conceal) طول ما هو جوه الضباب الأسود."
+    },
+    "helcurt-s1": {
+      "src": "e265295736",
+      "name": "Hidden Terror — الرعب الخفي",
+      "description": "Passive: لما هيلكورت يكون في حالة Prowler، الـ Terrify بيأثّر كمان على أبطال الأعداء اللي تصيبهم وبيكشف مكانهم لحظة. والـ Cooldown بتاعها بيقل أسرع 3 مرات من الطبيعي.\nActive: هيلكورت بيعمل Blink للمكان المحدّد ويعمل 150 (+70% Total Physical Attack) Physical Damage للأعداء في المنطقة، ويقلّل الـ Movement Speed بتاعهم 60% لمدة 0.75 ثانية."
+    },
+    "helcurt-s2": {
+      "src": "ac28549425",
+      "name": "Deadly Stinger — الإبرة القاتلة",
+      "description": "Passive: هيلكورت بياخد 1 Deadly Stinger كل 1.5 ثانية يقضيها في حالة Prowler أو مع كل Basic Attack. يقدر يخزّن لحد 5 Deadly Stingers.\n\nActive: هيلكورت بيطلق كل الـ Deadly Stingers لقدّام، كل واحدة بتعمل 180 (+50% Extra Physical Attack) Physical Damage للأعداء (الـ Minions والـ Creeps بياخدوا 70% بس من الضرر).\nDeadly Stinger بتتحسب Basic Attack بس مبتعملش Crit."
+    },
+    "helcurt-ultimate": {
+      "src": "9172620669",
+      "name": "Dark Night Falls — حلول الليل المظلم",
+      "description": "هيلكورت بيستدعي Dark Night، بيقلّل مدى الرؤية بتاع كل الأعداء ويمنع مشاركة الرؤية بين الحلفاء لمدة 3 ثواني. خلال Dark Night، هيلكورت بياخد 40% Movement Speed زيادة.\n\nالـ Dark Night بيخلّي أسهل على هيلكورت إنه يخرج من مدى رؤية الأعداء."
+    },
+    "hilda-passive": {
+      "src": "067f44d9c2",
+      "name": "Blessing of Wilderness — بركة البرية",
+      "description": "هيلدا بترجّع 2% HP في الثانية وهي في العشب. دخولها العشب بيقوّي الـ Basic Attack الجاي بتاعها، وبيعمل 110 (+130% Total Physical Attack) (+12 × ليفل البطل) Physical Damage للهدف، ويقلّل الـ Movement Speed بتاع الهدف 40%، ويعمل 40 (+100% Total Physical Attack) (+10 × ليفل البطل) Physical Damage للأعداء اللي ورا الهدف. بعد ما تستخدم الـ Basic Attack المقوّى، التأثير ده بيدخل Cooldown لمدة 6 ثواني.\n\nالـ Basic Attack ومهارات هيلدا بيحطّوا Wilderness Mark عند الإصابة، بتفضل لحد 4 ثواني وبتتراكم لحد 6 مرات. كل Stack بيقلّل الـ Hybrid Defense بتاع بطل العدو 3%."
+    },
+    "hilda-s1": {
+      "src": "f6c284f491",
+      "name": "Combat Ritual — طقس القتال",
+      "description": "هيلدا بتاخد 60% Movement Speed لمدة 3 ثواني وبتاخد Shield بيمتص ضرر يساوي 10% Max HP لمدة 3 ثواني."
+    },
+    "hilda-s2": {
+      "src": "72f1ef0ffa",
+      "name": "Art of Hunting — فن الصيد",
+      "description": "هيلدا بتقفل على هدف عدو وتعمل 200 (+90% Total Physical Attack) Physical Damage في كل ضربة. المهارة دي ينفع تتستخدم لحد 3 مرات. الضربة التانية بتعمل ضرر زيادة للأعداء القريبين. والضربة التالتة بتعمل ضرر للهدف والأعداء القريبين وبتزقّهم لورا لحظة."
+    },
+    "hilda-ultimate": {
+      "src": "949d3e66d0",
+      "name": "Power of Wildness — قوة الوحشية",
+      "description": "هيلدا بتضرب ضربة قاطعة قوية على العدو المستهدف، بتعمل 600 (+250% Extra Physical Attack) Physical Damage وبتعمله Stun لمدة 0.2 ثانية. الأعداء القريبين بياخدوا 60% من الضرر.\n\nكل Stack من Wilderness Mark بيزوّد ضرر Power of Wildness بمقدار 2.5% من الـ Max HP بتاع الهدف. وعند أقصى Stacks، الضرر الزيادة بيوصل لـ 20% من الـ Max HP بتاع الهدف."
+    },
+    "hirara-passive": {
+      "src": "eff5799038",
+      "name": "Twin Fans: Ukifune — المروحتين التوأم: أوكيفوني",
+      "description": "هيرارا عندها مهارتين بس، بيمثّلوا سلاحيها: Meisen-e وKaerazu. اسحب مهارة على التانية عشان تطلق مهارة كومبو.\n\nهيرارا عندها 2 Crimson / Death Energy. إطلاق مهارة كومبو بيستهلك 1 Crimson / Death Energy. وقت استرجاع الـ Energy هو نفس الـ Cooldown بتاع Meisen-e. واستهلاك الـ Energy بيقطع عملية الاسترجاع.\n\nهيرارا بتعمل 30 (+4 × ليفل البطل)% بس من الضرر على الـ Minions."
+    },
+    "hirara-s1": {
+      "src": "0f1c96a9c8",
+      "name": "Meisen-e — مايسين-إي",
+      "description": "هيرارا بتركب الأمواج باستخدام Meisen-e وبتعمل لحد اتنين Dash بالتحكّم (أول Dash بيكون في اتجاه وشّها). بتعمل 150 (+50% Extra Physical Attack) Physical Damage للأعداء اللي تصيبهم."
+    },
+    "hirara-ultimate": {
+      "src": "a19e21e2df",
+      "name": "Kaerazu — كايرازو",
+      "description": "هيرارا بتستخدم Kaerazu عشان تطلق Crimson Maple، بتعمل 165 (+42% Extra Physical Attack) Physical Damage للأعداء في منطقة على شكل مروحة.\n\nبعد تأخير بسيط، بتعمل ضرر تاني في المكان المحدّد بقيمة ضعف ضرر الـ Crimson Maple الأولاني."
+    },
+    "hylos-passive": {
+      "src": "234bda790d",
+      "name": "Thickened Blood — الدم الكثيف",
+      "description": "هايلوس بياخد 1 Max Mana زيادة مقابل كل 2.5 Extra Max HP بياخدها.\nولما الـ Mana تخلص، يقدر يستهلك HP عشان يستخدم مهاراته."
+    },
+    "hylos-s1": {
+      "src": "5487dcbe3c",
+      "name": "Law and Order — القانون والنظام",
+      "description": "هايلوس بياخد 50% Movement Speed وبيخلّي الـ Basic Attack الجاي بتاعه خلال 3 ثواني يعمل 300 (+80% Total Magic Power) Magic Damage للهدف، ويزقّه لورا ويعمله Stun لمدة ثانية.\n\nالـ Movement Speed الزيادة بيقل بسرعة على مدار المدة وبيختفي بعد الـ Basic Attack الجاي."
+    },
+    "hylos-s2": {
+      "src": "cea1aba0b6",
+      "name": "Ring of Punishment — حلقة العقاب",
+      "description": "هايلوس بيطلق Ring of Punishment، بتعمل 100 (+20% Total Magic Power) Magic Damage للأعداء القريبين في الثانية، وبتبطّئهم 4% وتقلّل الـ Attack Speed بتاعهم 7.5% لمدة 2.5 ثانية (لحد 8 Stacks). كل Stack كمان بيزوّد الضرر اللي العدو بياخده من Ring of Punishment بنسبة 5%. Ring of Punishment بتستهلك 30 Mana في الثانية وهي شغّالة.\n\nاستخدم المهارة تاني: هايلوس بيلغي Ring of Punishment."
+    },
+    "hylos-ultimate": {
+      "src": "381277d319",
+      "name": "Glorious Pathway — الطريق المجيد",
+      "description": "هايلوس بيعمل طريق ضخم في الاتجاه المحدّد، بيقلّل الـ Movement Speed بتاع الأعداء 75% لمدة ثانية. الطريق بيفضل 6 ثواني.\nوهو على الطريق، هايلوس بياخد Slow Immunity وبيرجّع 3% Max HP في الثانية. أبطال الحلفاء اللي بيتحرّكوا على الطريق بياخدوا 60% Movement Speed زيادة، بينما أبطال الأعداء اللي عليه بيتبطّئوا 25%."
+    },
+    "irithel-passive": {
+      "src": "6af4fd3f1d",
+      "name": "Jungle Heart — قلب الأدغال",
+      "description": "التناغم الرهيب بين إيريثيل وليو بيخلّيها تضرب وهي بتتحرّك. كل Basic Attack بيطلق 2 سهم قوس نشّاب (بس بياخد وقت أطول في التعبئة) كل سهم بيعمل (55% Total Physical Attack) Physical Damage (بيورث جزء من تأثيرات الهجوم).\nالحركة بتبني Jungle Heart لحد أقصى 10 وحدات، وبتخلّي الـ Basic Attack الجاي يطلق سهم إضافي."
+    },
+    "irithel-s1": {
+      "src": "6e805cbf6b",
+      "name": "Strafe — وابل السهام",
+      "description": "إيريثيل بتطلق وابل سهام على المنطقة المحدّدة، بتعمل 330 (+60% Total Physical Attack) Physical Damage للأعداء اللي جواها وتقلّل الـ Physical Defense بتاعهم بمقدار 15 لمدة 3 ثواني."
+    },
+    "irithel-s2": {
+      "src": "12ec7e1d60",
+      "name": "Force of The Queen — قوة الملكة",
+      "description": "ليو بيزأر زئير حاد، بيعمل 200 (+60% Total Physical Attack) Physical Damage للأعداء القريبين وبيبطّئهم 40% لمدة ثانيتين."
+    },
+    "irithel-ultimate": {
+      "src": "a8b9424b85",
+      "name": "Heavy Crossbow — القوس الثقيل",
+      "description": "إيريثيل بتأمر ليو ينط في الاتجاه المحدّد وبتقوّي القوس بتاعها لمدة 10 ثواني.\nخلال الوقت ده، بتاخد 30 Movement Speed، وبتجمّع Jungle Heart أسرع، وبتطلق سهام تقيلة في الـ Basic Attacks بتاعتها تعمل 100 (+65% Total Physical Attack) Physical Damage للهدف والوحدات القريبة."
+    },
+    "ixia-passive": {
+      "src": "94b6b0eabc",
+      "name": "Siphon Starlium — شفط الستارليوم",
+      "description": "الـ Basic Attacks ومهارات إكسيا بيحطّوا Stack من Starlium Charge على الأعداء عند الإصابة. لما إكسيا تضرب Basic Attack على عدو عليه 2 Stacks من Starlium Charge، الضربة بتستهلك الـ Stacks وبتتبدّل بـ Siphon Starlium، وتعمل (150% Total Physical Attack) (+200 × Lifesteal) +(10 × ليفل البطل) Physical Damage للهدف. إكسيا بترجّع HP قدّ الضرر اللي عملته (و10 (+150 × Lifesteal)% بس ضد الوحدات اللي مش أبطال) وبتبطّئ الهدف 25% لمدة ثانية.\nSiphon Starlium تقدر تصيب كل الأعداء اللي قدّام إكسيا في مدى الـ Basic Attack بتاعها، بس مبتعملش Crit.\nالـ Basic Attacks بتاعة إكسيا مبتشغّلش Lifesteal."
+    },
+    "ixia-s1": {
+      "src": "74e93c7fe2",
+      "name": "Dual Beam — الشعاع المزدوج",
+      "description": "إكسيا بتطلق شعاعين طاقة مشحونين بالستارليوم على الأرض في الاتجاه المحدّد، بيعملوا 100 (+70% Total Physical Attack) Physical Damage للأعداء في منطقة مستطيلة. لما تصيب أبطال أعداء، إكسيا بتاخد 50% Movement Speed لمدة ثانيتين.\nالأعداء اللي يتصابوا بالشعاعين مع بعض بياخدوا ضعف الضرر."
+    },
+    "ixia-s2": {
+      "src": "36b071c0d3",
+      "name": "Star Helix — لولب النجم",
+      "description": "إكسيا بتطلق كبسولة طاقة ستارليوم في الاتجاه المحدّد، بتزقّ الأعداء القريبين لورا. بعد تأخير بسيط، بتسحب الأعداء اللي في المدى للخط اللي في النص وتعمل 200 (+60% Total Physical Attack) Physical Damage."
+    },
+    "ixia-ultimate": {
+      "src": "218606aca8",
+      "name": "Full Barrage — القصف الكامل",
+      "description": "إكسيا بتعيد تجميع سلاحها لـ 6 أسلحة أصغر وتدخل حالة Full Barrage لمدة 4 ثواني. في الحالة دي، الـ Basic Attacks ومهارات إكسيا يقدروا يصيبوا الأعداء في المنطقة الواسعة اللي على شكل مروحة قدّامها، بس مش براها. الـ Basic Attacks بتاعتها تقدر تصيب لحد 6 وحدات عدو (بتدي أولوية للأبطال)، وSiphon Starlium بيطلق في نفس الوقت مع الـ Basic Attacks العادية."
+    },
+    "jawhead-passive": {
+      "src": "d1f1d3d45c",
+      "name": "Mecha Suppression — القمع الآلي",
+      "description": "كل مرة جوهيد يعمل ضرر لبطل عدو أو Creep، بيحط عليهم Stack من Mecha Suppression لمدة 3 ثواني (لحد 6 Stacks). كل Stack من Mecha Suppression بيزوّد كل الضرر اللي بيتعمل على الهدف بنسبة 2% (بحد أقصى 50% على الـ Creeps)."
+    },
+    "jawhead-s1": {
+      "src": "9620cb740c",
+      "name": "Smart Missiles — الصواريخ الذكية",
+      "description": "جوهيد بيطلق لحد 12 صاروخ على أعداء قريبين بشكل عشوائي على مدار 5 ثواني، كل صاروخ بيعمل 135 (+30% Total Physical Attack) Physical Damage للعدو اللي يصيبه."
+    },
+    "jawhead-s2": {
+      "src": "5c020eddaf",
+      "name": "Ejector — القاذف",
+      "description": "جوهيد بياخد 30% Movement Speed وShield بقيمة 500 (+100% Total Physical Attack) لمدة 5 ثواني.\n\nاستخدم المهارة تاني: جوهيد بيحدف أقرب وحدة (بيدي أولوية للأبطال) للمكان المحدّد، بيعمل 300 (+80% Total Physical Attack) Physical Damage للأعداء في المنطقة ويعملهم Stun لمدة 0.5 ثانية. ينفع تتستخدم على أبطال الحلفاء ومش هياخدوا ضرر."
+    },
+    "jawhead-ultimate": {
+      "src": "f1268dd525",
+      "name": "Unstoppable Force — قوة لا تُوقف",
+      "description": "جوهيد بيندفع على بطل العدو المستهدف، بيعمله 350 (+150% Total Physical Attack) Physical Damage ويعمله Stun لحظة. الأعداء اللي حوالين الهدف بيتزقّوا لورا وبياخدوا نفس الضرر. جوهيد بيبقى محصّن ضد تأثيرات التحكّم وهو بيندفع."
+    },
+    "johnson-passive": {
+      "src": "ab05351356",
+      "name": "Electro Airbag — الوسادة الكهربائية",
+      "description": "لما الـ HP بتاع جونسون ينزل تحت 30%، بياخد Shield بقيمة 300 (+700% Total Physical Defense) لمدة 10 ثواني. الـ Cooldown: 100 ثانية."
+    },
+    "johnson-s1": {
+      "src": "24b739f877",
+      "name": "Impact Wrench — مفتاح الصدمة",
+      "description": "جونسون بيرمي المفتاح بتاعه ناحية المكان المحدّد، بيعمل 120 (+220% Total Physical Defense) Magic Damage للأعداء في طريقه. الأعداء اللي حوالين نقطة الهبوط بيتعملهم Stun لمدة 0.8 ثانية."
+    },
+    "johnson-s2": {
+      "src": "62a1d0ae71",
+      "name": "Electromagnetic Waves — الموجات الكهرومغناطيسية",
+      "description": "جونسون بيرفع درعه وبيعمل باستمرار 120 (+60% Total Magic Power) Magic Damage للأعداء في منطقة على شكل مروحة في الاتجاه المحدّد، وبيقلّل الـ Movement Speed والـ Magic Defense بتاعهم 10% (بتتراكم لحد 3 مرات) لمدة ثانيتين.\n\nوهو رافع درعه، جونسون يقدر يضرب Basic Attacks ويستخدم مهارات."
+    },
+    "johnson-ultimate": {
+      "src": "ff8dcb7330",
+      "name": "Full Throttle — أقصى سرعة",
+      "description": "Passive: الـ Physical Defense بتاع جونسون بيزيد 10%.\nActive: جونسون بيتحوّل لعربية. أبطال الحلفاء القريبين يقدروا يستخدموا Hop In عشان يركبوا معاه (واحد بس في المرة). لما العربية تخبط بطل عدو، بتنفجر وتعمل من 300 (+240% Total Physical Defense) لـ 450 (+360% Total Physical Defense) Magic Damage للأعداء القريبين، وتعملهم Stun من 0.5 لـ 1 ثانية (بتزيد حسب وقت السواقة). وكمان بتعمل منطقة متكهربة في المكان بتعمل باستمرار 60 (+20% Total Magic Power) Magic Damage وبتبطّئ الأعداء اللي جواها.\nمكان جونسون بيتكشف للأعداء لمدة 3 ثواني أول ما يستخدم المهارة."
+    },
+    "joy-passive": {
+      "src": "8a91c447f3",
+      "name": "Humph, Joy's Angry! — همف، جوي زعلانة!",
+      "description": "جوي بتبقى Angry! كل مرة مهارتها تصيب عدو مش Minion، بتعمل 100 (+80% Total Magic Power) Magic Damage وبتزوّد الـ Movement Speed بتاعها 60% بتقل على مدار 4 ثواني (إصابة الـ Leonin Crystal بتديها تأثير الـ Movement Speed كمان). التأثير ده ليه Cooldown 4 ثواني لكل هدف.\n\nالـ Basic Attack بتاعة جوي بتعمل 65 (+65% Total Physical Attack) (65% Total Magic Power) Magic Damage."
+    },
+    "joy-s1": {
+      "src": "90105a36a1",
+      "name": "Look, Leonin Crystal! — بص، كريستالة ليونين!",
+      "description": "جوي بتستدعي Leonin Crystal في المكان المحدّد، بتعمل 200 (+40% Total Magic Power) Magic Damage للأعداء القريبين وبتبطّئهم 30% لمدة ثانية. الـ Leonin Crystal بتفضل لحد ثانيتين."
+    },
+    "joy-s2": {
+      "src": "c6ba29e99a",
+      "name": "Meow, Rhythm of Joy! — مياو، إيقاع جوي!",
+      "description": "جوي بتعمل Dash في الاتجاه المحدّد وتعمل 120 (+40% Total Magic Power) Magic Damage للأعداء في طريقها. لو أصابت عدو أو الـ Leonin Crystal، بتقدر تستخدم المهارة تاني خلال 0.8 ثانية وتاخد 1 Beat Energy. استخدام المهارة على الإيقاع بيزوّد ضرر المهارة 100% وبيديها Shield بقيمة 80 (+60% Total Magic Power) لمدة 3 ثواني.\n\nالمهارة دي ينفع تتستخدم لحد 4 مرات ورا بعض."
+    },
+    "joy-ultimate": {
+      "src": "9967331e3d",
+      "name": "Ha, Electrifying Beats! — ها، إيقاعات مكهربة!",
+      "description": "جوي بتاخد 15 (+10% Total Magic Power) Hybrid Defense و30% Movement Speed. على مدار الـ 3 ثواني الجاية، بتنبض 8 مرات، كل مرة بتعمل 120 (+40% Total Magic Power) Magic Damage للأعداء القريبين.\nكل استخدام لـ Meow, Rhythm of Joy! على الإيقاع بيزوّد ضرر المهارة دي 40%. ولو حققت إيقاع مثالي بإنها تصيب كل نبضة بـ Meow, Rhythm of Joy!، جوي بتاخد كمان 40% Spell Vamp طول ما المهارة شغّالة.\n\nالمهارة دي بتتفتح لما جوي تجمّع Beat Energy. استخدام المهارة ومعاها 3 Beat Energy بيشيل كل التأثيرات السلبية ويخلّيها محصّنة ضد الـ Slow طول ما المهارة شغّالة."
+    },
+    "julian-passive": {
+      "src": "c5ecea3aa5",
+      "name": "Smith's Legacy — إرث الحدّاد",
+      "description": "بعد ما يستخدم مهارتين مختلفتين، جوليان بيقوّي مهارته التالتة. استخدام المهارة المقوّاة بيخلّي كل مهاراته تدخل Cooldown من 9 لـ 6 ثواني (بيقل مع الليفل بتاعه).\nبعد استخدام أي مهارة، الـ Basic Attacks بتاعته خلال الثانيتين الجايين بتعمل 100 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage وبتسحب الهدف ناحيته (بتعمل 85% ضرر على الـ Creeps). استخدام مهارة تانية بيمدّد المدة.\nجوليان بياخد 15% Hybrid Lifesteal زيادة لمدة 5 ثواني كل مرة يصيب بطل عدو بمهاراته (لحد 3 Stacks)."
+    },
+    "julian-s1": {
+      "src": "09f002502a",
+      "name": "Scythe — المنجل",
+      "description": "جوليان بيرمي منجل طاير في الاتجاه المحدّد، بيعمل 420 (+140% Total Magic Power) Magic Damage للأعداء في الطريق وبيبطّئهم 30% لمدة ثانية.\nالمنجل بيختفي أول ما يصيب عدو مش Minion."
+    },
+    "julian-s2": {
+      "src": "5bcb77cf14",
+      "name": "Sword — السيف",
+      "description": "جوليان بيستدعي سيف طاير وبيعمل Dash في الاتجاه المحدّد، بيعمل 400 (+80% Total Magic Power) Magic Damage للأعداء في الطريق."
+    },
+    "julian-ultimate": {
+      "src": "187c5b62f3",
+      "name": "Chain — السلاسل",
+      "description": "جوليان بيطلق سلاسل في المكان المحدّد، بتعمل 300 (+100% Total Magic Power) Magic Damage للأعداء اللي تصيبهم بعد تأخير بسيط وبتعملهم Immobilize لمدة 1.2 ثانية."
+    },
+    "kadita-passive": {
+      "src": "fd70e3653d",
+      "name": "Thalassophobia — رهاب الأعماق",
+      "description": "كاديتا بتاخد Blessing of the Ocean كل 30 ثانية. لما تاخد ضرر من بطل عدو، البركة بتتفعّل لمدة 4 ثواني.\n\nلما البركة تخلص، بترجّع 65% من الـ HP اللي خسرته خلال الفترة دي (الضرر من الـ Minions والـ Creeps مبيفعّلش التأثير ده).\n\nوهي في النهر، كاديتا بتاخد 10% Movement Speed زيادة."
+    },
+    "kadita-s1": {
+      "src": "0d34d03a70",
+      "name": "Ocean Ode — ترنيمة المحيط",
+      "description": "كاديتا بتستدعي موجة محيط تشيلها في الاتجاه المحدّد وترجعها، بتعمل 250 (+90% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 30%. طول ما هي جوه الموجة، بتاخد Control Immunity و50% Damage Reduction. المهارة دي بتعدّي العوائق والتضاريس.\n\nاستخدم المهارة تاني: كاديتا بتخرج من الموجة من غير ما تقطع حركتها."
+    },
+    "kadita-s2": {
+      "src": "913ed677fb",
+      "name": "Breath of the Ocean — نَفَس المحيط",
+      "description": "بعد تأخير بسيط، كاديتا بتستدعي موجة محيط تنفجر في المكان المحدّد، بتعمل 350 (+140% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وترميهم Airborne لمدة ثانية.\n\nكاديتا تقدر تستخدم المهارة دي خلال Ocean Ode عشان تستدعي موجة محيط تحتها بتأخير انفجار أقصر."
+    },
+    "kadita-ultimate": {
+      "src": "40786281a2",
+      "name": "Rough Waves — الأمواج العاتية",
+      "description": "كاديتا بتغوص في الأرض وتبعت أمواج محيط في كل الاتجاهات، كل موجة بتعمل 270 (+60% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 30%. الأعداء اللي يتصابوا بأكتر من موجة بياخدوا ضرر أعلى. بعد تأخير، الأمواج بترجع لكاديتا، كل موجة بتعمل 180 (+40% Total Magic Power) Magic Damage للأعداء اللي تصيبهم.\n\nوهي تحت الأرض، كاديتا بتبقى غير قابلة للاستهداف وبتاخد 60% Movement Speed.\nالمهارة دي مبتتقطعش غير بالـ Suppress."
+    }
+  }
+}

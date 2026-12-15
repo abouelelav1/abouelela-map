@@ -1,0 +1,304 @@
+{
+  "skills": {
+    "vale-s2": {
+      "src": "d8065d0d1b",
+      "name": "Windblow — هبّة الرياح",
+      "description": "فالي بيبعت إعصار في الاتجاه المحدد، بيعمل 350 (+100% Total Magic Power) Magic Damage للأعداء اللي يصيبهم وبيعملهم Airborne لمدة 0.8 ثانية (كل عدو بيتعمله Airborne مرة واحدة بس). لما الإعصار يوصل لوجهته، بيفضل موجود لمدة 1.6 ثانية وهو بيعمل باستمرار إجمالي 150 (+30% Total Magic Power) Magic Damage للأعداء اللي في المدى."
+    },
+    "vale-ultimate": {
+      "src": "78a382938d",
+      "name": "Windstorm — عاصفة الرياح",
+      "description": "فالي بيستدعي عاصفة رياح في المكان المحدد، بتعمل إجمالي 150 (+30% Total Magic Power) Magic Damage للأعداء اللي في المنطقة وبتبطّئهم 20% وهي بتشدّهم باستمرار لمركزها. بعد ثانية واحدة، العاصفة بتنفجر وتعمل 900 (+240% Total Magic Power) Magic Damage.\n\nالأعاصير اللي لسه موجودة بتتشد هي كمان لمركز العاصفة."
+    },
+    "valentina-passive": {
+      "src": "16a24a1ae7",
+      "name": "Primal Force — القوة البدائية",
+      "description": "فالنتينا بتاخد 8-50 EXP زيادة (بتزيد مع الليفل) كل مرة تعمل ضرر لبطل عدو. الـ Cooldown: ثانيتين.\nلو ليفل بطل العدو مش أعلى من ليفلها، 30% من الضرر اللي بتعمله بيتحوّل لـ HP ليها."
+    },
+    "valentina-s1": {
+      "src": "726cb9f903",
+      "name": "Shadow Strike — ضربة الظل",
+      "description": "فالنتينا بتطلق Shadow Strike في الاتجاه المحدد، بتعمل 475 (+145% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 40% لمدة ثانية.\nأبطال العدو اللي تصيبهم بيتعلّموا بـ Shadow Sigil لمدة 4 ثواني. الأعداء المتعلّمين لو أصابتهم Shadow Strike تاني بيتعملهم Terrify لمدة ثانية (الهدف بيتعمله Terrify مرة واحدة بس كل 4 ثواني)."
+    },
+    "valentina-s2": {
+      "src": "da879a8314",
+      "name": "Arcane Shade — ظل غامض",
+      "description": "فالنتينا بتعمل Dash في الاتجاه المحدد وبتطلق 3 Shadow Bolts على الأعداء القريبين، كل واحدة بتعمل 90 (+30% Total Magic Power) Magic Damage. تقدر تستخدم المهارة دي تاني خلال 6 ثواني (بتستهلك Mana).\n\nكل مرة Shadow Bolt تصيب عدو، الـ Cooldown بتاع Shadow Strike بيقل ثانية."
+    },
+    "valentina-ultimate": {
+      "src": "6adff9d23d",
+      "name": "I Am You — أنا إنت",
+      "description": "فالنتينا بتبطّئ بطل العدو المستهدف 70% لمدة 0.5 ثانية وبتاخد القدرة إنها تستخدم الـ Ultimate بتاعه. لما تستخدم Ultimate العدو، بتتحوّل لشكل بطل العدو وبتورث نوع الـ Basic Attack بتاعه لمدة توصل لـ 12 ثانية (مهاراتها العادية بتفضل زي ما هي إلا لو Ultimate العدو فيه تأثير تحوّل Morph).\nليفل الـ Ultimate المسروق بيبقى نفس ليفل الـ Ultimate بتاع فالنتينا، والـ Cooldown بتاعه بيبقى 120% من Cooldown الهدف (بس مش أقل من 10 ثواني).\nلو الهدف بطل Physical Damage، فالنتينا بتاخد (100% Total Magic Power) Physical Attack طول المدة. ماينفعش تستخدم المهارة دي على فالنتينا عدوة."
+    },
+    "valir-passive": {
+      "src": "58cb3f2ac2",
+      "name": "Ashing — الرماد المشتعل",
+      "description": "مهارات فالير بتحط Stack من Ablaze على الأعداء اللي تصيبهم، وبتعملهم Magic Damage بيساوي 1 (+0.2% Total Magic Power)% من الـ Max HP بتاعهم في الثانية لمدة 3 ثواني.\n\nعند 3 Stacks، النار بتنفجر وتعمل Magic Damage بيساوي 5 (+1% Total Magic Power)% من Max HP الهدف وبتعمله Stun لمدة ثانية.\nالهدف بيتعمله Stun من مهارات فالير مرة واحدة بس كل 7 ثواني."
+    },
+    "valir-s1": {
+      "src": "cca788d37e",
+      "name": "Burst Fireball — كرة النار المتفجرة",
+      "description": "فالير بيرمي كرة نار بتنفجر أول ما تخبط أول هدف، بتعمل 235 (+80% Total Magic Power) Magic Damage وبتبطّئه 30% لمدة ثانية. اللهب اللي على الأرض بينفجر بعد ثانية وبيعمل 118 (+40% Total Magic Power) Magic Damage.\n\nفالير بيشحن كرة نار واحدة كل 9 ثواني (لحد شحنتين). لو أصابت بطل عدو أو Legend Creep بترجّع شحنة واحدة فوراً، ولو أصابت Minion بترجّع 4 ثواني من وقت الشحن.\n\nVengeance Flame: بتزوّد مدى إطلاق Burst Fireball بنسبة 30%."
+    },
+    "valir-s2": {
+      "src": "81f776596d",
+      "name": "Searing Torrent — سيل اللهب",
+      "description": "فالير بيطلق موجة لهب في الاتجاه المحدد، بتعمل 200 (+60% Total Magic Power) Magic Damage وبتزقّ الأعداء لورا لحد آخر المسار.\n\nVengeance Flame: الموجة بتعمل حائط نار في آخر مسارها بيفضل 4 ثواني، وبيعمل 100 (+30% Total Magic Power) Magic Damage للأعداء القريبين كل ثانية.\n\nالأعداء اللي تصيبهم الموجة أو حائط النار بيتبطّئوا 25% لمدة ثانية."
+    },
+    "valir-ultimate": {
+      "src": "af086a9c21",
+      "name": "Vengeance Flame — لهب الانتقام",
+      "description": "فالير بيشيل كل التأثيرات السلبية من على نفسه وبياخد 40% Movement Speed بتقل تدريجياً خلال 3 ثواني. وفي نفس الوقت بيستدعي 4 شعلات Vengeance Flame بتقوّي Burst Fireball وSearing Torrent لمدة 9 ثواني."
+    },
+    "vexana-passive": {
+      "src": "f1b7e98515",
+      "name": "Nether Touch — لمسة العالم السفلي",
+      "description": "فيكسانا وحارسها Eternal Guard بيحطوا Nether Touch على الأعداء اللي يصيبوهم.\n\nالعلامة بتفضل 5 ثواني وبتخلّي العدو المصاب ينفجر لما يموت، وبيعمل 108-500 (+60% Total Magic Power) Magic Damage للأعداء القريبين (الضرر الأساسي بيزيد مع الليفل)."
+    },
+    "vexana-s1": {
+      "src": "7de0512e74",
+      "name": "Deathly Grasp — قبضة الموت",
+      "description": "فيكسانا بتطلق Deathly Grasp في الاتجاه المحدد، بتعمل 200 (+60% Total Magic Power) Magic Damage للأعداء اللي في طريقها. بتقف أول ما تخبط بطل عدو، وبتعمله Terrify وتزقّه لورا. بعد شوية صغيرة بتنفجر، وتعمل 200 (+60% Total Magic Power) Magic Damage للأعداء القريبين وبتعملهم Terrify لمدة ثانية."
+    },
+    "vexana-s2": {
+      "src": "ddf40871ce",
+      "name": "Cursed Blast — الانفجار الملعون",
+      "description": "فيكسانا بتعلّم المنطقة المستهدفة بقوة الموتى الأحياء، وبتضربها بعد تأخير 0.8 ثانية وتعمل 580 (+165% Total Magic Power) Magic Damage للأعداء اللي تصيبهم."
+    },
+    "vexana-ultimate": {
+      "src": "03fa6f592a",
+      "name": "Eternal Guard — الحارس الأبدي",
+      "description": "فيكسانا بتستدعي Eternal Guard في المكان المحدد، بيعمل 480 (+60% Total Magic Power) Magic Damage للأعداء اللي يصيبهم وبيعملهم Airborne لمدة 0.8 ثانية. بعدها الـ Eternal Guard بيحارب جنب فيكسانا لمدة 15 ثانية، وضرباته بتعمل 200 (+40% Total Magic Power) (+5% من Max HP الهدف) Magic Damage مع Splash Damage في منطقة واسعة."
+    },
+    "wanwan-passive": {
+      "src": "584ebcd679",
+      "name": "Tiger Pace — خطوة النمر",
+      "description": "أبطال العدو اللي تصيبهم ضربات وانوان بتتكشف نقاط ضعفهم ومكانهم لمدة 5 ثواني. لما وانوان تصيب نقطة ضعف عدو، بتعمل 67 (+3*Hero Level) True Damage زيادة وبتزوّد الضرر اللي بياخده من ضرباتها اللي بعد كده بنسبة 10% لمدة 5 ثواني.\nوانوان تقدر تعمل Dash لمسافة قصيرة بعد كل سهم تطلقه من الـ Basic Attack بتاعها. سرعة الـ Dash بتزيد مع الـ Attack Speed بتاعها."
+    },
+    "wanwan-s1": {
+      "src": "3c4c16b3ac",
+      "name": "Swallow’s Path — مسار السنونو",
+      "description": "وانوان بترمي Fire Swallow في الاتجاه المحدد، بتشغّل Tiger Pace وبتعمل 120 (+40% Total Physical Attack) Physical Damage للأعداء اللي في طريقها. بعدها الـ Fire Swallow بتتحوّل لـ 3 خناجر Swallow Daggers بتلف. بعد تأخير بسيط، الخناجر دي بتطير راجعة لوانوان واحد ورا التاني، وبتعمل 120 (+40% Total Physical Attack) Physical Damage للأعداء وهي راجعة وبتبطّئهم 30% لمدة 1.5 ثانية. الأعداء اللي يتضربوا مرتين بالـ Swallow Daggers بيتعملهم Immobilize لمدة 0.5 ثانية."
+    },
+    "wanwan-s2": {
+      "src": "76895bec3c",
+      "name": "Needles in Flowers — إبر وسط الزهور",
+      "description": "وانوان بتشيل كل التأثيرات السلبية من على نفسها وبتشغّل Tiger Pace. وفي نفس الوقت بترمي Deadly Needles في كل الاتجاهات، بتعمل 150 (+60% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم."
+    },
+    "wanwan-ultimate": {
+      "src": "b4b3fa530e",
+      "name": "Crossbow of Tang — قوس تانج",
+      "description": "وانوان بتنط في الهوا ومحدش يقدر يستهدفها، وبتطلق أسهم ورا بعض بسرعة على بطل العدو المستهدف لمدة 2.5 ثانية، بتعمل 60 (+35% Total Physical Attack) Physical Damage لكل سهم. لو الهدف مات أثناء الهجوم ده، وانوان بتحوّل تلقائياً على بطل عدو تاني في مدى هجومها، وبتاخد 30% Attack Speed، وبتمدّ مدة المهارة ثانية زيادة (التأثير ده ممكن يشتغل لحد 3 مرات). وانوان تقدر تشغّل Tiger Pace لما تقتل عدو وعند نهاية المدة.\nCrossbow of Tang ماينفعش تتستخدم غير على أبطال العدو اللي كل نقاط ضعفهم اتصابت، ووانوان بتاخد 100% Movement Speed طول المدة. الضرر ده بيتحسب Basic Attack Damage، وسرعة الإطلاق بتزيد مع الـ Attack Speed بتاع وانوان."
+    },
+    "x-borg-passive": {
+      "src": "7f2a18708d",
+      "name": "Firaga Armor — درع فيراجا",
+      "description": "درع فيراجا بيورث 160% من الـ Max HP بتاع إكس بورج وبيمتص كل الضرر اللي جاي عليه طول ما هو شغال. لما الدرع يتدمر، إكس بورج بيتدحرج في اتجاه الـ Joystick (بيكون محصّن ضد كل ضرر وهو بيتدحرج). طاقة الدرع بتتجدد تدريجياً وإكس بورج في حالة Armorless State. لما الطاقة تتملي على الآخر، إكس بورج بيلبس الدرع تاني وبيرجّعه بـ 30% HP.\nضربات إكس بورج بتخلّي الأعداء يدخلوا حالة Overheated. الأعداء اللي في حالة Overheated بيوقعوا Firaga Supplies لما ياخدوا ضرر من إكس بورج. لما يلم الإمدادات دي بيرجّع 10% من HP الدرع (أو 10 طاقة وهو في حالة Armorless State).\nمهارات إكس بورج بتعمل True Damage للأعداء اللي في حالة Overheated."
+    },
+    "x-borg-s1": {
+      "src": "b5679c01a1",
+      "name": "Fire Missiles — قذائف اللهب",
+      "description": "إكس بورج بيرش نار، بيعمل 25 (+60% Total Physical Attack) (+40% Total Magic Power) Physical Damage 7 مرات خلال ثانيتين للأعداء اللي قدّامه (75% ضرر على الـ Minions).\n\nArmorless State: منطقة الهجوم بتبقى أضيق بس أطول، والضرر بيقل لـ 60%."
+    },
+    "x-borg-s2": {
+      "src": "f8f70539ad",
+      "name": "Fire Stake — أوتاد النار",
+      "description": "إكس بورج بيطلق 5 أوتاد نار Fire Stakes لقدّام وبيسحبهم تاني بعد 1.7 ثانية. كل وتد بيعمل 50 (+20% Total Physical Attack) Physical Damage وبيشد الأعداء والـ Firaga Supplies اللي في طريقه ناحيته.\n\nArmorless State: إكس بورج بيظبّط قاذف الـ Fire Stake، فالأوتاد بتروح مسافة أبعد وبتبقى أقرب لبعض."
+    },
+    "x-borg-ultimate": {
+      "src": "a822d4f049",
+      "name": "Last Insanity — الجنون الأخير",
+      "description": "إكس بورج بيندفع في الاتجاه المحدد وهو بيلف ويرش نار (مايقدرش يلم Firaga Supplies في الوقت ده)، بيعمل 90 (+60% Extra Physical Attack) (+45% Total Magic Power) Physical Damage 12 مرة وبيبطّئ الأعداء اللي يصيبهم 25%. بيقف أول ما يلمس بطل عدو وبيبطّئه 40% زيادة.\nبعد 3 ثواني، بدلته الآلية بتنفجر وتعمل 300 (+15% من Max HP الهدف) True Damage. لو درعه اتدمر، بينفجر فوراً بس الضرر بيقل لـ 50%. الانفجار بيدمّر درعه، ويشيل كل تأثيرات التحكم، ويلم كل الـ Firaga Supplies القريبة. ماينفعش تستخدمها في حالة Armorless State.\n\nاستخدمها تاني: يوقّف رش النار فوراً وينفجر بدري."
+    },
+    "xavier-passive": {
+      "src": "a6be2fb4af",
+      "name": "Transcendence — التسامي",
+      "description": "لما مهارات زافيير تصيب أبطال العدو، بياخد 60% Movement Speed لمدة 1.2 ثانية (بتقل مع الوقت) وشحنة طاقة واحدة. عند 3 شحنات، مهارته الجاية بتشغّل حالة Transcendence.\n\nTranscendence: في الحالة دي، الـ Cooldown بتاع المهارة الأولى والتانية بيقل 4 ثواني، والـ Ultimate بتقل 36 ثانية. حالة Transcendence بتفضل 5 ثواني وبتتمدّ ثانية زيادة كل مرة مهاراته تصيب أعداء."
+    },
+    "xavier-s1": {
+      "src": "75fc5c8ca4",
+      "name": "Infinite Extension — الامتداد اللانهائي",
+      "description": "زافيير بيطلق Mystic Bullet بتعمل 480 (+100% Total Magic Power) Magic Damage للأعداء اللي تخترقهم.\n\nمسافة طيران الطلقة بتزيد كل مرة تخبط عدو أو الـ Mystic Barrier (لحد 5 مرات)."
+    },
+    "xavier-s2": {
+      "src": "2bfc4621c1",
+      "name": "Mystic Field — الحقل الغامض",
+      "description": "زافيير بيستدعي Mystic Barrier بيفضل 5 ثواني. الأعداء اللي يلمسوا الحاجز بيتبطّئوا 50%، والحلفاء بياخدوا 50% Movement Speed زيادة (بتقل خلال 1.2 ثانية).\n\nلما مهارات زافيير التانية تصيب الحاجز، بيتوسّع ويبقى Mystic Field لمدة 3 ثواني، بيعمل 440 (+130% Total Magic Power) Magic Damage للأعداء اللي جواه وبيعملهم Immobilize لمدة 0.8 ثانية."
+    },
+    "xavier-ultimate": {
+      "src": "549697f0da",
+      "name": "Dawning Light — ضوء الفجر",
+      "description": "زافيير بيطلق شعاع من سحر الـ Mystic في الاتجاه المحدد، بيعمل 600 (+180% Total Magic Power) Magic Damage لكل الأعداء اللي في طريقه.\n\nأول ما يطلقه، بيدخل حالة Transcendence مباشرة وبيجدّد مدتها."
+    },
+    "yi-sun-shin-passive": {
+      "src": "20b7534ffb",
+      "name": "Heavenly Vow — العهد السماوي",
+      "description": "يي سون شين بيهاجم بقوسه الطويل أو بالرمح (Glaive) حسب مسافته من الهدف.\nWeapon Mastery: بعد كل تبديل سلاح، ضربتين الـ Basic Attack الجايين بياخدوا Attack Speed زيادة وبيعملوا 70% و55% Crit Damage بالترتيب. وكمان بياخد 15% Movement Speed لمدة ثانية."
+    },
+    "yi-sun-shin-s1": {
+      "src": "45cc5e05ca",
+      "name": "Traceless — بلا أثر",
+      "description": "يي سون شين بيعمل Dash لقدّام ويقطع بالرمح، بيعمل 150 (+40% Total Physical Attack) Physical Damage وبياخد Control Immunity لمدة 0.4 ثانية.\nكل مرة Weapon Mastery تشتغل، الـ Cooldown بتاع Traceless بيقل ثانية."
+    },
+    "yi-sun-shin-s2": {
+      "src": "78d1526dbf",
+      "name": "Blood Floods — فيضان الدماء",
+      "description": "ضغطة سريعة: يي سون شين بيقطع بسرعة بالرمح، بيعمل 240 (+80% Total Physical Attack) Physical Damage.\nضغطة مطوّلة: يي سون شين بيطلق سهم قوي لقدّام، بيعمل 240 (+80% Total Physical Attack) Physical Damage للهدف (الضرر بيزيد مع مدة الضغط لحد 200%).\nاستخدام المهارة دي بيشغّل Weapon Mastery فوراً."
+    },
+    "yi-sun-shin-ultimate": {
+      "src": "ca8032d608",
+      "name": "Mountain Shocker — مُزلزل الجبال",
+      "description": "يي سون شين بيستدعي سفينة السلحفاة وبيكشف الخريطة كلها لمدة ثانيتين. السفينة بتفضل لحد 10 ثواني، وخلالها بياخد 70% Movement Speed مفاجئة (بتقل لـ 20% خلال ثانيتين).\n\nاستخدمها تاني: يي سون شين بيأمر السفينة تصدم المنطقة المستهدفة، بتعمل 160 (+50% Total Physical Attack) Physical Damage للأعداء في المركز وبتعملهم Stun لمدة 0.8 ثانية. وفي نفس الوقت بيأمر الأسطول البحري يطلق 3 موجات من قذائف المدافع على منطقة أوسع، كل موجة بتعمل 160 (+50% Total Physical Attack) Physical Damage وبتبطّئ الأعداء 30%.\nاستخدام المهارة دي بيشغّل Weapon Mastery فوراً."
+    },
+    "yin-passive": {
+      "src": "23fd975e95",
+      "name": "Leave It to Me — سيبها عليّا",
+      "description": "لو مفيش أي أبطال حلفاء في مدى 4 وحدات من يين، الضرر بتاعه بيزيد لـ 120% وبياخد 8% Spell Vamp."
+    },
+    "yin-s1": {
+      "src": "d804669598",
+      "name": "Charged Punch — اللكمة المشحونة",
+      "description": "يين بياخد 60% Movement Speed زيادة (بتقل خلال 3 ثواني).\nخلال الوقت ده، الـ Basic Attack الجاية بتتقوّى وتعمل 25 (+100% Total Physical Attack) Physical Damage. لو الـ Basic Attack المقوّاة أصابت عدو، يين بيلكم لقدّام بلكمة مشحونة بتعمل 360 (+200% Extra Physical Attack) Physical Damage للأعداء اللي في طريقها.\nلو نفّذ اللكمة المشحونة بنجاح، الـ Cooldown بتاع المهارة بيقل 35%."
+    },
+    "yin-s2": {
+      "src": "af14b5471f",
+      "name": "Instant Blast — الانفجار الفوري",
+      "description": "يين بيعمل Dash لقدّام وبيسيب وراه Golden Ring وهو بيعمل 75 (+35% Extra Physical Attack) Physical Damage للأعداء اللي في الطريق. لو أصاب بطل عدو، بياخد 30% Damage Reduction زيادة لمدة 4 ثواني.\nبعد ثانية واحدة، الـ Golden Ring بتلحق بيين وتعمل 150 (+70% Extra Physical Attack) Physical Damage للأعداء اللي تخترقهم وبتعملهم Stun لمدة ثانية."
+    },
+    "yin-ultimate": {
+      "src": "7629f85705",
+      "name": "My Turn — دوري دلوقتي",
+      "description": "بعد تأخير بسيط، يين بيقفل على بطل عدو (ماينفعش يقفل على حيوانات أليفة أو نسخ) وبيسحبه جوه مجاله الخاص لمدة توصل لـ 8 ثواني وبيتحوّل لـ Lieh. طول ما هما جوه المجال، الاتنين مايتأثروش بمهارات أي أبطال تانيين.\n\nLieh عنده مهارات أقوى و50 Physical Defense وMagic Defense زيادة لمدة 8 ثواني.\nالمجال بيخلص بدري لو واحد منهم مات. لو Lieh قتل العدو بنجاح، بيسترجع 20% من الـ Max HP بتاعه، وبيخرج من المجال والـ Cooldown بتاع Frenzy Strike وInstant Blast بيتصفّر، وبيكمّل قتال كـ Lieh لمدة 8 ثواني.\nلو يين فشل يسحب الهدف للمجال، المهارة بتدخل في Cooldown لمدة 3 ثواني."
+    },
+    "yu-zhong-passive": {
+      "src": "1e7e3f2ef2",
+      "name": "Cursing Touch — اللمسة الملعونة",
+      "description": "يو زونج بيحط Sha Residue على أبطال العدو كل مرة يعملهم ضرر.\n\nالـ Sha Residue بتنفجر أول ما توصل 5 Stacks على هدف، وبعدها بتبدأ تستهلك Stack كل 0.4 ثانية عشان تعمل Physical Damage بيساوي 20 (+20% Extra Physical Attack) (+2.5% من Lost HP الهدف). كل Stack بيتستهلك بيرجّع 6% من Lost HP يو زونج، وكمان بياخد 30% Movement Speed لمدة 3 ثواني."
+    },
+    "yu-zhong-s1": {
+      "src": "f898d18a79",
+      "name": "Dragon Tail — ذيل التنين",
+      "description": "يو زونج بيشحن عباءته بقوته ويحوّلها لسلاح يبدأ يهاجم الأعداء القريبين بعد تأخير بسيط. الجزء الداخلي من العباءة بيعمل 220 (+100% Extra Physical Attack) Physical Damage، أما الحافة الحادة فبتعمل 275% ضرر وبتحط 2 Stacks من Sha Residue."
+    },
+    "yu-zhong-s2": {
+      "src": "518bb88435",
+      "name": "Soul Grip — قبضة الروح",
+      "description": "يو زونج بيطلق روح التنين Dragon Soul، بيعمل 150 (+120% Extra Physical Attack) Physical Damage لكل الأعداء اللي قدّامه وبيبطّئهم 60% لمدة ثانية.\n\nأول ما يصيب عدو، الـ Basic Attack الجاية ليو زونج بتتقوّى وتعمل 108 (+100% Total Physical Attack) Physical Damage. لو أصاب أكتر من عدو، الـ Basic Attack المقوّاة بتحط Stacks متعددة من Sha Residue وبتعمل ضرر يوصل لـ 200%."
+    },
+    "yu-zhong-s3": {
+      "src": "33fb8f1b27",
+      "name": "Furious Dive — الغوص الغاضب",
+      "description": "يو زونج بينط بكل قوته ناحية المنطقة المحددة، بيعمل 180 (+90% Extra Physical Attack) Physical Damage، وبيقدر يعمل Dash مرة تانية في اتجاه حركته.\nبعد تأخير بسيط، الأعداء اللي جوه منطقة التأثير بيتعملهم Airborne لمدة 0.6 ثانية وبياخدوا 180 (+90% Extra Physical Attack) Physical Damage زيادة."
+    },
+    "yu-zhong-ultimate": {
+      "src": "3ba847a3f3",
+      "name": "Black Dragon Form — هيئة التنين الأسود",
+      "description": "بعد شحن لمدة 0.6 ثانية، يو زونج بيتحوّل لهيئة التنين الأسود Black Dragon Form. لمدة توصل لـ 7 ثواني، مايقدرش يستخدم مهارات تانية بس بيتحرك بحرية وبيزقّ أبطال العدو اللي في طريقه وهو بيعمل 180 (+80% Total Physical Attack) Physical Damage. كمان بياخد 1000 (+200% Extra Physical Attack) Max HP، وبيبقى محصّن ضد تأثيرات التحكم، وبيعدّي العوائق في الهيئة دي.\nأول ما يخرج من Black Dragon Form، يو زونج بيدخل هيئة Dragonoid Form وبياخد مدى زيادة لكل مهاراته لمدة 10 ثواني."
+    },
+    "yve-passive": {
+      "src": "a9299d96b1",
+      "name": "Galactic Power — قوة المجرة",
+      "description": "لما إيف تعمل ضرر لأبطال العدو بمهاراتها، بتاخد Galactic Power (الـ Cooldown: 0.5 ثانية) لحد 3 Stacks. كل Stack بيدي إيف Shield بمقدار 120 (+10*Hero Level) (+50% Total Magic Power) لمدة 3 ثواني."
+    },
+    "yve-s1": {
+      "src": "ca80f2eae4",
+      "name": "Void Blast — انفجار الفراغ",
+      "description": "إيف بتفجّر طاقة المجرة في المكان المحدد، بتعمل 290 (+150% Total Magic Power) Magic Damage للأعداء اللي في المنطقة.\nلو أصابت عدو بنجاح، إيف بتاخد 55% Movement Speed زيادة (بتتقلّل للنص لو الهدف مش بطل) وبتقل تدريجياً خلال ثانية."
+    },
+    "yve-s2": {
+      "src": "4fbf051558",
+      "name": "Void Crystal — كريستالة الفراغ",
+      "description": "إيف بتستدعي Void Crystal في المكان المحدد، بتعمل 220 (+40% Total Magic Power) Magic Damage للأعداء القريبين.\n\nاستخدمها تاني: إيف بتأمر الكريستالة تطلق طاقة متجسدة في الاتجاه المحدد لمدة 2.7 ثانية، بتعمل 75 (+10% Total Magic Power) Magic Damage كل 0.45 ثانية للأعداء اللي تصيبهم وبتبطّئهم 20%. الأعداء اللي يتضربوا أكتر من مرة بيتبطّئوا 4% زيادة عن كل ضربة بعد الأولى (لحد 40%)."
+    },
+    "yve-ultimate": {
+      "src": "b32a7f3d57",
+      "name": "Real World Manipulation — التلاعب بالعالم الحقيقي",
+      "description": "إيف بتعمل Starfield بيفضل 15 ثانية. خلال المدة دي تقدر تضغط أو تسحب على الشاشة عشان تهاجم لحد 20 مرة.\nالضغط (Tap): بيعمل 340 (+150% Total Magic Power) Magic Damage للأعداء في المنطقة المستهدفة.\nالسحب (Swipe): بيعمل 85 (+10% Total Magic Power) Magic Damage كل 0.45 ثانية للأعداء في المنطقة المستهدفة لمدة 2.7 ثانية وبيبطّئهم 40%.\nالأعداء اللي يدخلوا أو يخرجوا من الـ Starfield بيتعملهم Immobilize لمدة 0.8 ثانية (مرة واحدة بس على نفس الهدف).\nمحدش يقدر يحرّك إيف من مكانها طول ما الـ Starfield شغال، والـ Starfield بيفضل شغال حتى لو إيف اتعملها تحكم (ماعدا الـ Suppression)."
+    },
+    "zetian-passive": {
+      "src": "b46b1f27e4",
+      "name": "Celestial Armament — العتاد السماوي",
+      "description": "Phoenix Crown: لما زيتيان تصيب أبطال العدو بـ Phoenix Strike أو Phoenix Descent، بتاخد 1% Spell Vamp لمدة 5 ثواني (لحد 10 Stacks).\n\nCelestial Robe: قوة العنقاء بتحمي زيتيان بشكل دوري، فبتزقّ وتعمل Stun لأي بطل عدو يقرب منها وتعمله 90 (+10*Hero Level) (+50% Total Magic Power) Magic Damage. وكمان بتاخد Shield بمقدار 300 (+20*Hero Level) (+50% Total Magic Power) لمدة 3 ثواني. الـ Cooldown: 120 ثانية."
+    },
+    "zetian-s1": {
+      "src": "ec8047280b",
+      "name": "Phoenix Strike — ضربة العنقاء",
+      "description": "زيتيان بتطلق Phoenix Wave في الاتجاه المحدد. لو أصابت عدو، بتطلق موجة تانية تلقائياً (لحد 3 مرات). زيتيان تقدر تستخدم مهارات تانية خلال الوقت ده.\n\nالموجات بتعمل 150 (+50% Total Magic Power)، و150 (+50% Total Magic Power)، و360 (+120% Total Magic Power) Magic Damage بالترتيب. الموجة التالتة ليها مساحة أكبر وبتشد الأعداء ناحية اتجاه الإطلاق (مايتحسبش تأثير تحكم).\n\nنسبة الـ Spell Vamp على الـ Minions هي 65% بس."
+    },
+    "zetian-s2": {
+      "src": "a201fb02a9",
+      "name": "Phoenix Descent — هبوط العنقاء",
+      "description": "زيتيان بتستدعي Phoenix Spirit في المكان المحدد، بيعمل 150 (+45% Total Magic Power) Magic Damage وبيبطّئ الأعداء اللي في المنطقة 50% لفترة قصيرة. الـ Phoenix Spirit بيحوم في المكان لمدة 3 ثواني، بيعمل 20 (+10% Total Magic Power) Magic Damage كل 0.5 ثانية وبيقلّل الـ Magic Defense بتاع الأعداء 10% وهو بيكشف المنطقة اللي حواليهم.\nوطول ما الـ Phoenix Spirit شغال، زيتيان تقدر تستخدم المهارة تاني عشان تأمره يندفع لمكان محدد، ويعمل 150 (+45% Total Magic Power) Magic Damage ويبطّئ الأعداء 50% لفترة قصيرة أول ما يوصل."
+    },
+    "zetian-ultimate": {
+      "src": "22c36c4723",
+      "name": "Fury of the Phoenix — غضب العنقاء",
+      "description": "زيتيان بتستدعي إرادتها الإلهية وقلوب شعبها، وبتدي كل أبطال الحلفاء 40% Movement Speed بتقل تدريجياً خلال 3 ثواني، وفي نفس الوقت بتنزل العقاب الإلهي على كل أبطال العدو، بتعملهم 400 (+100% Total Magic Power) Magic Damage وبتعملهم Stun لمدة 0.8 ثانية. زيتيان بتكشف رؤية كل أبطال العدو خلال الوقت ده.\nزيتيان تقدر تستخدم مهارات تانية وهي بتشحن المهارة دي."
+    },
+    "zhask-passive": {
+      "src": "c3cea2e378",
+      "name": "Decimation — الإبادة",
+      "description": "أول ما يموت، زاسك بيستدعي Nightmaric Spawn هايج في مكانه، وبيفقد HP تدريجياً مع الوقت لحد ما يموت."
+    },
+    "zhask-s1": {
+      "src": "aff66fce93",
+      "name": "Nightmaric Spawn — وليد الكابوس",
+      "description": "زاسك بيستدعي Nightmaric Spawn بيورث 55% من الـ Max HP والـ Hybrid Defense والـ Magic Power بتوعه. بيطلق Death Ray تلقائياً على الأعداء القريبين، بيعمل 55 (+20% Magic Power) (+20% Extra Attack Speed) Magic Damage وبيبطّئهم لحد 30%. بيختفي لو زاسك بعد عنه زيادة عن اللزوم.\n\nالـ Death Ray بيتحسب Basic Attack بس مايقدرش يعمل Crit.\n\nمعزّز بالاندماج (Fusion Enhanced): الـ Nightmaric Spawn بيعمل 180% ضرر وتقدر تغيّر مكانه."
+    },
+    "zhask-s2": {
+      "src": "8a87b1a363",
+      "name": "Mind Eater — آكل العقول",
+      "description": "زاسك بيطلق شعاع نفسي مخترق في الاتجاه المحدد، بيعمل 300 (+100% Total Magic Power) Magic Damage. بعدها الـ Nightmaric Spawn بيهاجم الأعداء اللي أصابهم Mind Eater، ويعملهم 120 (+80% Total Magic Power) Magic Damage وStun لمدة 0.5 ثانية.\n\nمعزّز بالاندماج (Fusion Enhanced): ضرر Mind Eater بيزيد لـ 540 (+180% Total Magic Power)."
+    },
+    "zhask-s3": {
+      "src": "19fa835f36",
+      "name": "Hive Clones — نسخ الخلية",
+      "description": "زاسك بيطلق سرب من Hive Clones في الاتجاه المحدد. النسخ بتنفجر أول ما تخبط عدو، بتعمل 55 (+18% Total Magic Power) Magic Damage وبتقلّل الـ Movement Speed بتاعه 80% لمدة ثانية.\nلو الـ Hive Clones ماخبطتش أي هدف، بتدفن نفسها في الأرض عشان تعمل كمين للأعداء اللي بيعدّوا.\n\nمعزّز بالاندماج (Fusion Enhanced): زاسك بيطلق كذا سرب من Hive Clones.\nالضرر المتكرر على نفس الهدف بيقل لـ 20%."
+    },
+    "zhask-ultimate": {
+      "src": "fbd0752980",
+      "name": "Dominator's Descent — هبوط المُهيمن",
+      "description": "زاسك بيختار منطقة مستهدفة عشان يستدعي Nightmaric Spawn مقوّى ويندمج معاه. الـ Nightmaric Spawn بيورث 100% من خصائصه وبياخد خصائص زيادة، ومهارات زاسك بتتعزّز طول فترة الاندماج.\n\nاستخدمها تاني: زاسك بينزل فوراً من على الـ Nightmaric Spawn وبيفقد التعزيز."
+    },
+    "zhuxin-passive": {
+      "src": "68628e1234",
+      "name": "Crimson Butterflies — الفراشات القرمزية",
+      "description": "كل مرة زوكسين تشحن Lantern Flare، بتحوّل الـ Mana اللي اتصرفت لحد 15 فراشة Crimson Butterflies تمشي ورا الـ Spirit Lantern بتاعها. بعد ما زوكسين توقّف شحن Lantern Flare، الفراشات القرمزية بتختفي تدريجياً وكل واحدة بترجّع 5% من الـ Max Mana بتاعتها.\nزوكسين عندها Max Mana أساسية عالية بطبيعتها، بس ما بتزيدش مع الليفل."
+    },
+    "zhuxin-s1": {
+      "src": "5a1f0de4b4",
+      "name": "Fluttering Grace — رشاقة الرفرفة",
+      "description": "زوكسين بتعمل 150 (+30% Total Magic Power) Magic Damage لكل الأعداء في منطقة على شكل مروحة وبتحط 1 Stack من Soul Snare. وكمان بتبطّئ كل أبطال العدو اللي تصيبهم 20% وبتاخد هي 20% Movement Speed زيادة لمدة 1.5 ثانية."
+    },
+    "zhuxin-s2": {
+      "src": "6a4cb242a8",
+      "name": "Lantern Flare — وهج الفانوس",
+      "description": "الضغط المطوّل (Hold): اضغط مع الاستمرار على زرار المهارة عشان تحرّك الـ Spirit Lantern. بيعمل 35 (+30% Total Magic Power) Magic Damage لكل الأعداء اللي في المدى كل 0.33 ثانية (المكافأة السحرية بتزيد لـ 60% ضد الـ Minions) وبيحط Soul Snare على أبطال العدو اللي يصيبهم. لما بطل عدو يوصل لـ 10 Stacks من Soul Snare، الفراشات القرمزية بتمسكه وتشده لفوق Airborne لمدة ثانية.\n\nالإفلات (Release): بترمي كل الأعداء الممسوكين على المكان المحدد، وبتعمل 200 (+150% Total Magic Power) (+10% من Max HP الهدف الممسوك) Magic Damage لكل الأعداء اللي في المنطقة. لو عدو اتضرب أكتر من مرة، الضرر اللي بعد كده بيقل بنسبة 80%.\n\nبعد ما هدف يتمسك، الـ Soul Snare ماينفعش تتراكم عليه تاني لمدة 4 ثواني، وخلال الوقت ده المهارة بتعمل 15% ضرر زيادة على الهدف ده."
+    },
+    "zhuxin-ultimate": {
+      "src": "f802ad4507",
+      "name": "Crimson Beacon — المنارة القرمزية",
+      "description": "زوكسين بتعمل Blink للمكان المحدد، وبتاخد Shield بمقدار 400 (+100% Total Magic Power) وبتعمل مجال بيفضل 6 ثواني. المجال بيعمل 30 (+10% Total Magic Power) Magic Damage وبيحط 1 Stack من Soul Snare على الأعداء القريبين كل 0.5 ثانية."
+    },
+    "zilong-passive": {
+      "src": "6b12d31337",
+      "name": "Dragon Flurry — وابل التنين",
+      "description": "بعد ما يعمل ضرر 3 مرات بالـ Basic Attacks أو المهارات، زيلونج بيشغّل Dragon Flurry في الـ Basic Attack الجاية وبيضرب الهدف 3 مرات. كل ضربة بتعمل 80 (+30% Total Physical Attack) Basic Attack Damage وبتعالجه بـ 50 (+20% Total Physical Attack) HP.\n\nالـ Basic Attack بتاعة زيلونج بتعمل 100 (+80% Total Physical Attack) Physical Damage.\n\nلو الـ HP بتاع الهدف أقل من 50%، كل الضرر اللي بتعمله مهارات زيلونج والـ Basic Attacks بتاعته بيزيد بمقدار 30."
+    },
+    "zilong-s1": {
+      "src": "0ce4bcaffd",
+      "name": "Spear Flip — قلبة الرمح",
+      "description": "زيلونج بيحدف العدو المستهدف فوق دماغه لورا، وبيعمله 250 (+80% Total Physical Attack) Physical Damage."
+    },
+    "zilong-s2": {
+      "src": "db12d90448",
+      "name": "Spear Strike — طعنة الرمح",
+      "description": "زيلونج بيندفع على العدو المستهدف، بيعمل 250 (+60% Total Physical Attack) Physical Damage وبيقلّل الـ Physical Defense بتاعه بمقدار 15 لمدة ثانيتين.\n\nالـ Cooldown بتاع Spear Strike بيتصفّر كل مرة زيلونج يقتل عدو."
+    },
+    "zilong-ultimate": {
+      "src": "cc73b93a6d",
+      "name": "Supreme Warrior — المحارب الأعلى",
+      "description": "زيلونج بيشيل كل تأثيرات الـ Slow من على نفسه وبياخد 40% Movement Speed، و35% Attack Speed، وSlow Immunity لمدة 7.5 ثانية.\n\nخلال الوقت ده، Dragon Flurry بتشتغل كل ضربتين (بدل كل 3 ضربات)."
+    }
+  }
+}

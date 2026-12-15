@@ -12,6 +12,7 @@ import { createNodeSqlDatabase } from './nodeSqlite';
 const seedPath = new URL('../../../../../packages/shared/seed/mlbb-seed.json', import.meta.url);
 const loadSeed = (): GameDataset => JSON.parse(readFileSync(seedPath, 'utf8')) as GameDataset;
 const SEED_VERSION = loadSeed().meta.dataVersion;
+const SEED_HERO_COUNT = loadSeed().heroes.length;
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 async function seededDb() {
@@ -25,7 +26,7 @@ function fakeSource(payload: unknown, overrides: Partial<{ version: number; chec
   const source: SyncSource = {
     fetchLatestVersion: async () => ({
       version: overrides.version ?? SEED_VERSION + 1,
-      schemaVersion: overrides.schemaVersion ?? 1,
+      schemaVersion: overrides.schemaVersion ?? 2,
       gameVersionId: '1.9.62',
       checksum: overrides.checksum ?? sha256(canonicalJson(payload)),
     }),
@@ -72,7 +73,7 @@ describe('bootstrap', () => {
     const info = await repo.getDataInfo(db);
     assert.equal(info?.dataVersion, SEED_VERSION);
     assert.equal(info?.origin, 'bundled');
-    assert.equal((await repo.getHeroes(db)).length, 12);
+    assert.equal((await repo.getHeroes(db)).length, SEED_HERO_COUNT);
   });
 
   it('re-imports when an app update bundles a newer seed', async () => {
@@ -214,7 +215,7 @@ describe('sync', () => {
     const { source } = fakeSource(broken);
     const result = await syncGameData(db, source);
     assert.equal(result.status, 'error');
-    assert.equal((await repo.getHeroes(db)).length, 12);
+    assert.equal((await repo.getHeroes(db)).length, SEED_HERO_COUNT);
     assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION);
   });
 
@@ -238,6 +239,6 @@ describe('sync', () => {
     assert.equal((await syncGameData(db, source)).status, 'error');
     db.transaction = original;
     assert.equal((await repo.getDataInfo(db))?.dataVersion, SEED_VERSION);
-    assert.equal((await repo.getHeroes(db)).length, 12);
+    assert.equal((await repo.getHeroes(db)).length, SEED_HERO_COUNT);
   });
 });

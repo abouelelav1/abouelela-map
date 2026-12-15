@@ -1,0 +1,314 @@
+{
+  "skills": {
+    "lylia-s1": {
+      "src": "f1545f3626",
+      "name": "Magic Shockwave — موجة الصدمة السحرية",
+      "description": "ليليا بتبعت Gloom بموجة صدمة، بيعمل 250 (+100% Total Magic Power) Magic Damage للأعداء في خط مستقيم وبيبطّئهم 30% لمدة 1.5 ثانية.\nلو Gloom لمس Shadow Energy، بيبلعها ويفجّرها."
+    },
+    "lylia-s2": {
+      "src": "7611bfaffb",
+      "name": "Shadow Energy — طاقة الظل",
+      "description": "ليليا بتكثّف Shadow Energy في المنطقة المستهدفة، بتعمل 90 (+50% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 80% لفترة قصيرة.\nالـ Shadow Energy بتنفجر لما Gloom يبلعها، وبتعمل 220 (+115% Total Magic Power) Magic Damage للأعداء القريبين. كل ترقية لـ Gloom بتزوّد ضرر الانفجار 20% (لحد 80%).\nGloom بيرجّع 20% من وقت شحن Shadow Energy لما يصيب بطل عدو.\nليليا بتبدأ بمهارة Shadow Energy، وبتخزّن شحنة واحدة كل 6 ثواني."
+    },
+    "lylia-ultimate": {
+      "src": "47e07d885b",
+      "name": "Black Shoes — الحذاء الأسود",
+      "description": "ليليا بترجع لمكان الحذاء الأسود من 4 ثواني فاتت، وبترجّع الـ HP والـ Mana بتوعها لحالتهم السابقة وبتستعيد 10% Max HP زيادة.\nوكمان بتاخد 20% Movement Speed لمدة ثانيتين."
+    },
+    "marcel-passive": {
+      "src": "dca47ae527",
+      "name": "Platinum Snap — لقطة البلاتين",
+      "description": "روح مارسيل المنقسمة، Clemar، بتدخل الكاميرا عشان تجمّد اللحظة. الـ Basic Attacks بتاعته بتعمل 50 (+40% Total Physical Attack) (+40% Total Magic Defense) (+40% Total Physical Defense) Physical Damage. والـ Extra Max HP بتاعه بيتحوّل لـ 1.5% Hybrid Defense.\n\nClemar بيلتقط صور تلقائيًا لأبطال العدو القريبين من مارسيل، وبيسبّب Frozen Moment قصيرة وبيعمل 20 (+5% من Max HP) True Damage (بيفعّل Attack Effects). وكمان بيدي Shield بنفس القيمة لمارسيل ولبطل حليف قريب. الـ Cooldown: 12 ثانية لكل هدف."
+    },
+    "marcel-s1": {
+      "src": "84f69c812c",
+      "name": "Framed Moment — لحظة في الإطار",
+      "description": "Clemar بيركّز على منطقة حوالين مارسيل، وبيبطّئ أبطال العدو جواها 60%.\nبعد 2.5 ثانية، بيكمّل اللقطة وبيعمل 300 (+50% Total Physical Attack) (+120% Total Magic Defense) (+120% Total Physical Defense) Physical Damage للأعداء اللي جواها."
+    },
+    "marcel-s2": {
+      "src": "92763c5362",
+      "name": "Tracking Shot — لقطة التتبّع",
+      "description": "وقت إلهام الفنان! مارسيل بيدخل حالة Tracking Haste لمدة 3 ثواني، وبياخد 15% Movement Speed. البونص ده بيزيد لـ 75% لما يتحرّك ناحية بطل عدو.\n\nاستخدمها تاني: مارسيل بيعمل Dash في الاتجاه المستهدف، وبيسيب وراه طيف تصوير بينما منطقة Framed Moment بتفضل في مكانها الأصلي."
+    },
+    "marcel-ultimate": {
+      "src": "706d4b8a20",
+      "name": "Golden Hour — الساعة الذهبية",
+      "description": "مارسيل وClemar بيعملوا جلسة تصوير مشتركة. بعد تأخير قصير، Clemar بياخد لقطة بزاوية واسعة للمنطقة المستهدفة لمدة ثانيتين. خلال الوقت ده، مارسيل بيدخل حالة Tracking Haste طول ما هو جوه المنطقة. كل الوحدات التانية في المنطقة بتدخل في Frozen Moment وبتبقى محصّنة ضد كل التأثيرات ما عدا اللي من مارسيل. كل المقذوفات كمان بتتجمّد وبتكمّل بعد تأخير (المقذوفات الموجّهة بتعمل 50% ضرر).\n\nGolden Hour بتصفّر الـ Cooldown بتاع Platinum Snap لكل بطل عدو.\nأبطال الحلفاء اللي معاهم Shield من Platinum Snap يقدروا يتحرّكوا بحرّية جوه المنطقة."
+    },
+    "martis-passive": {
+      "src": "46a5e6164c",
+      "name": "Asura's Wrath — غضب أسورا",
+      "description": "كل مرة مارتيس يستخدم مهارة، الـ Attack Speed بتاعه بيزيد 30%، بحد أقصى 120%. بيستمر 4 ثواني. وبياخد (8 × ليفل البطل) Physical Attack زيادة لما يوصل لأقصى Stacks."
+    },
+    "martis-s1": {
+      "src": "7b6516ea5c",
+      "name": "Asura Aura — هالة أسورا",
+      "description": "مارتيس بيسحب الأعداء لمنطقة على شكل مروحة قدّامه وبيعمل 350 (+130% Extra Physical Attack) Physical Damage، وبيبطّئهم 40% لمدة ثانيتين."
+    },
+    "martis-s2": {
+      "src": "095a4c814c",
+      "name": "Mortal Coil — اللفة القاتلة",
+      "description": "مارتيس بيضرب في الاتجاه المستهدف 3 مرات، كل مرة بيعمل 225 (+120% Extra Physical Attack) Physical Damage للأعداء اللي يصيبهم. الأعداء اللي يتصابوا بالضربة الأولى والتالتة بيتزقّوا لورا كمان. تقدر تغيّر اتجاه الهجوم مرة واحدة باستخدام الـ Joystick.\n\nاستخدمها تاني: مارتيس بينط في الاتجاه المستهدف، بيعمل 300 (+150% Extra Physical Attack) Physical Damage للأعداء في طريقه وبيعملهم Airborne.\nمارتيس بياخد Control Immunity و60% Damage Reduction وهو بيستخدم المهارة دي."
+    },
+    "martis-ultimate": {
+      "src": "3959454f88",
+      "name": "Decimation — الإبادة",
+      "description": "مارتيس بيندفع ناحية بطل عدو محدد، بيعمل 700 (+120% Total Physical Attack) Physical Damage (بيعمل True Damage لو الـ HP بتاع العدو أقل من 50%).\nلو العدو مات بالمهارة دي، مارتيس يقدر يستخدم المهارة تاني خلال 10 ثواني وبياخد 100% Movement Speed زيادة بتقل تدريجيًا على مدار 5 ثواني. كل استخدام متتالي بيزوّد ضرر المهارة 15% (لحد 30%)."
+    },
+    "masha-passive": {
+      "src": "0b4d560f82",
+      "name": "Primal Pact — العهد البدائي",
+      "description": "بركة الدب: ماشا عندها 3 أشرطة HP، كل واحد بيورث 50% من بونص الـ HP بتاع الـ Equipment بتاعتها. كل مرة شريط HP يتكسر، بتشيل تأثيرات التحكم من عليها وبتصد ضربة ضرر واحدة. لما تعمل ضرر لأبطال العدو أو الـ Creeps بتبني Feral، واللي بيتحوّل لـ HP بعد ما تطلع من القتال.\nقوة البريّة: لما مهارات ماشا تعمل ضرر لبطل عدو، بيظهر Wound على جنب عشوائي من الهدف. لما تكسر الـ Wound بـ Basic Attack بتدخل حالة Feral.\nحالة Feral: لمدة 3 ثواني، ماشا بتاخد 15 (+1 × ليفل البطل)% Resilience وAttack Speed وMovement Speed. الـ 3 Basic Attacks الجايين بتوعها بيتحوّلوا لضربات مخالب على شكل مروحة، بتعمل Physical Damage زيادة يساوي 3 (+0.5% Extra Physical Attack) (+0.2 × ليفل البطل)% Max HP للأعداء في المنطقة (مش ضد الـ Turrets) وبتستعيد 4 (+0.4 × ليفل البطل)% HP.\nلو كسرت Wound تاني أثناء حالة Feral بتجدّد مدة الحالة. تقدر تخزّن لحد 6 ضربات مخالب."
+    },
+    "masha-s1": {
+      "src": "53a6539d3a",
+      "name": "Feral Swipe — ضربة وحشية",
+      "description": "ماشا بتطلق طاقة لقدّام، بتعمل 250 (+55% Total Physical Attack) Physical Damage للأعداء في طريقها. وبتعمل 150% ضرر على الـ Minions."
+    },
+    "masha-s2": {
+      "src": "094248a843",
+      "name": "Claw Strike — ضربة المخالب",
+      "description": "ماشا بتعمل Dash في الاتجاه المستهدف، بتعمل 120 (+80% Extra Physical Attack) Physical Damage وبتقلّل Movement Speed أبطال العدو 50% لمدة ثانية لما تصيبهم.\n\nكل مرة شريط HP يخلص، الـ Cooldown بتاع Claw Strike بيتصفّر."
+    },
+    "masha-ultimate": {
+      "src": "7bb21802e4",
+      "name": "Savage Maul — الافتراس الوحشي",
+      "description": "ماشا بتندفع ناحية بطل عدو، بتعمل 300 (+50% Extra Max HP) Physical Damage وبتعمله Stun لمدة ثانية وهي بتزقّ الأعداء القريبين لورا."
+    },
+    "mathilda-passive": {
+      "src": "070e7fed4b",
+      "name": "Ancestral Guidance — إرشاد الأجداد",
+      "description": "ماثيلدا بتجمع Ancestral Guidance وهي بتتحرّك. لما تتشحن بالكامل، الـ Basic Attack الجاية بتاعتها بتبقى معزّزة، بتعمل 200 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage للهدف وبتديها 80 Movement Speed زيادة بتقل على مدار 2.5 ثانية."
+    },
+    "mathilda-s1": {
+      "src": "142af53002",
+      "name": "Soul Bloom — تفتّح الأرواح",
+      "description": "ماثيلدا بتتناغم مع قوة أجدادها لمدة 4 ثواني، وبتجذب أرواح مضيئة كل ما تتحرّك مسافة أكبر (لحد 6 أرواح).\n\nفي نهاية مدة المهارة، أو لما ماثيلدا تستخدم المهارة تاني، الأرواح بتدور على الأعداء القريبين وتهاجمهم، كل روح بتعمل 275 (+125% Total Magic Power) Magic Damage وبتكشف أماكن الأعداء لفترة قصيرة. الضرر المتتالي من الأرواح على نفس الهدف بيقل لـ 40%."
+    },
+    "mathilda-s2": {
+      "src": "eeec1e7fe9",
+      "name": "Guiding Wind — الرياح المرشدة",
+      "description": "ماثيلدا بتنط في الاتجاه المستهدف وتعمل مجال حواليها، وبتاخد Shield بقيمة 350 (+180% Total Magic Power) و25% Movement Speed زيادة لمدة 3 ثواني. أبطال الحلفاء اللي يلمسوا المجال بياخدوا 50% Shield وGuiding Wind. أول بطل حليف يفعّل Guiding Wind بيتسحب ناحية ماثيلدا، والاتنين بياخدوا نفس زيادة الـ Movement Speed.\n\nلما تستخدم المهارة دي أثناء Circling Eagle، ماثيلدا مش بتغيّر مكانها.\nGuiding Wind بتنتهي بعد ثانيتين من خروج البطل من مجال ماثيلدا."
+    },
+    "mathilda-ultimate": {
+      "src": "3a002f60e6",
+      "name": "Circling Eagle — النسر المحلّق",
+      "description": "ماثيلدا بتحط Soul Mark على بطل العدو المستهدف وبتلف حواليه لمدة توصل لـ 3.5 ثانية، وخلال الوقت ده الأرواح بتاعتها بتطير على الأعداء القريبين، كل واحدة بتعمل 40 (+15% Total Magic Power) Magic Damage. الـ Soul Mark كمان بتبطّئ الهدف 15% وSoul Bloom بتدي أولوية للهدف اللي عليه Soul Mark.\nخلال المدة دي، ماثيلدا تقدر تختار منطقة تعمل Dash ليها. وفي نهاية المدة، بتعمل Dash على الهدف اللي عليه Soul Mark، بتعمل 320 (+120% Total Magic Power) Magic Damage وبتعمل Airborne للأعداء في طريقها لمدة 0.6 ثانية، وبتنقل الـ Soul Mark لأول بطل عدو تعمله Airborne، وبتقلّل الـ Cooldown بتاع المهارة 40%.\nماثيلدا بتاخد Control Immunity وShield بقيمة 400 (+180% Total Magic Power) طول مدة المهارة."
+    },
+    "melissa-passive": {
+      "src": "d150d7d491",
+      "name": "Doll Buster — قاهرة الدُمى",
+      "description": "\"محل الخياطة بتاعي شاطر في تصليح و'تأديب' الدُمى. مش كده يا Muddles؟\"\n\n(ميليسا بتعمل 125% ضرر على الـ Minions والـ Creeps والوحدات المستدعاة.)"
+    },
+    "melissa-s1": {
+      "src": "a557fb999e",
+      "name": "Falling! — بسقط!",
+      "description": "\"اتفرجوا عليّا وأنا بتزحلق لقدّام وأزوّد الـ Attack Speed لمدة 2.5 ثانية— آه، ده كان ممل أوي…\"\n\n\"يا Muddles، روح الناحية دي!\"\n\"يا Cuddles، تعالى هنا!\""
+    },
+    "melissa-s2": {
+      "src": "e0eb603b8a",
+      "name": "Eyes on You! — عيني عليك!",
+      "description": "\"الخطة كالتالي: أرمي Muddles عشان يثبّت الأشرار، وبعدها... أنا اللي باخد الأضواء!\"\n\"أنا بغرز الإبر في الأشرار بينما Giggles بيضرب Muddles عشان يديهم علقة هما كمان! هيي، تحفة!\"\n\n(Muddles بيعمل 175 (+50% Total Physical Attack) Physical Damage في أول ضربة وبيربط الأعداء القريبين لمدة توصل لـ 6 ثواني. الأعداء المربوطين بيتبطّئوا 60%، وبيقل التبطيء على مدار 1.5 ثانية. يقدروا يفكّوا الربط لو خرجوا بره المدى. Muddles بيرجع لميليسا بدري لو مفيش أعداء قريبين، أو فورًا لو ميليسا بعدت أوي. لما Muddles يكون موجود، اضربه مباشرة. الضرب بالطريقة دي مش بيفعّل ضرر الضربات المتعددة. Giggles بيضرب Muddles بس لما يكون عند ميليسا هدف للـ Basic Attack. كل ضربة على Muddles بتعمل 50% من الضرر ده للأعداء المربوطين.)"
+    },
+    "melissa-ultimate": {
+      "src": "f329ecc38b",
+      "name": "Go Away! — ابعدوا عني!",
+      "description": "\"يا Cuddles، احميني! لمدة 4 ثواني، متخلّيش ولا شرير يقرّب. إلا لو أنا قولت غير كده!\"\n\n(أول ما تتفعّل، ميليسا بتاخد Shield بقيمة 300 (+200% Extra Physical Attack) وبتزقّ الأعداء اللي في المنطقة لورا، وبتعمل 500 (+100% Total Magic Power) Magic Damage. الأعداء اللي يحاولوا يدخلوا المجال بيتزقّوا لورا، بياخدوا 50 (+10% Total Magic Power) Magic Damage وبيتبطّئوا لفترة قصيرة. مهارات الحركة بتتقطع إلا لو الهدف عنده Control Immunity.\nالمجال بيتحرّك مع ميليسا مرة واحدة لما تكون على وشك تخرج بره حدوده.)"
+    },
+    "minotaur-passive": {
+      "src": "f7363d3a00",
+      "name": "Rage Incarnate — تجسيد الغضب",
+      "description": "بعد ما يستخدم مهارة، مينوتور بياخد Motivation، وبيستعيد HP يساوي 5 (+1 × ليفل البطل)% من الضرر اللي ياخده من أبطال العدو لمدة 3 ثواني.\n\nفي حالة Enraged: استعادة الـ HP من Motivation بتزيد لـ 200%."
+    },
+    "minotaur-s1": {
+      "src": "098ea72498",
+      "name": "Despair Stomp — دَوسة اليأس",
+      "description": "مينوتور بينط للمكان المستهدف، بيعمل 325 (+60% Total Physical Attack) Physical Damage للأعداء في المنطقة وبيعملهم Airborne لفترة قصيرة. الأعداء اللي يتصابوا بيتبطّئوا 40% كمان بينما مينوتور بيعزّز الـ Basic Attacks بتاعته عشان تعمل 25 (+5% Max HP) Physical Damage زيادة لمدة ثانيتين.\n\nفي حالة Enraged: بيزوّد مدى الـ AOE والضرر بمقدار 25 (+5% Max HP) Physical Damage."
+    },
+    "minotaur-s2": {
+      "src": "5f7232c4c9",
+      "name": "Motivation Roar — زئير التحفيز",
+      "description": "مينوتور بيعالج نفسه والحليف القريب اللي عنده أقل HP، وبيستعيد 220 (+60% Total Magic Power) HP للاتنين. وكمان بيستعيد 8% زيادة من الـ HP اللي فقده.\n\nفي حالة Enraged: مينوتور بيعالج نفسه وكل أبطال الحلفاء القريبين."
+    },
+    "minotaur-ultimate": {
+      "src": "f6fdd2cf46",
+      "name": "Minoan Fury — غضب مينوان",
+      "description": "مينوتور بيدخل حالة Enraged وبيضرب الأرض 3 مرات. أول ضربتين بيعملوا 180 (+85% Total Physical Attack) Physical Damage للأعداء القريبين وبيبطّئوهم 60%، أما الضربة الأخيرة بتعمل 200 (+85% Total Physical Attack) True Damage وبتعمل للأهداف Airborne لمدة 0.8 ثانية. مينوتور بيبقى محصّن ضد تأثيرات التحكم أثناء الهجوم ده.\n\nحالة Enraged بتستمر 12 ثانية وبتعزّز مهارات مينوتور طول المدة."
+    },
+    "minsitthar-passive": {
+      "src": "1e9d7bf754",
+      "name": "Mark of the King — علامة الملك",
+      "description": "الـ Basic Attacks ومهارات مينسيتار بيحطّوا Stack من Mark of the King، لحد 5 Stacks. لما يوصل لأقصى Stacks، الهجمة الجاية بتفجّر كل الـ Stacks بتاعة Mark of the King، بتعمل Physical Damage يساوي 400 (+6% Max HP) من Max HP بتاع مينسيتار وبتعمل Stun للهدف لمدة 0.8 ثانية وفي نفس الوقت بتعالج مينسيتار بـ 400 (+6% Max HP) HP. بتتفعّل مرة واحدة بس كل 6 ثواني على نفس الهدف."
+    },
+    "minsitthar-s1": {
+      "src": "45c9253a95",
+      "name": "Spear of Glory — رمح المجد",
+      "description": "مينسيتار بيطعن برمح المجد لقدّام، بيعمل 175 (+40% Total Physical Attack) Physical Damage وبيبطّئ الأعداء اللي يصيبهم 30%. أبطال العدو اللي يتصابوا بسنّ الرمح بيتعملهم Stun لمدة 0.3 ثانية.\n\nبعد تأخير قصير، مينسيتار بيسحب الرمح لورا، بيعمل 175 (+40% Total Physical Attack) Physical Damage لكل الأعداء في طريقه وبيسحب أبطال العدو ناحيته. الأبطال المسحوبين بيتعملهم Stun لمدة توصل لـ 0.8 ثانية حسب المسافة اللي اتسحبوها."
+    },
+    "minsitthar-s2": {
+      "src": "c3828fd575",
+      "name": "Shield Assault — هجوم الدرع",
+      "description": "مينسيتار بيصحّي القوة اللي في درعه ويطلقها، بيعمل 100 (+45% Total Physical Attack) Physical Damage لكل الأعداء في منطقة مستطيلة وبيبطّئهم 80% (التبطيء بيقل بسرعة على مدار ثانيتين). في نفس الوقت بيدخل حالة Phalanx لمدة 3 ثواني، بتقلّل الضرر اللي بياخده من قدّام 25% وبتعزّز الـ Basic Attack بتاعته عشان يضرب بسرعة منطقة قدّامه بـ 100 (+45% Total Physical Attack) Physical Damage في كل ضربة."
+    },
+    "minsitthar-ultimate": {
+      "src": "b10cdf533e",
+      "name": "King's Calling — نداء الملك",
+      "description": "مينسيتار بيندفع لقدّام ويستدعي 4 حراس ملكيين يعملوا مجال حواليه. الحراس الملكيين مش بيقدروا يتحرّكوا بس بيهاجموا الأعداء اللي في المجال ويعملولهم (30% Total Physical Attack) Physical Damage.\nالأعداء اللي في المجال بيتبطّئوا 30% وميقدروش يستخدموا مهارات حركة."
+    },
+    "moskov-passive": {
+      "src": "44a10002ea",
+      "name": "Spear of Quiescence — رمح السكون",
+      "description": "الـ Basic Attacks بتاعة موسكوف تقدر تخترق الهدف وتعمل من (68% Total Physical Attack) لـ (+110% Total Physical Attack) Physical Damage للأعداء اللي وراه (بتزيد مع ليفل البطل).\nكل ضربة Basic Attack بتصيب بتقلّل الـ Cooldown بتاع Abyss Walker بمقدار 0.8 ثانية وSpear of Misery بمقدار 0.8 ثانية."
+    },
+    "moskov-s1": {
+      "src": "b29b5018f4",
+      "name": "Abyss Walker — ماشي الهاوية",
+      "description": "موسكوف بيعمل Blink للمكان المستهدف، وبيزوّد الـ Attack Speed بتاعه لـ 1.15 ضعف قيمته الطبيعية لمدة 3 ثواني. خلال الوقت ده، الـ Basic Attacks بتاعته بتعمل (10% Total Physical Attack) ضرر للأعداء اللي ورا الهدف الأساسي."
+    },
+    "moskov-s2": {
+      "src": "a2269dd4fe",
+      "name": "Spear of Misery — رمح البؤس",
+      "description": "موسكوف بيوجّه ضربة قوية لبطل العدو أو الـ Creep المستهدف، بيعمل 300 (+60% Total Physical Attack) Physical Damage، وبيزقّه لورا، وبيكشف مكانه لمدة ثانيتين.\n\nلو الهدف خبط في بطل عدو وهو بيتزق لورا، الاتنين بياخدوا 200 (+30% Total Physical Attack) Physical Damage وبيتعملهم Stun لمدة 1.2 ثانية. والهدف برضه بيتعمله Stun نفس المدة لو خبط في حيطة."
+    },
+    "moskov-ultimate": {
+      "src": "a82b4a1034",
+      "name": "Spear of Destruction — رمح الدمار",
+      "description": "بعد تأخير قصير، موسكوف بيرمي رمح الدمار في الاتجاه المستهدف، بيعمل 340 (+100% Total Physical Attack) Physical Damage للأعداء في طريقه. الأعداء اللي ورا أول بطل عدو يتصاب بياخدوا 10% ضرر زيادة. كل الأعداء اللي يتصابوا بيتبطّئوا 50% لمدة ثانية. مدة الـ Slow بتزيد كل ما المسافة اللي مشيها الرمح تكبر، لحد 3 ثواني.\nلما Spear of Destruction يصيب بطل عدو، بيعمل ظل وراه وبيصفّر الـ Cooldown بتاع Abyss Walker.\nاستخدمها تاني: موسكوف بيستخدم Abyss Walker من مكان الظل (بيشارك الـ Cooldown مع المهارة الأولى)."
+    },
+    "nana-passive": {
+      "src": "d7ff9945eb",
+      "name": "Molina's Gift — هدية مولينا",
+      "description": "أول ما نانا تاخد ضرر قاتل، هدية مولينا بتشيل كل الـ Debuffs من عليها وبتحوّلها لمدة ثانيتين. وهي متحوّلة، نانا بتبقى محصّنة ضد كل الضرر، بتاخد 30% Movement Speed، وبتستعيد 10% Max HP في الثانية، بس مبتقدرش تستخدم مهارات.\nالتأثير ده بيتفعّل مرة واحدة بس كل 150 ثانية."
+    },
+    "nana-s1": {
+      "src": "4c240a55d9",
+      "name": "Magic Boomerang — البوميرانج السحري",
+      "description": "نانا بترمي البوميرانج السحري في الاتجاه المستهدف، بيعمل 300 (+100% Total Magic Power) Magic Damage للأعداء اللي يصيبهم وهو رايح وهو راجع.\n\nأول عدو يتصاب بياخد الضرر كامل. والضرر بيقل 10% مع كل عدو إضافي يتصاب، بحد أقصى لتقليل الضرر 70%."
+    },
+    "nana-s2": {
+      "src": "d4c8a736c3",
+      "name": "Molina Smooch — قبلة مولينا",
+      "description": "نانا بترمي مولينا في المكان المستهدف، بتعمل 250 (+50% Total Magic Power) Magic Damage للأعداء في المدى وبتحوّل أبطال العدو اللي يتصابوا لحيوانات صغيرة.\n\nلو مولينا مصابتش بطل عدو، بتفضل على الأرض وتجري ورا أقرب بطل عدو يدخل المدى، وتحوّل أول بطل عدو تلمسه.\n\nالتحويل: بيقلّل Movement Speed الهدف 50% والـ Magic Defense بتاعه 30% لمدة 1.5 ثانية. الأبطال المتحوّلين ميقدروش يهاجموا أو يستخدموا مهارات."
+    },
+    "nana-ultimate": {
+      "src": "d4b37d86a2",
+      "name": "Molina Blitz — هجوم مولينا الخاطف",
+      "description": "نانا بتستدعي مولينا عشان تضرب المنطقة المستهدفة 3 مرات، كل مرة بتعمل 440 (+140% Total Magic Power) Magic Damage وبتبطّئ الأعداء في المنطقة 30% لمدة ثانية.\n\nالضربات المتتالية من Molina Blitz على نفس العدو بتعمله Stun لمدة ثانية."
+    },
+    "natalia-passive": {
+      "src": "648c0da835",
+      "name": "Assassin Instinct — غريزة القاتلة",
+      "description": "لو ناتاليا فضلت في الـ Bush من غير ما تاخد ضرر لمدة ثانية، بتدخل حالة Camouflage وبتاخد 15% Movement Speed. في الحالة دي، الـ Basic Attack الجاية بتاعة ناتاليا بتعملها Blink ورا هدفها وبتعمل 200 (+110% Total Physical Attack) Physical Damage وهي بتعمل Silence للهدف لمدة 0.25 ثانية.\n\nلو عملت ضرر، أو خدت ضرر، أو استخدمت مهارات، حالة Camouflage بتنتهي فورًا، بس الـ Basic Attack الجاية بتفضل معزّزة لمدة ثانية كمان.\n\nالـ Crit Damage الأساسي بتاع ناتاليا بيقل لـ 150%، لكن ضررها على الـ Creeps بيزيد لـ 150%."
+    },
+    "natalia-s1": {
+      "src": "5b6aaa0b0b",
+      "name": "Claw Dash — اندفاع المخالب",
+      "description": "ناتاليا بتعمل Dash في الاتجاه المستهدف، بتعمل 250 (+50% Total Physical Attack) Physical Damage للأعداء في طريقها.\n\nاستخدمها تاني: لو أصابت عدو، ناتاليا تقدر تستخدم المهارة تاني خلال 5 ثواني."
+    },
+    "natalia-s2": {
+      "src": "642ba6d3cc",
+      "name": "Smoke Bomb — قنبلة الدخان",
+      "description": "ناتاليا بتطلق قنبلة دخان في مكانها، بتبطّئ الأعداء جواها 25% بينما ناتاليا بتبقى محصّنة ضد الـ Basic Attacks بتاعة الأعداء لمدة 4 ثواني."
+    },
+    "natalia-ultimate": {
+      "src": "82e3cdb59c",
+      "name": "The Hunt — الصيد",
+      "description": "Passive: ناتاليا بتاخد 15% Crit Chance.\n\nActive: ناتاليا بتدخل حالة Assassin Instinct فورًا. تقدر تخزّن لحد شحنتين ألتيميت، وكل شحنة وقت شحنها 30 ثانية. قتل الـ Creeps بيقلّل وقت الشحن المتبقي بمقدار 50% من وقت الشحن الكامل."
+    },
+    "natan-passive": {
+      "src": "32f38048a0",
+      "name": "Theory of Everything — نظرية كل شيء",
+      "description": "ناتان بياخد Stack من Entanglement كل مرة هو أو الـ Reverse-Clone بتاعه يصيبوا عدو بمهارة (لحد 6 Stacks). كل Stack بيستمر 2.5 ثانية وبيدي 7.5% Attack Speed و5% Movement Speed.\nمقذوفات الـ Basic Attack بتاعة ناتان بترجعله بعد ما توصل لأقصى مدى، وبتعمل 30 (+50% Total Physical Attack) (+60% Total Magic Power) Magic Damage زيادة للأعداء في الطريق (بتورث جزء من Attack Effects). إصابة عدو بتجدّد مدة Entanglement."
+    },
+    "natan-s1": {
+      "src": "45e6f9402f",
+      "name": "Superposition — التراكب",
+      "description": "ناتان بيطلق كتلة طاقة كثيفة في الاتجاه المستهدف، بتعمل 225 (+100% Total Physical Attack) (+120% Total Magic Power) Magic Damage للأعداء في طريقها."
+    },
+    "natan-s2": {
+      "src": "c4a557be54",
+      "name": "Interference! — تداخل!",
+      "description": "ناتان بيطلق Gravitational Attractor في الاتجاه المستهدف، بيعمل 150 (+50% Total Physical Attack) (+60% Total Magic Power) Magic Damage للأعداء في طريقه وبيزقّهم لورا.\nالـ Attractor بينفجر لما يوصل لأقصى مدى، بيعمل 30 (+10% Total Physical Attack) (+12% Total Magic Power) Magic Damage للأعداء القريبين وبيزقّهم لورا."
+    },
+    "natan-ultimate": {
+      "src": "c9219c808c",
+      "name": "Entropy? — إنتروبيا؟",
+      "description": "ناتان بيستدعي Reverse-Clone بيستمر 10 ثواني على بُعد 6 وحدات. الـ Reverse-Clone بيقلّد حركاته وهجماته بالعكس وبيورث 35% من ضرر الـ Basic Attack والمهارات بتاعته.\nاستخدمها تاني: ناتان بيبدّل مكانه مع الـ Reverse-Clone.\n\nكل استخدام بيقلّل الـ Cooldown المتبقي للمهارات التانية 50%. الـ Reverse-Clone بيختفي لو ناتان بعد أوي."
+    },
+    "nolan-passive": {
+      "src": "e2b3cc43f0",
+      "name": "Dimensional Rift — صدع الأبعاد",
+      "description": "مهارات نولان بتسيب Rift. لما Rift يلمس Rift تاني، بيتفعّلوا ويسحبوا الأعداء لمركزهم ويعملوا 240 (+140% Extra Physical Attack) Physical Damage بعد تأخير قصير. كل مرة تفعيل Rift يصيب عدو، نولان بياخد 25 Energy. لو عدو اتصاب بأكتر من تفعيل Rift، الضرر بعد أول ضربة بيقل 40%.\nالقفزة الكونية: لو نولان معملش أو مخدش ضرر لمدة 5 ثواني، بيعزّز الـ Basic Attack الجاية عشان يعمل Dash للهدف، بيعمل (120% Total Physical Attack) Physical Damage وبيسيب Rift. (الضرر على أو من الـ Minions أو الـ Creeps مش بيمنع نولان ياخد التأثير ده.)"
+    },
+    "nolan-s1": {
+      "src": "8a6343fe13",
+      "name": "Expansion — التمدّد",
+      "description": "نولان بيقطع منطقة مستطيلة قدّامه بمقياسه الكوني، بيعمل 230 (+40% Total Physical Attack) Physical Damage وبيسيب Rift عند أول عدو يتصاب."
+    },
+    "nolan-s2": {
+      "src": "9e9c1d61d1",
+      "name": "Gauge — المقياس",
+      "description": "نولان بيندفع في الاتجاه المستهدف وبيضرب بمقياسه الكوني، بيعمل 70 (+13% Total Physical Attack) Physical Damage للأعداء في طريقه وبيسيب Rift."
+    },
+    "nolan-ultimate": {
+      "src": "7fc65797dc",
+      "name": "Fracture — التصدّع",
+      "description": "نولان بيضرب المكان المستهدف 3 مرات، بيعمل 120 (+50% Extra Physical Attack) Physical Damage مع كل ضربة وهو بيسيب 3 Rifts وبيبطّئ الهدف اللي يتصاب 30% لمدة 0.5 ثانية. الـ Rifts بتتفعّل تلقائيًا بينما نولان بيعمل Dash لورا."
+    },
+    "novaria-passive": {
+      "src": "1ac1d736b1",
+      "name": "Star Trail — أثر النجوم",
+      "description": "الـ Astral Sphere بتبطّئ الأعداء القريبين باستمرار 20% وبتكشف مكانهم."
+    },
+    "novaria-s1": {
+      "src": "56d2fa5335",
+      "name": "Astral Meteor — النيزك النجمي",
+      "description": "نوفاريا بتستدعي Astral Sphere في المكان المستهدف، بتعمل 75 (+25% Total Magic Power) Magic Damage كل 0.33 ثانية وبتبطّئ الأعداء باستمرار (لحد 2.5 ضعف). بعد ثانيتين، الـ Astral Sphere بتنفجر، بتعمل 260 (+50% Total Magic Power) (+4% من Max HP بتاع الهدف) Magic Damage وبتبطّئ الأعداء 2.5 ضعف."
+    },
+    "novaria-s2": {
+      "src": "7bfd18ceb4",
+      "name": "Astral Recall — الاستدعاء النجمي",
+      "description": "أول استخدام: نوفاريا بتستدعي Astral Sphere على مسافة وبتسحبها ناحيتها. بتاخد 80% Movement Speed (بتقل لـ 30%) وبتقدر تعدّي من العوائق.\n\nاستخدمها تاني: أول ما تمسك الـ Astral Sphere، تقدر تستخدم Star Shatter عشان تطلقها في الاتجاه المستهدف خلال 5 ثواني. لما تصيب بطل عدو، بتعمل 260 (+95% Total Magic Power) (+5% من Max HP بتاع الهدف) Magic Damage ليه وللأبطال القريبين. الضرر بيزيد حسب المسافة اللي مشيتها الـ Astral Sphere (السحب + الإطلاق)، لحد 2.2 ضعف الضرر الأصلي."
+    },
+    "novaria-ultimate": {
+      "src": "01bc4312f9",
+      "name": "Astral Echo — الصدى النجمي",
+      "description": "نوفاريا بتنشر Astral Echo في الاتجاه المستهدف، بتبطّئ أبطال العدو اللي يتصابوا 50% لفترة قصيرة وبتحط عليهم Astral Ring. ده بيزوّد الـ Hitbox بتاعهم 2.5 ضعف وبيكشف مكانهم لمدة 5 ثواني."
+    },
+    "obsidia-passive": {
+      "src": "c334d5d5b5",
+      "name": "Return to Bone — العودة للعظام",
+      "description": "أوبسيديا بتكسب Bone Energy كل ما تعمل ضرر. الـ Basic Attacks بتدي 1 Energy ضد الوحدات اللي مش أبطال و2 ضد الأبطال أو الـ Turrets. المهارات بتدي Energy يساوي 3 أضعاف اللي بتديه الـ Basic Attacks ضد نفس نوع الوحدة. مفيش Energy بتتجمع من ضرب الـ Creeps.\nلما الـ Bone Energy توصل لـ 30، بتكوّن Bone Shard، لحد 25 Shard. لما أوبسيديا تستخدم Basic Attacks، كل الـ Bone Shards بتضرب الهدف، كل واحدة بتعمل (6% Total Physical Attack) Physical Damage وبتورث 6% Attack Effects.\nقتل بطل عدو بيدي 1 Bone Shard مباشرة.\nالـ Basic Attacks بتاعة أوبسيديا بتعمل 70 (+70% Total Physical Attack) Physical Damage، وبتورث 100% Attack Effects."
+    },
+    "obsidia-s1": {
+      "src": "d28085da06",
+      "name": "Abyssal Bone Needle — إبرة عظام الهاوية",
+      "description": "أوبسيديا بتطلق إبرة عظام الهاوية، بتعمل 325 (+80% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم وبتفعّل Return to Bone على أول بطل عدو تصيبه."
+    },
+    "obsidia-s2": {
+      "src": "1256866ed0",
+      "name": "Phantom Shadowmeld — اندماج الظل الشبحي",
+      "description": "أوبسيديا بتنزل في الهاوية وبتدخل Shadowmeld Form، بتاخد 500% Movement Speed لمدة 0.3 ثانية."
+    },
+    "obsidia-ultimate": {
+      "src": "abab10ed76",
+      "name": "Hunt of Bone — صيد العظام",
+      "description": "أوبسيديا بتطلق Bones of Wrath في الاتجاه المستهدف، بتعمل 125 (+60% Extra Physical Attack) Physical Damage وبتعمل Stun قصير لأول بطل عدو تصيبه قبل ما تسحب نفسها للهدف. الـ Bones of Wrath بتربط أوبسيديا بالعدو، وتمنعها تبعد أكتر من 4 وحدات. طول ما هما مربوطين، العدو ميقدرش يستخدم مهارات حركة، وحركته بتسحب أوبسيديا معاه. أوبسيديا كمان بتاخد 5 Stacks مؤقتة من Bone Shards وShield يساوي 200 (+25 لكل Stack من Bone Shard). التأثير ده بيستمر 3 ثواني.\n\nوهي مربوطة، أوبسيديا تقدر تعدّي من العوائق وتستخدم Basic Attacks وهي بتتحرّك. وكمان Phantom Shadowmeld بتتعزّز: مدتها بتزيد لثانية، والـ Cooldown بتاعها بيقل لـ 33%."
+    },
+    "odette-passive": {
+      "src": "b5dba9a9fc",
+      "name": "Lakeshore Ambience — أجواء شاطئ البحيرة",
+      "description": "لمدة 8 ثواني بعد استخدام مهارة، الـ Basic Attack الجاية بتاعة أوديت بتاخد مدى زيادة وبتتنطط بين الأعداء (أو بين عدو وبينها)، بتعمل 144-200 (+50% Total Magic Power) Magic Damage في كل ضربة.\n\nمهارات أوديت كمان بتفعّل التأثير ده لما تصيب (لحد 3 Stacks)."
+    },
+    "odette-s1": {
+      "src": "de226d1e01",
+      "name": "Avian Authority — سطوة الطيور",
+      "description": "أوديت بتطلق بجعة سحرية في الاتجاه المستهدف، بتعمل 300 (+150% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 30% لمدة ثانيتين."
+    },
+    "odette-s2": {
+      "src": "33a48640df",
+      "name": "Blue Nova — المستعر الأزرق",
+      "description": "أوديت بتطلق مجموعة كرات سحرية في الاتجاه المستهدف، بتعمل 250 (+50% Total Magic Power) Magic Damage لأول عدو تصيبه وبتعمله Immobilize لمدة 1.5 ثانية.\n\nلما كرة تصيب عدو، بتعمل كرة تانية تهاجم عدو قريب، بأولوية لأبطال العدو، بتعمل 250 (+50% Total Magic Power) Magic Damage وبتعمله Immobilize لمدة 1.5 ثانية."
+    }
+  }
+}

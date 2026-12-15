@@ -8,7 +8,7 @@ import type { SqlDatabase } from './types';
 export const LOCAL_SCHEMA_VERSION = 2;
 
 /** Highest `data_versions.schema_version` this build of the app understands. */
-export const SUPPORTED_DATASET_SCHEMA_VERSION = 1;
+export const SUPPORTED_DATASET_SCHEMA_VERSION = 2;
 
 const V1 = `
 CREATE TABLE IF NOT EXISTS meta (

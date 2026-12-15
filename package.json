@@ -14,7 +14,9 @@
     "test": "npm test --workspaces --if-present",
     "test:db": "node supabase/tests/rls.test.mjs",
     "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs",
-    "game-assets": "tsx scripts/process-game-assets.ts"
+    "game-assets": "tsx scripts/process-game-assets.ts",
+    "import-facts": "tsx scripts/import-game-facts.ts",
+    "validate-seed": "tsx scripts/validate-seed.ts"
   },
   "engines": {
     "node": ">=20"

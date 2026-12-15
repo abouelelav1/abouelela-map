@@ -1,0 +1,56 @@
+# ABOUELELA MAP — Android Release & Google Play Checklist (v1.0)
+
+## 1. Pre-Build Code & Data Verification
+- [ ] Run `npm run typecheck` — zero TypeScript errors across `packages/shared`, `apps/mobile`, and `apps/admin`.
+- [ ] Run `npm test` — all mobile, admin, and shared unit tests pass.
+- [ ] Run `npm run test:db` — all Supabase PostgreSQL migration & RLS assertions pass.
+- [ ] Run `npx tsx scripts/validate-seed.ts` — `packages/shared/seed/mlbb-seed.json` passes Zod schema, foreign-key, duplicate, and AR/EN checks.
+- [ ] Run `npm --workspace @abouelela/mobile run assets:check` — `localAssets.generated.ts` and `ASSETS_NEEDED.md` match files on disk.
+- [ ] Confirm `raw-mlbb-assets/` is NOT committed and never bundled directly in the APK (only compressed WebP icons in `apps/mobile/assets/game/`).
+
+## 2. Environment & Secrets Security
+- [ ] Confirm `apps/mobile/.env` (and EAS Secrets) contain ONLY:
+  - `EXPO_PUBLIC_SUPABASE_URL`
+  - `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+- [ ] Confirm `SUPABASE_SERVICE_ROLE_KEY` is **never** present in `apps/mobile` or any `EXPO_PUBLIC_*` / `NEXT_PUBLIC_*` variable.
+- [ ] Confirm Supabase production project has all migrations (`001` through latest) applied and RLS enabled on every table.
+- [ ] Confirm `apps/admin` is deployed separately with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` only, and initial `super_admin` row exists in `admin_roles`.
+
+## 3. Android App Configuration (`apps/mobile/app.json` & `eas.json`)
+- [ ] `expo.android.package` is set to `com.abouelela.map` (matches Google Play Console application ID).
+- [ ] `expo.version` (`1.0.0`) and `android.versionCode` incremented for every Play upload (`autoIncrement: true` in `eas.json` production profile).
+- [ ] App icon, Android adaptive icon, and splash screen verified from `assets/images/app-icon.jpg` with dark obsidian `#09090F` background.
+- [ ] Permissions kept minimal (`android.permissions` free of unnecessary camera/location/contacts permissions).
+- [ ] `supportsRTL: true` enabled in `expo-localization` plugin and `extra.supportsRTL`.
+
+## 4. Offline & Bilingual QA (Physical Android Device)
+- [ ] Fresh install with Airplane Mode ON: Welcome → Continue as Guest → Home, Heroes (133), Hero Details, Counters, Items (104), Emblems, Battle Spells (12), Lane Guides, Builds, and Draft Assistant all load cleanly from offline SQLite.
+- [ ] Switch language Arabic (RTL) ↔ English (LTR) and verify:
+  - No clipped text, overlapping badges, or reversed icons.
+  - English game terms (EXP Lane, Gold Lane, Magic Damage, Cooldown, etc.) remain legible inside Arabic text.
+  - Arabic search handles hamza/yaa/diacritics cleanly.
+- [ ] Test Guest mode vs. Signed-in mode (register, login, edit profile, save build locally → sync to Supabase).
+- [ ] Confirm no console errors or crashes on cold start and background/foreground resume.
+
+## 5. Preview APK Build (Internal Testing)
+```bash
+cd apps/mobile
+npx eas login
+npx eas build --platform android --profile preview
+```
+- [ ] Install the generated `.apk` on at least 2 Android devices (including a mid-range screen ~360dp width).
+- [ ] Verify APK size is reasonable (game icons ~3.6 MB; no hero splash art or HD skins bundled).
+
+## 6. Production AAB Build & Google Play Submission
+```bash
+cd apps/mobile
+npx eas build --platform android --profile production
+```
+- [ ] Upload the `.aab` to Google Play Console → **Internal Testing** track first, then promote to Closed/Production.
+- [ ] Store listing includes:
+  - Clear **independent & unofficial** disclaimer (not affiliated with Moonton).
+  - Privacy Policy URL (covering optional account email, display name, country, and self-reported MLBB ID).
+  - Data Safety form completed accurately (guest mode collects no personal data; account deletion flow documented).
+  - Content rating questionnaire completed.
+  - Arabic (`ar`) and English (`en-US`) store descriptions, feature graphic, and phone screenshots (AR + EN).
+- [ ] **IP / Artwork Review**: Confirm owner decision on game-pack icons vs. original artwork in `ASSETS_NEEDED.md` before public Play Store launch.

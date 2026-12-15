@@ -1,0 +1,314 @@
+{
+  "skills": {
+    "dyrroth-passive": {
+      "src": "e84ba16cb3",
+      "name": "Wrath of the Abyss — غضب الهاوية",
+      "description": "لما الـ Rage بتاع ديروث يوصل لـ 50%، بيعزّز مهارتي Burst Strike و Spectre Step.\n\nبعد كل ضربتين Basic Attack، ديروث بيطلق Circle Strike بتعمل من (150% Total Physical Attack) لـ (180% Total Physical Attack) (بتزيد مع الليفل) Physical Damage للأعداء اللي جوه الدايرة (الضرر المعزّز مش بيطبّق على الـ Turrets)، وبيرجّع 7%-10% من الـ Max HP بتاعه (بتزيد مع الليفل، وبتتقلّ النص ضد الـ Minions أو الـ Turrets). الضربة دي مش بتفعّل Attack Effect.\nكل مرة يضر عدو، الـ Cooldown بتاع Burst Strike و Spectre Step بيقل ثانية.\n\nديروث بيرجّع 2% - 5% Rage في الثانية (بتزيد مع الليفل)."
+    },
+    "dyrroth-s1": {
+      "src": "e6aed4cc44",
+      "name": "Burst Strike — ضربة الانفجار",
+      "description": "ديروث بيطلق ضربة انفجارية في اتجاه محدّد. كل انفجار بيعمل 240 (+60% Total Physical Attack) Physical Damage للأعداء وبيبطّئهم 25% لمدة 1.5 ثانية. (الضرر بيقل على نفس الهدف وبينزل لـ 75% بس على الـ Minions.)\n\nتعزيز الهاوية: مدى Burst Strike بيبقى أطول، وبتعمل 140% من الضرر الأصلي، وتأثير الـ Slow بيتضاعف."
+    },
+    "dyrroth-s2": {
+      "src": "622af1068c",
+      "name": "Spectre Step — خطوة الشبح",
+      "description": "ديروث بيعمل Dash في الاتجاه المحدّد، وبيقف لما يوصل لأقصى مسافة أو يخبط بطل عدو أو Creep، وبيعمل 230 (+60% Extra Physical Attack) Physical Damage ويزقّهم لورا شوية.\n\nاستخدمها تاني: ديروث بيقفل على هدف ويطلق Fatal Strike بتعمل 345 (+120% Extra Physical Attack) Physical Damage وبتقلّل الـ Physical Defense بتاعهم 40% لمدة 4 ثواني.\n\nتعزيز الهاوية: مدى Fatal Strike بيبقى أبعد وبتعمل 150% من الضرر الأصلي، وبتبطّئ الهدف 90% زيادة، وبتقلّل الـ Physical Defense بتاعه 60% لمدة 4 ثواني."
+    },
+    "dyrroth-ultimate": {
+      "src": "fb946659ae",
+      "name": "Abysm Strike — ضربة الهاوية",
+      "description": "بعد تأخير بسيط، ديروث بيطلق ضربة مدمّرة في الاتجاه المحدّد، بتعمل 650 (+250% Extra Physical Attack) (+25% من الـ HP الناقص بتاع الهدف) Physical Damage للأعداء اللي في الطريق، وبتبطّئهم 55% لمدة 0.8 ثانية.\nالمهارة دي متتقطعش غير بـ Suppression.\nالضرر على الوحدات اللي مش أبطال أقصاه 1500."
+    },
+    "edith-passive": {
+      "src": "91f64e48a8",
+      "name": "Overload — شحنة زائدة",
+      "description": "بعد كل مهارة، إيديث وفيلاكس بيدخلوا حالة Overload لمدة 3 ثواني، وخلالها كل الـ Basic Attacks بتفعّل برق متسلسل بيعمل (20% Total Magic Power) (+3 (+0.2 × ليفل البطل)% من Max HP بتاع الهدف) Magic Damage إضافي لحد 4 أعداء.\nضرر البرق المتسلسل على الـ Minions بيزيد لـ 150%."
+    },
+    "edith-s1": {
+      "src": "5064e29ba6",
+      "name": "Earth Shatter — تحطيم الأرض",
+      "description": "بعد تأخير 0.75 ثانية، إيديث بتخلّي فيلاكس يضرب ضربة مزلزلة في اتجاه محدّد، بتعمل 225 (+10% Max HP) Physical Damage للأعداء اللي تصيبهم (120% ضرر على الـ Minions) وبترفعهم Airborne لمدة 0.8 ثانية.\nالمهارة دي متتقطعش غير بـ Suppression."
+    },
+    "edith-s2": {
+      "src": "6b9567dca6",
+      "name": "Onward — اندفاع للأمام",
+      "description": "إيديث بتخلّي فيلاكس يندفع في الاتجاه المحدّد، ويعمل 90 (+3% Max HP) Physical Damage للأعداء اللي في الطريق.\n\nلو فيلاكس خبط بطل عدو وهو بيندفع، بيقف فوراً ويرميه من فوق كتفه ويعمل 108 (+5% Max HP) Physical Damage."
+    },
+    "edith-ultimate": {
+      "src": "abf7d91978",
+      "name": "Primal Wrath — الغضب البدائي",
+      "description": "Passive: وهي جوه فيلاكس، إيديث بتجمّع Wrath لما تعمل ضرر مهارات للأعداء أو تاخد ضرر (بيتحسب قبل تقليل الضرر).\nActive: إيديث بتنط لقدّام من فيلاكس، بتزق الأعداء القريبين لورا وبتطير لحد 8 ثواني (بتاخد 30 Movement Speed زيادة). طول الوقت ده بتاخد مهارات جديدة وبتعمل Basic Attacks بعيدة، كل ضربة بتعمل 35 (+75% Total Physical Attack) (+25% Total Magic Power) Magic Damage. كمان بتاخد من 350 (+5% Max HP) لـ 350 (+20% Max HP) Shield زيادة، و50% - 150% Attack Speed زيادة، و5% - 20% Hybrid Lifesteal حسب الـ Wrath المتجمّع، وبتحوّل كل نقطة Extra Physical Defense و Extra Magic Defense لـ 3.5 Magic Power."
+    },
+    "esmeralda-passive": {
+      "src": "45ff648446",
+      "name": "Starmoon Casket — صندوق القمر والنجوم",
+      "description": "إزميرالدا بتتحكّم في Stardust و Frostmoon: Stardust بيعمل Physical Damage، و Frostmoon بيعمل Magic Damage وبيدي الهدف Shield قدّ 135% من ضرر Frostmoon. كل Basic Attack بتعمل (100% Total Physical Attack) Physical Damage و 100 (+75% Total Magic Power) Magic Damage.\nضرر إزميرالدا بيتجاهل كل تأثيرات الـ Shield وبيحوّل الـ Shield بتاعها تدريجياً لـ HP."
+    },
+    "esmeralda-s1": {
+      "src": "4541fa2ee4",
+      "name": "Frostmoon Shield — درع القمر المتجمد",
+      "description": "إزميرالدا بتاخد Shield مقداره 500 (+150% Total Magic Power) و40% Movement Speed بتقل بسرعة على مدار 4 ثواني. وفي نفس الوقت بتحوّل الـ Shield بتاع الأعداء القريبين تدريجياً لـ Shield ليها، بحد أقصى 50% من الـ Max HP بتاعها."
+    },
+    "esmeralda-s2": {
+      "src": "3b4f65fd8b",
+      "name": "Stardust Dance — رقصة غبار النجوم",
+      "description": "إزميرالدا بتلوّح بـ Stardust و Frostmoon، وبتعمل 240 (+60% Total Physical Attack) Physical Damage و 300 (+120% Total Magic Power) Magic Damage للأعداء القريبين. كل مرة تضر بطل، الـ Cooldown بتاع Frostmoon Shield بيقل 1.5 ثانية (وعلى الوحدات اللي مش أبطال بيقل 0.5 ثانية) وبتقلّل الـ Movement Speed بتاع العدو 20% لمدة 1.5 ثانية."
+    },
+    "esmeralda-ultimate": {
+      "src": "cedd091e49",
+      "name": "Falling Starmoon — سقوط القمر والنجوم",
+      "description": "إزميرالدا بتجمّع طاقة الفضاء في سلاحينها Stardust و Frostmoon. كل ما تشحن المهارة أكتر، المدى بيبقى أطول.\n\nاستخدمها تاني: إزميرالدا بترمي Stardust في المكان المحدّد وتعمل 350 (+90% Total Physical Attack) Physical Damage، وبعدها بتعمل Blink للمكان ده وتطلق Frostmoon بتعمل 350 (+140% Total Magic Power) Magic Damage وبتعمل Immobilize للأعداء في المنطقة لمدة ثانية."
+    },
+    "fanny-passive": {
+      "src": "cfd53ae127",
+      "name": "Air Superiority — التفوق الجوي",
+      "description": "وفاني طايرة، بتعمل 10%-20% ضرر إضافي للأعداء اللي تصيبهم حسب سرعة طيرانها وبتحط 1 Stack من Prey Mark مع كل ضربة (لحد 2 Stacks).\n\nضربات مهاراتها اللي بعد كده على أبطال الأعداء المتعلّمين بترجّع 8 Energy لكل Stack. استرجاع الـ Energy بيقل لو صابت أكتر من بطل عدو في وقت قصير."
+    },
+    "fanny-s1": {
+      "src": "a0d3768859",
+      "name": "Tornado Strike — ضربة الإعصار",
+      "description": "فاني بتلف نصالها وبتعمل 275 (+85% Total Physical Attack) Physical Damage للأعداء القريبين."
+    },
+    "fanny-s2": {
+      "src": "371f771320",
+      "name": "Steel Cable — الكابل الفولاذي",
+      "description": "فاني بتطلق كابل في الاتجاه المحدّد وتشد نفسها لأول عائق يخبطه. تقدر تستخدم المهارة تاني خلال ثانيتين طول ما معاها Energy كفاية، وكل استخدام متتالي في الفترة دي بيكلّف 2 Energy أقل.\n\nوهي طايرة، فاني بتشغّل Tornado Strike تلقائي لما تصيب عدو لو معاها Energy كفاية."
+    },
+    "fanny-ultimate": {
+      "src": "5b142dd5bc",
+      "name": "Cut Throat — قطع الحلق",
+      "description": "فاني بتنط على بطل العدو أو الـ Creep المستهدف بنصالها وبتعمل 400 (+200% Extra Physical Attack) Physical Damage. كل Stack من Prey Mark على الهدف بيزوّد الضرر ده 30%."
+    },
+    "faramis-passive": {
+      "src": "7602ea463a",
+      "name": "Vicious Retrieval — استعادة شرسة",
+      "description": "لما مهارات فاراميس تضر أبطال الأعداء والوحدات المستدعاة، بيسيبوا وراهم Soul Fragments. لما يمتص Soul Fragment بيرجّع 100 (+50% Total Magic Power) HP وبياخد 2 Magic Power (لحد 40 Stacks).\nلما يموت، بيستهلك الـ Soul Fragments اللي امتصها عشان يقلّل وقت الرجوع، كل واحدة بتقلّله 3% (لحد 90%).\nيقدر ياخد لحد 1 Soul Fragment من نفس بطل العدو بالمهارات كل 4 ثواني. الأعداء اللي بيموتوا حوالين فاراميس برضه عندهم فرصة يوقعوا Soul Fragments."
+    },
+    "faramis-s1": {
+      "src": "21a9ceded5",
+      "name": "Shadow Stampede — اندفاع الظل",
+      "description": "فاراميس بيدخل حالة Shadow لمدة 3 ثواني، بياخد 70% Movement Speed و 25 Hybrid Defense و 20% Cooldown Reduction للمهارة دي، وبيقدر يعدّي من العوائق. أبطال الأعداء اللي يلمسهم بياخدوا 250 (+60% Total Magic Power) Magic Damage وبيتعلّموا بـ Nether Mark. لما يخرج من حالة Shadow، فاراميس بيشد كل أبطال الأعداء المتعلّمين ناحيته ويعملهم 250 (+60% Total Magic Power) Magic Damage.\nاستخدمها تاني: بينهي حالة Shadow بدري عشان يشد أبطال الأعداء المتعلّمين ناحيته.\nمدى امتصاص الـ Soul Fragments بيزيد طول ما المهارة دي شغّالة."
+    },
+    "faramis-s2": {
+      "src": "147f68d348",
+      "name": "Ghost Bursters — مفجّر الأشباح",
+      "description": "فاراميس بيجمّع طاقة Nether في منطقة على شكل مروحة قدّامه، ويعمل 330 (+144% Total Magic Power) Magic Damage للأعداء اللي فيها. بعدين الطاقة بتنقسم وترتد للأعداء القريبين وتعمل 200 (+86% Total Magic Power) Magic Damage (بتنقسم لحد مرتين على أبطال الأعداء ومرة واحدة على الوحدات اللي مش أبطال)."
+    },
+    "faramis-ultimate": {
+      "src": "9e4d31cf54",
+      "name": "Nether Realm — عالم الأرواح",
+      "description": "فاراميس بيحوّل المنطقة اللي حواليه لـ Nether Realm لمدة 6 ثواني. أبطال الحلفاء اللي جوه (ومعاهم هو نفسه) بيدخلوا حالة Specter وبياخدوا 400 (+10 (+5% Total Magic Power)%) HP إضافي و50% Movement Speed زيادة لمدة ثانية. لما حالة Specter تتكسر، الأبطال اللي جوه بيتخلّصوا من كل الـ Debuffs وبيدخلوا حالة Resurrection سريعة لمدة 1.3 ثانية. حالة Specter بتنتهي فوراً لو البطل الحليف خرج برّه الـ Nether Realm."
+    },
+    "floryn-passive": {
+      "src": "2ff716d881",
+      "name": "Dew — ندى",
+      "description": "فانوس Dew بيزوّد خصائص فلورين بشكل دائم بمقدار بسيط.\n\nبعد ما تخرج من القتال بـ 5 ثواني، فلورين تقدر تشارك Flower of Hope مع بطل حليف (Cooldown 30 ثانية)، ودي بتديه Shield مقداره 100 (+70% Total Magic Power) كل مرة فلورين تهيله.\n\nفلورين عمرها ما بتبيع الفانوس."
+    },
+    "floryn-s1": {
+      "src": "7d0afb3dc7",
+      "name": "Sow — بذرة الحياة",
+      "description": "فلورين بترمي Energy Seed على العدو المستهدف وتعمل 180 (+100% Total Magic Power) Magic Damage. بعدها بتطلع Healing Fruits وترتد لأبطال الحلفاء القريبين وترجّعلهم 175 (+90% Total Magic Power) HP."
+    },
+    "floryn-s2": {
+      "src": "b82c1f5196",
+      "name": "Sprout — برعم الطاقة",
+      "description": "فلورين بتطلق كتلة طاقة لقدّام بتنفجر أول ما تصيب عدو، وتعمل 175 (+90% Total Magic Power) Magic Damage للأعداء القريبين وتعملهم Stun لمدة 0.5 ثانية (وتكشف أماكنهم لفترة قصيرة)."
+    },
+    "floryn-ultimate": {
+      "src": "7e7105dcfc",
+      "name": "Bloom — تفتّح",
+      "description": "فلورين بتتفاعل مع قوة Dew وترجّع 250 (+100% Total Magic Power) HP لكل أبطال الحلفاء مرتين مهما كان مكانهم. التأثير ده كمان بيزوّد تأثيرات الـ Shield والـ HP Regen عندهم 12% لمدة ثانيتين."
+    },
+    "fredrinn-passive": {
+      "src": "76cc4a34bc",
+      "name": "Crystalline Armor — الدرع البلوري",
+      "description": "فريديرين بياخد 1 Combo Point بتستمر 5 ثواني كل مرة مهاراته تصيب عدو مش Minion، لحد 4 Combo Points. الألتيميتات بتاعته بتكلّف أعداد مختلفة من الـ Combo Points.\n\nفريديرين بيخزّن 100% من الضرر اللي بياخده كـ Crystal Energy، ودي بتبدأ تقل بعد 5 ثواني بمعدل 10% Max HP في الثانية.\nفريديرين يقدر يحوّل الـ Crystal Energy المتخزّنة لـ HP بنسبة 20% من الضرر اللي بيعمله (10% للضرر على الـ Minions). لما ياخد Combo Point، تايمر النقصان بيتصفّر."
+    },
+    "fredrinn-s1": {
+      "src": "b8f448d291",
+      "name": "Piercing Strike — الضربة الثاقبة",
+      "description": "فريديرين بيطعن بسيفه في الاتجاه المحدّد، ويعمل 125 (+7% Max HP) (+120% Extra Physical Attack) Physical Damage للأعداء اللي يصيبهم ويبطّئهم 30% لمدة ثانيتين. الـ Basic Attack الجاية بتاخد مدى هجوم زيادة وبتعمل 85 (+100% Total Physical Attack) Physical Damage.\nالمهارة دي بتعمل 170% ضرر على الوحدات اللي مش أبطال."
+    },
+    "fredrinn-s2": {
+      "src": "40a12f4a47",
+      "name": "Brave Assault — هجوم شجاع",
+      "description": "فريديرين بيعمل Dash في الاتجاه المحدّد، ويعمل 140 (+80% Extra Physical Attack) Physical Damage لأول عدو مش Minion يصيبه. الـ Basic Attack الجاية بترفع الهدف Airborne لمدة 0.3 ثانية."
+    },
+    "fredrinn-s3": {
+      "src": "708526960c",
+      "name": "Energy Eruption — ثوران الطاقة",
+      "description": "فريديرين بيعمل 210 (+100% Extra Physical Attack) Physical Damage للأعداء القريبين وبيعملهم Taunt لمدة ثانية. لو صاب عدو مش Minion، بياخد 25 Hybrid Defense لمدة 3 ثواني وبيقلّل الـ Cooldown بتاع Piercing Strike و Brave Assault بنسبة 75%.\nالمهارة دي بتكلّف 1 Combo Point."
+    },
+    "fredrinn-ultimate": {
+      "src": "8068037ce1",
+      "name": "Appraiser's Wrath — غضب المثمّن",
+      "description": "فريديرين بيخبط بسيفه في الاتجاه المحدّد (المهارة دي متتقطعش غير بـ Suppression)، ويعمل 600 زائد 21% من الـ Crystal Energy بتاعته كـ Physical Damage للأعداء في منطقة على شكل مروحة بعد تأخير بسيط. الأعداء اللي في نص المنطقة بياخدوا 175% ضرر. المهارة دي بتضاعف نسبة تحويل الـ Crystal Energy المتخزّنة لـ HP من الضرر اللي بيتعمل على أبطال الأعداء.\nالمهارة دي بتكلّف 3 Combo Points."
+    },
+    "freya-passive": {
+      "src": "f75b1abd8c",
+      "name": "Power of Einherjar — قوة الأينهيريار",
+      "description": "فريا بتاخد 1 Stack من Sacred Orb مع كل Basic Attack (لحد 6 Stacks). استهلاك 1 Stack من Sacred Orb بيدي فريا 100% Attack Speed للـ Basic Attack الجاية وبيرجّع 20 (+3 × ليفل البطل) (+20% Total Physical Attack) HP (لحد 6 Stacks).\n\nوهي برّه القتال، الـ Stacks بتاعة Sacred Orb بترجع تدريجياً."
+    },
+    "freya-s1": {
+      "src": "cb8811ecec",
+      "name": "Leap of Faith — قفزة الإيمان",
+      "description": "فريا بتنط للمنطقة المحدّدة وتضرب الأرض بدرعها، بتاخد Shield مقداره 500 (+100% Total Physical Attack) وبتعمل 200 (+80% Extra Physical Attack) Physical Damage للأعداء اللي فيها وترفعهم Airborne لمدة 0.4 ثانية."
+    },
+    "freya-s2": {
+      "src": "a7a461d5aa",
+      "name": "Valkyrie Slash — ضربة الفالكيري",
+      "description": "فريا بتندفع لقدّام وتضرب، بتعمل 150 (+50% Total Physical Attack) Physical Damage وبتبطّئ الأعداء 30% لمدة 0.5 ثانية. المهارة دي ملهاش Cooldown أساسي لكن بتستهلك 2 Sacred Orbs في كل استخدام.\n\nالمهارة دي بتعمل 50% ضرر على الـ Creeps."
+    },
+    "freya-ultimate": {
+      "src": "05dbc1a164",
+      "name": "Valkyrie Descent — نزول الفالكيري",
+      "description": "فريا بتغطس ناحية المنطقة المحدّدة وبتاخد Control Immunity. بتعمل 300 (+75% Total Physical Attack) Physical Damage للأعداء اللي في الطريق وفي منطقة الهبوط، والأعداء اللي تصيبهم بيتبطّئوا 40% لمدة ثانيتين.\nأول ما تنزل، فريا بتدخل حالة Valkyrie لمدة 10 ثواني وبتاخد 30 Movement Speed زيادة. الـ Basic Attacks بتاعتها بتعمل 100 (+70% Total Physical Attack) Splash Damage (بس الـ Physical Damage الإضافي هو اللي يقدر يعمل Crit)."
+    },
+    "gatotkaca-passive": {
+      "src": "4c3e487d8a",
+      "name": "Steel Bones — عظام فولاذية",
+      "description": "جاتوتكاكا بياخد Physical Defense قدّ 2% من الـ HP الناقص بتاعه (لحد 200). وبياخد 5 Rage (لحد 100) على كل 300 ضرر بياخده (بيتحسب قبل التقليل).\n\nلما يوصل لـ 25 Rage، الـ Basic Attack الجاية بتتعزّز وتستهلك كل الـ Rage عشان تعمل (100% Total Physical Attack) (+200% Total Magic Power) (+8.2-11 × الـ Rage المستهلك) Magic Damage (بتزيد مع ليفل البطل) وترجّع (8 × الـ Rage المستهلك) HP."
+    },
+    "gatotkaca-s1": {
+      "src": "b839e0d6c4",
+      "name": "Blast Iron Fist — قبضة الحديد المتفجرة",
+      "description": "جاتوتكاكا بيخبط الأرض ويعمل منطقة متشقّقة في الاتجاه المحدّد، وبيعمل 200 (+150% Total Magic Power) Magic Damage للأعداء اللي فيها. الأعداء اللي في المنطقة المتشقّقة بياخدوا 100 (+20% Total Magic Power) Magic Damage كل ثانية وبيتبطّئوا 30%."
+    },
+    "gatotkaca-s2": {
+      "src": "3fb30079e2",
+      "name": "Unbreakable — غير قابل للكسر",
+      "description": "جاتوتكاكا بيبدأ يشحن، وبعدها بيجري في الاتجاه المحدّد بصرخة معركة، بيعمل Taunt للأعداء اللي في الطريق عشان يضربوه، ويعمل 200 (+100% Total Magic Power) Magic Damage لمدة 0.9 - 1.5 ثانية. مدة الـ Taunt ومسافة الجري بيزيدوا مع وقت الشحن. لو لغى المهارة بيقلّل 50% من الـ Cooldown الباقي."
+    },
+    "gatotkaca-ultimate": {
+      "src": "7d43231f15",
+      "name": "Avatar of the Guardian — تجسيد الحارس",
+      "description": "جاتوتكاكا بينط للمكان المحدّد، ويعمل 500 (+300% Total Magic Power) Magic Damage للأعداء القريبين ويرفعهم Airborne لمدة ثانية. الأعداء القريبين من نص المنطقة بيترفعوا Airborne لمدة أطول، والأعداء اللي على الأطراف بيتشدّوا للنص.\n\nالكاميرا بتتحرّك مع مؤشّر المهارة لكن مش بتدي رؤية إضافية."
+    },
+    "gloo-passive": {
+      "src": "5e4a79a746",
+      "name": "Stick, Stick — لزق، لزق",
+      "description": "مهارات جلو بتحط Stack من Sticky على الأعداء لما تصيبهم، بتقلّل الـ Movement Speed بتاعهم 4% لمدة 6 ثواني (لحد 5 Stacks).\nكل Stack من Sticky على المهاجم بيقلّل الضرر اللي بيعمله لجلو بنسبة 3%."
+    },
+    "gloo-s1": {
+      "src": "ccbd516e83",
+      "name": "Slam, Slam — خبط، خبط",
+      "description": "جلو بيمد إيده ويخبط الأرض، ويعمل 80 (+80% Total Magic Power) Magic Damage للأعداء اللي يصيبهم.\nبيسيب Goo في آخر المكان، وده بينفجر بعد 3 ثواني ويعمل 230 (+11% Extra Max HP) Magic Damage للأعداء القريبين ويعملهم Immobilize لمدة 0.6 ثانية.\nلو جلو لمس الـ Goo بينفجر فوراً وبيصفّر الـ Cooldown بتاع المهارة دي. كمان جلو بيرجّع 2.5% Max HP لو الانفجار صاب عدو (بتتضاعف لو صاب بطل عدو)."
+    },
+    "gloo-s2": {
+      "src": "ffd5caa736",
+      "name": "Spread, Spread — انتشار، انتشار",
+      "description": "جلو بينقسم لـ Goos، ويعمل 100 (+80% Total Magic Power) Magic Damage للأعداء في منطقة على شكل مروحة ويعملهم Immobilize لمدة 0.5 ثانية. خلال الـ 4 ثواني الجاية، جلو بياخد 10% Movement Speed زيادة ويعمل 80 (+15% Total Magic Power) Magic Damage كل 0.25 ثانية للأعداء اللي يلمسهم.\nلو المهارة دي صابت Goo، جلو بيندفع ناحيته ويسحب الأعداء اللي في الطريق معاه لمسافة."
+    },
+    "gloo-ultimate": {
+      "src": "6b2847cefa",
+      "name": "Grab, Grab — مسك، مسك",
+      "description": "بتتفتح لما بطل عدو يوصل لأقصى عدد من Stacks بتاعة Sticky. جلو بيلزق في الهدف لحد 9 ثواني وبيرجّع 20% Max HP.\n\nوهو لازق فيه، الـ Basic Attacks بتاعة جلو بتعمل 30 (+50% Total Magic Power) (+6% Extra Max HP) Magic Damage، وبينقل 60% من الضرر اللي بياخده (ماعدا ضرر الـ Turret) للمضيف. لو المضيف مات وجلو لازق فيه، الـ Cooldown بتاع المهارة دي بيقل لـ 5 ثواني."
+    },
+    "gord-passive": {
+      "src": "8eb47b2722",
+      "name": "Mystic Favor — نعمة غامضة",
+      "description": "بعد ما جورد يصيب نفس الهدف 4 مرات بالمهارات ورا بعض بسرعة، المهارة الجاية بتعمل 120 (+8 × ليفل البطل) (+40% Total Magic Power) True Damage إضافي وبتبطّئه 20% لمدة ثانية (تأثير الـ Slow بيتراكم لحد مرتين)."
+    },
+    "gord-s1": {
+      "src": "a306ee6bbd",
+      "name": "Mystic Projectile — القذيفة الغامضة",
+      "description": "جورد بيستدعي Mystic Orb بتنط في الاتجاه المحدّد وتنفجر على أول عدو تصيبه، بتعمل 225 (+65% Total Magic Power) Magic Damage للأعداء في المنطقة، وبتعملهم Stun وتكشف أماكنهم لمدة ثانية."
+    },
+    "gord-s2": {
+      "src": "285f9e6d2f",
+      "name": "Mystic Injunction — الأمر الغامض",
+      "description": "جورد بيعمل مجال طاقة في المنطقة المحدّدة، بيعمل 30 (+10% Total Magic Power) Magic Damage كل 0.25 ثانية للأعداء اللي فيه (لحد 16 مرة)."
+    },
+    "gord-ultimate": {
+      "src": "82c209bbd0",
+      "name": "Mystic Gush — الاندفاع الغامض",
+      "description": "جورد بيطلق شعاع طاقة في الاتجاه المحدّد، بيعمل 90 (+32% Total Magic Power) Magic Damage للأعداء اللي يصيبهم كل 0.2 ثانية (لحد 16 مرة).\n\nتقدر تغيّر اتجاه الشعاع بالـ Joystick."
+    },
+    "granger-passive": {
+      "src": "779515306c",
+      "name": "Capriccio — كابريتشيو",
+      "description": "مسدس ومدفع جرانجر المخصّصين لصيد الشياطين بيشتغلوا بـ Demonic Energy. السلاحين بيبدأوا بـ 800 أقصى Energy. المسدس بيرجّع 8% Energy في الثانية والمدفع بيرجّع 2% Energy في الثانية. قتل Minion / Creep بيزوّد أقصى Energy بتاعهم بشكل دائم 6 / 6، وبيرجّع الـ Energy فوراً 5% / 5% بالترتيب. كل قتل أو مساعدة على بطل عدو بيزوّد أقصى Energy للسلاحين بشكل دائم 12 وبيرجّع 10% Energy فوراً.\n\nكل 1% Cooldown Reduction بيتحوّل لـ 2 Physical Attack. تكلفة الـ Demonic Energy مش بتتأثر بتقليل تكلفة الـ Energy."
+    },
+    "granger-s1": {
+      "src": "7a19a84ca4",
+      "name": "Rhapsody — رابسودي",
+      "description": "جرانجر بيطلق 6 طلقات بسرعة بمسدسه، كل طلقة بتعمل 60 (+45% Total Physical Attack) Physical Damage وبتستهلك 70 من Energy المسدس. آخر طلقة مضمونة تعمل Crit. وهو بيضرب، الـ Movement Speed بتاع جرانجر بيزيد 10%.\n\nجرانجر بيوقف ضرب لما الـ Energy يخلص، أو لما يستخدم المهارة تاني. Rhapsody ملهاش Cooldown وتقدر تستخدمها أول ما Energy المسدس يعدّي 420."
+    },
+    "granger-s2": {
+      "src": "5f7835d73a",
+      "name": "Rondo — روندو",
+      "description": "جرانجر بيستغل رشاقة صائد الشياطين ويعمل Dash في الاتجاه المحدّد، وبيرجّع فوراً 15% Energy لمسدسه.\n\nتقدر تستخدم Rondo وإنت بتشغّل Rhapsody. كل مرة Rhapsody تصيب عدو، الـ Cooldown بتاع Rondo بيقل 0.5 ثانية."
+    },
+    "granger-ultimate": {
+      "src": "df72e521d9",
+      "name": "Death Sonata — سوناتة الموت",
+      "description": "جرانجر بيضرب بمدفعه في الاتجاه المحدّد، ويعمل 150 (+110% Total Physical Attack) Physical Damage لأول بطل عدو يصيبه وللأهداف التانية في نطاق الانفجار. الأهداف اللي تصيبها بتتبطّأ لفترة قصيرة. جرانجر يقدر يتدحرج في اتجاه الـ Joystick بعد كل طلقة.\nتقدر تستخدم Death Sonata وإنت بتضرب بـ Rhapsody. Death Sonata ليها Cooldown قصير وبتستهلك 250 من Energy مدفع جرانجر لكل طلقة."
+    },
+    "grock-passive": {
+      "src": "494db6959e",
+      "name": "Bastion of Stone — حصن الحجر",
+      "description": "جروك بياخد Shield قدّ 14% Max HP وبيعزّز الـ Basic Attack الجاية عشان تعمل 4 (+2% Total Physical Defense)% من Max HP بتاع الهدف كـ Physical Damage (أقصاه 300 (+20 × ليفل البطل) ضد الوحدات اللي مش أبطال). الـ Cooldown: 18 ثانية - 12 ثانية (بيقل مع الليفل). الـ Cooldown ده بيقل 200% لما يكون قريب من العوائق.\nمهارات جروك متتقطعش، وبياخد 30 (+6 × ليفل البطل)% Extra Physical Defense زيادة طول ما الـ Shield شغّال."
+    },
+    "grock-s1": {
+      "src": "7fb0293d48",
+      "name": "Mighty Swing — الضربة الجبارة",
+      "description": "جروك بيضرب لقدّام بقوة ضخمة ويعمل 240 (+100% Extra Physical Attack) Physical Damage. الأعداء اللي وراهم عوائق بيتزقّوا في العائق، ويترفعوا Airborne، وياخدوا 4 (+2% Total Physical Defense)% من Max HP بتاعهم Physical Damage إضافي (أقصاه 300 (+20 × ليفل البطل) ضد الوحدات اللي مش أبطال). لو مفيش عوائق وراهم، بيتزقّوا لورا شوية بس."
+    },
+    "grock-s2": {
+      "src": "6369c0ef2d",
+      "name": "Earthen Rampart — السور الترابي",
+      "description": "بعد تأخير بسيط، جروك بيستدعي حيط حجري في المنطقة المحدّدة، ويعمل 100 (+60% Extra Physical Attack) Physical Damage ويزق الأعداء ناحيته.\nاستخدمها تاني: يلغي الحيط بدري."
+    },
+    "grock-ultimate": {
+      "src": "e0ba12144a",
+      "name": "Tectonic Charge — الاندفاع التكتوني",
+      "description": "جروك بيندفع لقدّام وبياخد Control Immunity، ويعمل 100 (+50% Total Physical Attack) Physical Damage للأعداء اللي في الطريق. أول ما يخبط في عائق، بيقف فوراً ويعمل انفجار ضخم بيرفع الأعداء القريبين Airborne لمدة ثانية ويعمل 650 (+300% Total Physical Attack) Physical Damage. لو المهارة مخبطتش في عائق، 50% من الـ Cooldown بتاعها بيرجع."
+    },
+    "guinevere-passive": {
+      "src": "1dd114c01f",
+      "name": "Super Magic — السحر الفائق",
+      "description": "جوينيفير بتعمل 25% ضرر إضافي على الأعداء الـ Airborne. الـ Basic Attacks بتاعتها كمان بتعمل (80% Total Physical Attack) (+60% Total Magic Power) Magic Damage.\nجوينيفير بتاخد Stacks من Super Magic كل مرة تعمل ضرر. عند أقصى عدد من الـ Stacks، الـ Basic Attack الجاية بتبقى ضربة موجّهة بتعمل 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage وبترجّع 80 (+8% من الـ HP الناقص بتاعها).\nالأعداء اللي تصيبهم مهارات جوينيفير أو الـ Basic Attack المعزّزة بيتعلّموا لمدة 5 ثواني. الأعداء اللي عليهم 3 علامات بيترفعوا Airborne لما تصيبهم Violet Requiem."
+    },
+    "guinevere-s1": {
+      "src": "eafb7f0d7b",
+      "name": "Energy Wave — موجة الطاقة",
+      "description": "جوينيفير بتطلق كرة طاقة في الاتجاه المحدّد، بتعمل 300 (+125% Total Magic Power) Magic Damage وبتبطّئ الأعداء 25% لمدة 1.2 ثانية.\nلو صابت عدو بنجاح، بتقلّل الـ Cooldown بتاع كل مهاراتها ثانية."
+    },
+    "guinevere-s2": {
+      "src": "a00caa094d",
+      "name": "Spatial Migration — الانتقال المكاني",
+      "description": "جوينيفير بتنط للمكان المحدّد وبتعمل 250 (+80% Total Magic Power) Magic Damage. أبطال الأعداء والـ Creeps اللي تصيبهم بيترفعوا Airborne لمدة ثانية وبياخدوا 125 (+50% Total Magic Power) Magic Damage إضافي.\nاستخدمها تاني: جوينيفير بتعمل Blink في الاتجاه المحدّد وتسيب وراها نسخة وهمية. لو النسخة دي خدت ضرر من بطل، بترجّع Super Magic لجوينيفير وبتنفجر بعد 1.5 ثانية وتعمل 100 (+30% Total Magic Power) Magic Damage للأعداء القريبين."
+    },
+    "guinevere-ultimate": {
+      "src": "9c28f891a4",
+      "name": "Violet Requiem — قداس البنفسج",
+      "description": "جوينيفير بتعمل مجال قوة حواليها، وبتاخد Control Immunity وهي بتضرب الأعداء القريبين 11 مرة خلال ثانيتين، بتعمل 880 (+385% Total Magic Power) Magic Damage في المجمل.\nالأعداء الـ Airborne اللي تصيبهم بيترفعوا Airborne تاني، لحد 8 مرات إضافية."
+    },
+    "gusion-passive": {
+      "src": "492ad39a96",
+      "name": "Dagger Specialist — خبير الخناجر",
+      "description": "كل مهارة بيستخدمها بتضيف Rune لخنجر جوسيون (بتتراكم لحد 4 مرات). كل Stack بيعزّز الـ Basic Attack الجاية بتاعة جوسيون عشان تعمل ضرر إضافي قدّ 3% من الـ Max HP بتاع الهدف وترجّعله 50 (+25% Total Magic Power) HP."
+    },
+    "gusion-s1": {
+      "src": "fbb59c2130",
+      "name": "Sword Spike — شوكة السيف",
+      "description": "جوسيون بيرمي خنجر في الاتجاه المحدّد، بيعمل 200 (+50% Total Magic Power) Magic Damage لأول عدو يصيبه وبيعلّمه.\n\nاستخدمها تاني: جوسيون بيتحرّك ورا العدو المتعلّم ويعمله 200 (+100% Total Magic Power) Magic Damage. المهارة دي متتقطعش وهو بيتحرّك ورا العدو المتعلّم."
+    },
+    "gusion-s2": {
+      "src": "e71f0ea452",
+      "name": "Shadowblade Slaughter — مذبحة نصل الظل",
+      "description": "جوسيون بيرمي دفعة خناجر في الاتجاه المحدّد، كل خنجر بيعمل 100 (+40% Total Magic Power) Magic Damage للأعداء اللي يصيبهم ويبطّئهم 6% لمدة ثانيتين (لو اتصابوا بأكتر من خنجر، تأثير الـ Slow بيتراكم لحد 30%).\n\nاستخدمها تاني: جوسيون بيستدعي الخناجر تاني، كل واحد بيعمل 65 (+40% Total Magic Power) Magic Damage للأعداء اللي في طريقه."
+    },
+    "gusion-ultimate": {
+      "src": "58b2863af2",
+      "name": "Incandescence — التوهّج",
+      "description": "جوسيون بيعمل Dash للمكان المحدّد، وبيصفّر الـ Cooldown بتاع Sword Spike و Shadowblade Slaughter. لو Shadowblade Slaughter اتستخدمت مرة قبل التصفير، جوسيون يقدر يرمي 5 خناجر كمان في الاستخدام الجاي لـ Shadowblade Slaughter، وبعدها يستدعي 10 خناجر في المجمل.\n\nاستخدمها تاني: جوسيون بيعمل Dash مسافة قصيرة في الاتجاه المحدّد."
+    },
+    "hanabi-passive": {
+      "src": "78b62c1235",
+      "name": "Ninjutsu: Petal Barrage — نينجوتسو: وابل البتلات",
+      "description": "الـ Basic Attacks والمهارات بتاعة هانابي بتطلق Petal Blades أول ما تصيب هدف، بتعمل 30% ضرر وبترتد لحد 4 مرات للأعداء القريبين. الـ Petal Blades اللي بتطلع من الـ Basic Attacks بتورث Attack Effects.\nلو الارتدادات من نفس الـ Basic Attack أو المهارة صابت نفس الهدف أكتر من مرة، الارتدادات اللي بعد كده بتعمل 30% ضرر أقل."
+    }
+  }
+}

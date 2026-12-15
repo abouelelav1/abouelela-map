@@ -3,4 +3,14 @@
 import type { ImageSource } from 'expo-image';
 
 /** Images that really exist under assets/images/, keyed by slot path without extension. */
-export const LOCAL_ASSETS: Readonly<Record<string, ImageSource | number>> = {};
+export const LOCAL_ASSETS: Readonly<Record<string, ImageSource | number>> = {
+  'items/magic-shoes': require('../../assets/images/items/magic-shoes.png'),
+  'offers/sample-offer-cafe': require('../../assets/images/offers/sample-offer-cafe.jpg'),
+  'offers/sample-offer-cooler': require('../../assets/images/offers/sample-offer-cooler.jpg'),
+  'offers/sample-offer-cup': require('../../assets/images/offers/sample-offer-cup.jpg'),
+  'offers/sample-offer-diamonds': require('../../assets/images/offers/sample-offer-diamonds.jpg'),
+  'offers/sample-offer-triggers': require('../../assets/images/offers/sample-offer-triggers.jpg'),
+  'partners/sample-arena-hub-logo': require('../../assets/images/partners/sample-arena-hub-logo.png'),
+  'partners/sample-nile-cafe-logo': require('../../assets/images/partners/sample-nile-cafe-logo.png'),
+  'partners/sample-pixel-corner-logo': require('../../assets/images/partners/sample-pixel-corner-logo.png'),
+};

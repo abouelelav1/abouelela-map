@@ -1,11 +1,10 @@
 # Seed dataset (`mlbb-seed.json`)
 
-Editorial baseline game knowledge bundled into the mobile app for offline use (data version 1).
+Offline game knowledge bundled into the mobile app (data version 4, schema version 2).
 
 - Shape: `gameDatasetSchema` in `src/schemas.ts` (same shape as Supabase `data_versions.payload`).
-- Every record carries `dataSource` (`editorial` here) and `gameVersionId`.
+- Every record carries `dataSource` (`editorial` or `reference`) and `gameVersionId`.
 - All user-facing text is bilingual `{ "en": "...", "ar": "..." }`; English game terms stay in Latin script inside Arabic.
-- Values are approximate guidance written by the ABOUELELA MAP team — **not** official Moonton data or live player statistics.
+- Editorial entries are written in-house by the ABOUELELA MAP team; reference entries are game facts imported via `scripts/import-game-facts.ts` with draft Arabic translations under `packages/shared/seed/translations/ar/`.
 
-Contents: 12 heroes (2 per role) with 4 skills each, 33 counter relationships with reasons/key skills/items/mistakes,
-28 items (20 core + 8 components) with component recipes, 6 emblems with talents, 10 battle spells and 12 editorial builds.
+Contents: 133 heroes (12 full editorial + 121 reference facts), 541 hero skills, 214 hero counter relationships (33 editorial + 181 official matchups), 104 items (28 editorial + 76 reference) with component recipes, 6 emblems with talents, 12 battle spells, 12 editorial builds, and 5 lane guides.

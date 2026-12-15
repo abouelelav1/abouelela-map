@@ -1,0 +1,314 @@
+{
+  "skills": {
+    "kaja-passive": {
+      "src": "e011ceae4a",
+      "name": "Wings of Lightning — أجنحة البرق",
+      "description": "ضرر مهارات كاجا بيطبّق تأثير Paralysis على وحدات الأعداء، فبيبطّئ الأبطال أو الوحدات المستدعاة للحظة وبيقلّل ضررهم 8% لمدة 5 ثواني."
+    },
+    "kaja-s1": {
+      "src": "d6d0e9e45d",
+      "name": "Ring of Order — حلقة النظام",
+      "description": "كاجا بيستدعي حلقة من Primal Lightning بتتوسّع وترجعله تاني.\nالأعداء اللي بتصيبهم بياخدوا 160 (+70% Total Magic Power) Magic Damage وبيرجّعوا 78 (+45% Total Magic Power) HP لكاجا. الهيل من الضربات اللي بعد كده بيقل لـ 33%."
+    },
+    "kaja-s2": {
+      "src": "2b29b62467",
+      "name": "Soaring Wings — الأجنحة المحلّقة",
+      "description": "كاجا بيعمل Dash للمنطقة المستهدفة وبياخد Control Immunity طول الـ Dash. أول ما يوصل بيعمل 250 (+120% Total Magic Power) Magic Damage، وبيزقّ الأعداء القريبين لورا ويعملهم Stun لمدة 0.5 ثانية، وبعدها بيدخل حالة Soaring.\nحالة Soaring بتستمر 6.6 ثانية. خلال الوقت ده بيتجاهل العوائق وبياخد 15% Movement Speed زيادة، بس زاوية الدوران بتاعته بتبقى محدودة. يقدر يستخدم Basic Attacks وهو بيتحرّك، وبتعمل 100 (+25% Total Magic Power) (+2% من Max HP بتاع الهدف) Magic Damage للأعداء اللي حواليه. كل Basic Attack تصيب بتمتد حالة Soaring 0.2 ثانية زيادة.\nأول ما يدخل حالة Soaring، الـ Cooldown بتاع Soaring Wings بيقل لـ 4 ثواني (مش بيتأثّر بالـ Cooldown Reduction). لو Soaring Wings أصابت عدو، حالة Soaring بتمتد 2.6 ثانية زيادة."
+    },
+    "kaja-ultimate": {
+      "src": "dd312dbb64",
+      "name": "Divine Binding — الرباط الإلهي",
+      "description": "كاجا بيرمي حبل Primal Lightning Lasso على المنطقة المستهدفة. بعد تأخير 0.5 ثانية، كل أبطال الأعداء اللي لسه جوه المنطقة بياخدوا 360 (+80% Total Magic Power) Magic Damage وبيتحبسوا لمدة 2.5 ثانية.\n\nوالمهارة شغّالة، كاجا يقدر يسحب الحبل، فبيصغّر دايرته ويسحب الأعداء اللي على الحدود معاه (مش بتقطع مهاراتهم)."
+    },
+    "kalea-passive": {
+      "src": "63a5c98c0e",
+      "name": "Surge of Life — موجة الحياة",
+      "description": "بعد ما تستخدم مهارة، كاليا بتعمل Water Zone على الأرض. لما كاليا تستخدم مهارة جوه المنطقة دي، بتمتصها عشان تقوّي الـ 3 Basic Attacks الجايين بتأثيرات مختلفة وبتاخد 60% Movement Speed لمدة ثانية:\nأول Basic Attack: كاليا بتعمل Dash للهدف وتعمل (100% Total Physical Attack) Physical Damage.\nتاني Basic Attack: كاليا بتطلق سلسلة ضربات سريعة بتعمل 140 (+8 × ليفل البطل) (+100% Total Physical Attack) Physical Damage وبترجّع (12% Max HP) (80% Total Magic Power) HP لنفسها ولأقرب حليف عنده أقل HP.\nتالت Basic Attack: كاليا بتضرب حوالين الهدف بديلها وتعمل 120 (+12 × ليفل البطل) (+100% Total Physical Attack) Physical Damage وبتعمل Water Zone جديدة. (الـ Basic Attacks المقوّاة مش بتتأثّر بالـ Attack Speed.)\nتأثيرات الـ Control ممكن تأثّر على كاليا أثناء تالت Enhanced Basic Attack، بس متقدرش تقطعها."
+    },
+    "kalea-s1": {
+      "src": "2010f99b06",
+      "name": "Wavebreaker — كاسرة الأمواج",
+      "description": "كاليا بتخبط بقبضتها في الأرض وتعمل موجة بتعمل 200 (+5% Max HP) Physical Damage للأعداء القريبين وبتبطّئهم 40% لمدة 1.5 ثانية."
+    },
+    "kalea-s2": {
+      "src": "932876b068",
+      "name": "Tidal Strike — ضربة المدّ",
+      "description": "كاليا بتندفع لقدّام وتخبط بجسمها في أول بطل عدو تقابله، بتطيرّه Airborne لمدة 0.6 ثانية (مش بتتأثّر بالـ Resilience) وبتعمل 150 (+60% Total Physical Attack) Physical Damage.\nلو خبطت في عائق أو لمست طرف Water Zone وهي بتندفع، كاليا بتنط في الهوا. استخدم المهارة تاني عشان تنزل بقوة في المكان المستهدف، وتعمل 150 (+60% Total Physical Attack) Physical Damage وتطيّر الأعداء Airborne لمدة 0.6 ثانية (مش بتتأثّر بالـ Resilience)."
+    },
+    "kalea-ultimate": {
+      "src": "c123b1c716",
+      "name": "Tsunami Slam — ضربة التسونامي",
+      "description": "كاليا بتمسك بطل عدو بديلها وتهبده على الأرض في اتجاه الـ Joystick (اسحب الـ Joystick عشان تغيّر مكان الهبوط). بتاخد Control Immunity طول العملية دي. أول ما ينزل على الأرض، بتعمل 300 (+14% Max HP) Physical Damage للهدف والأعداء القريبين."
+    },
+    "karina-passive": {
+      "src": "c6205e32af",
+      "name": "Shadow Combo — كومبو الظل",
+      "description": "تالت ضربة متتالية من كارينا على نفس العدو بتعمل 100 (+5 (+2.5% Total Magic Power)% من Lost HP بتاع الهدف) True Damage زيادة.\n\nلو الهدف بطل عدو، الضربة دي كمان بتقلّل الـ Cooldown بتاع مهاراتها غير الألتيميت بمقدار 1.5 ثانية.\nالضرر على الـ Creeps أقصاه 2000 True Damage."
+    },
+    "karina-s1": {
+      "src": "1a2bbb7463",
+      "name": "Dance of Blades — رقصة النصال",
+      "description": "كارينا بتدخل حالة Dance of Blades لحد 3.5 ثانية، بتاخد 45% Movement Speed وبتصد كل الـ Basic Attacks. الضربات اللي بتتصد بتشغّل هجمة مرتدّة بتعمل 100 (+30% Total Magic Power) Magic Damage للمهاجم (بترمي Shadowblade على المهاجمين من بعيد أو بتشغّل Dance of Blades على المهاجمين من قريب).\nالتأثير ده ليه Cooldown 0.4 ثانية.\n\nاستخدام Basic Attack أو Shadow Assault بينهي حالة Dance of Blades، وبيقوّي الـ Basic Attack الجاية لكارينا عشان تعمل 160 (+60% Total Magic Power) critical Magic Damage وتبطّئ الهدف 45% لمدة ثانية."
+    },
+    "karina-s2": {
+      "src": "45c31fec3b",
+      "name": "Dance of Death — رقصة الموت",
+      "description": "كارينا بتلفّ وتعمل ضربة دائرية بتعمل 375 (+125% Total Magic Power) Magic Damage للأعداء القريبين."
+    },
+    "karina-ultimate": {
+      "src": "6554ef2395",
+      "name": "Shadow Assault — هجوم الظل",
+      "description": "كارينا بتعمل Dash على بطل عدو، بتعمل 350 (+160% Total Magic Power) Magic Damage، وبتحط Shadow Sigil على الهدف، وتسيب Shadowform وراه.\n\nالـ Shadow Sigil والـ Shadowform الاتنين بيستمرّوا 5 ثواني. لو الهدف مات خلال الوقت ده، الـ Cooldown بتاع المهارة بيتصفّر فوراً.\n\nاستخدام تاني: كارينا بتعمل Dash راجعة لمكان الـ Shadowform، وبتعمل 150 (+50% Total Magic Power) Magic Damage للأعداء اللي في الطريق."
+    },
+    "karrie-passive": {
+      "src": "680c2b6fbc",
+      "name": "Lightwheel Mark — علامة عجلة النور",
+      "description": "الـ Basic Attacks ومهارات كاري بتحط Stack من Lightwheel Mark مع كل إصابة.\nأول ما الهدف يوصل لـ 5 Stacks من Lightwheel Marks، العلامات بتتحوّل لعجلة نور وبتعمل True Damage بيساوي 5 (+1% Extra Physical Attack)% من Max HP بتاع الهدف (أقصى ضرر 300 على الـ Creeps)."
+    },
+    "karrie-s1": {
+      "src": "378a08427b",
+      "name": "Spinning Lightwheel — عجلة النور الدوّارة",
+      "description": "كاري بتطلق كرة طاقة قوية في الاتجاه المستهدف، بتعمل 250 (+20% Total Physical Attack) Physical Damage للأعداء في الطريق. الكرة بتقف أول ما تخبط بطل عدو أو توصل لأقصى مسافة، وتفضّل تعمل 150 (+10% Total Physical Attack) Physical Damage بشكل مستمر للأعداء القريبين وتبطّئهم 80% لمدة ثانية."
+    },
+    "karrie-s2": {
+      "src": "c94f1ac623",
+      "name": "Phantom Step — خطوة الشبح",
+      "description": "كاري بتعمل Dash في الاتجاه المستهدف وهي بترمي عجلة نور على أقرب عدو، بتعمل 150 (+70% Total Physical Attack) Physical Damage وبتحط عليه Stack من Lightwheel Mark.\n\nوهي في حالة Dual Wield، كاري بترمي عجلتين نور بدل واحدة."
+    },
+    "karrie-ultimate": {
+      "src": "4ea72d9160",
+      "name": "Speedy Lightwheel — عجلة النور السريعة",
+      "description": "كاري بتدخل حالة Dual Wield لمدة 10 ثواني، وبتاخد 30% Movement Speed زيادة. كل Basic Attack بتعمل 50 (+50% Total Physical Attack) Physical Damage وبترمي عجلتين نور بياخدوا جزء من الـ Attack Effects."
+    },
+    "khaleed-passive": {
+      "src": "1d553277d7",
+      "name": "Sand Walk — مشية الرمال",
+      "description": "خالد بيجمع Desert Power وهو بيتحرّك. أول ما الـ Desert Power تتشحن على الآخر، بيتزحلق على الرمل ويزوّد الـ Movement Speed بتاعته 35%، وبيخلّي الـ Basic Attack الجاية تعمل 50 (+140% Total Physical Attack) Physical Damage للهدف (مش بتعمل Crit)، وتقلّل الـ Movement Speed بتاع الهدف 40% لمدة 1.5 ثانية."
+    },
+    "khaleed-s1": {
+      "src": "214029d8f0",
+      "name": "Desert Tornado — إعصار الصحراء",
+      "description": "خالد بيلفّ سيفه، بيعمل 175 (+130% Total Physical Attack) Physical Damage للأعداء في المنطقة ويسحبهم ناحيته. المهارة دي تقدر تستخدمها لحد 3 مرات ورا بعض.\n\nالمهارة دي بتعمل 60% ضرر على الـ Minions والـ Creeps."
+    },
+    "khaleed-s2": {
+      "src": "205cce0268",
+      "name": "Quicksand Guard — درع الرمال المتحركة",
+      "description": "خالد بيحمي نفسه برمال متحركة، بيرجّع HP بيساوي 60 + 5% من Lost HP بتاعه و10 Desert Power كل 0.5 ثانية. وكمان بياخد 25% Damage Reduction لحد 4 ثواني.\n\nوهو بيشحن، بتظهر رمال متحركة تحته بتبطّئ العدو 60%.\nدي مهارة Focused Cast. أي تأثيرات Control تانية بتقطع المهارة دي."
+    },
+    "khaleed-ultimate": {
+      "src": "6fac473c01",
+      "name": "Raging Sandstorm — العاصفة الرملية الهائجة",
+      "description": "خالد بيركب العاصفة الرملية ويندفع ناحية مكان محدّد، بيعمل 100 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق ويزقّهم ناحية الوجهة بتاعته. خالد بيبقى محصّن ضد تأثيرات الـ Control طول العملية دي.\n\nأول ما يوصل للوجهة، خالد بيخبط الأرض بقوة، بيعمل 450 (+160% Total Physical Attack) Physical Damage للأعداء في المنطقة ويعملهم Stun لمدة ثانية، وبيشحن الـ Desert Power بتاعته بالكامل."
+    },
+    "khufra-passive": {
+      "src": "33414946e8",
+      "name": "Spell Curse — لعنة السحر",
+      "description": "خوفرا بيشغّل لعنة السحر اللي سابتها إزميرالدا كل 8 ثواني، فبيقوّي الـ Basic Attack الجاية. الـ Basic Attack المقوّاة بتاخد مدى هجوم زيادة وبتعمل 100 (+120% Total Physical Attack) (+6% من Max HP بتاع الهدف) Magic Damage. وكمان بيبطّئ الهدف 30% لمدة 1.5 ثانية وبيرجّع 8% من Max HP بتاعه عند الإصابة.\n\nكل مرة خوفرا يطبّق تأثير Control على بطل عدو بمهاراته، الـ Cooldown بتاع Spell Curse بيقل 4 ثواني."
+    },
+    "khufra-s1": {
+      "src": "f6f95d2fa9",
+      "name": "Tyrant's Revenge — انتقام الطاغية",
+      "description": "خوفرا بيشدّ الضمادات اللي على دراعاته عشان ينطلق في الاتجاه المحدّد، بيعمل 50 (+7 (+1.5% Extra Physical Attack)% من Max HP بتاعه) Physical Damage لكل الأعداء في الطريق. أول ما يعمل Blink لأبعد مسافة أو يخبط أول بطل عدو، خوفرا بيقف فوراً ويعمل 50 (+7 (+1.5% Extra Physical Attack)% من Max HP بتاعه) Physical Damage للأعداء القريبين ويطيّرهم Airborne لحد ثانية."
+    },
+    "khufra-s2": {
+      "src": "e344558893",
+      "name": "Bouncing Ball — الكرة النطّاطة",
+      "description": "خوفرا بيلفّ نفسه بالضمادات ويبقى Bouncing Ball، بيزوّد الـ Hybrid Defense بتاعه 30%. الأعداء اللي يحاولوا يستخدموا مهارات حركة عشان يعدّوا من فوق خوفرا بيطيروا Airborne.\n\nكل مرة الـ Bouncing Ball تخبط الأرض، بتعمل 50 (+3 (+2% Extra Physical Attack)% من Max HP بتاعه) Magic Damage للأعداء القريبين وبتبطّئهم 80% لمدة 0.2 ثانية."
+    },
+    "khufra-ultimate": {
+      "src": "2ef895cd68",
+      "name": "Tyrant's Rage — غضب الطاغية",
+      "description": "خوفرا بيزقّ كل الأعداء اللي حواليه لقدّامه (المهارة دي متتقطعش غير بالـ Suppression)، بيعمل 300 (+100% Total Physical Attack) Physical Damage وبيبطّئهم لمدة 1.25 ثانية. لو الأعداء خبطوا في حيطان، بياخدوا Physical Damage زيادة بيساوي 150% من ضرر المهارة دي، وبيتعملهم Stun بدل الـ Slow."
+    },
+    "kimmy-passive": {
+      "src": "b308d329bd",
+      "name": "Aerial Dominance — السيطرة الجوية",
+      "description": "كيمي تقدر تتحرّك وتنشّن في اتجاهات مختلفة وهي بتستخدم الـ Spray Gun، بس متقدرش تقفل على هدف معيّن. كل Chemical Bolt بتعمل (18% Total Physical Attack) (+24% Total Magic Power) Magic Damage. إصابة أبطال الأعداء أو الوحدات اللي مش أبطال بترجّع 6 / 3 Starlium بالترتيب. عند أقصى Starlium، بتستهلكه بشكل مستمر عشان تقوّي الـ Basic Attacks بتاعتها، فتعمل (22.5% Total Physical Attack) (+30% Total Magic Power) ضرر وتخترق الأهداف (الـ Basic Attacks المقوّاة بتستفيد من 50% بس من الـ Spell Vamp).\nكيمي تقدر تفضل تتحرّك وهي بتضرب ومش بتستفيد من الـ Attack Speed Bonus. كل 1% Attack Speed بتاخده بيتحوّل لـ 1 Magic Power.\nالـ Basic Attacks بتاعة كيمي بتعمل 60% بس من ضررها على الـ Turrets."
+    },
+    "kimmy-s1": {
+      "src": "ab4a0b0ec2",
+      "name": "Anti-Grav Thruster — دافع مضاد للجاذبية",
+      "description": "كيمي بتستخدم الـ Jetpack عشان تطير، فبتشيل وتبقى محصّنة ضد تأثيرات الـ Slow. تقدر تعدّي من التضاريس وبتاخد 120% Movement Speed زيادة بتقل تدريجياً خلال ثانية. أثناء الطيران، بتطلق 4 Chemical Bolts ورا بعض على الأعداء القريبين، كل واحدة بتعمل 20 (+25% Total Physical Attack) (+30% Total Magic Power) Magic Damage وبتبطّئهم 50% لمدة 0.5 ثانية.\nكيمي مش بتستهلك Starlium أثناء الطيران."
+    },
+    "kimmy-s2": {
+      "src": "b0864819a0",
+      "name": "Starlium Beam — شعاع الستارليوم",
+      "description": "كيمي بتطلق Starlium Beam في الاتجاه المستهدف، بتعمل Immobilize للأعداء في الطريق وبتعمل 300 (+50% Total Physical Attack) (+60% Total Magic Power) Magic Damage لمدة ثانية.\nكل بطل عدو تصيبه بيديها 20 Starlium."
+    },
+    "kimmy-ultimate": {
+      "src": "8969e9a50a",
+      "name": "Traction Pulse — نبضة الجذب",
+      "description": "كيمي بتشحن وتطلق Traction Pulse في الاتجاه المستهدف. أول ما تصيب عدو أو توصل لأقصى مدى، بتنفجر وتعمل 150 (+45% Total Physical Attack) (+54% Total Magic Power) Magic Damage للأعداء القريبين وبتعمل مجال قوة بيبطّئ الأعداء اللي جواه 50%.\n\nبعد ثانية، المجال بينكمش ويسحب أبطال الأعداء اللي جواه لمركزه ويعمل 15% من Max HP بتاعهم الحالي Magic Damage. وكمان بيبطّئهم 50% لمدة ثانيتين. كل بطل عدو تصيبه بيدي كيمي 40 Starlium."
+    },
+    "lancelot-passive": {
+      "src": "c0b597e3e7",
+      "name": "Soul Cutter — قاطع الأرواح",
+      "description": "كل مرة لانسلوت يندفع، ضرره بيزيد 7.5% لمدة 4 ثواني، لحد 30%."
+    },
+    "lancelot-s1": {
+      "src": "26088c06e1",
+      "name": "Puncture — الطعنة الخارقة",
+      "description": "لانسلوت بيندفع في الاتجاه المستهدف، بيعمل 150 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق وبيعلّم أول عدو مش متعلّم بـ Sword Mark لمدة 3 ثواني.\n\nلو اتحطّت Sword Mark جديدة، الـ Cooldown بتاع المهارة بيتصفّر."
+    },
+    "lancelot-s2": {
+      "src": "a503762426",
+      "name": "Thorned Rose — الوردة الشائكة",
+      "description": "لانسلوت بيضرب في الاتجاه المستهدف 3 مرات، كل مرة بتعمل 220 (+120% Extra Physical Attack) Physical Damage للأعداء اللي تصيبهم (الضرر بيقل لما يصيب أكتر من عدو). بيبقى مش قابل للاستهداف طول العملية دي. الأعداء اللي في نص المنطقة بياخدوا الـ 3 ضربات كلهم وبيتبطّئوا 20% لمدة 0.5 ثانية. تأثير الـ Slow بيتراكم (Stack)."
+    },
+    "lancelot-ultimate": {
+      "src": "cb05c1a355",
+      "name": "Phantom Execution — إعدام الشبح",
+      "description": "بعد تأخير بسيط، لانسلوت بينفّذ ضربة إعدام في الاتجاه المستهدف، بتعمل 350 (+170% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم. بيبقى منيع تماماً طول العملية دي."
+    },
+    "lapu-lapu-passive": {
+      "src": "02379c27d2",
+      "name": "Homeland Defender — حامي الوطن",
+      "description": "لابو-لابو بياخد 10 Bravery Blessing كل مرة يعمل فيها ضرر (بتتقلّل للنص على الوحدات اللي مش أبطال).\n\nعند أقصى Stacks من Bravery Blessing، بيعمل Dash ناحية الهدف مع الـ Basic Attack الجاية، وبيعمل (150% Total Physical Attack) Physical Damage (مش بتعمل Crit) وبياخد Shield بقيمة 250 (+65 × ليفل البطل) لمدة 2.5 ثانية."
+    },
+    "lapu-lapu-s1": {
+      "src": "dfcdff64ce",
+      "name": "Justice Blades — نصال العدالة",
+      "description": "لابو-لابو بيرمي نصلين بوميرانج في الاتجاه المستهدف، كل بوميرانج بيعمل 140 (+50% Total Physical Attack) Physical Damage للأعداء اللي يصيبهم وهو رايح وهو راجع.\n\nالأعداء اللي يصيبهم البوميرانجين بياخدوا 50% ضرر من الضربة التانية."
+    },
+    "lapu-lapu-s2": {
+      "src": "f2b5ab8f0f",
+      "name": "Jungle Warrior — محارب الأدغال",
+      "description": "لابو-لابو بيعمل Dash في الاتجاه المستهدف، بيعمل 100 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق."
+    },
+    "lapu-lapu-ultimate": {
+      "src": "6e0a6e7167",
+      "name": "Bravest Fighter — أشجع مقاتل",
+      "description": "لابو-لابو بينط على المكان المستهدف وهو بيدمج نصليه في سيف واحد، بيعمل 300 (+80% Total Physical Attack) Physical Damage للأعداء القريبين أول ما ينزل وبيبطّئهم 60% لمدة ثانية.\nلابو-لابو بياخد 3 أضعاف الكمية العادية من Bravery Blessing من المهارة دي والمهارات اللي بيستخدمها وهو متحوّل.\nبعدها لابو-لابو بيدخل وضعية Great Sword لمدة 10 ثواني، بياخد 30 Hybrid Defense، وبيقوّي كل مهاراته، وبيزوّد ضرر الـ Basic Attack بتاعته لـ 120%.\nالمهارة دي متتقطعش."
+    },
+    "leomord-passive": {
+      "src": "8e15cde745",
+      "name": "The Oath Keeper — حافظ العهد",
+      "description": "الـ Basic Attacks ومهارات ليومورد بتدّيه 25 طاقة Oath Keeper كل مرة تعمل ضرر للأهداف. لما الطاقة توصل 100، الـ Basic Attack الجاية بتعمل 200% Crit Damage وبترجّع 100 (+10 × ليفل البطل) (+15% Extra Max HP) HP.\nالـ Basic Attacks بتاعة ليومورد مش بتعمل Crit في العادي، وكل 1% Crit Chance بيتحوّل لـ 1% Crit Damage.\nحالة Mounted State: كل مكسب لطاقة Oath Keeper بيزيد 200%."
+    },
+    "leomord-s1": {
+      "src": "c5f9515c5b",
+      "name": "Momentum — الزخم",
+      "description": "ليومورد بيبدأ يشحن، وبيبطّئ الأعداء في الاتجاه المستهدف 25%. لما الشحن يخلص أو يتقطع، بيطعن بسيفه في نفس الاتجاه ويعمل لحد 500 (+180% Total Physical Attack) Physical Damage للأعداء اللي تصيبهم (بيزيد حسب وقت الشحن؛ وبيزيد لـ 140% ضد الـ Creeps ما عدا الـ Turtle والـ Lord) وبيبطّئهم 40% لمدة ثانية.\n\nاستخدام تاني: استخدم المهارة تاني عشان تلغي الشحن وتنفّذ الطعنة فوراً."
+    },
+    "leomord-s2": {
+      "src": "2ec6ca9f77",
+      "name": "Decimation Assault — هجوم الإبادة",
+      "description": "ليومورد بيندفع في اتجاه محدّد، بيعمل 300 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق وبيبطّئهم 30% لمدة ثانية."
+    },
+    "leomord-ultimate": {
+      "src": "9c373910af",
+      "name": "Phantom Steed — الجواد الشبحي",
+      "description": "ليومورد بيستدعي باربيل يجري ناحيته، بيزقّ كل الأعداء في طريقه لورا ويعملهم 100 (+40% Total Physical Attack) Physical Damage.\nلو باربيل لمس ليومورد، الاتنين بيدخلوا حالة Mounted State، وبياخدوا 50% Movement Speed بتقل تدريجياً خلال ثانيتين.\nحالة Mounted State: ليومورد بياخد مجموعة مهارات جديدة بالكامل، والـ Basic Attack بتاعته يقدر يستخدمها وهو بيتحرّك وبتضرب مساحة دائرية وتعمل AOE damage. ليومورد كمان بياخد 70 Movement Speed و30 Hybrid Defense. الحالة دي بتستمر 10 ثواني."
+    },
+    "lesley-passive": {
+      "src": "664d1b8822",
+      "name": "Lethal Shot — الطلقة القاتلة",
+      "description": "لو ليسلي مخدتش ضرر لمدة 5 ثواني، الـ Basic Attack الجاية بتاخد مدى زيادة و50% Crit Chance وبتعمل 100 (+100% Total Physical Attack) True Damage (20% ضرر زيادة على الـ Minions).\nكل نقطة Physical Penetration ثابتة وكل 1% Physical Penetration ليسلي تاخدها بتتحوّل لـ 1% Crit Damage، بس الـ Crit Damage الأساسي بتاعها بيقل لـ 130%.\nالـ Basic Attack بتاعة ليسلي بترجّع 5 نقط Energy وطلقة Lethal Shot بتضاعف كمية الـ Energy اللي بترجع. تأثير Lethal Shot بيتفعّل فوراً بعد ما ليسلي تستخدم أي مهارة."
+    },
+    "lesley-s1": {
+      "src": "552d1ab4df",
+      "name": "Master of Camouflage — سيدة التمويه",
+      "description": "ليسلي بتدخل حالة Camouflage، بتاخد ضعف الـ Energy Regen، و40% Movement Speed زيادة، و85 Physical Attack زيادة.\nالحالة دي بتستمر 3 ثواني أو لحد ما ليسلي تاخد أو تعمل ضرر. الأعداء يقدروا يكتشفوا مكان ليسلي من التشويش في اللي حواليهم."
+    },
+    "lesley-s2": {
+      "src": "defdd141b5",
+      "name": "Tactical Grenade — القنبلة التكتيكية",
+      "description": "ليسلي بترمي قنبلة تكتيكية في الاتجاه المستهدف وهي بتنط لورا شوية، بتعمل 150 (+50% Total Physical Attack) Physical Damage للأعداء في منطقة على شكل مروحة وبتزقّهم لورا.\n\nليسلي تقدر تستخدم المهارة دي أثناء Ultimate Snipe عشان تلغي الحالة وتضرب Fatal Bullet فوراً على الهدف. الهجمة دي بتشتغل بس لو لسه فاضل Fatal Bullets متضربتش."
+    },
+    "lesley-ultimate": {
+      "src": "f2b7152cd2",
+      "name": "Ultimate Snipe — القنص الأقصى",
+      "description": "Passive: الـ Crit Chance بتاع ليسلي بيزيد 10%.\nActive: ليسلي بتقفل على بطل عدو وتضرب 4 Fatal Bullets ورا بعض. كل طلقة بتعمل 250 (+80% Extra Physical Attack) (+5% من Lost HP بتاع الهدف) Physical Damage وبترجّع 10 Energy عند الإصابة. أبطال الأعداء التانيين يقدروا يصدّوا الطلقات.\n\nلو المهارة دي اتقطعت، كل طلقة فاضلة بتقلّل الـ Cooldown بتاع المهارة 10%."
+    },
+    "lolita-passive": {
+      "src": "c4829895c4",
+      "name": "Noumenon Energy Core — نواة طاقة النومينون",
+      "description": "كل 6 ثواني لحد 3 ثواني (بتتغيّر حسب ليفل Noumenon Blast)، نواة الطاقة بتدّي لوليتا Shield بقيمة 20 (+2.5% Max HP) (+20% Total Magic Power). لما لوليتا تستخدم مهارة، نواة الطاقة بتدّي لوليتا وأبطال الحلفاء القريبين Shield زيادة. الـ Shield ده يقدر يتراكم لحد 3 Stacks وبيستمر 30 ثانية."
+    },
+    "lolita-s1": {
+      "src": "61ac45e0cc",
+      "name": "Power Charge — الاندفاع القوي",
+      "description": "لوليتا بتعمل Dash في الاتجاه المستهدف. الـ Basic Attack الجاية خلال 4 ثواني بتعمل Dash قصير للهدف، بتعمل 400 (+100% Total Physical Attack) Physical Damage وتعمله Stun لمدة 0.5 ثانية. الضرر ده بيتضاعف على الـ Minions."
+    },
+    "lolita-s2": {
+      "src": "610a13e288",
+      "name": "Guardian's Reflection — انعكاس الحارسة",
+      "description": "لوليتا بترفع درعها وبتعكس كل الـ Basic Attacks البعيدة والـ Projectiles الجاية في اتجاه الدرع لمدة 3 ثواني. الدرع بيتكسر بعد ما ياخد 1000 (+15% Max HP) ضرر.\n\nالضرر والتأثيرات من الـ Unique Passives بتاعة أدوات المهاجم مش بتتطبّق على الدرع ومش بتنعكس. المهارة دي ممكن تتقطع بتأثيرات Control عالية المستوى."
+    },
+    "lolita-ultimate": {
+      "src": "85ce847400",
+      "name": "Noumenon Blast — انفجار النومينون",
+      "description": "Passive: بيقلّل الفترة الزمنية بتاعة Noumenon Energy Core بمقدار ثانية كل ما المهارة دي تتطوّر.\n\nActive: لوليتا بتبدأ تشحن لمدة ثانيتين وهي بتبطّئ الأعداء في منطقة على شكل مروحة 60%. لما الشحن يخلص أو يقف، لوليتا بتخبط مطرقتها في الأرض وتعمل لحد 600 (+100% Total Physical Attack) Physical Damage للأعداء في المنطقة وتعملهم Stun لحد ثانيتين (الضرر ومدة الـ Stun بيزيدوا حسب وقت الشحن).\n\nاستخدام تاني: لوليتا بتوقف الشحن فوراً وتخبط مطرقتها في الأرض."
+    },
+    "lukas-passive": {
+      "src": "baf664a0ad",
+      "name": "Hero's Resolve — عزيمة البطل",
+      "description": "لوكاس بياخد 0.5 Resolve في الثانية و3.5 Resolve لما يعمل ضرر للأبطال.\nأول ما يوصل لـ 100 Resolve، يقدر يستخدم Unleash the Beast عشان يتحوّل لـ Sacred Beast.\n\nSacred Beast: بيزوّد خصائص القتال بشكل كبير. بيستهلك Resolve بشكل مستمر والتحوّل بيخلص لما الـ Resolve يخلص."
+    },
+    "lukas-s1": {
+      "src": "c0c51d58bb",
+      "name": "Flash Combo — كومبو البرق",
+      "description": "Passive: الـ Basic Attacks بتدّي Vigor (لحد 2 Stacks)، كل Stack بيستمر 4 ثواني. الـ Vigor بيقوّي Flash Combo.\nلوكاس بيستهلك كل الـ Vigor عشان يطلق Pulverize، بيعمل 400 (+60% Total Physical Attack) Physical Damage وبيرجّع 8% من Max HP بتاعه لما يصيب بطل أو Minion.\n1 Stack: لوكاس بيعمل Stun للهدف للحظة وبيلفّ مطارق الـ Tonfa بتاعته عشان يعمل 95 (+25% Total Physical Attack) Physical Damage 3 مرات، ويسحب العدو ناحيته.\n2 Stacks: لوكاس بيعمل Stun للهدف للحظة، وبعدها بيضرب ضربتين كل واحدة بتعمل 50 (+20% Total Physical Attack) Physical Damage. بعد كده بيلفّ مطارق الـ Tonfa ويعمل 95 (+25% Total Physical Attack) Physical Damage 3 مرات وهو عنده Control Immunity طول المدة."
+    },
+    "lukas-s2": {
+      "src": "55de508f2d",
+      "name": "Flash Step — خطوة البرق",
+      "description": "لوكاس بيعمل Dash في الاتجاه المستهدف، وبيقوّي الـ Basic Attack الجاية خلال 4 ثواني وتتحوّل لـ Flash Strike.\n\nFlash Strike: لوكاس بيعمل Dash ورا العدو ويعمل 60 (+125% Total Physical Attack) Physical Damage. بعدها بياخد 20% Movement Speed وAttack Speed لمدة 4 ثواني. خلال الوقت ده، الـ Basic Attack الجاية بتاخد Attack Range زيادة وبتشغّل برق مقدّس بيعمل 110 (+50% Total Physical Attack) Physical Damage زيادة."
+    },
+    "lukas-ultimate": {
+      "src": "fa7c1e2941",
+      "name": "Unleash the Beast — إطلاق الوحش",
+      "description": "أول استخدام: لوكاس بيتحوّل لهيئة Sacred Beast (بياخد Control Immunity للحظة). الـ Movement Speed الأساسية بتاعته بتزيد 30، وكل الخصائص بتزيد 15%، ومهاراته بتاخد تأثيرات جديدة.\n\nاستخدام تاني: بيطلق Shockwave Blast في الاتجاه المستهدف بتنفجر أول ما تصيب بطل عدو أو توصل لأقصى مدى، وبتعمل 450 (+155% Total Physical Attack) Physical Damage.\n\nكل الخصائص: Max HP، Physical Attack، Physical Defense، Magic Defense، Attack Speed، وAttack Range."
+    },
+    "lunox-passive": {
+      "src": "6d3edea039",
+      "name": "Dreamland Twist — التواء أرض الأحلام",
+      "description": "لونوكس متشكّلة بقوى الفوضى والنظام.\nلما لونوكس تستخدم Power of Order، بتاخد 10% Spell Vamp. ولما تستخدم Power of Chaos، بتاخد 10% Magic Penetration."
+    },
+    "lunox-s1": {
+      "src": "62b9cdff2e",
+      "name": "Starlight Pulse — نبضة ضوء النجوم",
+      "description": "لونوكس بتستدعي مطر من ضوء النجوم على الأعداء القريبين، بيعمل 200 (+110% Total Magic Power) Magic Damage. بعدها ضوء النجوم بيرجع للونوكس، وكل واحد بيرجّعلها 75 (+30% Total Magic Power) HP (بيتضاعف لما يصيب أبطال الأعداء).\n\nالمهارة دي بتتشارك الـ Cooldown مع Chaos Assault. بتدّي Power of Order وبتنهي حالة Power of Chaos."
+    },
+    "lunox-s2": {
+      "src": "ce3b70af39",
+      "name": "Chaos Assault — هجوم الفوضى",
+      "description": "لونوكس بتطلق طاقة فوضى على عدو مستهدف، بتعمل 250 (+120% Total Magic Power) (+3.5% من Max HP بتاع الهدف) Magic Damage (+2.1% على الـ Creeps).\n\nالمهارة دي بتتشارك الـ Cooldown مع Starlight Pulse. استخدامها بيدّي Power of Chaos وبينهي حالة Power of Order."
+    },
+    "lunox-s3": {
+      "src": "6eac1c965d",
+      "name": "Cosmic Fission — الانشطار الكوني",
+      "description": "لونوكس بتوجّه قوة النظام والفوضى في الاتجاه المستهدف، بتعمل 300 (+150% Total Magic Power) Magic Damage للأعداء في الطريق وبتبطّئهم 40% لمدة ثانيتين."
+    },
+    "lunox-ultimate": {
+      "src": "30bbbc43ab",
+      "name": "Order & Chaos — النظام والفوضى",
+      "description": "لونوكس متشكّلة بقوى الفوضى والنظام.\n\nلما Power of Order تكون هي المسيطرة، تقدر تستخدم Brilliance عشان تبقى منيعة وتعمل ضرر مستمر للأعداء القريبين.\nولما Power of Chaos تكون هي المسيطرة، تقدر تستخدم Darkening عشان تعمل Blink في اتجاه مستهدف وتقلّل الـ Cooldown بتاع Chaos Assault بشكل كبير لفترة قصيرة."
+    },
+    "luo-yi-passive": {
+      "src": "7790cbfef2",
+      "name": "Duality — الازدواجية",
+      "description": "مهارات لو يي بتعمل Sigils of Yin/Yang في ساحة المعركة. كل Sigil بتستمر لحد 6 ثواني.\nالـ Sigils اللي خصائصها عكس بعض بتشغّل Yin-Yang Reaction لما يبقوا على مسافة معيّنة من بعض، فبتعمل 300 (+25 × ليفل البطل) (+190% Total Magic Power) Magic Damage للأعداء المتعلّمين، وتعملهم Stun لمدة 0.3 ثانية، وتسحبهم ناحية بعض.\nكل مرة لو يي تحط Sigil جديدة على عدو متعلّم، بتاخد Shield بقيمة 300 (+10 × ليفل البطل) (+150% Total Magic Power) (لحد 3 Stacks) و50% Movement Speed زيادة بتقل تدريجياً خلال ثانيتين."
+    },
+    "luo-yi-s1": {
+      "src": "3d2c8a6d0e",
+      "name": "Dispersion — التشتّت",
+      "description": "لو يي بتطلق طاقة Yin/Yang في الاتجاه المستهدف، بتعمل 285 (+135% Total Magic Power) Magic Damage لأول عدو تصيبه واللي وراه في منطقة على شكل مروحة. أبطال الأعداء اللي تصيبهم بيتعلّموا بـ Sigil of Yin/Yang.\nلو يي بتخزّن لحد 4 شحنات Dispersion وبتاخد شحنة كل 8 ثواني. وكمان بتاخد شحنة فوراً كل ما Yin-Yang Reaction يشتغل.\nحالة المهارة دي بتتغيّر مع كل استخدام."
+    },
+    "luo-yi-s2": {
+      "src": "c256b9f421",
+      "name": "Rotation — الدوران",
+      "description": "لو يي بتستدعي Fire of Yang / Aqua of Yin في المكان المستهدف، بتعمل 250 (+50% Total Magic Power) Magic Damage للأعداء اللي تصيبهم وبتبطّئهم 60% لمدة 0.5 ثانية.\nبعدها Fire of Yang / Aqua of Yin بتفضل في المكان لمدة 6 ثواني، بتعمل 50 (+10% Total Magic Power) Magic Damage كل 0.7 ثانية للأعداء القريبين. وكمان تقدر تشغّل Yin-Yang Reaction مع الـ Sigils اللي عكسها.\nحالة المهارة دي بتتغيّر مع كل استخدام."
+    },
+    "luo-yi-ultimate": {
+      "src": "9eaae93b7b",
+      "name": "Diversion — التحويل",
+      "description": "Passive: الـ Cooldown Reduction بتاع لو يي بيزيد 6%.\nActive: لو يي بتعمل دايرة Teleport Circle حواليها وبتعلّم المكان المستهدف (في مدى 28 وحدة) كوجهة ليها. بعد تأخير 3 ثواني، أبطال الحلفاء اللي جوه الدايرة بيتنقلوا للمكان ده."
+    },
+    "lylia-passive": {
+      "src": "492e5dcb97",
+      "name": "Angry Gloom — جلوم الغاضب",
+      "description": "ليليا بتاخد قوة من Gloom، فبتزوّد الـ Movement Speed بتاعتها 15%. كل ترقية لـ Gloom بتزوّد البونص ده 5% زيادة.\nGloom بياخد ترقية كل مرة ياكل فيها Shadow Energy، لحد 5 مرات. الليفلات الأعلى بتزوّد ضرر انفجار Shadow Energy."
+    }
+  }
+}

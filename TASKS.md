@@ -26,11 +26,11 @@
 - [x] Task 15: Initialize `/apps/admin` with Next.js (App Router + TypeScript + Tailwind Dark Theme) and Supabase Auth middleware restricted to `admin_roles` (`super_admin`, `content_editor`).
 - [x] Task 16: Build Admin Dashboard overview + Heroes & Skills CRUD (create/edit hero AR/EN, skills, difficulty, roles) with `audit_logs` recording.
 - [ ] Task 17: Build Admin Items, Counters, and Builds management screens + Bulk JSON Import/Export tool to publish a new `game_versions` snapshot for the mobile offline engine.
-- [ ] Task 18: Expand `/packages/shared/seed/mlbb-seed.json` with a clean data-validation script (`validate-seed.ts`) ensuring zero broken hero/item/counter IDs and complete AR/EN translations.
+- [x] Task 18: Expand `/packages/shared/seed/mlbb-seed.json` with a clean data-validation script (`validate-seed.ts`) ensuring zero broken hero/item/counter IDs and complete AR/EN translations.
 
 ## Phase 5: Hardening & Release Prep
 - [ ] Task 19: Audit the entire mobile app for RTL/LTR visual issues, offline behavior without internet, TypeScript strict errors, and add unit tests for the Counter scoring and Draft recommendation engines.
-- [ ] Task 20: Configure `app.json` (Android package name, permissions; icons, splash screen and adaptive icon already point at `assets/images/app-icon.jpg` — see Visual Assets) and `eas.json` (preview APK + production AAB profiles) + write `RELEASE_CHECKLIST.md` for Android APK build and Google Play submission.
+- [x] Task 20: Configure `app.json` (Android package name, permissions; icons, splash screen and adaptive icon already point at `assets/images/app-icon.jpg` — see Visual Assets) and `eas.json` (preview APK + production AAB profiles) + write `RELEASE_CHECKLIST.md` for Android APK build and Google Play submission.
 
 ## Visual Assets (PRD v2 §3.3 + owner update 2026-12-15)
 - [x] V1: Use the three original brand JPGs as-is: `app-icon.jpg` for the app icon, Android adaptive icon, splash and web favicon in `app.json` (Expo icon generation verified), `home-spotlight-banner.jpg` behind the Home meta-hero card, `cosmetics-store-banner.jpg` behind the cosmetics store header; RTL/LTR-aware `BrandBanner`.
@@ -40,5 +40,5 @@
 
 ## Game Asset Pack (owner decision 2026-12-15 — see CLAUDE.md Game Data Policy)
 - [x] G1: `raw-mlbb-assets/` git-ignored; `scripts/process-game-assets.ts` (sharp) compresses hero portraits, items, emblems, talents, battle spells and skills to WebP in `apps/mobile/assets/game/` (823 images, 3.6 MB) and generates `assetRegistry.ts`; resolver order drop-in → game pack → remote → fallback; skill and talent icons in the app; ASSETS_NEEDED marks pack-covered slots 🎮; disclaimer credits Moonton.
-- [ ] G2: Merge game facts from `raw-mlbb-assets/data.json` (133 heroes, 104 items, emblems, talents, spells, counters) into `mlbb-seed.json` + SQLite, keeping our AR/EN editorial texts.
+- [x] G2: Merge game facts from `raw-mlbb-assets/data.json` (133 heroes, 104 items, emblems, talents, spells, counters) into `mlbb-seed.json` + SQLite, keeping our AR/EN editorial texts.
 - [ ] G3: Heavy art (hero splash, HD skins) outside the APK — waiting for the rest of the owner's step 3 instructions.
