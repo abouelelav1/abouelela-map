@@ -1,3 +1,4 @@
+export { BrandBanner } from './BrandBanner';
 export { DataSourceBadge } from './DataSourceBadge';
 export { EffectivenessBar, effectivenessColor, effectivenessLabelKey } from './EffectivenessBar';
 export { EmptyState } from './EmptyState';

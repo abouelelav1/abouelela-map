@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  BrandBanner,
   DataSourceBadge,
   EffectivenessBar,
   EmptyState,
@@ -75,44 +76,42 @@ function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <Pressable onPress={() => onOpen(hero.id)} accessibilityRole="button" accessibilityLabel={`${t('home.spotlight')}: ${l(hero.name)}`}>
       {({ pressed }) => (
-        <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlight}>
-          <View style={styles.spotlightArt} pointerEvents="none">
-            <HeroArtwork hero={hero} width={260} height={220} shape="banner" monogram={false} />
-            <LinearGradient
-              colors={['rgba(9,9,15,0)', 'rgba(9,9,15,0.9)']}
-              start={{ x: isRTL() ? 1 : 0, y: 0 }}
-              end={{ x: isRTL() ? 0 : 1, y: 0 }}
-              style={StyleSheet.absoluteFill}
-            />
-          </View>
-          <View style={styles.spotlightText}>
-            <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.spotlightTag}>
-              <Text style={styles.spotlightTagText}>{t('home.spotlight')}</Text>
-            </LinearGradient>
-            <Text style={styles.spotlightName} numberOfLines={1} adjustsFontSizeToFit>
-              {l(hero.name)}
-            </Text>
-            <Text style={styles.spotlightTitle} numberOfLines={1}>
-              {l(hero.title)}
-            </Text>
-            <View style={styles.badgeRow}>
-              {hero.roles.map((role) => (
-                <RoleBadge key={role} role={role} />
-              ))}
+        <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlightCard}>
+          <BrandBanner image="homeSpotlight" contentStyle={styles.spotlight}>
+            <View style={styles.spotlightText}>
+              <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.spotlightTag}>
+                <Text style={styles.spotlightTagText}>{t('home.spotlight')}</Text>
+              </LinearGradient>
+              <View style={styles.spotlightIdentity}>
+                <HeroAvatar hero={hero} size={46} />
+                <View style={styles.flex}>
+                  <Text style={styles.spotlightName} numberOfLines={1} adjustsFontSizeToFit>
+                    {l(hero.name)}
+                  </Text>
+                  <Text style={styles.spotlightTitle} numberOfLines={1}>
+                    {l(hero.title)}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.badgeRow}>
+                {hero.roles.map((role) => (
+                  <RoleBadge key={role} role={role} />
+                ))}
+              </View>
+              <View style={styles.spotlightActions}>
+                <GradientButton label={t('home.openGuide')} variant="gold" />
+                <RatingRing
+                  score={heroGuideScore(hero)}
+                  label={t('home.scoreShort')}
+                  size={74}
+                  innerValues={[
+                    { value: hero.ratings.offense, color: colors.danger },
+                    { value: hero.ratings.durability, color: colors.success },
+                  ]}
+                />
+              </View>
             </View>
-            <GradientButton label={t('home.openGuide')} variant="gold" style={styles.spotlightCta} />
-          </View>
-          <View style={styles.spotlightRing}>
-            <RatingRing
-              score={heroGuideScore(hero)}
-              label={t('home.editorialScore')}
-              size={118}
-              innerValues={[
-                { value: hero.ratings.offense, color: colors.danger },
-                { value: hero.ratings.durability, color: colors.success },
-              ]}
-            />
-          </View>
+          </BrandBanner>
         </GradientCard>
       )}
     </Pressable>
@@ -313,16 +312,17 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   welcome: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   appName: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
-  spotlight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
-  spotlightArt: { position: 'absolute', top: 0, bottom: 0, start: 0, width: 260, opacity: 0.5 },
-  spotlightText: { flex: 1, gap: spacing.xs, alignItems: 'flex-start' },
+  spotlightCard: { padding: 0 },
+  spotlight: { minHeight: 214, flexDirection: 'row', alignItems: 'center', padding: spacing.lg },
+  // The trailing ~38% stays clear so the banner artwork reads behind the card.
+  spotlightText: { width: '62%', minWidth: 210, gap: spacing.xs, alignItems: 'flex-start' },
+  spotlightIdentity: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, alignSelf: 'stretch' },
+  spotlightActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   spotlightTag: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
   spotlightTagText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },
   spotlightName: { color: colors.text, fontSize: fontSize.display, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
   spotlightTitle: { color: '#DDD6FE', fontSize: fontSize.sm, textAlign: 'left' },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
-  spotlightCta: { marginTop: spacing.sm },
-  spotlightRing: { alignItems: 'center', justifyContent: 'center' },
   kpiRow: { flexDirection: 'row', gap: spacing.sm },
   patchBadge: {
     flexDirection: 'row',

@@ -69,6 +69,7 @@ const en = {
     spotlight: 'Meta hero',
     openGuide: 'Open hero guide',
     editorialScore: 'Editorial score',
+    scoreShort: 'Score',
     kpiHeroes: 'Heroes',
     kpiItems: 'Items',
     kpiMatchups: 'Matchups',
@@ -547,6 +548,7 @@ const en = {
   },
   cosmetics: {
     title: 'Cosmetics Shop',
+    bannerEyebrow: 'Profile Flex Store',
     subtitle: 'Flex your profile: frames, themes, banners, titles and badges.',
     livePreview: 'Live preview',
     previewing: 'Preview',

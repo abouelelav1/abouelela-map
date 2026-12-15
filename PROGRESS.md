@@ -125,3 +125,12 @@
 - **Backend** `007_profile_game_account.sql`: editing a verified MLBB link now drops its verification; `set_my_game_account()` (security invoker, authenticated only) sets, changes or clears the primary link in one call. 9 new PGlite assertions (82 total), including profile ownership and the name check.
 - **Validation** mirrors the database (`domain/account/validation.ts`); 7 new unit tests (67 total).
 - Checked: AR first-launch Welcome → guest → Profile; with a dummy local endpoint, register validation (4 field errors) and login network error; EN Draft Assistant layout. A real sign-in still needs a Supabase project URL + anon key in `.env`.
+
+## Brand artwork pass — PRD v2 §3.3 (2026-12-15)
+- **App icon** (`app.json`): store icon `assets/images/app/app-icon.png` (1024²), Android adaptive icon (emblem inset to the launcher safe zone on `#09090F`), splash emblem and web favicon, all derived from the `app-icon.jpg` master.
+- **`BrandBanner`** (`components/ui/BrandBanner.tsx`) + `lib/brandImages.ts`: full-bleed `expo-image` artwork with obsidian reading-side and bottom scrims. The art keeps its subject on the trailing edge in both directions (as-is in RTL, mirrored in LTR), so Arabic and English text never sit on the character.
+- **Home → Meta hero** card now uses `home-spotlight-banner` as its real background; hero avatar + name/title, roles, gold CTA and a compact editorial rating ring stay on the reading side.
+- **Cosmetics store** header uses `cosmetics-store-banner` behind the store title with a gold "Profile Flex Store" eyebrow; back + coins moved to a top bar.
+- **Welcome** screen shows the real emblem instead of the "AM" monogram.
+- Bundled banners are 1440px derivatives (~100 KB each instead of ~1.9 MB); the full-size masters stay in `assets/images/`.
+- Checked: mobile typecheck, 67 unit tests, `expo config` resolves all icon paths; Home, store and Welcome in AR (RTL) and EN (LTR) on a 375px viewport, no console errors.

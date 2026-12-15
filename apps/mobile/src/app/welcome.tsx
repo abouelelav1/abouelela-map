@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { CloudUpload, Swords, WifiOff } from 'lucide-react-native';
@@ -11,6 +12,7 @@ import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { brandImages } from '@/lib/brandImages';
 import { getAuthService } from '@/services/auth/authService';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
@@ -40,11 +42,7 @@ export default function WelcomeScreen() {
             <LanguageSwitcher />
           </View>
           <Animated.View entering={FadeInDown.duration(400)} style={styles.brand}>
-            <LinearGradient colors={gradients.primary} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.logo}>
-              <Text numeric style={styles.logoText}>
-                AM
-              </Text>
-            </LinearGradient>
+            <Image source={brandImages.logo} style={styles.logo} contentFit="cover" accessibilityLabel="ABOUELELA MAP" />
             <Text numeric style={styles.appName}>
               ABOUELELA MAP
             </Text>
@@ -92,8 +90,7 @@ const styles = StyleSheet.create({
   content: { padding: spacing.xl, gap: spacing.xl, flexGrow: 1, justifyContent: 'center' },
   lang: { alignSelf: 'flex-end', width: 200 },
   brand: { alignItems: 'center', gap: spacing.sm },
-  logo: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', shadowColor: colors.primary, shadowOpacity: 0.6, shadowRadius: 24, elevation: 10 },
-  logoText: { color: colors.text, fontSize: 30, fontWeight: fontWeight.bold },
+  logo: { width: 96, height: 96, borderRadius: 28, borderWidth: 1, borderColor: colors.glowBorder, shadowColor: colors.primary, shadowOpacity: 0.6, shadowRadius: 24, elevation: 10 },
   appName: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.bold, letterSpacing: 2 },
   title: { color: colors.text, fontSize: fontSize.display, fontWeight: fontWeight.black, textAlign: 'center' },
   body: { color: colors.textSecondary, fontSize: fontSize.md, textAlign: 'center' },

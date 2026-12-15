@@ -69,6 +69,7 @@ const ar: TranslationShape = {
     spotlight: 'بطل الميتا',
     openGuide: 'افتح دليل البطل',
     editorialScore: 'تقييم تحريري',
+    scoreShort: 'التقييم',
     kpiHeroes: 'أبطال',
     kpiItems: 'معدات',
     kpiMatchups: 'مواجهات',
@@ -548,6 +549,7 @@ const ar: TranslationShape = {
   },
   cosmetics: {
     title: 'متجر الستايل',
+    bannerEyebrow: 'Profile Flex Store',
     subtitle: 'فرفر بروفايلك: إطارات وثيمات وبانرات وألقاب وشارات.',
     livePreview: 'معاينة مباشرة',
     previewing: 'معاينة',

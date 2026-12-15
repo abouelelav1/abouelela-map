@@ -1,5 +1,6 @@
 import { COSMETIC_TYPES, type CosmeticItem, type CosmeticType } from '@abouelela/shared';
 import { FlashList } from '@shopify/flash-list';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react-native';
@@ -11,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
+import { BrandBanner } from '@/components/ui/BrandBanner';
 import { CategoryTabs } from '@/components/ui/CategoryTabs';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -33,7 +35,7 @@ import { isRTL } from '@/lib/rtl';
 import { CosmeticsError } from '@/repositories';
 import { analytics } from '@/services/analytics';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
 type Feedback = { tone: 'success' | 'danger' | 'info'; text: string } | null;
 
@@ -140,16 +142,21 @@ export default function CosmeticsShopScreen() {
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
           <BackIcon size={20} color={colors.text} />
         </Pressable>
-        <View style={styles.flex}>
-          <Text style={styles.title} accessibilityRole="header">
-            {t('cosmetics.title')}
-          </Text>
-          <Text style={styles.subtitle} numberOfLines={2}>
-            {t('cosmetics.subtitle')}
-          </Text>
-        </View>
+        <View style={styles.flex} />
         <CoinsPill coins={coins} />
       </View>
+
+      <BrandBanner image="cosmeticsStore" style={styles.banner} contentStyle={styles.bannerContent} scrimReach={0.7}>
+        <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.eyebrow}>
+          <Text style={styles.eyebrowText}>{t('cosmetics.bannerEyebrow')}</Text>
+        </LinearGradient>
+        <Text style={styles.title} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
+          {t('cosmetics.title')}
+        </Text>
+        <Text style={styles.subtitle} numberOfLines={3}>
+          {t('cosmetics.subtitle')}
+        </Text>
+      </BrandBanner>
 
       <View style={styles.previewHead}>
         <Text style={styles.section}>{t('cosmetics.livePreview')}</Text>
@@ -246,8 +253,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
-  subtitle: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
+  banner: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.glowBorder },
+  // Text keeps to the reading side; the trailing part shows the frames and coins artwork.
+  bannerContent: { minHeight: 168, width: '64%', minWidth: 200, justifyContent: 'center', gap: spacing.xs, padding: spacing.lg, alignItems: 'flex-start' },
+  eyebrow: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
+  eyebrowText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },
+  title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left', alignSelf: 'stretch' },
+  subtitle: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left', alignSelf: 'stretch' },
   previewHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   section: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   reset: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.sm, paddingVertical: 2 },
