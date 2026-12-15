@@ -220,5 +220,25 @@ await expectError('store receipt replay rejected', async () => {
     && (await db.query(`select count(*)::int as n from public.build_items where build_id = '${savedId}'`)).rows[0].n === 0);
 }
 
+// ---------- 007 set_my_game_account + re-verification ----------
+{
+  await expectError('guests cannot link an MLBB account', () => as('anon', null, `select public.set_my_game_account('555555555', '2001')`));
+  await as('authenticated', OTHER, `select public.set_my_game_account('555555555', '2001', 'Player One')`);
+  const acc = await as('authenticated', OTHER, `select id, is_verified, is_primary, in_game_name from public.game_accounts where user_id = '${OTHER}'`);
+  check('set_my_game_account creates one unverified primary link', acc.rows.length === 1 && acc.rows[0].is_primary && !acc.rows[0].is_verified && acc.rows[0].in_game_name === 'Player One');
+  await as('authenticated', ADMIN, `update public.game_accounts set is_verified = true where user_id = '${OTHER}'`);
+  await as('authenticated', OTHER, `select public.set_my_game_account('666666666', '2001')`);
+  const changed = await as('authenticated', OTHER, `select mlbb_user_id, is_verified from public.game_accounts where user_id = '${OTHER}'`);
+  check('changing the MLBB ID updates in place and drops verification', changed.rows.length === 1 && changed.rows[0].mlbb_user_id === '666666666' && changed.rows[0].is_verified === false);
+  await expectError('MLBB ID without server is rejected', () => as('authenticated', OTHER, `select public.set_my_game_account('666666666', null)`));
+  await expectError('invalid MLBB ID format is rejected', () => as('authenticated', OTHER, `select public.set_my_game_account('12ab', '2001')`));
+  await as('authenticated', OTHER, `select public.set_my_game_account(null, null)`);
+  check('clearing removes the link', (await as('authenticated', OTHER, `select count(*)::int as n from public.game_accounts where user_id = '${OTHER}'`)).rows[0].n === 0);
+  const prof = await as('authenticated', USER, `update public.profiles set display_name = 'Ahmed EG', country_code = 'SA', favorite_roles = '{mage,marksman}', favorite_hero_ids = '{layla}' where id = '${USER}' returning id`);
+  check('player edits own profile fields', prof.rows.length === 1);
+  check('player cannot edit another profile', (await as('authenticated', USER, `update public.profiles set display_name = 'hacked' where id = '${OTHER}' returning id`)).rows.length === 0);
+  await expectError('display name length is enforced', () => as('authenticated', USER, `update public.profiles set display_name = 'x' where id = '${USER}'`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

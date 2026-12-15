@@ -1,12 +1,14 @@
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Compass, Home, Swords, Trophy, UserRound, type LucideIcon } from 'lucide-react-native';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAuthSession } from '@/hooks/useAuthSession';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, gradients, shadow } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
@@ -29,6 +31,10 @@ const tapFeedback = () => {
 export default function TabsLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  // First launch: show Welcome (create account / log in / guest). Signed-in players skip it.
+  const onboardingDone = useSettingsStore((s) => s.onboardingDone);
+  const { session, ready } = useAuthSession();
+  if (ready && !onboardingDone && !session) return <Redirect href="/welcome" />;
 
   return (
     <Tabs

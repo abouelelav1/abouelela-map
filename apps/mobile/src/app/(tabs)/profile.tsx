@@ -1,5 +1,7 @@
 import Constants from 'expo-constants';
-import { Gem, Store, UserRound } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { BadgeCheck, Gem, Hammer, LogOut, MapPin, Pencil, ShieldQuestion, Store, UserRound } from 'lucide-react-native';
+import { Pressable } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -16,6 +18,16 @@ import { levelFromXp } from '@/domain/cosmetics/catalog';
 import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
 import { useAuthSession } from '@/hooks/useAuthSession';
+import { useLocale } from '@/hooks/useLocale';
+import { useLocalized } from '@/hooks/useLocalized';
+import { GradientButton } from '@/components/ui/GradientButton';
+import { HeroAvatar, RoleBadge } from '@/components/ui';
+import { useHeroesByIds } from '@/db';
+import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
+import { useMyProfile, useSignOut } from '@/features/account/hooks';
+import { useMyBuilds } from '@/features/builds/hooks';
+import { confirmAction } from '@/lib/confirm';
+import { getAuthService } from '@/services/auth/authService';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 export default function ProfileScreen() {
@@ -28,6 +40,17 @@ export default function ProfileScreen() {
   const xp = wallet.data?.xpBalance ?? null;
   const coins = wallet.data?.coinsBalance ?? null;
   const signedIn = Boolean(userId);
+  const profile = useMyProfile();
+  const myBuilds = useMyBuilds();
+  const signOut = useSignOut();
+  const authAvailable = getAuthService().available;
+  const displayName = profile.data?.displayName ?? t('profile.player');
+  const initials = displayName.trim().slice(0, 2).toUpperCase();
+
+  const onSignOut = async () => {
+    const ok = await confirmAction(t('account.signOutConfirm'), { confirm: t('account.signOut'), cancel: t('common.cancel') });
+    if (ok) signOut.mutate();
+  };
 
   return (
     <Screen title={t('profile.title')} headerAccessory={signedIn ? <CoinsPill coins={coins} /> : null}>
@@ -35,8 +58,9 @@ export default function ProfileScreen() {
         <SkeletonBlock height={170} rounded={radius.xl} />
       ) : (
         <PlayerCard
-          displayName={signedIn ? t('profile.player') : t('profile.guest')}
+          displayName={signedIn ? displayName : t('profile.guest')}
           subtitle={signedIn ? undefined : t('profile.guestBody')}
+          initials={signedIn ? initials : undefined}
           loadout={loadout}
         />
       )}
@@ -52,15 +76,36 @@ export default function ProfileScreen() {
             <StatTile value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} icon="flash" accent={colors.primaryHover} style={styles.kpi} />
             <StatTile value={String(owned.data?.length ?? 0)} label={t('profile.kpiOwned')} icon="sparkles" accent={colors.success} style={styles.kpi} />
           </View>
+          {profile.data ? <AccountCard /> : null}
         </>
       ) : (
-        <GradientCard variant="highlight" contentStyle={styles.guest}>
-          <View style={styles.guestIcon}>
-            <UserRound size={22} color={colors.goldHighlight} />
+        <GradientCard variant="highlight" contentStyle={styles.guestCard}>
+          <View style={styles.guest}>
+            <View style={styles.guestIcon}>
+              <UserRound size={22} color={colors.goldHighlight} />
+            </View>
+            <Text style={styles.guestText}>{authAvailable ? t('profile.guestCta') : t('account.unavailable')}</Text>
           </View>
-          <Text style={styles.guestText}>{t('profile.guestCta')}</Text>
+          {authAvailable ? (
+            <View style={styles.authRow}>
+              <GradientButton label={t('account.createAccount')} onPress={() => router.push('/auth/register')} style={styles.flex} />
+              <GradientButton label={t('account.login')} variant="ghost" onPress={() => router.push('/auth/login')} style={styles.flex} />
+            </View>
+          ) : null}
         </GradientCard>
       )}
+
+      <Pressable onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })} accessibilityRole="link" style={({ pressed }) => pressed && styles.pressed}>
+        <GradientCard contentStyle={styles.rowCard}>
+          <View style={styles.rowIcon}>
+            <Hammer size={18} color={colors.primaryHover} />
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.label}>{t('account.savedBuilds')}</Text>
+            <Text style={styles.muted}>{t('account.savedBuildsDesc', { count: myBuilds.data?.length ?? 0 })}</Text>
+          </View>
+        </GradientCard>
+      </Pressable>
 
       <View style={styles.links}>
         <ProfileLinkCard href="/cosmetics" title={t('profile.shop')} description={t('profile.shopDesc')} icon={Gem} stops={['#9333EA', '#4C1D95']} />
@@ -86,16 +131,97 @@ export default function ProfileScreen() {
         <Text style={styles.muted}>{t('profile.dataNotice')}</Text>
         <Text style={styles.muted}>{t('common.disclaimer')}</Text>
       </GradientCard>
+
+      {signedIn ? (
+        <Pressable onPress={() => void onSignOut()} accessibilityRole="button" style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}>
+          <LogOut size={16} color={colors.danger} />
+          <Text style={styles.signOutText}>{t('account.signOut')}</Text>
+        </Pressable>
+      ) : null}
     </Screen>
   );
 }
 
+/** Signed-in account summary: country, self-reported MLBB IDs, favourites, edit. */
+function AccountCard() {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const l = useLocalized();
+  const profile = useMyProfile();
+  const p = profile.data;
+  const favorites = useHeroesByIds(p?.favoriteHeroIds ?? []);
+  if (!p) return null;
+  const country = isCountryCode(p.countryCode) ? COUNTRY_NAMES[p.countryCode] : null;
+  const since = new Date(p.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long' });
+  return (
+    <GradientCard contentStyle={styles.card}>
+      <View style={styles.between}>
+        <View style={styles.inline}>
+          <MapPin size={14} color={colors.textSecondary} />
+          <Text style={styles.muted}>{country ? `${country.flag} ${country[locale]}` : p.countryCode}</Text>
+        </View>
+        <Pressable onPress={() => router.push('/account/edit')} accessibilityRole="button" accessibilityLabel={t('account.editTitle')} style={({ pressed }) => [styles.edit, pressed && styles.pressed]}>
+          <Pencil size={14} color={colors.text} />
+          <Text style={styles.editText}>{t('account.editTitle')}</Text>
+        </Pressable>
+      </View>
+      <Text style={styles.muted}>{t('account.memberSince', { date: since })}</Text>
+      {p.gameAccount ? (
+        <View style={styles.idRow}>
+          <Text numeric style={styles.ids}>
+            {p.gameAccount.mlbbUserId} ({p.gameAccount.serverId})
+          </Text>
+          <View style={[styles.idBadge, p.gameAccount.isVerified ? styles.idVerified : styles.idSelf]}>
+            {p.gameAccount.isVerified ? <BadgeCheck size={12} color={colors.success} /> : <ShieldQuestion size={12} color={colors.goldHighlight} />}
+            <Text style={[styles.idBadgeText, { color: p.gameAccount.isVerified ? colors.success : colors.goldHighlight }]}>
+              {p.gameAccount.isVerified ? t('account.verified') : t('account.selfReported')}
+            </Text>
+          </View>
+        </View>
+      ) : null}
+      {p.favoriteRoles.length > 0 ? (
+        <View style={styles.inline}>
+          {p.favoriteRoles.map((r) => (
+            <RoleBadge key={r} role={r} />
+          ))}
+        </View>
+      ) : null}
+      {(favorites.data ?? []).length > 0 ? (
+        <View style={styles.inline}>
+          {(favorites.data ?? []).map((hero) => (
+            <Pressable key={hero.id} onPress={() => router.push({ pathname: '/hero/[id]', params: { id: hero.id } })} accessibilityRole="link" accessibilityLabel={l(hero.name)}>
+              <HeroAvatar hero={hero} size={40} glow={false} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+    </GradientCard>
+  );
+}
+
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  pressed: { opacity: 0.8 },
+  guestCard: { padding: spacing.lg, gap: spacing.md },
+  authRow: { flexDirection: 'row', gap: spacing.sm },
+  rowCard: { padding: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  rowIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.chip },
+  inline: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
+  edit: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.glowBorder },
+  editText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  idRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+  ids: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.bold },
+  idBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: radius.pill, borderWidth: 1, paddingHorizontal: spacing.sm, paddingVertical: 2 },
+  idVerified: { borderColor: 'rgba(16,185,129,0.5)', backgroundColor: 'rgba(16,185,129,0.1)' },
+  idSelf: { borderColor: 'rgba(245,158,11,0.5)', backgroundColor: 'rgba(245,158,11,0.1)' },
+  idBadgeText: { fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  signOut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs, paddingVertical: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: 'rgba(239,68,68,0.45)' },
+  signOutText: { color: colors.danger, fontSize: fontSize.md, fontWeight: fontWeight.bold },
   card: { padding: spacing.lg, gap: spacing.md },
   xpCard: { padding: spacing.md, flexDirection: 'row' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   kpi: { flexBasis: '48%', flexGrow: 1 },
-  guest: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+  guest: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   guestIcon: {
     width: 44,
     height: 44,

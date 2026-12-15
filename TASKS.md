@@ -18,7 +18,7 @@
 ## Phase 3: Interactive Tools & Player Accounts (Tuesday)
 - [x] Task 12: Build Builds System: Browse hero builds, Build Details (ordered 6 items + emblem + spell + notes), and Builds Creator (create, save locally/to Supabase, copy/share build).
 - [x] Task 13: Build Draft Assistant: Interactive 5v5 Team Setup (Allies + Enemies + Bans), rule-based recommendation engine using `hero_counters` + role coverage to suggest optimal Picks/Bans, detect team weaknesses (e.g., missing frontline/CC/magic damage), and explain each suggestion.
-- [ ] Task 14: Implement Supabase Auth (Welcome, Login, Register, Guest Mode continue) + Player Profile screen (display name, country, optional MLBB ID & Server ID clearly marked unverified/self-reported, favorite roles/heroes, saved builds, language/settings).
+- [x] Task 14: Implement Supabase Auth (Welcome, Login, Register, Guest Mode continue) + Player Profile screen (display name, country, optional MLBB ID & Server ID clearly marked unverified/self-reported, favorite roles/heroes, saved builds, language/settings).
 
 ## Phase 4: Independent Web Admin & Content Pipeline (Wednesday)
 - [ ] Task 15: Initialize `/apps/admin` with Next.js (App Router + TypeScript + Tailwind Dark Theme) and Supabase Auth middleware restricted to `admin_roles` (`super_admin`, `content_editor`).
