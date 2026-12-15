@@ -715,6 +715,7 @@ const en = {
   dataSource: {
     editorial: 'Editorial',
     community: 'Community',
+    reference: 'Game facts',
   },
 };
 

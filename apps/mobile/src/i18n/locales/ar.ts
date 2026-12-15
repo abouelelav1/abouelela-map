@@ -716,6 +716,7 @@ const ar: TranslationShape = {
   dataSource: {
     editorial: 'تحريري',
     community: 'المجتمع',
+    reference: 'حقائق اللعبة',
   },
 };
 

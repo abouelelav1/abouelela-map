@@ -26,8 +26,8 @@ interface TileConfig {
 export default function ExploreScreen() {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === 'ar';
-  const items = useItems({});
-  const itemCount = items.data?.length ?? 104;
+  const items = useItems();
+  const itemCount = items.data?.length;
 
   const coreTiles: TileConfig[] = [
     {
@@ -37,7 +37,7 @@ export default function ExploreScreen() {
       icon: 'cube',
       accent: colors.gold,
       href: '/items',
-      badge: String(itemCount),
+      badge: itemCount === undefined ? undefined : String(itemCount),
     },
     {
       key: 'builds',

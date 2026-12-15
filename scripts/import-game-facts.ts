@@ -21,6 +21,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  canonicalJson,
   gameDatasetSchema,
   HERO_ROLES,
   LANES,
@@ -437,16 +438,19 @@ function main() {
   }
   const validated = gameDatasetSchema.parse(merged);
   const output = serializeSeed(validated);
-  const current = readFileSync(SEED_FILE, 'utf8');
+  // Compare meaning, not text: the committed seed may omit schema defaults (e.g. translationStatus
+  // 'reviewed' on editorial rows) or order keys differently — both load to the same dataset.
+  const current = canonicalJson(gameDatasetSchema.parse(JSON.parse(readFileSync(SEED_FILE, 'utf8'))));
+  const upToDate = current === canonicalJson(validated);
   if (check) {
-    if (current !== output) {
+    if (!upToDate) {
       console.error('[facts] mlbb-seed.json is out of date. Run: npx tsx scripts/import-game-facts.ts');
       process.exit(1);
     }
     console.log('[facts] seed up to date');
     return;
   }
-  if (current !== output) writeFileSync(SEED_FILE, output);
+  if (!upToDate) writeFileSync(SEED_FILE, output);
   console.log(
     `[facts] reference facts: ${report.heroes} heroes, ${report.skills} skills, ${report.counters} official matchups, ${report.items} items, ${report.spells} spells` +
       (report.skippedStats.length ? ` · stats without an equivalent: ${report.skippedStats.join(', ')}` : ''),

@@ -89,17 +89,30 @@ describe('bootstrap', () => {
 describe('repository', () => {
   it('filters heroes by role, lane, difficulty and query', async () => {
     const db = await seededDb();
-    const marksmen = await repo.getHeroes(db, { roles: ['marksman'] });
-    assert.deepEqual(marksmen.map((h) => h.id).sort(), ['layla', 'miya']);
-    const jungle = await repo.getHeroes(db, { lanes: ['jungle'], difficulties: ['hard'] });
-    assert.deepEqual(jungle.map((h) => h.id), ['ling']);
-    assert.deepEqual((await repo.getHeroes(db, { query: 'SAB' })).map((h) => h.id), ['saber']);
+    // Expected sets come straight from the bundled seed, so the test holds as heroes are added.
+    const seed = loadSeed();
+    const ids = (heroes: { id: string }[]) => heroes.map((h) => h.id).sort();
+
+    const marksmen = ids(await repo.getHeroes(db, { roles: ['marksman'] }));
+    assert.deepEqual(marksmen, ids(seed.heroes.filter((h) => h.roles.includes('marksman'))));
+    assert.ok(marksmen.includes('layla') && marksmen.includes('miya'));
+
+    const jungleHard = ids(await repo.getHeroes(db, { lanes: ['jungle'], difficulties: ['hard'] }));
+    assert.deepEqual(jungleHard, ids(seed.heroes.filter((h) => h.lanes.includes('jungle') && h.difficulty === 'hard')));
+    assert.ok(jungleHard.includes('ling'));
+
+    assert.deepEqual(ids(await repo.getHeroes(db, { query: 'SAB' })), ['saber']);
   });
 
   it('searches Arabic names regardless of alef/yaa spelling', async () => {
     const db = await seededDb();
-    assert.deepEqual((await repo.getHeroes(db, { query: 'ليلي' })).map((h) => h.id), ['layla']);
-    assert.deepEqual((await repo.getHeroes(db, { query: 'إستس' })).map((h) => h.id), ['estes']);
+    const ids = async (query: string) => (await repo.getHeroes(db, { query })).map((h) => h.id).sort();
+    // ليلي (yaa) finds ليلى (alef maqsura) — and ليليا, since search matches part of a name.
+    assert.deepEqual(await ids('ليلي'), ['layla', 'lylia']);
+    assert.deepEqual(await ids('ليلى'), ['layla', 'lylia']);
+    // Hamza forms of alef are interchangeable.
+    assert.deepEqual(await ids('إستس'), ['estes']);
+    assert.deepEqual(await ids('استس'), ['estes']);
   });
 
   it('returns counters strongest first and the reverse relation', async () => {
