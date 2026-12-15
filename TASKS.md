@@ -24,7 +24,7 @@
 
 ## Phase 4: Independent Web Admin & Content Pipeline
 - [x] Task 15: Initialize `/apps/admin` with Next.js (App Router + TypeScript + Tailwind Dark Theme) and Supabase Auth middleware restricted to `admin_roles` (`super_admin`, `content_editor`).
-- [ ] Task 16: Build Admin Dashboard overview + Heroes & Skills CRUD (create/edit hero AR/EN, skills, difficulty, roles) with `audit_logs` recording.
+- [x] Task 16: Build Admin Dashboard overview + Heroes & Skills CRUD (create/edit hero AR/EN, skills, difficulty, roles) with `audit_logs` recording.
 - [ ] Task 17: Build Admin Items, Counters, and Builds management screens + Bulk JSON Import/Export tool to publish a new `game_versions` snapshot for the mobile offline engine.
 - [ ] Task 18: Expand `/packages/shared/seed/mlbb-seed.json` with a clean data-validation script (`validate-seed.ts`) ensuring zero broken hero/item/counter IDs and complete AR/EN translations.
 

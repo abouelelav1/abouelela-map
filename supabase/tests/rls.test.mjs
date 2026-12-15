@@ -264,5 +264,62 @@ await expectError('store receipt replay rejected', async () => {
     && (await as('authenticated', EDITOR, `update public.heroes set tier = 'B' where id = 'tigreal' returning id`)).rows.length === 0);
 }
 
+// ---------- 008 admin hero & skill editing: localized specialties, soft delete, audit ----------
+{
+  const tips = `'{"early":{"en":"a","ar":"ا"},"mid":{"en":"b","ar":"ب"},"late":{"en":"c","ar":"ج"}}'`;
+  const heroSql = (id, specialties) => `insert into public.heroes (id, name, title, roles, lanes, difficulty, overview, phase_tips, game_version_id, specialties, is_published)
+    values ('${id}', '{"en":"Estes","ar":"إستيس"}', '{"en":"Moon Elf King","ar":"ملك الجان"}', '{support}', '{roam}', 'medium', '{"en":"Healer","ar":"هيلر"}', ${tips}, '1.9.62', '${specialties}', false) returning id`;
+
+  check('008: admin creates a hero with localized specialties', (await as('authenticated', ADMIN, heroSql('estes', '[{"en":"Heal","ar":"علاج"}]'))).rows.length === 1);
+  await expectError('008: a specialty without Arabic is rejected', () => as('authenticated', ADMIN, heroSql('estes-2', '[{"en":"Heal","ar":""}]')));
+  await expectError('008: specialties must be a list', () => as('authenticated', ADMIN, heroSql('estes-3', '{"en":"Heal","ar":"علاج"}')));
+  await expectError('008: at most 6 specialties', () => as('authenticated', ADMIN, heroSql('estes-4', JSON.stringify(Array.from({ length: 7 }, () => ({ en: 'x', ar: 'س' }))))));
+  check('008: hero insert audited with the admin as actor', (await db.query(`select actor_id from public.audit_logs where table_name = 'heroes' and action = 'insert' and record_id = 'estes'`)).rows[0]?.actor_id === ADMIN);
+
+  check('008: drafts are hidden from guests', (await as('anon', null, `select id from public.heroes where id = 'estes'`)).rows.length === 0);
+  await as('authenticated', ADMIN, `update public.heroes set is_published = true where id = 'estes'`);
+  for (const [slot, n] of [['passive', 'Recovery'], ['s1', 'Moonlight Immersion']]) {
+    await as('authenticated', ADMIN, `insert into public.hero_skills (id, hero_id, slot, name, description) values ('estes-${slot}', 'estes', '${slot}', '{"en":"${n}","ar":"${n}"}', '{"en":"d","ar":"و"}')`);
+  }
+  await as('authenticated', ADMIN, `insert into public.hero_counters (hero_id, counter_hero_id, effectiveness, reason, game_version_id) values ('estes', 'layla', 70, '{"en":"a","ar":"ب"}', '1.9.62'), ('tigreal', 'estes', 60, '{"en":"a","ar":"ب"}', '1.9.62')`);
+  check('008: published hero, skills and counters are public', (await as('anon', null, `select id from public.heroes where id = 'estes'`)).rows.length === 1
+    && (await as('anon', null, `select id from public.hero_skills where hero_id = 'estes'`)).rows.length === 2
+    && (await as('anon', null, `select id from public.hero_counters where hero_id = 'estes' or counter_hero_id = 'estes'`)).rows.length === 2);
+  await expectError('008: duplicate skill slot rejected', () => as('authenticated', ADMIN, `insert into public.hero_skills (id, hero_id, slot, name, description) values ('estes-passive-2', 'estes', 'passive', '{"en":"x","ar":"س"}', '{"en":"d","ar":"و"}')`));
+
+  const skillUpd = await as('authenticated', ADMIN, `update public.hero_skills set cooldown_seconds = 12.5, tags = '{heal}' where id = 'estes-s1' returning id`);
+  const skillAudit = (await db.query(`select actor_id, old_data, new_data from public.audit_logs where table_name = 'hero_skills' and action = 'update' and record_id = 'estes-s1'`)).rows[0];
+  check('008: skill edit audited with old and new values', skillUpd.rows.length === 1 && skillAudit?.actor_id === ADMIN
+    && skillAudit.old_data.cooldown_seconds === null && Number(skillAudit.new_data.cooldown_seconds) === 12.5 && skillAudit.new_data.hero_id === 'estes');
+  check('008: players cannot edit or add skills', (await as('authenticated', USER, `update public.hero_skills set tags = '{hacked}' where id = 'estes-s1' returning id`)).rows.length === 0);
+  await expectError('008: players cannot insert skills', () => as('authenticated', USER, `insert into public.hero_skills (id, hero_id, slot, name, description) values ('estes-s2', 'estes', 's2', '{"en":"x","ar":"س"}', '{"en":"d","ar":"و"}')`));
+  check('008: players cannot soft delete heroes', (await as('authenticated', USER, `update public.heroes set deleted_at = now() where id = 'estes' returning id`)).rows.length === 0);
+
+  // Optimistic locking used by the admin: an update guarded by a stale updated_at matches nothing.
+  const before = (await db.query(`select updated_at from public.heroes where id = 'estes'`)).rows[0].updated_at.toISOString();
+  await as('authenticated', ADMIN, `update public.heroes set tier = 'A' where id = 'estes'`);
+  check('008: stale updated_at guard matches no row', (await as('authenticated', ADMIN, `update public.heroes set tier = 'S' where id = 'estes' and updated_at = '${before}' returning id`)).rows.length === 0);
+
+  await as('authenticated', ADMIN, `update public.heroes set deleted_at = now() where id = 'estes'`);
+  check('008: trashed hero, its skills and both-direction counters vanish for guests', (await as('anon', null, `select id from public.heroes where id = 'estes'`)).rows.length === 0
+    && (await as('anon', null, `select id from public.hero_skills where hero_id = 'estes'`)).rows.length === 0
+    && (await as('anon', null, `select id from public.hero_counters where hero_id = 'estes' or counter_hero_id = 'estes'`)).rows.length === 0
+    && (await as('authenticated', USER, `select id from public.heroes where id = 'estes'`)).rows.length === 0);
+  check('008: other heroes and counters stay visible', (await as('anon', null, `select id from public.hero_counters where hero_id = 'layla' and counter_hero_id = 'tigreal'`)).rows.length === 1);
+  check('008: admins still see the trashed hero and its skills', (await as('authenticated', ADMIN, `select id from public.heroes where id = 'estes' and deleted_at is not null`)).rows.length === 1
+    && (await as('authenticated', ADMIN, `select id from public.hero_skills where hero_id = 'estes'`)).rows.length === 2);
+  const trashAudit = (await db.query(`select old_data, new_data from public.audit_logs where table_name = 'heroes' and record_id = 'estes' order by id desc limit 1`)).rows[0];
+  check('008: soft delete is audited', trashAudit?.old_data.deleted_at === null && trashAudit?.new_data.deleted_at !== null);
+  await as('authenticated', ADMIN, `update public.heroes set deleted_at = null where id = 'estes'`);
+  check('008: restore brings everything back', (await as('anon', null, `select id from public.hero_skills where hero_id = 'estes'`)).rows.length === 2
+    && (await as('anon', null, `select id from public.hero_counters where hero_id = 'estes' or counter_hero_id = 'estes'`)).rows.length === 2);
+
+  await as('authenticated', ADMIN, `delete from public.hero_skills where id = 'estes-passive'`);
+  const delAudit = (await db.query(`select actor_id, old_data from public.audit_logs where table_name = 'hero_skills' and action = 'delete' and record_id = 'estes-passive'`)).rows[0];
+  check('008: skill delete keeps a copy in the audit log', delAudit?.actor_id === ADMIN && delAudit.old_data.name.en === 'Recovery');
+  check('008: admins can read the audit log', (await as('authenticated', ADMIN, `select count(*)::int as n from public.audit_logs`)).rows[0].n > 0);
+  await expectError('008: audit log is append-only for admins', () => as('authenticated', ADMIN, `delete from public.audit_logs`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

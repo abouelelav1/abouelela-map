@@ -1,7 +1,5 @@
-import { LayoutDashboard } from 'lucide-react';
-import Link from 'next/link';
-
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { NavLinks } from '@/components/NavLinks';
 import { SignOutButton } from '@/components/SignOutButton';
 import { BrandMark, RoleBadge } from '@/components/ui';
 import { requireAdmin } from '@/lib/auth/session';
@@ -10,13 +8,17 @@ import { getI18n } from '@/lib/i18n/server';
 /**
  * Admin shell. `requireAdmin()` re-validates the session and the `admin_roles` row on the server
  * for every request, independent of the proxy. Only finished sections are listed in the menu
- * (unfinished ones stay hidden until they ship).
+ * (unfinished ones stay hidden until they ship): Overview, Heroes & skills, Audit log.
  */
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, role } = await requireAdmin();
   const { t, locale } = await getI18n();
 
-  const nav = [{ href: '/', label: t.shell.overview, icon: LayoutDashboard }];
+  const nav = [
+    { key: 'overview' as const, href: '/', label: t.nav.overview },
+    { key: 'heroes' as const, href: '/heroes', label: t.nav.heroes },
+    { key: 'audit' as const, href: '/audit', label: t.nav.audit },
+  ];
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
@@ -28,22 +30,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <p className="text-xs text-muted">{t.app.console}</p>
           </div>
         </div>
-        <nav aria-label={t.shell.menu} className="px-3 pb-4">
-          <ul className="flex gap-1 lg:flex-col">
-            {nav.map(({ href, label, icon: Icon }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current="page"
-                  className="flex items-center gap-3 rounded-xl border border-primary/50 bg-primary/15 px-3 py-2.5 text-sm font-bold text-ink"
-                >
-                  <Icon aria-hidden className="size-4 text-violet-300" />
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavLinks items={nav} label={t.shell.menu} />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
