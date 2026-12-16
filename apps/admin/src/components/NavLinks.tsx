@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgeCheck, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { BadgeCheck, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -14,12 +14,13 @@ const ICONS = {
   builds: Layers,
   snapshots: Database,
   verifications: BadgeCheck,
+  tournaments: Trophy,
   payments: CreditCard,
   audit: History,
 } as const;
 export type NavKey = keyof typeof ICONS;
 
-/** Sidebar links; a section stays highlighted on its sub-pages (/heroes/tigreal/skills → Heroes). */
+/** Sidebar links; a section stays highlighted on its sub-pages (/heroes/tigreal/skills â†’ Heroes). */
 export function NavLinks({ items, label }: { items: { key: NavKey; href: string; label: string }[]; label: string }) {
   const pathname = usePathname();
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));

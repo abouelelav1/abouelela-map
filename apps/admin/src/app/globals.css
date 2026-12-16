@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
-/* ABOUELELA MAP design tokens (same as the mobile app, see CLAUDE.md "Design System"). */
+/* MOBA PRO unified design tokens (synced with packages/shared/src/brand.ts & DESIGN_SPEC.md) */
 @theme {
   --color-obsidian: #09090f;
   --color-surface: #141222;
   --color-surface-deep: #12101e;
+  --color-elevated: #1c1930;
   --color-line: #2a2444;
   --color-primary: #7c3aed;
   --color-primary-hover: #9333ea;
@@ -27,7 +28,6 @@
   }
   body {
     @apply min-h-dvh bg-obsidian font-sans text-ink antialiased;
-    /* Cairo needs room under Arabic glyphs. */
     line-height: 1.7;
   }
   ::selection {
@@ -37,10 +37,24 @@
     outline: 2px solid var(--color-gold-hi);
     outline-offset: 2px;
   }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2444;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7c3aed;
+  }
 }
 
 @layer components {
-  /* Obsidian card with the thin purple glow border. */
+  /* Primary Esports Card: Obsidian + Electric Purple glow */
   .card {
     border-radius: 1rem;
     border: 1px solid rgb(124 58 237 / 0.45);
@@ -52,6 +66,44 @@
     border: 1px solid var(--color-line);
     background: linear-gradient(160deg, #141222 0%, #0d0b18 100%);
   }
+  /* Championship Gold Card (Verifications, VIP, Tournaments) */
+  .card-gold {
+    border-radius: 1rem;
+    border: 1px solid rgb(245 158 11 / 0.5);
+    background: linear-gradient(160deg, #1a1523 0%, #09090f 100%);
+    box-shadow: 0 0 0 1px rgb(245 158 11 / 0.08), 0 18px 40px -24px rgb(245 158 11 / 0.45);
+  }
+  /* Featured Gradient Banner Card */
+  .card-highlight {
+    border-radius: 1rem;
+    border: 1px solid rgb(167 139 250 / 0.4);
+    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+    box-shadow: 0 16px 36px -16px rgb(124 58 237 / 0.7);
+  }
+  /* Esports Action Buttons */
+  .btn-esports {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white transition;
+    background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    box-shadow: 0 6px 20px -6px rgb(124 58 237 / 0.75);
+  }
+  .btn-esports:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 8px 24px -4px rgb(147 51 234 / 0.85);
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-obsidian transition;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    box-shadow: 0 6px 20px -6px rgb(245 158 11 / 0.65);
+  }
+  /* Circular Game Slots (Heroes, Items, Skills) */
+  .slot-ring-purple {
+    @apply rounded-full border-2 border-primary bg-surface-deep;
+    box-shadow: 0 0 14px rgb(124 58 237 / 0.45);
+  }
+  .slot-ring-gold {
+    @apply rounded-full border-2 border-gold bg-surface-deep;
+    box-shadow: 0 0 14px rgb(245 158 11 / 0.45);
+  }
   /* Keeps Latin terms (emails, env names, KDA) in order inside Arabic text. */
   .ltr-term {
     direction: ltr;
@@ -59,7 +111,6 @@
   }
 }
 
-/* Soft corner glows behind the page; decorative only. */
 .backdrop-glow {
   background:
     radial-gradient(600px 360px at 85% -10%, rgb(124 58 237 / 0.18), transparent 70%),
