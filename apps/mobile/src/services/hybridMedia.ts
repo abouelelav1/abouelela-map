@@ -2,8 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getSupabaseClient } from '@/lib/supabase';
 
-const CACHE_KEY = 'moba_pro_remote_media_cache_v1';
+const CACHE_KEY = 'moba_pro_remote_media_cache_v2';
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6; // 6 hours
+const STORAGE_PREFIX = 'storage://';
 
 export interface RemoteMediaItem {
   assetKey: string;
@@ -21,10 +22,32 @@ interface MediaCacheEnvelope {
 let memoryCache: Record<string, RemoteMediaItem> | null = null;
 
 /**
+ * Resolves `storage://<bucket>/<path>` URIs into public Supabase Storage CDN URLs.
+ * Full `https://` URLs are returned as-is.
+ */
+function resolveRemoteMediaUrl(
+  supabase: NonNullable<ReturnType<typeof getSupabaseClient>>,
+  rawUrl: string,
+): string {
+  if (!rawUrl.startsWith(STORAGE_PREFIX)) {
+    return rawUrl;
+  }
+  const rest = rawUrl.slice(STORAGE_PREFIX.length);
+  const slashIdx = rest.indexOf('/');
+  if (slashIdx <= 0 || slashIdx === rest.length - 1) {
+    return rawUrl;
+  }
+  const bucket = rest.slice(0, slashIdx);
+  const objectPath = rest.slice(slashIdx + 1);
+  const { data } = supabase.storage.from(bucket).getPublicUrl(objectPath);
+  return data.publicUrl || rawUrl;
+}
+
+/**
  * Hybrid Online/Offline Media Registry:
  * - Small icons (824 WebP hero/item/skill/emblem icons) stay 100% bundled offline inside the APK.
- * - Heavy 16:9 hero banners & seasonal tournament artwork stay online on Supabase Storage/CDN
- *   and are cached locally so the APK stays lightweight and screens load smoothly.
+ * - Heavy 16:9 hero banners & seasonal tournament artwork stay online in our Supabase Storage
+ *   `public-banners` bucket and are cached locally so the APK stays lightweight and screens load smoothly.
  */
 export async function loadRemoteMediaMap(forceRefresh = false): Promise<Record<string, RemoteMediaItem>> {
   if (memoryCache && !forceRefresh) return memoryCache;
@@ -58,7 +81,7 @@ export async function loadRemoteMediaMap(forceRefresh = false): Promise<Record<s
       next[String(row.asset_key)] = {
         assetKey: String(row.asset_key),
         category: row.category as RemoteMediaItem['category'],
-        cdnUrl: String(row.cdn_url),
+        cdnUrl: resolveRemoteMediaUrl(supabase, String(row.cdn_url)),
         blurhash: row.blurhash ? String(row.blurhash) : null,
         version: Number(row.version ?? 1),
       };

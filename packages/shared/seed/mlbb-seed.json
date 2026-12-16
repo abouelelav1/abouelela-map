@@ -3,7 +3,7 @@
     "schemaVersion": 2,
     "dataVersion": 5,
     "gameVersionId": "1.9.62",
-    "generatedAt": "2026-12-15T12:27:15Z",
+    "generatedAt": "2026-12-16T13:40:00Z",
     "disclaimer": {
       "en": "MOBA PRO dataset combining editorial guides with live Mobile Legends game data (heroes, skills, items, builds, and counter statistics). Independent companion app, not affiliated with Moonton.",
       "ar": "قاعدة بيانات MOBA PRO التي تجمع الشروحات التحريرية مع بيانات Mobile Legends المحدثة (الأبطال، المهارات، المعدات، البيلدات، وإحصائيات الكاونترز). تطبيق مستقل وغير تابع لـ Moonton."
@@ -20679,7 +20679,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "tigreal",
@@ -20693,7 +20693,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "tigreal",
@@ -20707,7 +20707,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "tigreal",
@@ -20721,7 +20721,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "franco",
@@ -20735,7 +20735,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "franco",
@@ -20749,7 +20749,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "franco",
@@ -20763,7 +20763,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "franco",
@@ -20777,7 +20777,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chou",
@@ -20791,7 +20791,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chou",
@@ -20805,7 +20805,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chou",
@@ -20819,7 +20819,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chou",
@@ -20833,7 +20833,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "balmond",
@@ -20847,7 +20847,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "balmond",
@@ -20861,7 +20861,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "balmond",
@@ -20875,7 +20875,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "balmond",
@@ -20889,7 +20889,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "saber",
@@ -20903,7 +20903,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "saber",
@@ -20917,7 +20917,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "saber",
@@ -20931,7 +20931,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "saber",
@@ -20945,7 +20945,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ling",
@@ -20959,7 +20959,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ling",
@@ -20973,7 +20973,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ling",
@@ -20987,7 +20987,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ling",
@@ -21001,7 +21001,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "eudora",
@@ -21015,7 +21015,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "eudora",
@@ -21029,7 +21029,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "eudora",
@@ -21043,7 +21043,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "eudora",
@@ -21057,7 +21057,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kagura",
@@ -21071,7 +21071,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kagura",
@@ -21085,7 +21085,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kagura",
@@ -21099,7 +21099,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kagura",
@@ -21113,7 +21113,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "layla",
@@ -21127,7 +21127,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "layla",
@@ -21141,7 +21141,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "layla",
@@ -21155,7 +21155,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "layla",
@@ -21169,7 +21169,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "miya",
@@ -21183,7 +21183,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "miya",
@@ -21197,7 +21197,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "miya",
@@ -21211,7 +21211,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "rafaela",
@@ -21225,7 +21225,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "rafaela",
@@ -21239,7 +21239,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "rafaela",
@@ -21253,7 +21253,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "rafaela",
@@ -21267,7 +21267,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "estes",
@@ -21281,7 +21281,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "estes",
@@ -21295,7 +21295,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "estes",
@@ -21309,7 +21309,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "estes",
@@ -21323,7 +21323,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aamon",
@@ -21337,7 +21337,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aamon",
@@ -21351,7 +21351,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aamon",
@@ -21365,7 +21365,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aamon",
@@ -21379,7 +21379,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "akai",
@@ -21393,7 +21393,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "akai",
@@ -21407,7 +21407,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "akai",
@@ -21421,7 +21421,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "akai",
@@ -21435,7 +21435,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aldous",
@@ -21449,7 +21449,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aldous",
@@ -21463,7 +21463,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aldous",
@@ -21477,7 +21477,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aldous",
@@ -21491,7 +21491,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alice",
@@ -21505,7 +21505,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alice",
@@ -21519,7 +21519,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alice",
@@ -21533,7 +21533,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alice",
@@ -21547,7 +21547,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alpha",
@@ -21561,7 +21561,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alpha",
@@ -21575,7 +21575,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alpha",
@@ -21589,7 +21589,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alpha",
@@ -21603,7 +21603,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alucard",
@@ -21617,7 +21617,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alucard",
@@ -21631,7 +21631,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alucard",
@@ -21645,7 +21645,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "alucard",
@@ -21659,7 +21659,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "angela",
@@ -21673,7 +21673,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "angela",
@@ -21687,7 +21687,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "angela",
@@ -21701,7 +21701,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "angela",
@@ -21715,7 +21715,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "argus",
@@ -21729,7 +21729,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "argus",
@@ -21743,7 +21743,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "argus",
@@ -21757,7 +21757,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "argus",
@@ -21771,7 +21771,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "arlott",
@@ -21785,7 +21785,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "arlott",
@@ -21799,7 +21799,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "arlott",
@@ -21813,7 +21813,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "arlott",
@@ -21827,7 +21827,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "atlas",
@@ -21841,7 +21841,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "atlas",
@@ -21855,7 +21855,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "atlas",
@@ -21869,7 +21869,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "atlas",
@@ -21883,7 +21883,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aulus",
@@ -21897,7 +21897,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aulus",
@@ -21911,7 +21911,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aulus",
@@ -21925,7 +21925,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aulus",
@@ -21939,7 +21939,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aurora",
@@ -21953,7 +21953,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aurora",
@@ -21967,7 +21967,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aurora",
@@ -21981,7 +21981,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "aurora",
@@ -21995,7 +21995,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "badang",
@@ -22009,7 +22009,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "badang",
@@ -22023,7 +22023,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "badang",
@@ -22037,7 +22037,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "badang",
@@ -22051,7 +22051,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bane",
@@ -22065,7 +22065,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bane",
@@ -22079,7 +22079,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bane",
@@ -22093,7 +22093,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bane",
@@ -22107,7 +22107,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "barats",
@@ -22121,7 +22121,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "barats",
@@ -22135,7 +22135,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "barats",
@@ -22149,7 +22149,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "barats",
@@ -22163,7 +22163,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "baxia",
@@ -22177,7 +22177,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "baxia",
@@ -22191,7 +22191,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "baxia",
@@ -22205,7 +22205,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "baxia",
@@ -22219,7 +22219,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "beatrix",
@@ -22233,7 +22233,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "beatrix",
@@ -22247,7 +22247,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "beatrix",
@@ -22261,7 +22261,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "beatrix",
@@ -22275,7 +22275,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "belerick",
@@ -22289,7 +22289,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "belerick",
@@ -22303,7 +22303,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "belerick",
@@ -22317,7 +22317,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "belerick",
@@ -22331,7 +22331,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "benedetta",
@@ -22345,7 +22345,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "benedetta",
@@ -22359,7 +22359,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "benedetta",
@@ -22373,7 +22373,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "benedetta",
@@ -22387,7 +22387,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "brody",
@@ -22401,7 +22401,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "brody",
@@ -22415,7 +22415,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "brody",
@@ -22429,7 +22429,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "brody",
@@ -22443,7 +22443,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bruno",
@@ -22457,7 +22457,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bruno",
@@ -22471,7 +22471,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bruno",
@@ -22485,7 +22485,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "bruno",
@@ -22499,7 +22499,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "carmilla",
@@ -22513,7 +22513,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "carmilla",
@@ -22527,7 +22527,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "carmilla",
@@ -22541,7 +22541,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "carmilla",
@@ -22555,7 +22555,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cecilion",
@@ -22569,7 +22569,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cecilion",
@@ -22583,7 +22583,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cecilion",
@@ -22597,7 +22597,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cecilion",
@@ -22611,7 +22611,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "change",
@@ -22625,7 +22625,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "change",
@@ -22639,7 +22639,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "change",
@@ -22653,7 +22653,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "change",
@@ -22667,7 +22667,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chip",
@@ -22681,7 +22681,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chip",
@@ -22695,7 +22695,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chip",
@@ -22709,7 +22709,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "chip",
@@ -22723,7 +22723,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cici",
@@ -22737,7 +22737,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cici",
@@ -22751,7 +22751,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cici",
@@ -22765,7 +22765,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cici",
@@ -22779,7 +22779,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "claude",
@@ -22793,7 +22793,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "claude",
@@ -22807,7 +22807,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "claude",
@@ -22821,7 +22821,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "claude",
@@ -22835,7 +22835,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "clint",
@@ -22849,7 +22849,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "clint",
@@ -22863,7 +22863,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "clint",
@@ -22877,7 +22877,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "clint",
@@ -22891,7 +22891,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cyclops",
@@ -22905,7 +22905,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cyclops",
@@ -22919,7 +22919,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cyclops",
@@ -22933,7 +22933,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "cyclops",
@@ -22947,7 +22947,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "diggie",
@@ -22961,7 +22961,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "diggie",
@@ -22975,7 +22975,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "diggie",
@@ -22989,7 +22989,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "diggie",
@@ -23003,7 +23003,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "dyrroth",
@@ -23017,7 +23017,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "dyrroth",
@@ -23031,7 +23031,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "dyrroth",
@@ -23045,7 +23045,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "dyrroth",
@@ -23059,7 +23059,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "edith",
@@ -23073,7 +23073,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "edith",
@@ -23087,7 +23087,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "edith",
@@ -23101,7 +23101,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "edith",
@@ -23115,7 +23115,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "esmeralda",
@@ -23129,7 +23129,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "esmeralda",
@@ -23143,7 +23143,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "esmeralda",
@@ -23157,7 +23157,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "esmeralda",
@@ -23171,7 +23171,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fanny",
@@ -23185,7 +23185,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fanny",
@@ -23199,7 +23199,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fanny",
@@ -23213,7 +23213,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fanny",
@@ -23227,7 +23227,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "faramis",
@@ -23241,7 +23241,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "faramis",
@@ -23255,7 +23255,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "faramis",
@@ -23269,7 +23269,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "faramis",
@@ -23283,7 +23283,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "floryn",
@@ -23297,7 +23297,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "floryn",
@@ -23311,7 +23311,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "floryn",
@@ -23325,7 +23325,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "floryn",
@@ -23339,7 +23339,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fredrinn",
@@ -23353,7 +23353,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fredrinn",
@@ -23367,7 +23367,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fredrinn",
@@ -23381,7 +23381,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "fredrinn",
@@ -23395,7 +23395,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "freya",
@@ -23409,7 +23409,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "freya",
@@ -23423,7 +23423,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "freya",
@@ -23437,7 +23437,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "freya",
@@ -23451,7 +23451,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gatotkaca",
@@ -23465,7 +23465,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gatotkaca",
@@ -23479,7 +23479,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gatotkaca",
@@ -23493,7 +23493,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gatotkaca",
@@ -23507,7 +23507,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gloo",
@@ -23521,7 +23521,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gloo",
@@ -23535,7 +23535,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gloo",
@@ -23549,7 +23549,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gloo",
@@ -23563,7 +23563,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gord",
@@ -23577,7 +23577,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gord",
@@ -23591,7 +23591,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gord",
@@ -23605,7 +23605,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gord",
@@ -23619,7 +23619,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "granger",
@@ -23633,7 +23633,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "granger",
@@ -23647,7 +23647,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "granger",
@@ -23661,7 +23661,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "granger",
@@ -23675,7 +23675,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "grock",
@@ -23689,7 +23689,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "grock",
@@ -23703,7 +23703,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "grock",
@@ -23717,7 +23717,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "grock",
@@ -23731,7 +23731,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "guinevere",
@@ -23745,7 +23745,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "guinevere",
@@ -23759,7 +23759,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "guinevere",
@@ -23773,7 +23773,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "guinevere",
@@ -23787,7 +23787,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gusion",
@@ -23801,7 +23801,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gusion",
@@ -23815,7 +23815,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gusion",
@@ -23829,7 +23829,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "gusion",
@@ -23843,7 +23843,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanabi",
@@ -23857,7 +23857,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanabi",
@@ -23871,7 +23871,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanabi",
@@ -23885,7 +23885,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanabi",
@@ -23899,7 +23899,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanzo",
@@ -23913,7 +23913,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanzo",
@@ -23927,7 +23927,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanzo",
@@ -23941,7 +23941,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hanzo",
@@ -23955,7 +23955,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harith",
@@ -23969,7 +23969,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harith",
@@ -23983,7 +23983,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harith",
@@ -23997,7 +23997,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harith",
@@ -24011,7 +24011,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harley",
@@ -24025,7 +24025,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harley",
@@ -24039,7 +24039,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harley",
@@ -24053,7 +24053,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "harley",
@@ -24067,7 +24067,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hayabusa",
@@ -24081,7 +24081,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hayabusa",
@@ -24095,7 +24095,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hayabusa",
@@ -24109,7 +24109,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hayabusa",
@@ -24123,7 +24123,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "helcurt",
@@ -24137,7 +24137,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "helcurt",
@@ -24151,7 +24151,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "helcurt",
@@ -24165,7 +24165,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "helcurt",
@@ -24179,7 +24179,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hilda",
@@ -24193,7 +24193,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hilda",
@@ -24207,7 +24207,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hilda",
@@ -24221,7 +24221,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hilda",
@@ -24235,7 +24235,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hirara",
@@ -24249,7 +24249,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hirara",
@@ -24263,7 +24263,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hirara",
@@ -24277,7 +24277,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hirara",
@@ -24291,7 +24291,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hylos",
@@ -24305,7 +24305,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hylos",
@@ -24319,7 +24319,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hylos",
@@ -24333,7 +24333,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "hylos",
@@ -24347,7 +24347,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "irithel",
@@ -24361,7 +24361,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "irithel",
@@ -24375,7 +24375,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "irithel",
@@ -24389,7 +24389,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "irithel",
@@ -24403,7 +24403,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ixia",
@@ -24417,7 +24417,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ixia",
@@ -24431,7 +24431,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ixia",
@@ -24445,7 +24445,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ixia",
@@ -24459,7 +24459,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "jawhead",
@@ -24473,7 +24473,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "jawhead",
@@ -24487,7 +24487,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "jawhead",
@@ -24501,7 +24501,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "jawhead",
@@ -24515,7 +24515,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "johnson",
@@ -24529,7 +24529,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "johnson",
@@ -24543,7 +24543,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "johnson",
@@ -24557,7 +24557,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "johnson",
@@ -24571,7 +24571,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "joy",
@@ -24585,7 +24585,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "joy",
@@ -24599,7 +24599,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "joy",
@@ -24613,7 +24613,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "joy",
@@ -24627,7 +24627,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "julian",
@@ -24641,7 +24641,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "julian",
@@ -24655,7 +24655,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "julian",
@@ -24669,7 +24669,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "julian",
@@ -24683,7 +24683,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kadita",
@@ -24697,7 +24697,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kadita",
@@ -24711,7 +24711,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kadita",
@@ -24725,7 +24725,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kadita",
@@ -24739,7 +24739,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kaja",
@@ -24753,7 +24753,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kaja",
@@ -24767,7 +24767,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kaja",
@@ -24781,7 +24781,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kaja",
@@ -24795,7 +24795,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kalea",
@@ -24809,7 +24809,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kalea",
@@ -24823,7 +24823,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kalea",
@@ -24837,7 +24837,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kalea",
@@ -24851,7 +24851,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karina",
@@ -24865,7 +24865,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karina",
@@ -24879,7 +24879,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karina",
@@ -24893,7 +24893,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karina",
@@ -24907,7 +24907,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karrie",
@@ -24921,7 +24921,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karrie",
@@ -24935,7 +24935,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karrie",
@@ -24949,7 +24949,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "karrie",
@@ -24963,7 +24963,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khaleed",
@@ -24977,7 +24977,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khaleed",
@@ -24991,7 +24991,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khaleed",
@@ -25005,7 +25005,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khaleed",
@@ -25019,7 +25019,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khufra",
@@ -25033,7 +25033,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khufra",
@@ -25047,7 +25047,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khufra",
@@ -25061,7 +25061,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "khufra",
@@ -25075,7 +25075,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kimmy",
@@ -25089,7 +25089,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kimmy",
@@ -25103,7 +25103,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kimmy",
@@ -25117,7 +25117,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "kimmy",
@@ -25131,7 +25131,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lancelot",
@@ -25145,7 +25145,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lancelot",
@@ -25159,7 +25159,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lancelot",
@@ -25173,7 +25173,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lancelot",
@@ -25187,7 +25187,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lapu-lapu",
@@ -25201,7 +25201,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lapu-lapu",
@@ -25215,7 +25215,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lapu-lapu",
@@ -25229,7 +25229,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lapu-lapu",
@@ -25243,7 +25243,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "leomord",
@@ -25257,7 +25257,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "leomord",
@@ -25271,7 +25271,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "leomord",
@@ -25285,7 +25285,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "leomord",
@@ -25299,7 +25299,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lesley",
@@ -25313,7 +25313,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lesley",
@@ -25327,7 +25327,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lesley",
@@ -25341,7 +25341,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lesley",
@@ -25355,7 +25355,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lolita",
@@ -25369,7 +25369,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lolita",
@@ -25383,7 +25383,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lolita",
@@ -25397,7 +25397,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lolita",
@@ -25411,7 +25411,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lukas",
@@ -25425,7 +25425,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lukas",
@@ -25439,7 +25439,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lukas",
@@ -25453,7 +25453,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lukas",
@@ -25467,7 +25467,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lunox",
@@ -25481,7 +25481,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lunox",
@@ -25495,7 +25495,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lunox",
@@ -25509,7 +25509,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lunox",
@@ -25523,7 +25523,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "luo-yi",
@@ -25537,7 +25537,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "luo-yi",
@@ -25551,7 +25551,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "luo-yi",
@@ -25565,7 +25565,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "luo-yi",
@@ -25579,7 +25579,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lylia",
@@ -25593,7 +25593,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lylia",
@@ -25607,7 +25607,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lylia",
@@ -25621,7 +25621,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "lylia",
@@ -25635,7 +25635,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "marcel",
@@ -25649,7 +25649,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "marcel",
@@ -25663,7 +25663,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "marcel",
@@ -25677,7 +25677,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "marcel",
@@ -25691,7 +25691,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "martis",
@@ -25705,7 +25705,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "martis",
@@ -25719,7 +25719,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "martis",
@@ -25733,7 +25733,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "martis",
@@ -25747,7 +25747,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "masha",
@@ -25761,7 +25761,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "masha",
@@ -25775,7 +25775,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "masha",
@@ -25789,7 +25789,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "masha",
@@ -25803,7 +25803,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "mathilda",
@@ -25817,7 +25817,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "mathilda",
@@ -25831,7 +25831,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "mathilda",
@@ -25845,7 +25845,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "mathilda",
@@ -25859,7 +25859,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "melissa",
@@ -25873,7 +25873,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "melissa",
@@ -25887,7 +25887,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "melissa",
@@ -25901,7 +25901,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "melissa",
@@ -25915,7 +25915,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minotaur",
@@ -25929,7 +25929,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minotaur",
@@ -25943,7 +25943,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minotaur",
@@ -25957,7 +25957,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minotaur",
@@ -25971,7 +25971,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minsitthar",
@@ -25985,7 +25985,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minsitthar",
@@ -25999,7 +25999,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minsitthar",
@@ -26013,7 +26013,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "minsitthar",
@@ -26027,7 +26027,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "moskov",
@@ -26041,7 +26041,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "moskov",
@@ -26055,7 +26055,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "moskov",
@@ -26069,7 +26069,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "moskov",
@@ -26083,7 +26083,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nana",
@@ -26097,7 +26097,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nana",
@@ -26111,7 +26111,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nana",
@@ -26125,7 +26125,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nana",
@@ -26139,7 +26139,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natalia",
@@ -26153,7 +26153,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natalia",
@@ -26167,7 +26167,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natalia",
@@ -26181,7 +26181,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natalia",
@@ -26195,7 +26195,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natan",
@@ -26209,7 +26209,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natan",
@@ -26223,7 +26223,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natan",
@@ -26237,7 +26237,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "natan",
@@ -26251,7 +26251,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nolan",
@@ -26265,7 +26265,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nolan",
@@ -26279,7 +26279,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nolan",
@@ -26293,7 +26293,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "nolan",
@@ -26307,7 +26307,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "novaria",
@@ -26321,7 +26321,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "novaria",
@@ -26335,7 +26335,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "novaria",
@@ -26349,7 +26349,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "novaria",
@@ -26363,7 +26363,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "obsidia",
@@ -26377,7 +26377,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "obsidia",
@@ -26391,7 +26391,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "obsidia",
@@ -26405,7 +26405,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "obsidia",
@@ -26419,7 +26419,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "odette",
@@ -26433,7 +26433,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "odette",
@@ -26447,7 +26447,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "odette",
@@ -26461,7 +26461,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "odette",
@@ -26475,7 +26475,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "paquito",
@@ -26489,7 +26489,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "paquito",
@@ -26503,7 +26503,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "paquito",
@@ -26517,7 +26517,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "paquito",
@@ -26531,7 +26531,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "pharsa",
@@ -26545,7 +26545,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "pharsa",
@@ -26559,7 +26559,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "pharsa",
@@ -26573,7 +26573,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "pharsa",
@@ -26587,7 +26587,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "phoveus",
@@ -26601,7 +26601,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "phoveus",
@@ -26615,7 +26615,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "phoveus",
@@ -26629,7 +26629,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "phoveus",
@@ -26643,7 +26643,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "popol-and-kupa",
@@ -26657,7 +26657,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "popol-and-kupa",
@@ -26671,7 +26671,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "popol-and-kupa",
@@ -26685,7 +26685,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "popol-and-kupa",
@@ -26699,7 +26699,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "roger",
@@ -26713,7 +26713,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "roger",
@@ -26727,7 +26727,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "roger",
@@ -26741,7 +26741,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "roger",
@@ -26755,7 +26755,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ruby",
@@ -26769,7 +26769,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ruby",
@@ -26783,7 +26783,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ruby",
@@ -26797,7 +26797,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "ruby",
@@ -26811,7 +26811,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "selena",
@@ -26825,7 +26825,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "selena",
@@ -26839,7 +26839,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "selena",
@@ -26853,7 +26853,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "selena",
@@ -26867,7 +26867,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "silvanna",
@@ -26881,7 +26881,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "silvanna",
@@ -26895,7 +26895,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "silvanna",
@@ -26909,7 +26909,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "silvanna",
@@ -26923,7 +26923,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sora",
@@ -26937,7 +26937,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sora",
@@ -26951,7 +26951,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sora",
@@ -26965,7 +26965,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sora",
@@ -26979,7 +26979,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sun",
@@ -26993,7 +26993,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sun",
@@ -27007,7 +27007,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sun",
@@ -27021,7 +27021,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "sun",
@@ -27035,7 +27035,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "suyou",
@@ -27049,7 +27049,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "suyou",
@@ -27063,7 +27063,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "suyou",
@@ -27077,7 +27077,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "suyou",
@@ -27091,7 +27091,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "terizla",
@@ -27105,7 +27105,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "terizla",
@@ -27119,7 +27119,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "terizla",
@@ -27133,7 +27133,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "terizla",
@@ -27147,7 +27147,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "thamuz",
@@ -27161,7 +27161,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "thamuz",
@@ -27175,7 +27175,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "thamuz",
@@ -27189,7 +27189,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "thamuz",
@@ -27203,7 +27203,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "uranus",
@@ -27217,7 +27217,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "uranus",
@@ -27231,7 +27231,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "uranus",
@@ -27245,7 +27245,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "uranus",
@@ -27259,7 +27259,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vale",
@@ -27273,7 +27273,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vale",
@@ -27287,7 +27287,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vale",
@@ -27301,7 +27301,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vale",
@@ -27315,7 +27315,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valentina",
@@ -27329,7 +27329,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valentina",
@@ -27343,7 +27343,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valentina",
@@ -27357,7 +27357,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valentina",
@@ -27371,7 +27371,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valir",
@@ -27385,7 +27385,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valir",
@@ -27399,7 +27399,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valir",
@@ -27413,7 +27413,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "valir",
@@ -27427,7 +27427,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vexana",
@@ -27441,7 +27441,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vexana",
@@ -27455,7 +27455,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vexana",
@@ -27469,7 +27469,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "vexana",
@@ -27483,7 +27483,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "wanwan",
@@ -27497,7 +27497,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "wanwan",
@@ -27511,7 +27511,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "wanwan",
@@ -27525,7 +27525,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "wanwan",
@@ -27539,7 +27539,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "x-borg",
@@ -27553,7 +27553,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "x-borg",
@@ -27567,7 +27567,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "x-borg",
@@ -27581,7 +27581,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "x-borg",
@@ -27595,7 +27595,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "xavier",
@@ -27609,7 +27609,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "xavier",
@@ -27623,7 +27623,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "xavier",
@@ -27637,7 +27637,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "xavier",
@@ -27651,7 +27651,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yi-sun-shin",
@@ -27665,7 +27665,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yi-sun-shin",
@@ -27679,7 +27679,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yi-sun-shin",
@@ -27693,7 +27693,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yi-sun-shin",
@@ -27707,7 +27707,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yin",
@@ -27721,7 +27721,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yin",
@@ -27735,7 +27735,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yin",
@@ -27749,7 +27749,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yin",
@@ -27763,7 +27763,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yu-zhong",
@@ -27777,7 +27777,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yu-zhong",
@@ -27791,7 +27791,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yu-zhong",
@@ -27805,7 +27805,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yu-zhong",
@@ -27819,7 +27819,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yve",
@@ -27833,7 +27833,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yve",
@@ -27847,7 +27847,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yve",
@@ -27861,7 +27861,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "yve",
@@ -27875,7 +27875,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zetian",
@@ -27889,7 +27889,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zetian",
@@ -27903,7 +27903,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zetian",
@@ -27917,7 +27917,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zetian",
@@ -27931,7 +27931,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhask",
@@ -27945,7 +27945,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhask",
@@ -27959,7 +27959,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhask",
@@ -27973,7 +27973,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhask",
@@ -27987,7 +27987,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhuxin",
@@ -28001,7 +28001,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhuxin",
@@ -28015,7 +28015,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhuxin",
@@ -28029,7 +28029,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zhuxin",
@@ -28043,7 +28043,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zilong",
@@ -28057,7 +28057,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zilong",
@@ -28071,7 +28071,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zilong",
@@ -28085,7 +28085,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "heroId": "zilong",
@@ -28099,7 +28099,7 @@
       "recommendedItemIds": [],
       "mistakesToAvoid": null,
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     }
   ],
   "items": [
@@ -33272,10 +33272,7 @@
       },
       "lane": "jungle",
       "emblemId": "mage-emblem",
-      "emblemTalentIds": [
-        "seasoned-hunter",
-        "killing-spree"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "arcane-boots",
@@ -33289,9 +33286,13 @@
         "glowing-wand",
         "tough-boots"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "a4bf31dc-5fe5-592a-8ca6-a0b7d8171f2a",
@@ -33324,9 +33325,13 @@
         "radiant-armor",
         "guardian-helmet"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "328524ee-3b76-50fb-a503-9dfff825b362",
@@ -33341,10 +33346,7 @@
       },
       "lane": "exp",
       "emblemId": "fighter-emblem",
-      "emblemTalentIds": [
-        "agility",
-        "quantum-charge"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "flicker",
       "itemIds": [
         "rapid-boots",
@@ -33358,9 +33360,13 @@
         "warrior-boots",
         "tough-boots"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "0cb54aae-fa40-5932-a329-aceddb4cf207",
@@ -33377,7 +33383,6 @@
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
         "vitality",
-        "festival-of-blood",
         "brave-smite"
       ],
       "battleSpellId": "vengeance",
@@ -33393,9 +33398,13 @@
         "dominance-ice",
         "queens-wings"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "8dffb6dc-3dfa-5cd3-9030-6494a6acd3c4",
@@ -33427,9 +33436,13 @@
         "warrior-boots",
         "dominance-ice"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "17ed406a-4559-57e2-8786-df12aca290da",
@@ -33458,9 +33471,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "f30b83f7-77f0-5459-a509-0174b0c01c6b",
@@ -33491,9 +33508,13 @@
         "warrior-boots",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "06feb5c4-0866-568e-b820-62f2f9ff694b",
@@ -33522,9 +33543,13 @@
         "great-dragon-spear",
         "malefic-roar"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3e7afb19-6027-5386-907b-aa762a2944ff",
@@ -33556,9 +33581,13 @@
         "immortality",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "5bcf967d-8e51-5d92-b4f3-6999757cfbd2",
@@ -33574,8 +33603,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "agility",
-        "concussive-blast"
+        "agility"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -33590,9 +33618,13 @@
         "athenas-shield",
         "blade-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "f178d89b-ee2d-5dca-b7fd-ddaa1bbac9ff",
@@ -33624,9 +33656,13 @@
         "rose-gold-meteor",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "482b5f19-17e3-59ac-adb0-f91f2eb68164",
@@ -33642,7 +33678,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -33658,9 +33693,13 @@
         "arcane-boots",
         "wishing-lantern"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4cd4db79-730c-5b10-9b44-e8ef837911fe",
@@ -33676,8 +33715,7 @@
       "lane": "exp",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "quantum-charge"
+        "rupture"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -33692,9 +33730,13 @@
         "warrior-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "afbac341-026b-50bb-86ea-2ceb68a002e6",
@@ -33726,9 +33768,13 @@
         "warrior-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "536c342d-c05c-5454-9d7b-da4e10becfbf",
@@ -33757,9 +33803,13 @@
         "warrior-boots",
         "dominance-ice"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "b823d019-f121-547f-aa86-5f666639f332",
@@ -33792,9 +33842,13 @@
         "radiant-armor",
         "blade-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "08e4e233-3d3a-5f1d-b71d-aab68eaacc68",
@@ -33825,9 +33879,13 @@
         "haass-claws",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "b7c0a2ee-3e09-52d6-8363-a018e6ded13c",
@@ -33860,9 +33918,13 @@
         "radiant-armor",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "b8746c6e-a300-54a5-a390-f9e928093e6d",
@@ -33878,8 +33940,7 @@
       "lane": "exp",
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "lethal-ignition"
+        "rupture"
       ],
       "battleSpellId": "petrify",
       "itemIds": [
@@ -33894,9 +33955,13 @@
         "winter-crown",
         "endless-battle"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "17fea735-9dc1-5e08-a523-8c579a4ff073",
@@ -33913,8 +33978,7 @@
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
         "rupture",
-        "tenacity",
-        "quantum-charge"
+        "tenacity"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -33929,9 +33993,13 @@
         "immortality",
         "wind-of-nature"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d6cb8d4e-fcc4-551f-9442-535f8e553e22",
@@ -33962,9 +34030,13 @@
         "wind-of-nature",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fc823729-3f55-5656-b400-a39275f59a23",
@@ -33980,7 +34052,6 @@
       "lane": "roam",
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
-        "agility",
         "concussive-blast"
       ],
       "battleSpellId": "petrify",
@@ -33996,9 +34067,13 @@
         "winter-crown",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d0ccbf2e-e706-5986-a0d5-3c7e964ff12b",
@@ -34027,9 +34102,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "a8deaac1-8e6c-533a-83bd-8dc0b06c0e86",
@@ -34060,9 +34139,13 @@
         "genius-wand",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "6fbfa9a7-ec69-5b98-9018-aed69862a634",
@@ -34077,9 +34160,7 @@
       },
       "lane": "roam",
       "emblemId": "support-emblem",
-      "emblemTalentIds": [
-        "concussive-blast"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "flicker",
       "itemIds": [
         "rapid-boots",
@@ -34093,9 +34174,13 @@
         "athenas-shield",
         "guardian-helmet"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d4f789b3-cfb6-516a-8fc1-5cd886e37089",
@@ -34127,9 +34212,13 @@
         "blade-armor",
         "chastise-pauldron"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "8c691bec-6400-5daa-ac2b-3619abe3e648",
@@ -34144,9 +34233,7 @@
       },
       "lane": "gold",
       "emblemId": "fighter-emblem",
-      "emblemTalentIds": [
-        "quantum-charge"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "purify",
       "itemIds": [
         "warrior-boots",
@@ -34160,9 +34247,13 @@
         "windtalker",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "415f5c1f-9d47-51c5-ab00-c0cab31ddbde",
@@ -34178,8 +34269,7 @@
       "lane": "gold",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "impure-rage"
+        "rupture"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -34194,9 +34284,13 @@
         "wind-of-nature",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "0aebfb99-5fb7-571c-9953-379c47c9d55b",
@@ -34228,9 +34322,13 @@
         "antique-cuirass",
         "dominance-ice"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4f8fb09c-4aab-5bce-bc1f-4eddee50464b",
@@ -34262,9 +34360,13 @@
         "tough-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "86d4fcb1-7dd7-59b9-b5f3-5f21a5a4b069",
@@ -34279,10 +34381,7 @@
       },
       "lane": "exp",
       "emblemId": "tank-emblem",
-      "emblemTalentIds": [
-        "festival-of-blood",
-        "killing-spree"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "inspire",
       "itemIds": [
         "tough-boots",
@@ -34296,9 +34395,13 @@
         "antique-cuirass",
         "divine-glaive"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "7076b615-4cbc-5428-b97f-437442e7aa52",
@@ -34313,10 +34416,7 @@
       },
       "lane": "exp",
       "emblemId": "support-emblem",
-      "emblemTalentIds": [
-        "festival-of-blood",
-        "impure-rage"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "flicker",
       "itemIds": [
         "rapid-boots",
@@ -34330,9 +34430,13 @@
         "tough-boots",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3eff6b7d-1588-5e46-bd7b-efeebef9b88e",
@@ -34349,7 +34453,6 @@
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
         "rupture",
-        "festival-of-blood",
         "lethal-ignition"
       ],
       "battleSpellId": "retribution",
@@ -34365,9 +34468,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4edfd809-82bc-5678-ae48-383f84c8bdc7",
@@ -34383,7 +34490,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "purify",
@@ -34399,9 +34505,13 @@
         "wishing-lantern",
         "genius-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "74647b98-a06f-5d33-b985-3344d9881f68",
@@ -34433,9 +34543,13 @@
         "winter-crown",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d97adbc4-be51-540d-9900-e336f9132336",
@@ -34450,11 +34564,7 @@
       },
       "lane": "jungle",
       "emblemId": "support-emblem",
-      "emblemTalentIds": [
-        "vitality",
-        "seasoned-hunter",
-        "impure-rage"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "tough-boots",
@@ -34468,9 +34578,13 @@
         "radiant-armor",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "83682d0d-b3c3-5cdd-b849-a2183e17f404",
@@ -34501,9 +34615,13 @@
         "immortality",
         "malefic-roar"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "031e3fc8-f105-5b6e-aa6c-b33a80ecce90",
@@ -34536,9 +34654,13 @@
         "athenas-shield",
         "blade-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fa1754de-7871-55cf-8a03-8acdbf4063c4",
@@ -34567,9 +34689,13 @@
         "tough-boots",
         "warrior-boots"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "9290df42-926f-587e-aada-5eedc38fdc00",
@@ -34600,9 +34726,13 @@
         "winter-crown",
         "lightning-truncheon"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "cc3a6415-43ea-526c-84ed-86419f281ca8",
@@ -34618,7 +34748,6 @@
       "lane": "roam",
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
-        "agility",
         "concussive-blast"
       ],
       "battleSpellId": "flicker",
@@ -34634,9 +34763,13 @@
         "tough-boots",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "f5377f35-0cc2-56f5-977c-9ae72f18f232",
@@ -34667,9 +34800,13 @@
         "radiant-armor",
         "blade-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "57316544-fd42-5da2-927a-fff43b5c7269",
@@ -34686,8 +34823,7 @@
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
         "rupture",
-        "seasoned-hunter",
-        "impure-rage"
+        "seasoned-hunter"
       ],
       "battleSpellId": "retribution",
       "itemIds": [
@@ -34702,9 +34838,13 @@
         "tough-boots",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "a8f3b4b8-5ecd-5acf-b37b-8c579034f869",
@@ -34719,9 +34859,7 @@
       },
       "lane": "gold",
       "emblemId": "fighter-emblem",
-      "emblemTalentIds": [
-        "weakness-finder"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "aegis",
       "itemIds": [
         "swift-boots",
@@ -34735,9 +34873,13 @@
         "sea-halberd",
         "wind-of-nature"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "858661ce-903d-5924-a311-7bcd4f7df726",
@@ -34752,9 +34894,7 @@
       },
       "lane": "jungle",
       "emblemId": "support-emblem",
-      "emblemTalentIds": [
-        "quantum-charge"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "rapid-boots",
@@ -34768,9 +34908,13 @@
         "tough-boots",
         "wind-of-nature"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4bd22118-95d3-5097-bc7d-8535f967f712",
@@ -34801,9 +34945,13 @@
         "concentrated-energy",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "593ad0c0-b164-5c8d-894b-8f1e58913901",
@@ -34819,8 +34967,6 @@
       "lane": "jungle",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "seasoned-hunter",
         "impure-rage"
       ],
       "battleSpellId": "retribution",
@@ -34836,9 +34982,13 @@
         "tough-boots",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "735ef89b-5004-5528-9a88-3cfdd3ea5f5c",
@@ -34871,9 +35021,13 @@
         "tough-boots",
         "blade-of-despair"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fb33b7f8-9b0d-50eb-b3e4-aee504e692b7",
@@ -34904,9 +35058,13 @@
         "immortality",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "f01e543e-504c-5c85-bcb9-49249feaa999",
@@ -34938,9 +35096,13 @@
         "antique-cuirass",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "860a91a2-470b-5147-9d92-ab6600b6c5e4",
@@ -34955,9 +35117,7 @@
       },
       "lane": "gold",
       "emblemId": "assassin-emblem",
-      "emblemTalentIds": [
-        "quantum-charge"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "sprint",
       "itemIds": [
         "warrior-boots",
@@ -34971,9 +35131,13 @@
         "wind-of-nature",
         "rose-gold-meteor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "53c616e2-1b7e-52a5-9d73-fd1cea6e5650",
@@ -35002,9 +35166,13 @@
         "rose-gold-meteor",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4ed6fa6d-95d1-5691-88ea-377c42ff24c8",
@@ -35020,8 +35188,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "agility",
-        "concussive-blast"
+        "agility"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -35036,9 +35203,13 @@
         "tough-boots",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "5512cc42-16a7-5011-9b5f-9875f8efb526",
@@ -35054,7 +35225,6 @@
       "lane": "roam",
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
-        "pull-yourself-together",
         "concussive-blast"
       ],
       "battleSpellId": "petrify",
@@ -35070,9 +35240,13 @@
         "tough-boots",
         "conceal"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "ef50d9b7-2737-5065-a6ee-f228b85738ef",
@@ -35087,9 +35261,7 @@
       },
       "lane": "jungle",
       "emblemId": "mage-emblem",
-      "emblemTalentIds": [
-        "seasoned-hunter"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "arcane-boots",
@@ -35103,9 +35275,13 @@
         "tough-boots",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "8c274243-4520-5a77-95ea-27c39188b382",
@@ -35121,7 +35297,6 @@
       "lane": "jungle",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "seasoned-hunter",
         "lethal-ignition"
       ],
       "battleSpellId": "retribution",
@@ -35137,9 +35312,13 @@
         "winter-crown",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "29358611-5d1e-5d4f-9e17-85dff818c824",
@@ -35155,8 +35334,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "pull-yourself-together",
         "lethal-ignition"
       ],
       "battleSpellId": "petrify",
@@ -35172,9 +35349,13 @@
         "winter-crown",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "bb5af9c3-07d8-578e-bbbf-b496fd37eec0",
@@ -35190,8 +35371,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "agility",
-        "quantum-charge"
+        "agility"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -35206,9 +35386,13 @@
         "radiant-armor",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "308d9743-24e0-5d48-b9f6-be75c0d827c5",
@@ -35225,7 +35409,6 @@
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
         "vitality",
-        "pull-yourself-together",
         "concussive-blast"
       ],
       "battleSpellId": "flicker",
@@ -35241,9 +35424,13 @@
         "athenas-shield",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "a900420d-2f6b-51f7-9a90-067976b9c30c",
@@ -35258,10 +35445,7 @@
       },
       "lane": "jungle",
       "emblemId": "mage-emblem",
-      "emblemTalentIds": [
-        "seasoned-hunter",
-        "killing-spree"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "arcane-boots",
@@ -35275,9 +35459,13 @@
         "winter-crown",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "2becc0a1-1b91-5bb2-b7a6-f0833c09568c",
@@ -35293,8 +35481,7 @@
       "lane": "gold",
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
-        "festival-of-blood",
-        "quantum-charge"
+        "festival-of-blood"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -35309,9 +35496,13 @@
         "malefic-roar",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "e5259640-1ac3-5de0-a635-6997cdb695fb",
@@ -35342,9 +35533,13 @@
         "athenas-shield",
         "chastise-pauldron"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "28b2469f-0fe0-51ce-ab95-188f857172d4",
@@ -35360,7 +35555,6 @@
       "lane": "roam",
       "emblemId": "tank-emblem",
       "emblemTalentIds": [
-        "agility",
         "concussive-blast"
       ],
       "battleSpellId": "flicker",
@@ -35376,9 +35570,13 @@
         "rapid-boots",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "311b5832-7684-54b2-af3d-8933bfd73e66",
@@ -35393,9 +35591,7 @@
       },
       "lane": "gold",
       "emblemId": "mage-emblem",
-      "emblemTalentIds": [
-        "weakness-finder"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "purify",
       "itemIds": [
         "rapid-boots",
@@ -35409,9 +35605,13 @@
         "holy-crystal",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "78c0f89c-bcf3-5776-9bde-80ea1ae726b4",
@@ -35443,9 +35643,13 @@
         "malefic-roar",
         "rose-gold-meteor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "8cefc57b-8b09-51c4-9bbb-cbf30dc0f41b",
@@ -35477,9 +35681,13 @@
         "warrior-boots",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "27903be1-b109-5dae-9337-3c5c01a92996",
@@ -35511,9 +35719,13 @@
         "warrior-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d33500a4-123e-594b-b533-c3c7140c8bc6",
@@ -35544,9 +35756,13 @@
         "tough-boots",
         "rose-gold-meteor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3936b95c-01f9-5db3-9d1b-e396d94ad610",
@@ -35562,8 +35778,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "pull-yourself-together",
-        "concussive-blast"
+        "pull-yourself-together"
       ],
       "battleSpellId": "revitalize",
       "itemIds": [
@@ -35578,9 +35793,13 @@
         "athenas-shield",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "99cc99cd-744a-5819-a24a-42657cc745af",
@@ -35612,9 +35831,13 @@
         "warrior-boots",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3e84986e-6630-571b-a5f9-7489b0ba60ae",
@@ -35630,8 +35853,7 @@
       "lane": "mid",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "impure-rage"
+        "rupture"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -35646,9 +35868,13 @@
         "winter-crown",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3ee4ec32-da64-5d6c-acbc-95b0955155b5",
@@ -35664,7 +35890,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "flameshot",
@@ -35680,9 +35905,13 @@
         "glowing-wand",
         "wishing-lantern"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "2c5a69e0-0234-5413-9ad8-93664c262534",
@@ -35698,7 +35927,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "pull-yourself-together",
         "impure-rage"
       ],
       "battleSpellId": "purify",
@@ -35714,9 +35942,13 @@
         "ice-queen-wand",
         "holy-crystal"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "dd47499c-e48e-532f-b8e3-2dd0b0e98116",
@@ -35732,8 +35964,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "agility",
-        "concussive-blast"
+        "agility"
       ],
       "battleSpellId": "revitalize",
       "itemIds": [
@@ -35748,9 +35979,13 @@
         "tough-boots",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3158df87-f335-58ae-87b0-dbe2a76af7c6",
@@ -35782,9 +36017,13 @@
         "tough-boots",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fd590a30-f239-5b36-b430-5e55af10c69f",
@@ -35813,9 +36052,13 @@
         "immortality",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "87b690bc-3954-5cb2-a0fa-6b29b7c725f5",
@@ -35831,8 +36074,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "agility",
-        "quantum-charge"
+        "agility"
       ],
       "battleSpellId": "revitalize",
       "itemIds": [
@@ -35847,9 +36089,13 @@
         "warrior-boots",
         "dominance-ice"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "1cdfab99-ed49-59ef-a1a3-77d5e495d703",
@@ -35880,9 +36126,13 @@
         "wind-of-nature",
         "rose-gold-meteor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "bf442881-5776-56f8-a941-5d9a0f41ba47",
@@ -35898,8 +36148,7 @@
       "lane": "roam",
       "emblemId": "support-emblem",
       "emblemTalentIds": [
-        "pull-yourself-together",
-        "concussive-blast"
+        "pull-yourself-together"
       ],
       "battleSpellId": "revitalize",
       "itemIds": [
@@ -35914,9 +36163,13 @@
         "athenas-shield",
         "radiant-armor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "7437a12a-0e20-54de-8260-75873e2da28b",
@@ -35947,9 +36200,13 @@
         "rose-gold-meteor",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "1dbf6432-416d-5254-88aa-8521b9d27aeb",
@@ -35980,9 +36237,13 @@
         "wind-of-nature",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "a396a3b5-ab6b-5a03-8a5f-dcd77553b1e9",
@@ -35998,7 +36259,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "flameshot",
@@ -36014,9 +36274,13 @@
         "winter-crown",
         "wishing-lantern"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "d0645793-e922-5ff4-ac25-f708d3ab61db",
@@ -36047,9 +36311,13 @@
         "immortality",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "8799a3bc-f798-58e3-b1b4-4e541585ce7c",
@@ -36064,9 +36332,7 @@
       },
       "lane": "gold",
       "emblemId": "fighter-emblem",
-      "emblemTalentIds": [
-        "weakness-finder"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "aegis",
       "itemIds": [
         "arcane-boots",
@@ -36080,9 +36346,13 @@
         "wishing-lantern",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "81d9dc47-c7b4-558d-b9db-2111fb4fc812",
@@ -36098,8 +36368,7 @@
       "lane": "jungle",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "seasoned-hunter",
-        "impure-rage"
+        "seasoned-hunter"
       ],
       "battleSpellId": "retribution",
       "itemIds": [
@@ -36114,9 +36383,13 @@
         "blade-of-despair",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "34b1d301-68eb-5553-8806-c2f2ceb6394f",
@@ -36132,7 +36405,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -36148,9 +36420,13 @@
         "genius-wand",
         "sky-piercer"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "dbaffb7c-b2d7-589c-85f0-3f2d99e7e549",
@@ -36165,9 +36441,7 @@
       },
       "lane": "gold",
       "emblemId": "fighter-emblem",
-      "emblemTalentIds": [
-        "weakness-finder"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "flicker",
       "itemIds": [
         "warrior-boots",
@@ -36181,9 +36455,13 @@
         "rose-gold-meteor",
         "wind-of-nature"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "458910f9-553c-5541-b7c3-00e8d8e01aef",
@@ -36215,9 +36493,13 @@
         "sky-piercer",
         "glowing-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "2e06467e-d461-5dde-bc8d-4db58e771f03",
@@ -36234,8 +36516,7 @@
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
         "rupture",
-        "festival-of-blood",
-        "lethal-ignition"
+        "festival-of-blood"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -36250,9 +36531,13 @@
         "warrior-boots",
         "brute-force-breastplate"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "192ca5b0-b6de-5a51-97bb-66422cbb2615",
@@ -36268,7 +36553,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "flicker",
@@ -36284,9 +36568,13 @@
         "genius-wand",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "25737cfe-e43e-57ed-bfee-4c8b82e75104",
@@ -36318,9 +36606,13 @@
         "dominance-ice",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "f6b90af5-f72e-58a5-9c57-8c2d9b8af860",
@@ -36351,9 +36643,13 @@
         "rose-gold-meteor",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "56d2e8bf-25b5-50e1-81e6-4e01b833ef34",
@@ -36385,9 +36681,13 @@
         "swift-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "de354c73-9c14-5a70-9855-422f6317e81b",
@@ -36419,9 +36719,13 @@
         "warrior-boots",
         "athenas-shield"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "402c63f7-74de-585c-9fc7-07b2792f0b21",
@@ -36437,7 +36741,6 @@
       "lane": "exp",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "petrify",
@@ -36453,9 +36756,13 @@
         "tough-boots",
         "divine-glaive"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "781b0356-02ce-5d7f-8c68-379708f6411e",
@@ -36471,9 +36778,7 @@
       "lane": "exp",
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
-        "vitality",
-        "festival-of-blood",
-        "concussive-blast"
+        "festival-of-blood"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -36488,9 +36793,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "2ec519c0-4f40-5c2b-b2e2-541a26ff3d5b",
@@ -36522,9 +36831,13 @@
         "rose-gold-meteor",
         "thunder-belt"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "2c19e53d-0d5b-5107-893c-c0969a2e201d",
@@ -36556,9 +36869,13 @@
         "warrior-boots",
         "oracle"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "3a4e065e-73ba-5573-943e-990e3a4bddc3",
@@ -36590,9 +36907,13 @@
         "warrior-boots",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "c61550ad-31c3-5fe6-b608-80a427862842",
@@ -36623,9 +36944,13 @@
         "warrior-boots",
         "dominance-ice"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4d3029cb-ef18-50b7-96dd-b927515c79fc",
@@ -36654,9 +36979,13 @@
         "warrior-boots",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "65441023-5279-5cf7-8303-0b486e4a5b03",
@@ -36672,7 +37001,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "lethal-ignition"
       ],
       "battleSpellId": "flicker",
@@ -36688,9 +37016,13 @@
         "blood-wings",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fd0e82fe-6ad8-5aaf-8efb-e29b35a9c60c",
@@ -36721,9 +37053,13 @@
         "divine-glaive",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "116d2255-e592-5612-a76b-8f913561f074",
@@ -36739,7 +37075,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -36755,9 +37090,13 @@
         "winter-crown",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "6a41b794-927b-50ba-a9e7-267d7f08537d",
@@ -36788,9 +37127,13 @@
         "berserkers-fury",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "fbb4d00d-88d9-58e0-96a3-633745d96cca",
@@ -36806,8 +37149,7 @@
       "lane": "exp",
       "emblemId": "fighter-emblem",
       "emblemTalentIds": [
-        "festival-of-blood",
-        "impure-rage"
+        "festival-of-blood"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -36822,9 +37164,13 @@
         "warrior-boots",
         "antique-cuirass"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "7e888a48-b971-5392-94c9-7e2a47b6c7e3",
@@ -36840,7 +37186,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -36856,9 +37201,13 @@
         "wishing-lantern",
         "blood-wings"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "49d884f8-e2e1-5e68-ab04-85cfc1bcf490",
@@ -36889,9 +37238,13 @@
         "immortality",
         "rose-gold-meteor"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "c166e906-4bf1-5991-999c-c60f651424a4",
@@ -36906,9 +37259,7 @@
       },
       "lane": "jungle",
       "emblemId": "assassin-emblem",
-      "emblemTalentIds": [
-        "impure-rage"
-      ],
+      "emblemTalentIds": [],
       "battleSpellId": "retribution",
       "itemIds": [
         "rapid-boots",
@@ -36922,9 +37273,13 @@
         "warrior-boots",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "1fd68f9e-0884-5ad7-a5c5-11be5dfb6c9a",
@@ -36955,9 +37310,13 @@
         "warrior-boots",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "5b8a8fc0-66bf-5808-bdd8-34f8ea87f47e",
@@ -36988,9 +37347,13 @@
         "winter-crown",
         "lightning-truncheon"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "4dd94134-a8be-534b-8505-c248ca93a95f",
@@ -37021,9 +37384,13 @@
         "blood-wings",
         "fleeting-time"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "66cfe4e7-78e6-56fd-8c91-9dcb39148ed0",
@@ -37039,7 +37406,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "rupture",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -37055,9 +37421,13 @@
         "blood-wings",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "bea9411c-4590-5294-9fb5-da76bf51c0e6",
@@ -37086,9 +37456,13 @@
         "genius-wand",
         "divine-glaive"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "87a6c42b-bd28-576e-a2bb-a71920104640",
@@ -37119,9 +37493,13 @@
         "tough-boots",
         "sea-halberd"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "af0624e3-6adb-5ea7-9037-ec4a2634e3c9",
@@ -37137,7 +37515,6 @@
       "lane": "mid",
       "emblemId": "mage-emblem",
       "emblemTalentIds": [
-        "seasoned-hunter",
         "impure-rage"
       ],
       "battleSpellId": "flicker",
@@ -37153,9 +37530,13 @@
         "holy-crystal",
         "genius-wand"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "dcfcd842-1481-5f66-ad72-45e75f7017dd",
@@ -37171,9 +37552,7 @@
       "lane": "gold",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "rupture",
-        "festival-of-blood",
-        "impure-rage"
+        "rupture"
       ],
       "battleSpellId": "flicker",
       "itemIds": [
@@ -37188,9 +37567,13 @@
         "endless-battle",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "0eb91884-23f8-5378-9b00-321908addad1",
@@ -37221,9 +37604,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "20db3187-f39e-5a9f-b7c4-8d4003061070",
@@ -37239,8 +37626,7 @@
       "lane": "jungle",
       "emblemId": "assassin-emblem",
       "emblemTalentIds": [
-        "seasoned-hunter",
-        "impure-rage"
+        "seasoned-hunter"
       ],
       "battleSpellId": "retribution",
       "itemIds": [
@@ -37255,9 +37641,13 @@
         "tough-boots",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "003d2a43-221f-5852-962d-65adeb8e7f4c",
@@ -37288,9 +37678,13 @@
         "winter-crown",
         "immortality"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     },
     {
       "id": "6d5e6b7c-8ed0-5515-9c99-63fac5013e88",
@@ -37319,9 +37713,13 @@
         "immortality",
         "winter-crown"
       ],
-      "skillPriority": [],
+      "skillPriority": [
+        "ultimate",
+        "s1",
+        "s2"
+      ],
       "dataSource": "reference",
-      "gameVersionId": "1.9.62"
+      "gameVersionId": "2.2.23"
     }
   ],
   "laneGuides": [

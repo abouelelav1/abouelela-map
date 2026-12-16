@@ -234,7 +234,7 @@ describe('sync', () => {
 
   it('refuses dataset schemas newer than the app supports', async () => {
     const db = await seededDb();
-    const { source } = fakeSource(loadSeed(), { version: 5, schemaVersion: 9 });
+    const { source } = fakeSource(loadSeed(), { version: SEED_VERSION + 1, schemaVersion: 9 });
     assert.deepEqual(await syncGameData(db, source), { status: 'unsupported', remoteSchemaVersion: 9 });
   });
 

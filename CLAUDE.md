@@ -1,7 +1,8 @@
-﻿# ABOUELELA MAP — Project Rules & Architecture
+# MOBA PRO (formerly ABOUELELA MAP) — Project Rules & Architecture
 
 ## Identity & Scope
 - Independent companion platform for Mobile Legends: Bang Bang (MLBB), NOT affiliated with Moonton.
+- Official brand: **MOBA PRO** (`com.mobapro.app`, `mobapro://`).
 - v1.0 Goal: Production-ready Android mobile app (React Native + Expo + TypeScript + Expo Router) + independent Next.js Admin Dashboard + Supabase PostgreSQL backend.
 - Target market: Egypt first (Arabic RTL + English LTR). Guest browsing for Game Intelligence must work without login.
 
@@ -26,7 +27,7 @@
 - NEVER expose `SUPABASE_SERVICE_ROLE_KEY` in mobile or client code.
 - Enable RLS on every table.
 - Offline Game Knowledge uses read-only versioned local SQLite synced from JSON/Supabase `data_versions`.
-- Never fabricate live official MLBB player stats; always label data source (`editorial` vs `community`) and `game_version`.
+- Never fabricate live official MLBB player stats; always label data source (`editorial` vs `reference` vs `community`) and `game_version`.
 
 ## Team Operating Model (8 roles — every phase passes all 8 gates)
 We work as a full product team building a flagship commercial product: Egypt first, then the Arab world, then global, and fit to demo to partner stores, sponsors and large companies.
@@ -50,17 +51,21 @@ We work as a full product team building a flagship commercial product: Egypt fir
 - Visual tone: luxurious obsidian dark. Cards `#12101E → #09090F` with a thin `1px rgba(124,58,237,0.45)` glow border. Purple `#7C3AED` and gold `#F59E0B` are for buttons, badges and glows only — never large flat purple backgrounds.
 
 ## Game Data Policy
-- Game data is written in-house as `editorial`: Egyptian colloquial Arabic plus English, tagged with the patch.
-- Never copy third-party prose (tips, explanations, lore, matchup reasons) from guides or databases (e.g. mlbbhub.com, mlbb.io). Our texts stay our own.
-- **Owner decision (2026-12-15) — game asset pack:** the owner keeps a scraped pack (`raw-mlbb-assets/`, from mlbbhub.com; git-ignored, never committed) and chose to use it despite the rights risk (Google Play IP policy, Moonton takedown):
+- In-house guides are written as `editorial`: Egyptian colloquial Arabic plus English, tagged with the editorial baseline patch (`1.9.62`).
+- **Owner decision (2026-12-15) — game asset pack:** the owner keeps a scraped pack (`raw-mlbb-assets/`, from `mlbbhub.com`; git-ignored, never committed) and chose to use it despite the rights risk (Google Play IP policy, Moonton takedown):
   - Game **icons** (hero portraits, items, emblems, talents, battle spells, skills) are bundled as compressed WebP in `apps/mobile/assets/game/` via `npx tsx scripts/process-game-assets.ts` (also writes `apps/mobile/src/assets/assetRegistry.ts`). Owner drop-ins in `assets/images/` override them.
   - Hero **splash art and skins are never bundled** in the APK (size).
-  - Game **facts** (roles, lanes, skills, numbers, item/emblem stats, hero relations) may be imported from the pack; our AR/EN editorial texts are never overwritten.
   - The in-app disclaimer must say the app is independent and unofficial and that the artwork belongs to Moonton.
+- **Owner decision (2026-12-16) — `mlbbhub.com` game data, patch unification & self-hosted banners:**
+  - The owner explicitly approved importing hero **tiers / Meta flags**, **recommended builds**, and **counter matchups (including win-rate delta explanations)** from `mlbbhub.com` into `packages/shared/seed/mlbb-seed.json`.
+  - Every `mlbbhub.com` record MUST be tagged `dataSource: 'reference'` and unified under `REFERENCE_PATCH = '2.2.23'` (heroes, items, battle spells, counters, and builds). Our in-house AR/EN `editorial` guides (12 core heroes, 33 editorial counters, 12 editorial builds) are never overwritten by reference imports.
+  - Every build's `emblemTalentIds` MUST strictly belong to its declared `emblemId` (enforced by `scripts/validate-seed.ts` and the mobile SQLite importer).
+  - Hero HD splash banners (133 heroes) MUST be **self-hosted in our Supabase Storage `public-banners` bucket** (`storage://public-banners/heroes/<slug>.jpg` in `public.remote_media_assets`, uploaded via `node scripts/upload-hero-banners.mjs`), never hotlinked directly from `akmweb.youngjoygame.com`.
 
 ## Monetization & Cosmetics Rules
+- Zero virtual Coins: real-money purchases only (Google Play Billing in Play Store builds with `EXPO_PUBLIC_ALLOW_WEB_CHECKOUT=false` by default; standalone Web Checkout for InstaPay / Vodafone Cash / Fawry).
 - Partner offers, sponsored placements and click tracking live in Supabase with RLS. Clicks are recorded by an insert-only path.
-- Cosmetics, wallets and transactions are granted **only** by server-side (service role / security definer) functions. The client can only read its own rows and equip items it owns.
+- Cosmetics and payment orders are granted **only** by server-side (service role / security definer) functions after verified payment confirmation and server-side catalog price checks. The client can only read its own rows and equip items it owns.
 - Payments go through the `BillingService` interface (RevenueCat / Google Play Billing adapters at launch). No real payment code ships before then.
 
 ## Autonomous Execution Rules

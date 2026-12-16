@@ -1,0 +1,800 @@
+[
+  {
+    "slug": "tigreal",
+    "assetKey": "hero_banner:tigreal",
+    "storagePath": "heroes/tigreal.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ec2ad5967a2d8a0ac5e2cef2a1e24411.jpg"
+  },
+  {
+    "slug": "franco",
+    "assetKey": "hero_banner:franco",
+    "storagePath": "heroes/franco.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ad018d324520174ab87b3a1098507fb6.jpg"
+  },
+  {
+    "slug": "chou",
+    "assetKey": "hero_banner:chou",
+    "storagePath": "heroes/chou.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_011409dfe1a2cf4cf5f879ea07fb3a8e.jpg"
+  },
+  {
+    "slug": "balmond",
+    "assetKey": "hero_banner:balmond",
+    "storagePath": "heroes/balmond.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8f49801963afcd9b7c6fe6f59153ccc0.jpg"
+  },
+  {
+    "slug": "saber",
+    "assetKey": "hero_banner:saber",
+    "storagePath": "heroes/saber.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_15e49c7cc5398ca2d903a485145c0702.jpg"
+  },
+  {
+    "slug": "ling",
+    "assetKey": "hero_banner:ling",
+    "storagePath": "heroes/ling.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f76a7dfe805afa316e5ec44295b75772.jpg"
+  },
+  {
+    "slug": "eudora",
+    "assetKey": "hero_banner:eudora",
+    "storagePath": "heroes/eudora.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/8db55c33fd2a5c84822a2a6c51e1fb18.jpg"
+  },
+  {
+    "slug": "kagura",
+    "assetKey": "hero_banner:kagura",
+    "storagePath": "heroes/kagura.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64bda78279297278301e236555a15404.jpg"
+  },
+  {
+    "slug": "layla",
+    "assetKey": "hero_banner:layla",
+    "storagePath": "heroes/layla.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0db5131842bec1fdbdf5f8533ebada2c.jpg"
+  },
+  {
+    "slug": "miya",
+    "assetKey": "hero_banner:miya",
+    "storagePath": "heroes/miya.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/6667b3e9109ca180e63c524471f29278.jpg"
+  },
+  {
+    "slug": "rafaela",
+    "assetKey": "hero_banner:rafaela",
+    "storagePath": "heroes/rafaela.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_491618ae5cb3d561f5f02fbb3d82a83d.jpg"
+  },
+  {
+    "slug": "estes",
+    "assetKey": "hero_banner:estes",
+    "storagePath": "heroes/estes.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_137acad8cd747ef9d0dec755158aff18.jpg"
+  },
+  {
+    "slug": "aamon",
+    "assetKey": "hero_banner:aamon",
+    "storagePath": "heroes/aamon.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_26b1c0ec95ad9e98f81b07d6838a8652.jpg"
+  },
+  {
+    "slug": "akai",
+    "assetKey": "hero_banner:akai",
+    "storagePath": "heroes/akai.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2fab842e4c04d903b1b46c3c4a1d02ad.jpg"
+  },
+  {
+    "slug": "aldous",
+    "assetKey": "hero_banner:aldous",
+    "storagePath": "heroes/aldous.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_e4f7847a1b687a2e4f414e531cd66b1b.jpg"
+  },
+  {
+    "slug": "alice",
+    "assetKey": "hero_banner:alice",
+    "storagePath": "heroes/alice.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/66c9a33b830173a5fd93d9940429b491.jpg"
+  },
+  {
+    "slug": "alpha",
+    "assetKey": "hero_banner:alpha",
+    "storagePath": "heroes/alpha.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0fd2c33fbf0235703b1c936059cf1b8e.jpg"
+  },
+  {
+    "slug": "alucard",
+    "assetKey": "hero_banner:alucard",
+    "storagePath": "heroes/alucard.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_c9a8a8b1bb1fed4190f3168d44810ce3.jpg"
+  },
+  {
+    "slug": "angela",
+    "assetKey": "hero_banner:angela",
+    "storagePath": "heroes/angela.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_187b8452435b469e8867e8fb2d387a5b.jpg"
+  },
+  {
+    "slug": "argus",
+    "assetKey": "hero_banner:argus",
+    "storagePath": "heroes/argus.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_802afa50ffd43d553c3b924d111249c1.jpg"
+  },
+  {
+    "slug": "arlott",
+    "assetKey": "hero_banner:arlott",
+    "storagePath": "heroes/arlott.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_d29e8f9f2d129f18a944da0a8e9044c2.jpg"
+  },
+  {
+    "slug": "atlas",
+    "assetKey": "hero_banner:atlas",
+    "storagePath": "heroes/atlas.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_9a217534db9b67c6db2c45d57a0d640c.jpg"
+  },
+  {
+    "slug": "aulus",
+    "assetKey": "hero_banner:aulus",
+    "storagePath": "heroes/aulus.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/df1df2053afbdda1167d647bbb8b3a81.jpg"
+  },
+  {
+    "slug": "aurora",
+    "assetKey": "hero_banner:aurora",
+    "storagePath": "heroes/aurora.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_58b97db6a5c286059057d42289612b16.jpg"
+  },
+  {
+    "slug": "badang",
+    "assetKey": "hero_banner:badang",
+    "storagePath": "heroes/badang.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/9bac942507ad05f1437b825a9932ef9c.jpg"
+  },
+  {
+    "slug": "bane",
+    "assetKey": "hero_banner:bane",
+    "storagePath": "heroes/bane.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7060e1c063474bb8ff9472d61f7ce4c3.jpg"
+  },
+  {
+    "slug": "barats",
+    "assetKey": "hero_banner:barats",
+    "storagePath": "heroes/barats.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1b9fec44c21db9ecba0229ac227c7d51.jpg"
+  },
+  {
+    "slug": "baxia",
+    "assetKey": "hero_banner:baxia",
+    "storagePath": "heroes/baxia.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_478a4875002331e56e73835a2697ad5d.jpg"
+  },
+  {
+    "slug": "beatrix",
+    "assetKey": "hero_banner:beatrix",
+    "storagePath": "heroes/beatrix.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2f25a8ef9bbb2d52eaaea8d6eee85d22.jpg"
+  },
+  {
+    "slug": "belerick",
+    "assetKey": "hero_banner:belerick",
+    "storagePath": "heroes/belerick.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64900b3344e166f05645ac5759207897.jpg"
+  },
+  {
+    "slug": "benedetta",
+    "assetKey": "hero_banner:benedetta",
+    "storagePath": "heroes/benedetta.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2153076135c5ea537f796c4352dd9800.jpg"
+  },
+  {
+    "slug": "brody",
+    "assetKey": "hero_banner:brody",
+    "storagePath": "heroes/brody.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/2540bf91969577e919995bb30e9e255c.jpg"
+  },
+  {
+    "slug": "bruno",
+    "assetKey": "hero_banner:bruno",
+    "storagePath": "heroes/bruno.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/79a7f9ab5cb76f4ff5b3cc453de3624f.jpg"
+  },
+  {
+    "slug": "carmilla",
+    "assetKey": "hero_banner:carmilla",
+    "storagePath": "heroes/carmilla.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_08d58580aaeaab354c2d267d8746c42d.jpg"
+  },
+  {
+    "slug": "cecilion",
+    "assetKey": "hero_banner:cecilion",
+    "storagePath": "heroes/cecilion.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_71d6b7fc8cfe8fd9b0c20ad3be1af4e8.jpg"
+  },
+  {
+    "slug": "change",
+    "assetKey": "hero_banner:change",
+    "storagePath": "heroes/change.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bf3d5cdc1c0e33f5aab7732e153c7409.jpg"
+  },
+  {
+    "slug": "chip",
+    "assetKey": "hero_banner:chip",
+    "storagePath": "heroes/chip.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_fb8b4e345db174545e967b7bcbd219f4.jpg"
+  },
+  {
+    "slug": "cici",
+    "assetKey": "hero_banner:cici",
+    "storagePath": "heroes/cici.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_eb1705dc650b3980d57c638d02bfb470.jpg"
+  },
+  {
+    "slug": "claude",
+    "assetKey": "hero_banner:claude",
+    "storagePath": "heroes/claude.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1edf19b0839ffd2bffb60b4ee4953239.jpg"
+  },
+  {
+    "slug": "clint",
+    "assetKey": "hero_banner:clint",
+    "storagePath": "heroes/clint.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/8d51bcb3c21b3c35a68629d66aa94f47.jpg"
+  },
+  {
+    "slug": "cyclops",
+    "assetKey": "hero_banner:cyclops",
+    "storagePath": "heroes/cyclops.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b506976dcb608de1f369ab8f6b3cb055.jpg"
+  },
+  {
+    "slug": "diggie",
+    "assetKey": "hero_banner:diggie",
+    "storagePath": "heroes/diggie.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_91b0167c49a789de46de29c3714da515.jpg"
+  },
+  {
+    "slug": "dyrroth",
+    "assetKey": "hero_banner:dyrroth",
+    "storagePath": "heroes/dyrroth.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/636054ad39847fcc242d0b03feadffac.jpg"
+  },
+  {
+    "slug": "edith",
+    "assetKey": "hero_banner:edith",
+    "storagePath": "heroes/edith.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0598a42d46dd271410f403b57eb02e2a.jpg"
+  },
+  {
+    "slug": "esmeralda",
+    "assetKey": "hero_banner:esmeralda",
+    "storagePath": "heroes/esmeralda.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_980e6419f7763a9dd26818312d73cc6d.jpg"
+  },
+  {
+    "slug": "fanny",
+    "assetKey": "hero_banner:fanny",
+    "storagePath": "heroes/fanny.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_74fabc6c0d5db065fbb836b6879f36ca.jpg"
+  },
+  {
+    "slug": "faramis",
+    "assetKey": "hero_banner:faramis",
+    "storagePath": "heroes/faramis.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a171d8e12dd5eda201750e794dd5e313.jpg"
+  },
+  {
+    "slug": "floryn",
+    "assetKey": "hero_banner:floryn",
+    "storagePath": "heroes/floryn.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_854338f3ad90cb9e14aec15c8b8a08c7.jpg"
+  },
+  {
+    "slug": "fredrinn",
+    "assetKey": "hero_banner:fredrinn",
+    "storagePath": "heroes/fredrinn.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bafe5308a1e6db91ba57e39c45874a92.jpg"
+  },
+  {
+    "slug": "freya",
+    "assetKey": "hero_banner:freya",
+    "storagePath": "heroes/freya.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/71d910744206adec64f7c5e97b0698c7.jpg"
+  },
+  {
+    "slug": "gatotkaca",
+    "assetKey": "hero_banner:gatotkaca",
+    "storagePath": "heroes/gatotkaca.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a9a9551515638bb9b6128eef1ee916bd.jpg"
+  },
+  {
+    "slug": "gloo",
+    "assetKey": "hero_banner:gloo",
+    "storagePath": "heroes/gloo.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/7257d4ee30eff4d5bc5726027eee5f96.jpg"
+  },
+  {
+    "slug": "gord",
+    "assetKey": "hero_banner:gord",
+    "storagePath": "heroes/gord.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/fe7d492d0a71f96da12ff710d41a76cb.jpg"
+  },
+  {
+    "slug": "granger",
+    "assetKey": "hero_banner:granger",
+    "storagePath": "heroes/granger.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/5d272478f2f89dcae9e6896cb19743ac.jpg"
+  },
+  {
+    "slug": "grock",
+    "assetKey": "hero_banner:grock",
+    "storagePath": "heroes/grock.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/c5df319054bcefec1d17c771b45b9e10.jpg"
+  },
+  {
+    "slug": "guinevere",
+    "assetKey": "hero_banner:guinevere",
+    "storagePath": "heroes/guinevere.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5acbfb73c47c25d4689f93c3c950fc8f.jpg"
+  },
+  {
+    "slug": "gusion",
+    "assetKey": "hero_banner:gusion",
+    "storagePath": "heroes/gusion.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/a888de3fe448be8f29b50a62d0193aaf.jpg"
+  },
+  {
+    "slug": "hanabi",
+    "assetKey": "hero_banner:hanabi",
+    "storagePath": "heroes/hanabi.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/0208ca2382d8cfdcd277ef5d532316f7.jpg"
+  },
+  {
+    "slug": "hanzo",
+    "assetKey": "hero_banner:hanzo",
+    "storagePath": "heroes/hanzo.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/4e77b4cc8c101bbd62f548ed10ea1ed4.jpg"
+  },
+  {
+    "slug": "harith",
+    "assetKey": "hero_banner:harith",
+    "storagePath": "heroes/harith.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_c1dcef05408b7c644298bab812517de3.jpg"
+  },
+  {
+    "slug": "harley",
+    "assetKey": "hero_banner:harley",
+    "storagePath": "heroes/harley.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7b867b2f05de71466a0e98ea6898eff2.jpg"
+  },
+  {
+    "slug": "hayabusa",
+    "assetKey": "hero_banner:hayabusa",
+    "storagePath": "heroes/hayabusa.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_82560b092a98bcb328def807a2a48cfe.jpg"
+  },
+  {
+    "slug": "helcurt",
+    "assetKey": "hero_banner:helcurt",
+    "storagePath": "heroes/helcurt.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7d54de9ffe40c05d51b4a27318ed5f6d.jpg"
+  },
+  {
+    "slug": "hilda",
+    "assetKey": "hero_banner:hilda",
+    "storagePath": "heroes/hilda.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_35f2e88037398136c01b314deb573eb0.jpg"
+  },
+  {
+    "slug": "hirara",
+    "assetKey": "hero_banner:hirara",
+    "storagePath": "heroes/hirara.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/f156378413102969d6682fe940755d70.jpg"
+  },
+  {
+    "slug": "hylos",
+    "assetKey": "hero_banner:hylos",
+    "storagePath": "heroes/hylos.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bcc177e4f62634fca493732e4058c626.jpg"
+  },
+  {
+    "slug": "irithel",
+    "assetKey": "hero_banner:irithel",
+    "storagePath": "heroes/irithel.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f999fb58616e2d87c29dcb92177990f5.jpg"
+  },
+  {
+    "slug": "ixia",
+    "assetKey": "hero_banner:ixia",
+    "storagePath": "heroes/ixia.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_48896a3cf0ee41c3d54c2b651ed926ea.jpg"
+  },
+  {
+    "slug": "jawhead",
+    "assetKey": "hero_banner:jawhead",
+    "storagePath": "heroes/jawhead.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a48e93159c30c31e05dcd6cf7f53c07c.jpg"
+  },
+  {
+    "slug": "johnson",
+    "assetKey": "hero_banner:johnson",
+    "storagePath": "heroes/johnson.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b40543fb2ad8f8ef198c66f0d9eadeef.jpg"
+  },
+  {
+    "slug": "joy",
+    "assetKey": "hero_banner:joy",
+    "storagePath": "heroes/joy.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f647bf6dbb80b4b2b2310ab5af88773d.jpg"
+  },
+  {
+    "slug": "julian",
+    "assetKey": "hero_banner:julian",
+    "storagePath": "heroes/julian.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5b493fa77cd6ea1a799577a69c86fbd2.jpg"
+  },
+  {
+    "slug": "kadita",
+    "assetKey": "hero_banner:kadita",
+    "storagePath": "heroes/kadita.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/cf5e45b10f70e4237c2513d1ae80988e.jpg"
+  },
+  {
+    "slug": "kaja",
+    "assetKey": "hero_banner:kaja",
+    "storagePath": "heroes/kaja.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/c45fd271b45fe26a7f2b34a9dfe77b29.jpg"
+  },
+  {
+    "slug": "kalea",
+    "assetKey": "hero_banner:kalea",
+    "storagePath": "heroes/kalea.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/6bde4242228d5ea98b700c9cfc1e837d.jpg"
+  },
+  {
+    "slug": "karina",
+    "assetKey": "hero_banner:karina",
+    "storagePath": "heroes/karina.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_37b5cfef887a7afc63dfaf7b6dfd65c4.jpg"
+  },
+  {
+    "slug": "karrie",
+    "assetKey": "hero_banner:karrie",
+    "storagePath": "heroes/karrie.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bd34b1ec70de7a32b724dd606cb56331.jpg"
+  },
+  {
+    "slug": "khaleed",
+    "assetKey": "hero_banner:khaleed",
+    "storagePath": "heroes/khaleed.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_155712d0d854711a12f2754865acc17b.jpg"
+  },
+  {
+    "slug": "khufra",
+    "assetKey": "hero_banner:khufra",
+    "storagePath": "heroes/khufra.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_3ffc413118c62fc17f599cb35172ba9c.jpg"
+  },
+  {
+    "slug": "kimmy",
+    "assetKey": "hero_banner:kimmy",
+    "storagePath": "heroes/kimmy.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/f2851daf34080fb5406f8d602b9fa489.jpg"
+  },
+  {
+    "slug": "lancelot",
+    "assetKey": "hero_banner:lancelot",
+    "storagePath": "heroes/lancelot.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_015bacc4e1111e5e2b4a33b5e58ff106.jpg"
+  },
+  {
+    "slug": "lapu-lapu",
+    "assetKey": "hero_banner:lapu-lapu",
+    "storagePath": "heroes/lapu-lapu.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_d407ccb622db392981d2fceff06d757c.jpg"
+  },
+  {
+    "slug": "leomord",
+    "assetKey": "hero_banner:leomord",
+    "storagePath": "heroes/leomord.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_77c6d6b5b84b658c8f25e6f371658cbd.jpg"
+  },
+  {
+    "slug": "lesley",
+    "assetKey": "hero_banner:lesley",
+    "storagePath": "heroes/lesley.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/1f0d645266d902f3f927ea7fc04c1bca.jpg"
+  },
+  {
+    "slug": "lolita",
+    "assetKey": "hero_banner:lolita",
+    "storagePath": "heroes/lolita.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1bc4973e512cf4958fe639e12391666e.jpg"
+  },
+  {
+    "slug": "lukas",
+    "assetKey": "hero_banner:lukas",
+    "storagePath": "heroes/lukas.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/95b6f94a0e37fd02e069223493540e75.jpg"
+  },
+  {
+    "slug": "lunox",
+    "assetKey": "hero_banner:lunox",
+    "storagePath": "heroes/lunox.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8cd47d47126be5496fecb45304368069.jpg"
+  },
+  {
+    "slug": "luo-yi",
+    "assetKey": "hero_banner:luo-yi",
+    "storagePath": "heroes/luo-yi.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/2317c1e430b6a2ff914b54f9f625bea7.jpg"
+  },
+  {
+    "slug": "lylia",
+    "assetKey": "hero_banner:lylia",
+    "storagePath": "heroes/lylia.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8d16667b16673a1919c513fa46bbf2d0.jpg"
+  },
+  {
+    "slug": "marcel",
+    "assetKey": "hero_banner:marcel",
+    "storagePath": "heroes/marcel.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/3542718f699058d42801d88ec9b8fb8b.jpg"
+  },
+  {
+    "slug": "martis",
+    "assetKey": "hero_banner:martis",
+    "storagePath": "heroes/martis.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_01b9995a75249c3155ca96e4713139a9.jpg"
+  },
+  {
+    "slug": "masha",
+    "assetKey": "hero_banner:masha",
+    "storagePath": "heroes/masha.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/c09dc406cf28410a2045eec82a60b617.jpg"
+  },
+  {
+    "slug": "mathilda",
+    "assetKey": "hero_banner:mathilda",
+    "storagePath": "heroes/mathilda.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5d6eb0491da5709648beca54f906c0a3.jpg"
+  },
+  {
+    "slug": "melissa",
+    "assetKey": "hero_banner:melissa",
+    "storagePath": "heroes/melissa.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5c2a434757066a779c8adec5af05a8d1.jpg"
+  },
+  {
+    "slug": "minotaur",
+    "assetKey": "hero_banner:minotaur",
+    "storagePath": "heroes/minotaur.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_db4fda77f902f3dde09d247498da23cc.jpg"
+  },
+  {
+    "slug": "minsitthar",
+    "assetKey": "hero_banner:minsitthar",
+    "storagePath": "heroes/minsitthar.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5a18fa300eb0de4324601c116eab655c.jpg"
+  },
+  {
+    "slug": "moskov",
+    "assetKey": "hero_banner:moskov",
+    "storagePath": "heroes/moskov.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_843f1c2c3a1b2d4da2fc2ec73cf47cfa.jpg"
+  },
+  {
+    "slug": "nana",
+    "assetKey": "hero_banner:nana",
+    "storagePath": "heroes/nana.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_4258783f9b44a4ad1c67c0b8781051fa.jpg"
+  },
+  {
+    "slug": "natalia",
+    "assetKey": "hero_banner:natalia",
+    "storagePath": "heroes/natalia.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_79e90c124d786bbfdae31f3a28827e7d.jpg"
+  },
+  {
+    "slug": "natan",
+    "assetKey": "hero_banner:natan",
+    "storagePath": "heroes/natan.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bc73ea56e3e05b4f9ed8046b959e1290.jpg"
+  },
+  {
+    "slug": "nolan",
+    "assetKey": "hero_banner:nolan",
+    "storagePath": "heroes/nolan.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_cae4b6dafe9d345f84eee1c983333c0c.jpg"
+  },
+  {
+    "slug": "novaria",
+    "assetKey": "hero_banner:novaria",
+    "storagePath": "heroes/novaria.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b2599c8a6c681afdee9a06a92190a58d.jpg"
+  },
+  {
+    "slug": "obsidia",
+    "assetKey": "hero_banner:obsidia",
+    "storagePath": "heroes/obsidia.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/1dca7f088da27d5a12faf83f7c1f8269.jpg"
+  },
+  {
+    "slug": "odette",
+    "assetKey": "hero_banner:odette",
+    "storagePath": "heroes/odette.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7448f16293a6be9311f82d581e78749a.jpg"
+  },
+  {
+    "slug": "paquito",
+    "assetKey": "hero_banner:paquito",
+    "storagePath": "heroes/paquito.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/1be4eba1fa94d906a631125ab5fc9c7b.jpg"
+  },
+  {
+    "slug": "pharsa",
+    "assetKey": "hero_banner:pharsa",
+    "storagePath": "heroes/pharsa.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_353d39f8ae9ea1454e34ad8546db8417.jpg"
+  },
+  {
+    "slug": "phoveus",
+    "assetKey": "hero_banner:phoveus",
+    "storagePath": "heroes/phoveus.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b811616b91e45a75437a6d5b9f386bd3.jpg"
+  },
+  {
+    "slug": "popol-and-kupa",
+    "assetKey": "hero_banner:popol-and-kupa",
+    "storagePath": "heroes/popol-and-kupa.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/8f22c54eae8e1692e3fbd1996f4150fb.jpg"
+  },
+  {
+    "slug": "roger",
+    "assetKey": "hero_banner:roger",
+    "storagePath": "heroes/roger.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ff92c4b5afb41060af1b951ba9f03edd.jpg"
+  },
+  {
+    "slug": "ruby",
+    "assetKey": "hero_banner:ruby",
+    "storagePath": "heroes/ruby.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2cfc71331f6e2435394bfa44c322405c.jpg"
+  },
+  {
+    "slug": "selena",
+    "assetKey": "hero_banner:selena",
+    "storagePath": "heroes/selena.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_4ce7dbe0cbcbaf4c2fcc47bd96780b35.jpg"
+  },
+  {
+    "slug": "silvanna",
+    "assetKey": "hero_banner:silvanna",
+    "storagePath": "heroes/silvanna.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a9de8642b6e62f44652c519f153620d2.jpg"
+  },
+  {
+    "slug": "sora",
+    "assetKey": "hero_banner:sora",
+    "storagePath": "heroes/sora.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/d6348e65d8d0d4ca8b0738d691cef440.jpg"
+  },
+  {
+    "slug": "sun",
+    "assetKey": "hero_banner:sun",
+    "storagePath": "heroes/sun.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5dd440a371270f458071305b9bf107b5.jpg"
+  },
+  {
+    "slug": "suyou",
+    "assetKey": "hero_banner:suyou",
+    "storagePath": "heroes/suyou.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/13912f0dbc96b6cf53a00e80ff731dab.jpg"
+  },
+  {
+    "slug": "terizla",
+    "assetKey": "hero_banner:terizla",
+    "storagePath": "heroes/terizla.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2352b6ef3a86441e2a3880fa436df1de.jpg"
+  },
+  {
+    "slug": "thamuz",
+    "assetKey": "hero_banner:thamuz",
+    "storagePath": "heroes/thamuz.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/1699a938c6938947e534aa2874341d58.jpg"
+  },
+  {
+    "slug": "uranus",
+    "assetKey": "hero_banner:uranus",
+    "storagePath": "heroes/uranus.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1e52a042e596bd333ccab46d00bb8c72.jpg"
+  },
+  {
+    "slug": "vale",
+    "assetKey": "hero_banner:vale",
+    "storagePath": "heroes/vale.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_25040275a37d04d6ed8930a64f9e20bd.jpg"
+  },
+  {
+    "slug": "valentina",
+    "assetKey": "hero_banner:valentina",
+    "storagePath": "heroes/valentina.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_cdd151e2293c14b2abc3c1c8e57d4392.jpg"
+  },
+  {
+    "slug": "valir",
+    "assetKey": "hero_banner:valir",
+    "storagePath": "heroes/valir.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7a285a7d75ceb5fecceec6b2608b232f.jpg"
+  },
+  {
+    "slug": "vexana",
+    "assetKey": "hero_banner:vexana",
+    "storagePath": "heroes/vexana.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f1a01e297d30d147c16342efc357275e.jpg"
+  },
+  {
+    "slug": "wanwan",
+    "assetKey": "hero_banner:wanwan",
+    "storagePath": "heroes/wanwan.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/9b163e2146ae6b0e84941032c3f10a41.png"
+  },
+  {
+    "slug": "x-borg",
+    "assetKey": "hero_banner:x-borg",
+    "storagePath": "heroes/x-borg.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/52e2334206e3b30354b129f86ada1ef5.jpg"
+  },
+  {
+    "slug": "xavier",
+    "assetKey": "hero_banner:xavier",
+    "storagePath": "heroes/xavier.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_6ebaf2a24b6b6cf256c9bae408b0400e.jpg"
+  },
+  {
+    "slug": "yi-sun-shin",
+    "assetKey": "hero_banner:yi-sun-shin",
+    "storagePath": "heroes/yi-sun-shin.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_42a497ad29f61bdc1cea4bc6a9e1e163.jpg"
+  },
+  {
+    "slug": "yin",
+    "assetKey": "hero_banner:yin",
+    "storagePath": "heroes/yin.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5324c7bcbfd9932aca9b8d2e7b8e307a.jpg"
+  },
+  {
+    "slug": "yu-zhong",
+    "assetKey": "hero_banner:yu-zhong",
+    "storagePath": "heroes/yu-zhong.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_97280cb443adc3bcb4ca9b36a0fada53.jpg"
+  },
+  {
+    "slug": "yve",
+    "assetKey": "hero_banner:yve",
+    "storagePath": "heroes/yve.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/0b6e910cb702dcbb68614c9bac4ba590.jpg"
+  },
+  {
+    "slug": "zetian",
+    "assetKey": "hero_banner:zetian",
+    "storagePath": "heroes/zetian.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/gms/image/b617a6b4d9e2c22a5bc24d886e453399.jpg"
+  },
+  {
+    "slug": "zhask",
+    "assetKey": "hero_banner:zhask",
+    "storagePath": "heroes/zhask.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_6e99f11105dc89bff1932cd4b3809c12.jpg"
+  },
+  {
+    "slug": "zhuxin",
+    "assetKey": "hero_banner:zhuxin",
+    "storagePath": "heroes/zhuxin.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage_92/100_999ac33ac284f6dc38a5f5ae7a6921b8.jpg"
+  },
+  {
+    "slug": "zilong",
+    "assetKey": "hero_banner:zilong",
+    "storagePath": "heroes/zilong.jpg",
+    "sourceUrl": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_90df181873c42df22049aa056662a934.jpg"
+  }
+]
