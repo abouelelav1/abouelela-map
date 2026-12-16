@@ -97,6 +97,7 @@ export const ar: Dictionary = {
     builds: 'البيلدات',
     snapshots: 'النسخ والاستيراد',
     verifications: 'توثيق اللاعبين',
+    payments: 'المدفوعات',
     audit: 'سجل العمليات',
   },
   game: {

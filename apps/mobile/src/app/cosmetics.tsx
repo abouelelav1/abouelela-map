@@ -10,7 +10,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next';
 
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
-import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
+import { XpBar } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
 import { BrandBanner } from '@/components/ui/BrandBanner';
 import { CategoryTabs } from '@/components/ui/CategoryTabs';
@@ -143,7 +143,6 @@ export default function CosmeticsShopScreen() {
           <BackIcon size={20} color={colors.text} />
         </Pressable>
         <View style={styles.flex} />
-        <CoinsPill coins={coins} />
       </View>
 
       <BrandBanner image="cosmeticsStore" style={styles.banner} contentStyle={styles.bannerContent} scrimReach={0.7}>

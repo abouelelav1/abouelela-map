@@ -95,6 +95,7 @@ export const en = {
     builds: 'Builds',
     snapshots: 'Snapshots',
     verifications: 'Verifications',
+    payments: 'Payments',
     audit: 'Audit log',
   },
   game: {

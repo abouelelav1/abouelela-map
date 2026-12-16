@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgeCheck, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { BadgeCheck, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -14,6 +14,7 @@ const ICONS = {
   builds: Layers,
   snapshots: Database,
   verifications: BadgeCheck,
+  payments: CreditCard,
   audit: History,
 } as const;
 export type NavKey = keyof typeof ICONS;
