@@ -32,7 +32,7 @@ export default async function TournamentsPage({
   if (!loaded.ok) {
     return (
       <div className="card p-6 text-sm text-danger">
-        {isAr ? `طھط¹ط°ط± طھط­ظ…ظٹظ„ ط¨ظٹط§ظ†ط§طھ ط§ظ„ط¨ط·ظˆظ„ط§طھ: ${loaded.error}` : `Failed to load tournaments: ${loaded.error}`}
+        {isAr ? `تعذر تحميل بيانات البطولات: ${loaded.error}` : `Failed to load tournaments: ${loaded.error}`}
       </div>
     );
   }
@@ -51,59 +51,58 @@ export default async function TournamentsPage({
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO ESPORTS</p>
           <h1 className="font-display mt-1 text-2xl font-bold text-white">
-            {isAr ? 'ط¥ط¯ط§ط±ط© ط§ظ„ط¨ط·ظˆظ„ط§طھ ظˆط§ظ„ظ†ط²ط§ط¹ط§طھ' : 'Tournaments & Match Disputes'}
+            {isAr ? 'إدارة البطولات والنزاعات' : 'Tournaments & Match Disputes'}
           </h1>
           <p className="mt-1 text-sm text-purple-100/90">
             {isAr
-              ? 'ط¥ظ†ط´ط§ط، ط§ظ„ط¨ط·ظˆظ„ط§طھ ط§ظ„ط±ط³ظ…ظٹط©طŒ طھظˆظ„ظٹط¯ ط¬ط¯ط§ظˆظ„ ط§ظ„ظ…ظˆط§ط¬ظ‡ط§طھ (Brackets)طŒ ظˆط­ط³ظ… ظ†طھط§ط¦ط¬ ط§ظ„ظ…ط¨ط§ط±ظٹط§طھ ط§ظ„ظ…طھظ†ط§ط²ط¹ ط¹ظ„ظٹظ‡ط§.'
+              ? 'إنشاء البطولات الرسمية، توليد جداول المواجهات (Brackets)، وحسم نتائج المباريات المتنازع عليها.'
               : 'Create official tournaments, generate single-elimination brackets, and resolve disputed matches.'}
           </p>
         </div>
         <form action={finalizeStaleReportsAction}>
           <button type="submit" className="btn-gold">
-            {isAr ? 'ط§ط¹طھظ…ط§ط¯ ط§ظ„ظ†طھط§ط¦ط¬ ط§ظ„ظ…ط¹ظ„ظ‚ط© (+24 ط³ط§ط¹ط©)' : 'Auto-Finalize Stale Results (+24h)'}
+            {isAr ? 'اعتماد النتائج المعلقة (+24 ساعة)' : 'Auto-Finalize Stale Results (+24h)'}
           </button>
         </form>
       </div>
 
       {notice ? (
         <div className="rounded-xl border border-success/40 bg-success/15 px-4 py-3 text-sm font-semibold text-success">
-          {isAr ? `طھظ… طھظ†ظپظٹط° ط§ظ„ط¹ظ…ظ„ظٹط© ط¨ظ†ط¬ط§ط­ (${notice})` : `Action completed (${notice})`}
+          {isAr ? `تم تنفيذ العملية بنجاح (${notice})` : `Action completed (${notice})`}
         </div>
       ) : null}
       {error ? (
         <div className="rounded-xl border border-danger/40 bg-danger/15 px-4 py-3 text-sm font-semibold text-danger">
-          {isAr ? `طھط¹ط°ط± طھظ†ظپظٹط° ط§ظ„ط¹ظ…ظ„ظٹط©: ${error}` : `Action failed: ${error}`}
+          {isAr ? `تعذر تنفيذ العملية: ${error}` : `Action failed: ${error}`}
         </div>
       ) : null}
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatKpiCard
-          title={isAr ? 'ط¨ط·ظˆظ„ط§طھ ظ…ظپطھظˆط­ط© ظ„ظ„طھط³ط¬ظٹظ„' : 'Open Registration'}
+          title={isAr ? 'بطولات مفتوحة للتسجيل' : 'Open Registration'}
           value={openRegCount}
           accent="gold"
         />
         <StatKpiCard
-          title={isAr ? 'ط¨ط·ظˆظ„ط§طھ ط¬ط§ط±ظٹط© ط­ط§ظ„ظٹط§ظ‹' : 'Live Tournaments'}
+          title={isAr ? 'بطولات جارية حالياً' : 'Live Tournaments'}
           value={inProgressCount}
           accent="purple"
         />
         <StatKpiCard
-          title={isAr ? 'ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ظ…ط´ط§ط±ظƒظٹظ† ط§ظ„ظ…ط³ط¬ظ„ظٹظ†' : 'Registered Entries'}
+          title={isAr ? 'إجمالي المشاركين المسجلين' : 'Registered Entries'}
           value={totalRegs}
           accent="green"
         />
         <StatKpiCard
-          title={isAr ? 'ظ†ط²ط§ط¹ط§طھ ظ…ظپطھظˆط­ط© طھط­طھط§ط¬ ط­ط³ظ…' : 'Open Match Disputes'}
+          title={isAr ? 'نزاعات مفتوحة تحتاج حسم' : 'Open Match Disputes'}
           value={disputedCount}
           accent={disputedCount > 0 ? 'red' : 'purple'}
         />
       </section>
 
-      {/* Create New Tournament */}
       <section className="card p-6">
         <h2 className="font-display text-lg font-bold text-ink">
-          {isAr ? '+ ط¥ظ†ط´ط§ط، ط¨ط·ظˆظ„ط© ط¬ط¯ظٹط¯ط©' : '+ Create New Tournament'}
+          {isAr ? '+ إنشاء بطولة جديدة' : '+ Create New Tournament'}
         </h2>
         <form action={createTournamentAction} className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
@@ -117,18 +116,18 @@ export default async function TournamentsPage({
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط§ط³ظ… ط§ظ„ط¨ط·ظˆظ„ط© (ط¹ط±ط¨ظٹ)' : 'Title (Arabic)'}
+              {isAr ? 'اسم البطولة (عربي)' : 'Title (Arabic)'}
             </label>
             <input
               name="title_ar"
               required
-              placeholder="ط¨ط·ظˆظ„ط© ظ…ظˆظٹط§ ط¨ط±ظˆ ط§ظ„ط£ط³ط¨ظˆط¹ظٹط©"
+              placeholder="بطولة موبا برو الأسبوعية"
               className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
             />
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط§ط³ظ… ط§ظ„ط¨ط·ظˆظ„ط© (ط¥ظ†ط¬ظ„ظٹط²ظٹ)' : 'Title (English)'}
+              {isAr ? 'اسم البطولة (إنجليزي)' : 'Title (English)'}
             </label>
             <input
               name="title_en"
@@ -140,20 +139,20 @@ export default async function TournamentsPage({
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ظ†ط¸ط§ظ… ط§ظ„ظپط±ظٹظ‚' : 'Team Format'}
+              {isAr ? 'نظام الفريق' : 'Team Format'}
             </label>
             <select
               name="team_size"
               defaultValue="5"
               className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
             >
-              <option value="5">{isAr ? 'ظپط±ظ‚ ظƒط§ظ…ظ„ط© (5v5)' : '5v5 Teams'}</option>
-              <option value="1">{isAr ? 'ظپط±ط¯ظٹ (1v1 Solo)' : '1v1 Solo'}</option>
+              <option value="5">{isAr ? 'فرق كاملة (5v5)' : '5v5 Teams'}</option>
+              <option value="1">{isAr ? 'فردي (1v1 Solo)' : '1v1 Solo'}</option>
             </select>
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط§ظ„ط­ط¯ ط§ظ„ط£ظ‚طµظ‰ ظ„ظ„ظ…ط´ط§ط±ظƒظٹظ†' : 'Max Participants'}
+              {isAr ? 'الحد الأقصى للمشاركين' : 'Max Participants'}
             </label>
             <input
               name="max_participants"
@@ -181,7 +180,7 @@ export default async function TournamentsPage({
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ظپطھط­ ط§ظ„طھط³ط¬ظٹظ„' : 'Registration Opens'}
+              {isAr ? 'فتح التسجيل' : 'Registration Opens'}
             </label>
             <input
               name="registration_opens_at"
@@ -192,7 +191,7 @@ export default async function TournamentsPage({
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط¥ط؛ظ„ط§ظ‚ ط§ظ„طھط³ط¬ظٹظ„' : 'Registration Closes'}
+              {isAr ? 'إغلاق التسجيل' : 'Registration Closes'}
             </label>
             <input
               name="registration_closes_at"
@@ -203,7 +202,7 @@ export default async function TournamentsPage({
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ظ…ظˆط¹ط¯ ط§ظ†ط·ظ„ط§ظ‚ ط§ظ„ط¨ط·ظˆظ„ط©' : 'Tournament Starts'}
+              {isAr ? 'موعد انطلاق البطولة' : 'Tournament Starts'}
             </label>
             <input
               name="starts_at"
@@ -215,7 +214,7 @@ export default async function TournamentsPage({
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط±ط³ظˆظ… ط§ظ„ط§ط´طھط±ط§ظƒ (ط¬ظ†ظٹظ‡ ظ…طµط±ظٹ)' : 'Entry Fee (EGP)'}
+              {isAr ? 'رسوم الاشتراك (جنيه مصري)' : 'Entry Fee (EGP)'}
             </label>
             <input
               name="entry_fee_egp"
@@ -228,17 +227,17 @@ export default async function TournamentsPage({
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط§ظ„ط¬ط§ط¦ط²ط© (ط¹ط±ط¨ظٹ)' : 'Prize Pool (AR)'}
+              {isAr ? 'الجائزة (عربي)' : 'Prize Pool (AR)'}
             </label>
             <input
               name="prize_ar"
-              placeholder="2000 ط¬ظ†ظٹظ‡ + ط¥ط·ط§ط±ط§طھ Mythic"
+              placeholder="2000 جنيه + إطارات Mythic"
               className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
             />
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
-              {isAr ? 'ط§ظ„ط¬ط§ط¦ط²ط© (ط¥ظ†ط¬ظ„ظٹط²ظٹ)' : 'Prize Pool (EN)'}
+              {isAr ? 'الجائزة (إنجليزي)' : 'Prize Pool (EN)'}
             </label>
             <input
               name="prize_en"
@@ -249,20 +248,19 @@ export default async function TournamentsPage({
 
           <div className="md:col-span-3 flex justify-end">
             <button type="submit" className="btn-esports">
-              {isAr ? 'ظ†ط´ط± ط§ظ„ط¨ط·ظˆظ„ط© ظˆظپطھط­ ط§ظ„طھط³ط¬ظٹظ„' : 'Publish & Open Registration'}
+              {isAr ? 'نشر البطولة وفتح التسجيل' : 'Publish & Open Registration'}
             </button>
           </div>
         </form>
       </section>
 
-      {/* Tournaments List */}
       <section className="space-y-4">
         <h2 className="font-display text-lg font-bold text-ink">
-          {isAr ? 'ط§ظ„ط¨ط·ظˆظ„ط§طھ ط§ظ„ط­ط§ظ„ظٹط© ظˆط§ظ„ط³ط§ط¨ظ‚ط©' : 'Active & Past Tournaments'}
+          {isAr ? 'البطولات الحالية والسابقة' : 'Active & Past Tournaments'}
         </h2>
         {tournaments.length === 0 ? (
           <div className="card-plain p-6 text-sm text-muted">
-            {isAr ? 'ظ„ط§ طھظˆط¬ط¯ ط¨ط·ظˆظ„ط§طھ ظ…ط³ط¬ظ„ط© ط¨ط¹ط¯.' : 'No tournaments created yet.'}
+            {isAr ? 'لا توجد بطولات مسجلة بعد.' : 'No tournaments created yet.'}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -275,7 +273,7 @@ export default async function TournamentsPage({
                     <div>
                       <h3 className="font-display text-base font-bold text-ink">{title}</h3>
                       <p className="ltr-term text-xs text-faint">
-                        {t.slug} â€¢ {t.team_size === 5 ? '5v5' : '1v1'} â€¢ BO{t.best_of}
+                        {t.slug} • {t.team_size === 5 ? '5v5' : '1v1'} • BO{t.best_of}
                       </p>
                     </div>
                     <StatusPill
@@ -295,15 +293,15 @@ export default async function TournamentsPage({
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
                     <span>
-                      {isAr ? 'ط§ظ„ظ…ط³ط¬ظ„ظˆظ†:' : 'Participants:'}{' '}
+                      {isAr ? 'المسجلون:' : 'Participants:'}{' '}
                       <strong className="text-ink">
                         {count} / {t.max_participants}
                       </strong>
                     </span>
                     <span>
-                      {isAr ? 'ط§ظ„ط±ط³ظˆظ…:' : 'Fee:'}{' '}
+                      {isAr ? 'الرسوم:' : 'Fee:'}{' '}
                       <strong className="text-gold-hi">
-                        {Number(t.entry_fee_egp) > 0 ? `${t.entry_fee_egp} EGP` : isAr ? 'ظ…ط¬ط§ظ†ظٹ' : 'Free'}
+                        {Number(t.entry_fee_egp) > 0 ? `${t.entry_fee_egp} EGP` : isAr ? 'مجاني' : 'Free'}
                       </strong>
                     </span>
                   </div>
@@ -313,7 +311,7 @@ export default async function TournamentsPage({
                       <form action={generateBracketAction}>
                         <input type="hidden" name="id" value={t.id} />
                         <button type="submit" className="btn-esports text-xs">
-                          {isAr ? 'ط¥ط؛ظ„ط§ظ‚ ط§ظ„طھط³ط¬ظٹظ„ ظˆطھظˆظ„ظٹط¯ ط§ظ„ط¬ط¯ظˆظ„ (Bracket)' : 'Generate Bracket & Start'}
+                          {isAr ? 'إغلاق التسجيل وتوليد الجدول (Bracket)' : 'Generate Bracket & Start'}
                         </button>
                       </form>
                     ) : null}
@@ -325,7 +323,7 @@ export default async function TournamentsPage({
                           type="submit"
                           className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs font-bold text-danger hover:bg-danger/20"
                         >
-                          {isAr ? 'ط¥ظ„ط؛ط§ط، ط§ظ„ط¨ط·ظˆظ„ط©' : 'Cancel'}
+                          {isAr ? 'إلغاء البطولة' : 'Cancel'}
                         </button>
                       </form>
                     ) : null}
@@ -337,14 +335,13 @@ export default async function TournamentsPage({
         )}
       </section>
 
-      {/* Match Disputes & Referee Queue */}
       <section className="space-y-4">
         <h2 className="font-display text-lg font-bold text-ink">
-          {isAr ? 'ط·ط§ط¨ظˆط± طھط­ظƒظٹظ… ط§ظ„ظ…ط¨ط§ط±ظٹط§طھ ظˆط§ظ„ظ†ط²ط§ط¹ط§طھ' : 'Match Referee & Disputes Queue'}
+          {isAr ? 'طابور تحكيم المباريات والنزاعات' : 'Match Referee & Disputes Queue'}
         </h2>
         {matches.length === 0 ? (
           <div className="card-plain p-6 text-sm text-muted">
-            {isAr ? 'ظ„ط§ طھظˆط¬ط¯ ظ…ط¨ط§ط±ظٹط§طھ ظ…ط¹ظ„ظ‚ط© ط£ظˆ ظ†ط²ط§ط¹ط§طھ ط­ط§ظ„ظٹط§ظ‹.' : 'No active matches or disputes right now.'}
+            {isAr ? 'لا توجد مباريات معلقة أو نزاعات حالياً.' : 'No active matches or disputes right now.'}
           </div>
         ) : (
           <div className="space-y-4">
@@ -359,7 +356,7 @@ export default async function TournamentsPage({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-ink">
-                        {tour ? (isAr ? tour.title.ar : tour.title.en) : m.tournament_id} â€” Round {m.round} #{m.position + 1}
+                        {tour ? (isAr ? tour.title.ar : tour.title.en) : m.tournament_id} — Round {m.round} #{m.position + 1}
                       </p>
                       <p className="ltr-term text-xs text-muted">
                         A: {m.participant_a ?? 'TBD'} vs B: {m.participant_b ?? 'TBD'} (BO{tour?.best_of ?? 1})
@@ -372,19 +369,19 @@ export default async function TournamentsPage({
 
                   {dispute ? (
                     <div className="mt-3 rounded-xl border border-danger/30 bg-danger/10 p-3 text-xs text-ink">
-                      <strong>{isAr ? 'ط³ط¨ط¨ ط§ظ„ظ†ط²ط§ط¹:' : 'Dispute reason:'}</strong> {dispute.reason}
+                      <strong>{isAr ? 'سبب النزاع:' : 'Dispute reason:'}</strong> {dispute.reason}
                     </div>
                   ) : null}
 
                   <div className="mt-3 flex flex-wrap gap-3 text-xs">
                     {matchShot ? (
                       <a href={matchShot} target="_blank" rel="noreferrer" className="text-gold-hi underline">
-                        {isAr ? 'ط¹ط±ط¶ ظ„ظ‚ط·ط© ط§ظ„ظ†طھظٹط¬ط© ط§ظ„ظ…ط¨ظ„ط؛ط©' : 'View Reported Screenshot'}
+                        {isAr ? 'عرض لقطة النتيجة المبلغة' : 'View Reported Screenshot'}
                       </a>
                     ) : null}
                     {disputeShot ? (
                       <a href={disputeShot} target="_blank" rel="noreferrer" className="text-danger underline">
-                        {isAr ? 'ط¹ط±ط¶ ظ„ظ‚ط·ط© ط§ظ„ط§ط¹طھط±ط§ط¶' : 'View Dispute Evidence'}
+                        {isAr ? 'عرض لقطة الاعتراض' : 'View Dispute Evidence'}
                       </a>
                     ) : null}
                   </div>
@@ -401,8 +398,8 @@ export default async function TournamentsPage({
                         required
                         className="rounded-xl border border-line bg-surface-deep px-3 py-2 text-xs text-ink"
                       >
-                        <option value="a">{isAr ? 'ظپظˆط² ط§ظ„ط·ط±ظپ A' : 'Winner: Side A'}</option>
-                        <option value="b">{isAr ? 'ظپظˆط² ط§ظ„ط·ط±ظپ B' : 'Winner: Side B'}</option>
+                        <option value="a">{isAr ? 'فوز الطرف A' : 'Winner: Side A'}</option>
+                        <option value="b">{isAr ? 'فوز الطرف B' : 'Winner: Side B'}</option>
                       </select>
 
                       <input
@@ -425,11 +422,11 @@ export default async function TournamentsPage({
                       />
                       <input
                         name="note"
-                        placeholder={isAr ? 'ظ…ظ„ط§ط­ط¸ط© ط§ظ„طھط­ظƒظٹظ… (ط§ط®طھظٹط§ط±ظٹ)' : 'Referee note (optional)'}
+                        placeholder={isAr ? 'ملاحظة التحكيم (اختياري)' : 'Referee note (optional)'}
                         className="rounded-xl border border-line bg-surface-deep px-3 py-2 text-xs text-ink"
                       />
                       <button type="submit" className="btn-gold text-xs">
-                        {isAr ? 'ط§ط¹طھظ…ط§ط¯ ط§ظ„ظ†طھظٹط¬ط© ط§ظ„ظ†ظ‡ط§ط¦ظٹط©' : 'Resolve & Advance'}
+                        {isAr ? 'اعتماد النتيجة النهائية' : 'Resolve & Advance'}
                       </button>
                     </form>
                   ) : null}
