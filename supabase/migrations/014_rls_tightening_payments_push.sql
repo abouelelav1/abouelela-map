@@ -2,7 +2,7 @@
 -- MOBA PRO — Migration 014:
 --   1) RLS tightening on has_active_verification & tournament_matches direct updates
 --   2) Real-money Payment Fulfillment RPCs (Google Play Billing + Web InstaPay/Fawry)
---      with automatic tournament pending_payment -> registered promotion (Zero Coins)
+--      with server-side ownership/price verification & automatic tournament promotion
 --   3) Expo Push Notifications token registry (`user_push_tokens`)
 -- =====================================================================================
 
@@ -11,8 +11,9 @@
 -- -------------------------------------------------------------------------------------
 
 -- Restrict direct client calls to has_active_verification so arbitrary users cannot
--- probe other players' verification status. Internal SECURITY DEFINER RPCs (running as
--- owner/postgres) can still verify team rosters seamlessly.
+-- probe other players' verification status. Inside SECURITY DEFINER RPCs (like
+-- register_for_tournament checking a 5-player roster), current_user is the function
+-- owner ('postgres'), not 'authenticated', so team registration continues to work.
 create or replace function public.has_active_verification(p_user_id uuid)
 returns boolean
 language plpgsql
@@ -23,10 +24,10 @@ as $$
 declare
   v_caller uuid := (select auth.uid());
 begin
-  if v_caller is not null
+  if current_user = 'authenticated'
+     and v_caller is not null
      and v_caller <> p_user_id
-     and not public.is_admin()
-     and current_setting('role', true) = 'authenticated' then
+     and not public.is_admin() then
     return false;
   end if;
 
@@ -86,25 +87,68 @@ revoke all on function public.tournament_matches_direct_update_guard() from publ
 -- 2. Real-Money Payment Fulfillment RPCs (Zero Virtual Coins)
 -- -------------------------------------------------------------------------------------
 
--- Helper: fulfills a verified order (cosmetic unlock or tournament pending_payment -> registered).
+-- Helper: fulfills a verified real-money order with strict ownership & catalog price checks.
 create or replace function public._fulfill_payment_order(p_order public.payment_orders)
 returns void
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_cosmetic_id uuid;
+  v_cosmetic_price numeric(10, 2);
+  v_reg_id uuid;
+  v_entry_fee numeric(10, 2);
 begin
   if p_order.product_type = 'tournament_entry' then
+    select r.id, t.entry_fee_egp
+      into v_reg_id, v_entry_fee
+      from public.tournament_registrations r
+      join public.tournaments t on t.id = r.tournament_id
+     where r.id::text = p_order.product_ref_id
+       and r.user_id = p_order.user_id
+       and r.status = 'pending_payment'
+       for update of r;
+
+    if v_reg_id is null then
+      raise exception 'matching pending tournament registration not found for order owner'
+        using errcode = 'check_violation';
+    end if;
+    if p_order.amount_egp < v_entry_fee then
+      raise exception 'order amount is below tournament entry fee'
+        using errcode = 'check_violation';
+    end if;
+
     update public.tournament_registrations
-       set status = 'registered', updated_at = now()
-     where id::text = p_order.product_ref_id
-       and status = 'pending_payment';
+       set status = 'registered',
+           payment_order_id = p_order.id,
+           updated_at = now()
+     where id = v_reg_id;
+
   elsif p_order.product_type = 'cosmetic' then
-    insert into public.user_cosmetics (user_id, cosmetic_id, acquired_via)
-    select p_order.user_id, c.id, p_order.channel
-      from public.cosmetics c
-     where c.slug = p_order.product_ref_id or c.id::text = p_order.product_ref_id
+    select ci.id, ci.price_egp
+      into v_cosmetic_id, v_cosmetic_price
+      from public.cosmetic_items ci
+     where (ci.slug = p_order.product_ref_id or ci.id::text = p_order.product_ref_id)
+       and ci.is_active = true
+       and ci.deleted_at is null;
+
+    if v_cosmetic_id is null or v_cosmetic_price is null then
+      raise exception 'cosmetic item is not available for real-money purchase'
+        using errcode = 'check_violation';
+    end if;
+    if p_order.amount_egp < v_cosmetic_price then
+      raise exception 'order amount is below cosmetic catalog price'
+        using errcode = 'check_violation';
+    end if;
+
+    insert into public.user_cosmetics (user_id, cosmetic_id, source)
+    values (p_order.user_id, v_cosmetic_id, 'store_purchase'::public.cosmetic_source)
     on conflict (user_id, cosmetic_id) do nothing;
+
+  else
+    raise exception 'fulfillment for product_type "%" is not enabled yet', p_order.product_type
+      using errcode = 'feature_not_supported';
   end if;
 end;
 $$;
@@ -136,6 +180,12 @@ begin
   select * into v_row from public.payment_orders where id = p_order_id for update;
   if v_row.id is null then
     raise exception 'payment order not found' using errcode = 'no_data_found';
+  end if;
+  if v_row.channel not like 'web_%' then
+    raise exception 'only web checkout orders can be manually approved' using errcode = 'check_violation';
+  end if;
+  if v_row.receipt_url is null or btrim(v_row.receipt_url) = '' then
+    raise exception 'a transfer receipt upload is required before approval' using errcode = 'check_violation';
   end if;
   if v_row.status not in ('pending', 'awaiting_receipt', 'verified') then
     raise exception 'only open payment orders can be approved' using errcode = 'check_violation';
@@ -215,7 +265,6 @@ declare
   v_existing public.payment_orders;
   v_row public.payment_orders;
 begin
-  -- Idempotency check on unique Google Play order/purchase token
   select * into v_existing
     from public.payment_orders
    where external_transaction_id = p_external_transaction_id;
@@ -245,7 +294,15 @@ revoke all on function public.reject_web_payment_order(uuid, text) from public, 
 grant execute on function public.reject_web_payment_order(uuid, text) to authenticated;
 
 revoke all on function public.complete_google_play_order(uuid, text, text, numeric, text, jsonb) from public, anon, authenticated;
-grant execute on function public.complete_google_play_order(uuid, text, text, numeric, text, jsonb) to service_role;
+
+-- Grant to service_role only when running on Supabase (local PGlite test harness has no service_role).
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.complete_google_play_order(uuid, text, text, numeric, text, jsonb) to service_role;
+  end if;
+end;
+$$;
 
 -- -------------------------------------------------------------------------------------
 -- 3. Expo Push Notification Tokens (`user_push_tokens`)
@@ -283,6 +340,7 @@ drop policy if exists "user_push_tokens: owner delete" on public.user_push_token
 create policy "user_push_tokens: owner delete" on public.user_push_tokens
   for delete to authenticated using (auth.uid() = user_id);
 
+drop trigger if exists user_push_tokens_set_updated_at on public.user_push_tokens;
 create trigger user_push_tokens_set_updated_at
   before update on public.user_push_tokens
   for each row execute function public.set_updated_at();

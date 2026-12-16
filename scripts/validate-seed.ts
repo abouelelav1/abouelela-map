@@ -235,7 +235,7 @@ export function validateSeedDataset(raw: unknown): ValidationResult {
       const validTalents = emblemTalentIds.get(b.emblemId);
       const allTalents = new Set([...emblemTalentIds.values()].flatMap((s) => [...s]));
       for (const tid of b.emblemTalentIds) {
-        if (!validTalents?.has(tid) && !allTalents.has(tid)) {
+        if (!validTalents?.has(tid)) {
           errors.push(`builds.${b.id}: unknown emblemTalentId "${tid}"`);
         }
       }
