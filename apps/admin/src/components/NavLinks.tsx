@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgeCheck, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { BadgeCheck, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -15,6 +15,9 @@ const ICONS = {
   snapshots: Database,
   verifications: BadgeCheck,
   tournaments: Trophy,
+  missions: Target,
+  support: MessageSquare,
+  notifications: Bell,
   payments: CreditCard,
   audit: History,
 } as const;

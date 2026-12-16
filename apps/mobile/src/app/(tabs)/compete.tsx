@@ -136,6 +136,31 @@ export default function CompeteScreen() {
               variant="gold"
               onPress={openTournaments}
             />
+            <GradientButton
+              label={isAr ? 'إدارة الفرق (5v5)' : 'Manage Teams (5v5)'}
+              variant="primary"
+              onPress={() => router.push('/teams' as Href)}
+            />
+            <GradientButton
+              label={isAr ? 'البحث عن لاعبين وفرق (LFG)' : 'Find Players & Teams (LFG)'}
+              variant="primary"
+              onPress={() => router.push('/lfg' as Href)}
+            />
+            <GradientButton
+              label={isAr ? 'مهام الـ XP والموسم' : 'XP Missions & Season'}
+              variant="primary"
+              onPress={() => router.push('/missions' as Href)}
+            />
+            <GradientButton
+              label={isAr ? 'مركز الدعم الفني والتذاكر' : 'Support Center & Tickets'}
+              variant="primary"
+              onPress={() => router.push('/support' as Href)}
+            />
+            <GradientButton
+              label={isAr ? 'الإشعارات والتنبيهات اللحظية' : 'Live Notifications Inbox'}
+              variant="primary"
+              onPress={() => router.push('/notifications' as Href)}
+            />
           </GradientCard>
         </Pressable>
       </Animated.View>

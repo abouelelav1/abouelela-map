@@ -417,9 +417,15 @@ export default function TournamentDetailScreen() {
                             </View>
                           </View>
                         ) : (
-                          <Text style={styles.warnText}>
-                            {isAr ? 'بطولة 5v5 تتطلب أن تكون كابتن فريق مكون من 5 لاعبين موثقين.' : '5v5 requires captaining a team with 5 verified players.'}
-                          </Text>
+                          <View style={{ gap: spacing.xs }}>
+                            <Text style={styles.warnText}>
+                              {isAr ? 'بطولة 5v5 تتطلب أن تكون كابتن فريق مكون من 5 لاعبين موثقين.' : '5v5 requires captaining a team with 5 verified players.'}
+                            </Text>
+                            <GradientButton
+                              label={isAr ? 'إنشاء أو إدارة فريق 5v5' : 'Create / Manage 5v5 Team'}
+                              onPress={() => router.push('/teams' as Href)}
+                            />
+                          </View>
                         )
                       ) : null}
                       <GradientButton

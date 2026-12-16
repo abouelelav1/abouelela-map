@@ -12,6 +12,8 @@ import {
   validateTournamentInput,
   type TournamentStatus,
 } from './domain/tournaments';
+import { notifyPlayers } from '@/features/notifications/dispatcher';
+import { matchResolvedPayload, tournamentBracketReadyPayload } from '@/features/notifications/domain/notifications';
 import {
   createTournament,
   finalizeStaleReportsRpc,
@@ -82,6 +84,13 @@ export async function generateBracketAction(fd: FormData): Promise<void> {
   const res = await generateBracketRpc(db, id);
   if (!res.ok) go({ error: res.error });
 
+  const [tRes, rRes] = await Promise.all([
+    db.from('tournaments').select('title').eq('id', id).maybeSingle(),
+    db.from('tournament_registrations').select('user_id').eq('tournament_id', id).eq('status', 'registered'),
+  ]);
+  const tourUsers = ((rRes.data ?? []) as { user_id: string }[]).map((r) => r.user_id);
+  const tourTitle = (tRes.data?.title ?? {}) as { ar?: string; en?: string };
+  await notifyPlayers(db, tourUsers, tournamentBracketReadyPayload(id, tourTitle.ar ?? 'البطولة', tourTitle.en ?? 'Tournament'));
   revalidatePath('/tournaments');
   go({ notice: 'bracket_generated' });
 }
@@ -106,6 +115,12 @@ export async function resolveMatchAction(fd: FormData): Promise<void> {
   const res = await resolveMatchRpc(db, matchId, winnerId, scoreA, scoreB, note);
   if (!res.ok) go({ error: res.error });
 
+  const [mRes, rRes] = await Promise.all([
+    db.from('tournament_matches').select('tournament_id').eq('id', matchId).maybeSingle(),
+    db.from('tournament_registrations').select('user_id').in('id', [participantA, participantB]),
+  ]);
+  const matchUsers = ((rRes.data ?? []) as { user_id: string }[]).map((r) => r.user_id);
+  await notifyPlayers(db, matchUsers, matchResolvedPayload(mRes.data?.tournament_id ? String(mRes.data.tournament_id) : '', scoreA, scoreB));
   revalidatePath('/tournaments');
   go({ notice: 'match_resolved' });
 }

@@ -7,6 +7,8 @@ import { requireAdmin } from '@/lib/auth/session';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 import { NOTES_MAX, validateRejectReason } from './domain/verifications';
+import { notifyPlayer } from '@/features/notifications/dispatcher';
+import { verificationApprovedPayload, verificationRejectedPayload } from '@/features/notifications/domain/notifications';
 import { approveVerification, rejectVerification } from './repository';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -31,6 +33,8 @@ export async function approveVerificationAction(fd: FormData): Promise<void> {
   if (!db) redirect('/not-configured');
   const result = await approveVerification(db, id, notes);
   if (!result.ok) redirect(backTo(fd, { error: result.error }));
+  const { data: vRow } = await db.from('player_verifications').select('user_id').eq('id', id).maybeSingle();
+  if (vRow?.user_id) await notifyPlayer(db, String(vRow.user_id), verificationApprovedPayload());
   revalidatePath('/verifications');
   redirect(backTo(fd, { notice: 'approved' }));
 }
@@ -46,6 +50,8 @@ export async function rejectVerificationAction(fd: FormData): Promise<void> {
   if (!db) redirect('/not-configured');
   const result = await rejectVerification(db, id, reason.reason);
   if (!result.ok) redirect(backTo(fd, { error: result.error }));
+  const { data: vRow } = await db.from('player_verifications').select('user_id').eq('id', id).maybeSingle();
+  if (vRow?.user_id) await notifyPlayer(db, String(vRow.user_id), verificationRejectedPayload(reason.reason));
   revalidatePath('/verifications');
   redirect(backTo(fd, { notice: 'rejected' }));
 }
