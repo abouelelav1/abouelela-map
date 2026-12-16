@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { GitCompare, ShieldAlert, Swords, Trophy } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -19,9 +19,11 @@ export default function CompeteScreen() {
   const heroes = useHeroes({});
   const heroCount = heroes.data?.length ?? 133;
 
+  const openTournaments = () => router.push('/tournaments' as Href);
+
   return (
     <Screen title={t('compete.title')} subtitle={t('compete.subtitle')}>
-      {/* Ref 06 + 09: Esports Arena Spotlight (Draft Assistant 5v5) */}
+      {/* Esports Arena Spotlight: 5v5 Draft Assistant */}
       <Animated.View entering={FadeInDown.duration(320)}>
         <Pressable onPress={() => router.push('/draft')} style={({ pressed }) => [pressed && styles.pressed]}>
           <GradientCard variant="highlight" contentStyle={styles.heroCard}>
@@ -51,14 +53,17 @@ export default function CompeteScreen() {
         </Pressable>
       </Animated.View>
 
-      {/* Ref 03 + 08: 2-Column Glowing Tactical Tools Grid */}
+      {/* 2-Column Glowing Tactical Tools Grid */}
       <Animated.View entering={FadeInDown.delay(90).duration(320)} style={styles.grid}>
         <Pressable
           onPress={() => router.push('/counters')}
           style={({ pressed }) => [styles.gridItem, pressed && styles.pressed]}
         >
           <GradientCard contentStyle={styles.toolCard}>
-            <LinearGradient colors={['rgba(239,68,68,0.28)', 'rgba(239,68,68,0.06)']} style={[styles.toolIcon, { borderColor: 'rgba(239,68,68,0.55)' }]}>
+            <LinearGradient
+              colors={['rgba(239,68,68,0.28)', 'rgba(239,68,68,0.06)']}
+              style={[styles.toolIcon, { borderColor: 'rgba(239,68,68,0.55)' }]}
+            >
               <ShieldAlert size={24} color={colors.danger} />
             </LinearGradient>
             <Text style={styles.toolTitle}>{t('compete.counters')}</Text>
@@ -73,7 +78,10 @@ export default function CompeteScreen() {
           style={({ pressed }) => [styles.gridItem, pressed && styles.pressed]}
         >
           <GradientCard contentStyle={styles.toolCard}>
-            <LinearGradient colors={['rgba(245,158,11,0.28)', 'rgba(245,158,11,0.06)']} style={[styles.toolIcon, { borderColor: 'rgba(245,158,11,0.55)' }]}>
+            <LinearGradient
+              colors={['rgba(245,158,11,0.28)', 'rgba(245,158,11,0.06)']}
+              style={[styles.toolIcon, { borderColor: 'rgba(245,158,11,0.55)' }]}
+            >
               <GitCompare size={24} color={colors.goldHighlight} />
             </LinearGradient>
             <Text style={styles.toolTitle}>{t('compete.compare')}</Text>
@@ -84,40 +92,52 @@ export default function CompeteScreen() {
         </Pressable>
       </Animated.View>
 
-      {/* Ref 01 + 07: Playoffs & Community Tournaments Preview */}
+      {/* Live MOBA PRO Tournaments & Brackets */}
       <Animated.View entering={FadeInDown.delay(160).duration(320)}>
-        <GradientCard contentStyle={styles.bracketCard}>
-          <View style={styles.bracketHeader}>
-            <View style={styles.bracketTitleRow}>
-              <LinearGradient colors={gradients.gold} style={styles.trophyBadge}>
-                <Trophy size={16} color={colors.background} />
-              </LinearGradient>
-              <View style={styles.flex}>
-                <Text style={styles.bracketTitle}>{isAr ? 'بطولات المجتمع والـ Playoffs' : 'Community Playoffs Bracket'}</Text>
-                <Text style={styles.bracketSub}>{isAr ? 'تنظيم مباريات BO3 / BO5 وترتيب المجموعات' : 'BO3 / BO5 brackets & group standings'}</Text>
+        <Pressable onPress={openTournaments} style={({ pressed }) => [pressed && styles.pressed]}>
+          <GradientCard contentStyle={styles.bracketCard}>
+            <View style={styles.bracketHeader}>
+              <View style={styles.bracketTitleRow}>
+                <LinearGradient colors={gradients.gold} style={styles.trophyBadge}>
+                  <Trophy size={16} color={colors.background} />
+                </LinearGradient>
+                <View style={styles.flex}>
+                  <Text style={styles.bracketTitle}>
+                    {isAr ? 'بطولات MOBA PRO وجداول المواجهات' : 'MOBA PRO Tournaments & Brackets'}
+                  </Text>
+                  <Text style={styles.bracketSub}>
+                    {isAr ? 'تسجيل 1v1 و 5v5، نتائج مباشرة، وتحكيم رسمي' : '1v1 & 5v5 registration, live brackets & match reporting'}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.livePill}>
+                <Text style={styles.liveText}>{isAr ? 'مفتوح' : 'LIVE'}</Text>
               </View>
             </View>
-            <View style={styles.soonPill}>
-              <Text style={styles.soonText}>{isAr ? 'قريباً' : 'SOON'}</Text>
-            </View>
-          </View>
 
-          <View style={styles.bracketPreview}>
-            <View style={styles.matchBox}>
-              <View style={styles.teamRow}>
-                <Ionicons name="shield" size={14} color={colors.goldHighlight} />
-                <Text style={styles.teamName}>UPPER BRACKET</Text>
-                <Text numeric style={styles.scoreGold}>BO5</Text>
-              </View>
-              <View style={styles.divider} />
-              <View style={styles.teamRow}>
-                <Ionicons name="flame" size={14} color={colors.primaryHover} />
-                <Text style={styles.teamName}>LOWER BRACKET</Text>
-                <Text numeric style={styles.scoreMuted}>BO3</Text>
+            <View style={styles.bracketPreview}>
+              <View style={styles.matchBox}>
+                <View style={styles.teamRow}>
+                  <Ionicons name="shield" size={14} color={colors.goldHighlight} />
+                  <Text style={styles.teamName}>5v5 TEAMS & 1v1 SOLO</Text>
+                  <Text numeric style={styles.scoreGold}>BO3 / BO5</Text>
+                </View>
+                <View style={styles.divider} />
+                <View style={styles.teamRow}>
+                  <Ionicons name="flame" size={14} color={colors.primaryHover} />
+                  <Text style={styles.teamName}>SINGLE ELIMINATION BRACKET</Text>
+                  <Text numeric style={styles.scoreMuted}>VERIFIED</Text>
+                </View>
               </View>
             </View>
-          </View>
-        </GradientCard>
+
+            <GradientButton
+              label={isAr ? 'دخول ساحة البطولات' : 'Enter Tournaments Arena'}
+              variant="gold"
+              onPress={openTournaments}
+            />
+          </GradientCard>
+        </Pressable>
       </Animated.View>
     </Screen>
   );
@@ -170,15 +190,15 @@ const styles = StyleSheet.create({
   trophyBadge: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   bracketTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   bracketSub: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
-  soonPill: {
-    backgroundColor: colors.goldMuted,
-    borderColor: 'rgba(245,158,11,0.45)',
+  livePill: {
+    backgroundColor: colors.successMuted,
+    borderColor: colors.success,
     borderWidth: 1,
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     borderRadius: radius.pill,
   },
-  soonText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  liveText: { color: colors.success, fontSize: fontSize.xs, fontWeight: fontWeight.black },
   bracketPreview: { borderRadius: radius.md, overflow: 'hidden' },
   matchBox: {
     backgroundColor: 'rgba(9,9,15,0.72)',

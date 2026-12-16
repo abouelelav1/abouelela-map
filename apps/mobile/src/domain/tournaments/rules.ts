@@ -1,0 +1,179 @@
+export type TournamentStatus = 'draft' | 'registration' | 'in_progress' | 'completed' | 'cancelled';
+export type MatchStatus = 'pending' | 'ready' | 'awaiting_confirmation' | 'disputed' | 'completed';
+
+export interface LocalizedText {
+  ar: string;
+  en: string;
+}
+
+export interface TournamentSummary {
+  id: string;
+  slug: string;
+  title: LocalizedText;
+  description: LocalizedText | null;
+  rules: LocalizedText | null;
+  prizePool: LocalizedText | null;
+  teamSize: 1 | 5;
+  maxParticipants: number;
+  registeredCount: number;
+  bestOf: 1 | 3 | 5 | 7;
+  entryFeeEgp: number;
+  registrationOpensAt: string;
+  registrationClosesAt: string;
+  startsAt: string;
+  status: TournamentStatus;
+  winnerRegistrationId: string | null;
+}
+
+export interface TournamentParticipant {
+  registrationId: string;
+  userId: string;
+  teamId: string | null;
+  label: string;
+  status: 'pending_payment' | 'registered' | 'withdrawn' | 'disqualified';
+  seed: number | null;
+}
+
+export interface TournamentMatchItem {
+  id: string;
+  tournamentId: string;
+  round: number;
+  position: number;
+  participantA: string | null;
+  participantB: string | null;
+  winnerId: string | null;
+  scoreA: number | null;
+  scoreB: number | null;
+  status: MatchStatus;
+  isBye: boolean;
+  scheduledAt: string | null;
+  reportedByRegistration: string | null;
+  evidencePath: string | null;
+}
+
+export interface UserTeamOption {
+  id: string;
+  name: string;
+  tag: string;
+}
+
+export interface TournamentDetail {
+  tournament: TournamentSummary;
+  participants: TournamentParticipant[];
+  matches: TournamentMatchItem[];
+  myRegistration: TournamentParticipant | null;
+  myCaptainedTeams: UserTeamOption[];
+}
+
+export type TournamentActionError =
+  | 'offline'
+  | 'signed_out'
+  | 'verification_required'
+  | 'registration_closed'
+  | 'tournament_full'
+  | 'already_registered'
+  | 'team_incomplete'
+  | 'roster_unverified'
+  | 'upload_failed'
+  | 'invalid_score'
+  | 'not_allowed'
+  | 'unknown';
+
+export const BEST_OF_OPTIONS = [1, 3, 5, 7] as const;
+export const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
+export const MIN_DISPUTE_REASON = 10;
+export const MAX_DISPUTE_REASON = 500;
+
+export function requiredWinsForBestOf(bestOf: number): number {
+  return Math.floor((bestOf + 1) / 2);
+}
+
+export function validateBestOfScore(
+  bestOf: number,
+  winnerSide: 'a' | 'b',
+  scoreA: number,
+  scoreB: number,
+): boolean {
+  if (!(BEST_OF_OPTIONS as readonly number[]).includes(bestOf)) return false;
+  if (!Number.isInteger(scoreA) || !Number.isInteger(scoreB)) return false;
+  const wins = requiredWinsForBestOf(bestOf);
+  if (winnerSide === 'a') {
+    return scoreA === wins && scoreB >= 0 && scoreB <= wins - 1;
+  }
+  return scoreB === wins && scoreA >= 0 && scoreA <= wins - 1;
+}
+
+const MIME_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+/** Strictly matches migration 010 regex: ^<uid>/[A-Za-z0-9._-]+$ */
+export function matchEvidencePath(
+  userId: string,
+  mimeType: string | null | undefined,
+  now = new Date(),
+  nonce = Math.random().toString(36).slice(2, 10),
+): string {
+  const ext = MIME_EXT[(mimeType ?? '').toLowerCase()] ?? 'jpg';
+  const stamp = now.toISOString().replace(/[-:.]/g, '').slice(0, 15) + 'Z';
+  const cleanNonce = nonce.replace(/[^A-Za-z0-9]/g, '') || 'shot';
+  return `${userId}/${stamp}-${cleanNonce}.${ext}`;
+}
+
+export function mapTournamentError(error: { message?: string | null } | null | undefined): TournamentActionError {
+  const msg = (error?.message ?? '').toLowerCase();
+  if (!msg) return 'unknown';
+  if (msg.includes('network') || msg.includes('fetch') || msg.includes('offline')) return 'offline';
+  if (msg.includes('sign in required')) return 'signed_out';
+  if (msg.includes('roster player(s) need an active seasonal verification')) return 'roster_unverified';
+  if (msg.includes('active seasonal verification required')) return 'verification_required';
+  if (msg.includes('registration is closed')) return 'registration_closed';
+  if (msg.includes('tournament is full')) return 'tournament_full';
+  if (msg.includes('already registered')) return 'already_registered';
+  if (msg.includes('team needs')) return 'team_incomplete';
+  if (msg.includes('best-of-')) return 'invalid_score';
+  if (msg.includes('only a participating captain') || msg.includes('only the opposing captain') || msg.includes('only a team captain')) {
+    return 'not_allowed';
+  }
+  return 'unknown';
+}
+
+export interface BracketRoundGroup {
+  round: number;
+  matches: TournamentMatchItem[];
+}
+
+export function groupMatchesByRound(matches: readonly TournamentMatchItem[]): BracketRoundGroup[] {
+  const map = new Map<number, TournamentMatchItem[]>();
+  for (const m of matches) {
+    const list = map.get(m.round) ?? [];
+    list.push(m);
+    map.set(m.round, list);
+  }
+  return [...map.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([round, list]) => ({
+      round,
+      matches: [...list].sort((x, y) => x.position - y.position),
+    }));
+}
+
+export function roundLabel(round: number, totalRounds: number, isAr: boolean): string {
+  if (totalRounds >= 1 && round === totalRounds) return isAr ? 'النهائي' : 'Grand Final';
+  if (totalRounds >= 2 && round === totalRounds - 1) return isAr ? 'نصف النهائي' : 'Semi-Finals';
+  if (totalRounds >= 3 && round === totalRounds - 2) return isAr ? 'ربع النهائي' : 'Quarter-Finals';
+  return isAr ? `الجولة ${round}` : `Round ${round}`;
+}
+
+export function getCaptainSide(
+  match: Pick<TournamentMatchItem, 'participantA' | 'participantB'>,
+  myRegistrationId: string | null,
+): 'a' | 'b' | null {
+  if (!myRegistrationId) return null;
+  if (match.participantA === myRegistrationId) return 'a';
+  if (match.participantB === myRegistrationId) return 'b';
+  return null;
+}
