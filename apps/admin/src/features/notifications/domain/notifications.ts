@@ -185,3 +185,27 @@ export function supportReplyPayload(ticketId: string, subject: string): Notifica
     route: `/support/${ticketId}`,
   };
 }
+
+export function paymentApprovedPayload(amountEgp: number): NotificationPayload {
+  return {
+    kind: 'payment_approved',
+    title: { ar: 'تم اعتماد الدفع بنجاح ✓', en: 'Payment Approved ✓' },
+    body: {
+      ar: `تم تأكيد طلب الدفع بقيمة ${amountEgp} جنيه وتفعيل منتجك على حسابك.`,
+      en: `Your ${amountEgp} EGP payment has been verified and activated.`,
+    },
+    route: '/payments',
+  };
+}
+
+export function paymentRejectedPayload(reason: string): NotificationPayload {
+  return {
+    kind: 'payment_rejected',
+    title: { ar: 'تحديث بخصوص إيصال الدفع', en: 'Payment Receipt Update' },
+    body: {
+      ar: `لم يتم قبول الإيصال: ${reason}. يمكنك إعادة رفع إيصال واضح.`,
+      en: `Receipt was not approved: ${reason}. You can upload a clear receipt again.`,
+    },
+    route: '/payments',
+  };
+}
