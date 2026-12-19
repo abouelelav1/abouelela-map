@@ -113,3 +113,10 @@ export function subscribeToMyNotifications(userId: string, onChange: () => void)
     void supabase.removeChannel(channel);
   };
 }
+
+/** Removes this device's token from the signed-in account (call before signing out). */
+export async function removeExpoPushToken(token: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  if (!supabase || !isValidExpoPushToken(token)) return;
+  await supabase.from('push_tokens').delete().eq('expo_push_token', token.trim());
+}

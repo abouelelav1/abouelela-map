@@ -248,3 +248,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## Live database up to date (2026-12-19)
 - Owner approved; migrations 016–019 applied on the live Supabase project, each in one transaction, and recorded in `supabase_migrations.schema_migrations`. Check after: `user_push_tokens` merged and dropped, every profile has a player number (#10001–#10003), 6 achievements seeded, follow functions present.
+
+## Native libraries wired (2026-12-19)
+- Owner installed `expo-notifications`, `expo-device`, `react-native-gesture-handler`, `@gorhom/bottom-sheet`, `@sentry/react-native` (lockfile from his machine).
+- Push: `PushBridge` at the root registers the device after sign-in (once per account, real devices only), saves the Expo token through `upsert_push_token`, opens `data.route` on tap (only safe in-app routes; `player`, `leaderboard`, `achievements`, `notifications`, `cosmetics` added), refreshes the inbox on arrival; sign-out removes this device's token first. `expo-notifications` config plugin with the brand colour.
+- Crash reporting: `lib/sentry.ts`, enabled only with `EXPO_PUBLIC_SENTRY_DSN`; root wrapped with `Sentry.wrap`.
+- Root wrapped with `GestureHandlerRootView` + `BottomSheetModalProvider`.
+- These are native changes: they reach phones with a new `eas build`, not OTA.
