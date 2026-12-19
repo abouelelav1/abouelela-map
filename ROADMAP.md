@@ -39,7 +39,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 ### Phase 0 — Lock the decisions
 - [x] 0.1 Google Play-only payments, free tournaments, one push-token table, cleanup, merged docs (PR #1).
 - [x] 0.2 Earn-only Coins economy: one price per item, server-side coin purchase with idempotency key and wallet lock, `grant_reward`, mission coin rewards, append-only ledger (migration 017).
-- [x] 0.3 CI green on Node 22; PR #1 merged into `main`.
+- [ ] 0.3 CI green on Node 22 (done); merge PR #1 into `main` (waiting for the owner — auto mode blocks me from merging).
 
 ### Phase 1 — Foundation
 - [ ] 1.1 Real Supabase project: apply 001–017, buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.

@@ -11,6 +11,7 @@ export type AuthErrorCode =
   | 'reset_link_expired'
   | 'reset_link_invalid'
   | 'same_password'
+  | 'otp_invalid'
   | 'unknown';
 
 export class AuthFailure extends Error {

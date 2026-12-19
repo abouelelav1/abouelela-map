@@ -17,6 +17,10 @@ export interface AuthService {
   signIn(email: string, password: string): Promise<void>;
   /** Returns true when the project requires e-mail confirmation before the first sign-in. */
   signUp(input: { email: string; password: string; displayName: string; locale: Locale }): Promise<{ needsConfirmation: boolean }>;
+  /** Confirms the sign-up with the code from the e-mail and signs the player in. */
+  verifySignUpOtp(email: string, code: string): Promise<void>;
+  /** Sends a new sign-up code. Throws `rate_limited` with the server wait time while cooling down. */
+  resendSignUpOtp(email: string): Promise<void>;
   /** E-mails a reset link that opens the app at /auth/reset. */
   sendPasswordReset(email: string): Promise<void>;
   /** Signs in with the recovery link so the password can be changed. */
@@ -46,6 +50,31 @@ class SupabaseAuthService implements AuthService {
     // Supabase returns a user with no identities when the e-mail is already registered.
     if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new AuthFailure('email_taken');
     return { needsConfirmation: !data.session };
+  }
+
+  async verifySignUpOtp(email: string, code: string) {
+    const { data, error } = await this.client.auth
+      .verifyOtp({ email: normalizeEmail(email), token: code, type: 'signup' })
+      .catch((e: unknown) => ({ data: { session: null }, error: e }));
+    if (error) {
+      const failure = toAuthFailure(error);
+      // Supabase answers a wrong or expired code with otp_expired ("Token has expired or is invalid").
+      throw failure.code === 'reset_link_expired' || failure.code === 'unknown' ? new AuthFailure('otp_invalid', failure.message) : failure;
+    }
+    if (!data.session) throw new AuthFailure('otp_invalid');
+  }
+
+  async resendSignUpOtp(email: string) {
+    const { error } = await this.client.auth
+      .resend({ type: 'signup', email: normalizeEmail(email) })
+      .catch((e: unknown) => ({ error: e }));
+    if (error) {
+      const message = String((error as { message?: string } | null)?.message ?? '');
+      const failure = toAuthFailure(error);
+      // Keep Supabase's text ("… after 37 seconds") so the screen can show the real wait.
+      if (failure.code === 'rate_limited' || /after \d+ seconds/i.test(message)) throw new AuthFailure('rate_limited', message);
+      throw failure;
+    }
   }
 
   async sendPasswordReset(email: string) {
@@ -87,6 +116,12 @@ class UnavailableAuthService implements AuthService {
     this.fail();
   }
   async signUp(): Promise<{ needsConfirmation: boolean }> {
+    this.fail();
+  }
+  async verifySignUpOtp() {
+    this.fail();
+  }
+  async resendSignUpOtp() {
     this.fail();
   }
   async sendPasswordReset() {
