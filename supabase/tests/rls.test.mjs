@@ -906,5 +906,73 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('022: guests can call only public definer functions ' + JSON.stringify(anonFns), anonFns.length === 0);
 }
 
+
+// 024: privacy settings, delete account, notification preferences
+{
+  const A = '00000000-0000-4000-9024-000000000001';
+  const B = '00000000-0000-4000-9024-000000000002';
+  const C = '00000000-0000-4000-9024-000000000003';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${A}', '{"display_name":"Private Pat"}'), ('${B}', '{"display_name":"Fan Bob"}'), ('${C}', '{"display_name":"Leaver Lee"}')`);
+  const numA = (await db.query(`select player_number from public.profiles where id = '${A}'`)).rows[0].player_number;
+  await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${A}', 0, 500, 'Leaderboard test', 'priv-key-0001')`);
+  const onBoard = async () => (await as('anon', null, `select player_number from public.get_xp_leaderboard(100)`)).rows.some((r) => String(r.player_number) === String(numA));
+  check('024: public profile is on the leaderboard', await onBoard());
+
+  await as('authenticated', A, `update public.profiles set profile_visibility = 'followers', hide_activity = true where id = '${A}'`);
+  check('024: followers-only card hidden from guests', (await as('anon', null, `select * from public.get_player_card(${numA})`)).rows.length === 0);
+  check('024: followers-only card hidden from non-followers', (await as('authenticated', B, `select * from public.get_player_card(${numA})`)).rows.length === 0);
+  await as('authenticated', B, `select public.set_follow(${numA}, true)`);
+  const seen = (await as('authenticated', B, `select * from public.get_player_card(${numA})`)).rows[0];
+  check('024: followers see the card, activity hidden', seen && seen.tournaments_played === null && seen.current_streak === null);
+  const own = (await as('authenticated', A, `select * from public.get_player_card(${numA})`)).rows[0];
+  check('024: the owner always sees full activity', own && own.current_streak !== null);
+
+  await as('authenticated', A, `update public.profiles set profile_visibility = 'private' where id = '${A}'`);
+  check('024: private card hidden even from followers', (await as('authenticated', B, `select * from public.get_player_card(${numA})`)).rows.length === 0);
+  check('024: admins still see a private card', (await as('authenticated', ADMIN, `select * from public.get_player_card(${numA})`)).rows.length === 1);
+  check('024: private profiles leave the leaderboard', !(await onBoard()));
+  await as('authenticated', A, `update public.profiles set profile_visibility = 'public', show_on_leaderboard = false where id = '${A}'`);
+  check('024: leaderboard opt-out', !(await onBoard()));
+  await expectError('024: unknown visibility refused', () => as('authenticated', A, `update public.profiles set profile_visibility = 'secret' where id = '${A}'`));
+
+  // Notification preferences and push targets
+  await db.exec(`insert into public.push_tokens (user_id, expo_push_token, platform) values ('${A}', 'ExponentPushToken[prefA]', 'android')`);
+  const targets = async (kind) => (await as('authenticated', ADMIN, `select * from public.push_targets(array['${A}']::uuid[], '${kind}')`)).rows.length;
+  check('024: pushes go out by default', (await targets('announcement')) === 1);
+  await as('authenticated', A, `insert into public.notification_preferences (user_id, announcements) values ('${A}', false)`);
+  check('024: muted category gets no push', (await targets('announcement')) === 0 && (await targets('match_resolved')) === 1);
+  check('024: account notices and gifts always arrive', (await targets('gift')) === 1 && (await targets('account_notice')) === 1);
+  check('024: quiet hours (wrapping midnight)', (await db.query(`select
+      public.push_allowed('${A}', 'match_resolved', '2026-12-19 23:30:00+02') as a,
+      public.push_allowed('${A}', 'match_resolved', '2026-12-19 12:00:00+02') as b`)).rows[0].a === true);
+  await as('authenticated', A, `update public.notification_preferences set quiet_start = 23, quiet_end = 8 where user_id = '${A}'`);
+  const q = (await db.query(`select
+      public.push_allowed('${A}', 'match_resolved', '2026-12-19 23:30:00+02') as night,
+      public.push_allowed('${A}', 'match_resolved', '2026-12-20 07:59:00+02') as dawn,
+      public.push_allowed('${A}', 'match_resolved', '2026-12-19 12:00:00+02') as noon,
+      public.push_allowed('${A}', 'gift', '2026-12-19 23:30:00+02') as gift`)).rows[0];
+  check('024: quiet hours block pushes at night only', q.night === false && q.dawn === false && q.noon === true && q.gift === true);
+  await expectError('024: quiet hours need both ends', () => as('authenticated', A, `update public.notification_preferences set quiet_end = null where user_id = '${A}'`));
+  await expectError('024: unknown time zone refused', () => as('authenticated', A, `update public.notification_preferences set time_zone = 'Mars/Base' where user_id = '${A}'`));
+  check('024: players cannot read others preferences', (await as('authenticated', B, `select user_id from public.notification_preferences`)).rows.length === 0);
+  await expectError('024: players cannot list push targets', () => as('authenticated', A, `select * from public.push_targets(array['${A}']::uuid[], 'gift')`));
+
+  // Delete account
+  await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${C}', 50, 50, 'Before delete', 'del-key-0001')`);
+  await as('authenticated', C, `select public.set_follow(${numA}, true)`);
+  await expectError('024: deletion needs the typed confirmation', () => as('authenticated', C, `select public.delete_my_account('yes')`));
+  await expectError('024: guests cannot delete accounts', () => as('anon', null, `select public.delete_my_account('DELETE')`));
+  await expectError('024: admins cannot self-delete', () => as('authenticated', ADMIN, `select public.delete_my_account('DELETE')`));
+  await as('authenticated', C, `select public.delete_my_account('DELETE')`);
+  const gone = (await db.query(`select
+      (select count(*)::int from auth.users where id = '${C}') as users,
+      (select count(*)::int from public.profiles where id = '${C}') as profiles,
+      (select count(*)::int from public.wallets where user_id = '${C}') as wallets,
+      (select count(*)::int from public.wallet_transactions where user_id = '${C}') as txns,
+      (select count(*)::int from public.user_follows where follower_id = '${C}') as follows`)).rows[0];
+  check('024: delete account removes the user and their data', gone.users === 0 && gone.profiles === 0 && gone.wallets === 0 && gone.txns === 0 && gone.follows === 0);
+  await expectError('024: the ledger stays append-only otherwise', () => db.query(`delete from public.wallet_transactions where user_id = '${A}'`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);
