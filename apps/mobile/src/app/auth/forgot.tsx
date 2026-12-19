@@ -1,4 +1,4 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,12 +12,15 @@ import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { resendWait } from '@/domain/account/recovery';
 import { validateEmail, type FieldError } from '@/domain/account/validation';
+import { SignUpOtpCard } from '@/features/account/SignUpOtpCard';
 import { authStyles } from '@/features/account/authStyles';
 import { getAuthService, toAuthFailure, type AuthErrorCode } from '@/services/auth/authService';
 
 /**
- * Forgot password: sends a Supabase reset e-mail whose link opens /auth/reset in the app.
- * The confirmation is the same whether or not the address has an account (no enumeration).
+ * Forgot password: sends a Supabase reset e-mail with a 6-digit code (and a link to /auth/reset).
+ * The player types the code here, which signs them in, then sets a new password on /auth/reset.
+ * Codes avoid e-mail apps that block `mobapro://` links. The confirmation is the same whether or
+ * not the address has an account (no enumeration).
  */
 export default function ForgotPasswordScreen() {
   const { t } = useTranslation();
@@ -61,6 +64,19 @@ export default function ForgotPasswordScreen() {
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={authStyles.root}>
           <ScrollView contentContainerStyle={authStyles.content} keyboardShouldPersistTaps="handled">
             <BackHeader title={t('account.forgotTitle')} subtitle={t('account.forgotSubtitle')} />
+            {sentAt !== null ? (
+              <>
+                <Text style={authStyles.success} accessibilityLiveRegion="polite">
+                  {t('account.resetSent')}
+                </Text>
+                <SignUpOtpCard
+                  purpose="recovery"
+                  email={email}
+                  onVerified={() => router.replace('/auth/reset?via=code' as Href)}
+                  onChangeEmail={() => setSentAt(null)}
+                />
+              </>
+            ) : (
             <GradientCard contentStyle={authStyles.card}>
               <FormField
                 label={t('account.email')}
@@ -78,11 +94,6 @@ export default function ForgotPasswordScreen() {
                 returnKeyType="send"
                 onSubmitEditing={() => void send()}
               />
-              {sentAt !== null ? (
-                <Text style={authStyles.success} accessibilityLiveRegion="polite">
-                  {t('account.resetSent')}
-                </Text>
-              ) : null}
               {failure ? (
                 <Text style={authStyles.failure} accessibilityLiveRegion="assertive">
                   {t(`account.errors.${failure}`)}
@@ -94,6 +105,7 @@ export default function ForgotPasswordScreen() {
                 disabled={busy || wait > 0 || !auth.available}
               />
             </GradientCard>
+            )}
             <View style={authStyles.switch}>
               <Link href="/auth/login" replace style={authStyles.link}>
                 {t('account.backToLogin')}

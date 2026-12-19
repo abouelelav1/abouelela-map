@@ -17,6 +17,8 @@ interface Props {
   onVerified: () => void;
   /** Go back to the form to fix the e-mail. */
   onChangeEmail: () => void;
+  /** `signup` confirms a new account; `recovery` signs in with the password-reset code. */
+  purpose?: 'signup' | 'recovery';
 }
 
 /**
@@ -24,7 +26,7 @@ interface Props {
  * autofill and Arabic-Indic digits work), auto-submit when complete, resend with a cooldown
  * that follows the server's own wait time.
  */
-export function SignUpOtpCard({ email, onVerified, onChangeEmail }: Props) {
+export function SignUpOtpCard({ email, onVerified, onChangeEmail, purpose = 'signup' }: Props) {
   const { t } = useTranslation();
   const auth = getAuthService();
   const input = useRef<ComponentRef<typeof TextInput>>(null);
@@ -49,7 +51,7 @@ export function SignUpOtpCard({ email, onVerified, onChangeEmail }: Props) {
     setFailure(null);
     setNotice(null);
     try {
-      await auth.verifySignUpOtp(email, value);
+      await (purpose === 'recovery' ? auth.verifyRecoveryOtp(email, value) : auth.verifySignUpOtp(email, value));
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       onVerified();
     } catch (error) {
@@ -75,7 +77,7 @@ export function SignUpOtpCard({ email, onVerified, onChangeEmail }: Props) {
     setFailure(null);
     setNotice(null);
     try {
-      await auth.resendSignUpOtp(email);
+      await (purpose === 'recovery' ? auth.sendPasswordReset(email) : auth.resendSignUpOtp(email));
       setCooldown(undefined);
       setLastSentAt(Date.now());
       setNow(Date.now());
@@ -99,7 +101,7 @@ export function SignUpOtpCard({ email, onVerified, onChangeEmail }: Props) {
   return (
     <GradientCard variant="highlight" contentStyle={styles.card}>
       <MailCheck size={36} color={colors.goldHighlight} />
-      <Text style={styles.title}>{t('account.otpTitle')}</Text>
+      <Text style={styles.title}>{purpose === 'recovery' ? t('account.resetCodeTitle') : t('account.otpTitle')}</Text>
       <Text style={styles.body}>{t('account.otpBody', { email })}</Text>
 
       <Pressable

@@ -1,5 +1,5 @@
 import * as Linking from 'expo-linking';
-import { Link } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,11 +23,14 @@ type Phase = 'checking' | 'ready' | 'invalid' | 'done';
 /**
  * Target of the reset e-mail (mobapro://auth/reset…). It signs in with the recovery link, then
  * lets the player choose a new password. Works with the implicit (#tokens) and PKCE (?code) flows.
+ * `?via=code`: the player already signed in with the e-mailed code on /auth/forgot.
  */
 export default function ResetPasswordScreen() {
   const { t } = useTranslation();
   const auth = getAuthService();
   const url = Linking.useURL();
+  const { via } = useLocalSearchParams<{ via?: string }>();
+  const viaCode = via === 'code';
   const handled = useRef<string | null>(null);
   const [phase, setPhase] = useState<Phase>('checking');
   const [failure, setFailure] = useState<AuthErrorCode | null>(auth.available ? null : 'unavailable');
@@ -36,6 +39,10 @@ export default function ResetPasswordScreen() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    if (viaCode && auth.available) {
+      setPhase('ready');
+      return;
+    }
     if (!auth.available) {
       setPhase('invalid');
       return;
@@ -60,7 +67,7 @@ export default function ResetPasswordScreen() {
     return () => {
       alive = false;
     };
-  }, [auth, url]);
+  }, [auth, url, viaCode]);
 
   const set = (key: keyof NewPasswordForm) => (value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
