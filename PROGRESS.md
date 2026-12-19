@@ -230,3 +230,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - App: Player ID and day streak tiles on the profile, daily check-in once per session, leaderboard screen (podium, "your rank"), achievements screen (earned first, rewards, progress); skeleton / empty / error states, AR + EN.
 - Tests: 22 DB assertions for 018; progression rules unit tests.
 
+
+## Live project setup (2026-12-19)
+- Supabase: branded bilingual "Confirm sign up" OTP email template saved; email OTP length set to 6 digits (matches the app). Read-only data check before 016–018: `push_tokens` and `notifications` already exist, `user_push_tokens` empty, no wallet coin balances, no item with two prices, no web payment orders, no paid tournaments (2 profiles, 2 ledger rows). Migrations 016–018 NOT applied yet — waiting for the owner.
+- Expo: `app.json` now carries `owner`, `extra.eas.projectId` and `updates.url` for `laden1/moba-pro`.

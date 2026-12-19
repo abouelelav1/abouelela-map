@@ -42,9 +42,9 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 0.3 CI green on Node 22 (done); merge PR #1 into `main` (waiting for the owner — auto mode blocks me from merging).
 
 ### Phase 1 — Foundation
-- [ ] 1.1 Real Supabase project: apply 001–017, buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
+- [ ] 1.1 Real Supabase project (001–015 applied; live data check 2026-12-19 found nothing that 016–018 would break — waiting for the owner's go to apply 016–018), buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
 - [x] 1.2 Email OTP sign-up in the app: 6-box code entry (paste / autofill / Arabic digits), auto-verify, resend with the server's cooldown, "confirm with a code" from login, branded template in `supabase/templates/confirm-signup.html`. Owner: paste the template in the Supabase dashboard (it must contain `{{ .Token }}`).
-- [ ] 1.3 OTA: runtime version (`appVersion` policy) and EAS channels are set; still needed: `eas update:configure` to add the project id / updates URL (Expo project `laden1/moba-pro`), then an update tested on a release build.
+- [ ] 1.3 OTA: runtime version (`appVersion` policy), EAS channels, `owner: laden1`, `extra.eas.projectId` and `updates.url` (Expo project `laden1/moba-pro`) are set; still needed: a new release build with these settings, then an update tested on it.
 - [ ] 1.4 Native libraries: gesture handler + root view, toast, bottom sheet, pager view, Skia / Lottie only where used; one development build tested on a real Android phone.
 - [ ] 1.5 Push notifications end to end (`expo-notifications`, permission, token after sign-in, removal on sign-out, deep links, admin dispatcher).
 - [ ] 1.6 Analytics + crash reporting; final native APK (`versionCode` bump); later changes ship as OTA when they need no native change.

@@ -57,7 +57,10 @@
       "typedRoutes": true
     },
     "extra": {
-      "supportsRTL": true
+      "supportsRTL": true,
+      "eas": {
+        "projectId": "c8ff5bb6-3d5d-43f7-a4ff-fd3f23031826"
+      }
     },
     "runtimeVersion": {
       "policy": "appVersion"
@@ -65,7 +68,9 @@
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
-    }
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/c8ff5bb6-3d5d-43f7-a4ff-fd3f23031826"
+    },
+    "owner": "laden1"
   }
 }
