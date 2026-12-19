@@ -8,7 +8,8 @@ export type NotificationKind =
   | 'support_reply'
   | 'announcement'
   | 'gift'
-  | 'account_notice';
+  | 'account_notice'
+  | 'tournament_reminder';
 
 export interface NotificationLocalized {
   ar: string;

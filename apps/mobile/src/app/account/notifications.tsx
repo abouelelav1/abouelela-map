@@ -15,7 +15,7 @@ import { useLocale } from '@/hooks/useLocale';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 const CATEGORY_TEXT: Record<PreferenceCategory, { ar: [string, string]; en: [string, string] }> = {
-  tournaments: { ar: ['البطولات', 'الجدول جاهز، ونتايج الماتشات.'], en: ['Tournaments', 'Bracket ready and match results.'] },
+  tournaments: { ar: ['البطولات', 'تذكير قبل البطولة، والجدول جاهز، ونتايج الماتشات.'], en: ['Tournaments', 'Start reminders, bracket ready and match results.'] },
   social: { ar: ['المتابعين', 'لما حد يتابعك.'], en: ['Followers', 'When someone follows you.'] },
   support: { ar: ['الدعم الفني', 'ردود فريق الدعم على تذاكرك.'], en: ['Support', 'Replies to your tickets.'] },
   announcements: { ar: ['الأخبار والعروض', 'إعلانات MOBA PRO والعروض.'], en: ['News & offers', 'MOBA PRO announcements and offers.'] },

@@ -308,3 +308,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## 2.5 Full player profile (2026-12-19)
 - Migration 026: `bio` (≤160), self-reported `in_game_rank` (Warrior → Mythical Immortal), `languages`, `play_times`, `showcased_achievement_ids` (≤3, earned only, trigger-checked); `get_player_profile(number)` returns the extras plus a 15-item activity feed (achievements, tournaments joined / won), honouring 024 privacy and hidden activity. 9 DB checks.
 - App: profile extras on the player card (about, roles, main heroes, languages, play times, showcase, activity), new `/account/profile-details` editor, link from Profile. Domain tests.
+
+## 3.1 (part) Tournament reminders + server push delivery (2026-12-19)
+- Migration 027: `queue_tournament_reminders()` (one in-app reminder per registered player / roster member about an hour before start), `deliver_pending_pushes()` (Expo push through pg_net for server-created notifications, preferences and quiet hours respected, rows marked before sending so nothing goes twice; admin-dispatched rows are left to the dashboard), new kind `tournament_reminder` (tournaments category). pg_cron: reminders every 10 min, delivery every minute. 4 DB checks.
