@@ -29,6 +29,11 @@
 - Offline Game Knowledge uses read-only versioned local SQLite synced from JSON/Supabase `data_versions`.
 - Never fabricate live official MLBB player stats; always label data source (`editorial` vs `reference` vs `community`) and `game_version`.
 
+## Ownership split (owner decision 2026-12-19)
+- **Gemini owns the visual identity** (theme, `components/ui`, icons and artwork, screen styling, motion). Its rules are in `GEMINI.md`.
+- **Claude owns everything else**: database, RLS, Edge Functions, domain / services / repositories / hooks, screen logic and states, tests, CI, releases and OTA, and reviewing + merging Gemini's `ui/*` branches.
+- Claude does not redesign the look; when logic work needs UI, it builds a plain, fully-stated screen with the existing components and leaves the styling to Gemini.
+
 ## Team Operating Model (8 roles — every phase passes all 8 gates)
 We work as a full product team building a flagship commercial product: Egypt first, then the Arab world, then global, and fit to demo to partner stores, sponsors and large companies.
 1. **Product Architect:** real daily value for players, full extensibility (the platform's 23 sections plug in without rebuilds), and readiness for partnerships and monetization.
