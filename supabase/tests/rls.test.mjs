@@ -857,5 +857,54 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('021: players cannot read app statistics', () => as('authenticated', USER, `select public.admin_user_stats()`));
 }
 
+
+// 022 / ROADMAP 1.7: security review — a regular player cannot tamper with money, rewards or roles
+{
+  const T = '00000000-0000-4000-9022-000000000001';
+  const OTHER_T = '00000000-0000-4000-9022-000000000002';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${T}', '{"display_name":"Tamper"}'), ('${OTHER_T}', '{"display_name":"Victim"}')`);
+  const blocked = async (name, sql) => {
+    let changed = 0;
+    try {
+      changed = (await as('authenticated', T, sql)).rows.length;
+    } catch {
+      changed = 0;
+    }
+    check('022: ' + name, changed === 0);
+  };
+  const item = (await db.query(`select id from public.cosmetic_items where deleted_at is null limit 1`)).rows[0].id;
+  const ach = (await db.query(`select id from public.achievements limit 1`)).rows[0].id;
+  await blocked('cannot raise own coins', `update public.wallets set coins_balance = 999999 where user_id = '${T}' returning user_id`);
+  await blocked('cannot write a wallet transaction', `insert into public.wallet_transactions (user_id, kind, coins_delta, xp_delta, coins_balance_after, xp_balance_after) values ('${T}', 'reward', 500, 0, 500, 0) returning id`);
+  await blocked('cannot give self a cosmetic', `insert into public.user_cosmetics (user_id, cosmetic_id, source) values ('${T}', '${item}', 'grant') returning user_id`);
+  await blocked('cannot give self an achievement', `insert into public.user_achievements (user_id, achievement_id) values ('${T}', '${ach}') returning user_id`);
+  await blocked('cannot make self admin', `insert into public.admin_roles (user_id, role) values ('${T}', 'super_admin') returning user_id`);
+  await blocked('cannot notify other players', `insert into public.notifications (user_id, kind, title, body) values ('${OTHER_T}', 'gift', '{"ar":"x","en":"x"}', '{"ar":"x","en":"x"}') returning id`);
+  await blocked('cannot fake a streak', `update public.user_streaks set current_streak = 999 returning user_id`);
+  await blocked('cannot fake mission progress', `update public.user_mission_progress set progress = 999, completed_at = now() returning user_id`);
+  await blocked('cannot read the audit log', `select id from public.audit_logs`);
+  await blocked('cannot read raw analytics', `select id from public.analytics_events`);
+  await blocked('cannot read other profiles', `select id from public.profiles where id = '${OTHER_T}'`);
+  await blocked('cannot read another player wallet', `select user_id from public.wallets where user_id = '${OTHER_T}'`);
+  await blocked('cannot read other players achievements', `select user_id from public.user_achievements where user_id <> '${T}'`);
+  check('022: guests cannot list achievement owners', (await as('anon', null, `select user_id from public.user_achievements`)).rows.length === 0);
+  await expectError('022: guests cannot call player RPCs', () => as('anon', null, `select public.claim_mission_reward('${ach}')`));
+
+  // Own notifications: read status only
+  await db.exec(`insert into public.notifications (user_id, kind, title, body) values ('${T}', 'gift', '{"ar":"هدية","en":"Gift"}', '{"ar":"x","en":"x"}')`);
+  check('022: player can mark own notification read', (await as('authenticated', T, `update public.notifications set read_at = now() where user_id = '${T}' returning id`)).rows.length === 1);
+  await expectError('022: player cannot rewrite a notification', () => as('authenticated', T, `update public.notifications set title = '{"ar":"مزيف","en":"Fake"}' where user_id = '${T}'`));
+
+  // Catalog checks: every SECURITY DEFINER function pins search_path; guests reach only the allowed ones
+  const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
+  check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
+  const ANON_OK = new Set(['is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
+    .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
+  check('022: guests can call only public definer functions ' + JSON.stringify(anonFns), anonFns.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);
