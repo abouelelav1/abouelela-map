@@ -20,6 +20,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { GameDataProvider } from '@/db';
+import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
 import { PushBridge } from '@/features/notifications/PushBridge';
 import { detectDeviceLocale, initI18n, isRTLLocale } from '@/i18n';
 import { applyLayoutDirection } from '@/lib/direction';
@@ -126,6 +127,7 @@ function RootLayout() {
                   <Stack.Screen name="cosmetics" options={{ animation: 'slide_from_bottom' }} />
                 </Stack>
               </GameDataProvider>
+              <OtaUpdateBanner />
             </BottomSheetModalProvider>
           </ThemeProvider>
         </QueryClientProvider>

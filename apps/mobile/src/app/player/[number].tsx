@@ -1,13 +1,16 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Share2, UserCheck, UserPlus } from 'lucide-react-native';
 import { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { GlowRing } from '@/components/ui/GlowRing';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -18,7 +21,7 @@ import { useFollow, useMyPlayerCard, usePlayerCard } from '@/features/progressio
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
 import { ProgressionError } from '@/services/progression/progressionService';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
 
 /** Public player card: `mobapro://player/<number>`. Guests can view; signed-in players can follow. */
 export default function PlayerCardScreen() {
@@ -63,7 +66,7 @@ export default function PlayerCardScreen() {
   return (
     <GradientBackground>
       <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <BackHeader title={isAr ? 'كارت اللاعب' : 'Player card'} />
 
           {notFound ? (
@@ -74,7 +77,7 @@ export default function PlayerCardScreen() {
             />
           ) : card.isPending ? (
             <View style={styles.gapCol}>
-              <SkeletonBlock height={150} rounded={radius.xl} />
+              <SkeletonBlock height={190} rounded={radius.xl} />
               <SkeletonBlock height={160} rounded={radius.xl} />
             </View>
           ) : card.isError || !c ? (
@@ -85,49 +88,71 @@ export default function PlayerCardScreen() {
             />
           ) : (
             <>
-              <GradientCard variant="highlight" glow contentStyle={styles.hero}>
-                <View style={styles.avatar}>
-                  <Text style={styles.avatarText}>{c.displayName.trim().slice(0, 2).toUpperCase() || '?'}</Text>
-                </View>
-                <Text style={styles.name} numberOfLines={1}>
-                  {c.displayName}
-                  {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
-                </Text>
-                <Text numeric style={styles.id}>
-                  {formatPlayerNumber(c.playerNumber)} · {isAr ? `مستوى ${c.level}` : `Level ${c.level}`}
-                </Text>
-                {since && !Number.isNaN(since.getTime()) ? (
-                  <Text style={styles.since}>
-                    {isAr ? 'عضو من ' : 'Member since '}
-                    {since.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric' })}
-                  </Text>
-                ) : null}
-                <View style={styles.actions}>
-                  {isMe ? null : (
-                    <Pressable
-                      onPress={onFollow}
-                      disabled={follow.toggle.isPending || follow.loading}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: follow.following }}
-                      style={({ pressed }) => [styles.followBtn, follow.following && styles.following, pressed && styles.pressed]}
-                    >
-                      {follow.following ? <UserCheck size={16} color={colors.text} /> : <UserPlus size={16} color={colors.text} />}
-                      <Text style={styles.followText}>
-                        {follow.following ? (isAr ? 'متابَع' : 'Following') : isAr ? 'تابع' : 'Follow'}
+              <Animated.View entering={FadeInDown.duration(260)}>
+                <GradientCard variant="highlight" glow contentStyle={styles.hero}>
+                  <View style={styles.avatarWrap}>
+                    <GlowRing size={88} color={colors.goldHighlight}>
+                      <LinearGradient colors={gradients.primary} style={styles.avatar}>
+                        <Text style={styles.avatarText}>{c.displayName.trim().slice(0, 2).toUpperCase() || '?'}</Text>
+                      </LinearGradient>
+                    </GlowRing>
+                    <LinearGradient colors={gradients.gold} style={[styles.levelPill, shadow.card]}>
+                      <Text numeric style={styles.levelText}>
+                        LV {c.level}
                       </Text>
-                    </Pressable>
-                  )}
-                  <Pressable onPress={onShare} accessibilityRole="button" style={({ pressed }) => [styles.shareBtn, pressed && styles.pressed]}>
-                    <Share2 size={16} color={colors.goldHighlight} />
-                    <Text style={styles.shareText}>{isAr ? 'شارك الكارت' : 'Share card'}</Text>
-                  </Pressable>
-                </View>
-                {follow.toggle.isError ? (
-                  <Text style={styles.error}>{isAr ? 'مقدرناش نحدّث المتابعة. جرّب تاني.' : 'Could not update follow. Try again.'}</Text>
-                ) : null}
-              </GradientCard>
+                    </LinearGradient>
+                  </View>
 
-              <View style={styles.grid}>
+                  <Text style={styles.name} numberOfLines={1}>
+                    {c.displayName}
+                    {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
+                  </Text>
+                  <View style={styles.idPill}>
+                    <Text numeric style={styles.id}>
+                      {formatPlayerNumber(c.playerNumber)}
+                    </Text>
+                  </View>
+                  {since && !Number.isNaN(since.getTime()) ? (
+                    <Text style={styles.since}>
+                      {isAr ? 'عضو من ' : 'Member since '}
+                      {since.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric' })}
+                    </Text>
+                  ) : null}
+
+                  <View style={styles.actions}>
+                    {isMe ? null : (
+                      <Pressable
+                        onPress={onFollow}
+                        disabled={follow.toggle.isPending || follow.loading}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: follow.following }}
+                        style={({ pressed }) => [styles.followWrap, pressed && styles.pressed]}
+                      >
+                        {follow.following ? (
+                          <View style={[styles.followBtn, styles.following]}>
+                            <UserCheck size={16} color={colors.text} />
+                            <Text style={styles.followText}>{isAr ? 'متابَع' : 'Following'}</Text>
+                          </View>
+                        ) : (
+                          <LinearGradient colors={gradients.accent} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.followBtn}>
+                            <UserPlus size={16} color={colors.text} />
+                            <Text style={styles.followText}>{isAr ? 'تابع' : 'Follow'}</Text>
+                          </LinearGradient>
+                        )}
+                      </Pressable>
+                    )}
+                    <Pressable onPress={onShare} accessibilityRole="button" style={({ pressed }) => [styles.shareBtn, pressed && styles.pressed]}>
+                      <Share2 size={16} color={colors.goldHighlight} />
+                      <Text style={styles.shareText}>{isAr ? 'شارك الكارت' : 'Share card'}</Text>
+                    </Pressable>
+                  </View>
+                  {follow.toggle.isError ? (
+                    <Text style={styles.error}>{isAr ? 'مقدرناش نحدّث المتابعة. جرّب تاني.' : 'Could not update follow. Try again.'}</Text>
+                  ) : null}
+                </GradientCard>
+              </Animated.View>
+
+              <Animated.View entering={FadeInDown.delay(80).duration(260)} style={styles.grid}>
                 <StatTile value={c.xp.toLocaleString('en-US')} label="XP" icon="flash" accent={colors.primaryHover} style={styles.kpi} />
                 <StatTile value={String(c.currentStreak)} label={isAr ? 'أيام ورا بعض' : 'Day streak'} icon="flame" accent={colors.goldHighlight} style={styles.kpi} />
                 <StatTile value={String(c.followers)} label={isAr ? 'متابعين' : 'Followers'} icon="people" accent={colors.success} style={styles.kpi} />
@@ -140,10 +165,10 @@ export default function PlayerCardScreen() {
                   accent={colors.gold}
                   style={styles.kpi}
                 />
-              </View>
+              </Animated.View>
 
               {isMe ? (
-                <GradientButton label={isAr ? 'إنجازاتي' : 'My achievements'} variant="ghost" onPress={() => router.push('/achievements')} />
+                <GradientButton label={isAr ? 'إنجازاتي' : 'My achievements'} variant="gold" onPress={() => router.push('/achievements')} />
               ) : null}
             </>
           )}
@@ -158,22 +183,24 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.md },
   gapCol: { gap: spacing.md },
   hero: { alignItems: 'center', gap: spacing.xs, padding: spacing.xl },
-  avatar: {
-    width: 72,
-    height: 72,
-    borderRadius: radius.pill,
-    borderWidth: 2,
-    borderColor: colors.goldHighlight,
-    backgroundColor: colors.primaryMuted,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.sm,
-  },
-  avatarText: { color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.black },
+  avatarWrap: { alignItems: 'center', marginBottom: spacing.sm },
+  avatar: { width: 70, height: 70, borderRadius: 35, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black },
+  levelPill: { marginTop: -12, paddingHorizontal: spacing.md, paddingVertical: 3, borderRadius: radius.pill },
+  levelText: { color: colors.background, fontSize: fontSize.xs, fontWeight: fontWeight.black, letterSpacing: 0.5 },
   name: { color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.black },
-  id: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.bold },
-  since: { color: colors.textSecondary, fontSize: fontSize.xs },
+  idPill: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+    backgroundColor: colors.chip,
+    borderWidth: 1,
+    borderColor: colors.glowBorder,
+  },
+  id: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  since: { color: colors.textSecondary, fontSize: fontSize.xs, marginTop: 2 },
   actions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
+  followWrap: { borderRadius: radius.pill, overflow: 'hidden' },
   followBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -181,7 +208,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
   },
   following: { backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
   followText: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
@@ -192,11 +218,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     borderRadius: radius.pill,
+    backgroundColor: colors.goldMuted,
     borderWidth: 1,
     borderColor: colors.goldHighlight,
   },
   shareText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
-  pressed: { opacity: 0.8 },
+  pressed: { opacity: 0.85 },
   error: { color: colors.danger, fontSize: fontSize.xs, marginTop: spacing.xs },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   kpi: { flexBasis: '31%', flexGrow: 1 },
