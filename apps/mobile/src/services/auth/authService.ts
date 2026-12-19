@@ -21,8 +21,10 @@ export interface AuthService {
   verifySignUpOtp(email: string, code: string): Promise<void>;
   /** Sends a new sign-up code. Throws `rate_limited` with the server wait time while cooling down. */
   resendSignUpOtp(email: string): Promise<void>;
-  /** E-mails a reset link that opens the app at /auth/reset. */
+  /** E-mails a reset code (and a link that opens the app at /auth/reset). */
   sendPasswordReset(email: string): Promise<void>;
+  /** Signs in with the 6-digit code from the reset e-mail so the password can be changed. */
+  verifyRecoveryOtp(email: string, code: string): Promise<void>;
   /** Signs in with the recovery link so the password can be changed. */
   beginRecovery(link: RecoveryLink): Promise<void>;
   updatePassword(password: string): Promise<void>;
@@ -84,6 +86,16 @@ class SupabaseAuthService implements AuthService {
     if (error) throw toAuthFailure(error);
   }
 
+  async verifyRecoveryOtp(email: string, code: string) {
+    const { error } = await this.client.auth
+      .verifyOtp({ email: normalizeEmail(email), token: code, type: 'recovery' })
+      .catch((e: unknown) => ({ error: e }));
+    if (error) {
+      const failure = toAuthFailure(error);
+      throw failure.code === 'reset_link_expired' || failure.code === 'unknown' ? new AuthFailure('otp_invalid', failure.message) : failure;
+    }
+  }
+
   async beginRecovery(link: RecoveryLink) {
     if (link.kind === 'error') throw new AuthFailure(link.reason === 'expired' ? 'reset_link_expired' : 'reset_link_invalid');
     if (link.kind === 'none') throw new AuthFailure('reset_link_invalid');
@@ -125,6 +137,9 @@ class UnavailableAuthService implements AuthService {
     this.fail();
   }
   async sendPasswordReset() {
+    this.fail();
+  }
+  async verifyRecoveryOtp() {
     this.fail();
   }
   async beginRecovery() {

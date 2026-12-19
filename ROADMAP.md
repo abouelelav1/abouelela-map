@@ -41,51 +41,76 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 0.2 Earn-only Coins economy: one price per item, server-side coin purchase with idempotency key and wallet lock, `grant_reward`, mission coin rewards, append-only ledger (migration 017).
 - [x] 0.3 CI green on Node 22; PR #1 merged into `main`.
 
-### Phase 1 — Foundation
-- [ ] 1.1 Real Supabase project (001–019 applied and recorded in `supabase_migrations.schema_migrations` on 2026-12-19; SMTP fixed with a Gmail app password, sign-up codes arrive), buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
-- [x] 1.2 Email OTP sign-up in the app: 6-box code entry (paste / autofill / Arabic digits), auto-verify, resend with the server's cooldown, "confirm with a code" from login, branded template in `supabase/templates/confirm-signup.html`. Owner: paste the template in the Supabase dashboard (it must contain `{{ .Token }}`).
-- [ ] 1.3 OTA: runtime version (`appVersion` policy), EAS channels, `owner: laden1`, `extra.eas.projectId` and `updates.url` (Expo project `laden1/moba-pro`) are set; CI now publishes an OTA update to the `preview` channel after every green push to `main` that touches the app (needs the `EXPO_TOKEN` repo secret); still needed: a new release build with these settings, then an update tested on it.
-- [ ] 1.4 Native libraries: gesture handler + root view and bottom-sheet provider are installed and wired (2026-12-19); still needed: a development / preview build tested on a real Android phone, then use bottom sheets in the Phase 2 screens.
-- [ ] 1.5 Push notifications: app side done (permission after sign-in, Expo token saved with `upsert_push_token`, Android channel, tap opens the safe in-app route, inbox refresh, token removed on sign-out); still needed: a new build, then a test push from the admin dispatcher.
-- [ ] 1.6 Crash reporting: Sentry wired (off unless `EXPO_PUBLIC_SENTRY_DSN` is set; no PII, account id only). Still needed: Sentry project + DSN in EAS env, analytics uploader, final native APK (`versionCode` bump).
+### Phase 1 — Foundation & operations
+- [x] 1.0 Email OTP sign-up (6-digit code, resend with cooldown, branded template).
+- [ ] 1.1 Password reset by 6-digit e-mail code (also the `mobapro://auth/reset` link as a fallback) + branded "Reset password" template.
+- [ ] 1.2 Push notifications + OTA tested on the 1.1.0 build; test push from the admin dispatcher.
+- [ ] 1.3 Crash reporting (Sentry) verified with a test error (account id only).
+- [ ] 1.4 Growth analytics: events table in Supabase, funnels, D1/D7/D30 retention, top screens and exits, tournament / search / invite usage, admin dashboard. No personal data.
+- [ ] 1.5 Supabase production: storage buckets, `pg_cron` jobs, first `super_admin`.
+- [ ] 1.6 Monitoring & backups: error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
+- [ ] 1.7 RLS / permissions / security review of every table plus common attack tests.
+- [ ] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics.
 
-### Phase 2 — Identity & Home
-- [ ] 2.1 Design system pass (tokens, skeleton / empty / error components, animation presets) without removing existing features.
-- [x] 2.2 Home dashboard: player summary (name, Player ID, level + XP bar, Coins, streak, inbox bell with unread badge, guest sign-up prompt), featured tournament (open seats first, then live, then next; hidden states never broken), meta spotlight, 8 tools + "All tools", sponsored, featured heroes, top 3 players, top counters, dataset KPIs.
-- [x] 2.3 Floating bottom navigation: rounded bar above the gesture area, centre Draft button opening the Draft Assistant full screen, Explore moved to Home "All tools" (route kept), Android back returns to Home first.
-- [ ] 2.4 Global search: heroes, players, teams, tournaments, streams.
-- [x] 2.5 Player ID, levels, achievements, streaks, leaderboards, follows — migration 018 + 019 (follow by player number, audited achievement edits); app: Player ID + streak on the profile, daily check-in, leaderboard (rows open the player card), achievements, public player card `mobapro://player/<number>` with follow / unfollow (optimistic) and share; admin: achievements editor (create, edit, pause; rewards earn-only).
+### Phase 2 — Identity & account
+- [ ] 2.1 Design system unification + rank emblems, avatar frames, achievement badges (Gemini).
+- [x] 2.2 Home dashboard and floating tab bar with centre Draft.
+- [ ] 2.3 Global search: heroes (offline, AR + EN), players (number or name), teams, tournaments, recent searches.
+- [x] 2.4 Player ID, levels, achievements, streaks, leaderboard, follows, public player card, admin achievements editor (migrations 018–019).
+- [ ] 2.5 Full player profile: displayed badges, activity log, main heroes, roles, in-game rank, language and play times.
+- [ ] 2.6 Account & privacy settings: profile visibility, hide activity, change e-mail / password, **delete account** (Google Play requirement).
+- [ ] 2.7 Notification preferences per type (tournaments, follows, support, offers) and quiet hours.
 
-### Phase 3 — Tournaments complete → closed beta
-- [ ] 3.1 Multi-filter listing (type, status, date, server, slots, sponsor) and detail tabs (overview, bracket, matches, participants).
-- [ ] 3.2 Scheduling slots set by admin (1v1 sessions, 5v5 matches), auto-close full slots, reminders.
-- [ ] 3.3 No-show, rescheduling, admin override with audit, double elimination.
-- [ ] 3.4 Realtime registration seats, match status and results.
-- [ ] 3.5 Sponsors and prizes on tournaments; Coins / XP / badge rewards through `grant_reward`; share results.
-- [ ] 3.6 Team challenges (scrims); Streaming Center with stream links managed by admin.
-- [ ] 3.7 Closed testing with real players in Egypt (D1 / D7 retention, crashes).
+### Phase 3 — Tournaments → closed beta
+- [ ] 3.0 Split the large screens (tournament detail 851 lines, LFG 756, teams) with no visual change.
+- [ ] 3.1 Multi-filter listing, detail tabs, match schedule, auto-close full slots, reminders.
+- [ ] 3.2 No-show (forfeit after a grace period), rescheduling, withdrawal, disputes and refereeing.
+- [ ] 3.3 Results log and verification: proof image, both sides confirm, referee decision, full tournament change history.
+- [ ] 3.4 Realtime seats / match status / results; double elimination.
+- [ ] 3.5 Sponsors and prizes; Coins / XP / badge rewards through `grant_reward`; share results.
+- [ ] 3.6 Team challenges (scrims) and Streaming Center.
+- [ ] 3.7 Organizer dashboard: Organizer role granted by admins; organizers create and run tournaments (teams, player checks, schedule, results, prizes). Tournaments stay free; prizes only from sponsors.
+- [ ] 3.8 Closed beta with 30–50 players in Egypt (D1 / D7, crash rate < 1%).
 
-### Phase 4 — Heroes & Meta
-- [ ] 4.1 Win / pick / ban rates with source and date (never shown as official), meta tiers, synergies, lane recommendations.
-- [ ] 4.2 Splash art and skins from Supabase Storage with caching and fallbacks (never in the APK or store graphics).
-- [ ] 4.3 Favorites, recommended teammates, hero history; admin meta editor with dataset versions and incremental sync.
-- [ ] 4.4 Content depth: in-house guides for 40 heroes, notes for 50 items, reasons for 100 counters.
+### Phase 4 — Heroes, meta & game data
+- [ ] 4.1 Game Data Pipeline: per-patch import of heroes / items / emblems, review and approval before publish, rollback, source + date on every number.
+- [ ] 4.2 Data completeness for every hero and item, with an automatic gaps report.
+- [ ] 4.3 Win / pick / ban rates with source and date (never shown as official), tier lists.
+- [ ] 4.4 Synergies, roles and per-hero patch history.
+- [ ] 4.5 Splash art and skins from Supabase Storage with caching and fallbacks (never in the APK or store graphics).
+- [ ] 4.6 Admin meta editor (changes reach the app without a build).
+- [ ] 4.7 Content: guides for 40 heroes, notes for 50 items, reasons for 100 counters.
 
 ### Phase 5 — Draft
-- [ ] 5.1 Deeper analysis (damage balance, CC, durability, mobility, teamfight) with a radar chart; no full re-render per pick.
-- [ ] 5.2 Save / resume / share drafts and draft history.
-- [ ] 5.3 AI layer through an Edge Function (no keys in the app), timeout and fallback to the rules engine.
+- [ ] 5.0 Split the Draft screen (516 lines).
+- [ ] 5.1 Composition analysis (damage, CC, durability, mobility, teamfight) with a radar chart; no full re-render per pick.
+- [ ] 5.2 Counter and synergy analysis between both teams.
+- [ ] 5.3 Every recommendation explained in Arabic and English.
+- [ ] 5.4 Save / share drafts and draft history.
+- [ ] 5.5 AI layer through an Edge Function (no keys in the app), timeout and fallback to the rules engine.
+- [ ] 5.6 Recommendation quality: helpful / not helpful feedback and acceptance rate.
 
-### Phase 6 — Community & safety
-- [ ] 6.1 Feed: posts, media upload, comments and replies, reactions, follows, tags, pagination, realtime.
-- [ ] 6.2 Safety first: block, report, mute, moderation dashboard, rate limits, upload checks, policies for under-18 players.
-- [ ] 6.3 Creator hub (basic): creator pages, stream schedule, videos.
+### Phase 6 — Community & safety (safety first)
+- [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.
+- [ ] 6.2 Friends (mutual follows) and follow.
+- [ ] 6.3 Find players by rank / role / main hero / language / play times; squads and friend invites.
+- [ ] 6.4 Posts, comments, reactions, pagination, realtime.
+- [ ] 6.5 Reputation computed from real behaviour (match attendance, upheld reports, sportsmanship), never open voting.
+- [ ] 6.6 Direct messages between friends only, who-can-message-me, report a message, stricter rules for under-18 players.
+- [ ] 6.7 Creator pages, stream schedule, videos.
 
 ### Phase 7 — Monetization & launch
-- [ ] 7.1 Google Play Billing live + real `verify-google-play-receipt` (Android Publisher API, acknowledge, refunds through RTDN).
-- [ ] 7.2 MOBA PRO PLUS subscription (Google Play subscription; no competitive advantage, a free Draft stays useful).
-- [ ] 7.3 Store polish (categories, previews, seasonal offers), admin store / economy / transactions / revenue analytics, feature flags.
-- [ ] 7.4 Final QA (OTP, registration, brackets, sync, draft, wallet, notifications, RLS, offline, OTA, performance, accessibility), Play listing, privacy policy, data safety, release.
+- [ ] 7.0 Google Play Console account and service account (owner).
+- [ ] 7.1 Real Google Play Billing + server receipt verification.
+- [ ] 7.2 PLUS subscription (looks and comfort, no competitive advantage).
+- [ ] 7.3 Cosmetics store: categories, previews, seasonal offers.
+- [ ] 7.4 Restore purchases and manage subscriptions in the app.
+- [ ] 7.5 Payment and refund tests (RTDN).
+- [ ] 7.6 Privacy policy, terms of use, Data Safety.
+- [ ] 7.7 Launch and success metrics (installs, retention, subscriptions, crashes).
+
+### Admin & operations (grows every phase)
+Phase 1 users + statistics · Phase 2 XP and achievements (done) · Phase 3 tournaments, results, disputes, prizes, sponsors, organizers · Phase 4 game data and meta · Phase 6 reports and moderation · Phase 7 purchases, subscriptions, revenue · always: notifications (done).
 
 ### After launch
 Academy, paid coaching, creator revenue share, ELITE tier, clans / guilds — each needs legal and payment review first.

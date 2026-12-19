@@ -265,3 +265,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## Fix: updates not arriving (2026-12-19)
 - The 1.1.0 APK was built with versionCode 1 while older APKs on the phone had up to 4, so it could not install over them and the phone stayed on 1.0.0 (which correctly gets no 1.1.0 OTA). `android.versionCode` → 5.
+
+## Plan revised with the owner (2026-12-19)
+- ROADMAP phases 1–7 rewritten with the owner's additions (growth analytics, admin & operations, organizer dashboard, game data pipeline, player profile, privacy, notification preferences, squads, reputation, DMs after safety, restore purchases). Backups: daily to the owner's Google Drive until revenue pays for Supabase Pro.
+
+## 1.1 Password reset by code (2026-12-19)
+- `verifyRecoveryOtp` (verifyOtp type `recovery`); the forgot screen now shows the 6-digit code card after sending (resend = a new reset e-mail with the same cooldown), then opens `/auth/reset?via=code` to set the new password. The e-mailed link still works as a fallback. New template `supabase/templates/reset-password.html`.
