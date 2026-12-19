@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import {
+  Award,
   BadgeCheck,
   CalendarClock,
   Gem,
@@ -11,6 +12,7 @@ import {
   ShieldCheck,
   ShieldQuestion,
   Store,
+  Trophy,
   UserRound,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
@@ -35,6 +37,8 @@ import { useMyProfile, useSignOut } from '@/features/account/hooks';
 import { useMyBuilds } from '@/features/builds/hooks';
 import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
+import { formatPlayerNumber } from '@/domain/progression/rules';
+import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -53,6 +57,9 @@ export default function ProfileScreen() {
   const wallet = useWallet();
   const owned = useOwnedCosmetics();
   const xp = wallet.data?.xpBalance ?? null;
+  useDailyCheckIn();
+  const myCard = useMyPlayerCard();
+  const card = myCard.card.data;
   const signedIn = Boolean(userId);
   const profile = useMyProfile();
   const myBuilds = useMyBuilds();
@@ -118,6 +125,20 @@ export default function ProfileScreen() {
             />
             <StatTile value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} icon="flash" accent={colors.primaryHover} style={styles.kpi} />
             <StatTile value={String(owned.data?.length ?? 0)} label={t('profile.kpiOwned')} icon="sparkles" accent={colors.success} style={styles.kpi} />
+            <StatTile
+              value={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : '—'}
+              label={isAr ? 'رقم اللاعب' : 'Player ID'}
+              icon="id-card"
+              accent={colors.primaryHover}
+              style={styles.kpi}
+            />
+            <StatTile
+              value={String(card?.currentStreak ?? 0)}
+              label={isAr ? 'أيام ورا بعض' : 'Day streak'}
+              icon="flame"
+              accent={colors.goldHighlight}
+              style={styles.kpi}
+            />
           </View>
           {profile.data ? <AccountCard /> : null}
         </>
@@ -180,6 +201,20 @@ export default function ProfileScreen() {
       <View style={styles.links}>
         <ProfileLinkCard href="/cosmetics" title={t('profile.shop')} description={t('profile.shopDesc')} icon={Gem} stops={['#9333EA', '#4C1D95']} />
         <ProfileLinkCard href="/stores" title={t('profile.stores')} description={t('profile.storesDesc')} icon={Store} stops={['#FBBF24', '#B45309']} />
+        <ProfileLinkCard
+          href={"/leaderboard" as Href}
+          title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'}
+          description={isAr ? 'أعلى اللاعبين في الـ XP وترتيبك بينهم.' : 'Top players by XP and where you stand.'}
+          icon={Trophy}
+          stops={['#F59E0B', '#7C2D12']}
+        />
+        <ProfileLinkCard
+          href={"/achievements" as Href}
+          title={isAr ? 'الإنجازات' : 'Achievements'}
+          description={isAr ? 'إنجازات بتدي كوينز و XP.' : 'Achievements that pay Coins and XP.'}
+          icon={Award}
+          stops={['#7C3AED', '#312E81']}
+        />
       </View>
 
       <Text style={styles.section}>{t('profile.settings')}</Text>

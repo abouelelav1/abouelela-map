@@ -1,4 +1,4 @@
-﻿# ABOUELELA MAP — Progress Log
+﻿# MOBA PRO — Progress Log
 
 
 ## Task 1 — Monorepo foundation (2026-12-14)
@@ -195,3 +195,42 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Mobile:** verification screen picks and uploads the screenshot (expo-image-picker → private bucket), hero picker for main heroes, limits matching the DB, rejection reason shown, no fake offline "pending"; forgot / reset password screens with deep link (implicit + PKCE).
 - **Admin:** `/verifications` review queue with signed URLs, approve / reject, clash warning, AR/EN.
 - **Tests:** DB harness now uses Supabase-style default privileges (migration revokes are really tested) and a storage stub; DB 224 PASS / 0 FAIL; mobile 96; admin 74; validate-seed OK; typecheck clean; admin build OK. Live check against a local emulator running the real migrations (scratchpad, not committed).
+
+## Phase B and competitive screens (2026-12-16 → 12-17, commits d1e006c … 7496012)
+- RLS tightening (014): `has_active_verification` no longer reveals other players' status; direct admin updates of tournament matches limited by a guard; Google Play fulfilment RPC `complete_google_play_order` (service role) with server-side price checks; fail-closed `verify-google-play-receipt` Edge Function stub.
+- Data: mlbbhub reference data (tiers, builds, counters) under patch 2.2.23 (seed v5); 133 hero banners self-hosted in Supabase Storage (015).
+- Mobile: tournaments list / details / bracket with report, confirm and dispute; teams; LFG; XP missions; support tickets; notifications inbox (016 tables).
+- Admin: tournaments, missions, support desk, notifications dispatcher, payments page; unified esports theme.
+- CI workflow added (`.github/workflows/ci.yml`).
+
+## Google Play-only payments, cleanup and docs merge (2026-12-19, PR #1)
+- **CI fixed:** every run on main had failed because Node 20's `node --test` does not expand `src/**/*.test.ts`; CI now runs on Node 22 and is green (typecheck, unit tests, DB tests).
+- **Payments (owner decision 2026-12-16):** migration 017 drops web-checkout approval, adds Google Play-only / digital-goods-only / no-receipt checks, removes the player insert policy on `payment_orders`, fulfils cosmetics only, and makes tournaments free. Mobile InstaPay / Vodafone Cash / Fawry screen and services removed; the cosmetics store buys through `BillingService` and sends the purchase token to the Edge Function. Admin `/payments` is a read-only Google Play orders monitor.
+- **Push tokens:** 014 and 016 both created a token table; `user_push_tokens` (unused) is merged into `push_tokens` and dropped; the unused `pushService.ts` removed.
+- **Migrations:** duplicate `014_push_notifications.sql` renumbered to `016`.
+- **Cleanup:** removed `gemini-*.txt`, `apply-*.mjs` / `.ps1` file dumps and one-off scripts (about 15k lines); remaining "ABOUELELA MAP" strings renamed to MOBA PRO.
+- **Docs:** `TASKS.md`, `MOBA_PRO_ROADMAP.md` and `CLAUDE_HANDOFF.md` merged into `ROADMAP.md`; `CLAUDE.md` payment rules and execution rules updated; README lists the checks and documents.
+- **Tests:** DB tests for 017 (coins gone, Play-only orders, idempotent fulfilment, price check, free tournaments) and 016 (push tokens, notifications RLS); admin payments domain tests rewritten.
+
+## Phase 0 — master plan adopted, earn-only Coins (2026-12-19, PR #1)
+- Owner decisions: name MOBA PRO; Coins earn-only + direct Google Play prices; free tournaments with sponsor prizes; email OTP. `ROADMAP.md` now holds the 8-phase master plan mapped onto the existing tables.
+- Migration 017 economy: one price per cosmetic (Coins or Google Play); `purchase_cosmetic_with_coins(item_id, idempotency_key)` reads price and balance in the database under a wallet row lock and never charges a replayed key twice; `grant_reward(user, coins, xp, reference)` is idempotent by reference and super-admin / service-role only; missions pay `coins_reward`; `store_credit` (bought coins) refused; `wallet_transactions` append-only.
+- Mobile: Coins pill and Coin purchases back in the shop next to Google Play prices; missions show Coin rewards. Admin: missions take a Coin reward.
+- Seed: items that had both prices keep only the Google Play price; 8 items are Coin-priced, founder stays reward-only.
+- Tests: DB tests for single currency, idempotent purchase replay, ledger = balance, append-only ledger, reward reference replay, no bought coins; mobile `canBuy` and admin mission tests.
+
+## Phase 1 start — email OTP and OTA settings (2026-12-19, PR #1)
+- Sign-up now confirms with the e-mail code: `SignUpOtpCard` (six boxes on one hidden input, paste / one-time-code autofill / Arabic-Indic digits, auto-verify at 6 digits, resend with a 60 s cooldown that follows Supabase's own "after N seconds", change e-mail). Login offers "confirm with a code" when the account is not confirmed. `authService.verifySignUpOtp` / `resendSignUpOtp`; new `otp_invalid` error; AR + EN texts; unit tests for code normalisation and cooldown.
+- Branded bilingual "Confirm sign up" e-mail in `supabase/templates/confirm-signup.html` (uses `{{ .Token }}`).
+- OTA: `runtimeVersion` (appVersion policy) + `updates` settings in `app.json`, EAS build channels development / preview / production. Project id and updates URL still need `eas update:configure`.
+- Not done here (need package installs, which are blocked in this workspace): native libraries, `expo-notifications`, analytics / crash reporting. Dashboard work (Supabase template, Expo updates) needs the owner to sign in.
+
+## Phase 2.5 (started early while Phase 1 waits on the owner) — player identity & progression (2026-12-19, PR #1)
+- Migration 018: `profiles.player_number` (public ID from #10001, cannot change), `achievements` + `user_achievements` (public read, server-only writes; `award_achievement` pays once through `grant_reward`), `user_streaks` + `daily_check_in()` (Cairo days; one missed day keeps the streak), `user_follows` (own rows, no self-follow, 500 limit), `get_player_card(number)` and `get_xp_leaderboard(limit)` (security definer, safe fields only), 6 starter achievements.
+- App: Player ID and day streak tiles on the profile, daily check-in once per session, leaderboard screen (podium, "your rank"), achievements screen (earned first, rewards, progress); skeleton / empty / error states, AR + EN.
+- Tests: 22 DB assertions for 018; progression rules unit tests.
+
+
+## Live project setup (2026-12-19)
+- Supabase: branded bilingual "Confirm sign up" OTP email template saved; email OTP length set to 6 digits (matches the app). Read-only data check before 016–018: `push_tokens` and `notifications` already exist, `user_push_tokens` empty, no wallet coin balances, no item with two prices, no web payment orders, no paid tournaments (2 profiles, 2 ledger rows). Migrations 016–018 NOT applied yet — waiting for the owner.
+- Expo: `app.json` now carries `owner`, `extra.eas.projectId` and `updates.url` for `laden1/moba-pro`.

@@ -94,6 +94,10 @@ export const CosmeticTile = memo(function CosmeticTile({ item, owned, equipped, 
               {item.priceCoins.toLocaleString('en-US')}
             </Text>
           </>
+        ) : item.priceEgp !== null ? (
+          <Text numeric style={styles.price}>
+            {t('cosmetics.buyEgp', { price: item.priceEgp })}
+          </Text>
         ) : (
           <>
             <Lock size={12} color={colors.textSecondary} />

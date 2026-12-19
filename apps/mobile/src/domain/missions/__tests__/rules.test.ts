@@ -19,6 +19,7 @@ const baseMission = (over: Partial<MissionWithProgress>): MissionWithProgress =>
   eventKey: 'daily_login',
   targetCount: 2,
   xpReward: 50,
+  coinsReward: 0,
   progress: 0,
   completedAt: null,
   claimedAt: null,

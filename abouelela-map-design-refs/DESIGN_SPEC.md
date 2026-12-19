@@ -1,4 +1,4 @@
-# ABOUELELA MAP — Visual Design Specification (Strict UI Contract)
+# MOBA PRO — Visual Design Specification (Strict UI Contract)
 
 ## Core Aesthetic Direction
 Gaming Premium Dark UI combining Obsidian Black, Deep Dark Violet, Electric Purple glows, and Championship Gold highlights.

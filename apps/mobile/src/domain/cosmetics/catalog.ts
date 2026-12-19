@@ -62,19 +62,24 @@ export function resolveLoadout(
 }
 
 export type PurchaseCheck =
-  | { ok: true }
-  | { ok: false; reason: 'owned' | 'not_for_coins' | 'insufficient_coins' | 'sign_in_required' };
+  | { ok: true; via: 'coins' | 'google_play' }
+  | { ok: false; reason: 'owned' | 'not_for_sale' | 'sign_in_required' | 'insufficient_coins' };
 
-/** Client-side pre-check for the Buy button. The server re-checks everything on purchase. */
-export function canBuyWithCoins(
-  item: Pick<CosmeticItem, 'id' | 'slug' | 'priceCoins'>,
+/**
+ * Client-side pre-check for the shop button. Each item has one price: earn-only Coins or a
+ * Google Play price (none = reward only). The server and Google re-check everything.
+ */
+export function canBuy(
+  item: Pick<CosmeticItem, 'id' | 'slug' | 'priceCoins' | 'priceEgp'>,
   context: { signedIn: boolean; coins: number; owned: readonly OwnedCosmetic[] },
 ): PurchaseCheck {
   if (context.owned.some((o) => o.cosmeticId === item.id || o.cosmeticId === item.slug)) return { ok: false, reason: 'owned' };
-  if (item.priceCoins === null) return { ok: false, reason: 'not_for_coins' };
+  if (item.priceCoins === null && item.priceEgp === null) return { ok: false, reason: 'not_for_sale' };
   if (!context.signedIn) return { ok: false, reason: 'sign_in_required' };
-  if (context.coins < item.priceCoins) return { ok: false, reason: 'insufficient_coins' };
-  return { ok: true };
+  if (item.priceCoins !== null) {
+    return context.coins >= item.priceCoins ? { ok: true, via: 'coins' } : { ok: false, reason: 'insufficient_coins' };
+  }
+  return { ok: true, via: 'google_play' };
 }
 
 /** Player level from XP: 500 XP per level, capped at 100, with progress inside the level. */

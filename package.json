@@ -2,7 +2,7 @@
   "name": "abouelela-map",
   "version": "1.0.0",
   "private": true,
-  "description": "ABOUELELA MAP — independent MLBB companion platform (not affiliated with Moonton).",
+  "description": "MOBA PRO — independent MLBB companion platform (not affiliated with Moonton).",
   "workspaces": [
     "apps/*",
     "packages/*"

@@ -381,8 +381,8 @@ export function mergeFacts(seed: Seed, raw: RawData, translations: Translations)
       dataVersion: Math.max(seed.meta.dataVersion, 4),
       generatedAt: raw.scrapedAt.replace(/\.\d+Z$/, 'Z'),
       disclaimer: {
-        en: 'Editorial dataset written by the ABOUELELA MAP team, plus game facts (heroes, skills, items, official matchups) imported from a public reference. Facts-only entries are marked, Arabic for them is a draft under review. Not official Moonton data.',
-        ar: 'بيانات تحريرية من فريق ABOUELELA MAP، ومعاها حقائق اللعبة (أبطال ومهارات ومعدات وماتشات رسمية) من مرجع عام. العناصر اللي فيها حقائق بس متعلّم عليها، والعربي بتاعها مسودة لسه بتتراجع. مش بيانات رسمية من Moonton.',
+        en: 'Editorial dataset written by the MOBA PRO team, plus game facts (heroes, skills, items, official matchups) imported from a public reference. Facts-only entries are marked, Arabic for them is a draft under review. Not official Moonton data.',
+        ar: 'بيانات تحريرية من فريق MOBA PRO، ومعاها حقائق اللعبة (أبطال ومهارات ومعدات وماتشات رسمية) من مرجع عام. العناصر اللي فيها حقائق بس متعلّم عليها، والعربي بتاعها مسودة لسه بتتراجع. مش بيانات رسمية من Moonton.',
       },
     },
     gameVersions,

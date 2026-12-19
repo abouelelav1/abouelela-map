@@ -189,23 +189,23 @@ export function supportReplyPayload(ticketId: string, subject: string): Notifica
 export function paymentApprovedPayload(amountEgp: number): NotificationPayload {
   return {
     kind: 'payment_approved',
-    title: { ar: 'تم اعتماد الدفع بنجاح ✓', en: 'Payment Approved ✓' },
+    title: { ar: 'تم تفعيل مشترياتك ✓', en: 'Purchase activated ✓' },
     body: {
-      ar: `تم تأكيد طلب الدفع بقيمة ${amountEgp} جنيه وتفعيل منتجك على حسابك.`,
-      en: `Your ${amountEgp} EGP payment has been verified and activated.`,
+      ar: `Google Play أكد عملية الشراء (${amountEgp} جنيه) والعنصر بقى على حسابك.`,
+      en: `Google Play confirmed your ${amountEgp} EGP purchase and the item is now on your account.`,
     },
-    route: '/payments',
+    route: '/cosmetics',
   };
 }
 
 export function paymentRejectedPayload(reason: string): NotificationPayload {
   return {
     kind: 'payment_rejected',
-    title: { ar: 'تحديث بخصوص إيصال الدفع', en: 'Payment Receipt Update' },
+    title: { ar: 'عملية شراء لم تكتمل', en: 'Purchase not completed' },
     body: {
-      ar: `لم يتم قبول الإيصال: ${reason}. يمكنك إعادة رفع إيصال واضح.`,
-      en: `Receipt was not approved: ${reason}. You can upload a clear receipt again.`,
+      ar: `Google Play مأكدش عملية الشراء: ${reason}. لو اتخصم منك مبلغ، Google بيرجعه تلقائي.`,
+      en: `Google Play did not confirm the purchase: ${reason}. If you were charged, Google refunds it automatically.`,
     },
-    route: '/payments',
+    route: '/cosmetics',
   };
 }

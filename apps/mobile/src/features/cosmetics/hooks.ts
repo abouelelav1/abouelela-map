@@ -3,9 +3,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { resolveLoadout, sortCatalogue } from '@/domain/cosmetics/catalog';
+import { purchaseOutcome, type CosmeticPurchaseOutcome } from '@/domain/cosmetics/purchase';
 import { useAuthSession } from '@/hooks/useAuthSession';
-import { getCosmeticsRepository } from '@/repositories';
+import { CosmeticsError, getCosmeticsRepository } from '@/repositories';
 import { analytics } from '@/services/analytics';
+import { cosmeticProductId, getBillingService } from '@/services/billing';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 
 export const cosmeticKeys = {
@@ -23,6 +25,7 @@ export function useCosmeticsCatalogue() {
   });
 }
 
+/** Earn-only Coins + XP (Coins are never bought). */
 export function useWallet() {
   const { userId, ready } = useAuthSession();
   return useQuery({
@@ -53,18 +56,44 @@ export function useLoadout() {
   return { loadout, isPending: catalogue.isPending, hasPreview: Object.keys(preview).length > 0 };
 }
 
+/** Random key for one purchase attempt (the server refuses to charge the same key twice). */
+export function newIdempotencyKey(): string {
+  const rand = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 8)).join('');
+  return `${Date.now().toString(36)}-${rand}`.slice(0, 64);
+}
+
+/**
+ * Buys a cosmetic with its single price:
+ * - Coins → server RPC with an idempotency key (balance and price checked in the database);
+ * - Google Play → Play Billing, then the purchase token goes to the Edge Function, which
+ *   verifies it with Google and grants the item.
+ */
 export function usePurchaseCosmetic() {
   const queryClient = useQueryClient();
   const { userId } = useAuthSession();
   return useMutation({
-    mutationFn: async (item: CosmeticItem) => {
-      analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'coins' });
-      await getCosmeticsRepository().purchaseWithCoins(item);
-      analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
+    mutationFn: async (item: CosmeticItem): Promise<CosmeticPurchaseOutcome> => {
+      if (!userId) throw new CosmeticsError('sign_in_required');
+      if (item.priceCoins !== null) {
+        analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'coins' });
+        await getCosmeticsRepository().purchaseWithCoins(item, newIdempotencyKey());
+        analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
+        return 'unlocked';
+      }
+      const productId = cosmeticProductId(item.slug);
+      analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'egp' });
+      const result = await getBillingService().purchase(productId);
+      let registered = false;
+      if (result.status === 'success' || result.status === 'pending') {
+        await getCosmeticsRepository().verifyPlayPurchase(userId, item, { productId, purchaseToken: result.purchaseToken });
+        registered = true;
+        analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
+      }
+      return purchaseOutcome(result, registered);
     },
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: cosmeticKeys.wallet(userId) });
       void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
+      void queryClient.invalidateQueries({ queryKey: cosmeticKeys.wallet(userId) });
     },
   });
 }

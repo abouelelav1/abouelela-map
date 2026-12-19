@@ -14,13 +14,26 @@ import { withOfflineCache } from '@/lib/offlineCache';
 export interface CosmeticsRepository {
   readonly kind: 'remote' | 'bundled';
   listCatalogue(): Promise<CosmeticItem[]>;
-  /** `null` for guests (no account → no wallet). */
+  /** Earn-only Coins + XP; `null` for guests. */
   getWallet(userId: string | null): Promise<Wallet | null>;
+  /**
+   * Server-side Coin purchase (price, balance and ownership are checked in the database).
+   * The idempotency key makes a retried request safe: it never charges twice.
+   */
+  purchaseWithCoins(item: CosmeticItem, idempotencyKey: string): Promise<void>;
   listOwned(userId: string | null): Promise<OwnedCosmetic[]>;
-  /** Server-verified coin purchase. Throws with a readable code on failure. */
-  purchaseWithCoins(item: CosmeticItem): Promise<void>;
+  /**
+   * Sends a successful Google Play purchase to the backend, which verifies the token with
+   * Google and grants the item. Nothing is granted on the device.
+   */
+  verifyPlayPurchase(userId: string, item: CosmeticItem, purchase: PlayPurchaseRef): Promise<void>;
   equip(item: CosmeticItem): Promise<void>;
   unequip(item: CosmeticItem): Promise<void>;
+}
+
+export interface PlayPurchaseRef {
+  productId: string;
+  purchaseToken: string;
 }
 
 export class CosmeticsError extends Error {
@@ -89,6 +102,14 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     return walletSchema.parse({ coinsBalance: data?.coins_balance ?? 0, xpBalance: data?.xp_balance ?? 0 });
   }
 
+  async purchaseWithCoins(item: CosmeticItem, idempotencyKey: string): Promise<void> {
+    const { error } = await this.client.rpc('purchase_cosmetic_with_coins', {
+      p_cosmetic_id: item.id,
+      p_idempotency_key: idempotencyKey,
+    });
+    if (error) throw toCosmeticsError(error.message);
+  }
+
   async listOwned(userId: string | null): Promise<OwnedCosmetic[]> {
     if (!userId) return [];
     const { data, error } = await this.client
@@ -106,10 +127,21 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     );
   }
 
-  async purchaseWithCoins(item: CosmeticItem): Promise<void> {
-    const { error } = await this.client.rpc('purchase_cosmetic_with_coins', { p_cosmetic_id: item.id });
+  async verifyPlayPurchase(_userId: string, item: CosmeticItem, purchase: PlayPurchaseRef): Promise<void> {
+    if (item.priceEgp === null) throw new CosmeticsError('unavailable');
+    // The Edge Function checks the token with Google Play and fulfils the order with the
+    // service role (complete_google_play_order). The device never writes orders itself.
+    const { error } = await this.client.functions.invoke('verify-google-play-receipt', {
+      body: {
+        productType: 'cosmetic',
+        productRefId: item.slug,
+        productId: purchase.productId,
+        purchaseToken: purchase.purchaseToken,
+      },
+    });
     if (error) throw toCosmeticsError(error.message);
   }
+
 
   async equip(item: CosmeticItem): Promise<void> {
     const { error } = await this.client.rpc('equip_cosmetic', { p_cosmetic_id: item.id });
@@ -134,11 +166,15 @@ export class BundledCosmeticsRepository implements CosmeticsRepository {
     return null;
   }
 
+  async purchaseWithCoins(): Promise<void> {
+    throw new CosmeticsError('sign_in_required');
+  }
+
   async listOwned(): Promise<OwnedCosmetic[]> {
     return [];
   }
 
-  async purchaseWithCoins(): Promise<void> {
+  async verifyPlayPurchase(): Promise<void> {
     throw new CosmeticsError('sign_in_required');
   }
 

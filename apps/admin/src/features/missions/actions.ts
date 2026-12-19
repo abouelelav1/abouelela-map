@@ -27,6 +27,7 @@ export async function createMissionAction(fd: FormData): Promise<void> {
     eventKey: String(fd.get('event_key') ?? 'daily_login'),
     targetCount: Number(fd.get('target_count') ?? 1),
     xpReward: Number(fd.get('xp_reward') ?? 25),
+    coinsReward: Number(fd.get('coins_reward') || 0),
   });
   if (!parsed.ok) go({ error: parsed.error });
 

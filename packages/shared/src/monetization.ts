@@ -119,12 +119,15 @@ export const cosmeticItemSchema = z.object({
   nameAr: z.string().min(2),
   nameEn: z.string().min(2),
   rarity: z.enum(COSMETIC_RARITIES),
+  /** Earn-only Coins price; null = not sold for Coins. */
   priceCoins: z.number().int().positive().nullable(),
+  /** Google Play price in EGP; null = not sold on Google Play. An item has at most one price (none = reward only). */
   priceEgp: z.number().positive().nullable(),
   previewConfig: cosmeticPreviewConfigSchema,
   sortOrder: z.number().int(),
 });
 
+/** Player wallet: earn-only Coins (never bought or cashed out) and XP progress. */
 export const walletSchema = z.object({
   coinsBalance: z.number().int().nonnegative(),
   xpBalance: z.number().int().nonnegative(),

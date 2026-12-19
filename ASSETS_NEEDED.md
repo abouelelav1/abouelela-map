@@ -1,4 +1,4 @@
-# ASSETS_NEEDED — صور تطبيق ABOUELELA MAP
+# ASSETS_NEEDED — صور تطبيق MOBA PRO
 
 > الملف ده **بيتولد تلقائياً** من `scripts/asset-manifest.cjs` (من داتا الأبطال والمعدات والكوزمتكس والمتاجر). متعدلوش بإيدك — أي تعديل هيتمسح. لتغيير المقاسات أو الأماكن عدّل `apps/mobile/src/assets/asset-slots.json`.
 

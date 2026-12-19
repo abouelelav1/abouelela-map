@@ -1,5 +1,4 @@
 import { Link } from 'expo-router';
-import { MailCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,10 +11,11 @@ import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { NAME_MAX, hasErrors, normalizeEmail, validateRegister, type FormErrors, type RegisterForm } from '@/domain/account/validation';
+import { SignUpOtpCard } from '@/features/account/SignUpOtpCard';
 import { finishAuth } from '@/features/account/useAuthRedirect';
 import { useLocale } from '@/hooks/useLocale';
 import { getAuthService, toAuthFailure, type AuthErrorCode } from '@/services/auth/authService';
-import { colors, fontSize, fontWeight, spacing } from '@/theme';
+import { colors, fontSize } from '@/theme';
 
 import { authStyles as styles } from '@/features/account/authStyles';
 
@@ -59,14 +59,7 @@ export default function RegisterScreen() {
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <BackHeader title={t('account.registerTitle')} subtitle={t('account.registerSubtitle')} />
             {confirmEmail ? (
-              <GradientCard variant="highlight" contentStyle={local.confirm}>
-                <MailCheck size={36} color={colors.success} />
-                <Text style={local.confirmTitle}>{t('account.checkEmailTitle')}</Text>
-                <Text style={local.confirmBody}>{t('account.checkEmailBody', { email: confirmEmail })}</Text>
-                <Link href="/auth/login" replace style={styles.link}>
-                  {t('account.login')}
-                </Link>
-              </GradientCard>
+              <SignUpOtpCard email={confirmEmail} onVerified={finishAuth} onChangeEmail={() => setConfirmEmail(null)} />
             ) : (
               <GradientCard contentStyle={styles.card}>
                 <FormField label={t('account.displayName')} value={form.displayName} onChangeText={set('displayName')} error={err('displayName')} hint={t('account.displayNameHint')} maxLength={NAME_MAX + 8} autoComplete="nickname" returnKeyType="next" />
@@ -96,8 +89,5 @@ export default function RegisterScreen() {
 }
 
 const local = StyleSheet.create({
-  confirm: { padding: spacing.xl, gap: spacing.md, alignItems: 'center' },
-  confirmTitle: { color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.black },
-  confirmBody: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'center' },
   terms: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'center' },
 });

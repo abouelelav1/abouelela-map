@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { canBuyWithCoins, levelFromXp, resolveLoadout, sortCatalogue } from '../catalog';
+import { canBuy, levelFromXp, resolveLoadout, sortCatalogue } from '../catalog';
 
 const raw = JSON.parse(readFileSync(new URL('../../../../../../packages/shared/seed/cosmetics.json', import.meta.url), 'utf8')) as {
   items: Omit<CosmeticItem, 'id'>[];
@@ -17,6 +17,10 @@ const owned = (slug: string, isEquipped: boolean): OwnedCosmetic => ({
 });
 
 describe('cosmetics domain', () => {
+  it('gives every item at most one price (Coins or Google Play)', () => {
+    for (const item of raw.items) assert.ok(item.priceCoins === null || item.priceEgp === null, item.slug);
+  });
+
   it('catalogue is valid, unique and covers every type and the four signature frames', () => {
     assert.equal(new Set(catalogue.map((c) => c.slug)).size, catalogue.length);
     for (const type of COSMETIC_TYPES) assert.ok(catalogue.some((c) => c.type === type), type);
@@ -42,11 +46,13 @@ describe('cosmetics domain', () => {
   it('purchase pre-checks', () => {
     const gold = catalogue.find((c) => c.slug === 'mythic-gold')!;
     const founder = catalogue.find((c) => c.slug === 'founder')!;
-    assert.deepEqual(canBuyWithCoins(gold, { signedIn: false, coins: 0, owned: [] }), { ok: false, reason: 'sign_in_required' });
-    assert.deepEqual(canBuyWithCoins(gold, { signedIn: true, coins: 10, owned: [] }), { ok: false, reason: 'insufficient_coins' });
-    assert.deepEqual(canBuyWithCoins(gold, { signedIn: true, coins: 5000, owned: [] }), { ok: true });
-    assert.deepEqual(canBuyWithCoins(gold, { signedIn: true, coins: 5000, owned: [owned('mythic-gold', false)] }), { ok: false, reason: 'owned' });
-    assert.deepEqual(canBuyWithCoins(founder, { signedIn: true, coins: 5000, owned: [] }), { ok: false, reason: 'not_for_coins' });
+    const coinItem = { ...gold, priceCoins: 500, priceEgp: null };
+    assert.deepEqual(canBuy(gold, { signedIn: false, coins: 0, owned: [] }), { ok: false, reason: 'sign_in_required' });
+    assert.deepEqual(canBuy(gold, { signedIn: true, coins: 0, owned: [] }), { ok: true, via: 'google_play' });
+    assert.deepEqual(canBuy(gold, { signedIn: true, coins: 0, owned: [owned('mythic-gold', false)] }), { ok: false, reason: 'owned' });
+    assert.deepEqual(canBuy(founder, { signedIn: true, coins: 99999, owned: [] }), { ok: false, reason: 'not_for_sale' });
+    assert.deepEqual(canBuy(coinItem, { signedIn: true, coins: 499, owned: [] }), { ok: false, reason: 'insufficient_coins' });
+    assert.deepEqual(canBuy(coinItem, { signedIn: true, coins: 500, owned: [] }), { ok: true, via: 'coins' });
   });
 
   it('levels from xp', () => {
