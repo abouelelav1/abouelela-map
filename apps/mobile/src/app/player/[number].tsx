@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Share2, UserCheck, UserPlus } from 'lucide-react-native';
 import { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
@@ -18,6 +18,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { StatTile } from '@/components/ui/StatTile';
 import { formatPlayerNumber, parsePlayerNumber, playerShareMessage } from '@/domain/progression/rules';
 import { useFollow, useMyPlayerCard, usePlayerCard } from '@/features/progression/hooks';
+import { PlayerProfileExtras } from '@/features/progression/PlayerProfileExtras';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
 import { ProgressionError } from '@/services/progression/progressionService';
@@ -72,7 +73,7 @@ export default function PlayerCardScreen() {
           {notFound ? (
             <EmptyState
               icon="person-outline"
-              title={isAr ? 'اللاعب ده مش موجود' : 'Player not found'}
+              title={isAr ? 'اللاعب ده مش موجود أو بروفايله مخفي' : 'Player not found or private'}
               message={isAr ? 'اتأكد من رقم اللاعب وجرّب تاني.' : 'Check the player ID and try again.'}
             />
           ) : card.isPending ? (
@@ -167,6 +168,11 @@ export default function PlayerCardScreen() {
                 />
               </Animated.View>
 
+              <PlayerProfileExtras playerNumber={c.playerNumber} locale={locale} />
+
+              {isMe ? (
+                <GradientButton label={isAr ? 'تعديل تفاصيل البروفايل' : 'Edit profile details'} variant="ghost" onPress={() => router.push('/account/profile-details' as Href)} />
+              ) : null}
               {isMe ? (
                 <GradientButton label={isAr ? 'إنجازاتي' : 'My achievements'} variant="gold" onPress={() => router.push('/achievements')} />
               ) : null}

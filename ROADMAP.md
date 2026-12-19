@@ -57,7 +57,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 2.2 Home dashboard and floating tab bar with centre Draft.
 - [x] 2.3 Global search: heroes (offline, AR + EN), players (number or name), teams, tournaments, recent searches.
 - [x] 2.4 Player ID, levels, achievements, streaks, leaderboard, follows, public player card, admin achievements editor (migrations 018–019).
-- [ ] 2.5 Full player profile: displayed badges, activity log, main heroes, roles, in-game rank, language and play times.
+- [x] 2.5 Full player profile: displayed badges, activity log, main heroes, roles, in-game rank, language and play times.
 - [x] 2.6 Account & privacy settings: profile visibility, hide activity, change e-mail / password, **delete account** (Google Play requirement).
 - [x] 2.7 Notification preferences per type (tournaments, follows, support, offers) and quiet hours.
 

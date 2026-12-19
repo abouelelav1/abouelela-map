@@ -899,7 +899,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -997,6 +997,30 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   if (tour) check('025: find a tournament by title', (await search(null, tour.en.slice(0, 6))).tournaments.length >= 1);
   const draftT = (await db.query(`select title->>'en' as en from public.tournaments where status = 'draft' and title ? 'en' limit 1`)).rows[0];
   if (draftT) check('025: draft tournaments stay hidden', !(await search(null, draftT.en)).tournaments.some((t) => t.title?.en === draftT.en && t.status === 'draft'));
+}
+
+
+// 026: full player profile (bio, rank, languages, play times, showcase, activity)
+{
+  const F = '00000000-0000-4000-9026-000000000001';
+  const V = '00000000-0000-4000-9026-000000000002';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${F}', '{"display_name":"Full Profile"}'), ('${V}', '{"display_name":"Viewer"}')`);
+  const nF = (await db.query(`select player_number from public.profiles where id = '${F}'`)).rows[0].player_number;
+  const ach = (await db.query(`select id, slug from public.achievements where is_active order by sort_order limit 2`)).rows;
+  await as('authenticated', ADMIN, `select public.admin_award_achievement('${F}', '${ach[0].id}', 'Profile test')`);
+  await as('authenticated', F, `update public.profiles set bio = 'Jungle main from Cairo', in_game_rank = 'mythic', languages = '{ar,en}', play_times = '{evening,late_night}', favorite_roles = '{assassin}', showcased_achievement_ids = array['${ach[0].id}']::uuid[] where id = '${F}'`);
+  const prof = (await as('anon', null, `select public.get_player_profile(${nF}) as p`)).rows[0].p;
+  check('026: public extras', prof.bio === 'Jungle main from Cairo' && prof.in_game_rank === 'mythic' && prof.languages.length === 2 && prof.roles[0] === 'assassin');
+  check('026: showcase and activity', prof.showcase.length === 1 && prof.showcase[0].slug === ach[0].slug && prof.activity.some((e) => e.type === 'achievement'));
+  await expectError('026: cannot showcase an unearned achievement', () => as('authenticated', F, `update public.profiles set showcased_achievement_ids = array['${ach[1].id}']::uuid[] where id = '${F}'`));
+  await expectError('026: unknown rank refused', () => as('authenticated', F, `update public.profiles set in_game_rank = 'god' where id = '${F}'`));
+  await expectError('026: unknown play time refused', () => as('authenticated', F, `update public.profiles set play_times = '{noon}' where id = '${F}'`));
+  await expectError('026: bio is short', () => as('authenticated', F, `update public.profiles set bio = repeat('x', 161) where id = '${F}'`));
+  await as('authenticated', F, `update public.profiles set hide_activity = true where id = '${F}'`);
+  check('026: hidden activity for others', (await as('authenticated', V, `select public.get_player_profile(${nF}) as p`)).rows[0].p.activity === null);
+  check('026: the owner keeps their activity', Array.isArray((await as('authenticated', F, `select public.get_player_profile(${nF}) as p`)).rows[0].p.activity));
+  await as('authenticated', F, `update public.profiles set profile_visibility = 'private' where id = '${F}'`);
+  check('026: private profile returns nothing', (await as('authenticated', V, `select public.get_player_profile(${nF}) as p`)).rows[0].p === null);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
