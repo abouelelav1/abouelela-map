@@ -518,6 +518,7 @@ export const ar: Dictionary = {
       tournament_matches: 'ماتشات البطولات',
       match_disputes: 'اعتراضات الماتشات',
       xp_missions: 'مهام الـ XP',
+      achievements: 'الإنجازات',
     },
     details: 'اعرض التغييرات',
     field: 'الخانة',

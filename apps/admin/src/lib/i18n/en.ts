@@ -516,6 +516,7 @@ export const en = {
       tournament_matches: 'Tournament matches',
       match_disputes: 'Match disputes',
       xp_missions: 'XP missions',
+      achievements: 'Achievements',
     },
     details: 'Show changes',
     field: 'Field',
