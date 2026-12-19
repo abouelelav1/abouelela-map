@@ -58,8 +58,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 2.3 Global search: heroes (offline, AR + EN), players (number or name), teams, tournaments, recent searches.
 - [x] 2.4 Player ID, levels, achievements, streaks, leaderboard, follows, public player card, admin achievements editor (migrations 018–019).
 - [ ] 2.5 Full player profile: displayed badges, activity log, main heroes, roles, in-game rank, language and play times.
-- [ ] 2.6 Account & privacy settings: profile visibility, hide activity, change e-mail / password, **delete account** (Google Play requirement).
-- [ ] 2.7 Notification preferences per type (tournaments, follows, support, offers) and quiet hours.
+- [x] 2.6 Account & privacy settings: profile visibility, hide activity, change e-mail / password, **delete account** (Google Play requirement).
+- [x] 2.7 Notification preferences per type (tournaments, follows, support, offers) and quiet hours.
 
 ### Phase 3 — Tournaments → closed beta
 - [ ] 3.0 Split the large screens (tournament detail 851 lines, LFG 756, teams) with no visual change.

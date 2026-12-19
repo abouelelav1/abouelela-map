@@ -90,11 +90,12 @@ export async function notifyPlayers(
 
     const insertedIds = ((insertRes.data ?? []) as { id: string }[]).map((r) => r.id);
 
-    const tokenRes = await db
-      .from('push_tokens')
-      .select('expo_push_token,locale')
-      .in('user_id', uniqueIds)
-      .eq('enabled', true);
+    // Respects each player's notification preferences and quiet hours (migration 024).
+    // Falls back to every enabled token if the preference function is not deployed yet.
+    const targetsRes = await db.rpc('push_targets', { p_user_ids: uniqueIds, p_kind: payload.kind });
+    const tokenRes: { data: unknown } = targetsRes.error
+      ? await db.from('push_tokens').select('expo_push_token,locale').in('user_id', uniqueIds).eq('enabled', true)
+      : targetsRes;
 
     const tokens = ((tokenRes.data ?? []) as { expo_push_token: string; locale: string }[]).map((t) => ({
       token: t.expo_push_token,

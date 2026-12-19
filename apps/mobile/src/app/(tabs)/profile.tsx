@@ -3,10 +3,12 @@ import { router, type Href } from 'expo-router';
 import {
   Award,
   BadgeCheck,
+  BellRing,
   CalendarClock,
   Gem,
   Hammer,
   IdCard,
+  LockKeyhole,
   LogOut,
   MapPin,
   Pencil,
@@ -204,6 +206,24 @@ export default function ProfileScreen() {
       <View style={styles.links}>
         <ProfileLinkCard href="/cosmetics" title={t('profile.shop')} description={t('profile.shopDesc')} icon={Gem} stops={['#9333EA', '#4C1D95']} />
         <ProfileLinkCard href="/stores" title={t('profile.stores')} description={t('profile.storesDesc')} icon={Store} stops={['#FBBF24', '#B45309']} />
+        {signedIn ? (
+          <ProfileLinkCard
+            href={'/account/privacy' as Href}
+            title={isAr ? 'الحساب والخصوصية' : 'Account & privacy'}
+            description={isAr ? 'مين يشوف الكارت، الإيميل والباسورد، ومسح الحساب.' : 'Card visibility, e-mail, password and account deletion.'}
+            icon={LockKeyhole}
+            stops={['#334155', '#0F172A']}
+          />
+        ) : null}
+        {signedIn ? (
+          <ProfileLinkCard
+            href={'/account/notifications' as Href}
+            title={isAr ? 'إعدادات الإشعارات' : 'Notification settings'}
+            description={isAr ? 'اختار إيه يرن على موبايلك وساعات الهدوء.' : 'Choose what rings your phone and quiet hours.'}
+            icon={BellRing}
+            stops={['#7C3AED', '#1E1B4B']}
+          />
+        ) : null}
         {myCard.playerNumber ? (
           <ProfileLinkCard
             href={`/player/${myCard.playerNumber}` as Href}
