@@ -283,3 +283,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Suspension: moderation columns guarded by trigger; suspended players are blocked from earning, buying, following, LFG, tournaments, teams, builds, disputes and check-ins; support stays open. `my_account_status()` for the app.
 - New notification kinds `gift` and `account_notice`; admin can notify the player with each action.
 - Admin: `/users` (KPIs, 14-day sign-ups, search, filters, paging) and `/users/[id]` (all actions + history). App: suspension banner on Profile. 34 DB assertions, domain unit tests in admin and mobile.
+
+## 1.7 Security review (2026-12-19)
+- `SECURITY_REVIEW.md`: findings, fixes and remaining risks.
+- Migration 022: 19 player RPCs no longer executable by guests; `user_achievements` readable by owner / admins only; players can only change `read_at` on their notifications.
+- 19 new DB checks: tamper attempts on wallets, transactions, cosmetics, achievements, roles, notifications, streaks, missions, private tables; CI catalog checks that every SECURITY DEFINER function pins `search_path` and that guests reach only an allow-list.
