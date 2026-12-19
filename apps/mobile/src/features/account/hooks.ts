@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { getProfileRepository, type ProfileUpdate } from '@/repositories';
 import { getAuthService } from '@/services/auth/authService';
+import { unregisterPush } from '@/services/notifications/pushRegistration';
 
 export const profileKeys = { mine: (userId: string | null) => ['profile', userId] as const };
 
@@ -31,7 +32,11 @@ export function useUpdateProfile() {
 export function useSignOut() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () => getAuthService().signOut(),
+    mutationFn: async () => {
+      // Detach this phone from the account first, while the session can still delete its token.
+      await unregisterPush();
+      await getAuthService().signOut();
+    },
     onSuccess: () => {
       // Drop everything tied to the previous account (profile, wallet, owned cosmetics). The catalogue stays.
       queryClient.removeQueries({ queryKey: ['profile'] });

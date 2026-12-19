@@ -3,7 +3,7 @@
     "name": "MOBA PRO",
     "slug": "moba-pro",
     "scheme": "mobapro",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#09090F",
@@ -50,6 +50,13 @@
           "photosPermission": "MOBA PRO needs access to your photos so you can upload your in-game profile screenshot for verification.",
           "cameraPermission": false,
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#7C3AED",
+          "defaultChannel": "default"
         }
       ]
     ],

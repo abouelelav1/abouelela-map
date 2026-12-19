@@ -4,7 +4,9 @@ import { describe, it } from 'node:test';
 import {
   countUnreadNotifications,
   isValidExpoPushToken,
+  routeFromPushData,
   sanitizeNotificationRoute,
+  shouldRegisterPush,
 } from '../rules';
 
 describe('mobile notifications domain', () => {
@@ -20,6 +22,7 @@ describe('mobile notifications domain', () => {
     assert.equal(sanitizeNotificationRoute('/support/tick_99'), '/support/tick_99');
     assert.equal(sanitizeNotificationRoute('https://evil.example/phish'), null);
     assert.equal(sanitizeNotificationRoute('/tournaments/../admin'), null);
+    assert.equal(sanitizeNotificationRoute('/player/10001'), '/player/10001');
   });
 
   it('counts unread notifications accurately', () => {
@@ -31,5 +34,16 @@ describe('mobile notifications domain', () => {
       ]),
       2,
     );
+  });
+
+  it('reads push routes safely and registers once per account', () => {
+    assert.equal(routeFromPushData({ route: '/achievements' }), '/achievements');
+    assert.equal(routeFromPushData({ route: 'https://evil.example' }), null);
+    assert.equal(routeFromPushData({ route: 42 }), null);
+    assert.equal(routeFromPushData(null), null);
+    assert.equal(shouldRegisterPush({ isDevice: true, userId: 'u1', registeredFor: null }), true);
+    assert.equal(shouldRegisterPush({ isDevice: true, userId: 'u1', registeredFor: 'u1' }), false);
+    assert.equal(shouldRegisterPush({ isDevice: false, userId: 'u1', registeredFor: null }), false);
+    assert.equal(shouldRegisterPush({ isDevice: true, userId: null, registeredFor: null }), false);
   });
 });
