@@ -6,6 +6,7 @@ import {
   CalendarClock,
   Gem,
   Hammer,
+  IdCard,
   LogOut,
   MapPin,
   Pencil,
@@ -201,6 +202,15 @@ export default function ProfileScreen() {
       <View style={styles.links}>
         <ProfileLinkCard href="/cosmetics" title={t('profile.shop')} description={t('profile.shopDesc')} icon={Gem} stops={['#9333EA', '#4C1D95']} />
         <ProfileLinkCard href="/stores" title={t('profile.stores')} description={t('profile.storesDesc')} icon={Store} stops={['#FBBF24', '#B45309']} />
+        {myCard.playerNumber ? (
+          <ProfileLinkCard
+            href={`/player/${myCard.playerNumber}` as Href}
+            title={isAr ? 'كارت اللاعب بتاعي' : 'My player card'}
+            description={isAr ? 'الكارت اللي الناس بتشوفه، وشاركه مع صحابك.' : 'What others see — share it with friends.'}
+            icon={IdCard}
+            stops={['#9333EA', '#1E1B4B']}
+          />
+        ) : null}
         <ProfileLinkCard
           href={"/leaderboard" as Href}
           title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'}

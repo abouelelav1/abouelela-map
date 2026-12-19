@@ -42,7 +42,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 0.3 CI green on Node 22; PR #1 merged into `main`.
 
 ### Phase 1 — Foundation
-- [ ] 1.1 Real Supabase project (001–015 applied; live data check 2026-12-19 found nothing that 016–018 would break — waiting for the owner's go to apply 016–018), buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
+- [ ] 1.1 Real Supabase project (001–015 applied; live data check 2026-12-19 found nothing that 016–019 would break — waiting for the owner's go to apply 016–019; SMTP fixed with a Gmail app password, sign-up codes arrive), buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
 - [x] 1.2 Email OTP sign-up in the app: 6-box code entry (paste / autofill / Arabic digits), auto-verify, resend with the server's cooldown, "confirm with a code" from login, branded template in `supabase/templates/confirm-signup.html`. Owner: paste the template in the Supabase dashboard (it must contain `{{ .Token }}`).
 - [ ] 1.3 OTA: runtime version (`appVersion` policy), EAS channels, `owner: laden1`, `extra.eas.projectId` and `updates.url` (Expo project `laden1/moba-pro`) are set; CI now publishes an OTA update to the `preview` channel after every green push to `main` that touches the app (needs the `EXPO_TOKEN` repo secret); still needed: a new release build with these settings, then an update tested on it.
 - [ ] 1.4 Native libraries: gesture handler + root view, toast, bottom sheet, pager view, Skia / Lottie only where used; one development build tested on a real Android phone.
@@ -54,7 +54,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 2.2 Home dashboard: header & identity, notifications, level & XP & Coins, featured tournament, live center, tournament hub, meta heroes, player tools, community activity.
 - [ ] 2.3 Floating bottom navigation with a centre Draft button, deep links, Android back.
 - [ ] 2.4 Global search: heroes, players, teams, tournaments, streams.
-- [ ] 2.5 Player ID, levels, achievements, streaks, leaderboards, follows — **backend done** (migration 018: public player number, achievements awarded once by the server with idempotent rewards, gentle daily streak, follows, safe player card, XP leaderboard; DB tests) and **app done** for Player ID + streak on the profile, daily check-in, leaderboard and achievements screens. Left: public player-card screen with follow button, share card, admin achievements editor.
+- [x] 2.5 Player ID, levels, achievements, streaks, leaderboards, follows — migration 018 + 019 (follow by player number, audited achievement edits); app: Player ID + streak on the profile, daily check-in, leaderboard (rows open the player card), achievements, public player card `mobapro://player/<number>` with follow / unfollow (optimistic) and share; admin: achievements editor (create, edit, pause; rewards earn-only).
 
 ### Phase 3 — Tournaments complete → closed beta
 - [ ] 3.1 Multi-filter listing (type, status, date, server, slots, sponsor) and detail tabs (overview, bracket, matches, participants).

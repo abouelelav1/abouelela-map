@@ -12,6 +12,7 @@ export type AuthErrorCode =
   | 'reset_link_invalid'
   | 'same_password'
   | 'otp_invalid'
+  | 'email_send_failed'
   | 'unknown';
 
 export class AuthFailure extends Error {
@@ -34,6 +35,8 @@ export function toAuthFailure(error: unknown): AuthFailure {
   if (code === 'weak_password' || message.includes('password should')) return new AuthFailure('weak_password');
   if (code === 'otp_expired' || message.includes('link is invalid or has expired')) return new AuthFailure('reset_link_expired');
   if (code === 'email_not_confirmed' || message.includes('email not confirmed')) return new AuthFailure('email_not_confirmed');
+  // The server could not send the confirmation / reset e-mail (SMTP down or misconfigured).
+  if (message.includes('error sending') || message.includes('sending confirmation') || message.includes('sending recovery')) return new AuthFailure('email_send_failed');
   if (e?.status === 429 || code === 'over_request_rate_limit' || message.includes('rate limit')) return new AuthFailure('rate_limited');
   if (message.includes('network') || message.includes('fetch')) return new AuthFailure('network');
   return new AuthFailure('unknown', e?.message);

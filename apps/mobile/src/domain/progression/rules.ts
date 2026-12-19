@@ -81,3 +81,19 @@ export function achievementProgress(list: readonly Achievement[]): { earned: num
 /** Where the signed-in player sits in a leaderboard page (null = outside it). */
 export const myRank = (board: readonly LeaderboardEntry[], playerNumber: number | null) =>
   playerNumber === null ? null : board.find((e) => e.playerNumber === playerNumber)?.rank ?? null;
+
+/** Deep link that opens a player's card in the app. */
+export const playerCardLink = (playerNumber: number) => `mobapro://player/${Math.trunc(playerNumber)}`;
+
+/** Text for the system share sheet: name, ID, level and the deep link. */
+export function playerShareMessage(card: Pick<PlayerCard, 'playerNumber' | 'displayName' | 'level'>, locale: 'ar' | 'en'): string {
+  const id = formatPlayerNumber(card.playerNumber);
+  const link = playerCardLink(card.playerNumber);
+  return locale === 'ar'
+    ? `تابعني على MOBA PRO 🎮\n${card.displayName} — ${id} · مستوى ${card.level}\n${link}`
+    : `Follow me on MOBA PRO 🎮\n${card.displayName} — ${id} · Level ${card.level}\n${link}`;
+}
+
+/** Follower count after a follow / unfollow, used for the optimistic update (never below 0). */
+export const nextFollowerCount = (current: number, follow: boolean, wasFollowing: boolean) =>
+  follow === wasFollowing ? current : Math.max(0, current + (follow ? 1 : -1));

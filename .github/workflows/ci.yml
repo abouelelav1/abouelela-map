@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Run by hand (Actions tab → Run workflow) to publish the current main to the preview channel.
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -45,7 +47,7 @@ jobs:
   # still need a new `eas build`. Needs the EXPO_TOKEN repository secret.
   ota-preview:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: ota-preview
@@ -68,7 +70,7 @@ jobs:
             echo "::warning::EXPO_TOKEN secret is not set; skipping the OTA update."
             echo "publish=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if git diff --name-only "$BEFORE" "$AFTER" | grep -qE '^(apps/mobile/|packages/shared/|package-lock\.json$)'; then

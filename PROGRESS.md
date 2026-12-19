@@ -237,3 +237,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## Automatic OTA updates (2026-12-19)
 - CI job `ota-preview`: after `verify` passes on a push to `main` that changes `apps/mobile/`, `packages/shared/` or the lockfile, runs `eas update --channel preview --environment preview --platform android` with the commit's first line as the message. Skips with a warning when the `EXPO_TOKEN` secret is missing. Native changes still need `eas build`.
+
+## Phase 2.5 closed — player card, follows, achievements editor (2026-12-19)
+- Migration 019: `get_follow_state(number)` and `set_follow(number, follow)` (follow by public player number; no ids exposed; self-follow / unknown number / guests refused), audit trigger on `achievements`. 14 new DB assertions.
+- App: public player card screen (`/player/[number]`, deep link `mobapro://player/<number>`): level, XP, streak, followers / following, achievements, tournaments; follow / unfollow with optimistic count and rollback; system share sheet; skeleton / not-found / offline / error states; AR + EN. Leaderboard rows and a profile link open it. Analytics: `player_card_viewed`, `player_followed`, `player_card_shared`.
+- Auth: a failed confirmation e-mail now shows "we could not send the code e-mail" (`email_send_failed`) instead of a generic error.
+- Admin: `/achievements` — create, edit (inline), pause / activate; validation shared with unit tests; edits are audited.
+- CI: `workflow_dispatch` so the OTA publish can be run by hand on `main`.
+- Live: Supabase SMTP (Gmail app password) fixed; the sign-up e-mail shows the MOBA PRO logo.

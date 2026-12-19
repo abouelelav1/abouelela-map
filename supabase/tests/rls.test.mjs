@@ -707,6 +707,37 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const board = (await as('anon', null, `select * from public.get_xp_leaderboard(10)`)).rows;
   check('018: leaderboard is public and ranked by XP', board.length >= 1 && board.every((r, i) => i === 0 || board[i - 1].xp >= r.xp));
   check('018: leaderboard shows no ids or balances', board.every((r) => !('id' in r) && !('user_id' in r) && !('coins_balance' in r)));
+
+  // 019: follow by public player number
+  const p3 = players[8];
+  const n2 = nums.find((r) => r.id === p2).player_number;
+  check('019: not following before', (await as('authenticated', p3, `select public.get_follow_state(${n1}) as f`)).rows[0].f === false);
+  check('019: follow returns the new follower count', (await as('authenticated', p3, `select public.set_follow(${n1}, true) as n`)).rows[0].n === 2);
+  check('019: following after', (await as('authenticated', p3, `select public.get_follow_state(${n1}) as f`)).rows[0].f === true);
+  check('019: following twice changes nothing', (await as('authenticated', p3, `select public.set_follow(${n1}, true) as n`)).rows[0].n === 2);
+  check('019: follow state is per player', (await as('authenticated', p3, `select public.get_follow_state(${n2}) as f`)).rows[0].f === false);
+  check('019: unfollow', (await as('authenticated', p3, `select public.set_follow(${n1}, false) as n`)).rows[0].n === 1);
+  await expectError('019: cannot follow yourself by number', () => as('authenticated', p1, `select public.set_follow(${n1}, true)`));
+  await expectError('019: unknown player number', () => as('authenticated', p3, `select public.set_follow(99999999, true)`));
+  await expectError('019: guests cannot follow', () => as('anon', null, `select public.set_follow(${n1}, true)`));
+  await expectError('019: guests cannot read follow state', () => as('anon', null, `select public.get_follow_state(${n1})`));
+
+  // 019: admins edit achievements (audited); players cannot
+  await as('authenticated', ADMIN, `update public.achievements set coins_reward = 75 where slug = 'first-steps'`);
+  check('019: achievement edits are audited', (await db.query(`select count(*)::int as n from public.audit_logs where table_name = 'achievements' and action = 'update'`)).rows[0].n >= 1);
+  let playerEdited = false;
+  try {
+    playerEdited = (await as('authenticated', p1, `update public.achievements set coins_reward = 9999 where slug = 'first-steps' returning id`)).rows.length > 0;
+  } catch {
+    playerEdited = false;
+  }
+  check('019: players cannot edit achievements', !playerEdited && (await db.query(`select coins_reward from public.achievements where slug = 'first-steps'`)).rows[0].coins_reward === 75);
+  check('019: paused achievements are hidden from players', await (async () => {
+    await as('authenticated', ADMIN, `update public.achievements set is_active = false where slug = 'streak-7'`);
+    const seen = (await as('anon', null, `select slug from public.achievements where slug = 'streak-7'`)).rows.length;
+    await as('authenticated', ADMIN, `update public.achievements set is_active = true where slug = 'streak-7'`);
+    return seen === 0;
+  })());
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

@@ -479,6 +479,7 @@ const en = {
       reset_link_invalid: 'This reset link is not valid. Request a new one.',
       same_password: 'Choose a password different from your old one.',
       otp_invalid: 'This code is wrong or expired. Check it or send a new one.',
+      email_send_failed: 'We could not send the code e-mail right now. Try again in a little while.',
       unknown: 'Something went wrong. Please try again.',
     },
     editTitle: 'Edit profile',

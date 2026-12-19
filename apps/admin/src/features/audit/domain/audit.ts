@@ -31,6 +31,7 @@ export const AUDITED_TABLES = [
   'tournament_matches',
   'match_disputes',
   'xp_missions',
+  'achievements',
 ] as const;
 export type AuditedTable = (typeof AUDITED_TABLES)[number];
 

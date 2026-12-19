@@ -1,5 +1,6 @@
 import { Crown, Medal, Trophy } from 'lucide-react-native';
-import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { router, type Href } from 'expo-router';
+import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
@@ -28,23 +29,30 @@ export default function LeaderboardScreen() {
     const podium = item.rank <= 3 ? PODIUM[item.rank - 1] : null;
     const Icon = item.rank === 1 ? Crown : item.rank <= 3 ? Medal : null;
     return (
-      <GradientCard variant={isMe ? 'highlight' : 'surface'} contentStyle={styles.row}>
-        <View style={[styles.rankBox, podium ? { borderColor: podium } : null]}>
-          {Icon && podium ? <Icon size={16} color={podium} /> : <Text numeric style={styles.rank}>{item.rank}</Text>}
-        </View>
-        <View style={styles.flex}>
-          <Text style={styles.name} numberOfLines={1}>
-            {item.displayName}
-            {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
+      <Pressable
+        onPress={() => router.push(`/player/${item.playerNumber}` as Href)}
+        accessibilityRole="link"
+        accessibilityLabel={`${item.displayName} ${formatPlayerNumber(item.playerNumber)}`}
+        style={({ pressed }) => pressed && styles.pressed}
+      >
+        <GradientCard variant={isMe ? 'highlight' : 'surface'} contentStyle={styles.row}>
+          <View style={[styles.rankBox, podium ? { borderColor: podium } : null]}>
+            {Icon && podium ? <Icon size={16} color={podium} /> : <Text numeric style={styles.rank}>{item.rank}</Text>}
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.name} numberOfLines={1}>
+              {item.displayName}
+              {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
+            </Text>
+            <Text numeric style={styles.meta}>
+              {formatPlayerNumber(item.playerNumber)} · {isAr ? `مستوى ${item.level}` : `Level ${item.level}`}
+            </Text>
+          </View>
+          <Text numeric style={styles.xp}>
+            {item.xp.toLocaleString('en-US')} XP
           </Text>
-          <Text numeric style={styles.meta}>
-            {formatPlayerNumber(item.playerNumber)} · {isAr ? `مستوى ${item.level}` : `Level ${item.level}`}
-          </Text>
-        </View>
-        <Text numeric style={styles.xp}>
-          {item.xp.toLocaleString('en-US')} XP
-        </Text>
-      </GradientCard>
+        </GradientCard>
+      </Pressable>
     );
   };
 
@@ -93,6 +101,7 @@ export default function LeaderboardScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  pressed: { opacity: 0.85 },
   flex: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl },
   header: { gap: spacing.md, marginBottom: spacing.md },
