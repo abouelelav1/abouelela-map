@@ -1036,6 +1036,8 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('027: one reminder per player per tournament', first >= 1 && again === 0
     && (await db.query(`select count(*)::int as n from public.notifications where user_id = '${R1}' and kind = 'tournament_reminder'`)).rows[0].n === 1);
   check('027: reminders count as tournament notifications', (await db.query(`select public.notification_category('tournament_reminder') as c`)).rows[0].c === 'tournaments');
+  // Server jobs run with no signed-in user (the helper leaves the last test user in the session).
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
   await db.exec(`update public.notifications set created_at = now() - interval '5 minutes' where user_id = '${R1}'`);
   await db.exec(`insert into public.push_tokens (user_id, expo_push_token, platform) values ('${R1}', 'ExponentPushToken[rita]', 'android')`);
   const sent = (await db.query(`select public.deliver_pending_pushes() as n`)).rows[0].n;
