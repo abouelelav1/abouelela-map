@@ -1,6 +1,6 @@
 # MOBA PRO — Rules for Gemini (visual identity)
 
-Owner decision (2026-12-19): **Gemini owns the visual identity** of MOBA PRO. **Claude owns everything else** (data, logic, backend, security, tests, releases). Read `CLAUDE.md` for the product, the design system colours and the non-negotiable rules.
+Owner decision (2026-12-19): **Gemini owns the visual identity** of MOBA PRO. **Claude owns everything else** (data, logic, backend, security, tests, releases). Start with `GEMINI_BRIEF.md` (overview, screens, priorities), then read `CLAUDE.md` for the product, the design system colours and the non-negotiable rules.
 
 ## What Gemini owns
 - `apps/mobile/src/theme/` — colours, gradients, type scale, spacing, radii, shadows, motion.
