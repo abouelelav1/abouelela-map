@@ -262,3 +262,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Home: `PlayerSummaryCard` (identity → own player card, XP bar, Coins, streak, unread bell → inbox, missions link; guest sign-up prompt), `FeaturedTournamentCard` (`pickFeaturedTournament`, seats left, closing time; empty / error collapse to a calm prompt), `TopPlayersStrip` (top 3 by XP → player cards), quick tools fixed to their real screens (counters, items, draft were pointing to tabs) and extended to builds, compare, missions, LFG.
 - Unit tests: featured tournament choice and seats left.
 - JS-only: ships to 1.1.0 builds as an OTA update.
+
+## Fix: updates not arriving (2026-12-19)
+- The 1.1.0 APK was built with versionCode 1 while older APKs on the phone had up to 4, so it could not install over them and the phone stayed on 1.0.0 (which correctly gets no 1.1.0 OTA). `android.versionCode` → 5.

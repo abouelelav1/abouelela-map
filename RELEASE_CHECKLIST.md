@@ -66,3 +66,6 @@ npx eas build --platform android --profile production
 1. Build a new APK after any native library change: `eas build --profile preview --platform android` (OTA cannot add native code). Also bump `expo.version` in `app.json` in the same change, so OTA updates with the new native code never reach older APKs (runtime policy `appVersion`).
 2. Push: sign in on a real phone and allow notifications; a row appears in `push_tokens`. Send a test from the admin Notifications page; tapping it opens its route.
 3. Sentry (optional until launch): create a React Native project on sentry.io, then `eas env:create --environment preview --name EXPO_PUBLIC_SENTRY_DSN --value "<dsn>" --visibility plaintext` (and `production`). Without it, crash reporting stays off.
+
+## Android versionCode (installing over an older APK)
+Android refuses to install an APK whose `versionCode` is lower than the installed one ("App not installed"). Older preview APKs reached versionCode 4, so `app.json` now starts at 5. Raise `expo.android.versionCode` by 1 with every new build you will install over the previous one.
