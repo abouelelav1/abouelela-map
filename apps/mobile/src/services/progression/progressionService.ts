@@ -109,16 +109,19 @@ export async function dailyCheckIn(): Promise<Streak> {
   return { currentStreak: num(r?.current_streak), longestStreak: num(r?.longest_streak), lastCheckIn: r?.last_check_in ? String(r.last_check_in) : null };
 }
 
-export async function isFollowing(userId: string, followeeId: string): Promise<boolean> {
-  const { data, error } = await client().from('user_follows').select('followee_id').eq('follower_id', userId).eq('followee_id', followeeId).maybeSingle();
+/** Whether the signed-in player follows this player number (migration 019). */
+export async function getFollowState(playerNumber: number): Promise<boolean> {
+  const { data, error } = await client().rpc('get_follow_state', { p_player_number: playerNumber });
   if (error) fail(error);
-  return Boolean(data);
+  return data === true;
 }
 
-export async function setFollowing(userId: string, followeeId: string, follow: boolean): Promise<void> {
-  const supabase = client();
-  const { error } = follow
-    ? await supabase.from('user_follows').insert({ follower_id: userId, followee_id: followeeId })
-    : await supabase.from('user_follows').delete().eq('follower_id', userId).eq('followee_id', followeeId);
-  if (error && !/duplicate key/i.test(error.message)) fail(error);
+/** Follows or unfollows by player number; returns the player's follower count after the change. */
+export async function setFollow(playerNumber: number, follow: boolean): Promise<number> {
+  const { data, error } = await client().rpc('set_follow', { p_player_number: playerNumber, p_follow: follow });
+  if (error) {
+    if (/player not found/i.test(error.message)) throw new ProgressionError('not_found', error.message);
+    fail(error);
+  }
+  return num(data);
 }

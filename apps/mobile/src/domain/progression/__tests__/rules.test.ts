@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { achievementProgress, formatPlayerNumber, levelFromXp, myRank, parsePlayerNumber, sortAchievements, type Achievement } from '../rules';
+import {
+  achievementProgress,
+  formatPlayerNumber,
+  levelFromXp,
+  myRank,
+  nextFollowerCount,
+  parsePlayerNumber,
+  playerCardLink,
+  playerShareMessage,
+  sortAchievements,
+  type Achievement,
+} from '../rules';
 
 const ach = (slug: string, earnedAt: string | null, sortOrder: number): Achievement => ({
   id: slug, slug, title: { ar: slug, en: slug }, description: null, category: 'general', coinsReward: 0, xpReward: 0, sortOrder, earnedAt,
@@ -34,5 +45,21 @@ describe('progression rules', () => {
     assert.equal(myRank(board, 10005), 1);
     assert.equal(myRank(board, 10006), null);
     assert.equal(myRank(board, null), null);
+  });
+
+  it('builds the share message and deep link', () => {
+    assert.equal(playerCardLink(10001), 'mobapro://player/10001');
+    const ar = playerShareMessage({ playerNumber: 10001, displayName: 'Abouelela', level: 3 }, 'ar');
+    assert.match(ar, /#10001/);
+    assert.match(ar, /مستوى 3/);
+    assert.match(ar, /mobapro:\/\/player\/10001/);
+    assert.match(playerShareMessage({ playerNumber: 10002, displayName: 'X', level: 1 }, 'en'), /Level 1/);
+  });
+
+  it('follower count after follow / unfollow', () => {
+    assert.equal(nextFollowerCount(4, true, false), 5);
+    assert.equal(nextFollowerCount(4, false, true), 3);
+    assert.equal(nextFollowerCount(4, true, true), 4);
+    assert.equal(nextFollowerCount(0, false, true), 0);
   });
 });

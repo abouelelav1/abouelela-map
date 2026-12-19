@@ -1,14 +1,24 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
-import { dailyCheckIn, getMyPlayerNumber, getPlayerCard, getXpLeaderboard, listAchievements } from '@/services/progression/progressionService';
+import { nextFollowerCount, type PlayerCard } from '@/domain/progression/rules';
+import {
+  dailyCheckIn,
+  getFollowState,
+  getMyPlayerNumber,
+  getPlayerCard,
+  getXpLeaderboard,
+  listAchievements,
+  setFollow,
+} from '@/services/progression/progressionService';
 
 export const progressionKeys = {
   myNumber: (userId: string | null) => ['progression', 'my-number', userId] as const,
   card: (playerNumber: number | null) => ['progression', 'card', playerNumber] as const,
   leaderboard: ['progression', 'leaderboard', 'xp'] as const,
   achievements: (userId: string | null) => ['progression', 'achievements', userId] as const,
+  follow: (userId: string | null, playerNumber: number | null) => ['progression', 'follow', userId, playerNumber] as const,
 };
 
 /** The signed-in player's public card (null for guests). */
@@ -46,4 +56,46 @@ export function useDailyCheckIn() {
     done.current = userId;
     void dailyCheckIn().catch(() => undefined);
   }, [userId]);
+}
+
+/** Any player's public card by number (guests too). */
+export function usePlayerCard(playerNumber: number | null) {
+  return useQuery({
+    queryKey: progressionKeys.card(playerNumber),
+    queryFn: () => getPlayerCard(playerNumber as number),
+    enabled: typeof playerNumber === 'number',
+  });
+}
+
+/** Follow state + optimistic follow / unfollow for a player card (signed-in players only). */
+export function useFollow(playerNumber: number | null) {
+  const { userId } = useAuthSession();
+  const qc = useQueryClient();
+  const key = progressionKeys.follow(userId, playerNumber);
+  const state = useQuery({
+    queryKey: key,
+    queryFn: () => getFollowState(playerNumber as number),
+    enabled: Boolean(userId) && typeof playerNumber === 'number',
+  });
+  const toggle = useMutation({
+    mutationFn: (follow: boolean) => setFollow(playerNumber as number, follow),
+    onMutate: async (follow: boolean) => {
+      const cardKey = progressionKeys.card(playerNumber);
+      await Promise.all([qc.cancelQueries({ queryKey: key }), qc.cancelQueries({ queryKey: cardKey })]);
+      const wasFollowing = qc.getQueryData<boolean>(key) ?? false;
+      const prevCard = qc.getQueryData<PlayerCard>(cardKey);
+      qc.setQueryData(key, follow);
+      if (prevCard) qc.setQueryData<PlayerCard>(cardKey, { ...prevCard, followers: nextFollowerCount(prevCard.followers, follow, wasFollowing) });
+      return { wasFollowing, prevCard };
+    },
+    onError: (_e, _follow, ctx) => {
+      if (!ctx) return;
+      qc.setQueryData(key, ctx.wasFollowing);
+      if (ctx.prevCard) qc.setQueryData(progressionKeys.card(playerNumber), ctx.prevCard);
+    },
+    onSuccess: (followers) => {
+      qc.setQueryData<PlayerCard>(progressionKeys.card(playerNumber), (c) => (c ? { ...c, followers } : c));
+    },
+  });
+  return { signedIn: Boolean(userId), following: state.data ?? false, loading: state.isPending && Boolean(userId), toggle };
 }

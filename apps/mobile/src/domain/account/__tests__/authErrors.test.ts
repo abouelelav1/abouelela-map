@@ -12,6 +12,7 @@ describe('auth error mapping', () => {
     assert.equal(toAuthFailure({ status: 429, message: 'x' }).code, 'rate_limited');
     assert.equal(toAuthFailure(new TypeError('Failed to fetch')).code, 'network');
     assert.equal(toAuthFailure(null).code, 'unknown');
+    assert.equal(toAuthFailure({ status: 500, code: 'unexpected_failure', message: 'Error sending confirmation email' }).code, 'email_send_failed');
   });
 
   it('maps password-recovery errors precisely', () => {

@@ -16,7 +16,10 @@ export type AnalyticsEvent =
   | { name: 'build_shared'; method: 'share' | 'copy_code' }
   | { name: 'build_imported'; heroId: string }
   | { name: 'draft_hero_added'; side: 'allies' | 'enemies' | 'bans'; fromSuggestion: boolean }
-  | { name: 'draft_reset' };
+  | { name: 'draft_reset' }
+  | { name: 'player_card_viewed'; own: boolean }
+  | { name: 'player_followed'; follow: boolean }
+  | { name: 'player_card_shared'; own: boolean };
 
 export interface AnalyticsService {
   track(event: AnalyticsEvent): void;
