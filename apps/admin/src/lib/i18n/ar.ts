@@ -99,6 +99,7 @@ export const ar: Dictionary = {
     verifications: 'توثيق اللاعبين',
     tournaments: 'البطولات',
     missions: 'مهام الـ XP',
+    achievements: 'الإنجازات',
     support: 'الدعم الفني',
     notifications: 'الإشعارات',
     payments: 'المدفوعات',

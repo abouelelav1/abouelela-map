@@ -1,4 +1,4 @@
--- 019: follow / unfollow a player by public player number.
+-- 019: follow / unfollow a player by public player number; audit log for the achievements catalogue.
 -- The public card (get_player_card) never exposes profile ids, so the app follows by
 -- player number through these two functions. Same rules as the user_follows policies:
 -- only as yourself, no self-follow, 500 limit (trigger from 018).
@@ -54,3 +54,8 @@ end;
 $$;
 revoke all on function public.set_follow(bigint, boolean) from public, anon;
 grant execute on function public.set_follow(bigint, boolean) to authenticated;
+
+-- Admin edits to the achievements catalogue go to the audit log like other admin content.
+drop trigger if exists audit_achievements on public.achievements;
+create trigger audit_achievements after insert or update or delete on public.achievements
+  for each row execute function public.audit_row_change('id');
