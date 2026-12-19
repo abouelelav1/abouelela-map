@@ -49,7 +49,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 1.4 Growth analytics (migration 020 + app uploader + admin /analytics): events table in Supabase, funnels, D1/D7/D30 retention, top screens and exits, tournament / search / invite usage, admin dashboard. No personal data.
 - [ ] 1.5 Supabase production: storage buckets, `pg_cron` jobs, first `super_admin`.
 - [ ] 1.6 Monitoring & backups: error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
-- [ ] 1.7 RLS / permissions / security review of every table plus common attack tests.
+- [x] 1.7 RLS / permissions / security review of every table plus common attack tests (see `SECURITY_REVIEW.md`).
 - [x] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics, plus owner-requested gifts: add / deduct Coins and XP, free cosmetics, hand-awarded achievements, profile edits.
 
 ### Phase 2 — Identity & account
