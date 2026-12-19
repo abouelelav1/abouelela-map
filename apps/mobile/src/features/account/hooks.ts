@@ -2,7 +2,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { getProfileRepository, type ProfileUpdate } from '@/repositories';
+import type { PrivacySettings } from '@/domain/account/privacy';
+import type { NotificationPrefs } from '@/domain/notifications/preferences';
 import { fetchMyAccountStatus } from '@/services/account/accountStatusService';
+import {
+  deleteMyAccount,
+  fetchNotificationPrefs,
+  fetchPrivacy,
+  requestEmailChange,
+  saveNotificationPrefs,
+  updatePrivacy,
+} from '@/services/account/privacyService';
 import { getAuthService } from '@/services/auth/authService';
 import { unregisterPush } from '@/services/notifications/pushRegistration';
 
@@ -54,6 +64,76 @@ export function useSignOut() {
       queryClient.removeQueries({ queryKey: ['profile'] });
       queryClient.removeQueries({ queryKey: ['cosmetics', 'wallet'] });
       queryClient.removeQueries({ queryKey: ['cosmetics', 'owned'] });
+    },
+  });
+}
+
+export function usePrivacySettings() {
+  const { userId } = useAuthSession();
+  return useQuery({ queryKey: ['privacy', userId], queryFn: () => fetchPrivacy(userId!), enabled: Boolean(userId) });
+}
+
+export function useUpdatePrivacy() {
+  const { userId } = useAuthSession();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (settings: PrivacySettings) => {
+      if (!userId) throw new Error('not signed in');
+      return updatePrivacy(userId, settings);
+    },
+    onMutate: async (settings) => {
+      await queryClient.cancelQueries({ queryKey: ['privacy', userId] });
+      const previous = queryClient.getQueryData<PrivacySettings>(['privacy', userId]);
+      queryClient.setQueryData(['privacy', userId], settings);
+      return { previous };
+    },
+    onError: (_e, _s, ctx) => {
+      if (ctx?.previous) queryClient.setQueryData(['privacy', userId], ctx.previous);
+    },
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: ['privacy', userId] }),
+  });
+}
+
+export function useNotificationPrefs() {
+  const { userId } = useAuthSession();
+  return useQuery({ queryKey: ['notification-prefs', userId], queryFn: () => fetchNotificationPrefs(userId!), enabled: Boolean(userId) });
+}
+
+export function useSaveNotificationPrefs() {
+  const { userId } = useAuthSession();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (prefs: NotificationPrefs) => {
+      if (!userId) throw new Error('not signed in');
+      return saveNotificationPrefs(userId, prefs);
+    },
+    onMutate: async (prefs) => {
+      await queryClient.cancelQueries({ queryKey: ['notification-prefs', userId] });
+      const previous = queryClient.getQueryData<NotificationPrefs>(['notification-prefs', userId]);
+      queryClient.setQueryData(['notification-prefs', userId], prefs);
+      return { previous };
+    },
+    onError: (_e, _p, ctx) => {
+      if (ctx?.previous) queryClient.setQueryData(['notification-prefs', userId], ctx.previous);
+    },
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: ['notification-prefs', userId] }),
+  });
+}
+
+export function useRequestEmailChange() {
+  return useMutation({ mutationFn: (email: string) => requestEmailChange(email) });
+}
+
+/** Deletes the account on the server, then clears this phone (session, push token, cached data). */
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      await deleteMyAccount();
+      await getAuthService().signOut();
+    },
+    onSuccess: () => {
+      queryClient.clear();
     },
   });
 }

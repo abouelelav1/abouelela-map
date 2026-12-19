@@ -293,3 +293,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Live check: 4 storage buckets present (verification-screenshots, payment-receipts, match-evidence, public-banners); owner account #10001 is `super_admin`.
 - Migration 023: enables `pg_cron` where available and schedules `analytics-purge` daily 03:30 UTC (no-op in the PGlite test database). Applied live; job active.
 - Owner decision: the Google Drive backup (1.6) is postponed to the end of the plan.
+
+## 2.6 Account & privacy + 2.7 Notification preferences (2026-12-19)
+- Migration 024: `profile_visibility` (public / followers / private), `hide_activity`, `show_on_leaderboard`; `get_player_card` and `get_xp_leaderboard` respect them (suspended players also leave the leaderboard). `delete_my_account('DELETE')` removes the auth user and all cascaded data (refused for team captains with members, players in running tournaments and admins; the append-only ledger allows only this owner-initiated cascade). `notification_preferences` (4 categories + quiet hours with time-zone check), `push_allowed`, admin-only `push_targets`.
+- App: `/account/privacy` (visibility, hide activity, leaderboard, change e-mail, change password, delete account with typed confirmation) and `/account/notifications` (category switches, quiet hours); links on Profile. Optimistic saves with rollback.
+- Admin: pushes go only to devices allowed by preferences / quiet hours; the inbox row is always kept.
+- 24 DB checks; domain unit tests for privacy and preferences.
+- Still needed for Google Play: a public web page URL for deletion requests (when the site / admin is hosted).
