@@ -54,7 +54,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 2.2 Home dashboard: header & identity, notifications, level & XP & Coins, featured tournament, live center, tournament hub, meta heroes, player tools, community activity.
 - [ ] 2.3 Floating bottom navigation with a centre Draft button, deep links, Android back.
 - [ ] 2.4 Global search: heroes, players, teams, tournaments, streams.
-- [ ] 2.5 Player ID (public profile number), levels, achievements, streaks (gentle, no harsh penalties), basic leaderboards, follow players.
+- [ ] 2.5 Player ID, levels, achievements, streaks, leaderboards, follows — **backend done** (migration 018: public player number, achievements awarded once by the server with idempotent rewards, gentle daily streak, follows, safe player card, XP leaderboard; DB tests) and **app done** for Player ID + streak on the profile, daily check-in, leaderboard and achievements screens. Left: public player-card screen with follow button, share card, admin achievements editor.
 
 ### Phase 3 — Tournaments complete → closed beta
 - [ ] 3.1 Multi-filter listing (type, status, date, server, slots, sponsor) and detail tabs (overview, bracket, matches, participants).

@@ -225,3 +225,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - OTA: `runtimeVersion` (appVersion policy) + `updates` settings in `app.json`, EAS build channels development / preview / production. Project id and updates URL still need `eas update:configure`.
 - Not done here (need package installs, which are blocked in this workspace): native libraries, `expo-notifications`, analytics / crash reporting. Dashboard work (Supabase template, Expo updates) needs the owner to sign in.
 
+## Phase 2.5 (started early while Phase 1 waits on the owner) — player identity & progression (2026-12-19, PR #1)
+- Migration 018: `profiles.player_number` (public ID from #10001, cannot change), `achievements` + `user_achievements` (public read, server-only writes; `award_achievement` pays once through `grant_reward`), `user_streaks` + `daily_check_in()` (Cairo days; one missed day keeps the streak), `user_follows` (own rows, no self-follow, 500 limit), `get_player_card(number)` and `get_xp_leaderboard(limit)` (security definer, safe fields only), 6 starter achievements.
+- App: Player ID and day streak tiles on the profile, daily check-in once per session, leaderboard screen (podium, "your rank"), achievements screen (earned first, rewards, progress); skeleton / empty / error states, AR + EN.
+- Tests: 22 DB assertions for 018; progression rules unit tests.
+
