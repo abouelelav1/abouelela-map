@@ -288,3 +288,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - `SECURITY_REVIEW.md`: findings, fixes and remaining risks.
 - Migration 022: 19 player RPCs no longer executable by guests; `user_achievements` readable by owner / admins only; players can only change `read_at` on their notifications.
 - 19 new DB checks: tamper attempts on wallets, transactions, cosmetics, achievements, roles, notifications, streaks, missions, private tables; CI catalog checks that every SECURITY DEFINER function pins `search_path` and that guests reach only an allow-list.
+
+## 1.5 Supabase production (2026-12-19)
+- Live check: 4 storage buckets present (verification-screenshots, payment-receipts, match-evidence, public-banners); owner account #10001 is `super_admin`.
+- Migration 023: enables `pg_cron` where available and schedules `analytics-purge` daily 03:30 UTC (no-op in the PGlite test database). Applied live; job active.
+- Owner decision: the Google Drive backup (1.6) is postponed to the end of the plan.
