@@ -1,4 +1,4 @@
-# ABOUELELA MAP — Android Release & Google Play Checklist (v1.0)
+# MOBA PRO — Android Release & Google Play Checklist (v1.0)
 
 ## 1. Pre-Build Code & Data Verification
 - [ ] Run `npm run typecheck` — zero TypeScript errors across `packages/shared`, `apps/mobile`, and `apps/admin`.

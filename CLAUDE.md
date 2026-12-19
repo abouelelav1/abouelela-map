@@ -1,4 +1,4 @@
-# MOBA PRO (formerly ABOUELELA MAP) — Project Rules & Architecture
+# MOBA PRO (formerly MOBA PRO) — Project Rules & Architecture
 
 ## Identity & Scope
 - Independent companion platform for Mobile Legends: Bang Bang (MLBB), NOT affiliated with Moonton.

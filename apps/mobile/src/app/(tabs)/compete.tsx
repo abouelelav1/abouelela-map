@@ -161,11 +161,6 @@ export default function CompeteScreen() {
               variant="primary"
               onPress={() => router.push('/notifications' as Href)}
             />
-            <GradientButton
-              label={isAr ? 'المدفوعات والإيصالات (InstaPay)' : 'Payments & Receipts'}
-              variant="primary"
-              onPress={() => router.push('/payments' as Href)}
-            />
           </GradientCard>
         </Pressable>
       </Animated.View>

@@ -3,7 +3,7 @@ $LogFile = "D:\APP\overnight.log"
 Set-Location "D:\APP"
 
 if (-not (Test-Path "PROGRESS.md")) {
-    "# ABOUELELA MAP — Progress Log`n" | Out-File -FilePath "PROGRESS.md" -Encoding UTF8
+    "# MOBA PRO — Progress Log`n" | Out-File -FilePath "PROGRESS.md" -Encoding UTF8
 }
 
 "=== Run Started: $(Get-Date) ===" | Tee-Object -FilePath $LogFile -Append

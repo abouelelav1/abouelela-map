@@ -7,7 +7,7 @@ export type AnalyticsEvent =
   | { name: 'promo_code_copied'; offerId: string }
   | { name: 'stores_filtered'; category: string | null; governorate: string | null; query: boolean }
   | { name: 'cosmetic_previewed'; slug: string; type: string }
-  | { name: 'cosmetic_purchase_started'; slug: string; currency: 'coins' | 'egp' }
+  | { name: 'cosmetic_purchase_started'; slug: string; currency: 'egp' }
   | { name: 'cosmetic_purchased'; slug: string }
   | { name: 'cosmetic_equipped'; slug: string }
   | { name: 'build_viewed'; buildId: string; mine: boolean }

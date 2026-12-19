@@ -63,17 +63,19 @@ export function resolveLoadout(
 
 export type PurchaseCheck =
   | { ok: true }
-  | { ok: false; reason: 'owned' | 'not_for_coins' | 'insufficient_coins' | 'sign_in_required' };
+  | { ok: false; reason: 'owned' | 'not_for_sale' | 'sign_in_required' };
 
-/** Client-side pre-check for the Buy button. The server re-checks everything on purchase. */
-export function canBuyWithCoins(
-  item: Pick<CosmeticItem, 'id' | 'slug' | 'priceCoins'>,
-  context: { signedIn: boolean; coins: number; owned: readonly OwnedCosmetic[] },
+/**
+ * Client-side pre-check for the Google Play "Buy" button. Items without an EGP price are
+ * rewards (missions, events, grants). Google and the server re-check everything.
+ */
+export function canBuyInStore(
+  item: Pick<CosmeticItem, 'id' | 'slug' | 'priceEgp'>,
+  context: { signedIn: boolean; owned: readonly OwnedCosmetic[] },
 ): PurchaseCheck {
   if (context.owned.some((o) => o.cosmeticId === item.id || o.cosmeticId === item.slug)) return { ok: false, reason: 'owned' };
-  if (item.priceCoins === null) return { ok: false, reason: 'not_for_coins' };
+  if (item.priceEgp === null) return { ok: false, reason: 'not_for_sale' };
   if (!context.signedIn) return { ok: false, reason: 'sign_in_required' };
-  if (context.coins < item.priceCoins) return { ok: false, reason: 'insufficient_coins' };
   return { ok: true };
 }
 

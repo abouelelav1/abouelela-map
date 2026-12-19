@@ -10,7 +10,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next';
 
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
-import { XpBar } from '@/components/cosmetics/WalletPills';
+import { XpBar } from '@/components/cosmetics/XpBar';
 import { Text } from '@/components/ui/AppText';
 import { BrandBanner } from '@/components/ui/BrandBanner';
 import { CategoryTabs } from '@/components/ui/CategoryTabs';
@@ -19,15 +19,15 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonList } from '@/components/ui/Skeleton';
-import { canBuyWithCoins, cosmeticName } from '@/domain/cosmetics/catalog';
+import { canBuyInStore, cosmeticName } from '@/domain/cosmetics/catalog';
 import { CosmeticTile } from '@/features/cosmetics/CosmeticTile';
 import {
   useCosmeticsCatalogue,
   useEquipCosmetic,
   useLoadout,
   useOwnedCosmetics,
+  useProgress,
   usePurchaseCosmetic,
-  useWallet,
 } from '@/features/cosmetics/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -46,7 +46,7 @@ export default function CosmeticsShopScreen() {
   const { userId } = useAuthSession();
   const catalogue = useCosmeticsCatalogue();
   const owned = useOwnedCosmetics();
-  const wallet = useWallet();
+  const progress = useProgress();
   const { loadout, hasPreview } = useLoadout();
   const preview = useCosmeticPreviewStore((s) => s.preview);
   const setPreview = useCosmeticPreviewStore((s) => s.setPreview);
@@ -86,18 +86,22 @@ export default function CosmeticsShopScreen() {
 
   const onBuy = (item: CosmeticItem) =>
     purchase.mutate(item, {
-      onSuccess: () => {
-        setFeedback({ tone: 'success', text: t('cosmetics.purchaseDone') });
-        if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      onSuccess: (outcome) => {
+        if (outcome === 'cancelled') return;
+        if (outcome === 'verifying') {
+          setFeedback({ tone: 'success', text: t('cosmetics.purchaseVerifying') });
+          if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+          return;
+        }
+        setFeedback({ tone: outcome === 'store_unavailable' ? 'info' : 'danger', text: t(outcome === 'store_unavailable' ? 'cosmetics.storeSoon' : 'cosmetics.errors.network') });
       },
       onError: fail,
     });
 
   const onEquip = (item: CosmeticItem) => equip.mutate(item, { onError: fail });
 
-  const coins = wallet.data?.coinsBalance ?? null;
   const BackIcon = isRTL() ? ArrowRight : ArrowLeft;
-  const check = selected ? canBuyWithCoins(selected, { signedIn: Boolean(userId), coins: coins ?? 0, owned: owned.data ?? [] }) : null;
+  const check = selected ? canBuyInStore(selected, { signedIn: Boolean(userId), owned: owned.data ?? [] }) : null;
 
   const actionBar = selected ? (
     <View style={[styles.actionBar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
@@ -107,7 +111,7 @@ export default function CosmeticsShopScreen() {
         </Text>
         {selected.priceEgp !== null && !isOwned(selected) ? (
           <Text style={styles.hint}>
-            {t('cosmetics.buyEgp', { price: selected.priceEgp })} · {t('cosmetics.storeSoon')}
+            {t('cosmetics.buyEgp', { price: selected.priceEgp })} · {t('cosmetics.googlePlay')}
           </Text>
         ) : null}
       </View>
@@ -121,15 +125,13 @@ export default function CosmeticsShopScreen() {
         )
       ) : check?.ok ? (
         <GradientButton
-          label={t('cosmetics.buyCoins', { price: selected.priceCoins?.toLocaleString('en-US') })}
+          label={t('cosmetics.buyInStore', { price: selected.priceEgp })}
           variant="gold"
           onPress={() => onBuy(selected)}
           disabled={purchase.isPending}
         />
       ) : check?.reason === 'sign_in_required' ? (
         <GradientButton label={t('cosmetics.signInToBuy')} variant="ghost" onPress={() => setFeedback({ tone: 'info', text: t('cosmetics.errors.sign_in_required') })} />
-      ) : check?.reason === 'insufficient_coins' ? (
-        <GradientButton label={t('cosmetics.notEnoughCoins')} variant="ghost" disabled />
       ) : (
         <GradientButton label={t('cosmetics.notForSale')} variant="ghost" disabled />
       )}
@@ -168,12 +170,12 @@ export default function CosmeticsShopScreen() {
       </View>
       <PlayerCard
         displayName={userId ? t('profile.player') : t('profile.guest')}
-        subtitle={userId ? undefined : t('cosmetics.guestWallet')}
+        subtitle={userId ? undefined : t('cosmetics.guestProgress')}
         loadout={loadout}
         previewLabel={hasPreview ? t('cosmetics.previewing') : null}
       />
       <View style={styles.xpRow}>
-        <XpBar xp={wallet.data?.xpBalance ?? null} />
+        <XpBar xp={progress.data?.xpBalance ?? null} />
       </View>
 
       {feedback ? (
@@ -253,7 +255,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   banner: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.glowBorder },
-  // Text keeps to the reading side; the trailing part shows the frames and coins artwork.
+  // Text keeps to the reading side; the trailing part shows the frames artwork.
   bannerContent: { minHeight: 168, width: '64%', minWidth: 200, justifyContent: 'center', gap: spacing.xs, padding: spacing.lg, alignItems: 'flex-start' },
   eyebrow: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
   eyebrowText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },

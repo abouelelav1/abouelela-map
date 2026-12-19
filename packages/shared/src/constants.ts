@@ -4,13 +4,13 @@
  * Display labels live in the i18n resources of each app.
  */
 
-export const APP_NAME = 'ABOUELELA MAP' as const;
+export const APP_NAME = 'MOBA PRO' as const;
 
 /** Legal notice shown wherever game data is presented. */
 export const DISCLAIMER_EN =
-  'ABOUELELA MAP is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.' as const;
+  'MOBA PRO is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.' as const;
 export const DISCLAIMER_AR =
-  'ABOUELELA MAP منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.' as const;
+  'MOBA PRO منصة مستقلة غير رسمية من صنع المجتمع، ومش تابعة لـ Moonton ولا معتمدة منها. صور الأبطال والمهارات والمعدات ملك Moonton ومعروضة للتعريف بس.' as const;
 
 export const LOCALES = ['ar', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -34,7 +34,7 @@ export type SkillSlot = (typeof SKILL_SLOTS)[number];
 
 /**
  * Where a piece of game knowledge came from. Always shown to users.
- * - editorial: written by the ABOUELELA MAP team
+ * - editorial: written by the MOBA PRO team
  * - community: written by players (user builds)
  * - reference: game facts imported from a public reference pack (mlbbhub.com) — never its prose
  */

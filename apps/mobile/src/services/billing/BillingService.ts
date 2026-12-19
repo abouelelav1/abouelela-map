@@ -1,44 +1,32 @@
 /**
- * MOBA PRO — Compliant Real-Money Payment Abstraction.
+ * MOBA PRO — payment abstraction (Google Play policy, owner decision 2026-12-16).
  *
- * Policy:
- * - Zero virtual Coins currency. All purchases are direct real-money orders (EGP / local currency).
- * - Inside the Android app: Google Play Billing handles digital items (cosmetics, Pro Pass).
- * - On the Web portal: Egyptian local channels (InstaPay, Vodafone Cash, Fawry) handle web top-ups
- *   and partner offers cleanly outside the Play Store in-app digital billing flow.
- * - Receipts are NEVER trusted on the device: every receipt / transaction reference is verified
- *   server-side in Supabase (`payment_orders`).
+ * - No virtual currency. Digital goods (cosmetics, Pro Pass) are bought for real money ONLY
+ *   through Google Play Billing inside the Android app. No web / wallet / transfer checkout.
+ * - The device never grants anything: after a successful Play purchase the app sends the
+ *   purchase token to the `verify-google-play-receipt` Edge Function, which checks it with
+ *   Google and calls `complete_google_play_order` with the service role.
+ * - Partner-store offers (top-ups, gear) are links to the partner's own channels; MOBA PRO does
+ *   not take payments for them.
  */
 
-export type BillingProvider = 'unavailable' | 'google_play' | 'web_checkout';
+export type BillingProvider = 'unavailable' | 'google_play';
 
-export type PaymentChannel =
-  | 'google_play_billing'
-  | 'web_instapay'
-  | 'web_vodafone_cash'
-  | 'web_fawry';
-
-export type DirectProductKind =
-  | 'cosmetic'
-  | 'pro_pass'
-  | 'tournament_entry'
-  | 'partner_topup';
+export type DirectProductKind = 'cosmetic' | 'pro_pass';
 
 export interface BillingProduct {
-  /** Store SKU, e.g. `cosmetic_mythic_gold` or `moba_pro_season_pass`. */
+  /** Play Console product id, e.g. `cosmetic_mythic_gold` or `moba_pro_pass`. */
   id: string;
   kind: DirectProductKind;
-  /** Localized real-money price string (e.g. "EGP 79.00"). */
+  /** Localized price string from Google Play (e.g. "EGP 79.00"). */
   priceLabel: string;
-  priceEgp: number;
   /** Cosmetic slug unlocked when `kind === 'cosmetic'`. */
   cosmeticSlug?: string;
 }
 
 export type PurchaseResult =
-  | { status: 'success'; productId: string; receiptId: string; channel: PaymentChannel }
-  | { status: 'pending'; productId: string; channel: PaymentChannel }
-  | { status: 'redirected_web'; productId: string; url: string }
+  | { status: 'success'; productId: string; purchaseToken: string; orderId: string | null }
+  | { status: 'pending'; productId: string; purchaseToken: string }
   | { status: 'cancelled' }
   | { status: 'unavailable'; reason: 'not_configured' | 'not_supported_on_platform' }
   | { status: 'error'; message: string };
@@ -51,5 +39,8 @@ export interface BillingService {
   restorePurchases(): Promise<PurchaseResult[]>;
 }
 
-/** Store product id for a cosmetic sold directly for real money via Google Play Billing. */
+/** Play Console product id for a cosmetic (`mythic-gold` → `cosmetic_mythic_gold`). */
 export const cosmeticProductId = (slug: string) => `cosmetic_${slug.replace(/-/g, '_')}`;
+
+/** Play Console product id of the seasonal Pro Pass. */
+export const PRO_PASS_PRODUCT_ID = 'moba_pro_pass';

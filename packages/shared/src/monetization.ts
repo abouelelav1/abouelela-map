@@ -119,14 +119,14 @@ export const cosmeticItemSchema = z.object({
   nameAr: z.string().min(2),
   nameEn: z.string().min(2),
   rarity: z.enum(COSMETIC_RARITIES),
-  priceCoins: z.number().int().positive().nullable(),
+  /** Google Play price shown in EGP; null = not for sale (earned through missions, events or grants). */
   priceEgp: z.number().positive().nullable(),
   previewConfig: cosmeticPreviewConfigSchema,
   sortOrder: z.number().int(),
 });
 
-export const walletSchema = z.object({
-  coinsBalance: z.number().int().nonnegative(),
+/** Player progression. MOBA PRO has no virtual currency: XP only (earned, never bought). */
+export const playerProgressSchema = z.object({
   xpBalance: z.number().int().nonnegative(),
 });
 
@@ -142,5 +142,5 @@ export type PartnerOffer = z.infer<typeof partnerOfferSchema>;
 export type SponsoredPlacement = z.infer<typeof sponsoredPlacementSchema>;
 export type CosmeticPreviewConfig = z.infer<typeof cosmeticPreviewConfigSchema>;
 export type CosmeticItem = z.infer<typeof cosmeticItemSchema>;
-export type Wallet = z.infer<typeof walletSchema>;
+export type PlayerProgress = z.infer<typeof playerProgressSchema>;
 export type OwnedCosmetic = z.infer<typeof ownedCosmeticSchema>;

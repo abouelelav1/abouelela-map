@@ -1,4 +1,4 @@
-# ABOUELELA MAP — v1.0 Execution Roadmap
+# MOBA PRO — v1.0 Execution Roadmap
 
 > **Quality over speed (owner decision, 2026-12-15):** no fixed deadline. A task is done only when it reaches commercial quality and passes every required check (`npx tsc --noEmit`, unit + offline + RLS tests, AR + EN screenshots). Update this file and `PROGRESS.md` and commit after every completed step, so any new session can pick up cleanly.
 

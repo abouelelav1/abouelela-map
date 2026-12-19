@@ -1,5 +1,5 @@
 -- =====================================================================================
--- MOBA PRO — Migration 014: Expo Push Tokens & In-App Realtime Notifications Inbox
+-- MOBA PRO — Migration 016: Expo Push Tokens & In-App Realtime Notifications Inbox
 -- Idempotent: safe to run in Supabase SQL Editor.
 -- =====================================================================================
 

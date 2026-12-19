@@ -1,7 +1,7 @@
 import type { ImageSource } from 'expo-image';
 
 /**
- * Bundled brand artwork (ABOUELELA MAP originals, not Moonton assets), used as-is from
+ * Bundled brand artwork (MOBA PRO originals, not Moonton assets), used as-is from
  * `assets/images/` with their original JPG names. Banner art is composed on the left with empty
  * obsidian space on the right, where Arabic (RTL) text starts; `BrandBanner` mirrors it for LTR.
  */

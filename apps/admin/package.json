@@ -2,7 +2,7 @@
   "name": "@abouelela/admin",
   "version": "1.0.0",
   "private": true,
-  "description": "ABOUELELA MAP admin dashboard (Next.js App Router + Supabase SSR). Independent from the mobile app; same database.",
+  "description": "MOBA PRO admin dashboard (Next.js App Router + Supabase SSR). Independent from the mobile app; same database.",
   "scripts": {
     "predev": "node scripts/sync-brand.mjs",
     "dev": "next dev --port 3100",

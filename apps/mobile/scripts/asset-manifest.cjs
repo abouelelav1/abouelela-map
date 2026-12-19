@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Drop-in image pipeline for ABOUELELA MAP.
+ * Drop-in image pipeline for MOBA PRO.
  *
  *   node scripts/asset-manifest.cjs           regenerate (writes only when something changed)
  *   node scripts/asset-manifest.cjs --check   exit 1 when the generated files are stale
@@ -243,7 +243,7 @@ function buildDoc({ slotsSpec, subjects, files, brandInfo, gamePack = new Set() 
   const unknown = files.filter((f) => !used.has(f.key));
 
   out.push(
-    '# ASSETS_NEEDED — صور تطبيق ABOUELELA MAP',
+    '# ASSETS_NEEDED — صور تطبيق MOBA PRO',
     '',
     '> الملف ده **بيتولد تلقائياً** من `scripts/asset-manifest.cjs` (من داتا الأبطال والمعدات والكوزمتكس والمتاجر). متعدلوش بإيدك — أي تعديل هيتمسح. لتغيير المقاسات أو الأماكن عدّل `apps/mobile/src/assets/asset-slots.json`.',
     '',

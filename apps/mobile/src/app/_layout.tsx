@@ -109,7 +109,6 @@ export default function RootLayout() {
               <Stack.Screen name="support/index" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="support/[id]" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="notifications/index" options={{ animation: 'slide_from_right' }} />
-              <Stack.Screen name="payments/index" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
               <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />

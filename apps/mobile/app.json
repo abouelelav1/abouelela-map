@@ -57,8 +57,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "supportsRTL": true,
-      "webCheckoutBaseUrl": "https://mobapro.app/checkout"
+      "supportsRTL": true
     }
   }
 }
