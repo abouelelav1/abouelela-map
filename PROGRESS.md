@@ -245,3 +245,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: `/achievements` — create, edit (inline), pause / activate; validation shared with unit tests; edits are audited.
 - CI: `workflow_dispatch` so the OTA publish can be run by hand on `main`.
 - Live: Supabase SMTP (Gmail app password) fixed; the sign-up e-mail shows the MOBA PRO logo.
+
+## Live database up to date (2026-12-19)
+- Owner approved; migrations 016–019 applied on the live Supabase project, each in one transaction, and recorded in `supabase_migrations.schema_migrations`. Check after: `user_push_tokens` merged and dropped, every profile has a player number (#10001–#10003), 6 achievements seeded, follow functions present.
