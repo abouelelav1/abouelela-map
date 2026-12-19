@@ -665,5 +665,49 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
     && (await as('authenticated', alice, `select id from public.notifications where read_at is null`)).rows.length === 0);
 }
 
+// =====================================================================================
+// MOBA PRO 018: player identity & progression
+// =====================================================================================
+{
+  const [p1, p2] = [players[6], players[7]];
+  const nums = (await db.query(`select id, player_number from public.profiles where id in ('${p1}', '${p2}')`)).rows;
+  const n1 = nums.find((r) => r.id === p1).player_number;
+  check('018: every profile has a public player number', nums.length === 2 && nums.every((r) => Number(r.player_number) >= 10001));
+  await expectError('018: a player cannot change their number', () => as('authenticated', p1, `update public.profiles set player_number = 1 where id = '${p1}'`));
+  check('018: guests can open a player card', (await as('anon', null, `select * from public.get_player_card(${n1})`)).rows[0]?.display_name !== undefined);
+  check('018: the card shows no balances', !('coins_balance' in ((await as('anon', null, `select * from public.get_player_card(${n1})`)).rows[0] ?? {})));
+
+  await expectError('018: players cannot award achievements', () => as('authenticated', p1, `select public.award_achievement('${p1}', 'first-steps')`));
+  await expectError('018: players cannot insert earned achievements', () => as('authenticated', p1, `insert into public.user_achievements (user_id, achievement_id) select '${p1}', id from public.achievements limit 1`));
+  check('018: first award pays', (await as('authenticated', ADMIN, `select public.award_achievement('${p1}', 'first-steps', 'signup') as ok`)).rows[0].ok === true);
+  check('018: a second award pays nothing', (await as('authenticated', ADMIN, `select public.award_achievement('${p1}', 'first-steps', 'signup') as ok`)).rows[0].ok === false);
+  check('018: achievement reward paid once', (await db.query(`select count(*)::int as n from public.wallet_transactions where user_id = '${p1}' and external_ref like 'achievement:first-steps:%'`)).rows[0].n === 1);
+  check('018: the card counts achievements', (await as('anon', null, `select achievements from public.get_player_card(${n1})`)).rows[0].achievements === 1);
+
+  const checkIn = () => as('authenticated', p1, `select * from public.daily_check_in()`);
+  await expectError('018: guests cannot check in', () => as('anon', null, `select public.daily_check_in()`));
+  check('018: first check-in starts a streak', (await checkIn()).rows[0].current_streak === 1);
+  check('018: checking in twice the same day counts once', (await checkIn()).rows[0].current_streak === 1);
+  await db.exec(`update public.user_streaks set last_check_in = last_check_in - 2 where user_id = '${p1}'`);
+  check('018: one missed day keeps the streak', (await checkIn()).rows[0].current_streak === 2);
+  await db.exec(`update public.user_streaks set last_check_in = last_check_in - 3 where user_id = '${p1}'`);
+  const reset = (await checkIn()).rows[0];
+  check('018: a longer gap restarts the streak, the record stays', reset.current_streak === 1 && reset.longest_streak === 2);
+  await expectError('018: players cannot edit their streak', async () => {
+    const r = await as('authenticated', p1, `update public.user_streaks set current_streak = 999 returning *`);
+    if (r.rows.length === 0) throw new Error('no rows');
+  });
+
+  await as('authenticated', p2, `insert into public.user_follows (follower_id, followee_id) values ('${p2}', '${p1}')`);
+  await expectError('018: cannot follow on behalf of someone else', () => as('authenticated', p2, `insert into public.user_follows (follower_id, followee_id) values ('${p1}', '${p2}')`));
+  await expectError('018: cannot follow yourself', () => as('authenticated', p1, `insert into public.user_follows (follower_id, followee_id) values ('${p1}', '${p1}')`));
+  check('018: follower count on the card', (await as('anon', null, `select followers from public.get_player_card(${n1})`)).rows[0].followers === 1);
+  check('018: strangers cannot list follows', (await as('authenticated', players[8], `select * from public.user_follows`)).rows.length === 0);
+
+  const board = (await as('anon', null, `select * from public.get_xp_leaderboard(10)`)).rows;
+  check('018: leaderboard is public and ranked by XP', board.length >= 1 && board.every((r, i) => i === 0 || board[i - 1].xp >= r.xp));
+  check('018: leaderboard shows no ids or balances', board.every((r) => !('id' in r) && !('user_id' in r) && !('coins_balance' in r)));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);
