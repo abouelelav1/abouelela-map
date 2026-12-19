@@ -64,8 +64,8 @@ export default function TabsLayout() {
           borderColor: colors.glowBorder,
           paddingTop: 6,
           paddingBottom: 6,
-          elevation: 12,
           ...shadow.card,
+          elevation: 12,
         },
         tabBarBackground: () => (
           <BlurView tint="dark" intensity={60} experimentalBlurMethod="dimezisBlurView" style={[StyleSheet.absoluteFill, styles.barClip]}>
