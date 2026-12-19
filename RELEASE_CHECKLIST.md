@@ -54,3 +54,10 @@ npx eas build --platform android --profile production
   - Content rating questionnaire completed.
   - Arabic (`ar`) and English (`en-US`) store descriptions, feature graphic, and phone screenshots (AR + EN).
 - [ ] **IP / Artwork Review**: Confirm owner decision on game-pack icons vs. original artwork in `ASSETS_NEEDED.md` before public Play Store launch.
+
+## OTA updates (automatic)
+1. expo.dev → Account settings → **Access tokens** → create a token (e.g. `github-ci`).
+2. GitHub → repo **Settings → Secrets and variables → Actions → New repository secret**: name `EXPO_TOKEN`, value = the token.
+3. EAS environment variables `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` must exist for the `preview` (and later `production`) environment.
+4. From then on every green push to `main` that touches the app publishes to the `preview` channel. Phones running a preview build with the same app version download it on launch and apply it on the next launch.
+5. Native changes (new native library, native config in `app.json`, version bump) are not OTA: run `eas build` instead.

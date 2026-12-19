@@ -234,3 +234,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## Live project setup (2026-12-19)
 - Supabase: branded bilingual "Confirm sign up" OTP email template saved; email OTP length set to 6 digits (matches the app). Read-only data check before 016–018: `push_tokens` and `notifications` already exist, `user_push_tokens` empty, no wallet coin balances, no item with two prices, no web payment orders, no paid tournaments (2 profiles, 2 ledger rows). Migrations 016–018 NOT applied yet — waiting for the owner.
 - Expo: `app.json` now carries `owner`, `extra.eas.projectId` and `updates.url` for `laden1/moba-pro`.
+
+## Automatic OTA updates (2026-12-19)
+- CI job `ota-preview`: after `verify` passes on a push to `main` that changes `apps/mobile/`, `packages/shared/` or the lockfile, runs `eas update --channel preview --environment preview --platform android` with the commit's first line as the message. Skips with a warning when the `EXPO_TOKEN` secret is missing. Native changes still need `eas build`.
