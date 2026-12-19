@@ -899,7 +899,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -972,6 +972,31 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
       (select count(*)::int from public.user_follows where follower_id = '${C}') as follows`)).rows[0];
   check('024: delete account removes the user and their data', gone.users === 0 && gone.profiles === 0 && gone.wallets === 0 && gone.txns === 0 && gone.follows === 0);
   await expectError('024: the ledger stays append-only otherwise', () => db.query(`delete from public.wallet_transactions where user_id = '${A}'`));
+}
+
+
+// 025: community search (players, teams, tournaments) — privacy-aware, Arabic-aware
+{
+  const S1 = '00000000-0000-4000-9025-000000000001';
+  const S2 = '00000000-0000-4000-9025-000000000002';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${S1}', '{"display_name":"أحمد الصياد"}'), ('${S2}', '{"display_name":"Hidden Hunter"}')`);
+  const n1 = (await db.query(`select player_number from public.profiles where id = '${S1}'`)).rows[0].player_number;
+  const search = async (who, q) => (await as(who ? 'authenticated' : 'anon', who, `select public.search_community('${q.replace(/'/g, "''")}', 5) as r`)).rows[0].r;
+  check('025: find a player by number', (await search(null, String(n1))).players[0]?.player_number == n1);
+  check('025: find a player by #number', (await search(null, '#' + n1)).players[0]?.player_number == n1);
+  check('025: Arabic folding (احمد finds أحمد)', (await search(null, 'احمد')).players.some((p) => p.player_number == n1));
+  check('025: no internal ids in player results', !JSON.stringify((await search(null, 'احمد')).players).includes(S1));
+  await as('authenticated', S2, `update public.profiles set profile_visibility = 'private' where id = '${S2}'`);
+  check('025: private players are not searchable', (await search(null, 'Hidden Hunter')).players.length === 0);
+  check('025: the owner still finds themself', (await search(S2, 'Hidden Hunter')).players.length === 1);
+  check('025: one letter returns nothing', (await search(null, 'a')).players.length === 0);
+  check('025: wildcards are literal', (await search(null, '%%')).players.length === 0);
+  const team = (await db.query(`select name, tag from public.teams where deleted_at is null limit 1`)).rows[0];
+  if (team) check('025: find a team by tag', (await search(null, team.tag.toLowerCase())).teams.some((t) => t.tag === team.tag));
+  const tour = (await db.query(`select title->>'en' as en from public.tournaments where deleted_at is null and status <> 'draft' and title ? 'en' limit 1`)).rows[0];
+  if (tour) check('025: find a tournament by title', (await search(null, tour.en.slice(0, 6))).tournaments.length >= 1);
+  const draftT = (await db.query(`select title->>'en' as en from public.tournaments where status = 'draft' and title ? 'en' limit 1`)).rows[0];
+  if (draftT) check('025: draft tournaments stay hidden', !(await search(null, draftT.en)).tournaments.some((t) => t.title?.en === draftT.en && t.status === 'draft'));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
