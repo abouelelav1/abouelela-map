@@ -41,6 +41,29 @@ as $$
   end;
 $$;
 
+-- The 022 guard must only limit players: server jobs (no signed-in user) mark rows as pushed.
+create or replace function public.notifications_player_update_guard()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (select auth.uid()) is null or public.is_admin() then
+    return new;
+  end if;
+  if new.user_id is distinct from old.user_id
+     or new.kind is distinct from old.kind
+     or new.title is distinct from old.title
+     or new.body is distinct from old.body
+     or new.route is distinct from old.route
+     or new.push_sent_at is distinct from old.push_sent_at
+     or new.created_at is distinct from old.created_at then
+    raise exception 'only read status can be changed' using errcode = 'insufficient_privilege';
+  end if;
+  return new;
+end;
+$$;
+
 create or replace function public.queue_tournament_reminders(p_now timestamptz default now())
 returns integer
 language plpgsql
