@@ -623,5 +623,29 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('013: guests see published reference heroes', (await as('anon', null, `select id from public.heroes where editorial_status = 'facts'`)).rows.length >= 100);
 }
 
+// =====================================================================================
+// MOBA PRO 016 + 017: push tokens & notifications inbox
+// =====================================================================================
+{
+  const [alice, bob] = [players[4] ?? players[0], players[5] ?? players[1]];
+  const tok = 'ExponentPushToken[abcDEF123_-xyz]';
+  check('017: the duplicate user_push_tokens table is gone', (await db.query(`select to_regclass('public.user_push_tokens') as t`)).rows[0].t === null);
+  await expectError('016: guests cannot register a push token', () => as('anon', null, `select public.upsert_push_token('${tok}', 'android', 'ar')`));
+  await expectError('016: malformed push tokens are refused', () => as('authenticated', alice, `select public.upsert_push_token('not-a-token', 'android', 'ar')`));
+  await as('authenticated', alice, `select public.upsert_push_token('${tok}', 'android', 'ar')`);
+  check('016: a player registers a push token', (await as('authenticated', alice, `select id from public.push_tokens`)).rows.length === 1);
+  check('016: other players cannot read a push token', (await as('authenticated', bob, `select id from public.push_tokens where expo_push_token = '${tok}'`)).rows.length === 0);
+  await expectError('016: players cannot insert tokens directly', () => as('authenticated', bob, `insert into public.push_tokens (user_id, expo_push_token, platform) values ('${bob}', 'ExponentPushToken[direct1]', 'android')`));
+  await as('authenticated', bob, `select public.upsert_push_token('${tok}', 'android', 'en')`);
+  check('016: a device that switches accounts moves its token', (await db.query(`select user_id, locale from public.push_tokens where expo_push_token = '${tok}'`)).rows[0]?.user_id === bob);
+
+  await expectError('016: players cannot write notifications', () => as('authenticated', alice, `insert into public.notifications (user_id, kind, title, body) values ('${bob}', 'announcement', '{"ar":"x","en":"x"}', '{"ar":"x","en":"x"}')`));
+  await as('authenticated', ADMIN, `insert into public.notifications (user_id, kind, title, body, route) values ('${alice}', 'announcement', '{"ar":"أهلاً","en":"Hi"}', '{"ar":"تجربة","en":"Test"}', '/tournaments')`);
+  check('016: a player reads own notifications only', (await as('authenticated', alice, `select id from public.notifications`)).rows.length === 1
+    && (await as('authenticated', bob, `select id from public.notifications`)).rows.length === 0);
+  check('016: mark all read', (await as('authenticated', alice, `select public.mark_all_notifications_read() as n`)).rows[0].n === 1
+    && (await as('authenticated', alice, `select id from public.notifications where read_at is null`)).rows.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

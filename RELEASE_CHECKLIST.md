@@ -17,7 +17,7 @@
 - [ ] Confirm `apps/admin` is deployed separately with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` only, and initial `super_admin` row exists in `admin_roles`.
 
 ## 3. Android App Configuration (`apps/mobile/app.json` & `eas.json`)
-- [ ] `expo.android.package` is set to `com.abouelela.map` (matches Google Play Console application ID).
+- [ ] `expo.android.package` is set to `com.mobapro.app` (matches Google Play Console application ID).
 - [ ] `expo.version` (`1.0.0`) and `android.versionCode` incremented for every Play upload (`autoIncrement: true` in `eas.json` production profile).
 - [ ] App icon, Android adaptive icon, and splash screen verified from `assets/images/app-icon.jpg` with dark obsidian `#09090F` background.
 - [ ] Permissions kept minimal (`android.permissions` free of unnecessary camera/location/contacts permissions).
