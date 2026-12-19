@@ -62,4 +62,5 @@ describe('progression rules', () => {
     assert.equal(nextFollowerCount(4, true, true), 4);
     assert.equal(nextFollowerCount(0, false, true), 0);
   });
+
 });

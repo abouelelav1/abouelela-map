@@ -51,8 +51,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 2 — Identity & Home
 - [ ] 2.1 Design system pass (tokens, skeleton / empty / error components, animation presets) without removing existing features.
-- [ ] 2.2 Home dashboard: header & identity, notifications, level & XP & Coins, featured tournament, live center, tournament hub, meta heroes, player tools, community activity.
-- [ ] 2.3 Floating bottom navigation with a centre Draft button, deep links, Android back.
+- [x] 2.2 Home dashboard: player summary (name, Player ID, level + XP bar, Coins, streak, inbox bell with unread badge, guest sign-up prompt), featured tournament (open seats first, then live, then next; hidden states never broken), meta spotlight, 8 tools + "All tools", sponsored, featured heroes, top 3 players, top counters, dataset KPIs.
+- [x] 2.3 Floating bottom navigation: rounded bar above the gesture area, centre Draft button opening the Draft Assistant full screen, Explore moved to Home "All tools" (route kept), Android back returns to Home first.
 - [ ] 2.4 Global search: heroes, players, teams, tournaments, streams.
 - [x] 2.5 Player ID, levels, achievements, streaks, leaderboards, follows — migration 018 + 019 (follow by player number, audited achievement edits); app: Player ID + streak on the profile, daily check-in, leaderboard (rows open the player card), achievements, public player card `mobapro://player/<number>` with follow / unfollow (optimistic) and share; admin: achievements editor (create, edit, pause; rewards earn-only).
 

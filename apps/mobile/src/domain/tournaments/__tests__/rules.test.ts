@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
@@ -6,9 +6,12 @@ import {
   groupMatchesByRound,
   mapTournamentError,
   matchEvidencePath,
+  pickFeaturedTournament,
   roundLabel,
+  seatsLeft,
   validateBestOfScore,
   type TournamentMatchItem,
+  type TournamentSummary,
 } from '../rules';
 
 describe('mobile tournaments domain rules', () => {
@@ -65,3 +68,47 @@ describe('mobile tournaments domain rules', () => {
   });
 });
 
+const NOW = Date.parse('2026-12-19T12:00:00Z');
+const tour = (id: string, patch: Partial<TournamentSummary>): TournamentSummary => ({
+  id,
+  slug: id,
+  title: { ar: id, en: id },
+  description: null,
+  rules: null,
+  prizePool: null,
+  teamSize: 5,
+  maxParticipants: 16,
+  registeredCount: 4,
+  bestOf: 3,
+  entryFeeEgp: 0,
+  registrationOpensAt: '2026-12-10T00:00:00Z',
+  registrationClosesAt: '2026-12-25T00:00:00Z',
+  startsAt: '2026-12-26T18:00:00Z',
+  status: 'registration',
+  winnerRegistrationId: null,
+  ...patch,
+});
+
+describe('featured tournament on Home', () => {
+  it('prefers open registration closing soonest, skipping full ones', () => {
+    const list = [
+      tour('later', { registrationClosesAt: '2026-12-30T00:00:00Z' }),
+      tour('full', { registeredCount: 16, registrationClosesAt: '2026-12-20T00:00:00Z' }),
+      tour('soon', { registrationClosesAt: '2026-12-22T00:00:00Z' }),
+    ];
+    assert.equal(pickFeaturedTournament(list, NOW)?.id, 'soon');
+  });
+
+  it('falls back to a live tournament, then the next upcoming one', () => {
+    assert.equal(pickFeaturedTournament([tour('done', { status: 'completed' }), tour('live', { status: 'in_progress' })], NOW)?.id, 'live');
+    const notOpenYet = tour('next', { registrationOpensAt: '2026-12-21T00:00:00Z' });
+    assert.equal(pickFeaturedTournament([notOpenYet], NOW)?.id, 'next');
+    assert.equal(pickFeaturedTournament([tour('old', { status: 'completed' })], NOW), null);
+    assert.equal(pickFeaturedTournament([], NOW), null);
+  });
+
+  it('counts seats left', () => {
+    assert.equal(seatsLeft({ maxParticipants: 16, registeredCount: 4 }), 12);
+    assert.equal(seatsLeft({ maxParticipants: 8, registeredCount: 9 }), 0);
+  });
+});
