@@ -43,14 +43,14 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 1 — Foundation & operations
 - [x] 1.0 Email OTP sign-up (6-digit code, resend with cooldown, branded template).
-- [ ] 1.1 Password reset by 6-digit e-mail code (also the `mobapro://auth/reset` link as a fallback) + branded "Reset password" template.
+- [x] 1.1 Password reset by 6-digit e-mail code (also the `mobapro://auth/reset` link as a fallback) + branded "Reset password" template.
 - [ ] 1.2 Push notifications + OTA tested on the 1.1.0 build; test push from the admin dispatcher.
 - [ ] 1.3 Crash reporting (Sentry) verified with a test error (account id only).
 - [x] 1.4 Growth analytics (migration 020 + app uploader + admin /analytics): events table in Supabase, funnels, D1/D7/D30 retention, top screens and exits, tournament / search / invite usage, admin dashboard. No personal data.
 - [ ] 1.5 Supabase production: storage buckets, `pg_cron` jobs, first `super_admin`.
 - [ ] 1.6 Monitoring & backups: error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
 - [ ] 1.7 RLS / permissions / security review of every table plus common attack tests.
-- [ ] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics.
+- [x] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics, plus owner-requested gifts: add / deduct Coins and XP, free cosmetics, hand-awarded achievements, profile edits.
 
 ### Phase 2 — Identity & account
 - [ ] 2.1 Design system unification + rank emblems, avatar frames, achievement badges (Gemini).

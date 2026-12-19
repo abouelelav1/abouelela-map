@@ -15,6 +15,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const nav = [
     { key: 'overview' as const, href: '/', label: t.nav.overview },
+    { key: 'users' as const, href: '/users', label: t.nav.users },
     { key: 'heroes' as const, href: '/heroes', label: t.nav.heroes },
     { key: 'items' as const, href: '/items', label: t.nav.items },
     { key: 'counters' as const, href: '/counters', label: t.nav.counters },

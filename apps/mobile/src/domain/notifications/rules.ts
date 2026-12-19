@@ -6,7 +6,9 @@ export type NotificationKind =
   | 'tournament_bracket_ready'
   | 'match_resolved'
   | 'support_reply'
-  | 'announcement';
+  | 'announcement'
+  | 'gift'
+  | 'account_notice';
 
 export interface NotificationLocalized {
   ar: string;

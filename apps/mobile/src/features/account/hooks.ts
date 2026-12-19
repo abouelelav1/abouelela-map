@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { getProfileRepository, type ProfileUpdate } from '@/repositories';
+import { fetchMyAccountStatus } from '@/services/account/accountStatusService';
 import { getAuthService } from '@/services/auth/authService';
 import { unregisterPush } from '@/services/notifications/pushRegistration';
 
@@ -13,6 +14,17 @@ export function useMyProfile() {
     queryKey: profileKeys.mine(userId),
     queryFn: () => getProfileRepository()!.getMine(userId!),
     enabled: Boolean(userId && getProfileRepository()),
+  });
+}
+
+/** Suspension status; refreshed when the app returns so a lifted suspension shows quickly. */
+export function useAccountStatus() {
+  const { userId } = useAuthSession();
+  return useQuery({
+    queryKey: ['account-status', userId],
+    queryFn: fetchMyAccountStatus,
+    enabled: Boolean(userId),
+    staleTime: 60_000,
   });
 }
 

@@ -38,6 +38,7 @@ import { useMyProfile, useSignOut } from '@/features/account/hooks';
 import { useMyBuilds } from '@/features/builds/hooks';
 import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
+import { SuspensionBanner } from '@/features/account/SuspensionBanner';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
@@ -112,6 +113,7 @@ export default function ProfileScreen() {
 
       {signedIn ? (
         <>
+          <SuspensionBanner />
           <GradientCard contentStyle={styles.xpCard}>
             <XpBar xp={xp} />
           </GradientCard>

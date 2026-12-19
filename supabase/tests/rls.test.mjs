@@ -11,7 +11,7 @@ const db = new PGlite();
 await db.exec(`
   create role anon nologin; create role authenticated nologin;
   create schema auth;
-  create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}'::jsonb);
+  create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}'::jsonb, email text, last_sign_in_at timestamptz);
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema public, auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
@@ -770,6 +770,91 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
     await as('authenticated', ADMIN, `update public.achievements set is_active = true where slug = 'streak-7'`);
     return seen === 0;
   })());
+}
+
+
+// 021: admin user management (search, player file, gifts, suspension, stats)
+{
+  const GIFTEE = '00000000-0000-4000-9021-000000000001';
+  const EDITOR = '00000000-0000-4000-9021-000000000002';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data, email) values
+    ('${GIFTEE}', '{"display_name":"Gift Target"}', 'gift.target@example.com'),
+    ('${EDITOR}', '{"display_name":"Editor"}', 'editor@example.com');
+    insert into public.admin_roles (user_id, role) values ('${EDITOR}', 'content_editor');`);
+  const num = (await db.query(`select player_number from public.profiles where id = '${GIFTEE}'`)).rows[0].player_number;
+
+  const byEmail = (await as('authenticated', ADMIN, `select * from public.admin_search_users('GIFT.target', 'all', 10, 0)`)).rows;
+  check('021: search by email (case-insensitive)', byEmail.length === 1 && byEmail[0].user_id === GIFTEE && Number(byEmail[0].total_count) === 1);
+  const byNumber = (await as('authenticated', ADMIN, `select * from public.admin_search_users('${num}', 'all', 10, 0)`)).rows;
+  check('021: search by player number puts the exact match first', byNumber[0]?.user_id === GIFTEE);
+  const wild = (await as('authenticated', ADMIN, `select * from public.admin_search_users('%', 'all', 10, 0)`)).rows;
+  check('021: % is matched literally, not as a wildcard', wild.length === 0);
+  check('021: an editor can view the player list', (await as('authenticated', EDITOR, `select * from public.admin_search_users(null, 'admins', 10, 0)`)).rows.length === 2);
+  await expectError('021: players cannot search users', () => as('authenticated', USER, `select * from public.admin_search_users('a', 'all', 10, 0)`));
+  await expectError('021: players cannot open a player file', () => as('authenticated', USER, `select public.admin_user_detail('${GIFTEE}')`));
+
+  // Coins / XP gifts and corrections
+  const gift = (await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', 500, 120, 'Tournament host bonus', 'gift-key-0001')`)).rows[0];
+  check('021: admin gift is an admin_adjustment', gift.kind === 'admin_adjustment' && gift.coins_balance_after === 500 && gift.xp_balance_after === 120);
+  const again = (await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', 500, 120, 'Tournament host bonus', 'gift-key-0001')`)).rows[0];
+  check('021: the same gift key never pays twice', String(again.id) === String(gift.id)
+    && (await db.query(`select coins_balance from public.wallets where user_id = '${GIFTEE}'`)).rows[0].coins_balance === 500);
+  const minus = (await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', -200, 0, 'Correction', 'gift-key-0002')`)).rows[0];
+  check('021: admin can deduct coins', minus.coins_balance_after === 300);
+  await expectError('021: cannot deduct below zero', () => as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', -999, 0, 'Too much', 'gift-key-0003')`));
+  await expectError('021: a reason is required', () => as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', 10, 0, ' ', 'gift-key-0004')`));
+  await expectError('021: huge amounts are refused', () => as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', 1000000, 0, 'Oops', 'gift-key-0005')`));
+  await expectError('021: editors cannot gift coins', () => as('authenticated', EDITOR, `select * from public.admin_adjust_wallet('${GIFTEE}', 10, 0, 'Nope', 'gift-key-0006')`));
+  await expectError('021: players cannot gift themselves', () => as('authenticated', GIFTEE, `select * from public.admin_adjust_wallet('${GIFTEE}', 10, 0, 'Nope', 'gift-key-0007')`));
+  check('021: wallet gifts are audited', (await db.query(`select count(*)::int as n from public.audit_logs where table_name = 'wallets' and record_id = '${GIFTEE}'`)).rows[0].n === 2);
+
+  // Free cosmetics
+  const item = (await db.query(`select id from public.cosmetic_items where deleted_at is null order by sort_order limit 1`)).rows[0].id;
+  check('021: grant a cosmetic for free', (await as('authenticated', ADMIN, `select public.admin_grant_cosmetic('${GIFTEE}', '${item}', 'Launch gift') as ok`)).rows[0].ok === true
+    && (await db.query(`select source from public.user_cosmetics where user_id = '${GIFTEE}' and cosmetic_id = '${item}'`)).rows[0].source === 'grant');
+  check('021: granting an owned cosmetic changes nothing', (await as('authenticated', ADMIN, `select public.admin_grant_cosmetic('${GIFTEE}', '${item}', 'Launch gift') as ok`)).rows[0].ok === false);
+  check('021: revoke a granted cosmetic', (await as('authenticated', ADMIN, `select public.admin_revoke_cosmetic('${GIFTEE}', '${item}', 'Granted by mistake') as ok`)).rows[0].ok === true);
+  await db.exec(`insert into public.user_cosmetics (user_id, cosmetic_id, source) values ('${GIFTEE}', '${item}', 'store_purchase')`);
+  await expectError('021: Google Play purchases are never revoked here', () => as('authenticated', ADMIN, `select public.admin_revoke_cosmetic('${GIFTEE}', '${item}', 'Try revoke')`));
+
+  // Achievements by hand pay once
+  const ach = (await db.query(`select id, coins_reward from public.achievements where is_active order by sort_order limit 1`)).rows[0];
+  const before = (await db.query(`select coins_balance from public.wallets where user_id = '${GIFTEE}'`)).rows[0].coins_balance;
+  check('021: award an achievement by hand', (await as('authenticated', ADMIN, `select public.admin_award_achievement('${GIFTEE}', '${ach.id}', 'Event winner') as ok`)).rows[0].ok === true);
+  check('021: hand-awarded achievement pays its reward once', (await as('authenticated', ADMIN, `select public.admin_award_achievement('${GIFTEE}', '${ach.id}', 'Event winner') as ok`)).rows[0].ok === false
+    && (await db.query(`select coins_balance from public.wallets where user_id = '${GIFTEE}'`)).rows[0].coins_balance === before + ach.coins_reward);
+
+  // Profile edits
+  await as('authenticated', ADMIN, `select public.admin_update_profile('${GIFTEE}', 'Clean Name', 'sa', true, 'Offensive name')`);
+  const prof = (await db.query(`select display_name, country_code from public.profiles where id = '${GIFTEE}'`)).rows[0];
+  check('021: admin edits name and country', prof.display_name === 'Clean Name' && prof.country_code === 'SA');
+  await expectError('021: names keep their length rule', () => as('authenticated', ADMIN, `select public.admin_update_profile('${GIFTEE}', 'x', 'EG', false, 'Too short')`));
+
+  // Suspension
+  await as('authenticated', ADMIN, `select public.admin_set_suspension('${GIFTEE}', true, 'Cheating in a tournament', 7)`);
+  const status = (await as('authenticated', GIFTEE, `select * from public.my_account_status()`)).rows[0];
+  check('021: player sees own suspension', status.suspended === true && status.reason === 'Cheating in a tournament' && status.suspended_until !== null);
+  const userNumber = (await db.query(`select player_number from public.profiles where id = '${USER}'`)).rows[0].player_number;
+  const coinItem = (await db.query(`select id from public.cosmetic_items where price_coins is not null and deleted_at is null and id <> '${item}' order by price_coins limit 1`)).rows[0].id;
+  await expectError('021: suspended players cannot follow', () => as('authenticated', GIFTEE, `select public.set_follow(${userNumber}, true)`));
+  await expectError('021: suspended players cannot buy with coins', () => as('authenticated', GIFTEE, `select * from public.purchase_cosmetic_with_coins('${coinItem}', 'susp-key-0001')`));
+  const giftWhileSuspended = (await as('authenticated', ADMIN, `select * from public.admin_adjust_wallet('${GIFTEE}', 5, 0, 'Compensation', 'gift-key-0008')`)).rows[0];
+  check('021: admins can still act on a suspended account', giftWhileSuspended.coins_delta === 5);
+  await expectError('021: players cannot lift their own suspension', () => as('authenticated', GIFTEE, `update public.profiles set suspended_at = null where id = '${GIFTEE}'`));
+  await expectError('021: admin accounts cannot be suspended', () => as('authenticated', ADMIN, `select public.admin_set_suspension('${EDITOR}', true, 'Test reason')`));
+  const flagged = (await as('authenticated', ADMIN, `select * from public.admin_search_users(null, 'suspended', 10, 0)`)).rows;
+  check('021: suspended filter', flagged.length === 1 && flagged[0].user_id === GIFTEE);
+  await as('authenticated', ADMIN, `select public.admin_set_suspension('${GIFTEE}', false, 'Appeal accepted')`);
+  check('021: lifting the suspension restores the account', (await as('authenticated', GIFTEE, `select * from public.my_account_status()`)).rows[0].suspended === false);
+
+  // Player file and stats
+  const file = (await as('authenticated', EDITOR, `select public.admin_user_detail('${GIFTEE}') as d`)).rows[0].d;
+  check('021: player file has wallet, history and cosmetics', file.profile.email === 'gift.target@example.com'
+    && file.wallet.coins >= 300 && file.transactions.length >= 3 && file.cosmetics.length === 1
+    && file.achievements.length === 1 && file.history.some((h) => h.new_data?.op === 'suspend'));
+  const stats = (await as('authenticated', ADMIN, `select public.admin_user_stats() as s`)).rows[0].s;
+  check('021: app statistics', stats.total_users >= 4 && stats.admins === 2 && stats.coins_gifted_30d >= 505 && stats.signups_by_day.length === 14);
+  await expectError('021: players cannot read app statistics', () => as('authenticated', USER, `select public.admin_user_stats()`));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
