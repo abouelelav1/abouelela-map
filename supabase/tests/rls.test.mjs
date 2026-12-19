@@ -1023,5 +1023,29 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('026: private profile returns nothing', (await as('authenticated', V, `select public.get_player_profile(${nF}) as p`)).rows[0].p === null);
 }
 
+
+// 027: tournament reminders + server push delivery bookkeeping
+{
+  const R1 = '00000000-0000-4000-9027-000000000001';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${R1}', '{"display_name":"Reminder Rita"}')`);
+  const tid = (await db.query(`insert into public.tournaments (slug, title, team_size, max_participants, registration_opens_at, registration_closes_at, starts_at, status)
+    values ('soon-cup', '{"en":"Soon Cup","ar":"كأس قريب"}', 1, 8, now() - interval '2 days', now() + interval '10 minutes', now() + interval '1 hour', 'registration') returning id`)).rows[0].id;
+  await db.exec(`insert into public.tournament_registrations (tournament_id, user_id, roster, status) values ('${tid}', '${R1}', array['${R1}']::uuid[], 'registered')`);
+  const first = (await db.query(`select public.queue_tournament_reminders() as n`)).rows[0].n;
+  const again = (await db.query(`select public.queue_tournament_reminders() as n`)).rows[0].n;
+  check('027: one reminder per player per tournament', first >= 1 && again === 0
+    && (await db.query(`select count(*)::int as n from public.notifications where user_id = '${R1}' and kind = 'tournament_reminder'`)).rows[0].n === 1);
+  check('027: reminders count as tournament notifications', (await db.query(`select public.notification_category('tournament_reminder') as c`)).rows[0].c === 'tournaments');
+  // Server jobs run with no signed-in user (the helper leaves the last test user in the session).
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  await db.exec(`update public.notifications set created_at = now() - interval '5 minutes' where user_id = '${R1}'`);
+  await db.exec(`insert into public.push_tokens (user_id, expo_push_token, platform) values ('${R1}', 'ExponentPushToken[rita]', 'android')`);
+  const sent = (await db.query(`select public.deliver_pending_pushes() as n`)).rows[0].n;
+  check('027: pending pushes are picked up and marked once', sent === 1
+    && (await db.query(`select count(*)::int as n from public.notifications where user_id = '${R1}' and push_sent_at is null`)).rows[0].n === 0
+    && (await db.query(`select public.deliver_pending_pushes() as n`)).rows[0].n === 0);
+  await expectError('027: players cannot trigger reminders', () => as('authenticated', R1, `select public.queue_tournament_reminders()`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

@@ -9,6 +9,7 @@ export const NOTIFICATION_KINDS = [
   'announcement',
   'gift',
   'account_notice',
+  'tournament_reminder',
 ] as const;
 
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];

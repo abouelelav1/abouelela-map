@@ -54,6 +54,7 @@ function iconForKind(kind: NotificationKind) {
     case 'payment_rejected':
       return { Icon: CreditCard, color: colors.goldHighlight };
     case 'tournament_bracket_ready':
+    case 'tournament_reminder':
       return { Icon: Trophy, color: colors.goldHighlight };
     case 'match_resolved':
       return { Icon: Swords, color: colors.primaryHover };

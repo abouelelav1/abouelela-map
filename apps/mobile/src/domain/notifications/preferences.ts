@@ -55,7 +55,7 @@ export function prefsRow(userId: string, p: NotificationPrefs) {
 }
 
 export function categoryForKind(kind: string): PreferenceCategory | 'account' {
-  if (kind === 'tournament_bracket_ready' || kind === 'match_resolved') return 'tournaments';
+  if (kind === 'tournament_bracket_ready' || kind === 'match_resolved' || kind === 'tournament_reminder') return 'tournaments';
   if (kind === 'support_reply') return 'support';
   if (kind === 'announcement') return 'announcements';
   if (kind === 'follow') return 'social';
