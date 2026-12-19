@@ -271,3 +271,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## 1.1 Password reset by code (2026-12-19)
 - `verifyRecoveryOtp` (verifyOtp type `recovery`); the forgot screen now shows the 6-digit code card after sending (resend = a new reset e-mail with the same cooldown), then opens `/auth/reset?via=code` to set the new password. The e-mailed link still works as a fallback. New template `supabase/templates/reset-password.html`.
+
+## 1.4 Growth analytics (2026-12-19)
+- Migration 020: `analytics_events` (no direct access), `log_analytics_events` batch RPC for guests and players (≤ 50 per call, 600 / minute per install, bad events skipped, clocks clamped), admin-only aggregates: `analytics_daily_active`, `analytics_top_events`, `analytics_top_screens` (with exits), `analytics_retention` (D1 / D7 / D30), `analytics_funnel` (2–8 ordered steps), `analytics_purge` (180 days, for pg_cron). 15 DB assertions.
+- App: random install id, offline queue (500) uploaded every 30 s and on background; `app_open`, `screen_view` (ids masked), `search_used`, `tournament_registered` plus all existing events (props flat, ids dropped). Unit tests for masking, props, queue and ids.
+- Admin: `/analytics` — active installs, signed-in today, daily chart, top screens with exits, top features, three funnels, retention table; 7 / 30 / 90 days.

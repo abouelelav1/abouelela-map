@@ -722,6 +722,38 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('019: guests cannot follow', () => as('anon', null, `select public.set_follow(${n1}, true)`));
   await expectError('019: guests cannot read follow state', () => as('anon', null, `select public.get_follow_state(${n1})`));
 
+  // 020: growth analytics
+  const inst = '11111111-2222-4333-8444-555555555555';
+  const evts = (arr) => `'${JSON.stringify(arr).replace(/'/g, "''")}'::jsonb`;
+  const now = new Date().toISOString();
+  const logged = (await as('anon', null, `select public.log_analytics_events('${inst}', 'android', '1.1.0', ${evts([
+    { name: 'app_open', at: now },
+    { name: 'screen_view', screen: '/tournaments', at: now },
+    { name: 'BAD NAME', at: now },
+    { name: 'screen_view', screen: '/player/:id', props: { own: false }, at: '1999-01-01T00:00:00Z' },
+  ])}) as n`)).rows[0].n;
+  check('020: guests can send events; bad names are skipped', logged === 3);
+  const asUser = (await as('authenticated', p1, `select public.log_analytics_events('${inst}', 'android', '1.1.0', ${evts([{ name: 'tournament_registered', at: now }])}) as n`)).rows[0].n;
+  check('020: signed-in events count', asUser === 1);
+  check('020: events carry the account id when signed in', (await db.query(`select count(*)::int as n from public.analytics_events where name = 'tournament_registered' and user_id = '${p1}'`)).rows[0].n === 1);
+  check('020: impossible timestamps are clamped to now', (await db.query(`select count(*)::int as n from public.analytics_events where occurred_at < now() - interval '8 days'`)).rows[0].n === 0);
+  await expectError('020: more than 50 events in one batch is refused', () =>
+    as('anon', null, `select public.log_analytics_events('${inst}', 'android', '1.1.0', ${evts(Array.from({ length: 51 }, () => ({ name: 'app_open', at: now })))})`));
+  await expectError('020: players cannot read raw events', () => as('authenticated', p1, `select * from public.analytics_events`));
+  await expectError('020: guests cannot read raw events', () => as('anon', null, `select * from public.analytics_events`));
+  await expectError('020: players cannot read the dashboard', () => as('authenticated', p1, `select * from public.analytics_daily_active(30)`));
+  const daily = (await as('authenticated', ADMIN, `select * from public.analytics_daily_active(30)`)).rows;
+  check('020: admins see daily actives', daily.length >= 1 && daily.some((d) => d.installs >= 1 && d.events >= 4));
+  const top = (await as('authenticated', ADMIN, `select * from public.analytics_top_events(30, 10)`)).rows;
+  check('020: top events', top.some((r) => r.name === 'screen_view' && r.events === 2));
+  const screens = (await as('authenticated', ADMIN, `select * from public.analytics_top_screens(30, 10)`)).rows;
+  check('020: top screens with exits', screens.length === 2 && screens.reduce((a, r) => a + r.exits, 0) === 1);
+  const funnel = (await as('authenticated', ADMIN, `select * from public.analytics_funnel(array['app_open','screen_view','tournament_registered'], 30)`)).rows;
+  check('020: ordered funnel', funnel.length === 3 && funnel[0].installs === 1 && funnel[2].installs === 1);
+  await expectError('020: a funnel needs at least 2 steps', () => as('authenticated', ADMIN, `select * from public.analytics_funnel(array['app_open'], 30)`));
+  const retention = (await as('authenticated', ADMIN, `select * from public.analytics_retention(30)`)).rows;
+  check('020: retention cohort for today', retention.length >= 1 && retention.at(-1).installs >= 1);
+
   // 019: admins edit achievements (audited); players cannot
   await as('authenticated', ADMIN, `update public.achievements set coins_reward = 75 where slug = 'first-steps'`);
   check('019: achievement edits are audited', (await db.query(`select count(*)::int as n from public.audit_logs where table_name = 'achievements' and action = 'update'`)).rows[0].n >= 1);
