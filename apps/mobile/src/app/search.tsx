@@ -22,6 +22,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { forwardChevron } from '@/lib/rtl';
 import { useSearchStore } from '@/stores/searchStore';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { analytics } from '@/services/analytics';
 import { Text } from '@/components/ui/AppText';
 
 const SUGGESTIONS = ['Saber', 'Layla', 'ليلى', 'Blade of Despair', 'Flicker', 'Tank'];
@@ -35,7 +36,10 @@ export default function GlobalSearchScreen() {
   const search = useGameSearch(debounced);
   const { recent, addRecent, removeRecent, clearRecent } = useSearchStore();
 
-  const remember = () => addRecent(query);
+  const remember = () => {
+    addRecent(query);
+    analytics.track({ name: 'search_used', scope: 'game', results: search.data?.total ?? 0 });
+  };
 
   const openHero = (id: string, section?: 'counters') => {
     remember();

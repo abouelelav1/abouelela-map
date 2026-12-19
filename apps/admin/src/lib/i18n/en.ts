@@ -98,6 +98,7 @@ export const en = {
     tournaments: 'Tournaments',
     missions: 'XP Missions',
     achievements: 'Achievements',
+    analytics: 'Analytics',
     support: 'Support',
     notifications: 'Notifications',
     payments: 'Payments',

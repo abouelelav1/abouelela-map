@@ -59,6 +59,7 @@ import {
   type EvidenceFile,
 } from '@/services/tournaments/tournamentService';
 import { fetchPlayerVerification } from '@/services/verification/verificationService';
+import { analytics } from '@/services/analytics';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 const ERROR_MESSAGES: Record<TournamentActionError, { ar: string; en: string }> = {
@@ -156,6 +157,7 @@ export default function TournamentDetailScreen() {
     setBusy(true);
     try {
       await registerForTournament(detail.tournament.id, teamId);
+      analytics.track({ name: 'tournament_registered', teamSize: detail.tournament.teamSize });
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       await refreshAll();
       Alert.alert(

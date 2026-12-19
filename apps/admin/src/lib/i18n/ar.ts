@@ -100,6 +100,7 @@ export const ar: Dictionary = {
     tournaments: 'البطولات',
     missions: 'مهام الـ XP',
     achievements: 'الإنجازات',
+    analytics: 'الإحصائيات',
     support: 'الدعم الفني',
     notifications: 'الإشعارات',
     payments: 'المدفوعات',
