@@ -219,3 +219,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Seed: items that had both prices keep only the Google Play price; 8 items are Coin-priced, founder stays reward-only.
 - Tests: DB tests for single currency, idempotent purchase replay, ledger = balance, append-only ledger, reward reference replay, no bought coins; mobile `canBuy` and admin mission tests.
 
+## Phase 1 start — email OTP and OTA settings (2026-12-19, PR #1)
+- Sign-up now confirms with the e-mail code: `SignUpOtpCard` (six boxes on one hidden input, paste / one-time-code autofill / Arabic-Indic digits, auto-verify at 6 digits, resend with a 60 s cooldown that follows Supabase's own "after N seconds", change e-mail). Login offers "confirm with a code" when the account is not confirmed. `authService.verifySignUpOtp` / `resendSignUpOtp`; new `otp_invalid` error; AR + EN texts; unit tests for code normalisation and cooldown.
+- Branded bilingual "Confirm sign up" e-mail in `supabase/templates/confirm-signup.html` (uses `{{ .Token }}`).
+- OTA: `runtimeVersion` (appVersion policy) + `updates` settings in `app.json`, EAS build channels development / preview / production. Project id and updates URL still need `eas update:configure`.
+- Not done here (need package installs, which are blocked in this workspace): native libraries, `expo-notifications`, analytics / crash reporting. Dashboard work (Supabase template, Expo updates) needs the owner to sign in.
+

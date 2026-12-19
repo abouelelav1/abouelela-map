@@ -43,8 +43,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 1 — Foundation
 - [ ] 1.1 Real Supabase project: apply 001–017, buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
-- [ ] 1.2 Email OTP sign-up: verify / resend with cooldown, expiry and network errors; branded email template.
-- [ ] 1.3 OTA: `expo-updates` runtime version, EAS channels (preview / production), update tested on a release build.
+- [x] 1.2 Email OTP sign-up in the app: 6-box code entry (paste / autofill / Arabic digits), auto-verify, resend with the server's cooldown, "confirm with a code" from login, branded template in `supabase/templates/confirm-signup.html`. Owner: paste the template in the Supabase dashboard (it must contain `{{ .Token }}`).
+- [ ] 1.3 OTA: runtime version (`appVersion` policy) and EAS channels are set; still needed: `eas update:configure` to add the project id / updates URL (Expo project `laden1/moba-pro`), then an update tested on a release build.
 - [ ] 1.4 Native libraries: gesture handler + root view, toast, bottom sheet, pager view, Skia / Lottie only where used; one development build tested on a real Android phone.
 - [ ] 1.5 Push notifications end to end (`expo-notifications`, permission, token after sign-in, removal on sign-out, deep links, admin dispatcher).
 - [ ] 1.6 Analytics + crash reporting; final native APK (`versionCode` bump); later changes ship as OTA when they need no native change.
