@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { MailCheck } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -27,7 +27,7 @@ interface Props {
 export function SignUpOtpCard({ email, onVerified, onChangeEmail }: Props) {
   const { t } = useTranslation();
   const auth = getAuthService();
-  const input = useRef<TextInput>(null);
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<AuthErrorCode | null>(null);
