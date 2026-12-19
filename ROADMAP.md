@@ -39,12 +39,12 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 ### Phase 0 — Lock the decisions
 - [x] 0.1 Google Play-only payments, free tournaments, one push-token table, cleanup, merged docs (PR #1).
 - [x] 0.2 Earn-only Coins economy: one price per item, server-side coin purchase with idempotency key and wallet lock, `grant_reward`, mission coin rewards, append-only ledger (migration 017).
-- [ ] 0.3 CI green on Node 22 (done); merge PR #1 into `main` (waiting for the owner — auto mode blocks me from merging).
+- [x] 0.3 CI green on Node 22; PR #1 merged into `main`.
 
 ### Phase 1 — Foundation
 - [ ] 1.1 Real Supabase project (001–015 applied; live data check 2026-12-19 found nothing that 016–018 would break — waiting for the owner's go to apply 016–018), buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
 - [x] 1.2 Email OTP sign-up in the app: 6-box code entry (paste / autofill / Arabic digits), auto-verify, resend with the server's cooldown, "confirm with a code" from login, branded template in `supabase/templates/confirm-signup.html`. Owner: paste the template in the Supabase dashboard (it must contain `{{ .Token }}`).
-- [ ] 1.3 OTA: runtime version (`appVersion` policy), EAS channels, `owner: laden1`, `extra.eas.projectId` and `updates.url` (Expo project `laden1/moba-pro`) are set; still needed: a new release build with these settings, then an update tested on it.
+- [ ] 1.3 OTA: runtime version (`appVersion` policy), EAS channels, `owner: laden1`, `extra.eas.projectId` and `updates.url` (Expo project `laden1/moba-pro`) are set; CI now publishes an OTA update to the `preview` channel after every green push to `main` that touches the app (needs the `EXPO_TOKEN` repo secret); still needed: a new release build with these settings, then an update tested on it.
 - [ ] 1.4 Native libraries: gesture handler + root view, toast, bottom sheet, pager view, Skia / Lottie only where used; one development build tested on a real Android phone.
 - [ ] 1.5 Push notifications end to end (`expo-notifications`, permission, token after sign-in, removal on sign-out, deep links, admin dispatcher).
 - [ ] 1.6 Analytics + crash reporting; final native APK (`versionCode` bump); later changes ship as OTA when they need no native change.
