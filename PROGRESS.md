@@ -304,3 +304,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## 2.3 Global search (2026-12-19)
 - Migration 025: `search_community(query, limit)` for players (number / #number / name, privacy-aware, no suspended, no internal ids), teams (name / tag) and public tournaments; Arabic folding (أ/إ/آ/ٱ→ا, ى→ي, ة→ه, tatweel) via `normalize_search`. Guests allowed (public data only). 11 DB checks.
 - App: online results (players → player card, teams, tournaments) shown with the offline hero / item / counter results; recent searches kept; analytics counts both. Domain tests.
+
+## 2.5 Full player profile (2026-12-19)
+- Migration 026: `bio` (≤160), self-reported `in_game_rank` (Warrior → Mythical Immortal), `languages`, `play_times`, `showcased_achievement_ids` (≤3, earned only, trigger-checked); `get_player_profile(number)` returns the extras plus a 15-item activity feed (achievements, tournaments joined / won), honouring 024 privacy and hidden activity. 9 DB checks.
+- App: profile extras on the player card (about, roles, main heroes, languages, play times, showcase, activity), new `/account/profile-details` editor, link from Profile. Domain tests.

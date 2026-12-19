@@ -1,4 +1,11 @@
 import type { Achievement, AchievementCategory, LeaderboardEntry, LocalizedText, PlayerCard, Streak } from '@/domain/progression/rules';
+import {
+  detailsRow,
+  parsePlayerProfile,
+  parseProfileDetails,
+  type PlayerProfileExtras,
+  type ProfileDetails,
+} from '@/domain/progression/profileExtras';
 import { getSupabaseClient } from '@/lib/supabase';
 
 /** Player ID, achievements, streaks, follows and leaderboards (server functions of migration 018). */
@@ -124,4 +131,26 @@ export async function setFollow(playerNumber: number, follow: boolean): Promise<
     fail(error);
   }
   return num(data);
+}
+
+/** Public profile extras for a card the caller may see (migration 026); null when hidden. */
+export async function getPlayerProfile(playerNumber: number): Promise<PlayerProfileExtras | null> {
+  const { data, error } = await client().rpc('get_player_profile', { p_player_number: playerNumber });
+  if (error) fail(error);
+  return parsePlayerProfile(data);
+}
+
+export async function getMyProfileDetails(userId: string): Promise<ProfileDetails> {
+  const { data, error } = await client()
+    .from('profiles')
+    .select('bio, in_game_rank, languages, play_times, showcased_achievement_ids')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) fail(error);
+  return parseProfileDetails(data as Row | null);
+}
+
+export async function saveMyProfileDetails(userId: string, details: ProfileDetails): Promise<void> {
+  const { error } = await client().from('profiles').update(detailsRow(details)).eq('id', userId);
+  if (error) fail(error);
 }

@@ -2,14 +2,18 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
+import type { ProfileDetails } from '@/domain/progression/profileExtras';
 import { nextFollowerCount, type PlayerCard } from '@/domain/progression/rules';
 import {
   dailyCheckIn,
   getFollowState,
+  getMyProfileDetails,
   getMyPlayerNumber,
   getPlayerCard,
+  getPlayerProfile,
   getXpLeaderboard,
   listAchievements,
+  saveMyProfileDetails,
   setFollow,
 } from '@/services/progression/progressionService';
 
@@ -19,6 +23,8 @@ export const progressionKeys = {
   leaderboard: ['progression', 'leaderboard', 'xp'] as const,
   achievements: (userId: string | null) => ['progression', 'achievements', userId] as const,
   follow: (userId: string | null, playerNumber: number | null) => ['progression', 'follow', userId, playerNumber] as const,
+  profile: (playerNumber: number | null) => ['progression', 'profile', playerNumber] as const,
+  myDetails: (userId: string | null) => ['progression', 'my-details', userId] as const,
 };
 
 /** The signed-in player's public card (null for guests). */
@@ -98,4 +104,34 @@ export function useFollow(playerNumber: number | null) {
     },
   });
   return { signedIn: Boolean(userId), following: state.data ?? false, loading: state.isPending && Boolean(userId), toggle };
+}
+
+/** Public profile extras (bio, rank, languages, play times, showcase, activity). */
+export function usePlayerProfile(playerNumber: number | null) {
+  return useQuery({
+    queryKey: progressionKeys.profile(playerNumber),
+    queryFn: () => getPlayerProfile(playerNumber!),
+    enabled: playerNumber !== null,
+    staleTime: 60_000,
+  });
+}
+
+export function useMyProfileDetails() {
+  const { userId } = useAuthSession();
+  return useQuery({ queryKey: progressionKeys.myDetails(userId), queryFn: () => getMyProfileDetails(userId!), enabled: Boolean(userId) });
+}
+
+export function useSaveProfileDetails() {
+  const { userId } = useAuthSession();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (details: ProfileDetails) => {
+      if (!userId) throw new Error('not signed in');
+      return saveMyProfileDetails(userId, details);
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: progressionKeys.myDetails(userId) });
+      void qc.invalidateQueries({ queryKey: ['progression', 'profile'] });
+    },
+  });
 }

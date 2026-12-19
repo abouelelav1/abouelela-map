@@ -208,6 +208,15 @@ export default function ProfileScreen() {
         <ProfileLinkCard href="/stores" title={t('profile.stores')} description={t('profile.storesDesc')} icon={Store} stops={['#FBBF24', '#B45309']} />
         {signedIn ? (
           <ProfileLinkCard
+            href={'/account/profile-details' as Href}
+            title={isAr ? 'تفاصيل البروفايل' : 'Profile details'}
+            description={isAr ? 'النبذة، والرانك، واللغات، ووقت اللعب، والإنجازات اللي تعرضها.' : 'Bio, rank, languages, play times and showcased achievements.'}
+            icon={UserRound}
+            stops={['#F59E0B', '#78350F']}
+          />
+        ) : null}
+        {signedIn ? (
+          <ProfileLinkCard
             href={'/account/privacy' as Href}
             title={isAr ? 'الحساب والخصوصية' : 'Account & privacy'}
             description={isAr ? 'مين يشوف الكارت، الإيميل والباسورد، ومسح الحساب.' : 'Card visibility, e-mail, password and account deletion.'}
