@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,10 @@ import {
   SkeletonList,
 } from '@/components/ui';
 import { useGameSearch, type SearchResults } from '@/db';
+import { communityTotal, EMPTY_COMMUNITY } from '@/domain/search/community';
+import { CommunityResultsSection } from '@/features/search/CommunityResultsSection';
+import { useCommunitySearch } from '@/features/search/hooks';
+import { useLocale } from '@/hooks/useLocale';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useLocalized } from '@/hooks/useLocalized';
 import { forwardChevron } from '@/lib/rtl';
@@ -34,17 +38,27 @@ export default function GlobalSearchScreen() {
   const [quickView, setQuickView] = useState<QuickViewTarget | null>(null);
   const debounced = useDebouncedValue(query, 180);
   const search = useGameSearch(debounced);
+  const community = useCommunitySearch(debounced);
+  const { locale } = useLocale();
+  const online = community.data ?? EMPTY_COMMUNITY;
+  const onlineCount = communityTotal(online);
   const { recent, addRecent, removeRecent, clearRecent } = useSearchStore();
 
   const remember = () => {
     addRecent(query);
-    analytics.track({ name: 'search_used', scope: 'game', results: search.data?.total ?? 0 });
+    analytics.track({ name: 'search_used', scope: 'game', results: (search.data?.total ?? 0) + onlineCount });
   };
 
   const openHero = (id: string, section?: 'counters') => {
     remember();
     Keyboard.dismiss();
     router.push({ pathname: '/hero/[id]', params: section ? { id, section } : { id } });
+  };
+
+  const openCommunity = (href: Href) => {
+    remember();
+    Keyboard.dismiss();
+    router.push(href);
   };
 
   const close = () => {
@@ -67,12 +81,18 @@ export default function GlobalSearchScreen() {
     body = <ErrorState onRetry={() => void search.refetch()} />;
   } else if (!search.data || search.data.query === '' || (search.isFetching && search.data.total === 0)) {
     body = <SkeletonList count={4} accessibilityLabel={t('common.loading')} />;
-  } else if (search.data.total === 0) {
-    body = (
+  } else if (search.data.total === 0 && onlineCount === 0) {
+    body = community.isFetching ? (
+      <SkeletonList count={3} accessibilityLabel={t('common.loading')} />
+    ) : (
       <EmptyState icon="search-outline" title={t('search.noResultsTitle')} message={t('search.noResultsBody', { query: trimmed })} />
     );
+  } else if (search.data.total === 0) {
+    body = <CommunityResultsSection results={online} locale={locale} onOpen={openCommunity} />;
   } else {
     body = (
+      <>
+      {onlineCount > 0 ? <CommunityResultsSection results={online} locale={locale} onOpen={openCommunity} /> : null}
       <Results
         results={search.data}
         onHero={(id) => openHero(id)}
@@ -83,6 +103,7 @@ export default function GlobalSearchScreen() {
           setQuickView(target);
         }}
       />
+      </>
     );
   }
 

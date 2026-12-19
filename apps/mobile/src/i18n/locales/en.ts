@@ -23,7 +23,7 @@ const en = {
     patch: 'Patch',
   },
   search: {
-    placeholder: 'Search heroes, counters, items…',
+    placeholder: 'Search heroes, items, players (#ID), teams, tournaments…',
     recent: 'Recent searches',
     clearRecent: 'Clear',
     removeRecent: 'Remove {{query}}',

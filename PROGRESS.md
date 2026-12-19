@@ -300,3 +300,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: pushes go only to devices allowed by preferences / quiet hours; the inbox row is always kept.
 - 24 DB checks; domain unit tests for privacy and preferences.
 - Still needed for Google Play: a public web page URL for deletion requests (when the site / admin is hosted).
+
+## 2.3 Global search (2026-12-19)
+- Migration 025: `search_community(query, limit)` for players (number / #number / name, privacy-aware, no suspended, no internal ids), teams (name / tag) and public tournaments; Arabic folding (أ/إ/آ/ٱ→ا, ى→ي, ة→ه, tatweel) via `normalize_search`. Guests allowed (public data only). 11 DB checks.
+- App: online results (players → player card, teams, tournaments) shown with the offline hero / item / counter results; recent searches kept; analytics counts both. Domain tests.

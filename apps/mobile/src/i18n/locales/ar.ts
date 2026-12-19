@@ -24,7 +24,7 @@ const ar: TranslationShape = {
     patch: 'الباتش',
   },
   search: {
-    placeholder: 'دوّر على أبطال، كاونترات، أيتمز…',
+    placeholder: 'دوّر على أبطال، أيتمز، لاعبين (#رقم)، فرق، بطولات…',
     recent: 'عمليات بحث سابقة',
     clearRecent: 'امسح',
     removeRecent: 'امسح {{query}}',
