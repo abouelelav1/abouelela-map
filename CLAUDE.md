@@ -62,13 +62,14 @@ We work as a full product team building a flagship commercial product: Egypt fir
   - Every build's `emblemTalentIds` MUST strictly belong to its declared `emblemId` (enforced by `scripts/validate-seed.ts` and the mobile SQLite importer).
   - Hero HD splash banners (133 heroes) MUST be **self-hosted in our Supabase Storage `public-banners` bucket** (`storage://public-banners/heroes/<slug>.jpg` in `public.remote_media_assets`, uploaded via `node scripts/upload-hero-banners.mjs`), never hotlinked directly from `akmweb.youngjoygame.com`.
 
-## Monetization & Cosmetics Rules (owner decision 2026-12-16: Google Play policy)
-- No virtual currency. XP is progress only (earned from missions / admin grants, never bought).
-- Digital goods (cosmetics, Pro Pass) are sold **only** through Google Play Billing via the `BillingService` interface. No InstaPay / Vodafone Cash / Fawry / web checkout, no receipt uploads, and no in-app link to an outside payment for digital goods.
+## Monetization, Economy & Cosmetics Rules (owner decisions 2026-12-16 and 2026-12-19)
+- **Coins are earn-only**: missions, tournaments, achievements and events. They are never sold, bought, transferred or cashed out (`store_credit` is refused by the database).
+- Each cosmetic has **one** price: Coins (`price_coins`) **or** Google Play (`price_egp`), or none (reward only).
+- **Server-authoritative economy:** the app never changes a balance. Coin purchases go through `purchase_cosmetic_with_coins(item_id, idempotency_key)` (price and balance read in the database, wallet row lock, idempotent). Rewards go through `claim_mission_reward` or `grant_reward(user, coins, xp, reference)` (idempotent by reference). `wallet_transactions` is append-only.
+- Real-money digital goods (cosmetics, Pro Pass, later the PLUS subscription) are sold **only** through Google Play Billing via `BillingService`. No InstaPay / Vodafone Cash / Fawry / web checkout, no receipt uploads, and no in-app link to an outside payment for digital goods.
 - The app never writes payment orders. It sends the Play purchase token to the `verify-google-play-receipt` Edge Function, which verifies it with Google and calls `complete_google_play_order` (service role). Fulfilment checks the catalog price on the server.
-- Tournaments are free to enter (`entry_fee_egp = 0`).
+- Tournaments are free to enter (`entry_fee_egp = 0`); prizes come from sponsors.
 - Partner offers, sponsored placements and click tracking live in Supabase with RLS. Clicks are recorded by an insert-only path; partners take their own payments outside the app.
-- Cosmetics are granted **only** by server-side (service role / security definer) functions. The client can only read its own rows and equip items it owns.
 
 ## Autonomous Execution Rules
 1. Complete ONLY ONE unchecked `[ ]` task from `ROADMAP.md` per session, unless the user explicitly asks for several (as with the phased A/B/C plan).

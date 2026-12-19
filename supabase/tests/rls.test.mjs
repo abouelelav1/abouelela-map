@@ -150,37 +150,54 @@ await expectError('click on expired offer rejected', async () => {
 check('players cannot read click analytics', (await as('authenticated', USER, `select * from public.offer_clicks`)).rows.length === 0);
 check('admins can read click analytics', (await as('authenticated', ADMIN, `select * from public.offer_clicks`)).rows.length === 2);
 
-const border = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_egp, preview_config_json)
-  values ('mythic-gold', 'avatar_border', 'ذهبي أسطوري', 'Mythic Gold', 'mythic', 79, '{"stops":["#FBBF24","#B45309"]}') returning id`);
+const border = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins, preview_config_json)
+  values ('mythic-gold', 'avatar_border', 'ذهبي أسطوري', 'Mythic Gold', 'mythic', 1500, '{"stops":["#FBBF24","#B45309"]}') returning id`);
 const borderId = border.rows[0].id;
-const border2 = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_egp) values ('cyber-purple', 'avatar_border', 'سايبر بنفسجي', 'Cyber Purple', 'epic', 29) returning id`);
+const border2 = await as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins) values ('cyber-purple', 'avatar_border', 'سايبر بنفسجي', 'Cyber Purple', 'epic', 600) returning id`);
 check('cosmetics catalogue is public', (await as('anon', null, `select * from public.cosmetic_items`)).rows.length === 2);
-const coinColumns = (await db.query(`select table_name, column_name from information_schema.columns where table_schema = 'public' and column_name like '%coins%'`)).rows;
-check('017: no coin columns remain (prices, balances, ledger)', coinColumns.length === 0);
-await expectError('017: coin purchase function is gone', () => as('authenticated', USER, `select public.purchase_cosmetic_with_coins('${borderId}')`));
-await expectError('017: coin credit function is gone', () => as('authenticated', ADMIN, `select public.credit_wallet('${USER}', 'reward', 1000)`));
+await expectError('017: an item cannot have a coin and a Play price', () => as('authenticated', ADMIN, `insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins, price_egp) values ('both-prices', 'badge', 'س', 'B', 'rare', 100, 10)`));
+const buy = (who, id, key) => as('authenticated', who, `select * from public.purchase_cosmetic_with_coins('${id}', '${key}')`);
+await expectError('purchase without coins fails', () => buy(USER, borderId, 'key-00000001'));
+await expectError('017: the old one-argument coin purchase is gone', () => as('authenticated', USER, `select public.purchase_cosmetic_with_coins('${borderId}')`));
+await expectError('017: credit_wallet is gone', () => as('authenticated', ADMIN, `select public.credit_wallet('${USER}', 'reward', 1000)`));
 await expectError('player cannot self-grant a cosmetic', () => as('authenticated', USER, `insert into public.user_cosmetics (user_id, cosmetic_id, cosmetic_type, source) values ('${USER}', '${borderId}', 'avatar_border', 'grant')`));
 await expectError('player cannot edit own wallet', async () => {
-  const r = await as('authenticated', USER, `update public.wallets set xp_balance = 999999 where user_id = '${USER}' returning *`);
+  const r = await as('authenticated', USER, `update public.wallets set coins_balance = 999999 where user_id = '${USER}' returning *`);
   if (r.rows.length === 0) throw new Error('update matched no rows');
 });
-await expectError('player cannot forge a transaction', () => as('authenticated', USER, `insert into public.wallet_transactions (user_id, kind, xp_delta, xp_balance_after) values ('${USER}', 'reward', 1000, 1000)`));
-await expectError('017: player cannot grant own XP', () => as('authenticated', USER, `select public.grant_xp('${USER}', 1000)`));
-await as('authenticated', ADMIN, `select public.grant_xp('${USER}', 50, 'launch reward')`);
-check('017: admin XP grant updates balance', (await as('authenticated', USER, `select xp_balance from public.wallets`)).rows[0]?.xp_balance === 50);
-check('017: XP grant writes a ledger row', (await as('authenticated', USER, `select kind from public.wallet_transactions order by id`)).rows.map((r) => r.kind).join() === 'reward');
-await expectError('cannot equip an unowned cosmetic', () => as('authenticated', USER, `select public.equip_cosmetic('${borderId}')`));
-await as('authenticated', ADMIN, `select public.grant_cosmetic('${USER}', '${borderId}', 'reward')`);
+await expectError('player cannot forge a transaction', () => as('authenticated', USER, `insert into public.wallet_transactions (user_id, kind, coins_delta, coins_balance_after, xp_balance_after) values ('${USER}', 'reward', 1000, 1000, 0)`));
+await expectError('017: players cannot grant themselves rewards', () => as('authenticated', USER, `select public.grant_reward('${USER}', 1000, 0, 'self-grant-1')`));
+await expectError('017: a reward needs a reference', () => as('authenticated', ADMIN, `select public.grant_reward('${USER}', 1000, 0, '')`));
+await as('authenticated', ADMIN, `select public.grant_reward('${USER}', 2000, 50, 'tournament:t1:winner:${USER}', 'launch cup')`);
+await as('authenticated', ADMIN, `select public.grant_reward('${USER}', 2000, 50, 'tournament:t1:winner:${USER}', 'launch cup')`);
+check('017: the same reward reference pays once', (await as('authenticated', USER, `select coins_balance, xp_balance from public.wallets`)).rows[0]?.coins_balance === 2000);
+await expectError('017: Coins can never be bought (store_credit)', () => db.query(`select public.apply_wallet_delta('${USER}', 'store_credit', 100, 0, null, 'bought-1', null)`));
+await expectError('017: an invalid idempotency key is refused', () => buy(USER, borderId, 'x'));
+const owned = (await buy(USER, borderId, 'key-00000002')).rows[0];
+check('coin purchase grants the cosmetic', owned.cosmetic_id === borderId && owned.source === 'coins_purchase');
+check('coin purchase debits the catalog price', (await as('authenticated', USER, `select coins_balance from public.wallets`)).rows[0].coins_balance === 500);
+const replay = (await buy(USER, borderId, 'key-00000002')).rows[0];
+check('017: replaying the same request charges nothing', replay?.cosmetic_id === borderId && (await as('authenticated', USER, `select coins_balance from public.wallets`)).rows[0].coins_balance === 500);
+await expectError('buying an owned cosmetic again fails', () => buy(USER, borderId, 'key-00000003'));
+await expectError('insufficient coins for the second border', () => buy(USER, border2.rows[0].id, 'key-00000004'));
+check('017: balance equals the ledger', (await db.query(`select (select coins_balance from public.wallets where user_id = '${USER}') as bal, (select coalesce(sum(coins_delta), 0)::int from public.wallet_transactions where user_id = '${USER}') as led`)).rows.every((r) => r.bal === r.led));
+await expectError('017: the ledger cannot be edited', () => db.query(`update public.wallet_transactions set coins_delta = 99999 where user_id = '${USER}'`));
+await expectError('017: the ledger cannot be deleted', () => db.query(`delete from public.wallet_transactions where user_id = '${USER}'`));
+check('wallet ledger records purchase', (await as('authenticated', USER, `select kind from public.wallet_transactions order by id`)).rows.map((r) => r.kind).join() === 'reward,cosmetic_purchase');
 await as('authenticated', USER, `select public.equip_cosmetic('${borderId}')`);
-check('equipped cosmetic visible publicly without balances', (await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows.length === 1 && !('xp_balance' in ((await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows[0] ?? {})));
+check('equipped cosmetic visible publicly without balances', (await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows.length === 1 && !('coins_balance' in ((await as('anon', null, `select * from public.public_equipped_cosmetics`)).rows[0] ?? {})));
+await expectError('cannot equip an unowned cosmetic', () => as('authenticated', USER, `select public.equip_cosmetic('${border2.rows[0].id}')`));
 await as('authenticated', ADMIN, `select public.grant_cosmetic('${USER}', '${border2.rows[0].id}', 'reward')`);
 await as('authenticated', USER, `select public.equip_cosmetic('${border2.rows[0].id}')`);
 check('equipping swaps within a type', (await as('authenticated', USER, `select count(*)::int as n from public.user_cosmetics where is_equipped`)).rows[0].n === 1);
 check('players cannot read other wallets', (await as('authenticated', OTHER, `select * from public.wallets where user_id = '${USER}'`)).rows.length === 0);
-await expectError('XP grant reference replay rejected', async () => {
-  await as('authenticated', ADMIN, `select public.grant_xp('${OTHER}', 10, 'event', 'event-2026-1')`);
-  await as('authenticated', ADMIN, `select public.grant_xp('${OTHER}', 10, 'event', 'event-2026-1')`);
-});
+{
+  // Two purchases in parallel from the same balance: only one may succeed.
+  await as('authenticated', ADMIN, `select public.grant_reward('${OTHER}', 600, 0, 'race-test-grant')`);
+  const results = await Promise.allSettled([buy(OTHER, border2.rows[0].id, 'race-key-0001'), buy(OTHER, border2.rows[0].id, 'race-key-0002')]);
+  const bal = (await db.query(`select coins_balance from public.wallets where user_id = '${OTHER}'`)).rows[0].coins_balance;
+  check('017: parallel purchases cannot overspend', results.filter((r) => r.status === 'fulfilled').length === 1 && bal === 0);
+}
 
 // ---------- 005 lane guides ----------
 {
@@ -384,17 +401,18 @@ const verifyPlayer = async (uid, mlbb, matches) => approve((await submitVerifica
 
 {
   const [buyer, other] = [players[0], players[1]];
-  const complete = (ref, productType = 'cosmetic', productRef = 'mythic-gold', amount = 79) =>
+  await db.query(`insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_egp) values ('play-crown', 'badge', 'تاج', 'Play Crown', 'mythic', 79) on conflict (slug) do nothing`);
+  const complete = (ref, productType = 'cosmetic', productRef = 'play-crown', amount = 79) =>
     db.query(`select * from public.complete_google_play_order('${buyer}', '${productType}', '${productRef}', ${amount}, '${ref}')`);
   await expectError('017: players cannot insert payment orders', () => as('authenticated', buyer, `insert into public.payment_orders (user_id, channel, product_type, product_ref_id, amount_egp) values ('${buyer}', 'google_play_billing', 'cosmetic', 'mythic-gold', 79)`));
   await expectError('017: players cannot call the fulfilment RPC', () => as('authenticated', buyer, `select public.complete_google_play_order('${buyer}', 'cosmetic', 'mythic-gold', 79, 'GPA.0000-1111')`));
   await expectError('017: web checkout approval is gone', () => as('authenticated', ADMIN, `select public.approve_web_payment_order(gen_random_uuid(), 'INSTAPAY-1', null)`));
-  await expectError('017: below-catalog price is refused', () => complete('GPA.1111-0000', 'cosmetic', 'mythic-gold', 1));
+  await expectError('017: below-catalog price is refused', () => complete('GPA.1111-0000', 'cosmetic', 'play-crown', 1));
   await expectError('017: tournament entries are not sellable', () => complete('GPA.2222-0000', 'tournament_entry', 'x', 10));
   await expectError('017: a web channel cannot be stored', () => db.query(`insert into public.payment_orders (user_id, channel, product_type, product_ref_id, amount_egp) values ('${buyer}', 'web_instapay', 'cosmetic', 'mythic-gold', 79)`));
   const order = (await complete('GPA.1234-5678')).rows[0];
   check('017: a verified Play purchase is completed', order.status === 'completed' && order.channel === 'google_play_billing');
-  check('017: the cosmetic is granted', (await db.query(`select 1 from public.user_cosmetics uc join public.cosmetic_items ci on ci.id = uc.cosmetic_id where uc.user_id = '${buyer}' and ci.slug = 'mythic-gold' and uc.source = 'store_purchase'`)).rows.length === 1);
+  check('017: the cosmetic is granted', (await db.query(`select 1 from public.user_cosmetics uc join public.cosmetic_items ci on ci.id = uc.cosmetic_id where uc.user_id = '${buyer}' and ci.slug = 'play-crown' and uc.source = 'store_purchase'`)).rows.length === 1);
   check('017: the same Google order is idempotent', (await complete('GPA.1234-5678')).rows[0].id === order.id);
   check('011: players cannot mark an order', (await as('authenticated', buyer, `update public.payment_orders set status = 'refunded' where id = '${order.id}' returning id`).catch(() => ({ rows: [] }))).rows.length === 0);
   check('011: the buyer sees the order', (await as('authenticated', buyer, `select id from public.payment_orders where id = '${order.id}'`)).rows.length === 1);

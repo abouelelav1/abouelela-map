@@ -1,6 +1,6 @@
 # MOBA PRO — Roadmap (single source of truth)
 
-> This file replaces `TASKS.md`, `MOBA_PRO_ROADMAP.md` and `CLAUDE_HANDOFF.md`.
+> This file replaces `TASKS.md`, `MOBA_PRO_ROADMAP.md` and `CLAUDE_HANDOFF.md`, and carries the master plan adopted on 2026-12-19.
 > Rules for working on the repo live in `CLAUDE.md`; the history of finished work lives in `PROGRESS.md`.
 > Every task below is done only when CI is green (typecheck, mobile + admin unit tests, DB/RLS tests, seed validation) and it has AR + EN screenshots for UI work.
 
@@ -12,7 +12,8 @@
 | 2026-12-15 | Game icon pack from `raw-mlbb-assets/` is bundled as WebP; splash art and skins are never in the APK. |
 | 2026-12-16 | Brand is **MOBA PRO** (`com.mobapro.app`, `mobapro://`). The npm scope `@abouelela/*` stays as an internal name only. |
 | 2026-12-16 | `mlbbhub.com` tiers, builds and counters may be imported, tagged `reference` under patch `2.2.23`; hero banners are self-hosted. |
-| 2026-12-16 | **Payments follow Google Play policy:** digital goods only through Google Play Billing, no virtual coins, no InstaPay / Vodafone Cash / Fawry checkout, free tournaments. |
+| 2026-12-16 | **Payments follow Google Play policy:** digital goods only through Google Play Billing; no InstaPay / Vodafone Cash / Fawry checkout. |
+| 2026-12-19 | Master plan adopted (8 phases below). Name stays **MOBA PRO**. **Coins are earn-only** (never bought, sold or cashed out); paid items have a direct Google Play price; one price per item. **Tournaments are free**, prizes from sponsors. Sign-up OTP by **email**. Launch with a closed beta after Phase 3 instead of waiting for everything. |
 
 ## Where the product stands (2026-12-19)
 
@@ -27,46 +28,67 @@
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: tokens are stored (`push_tokens`, `upsert_push_token`) but the app does not request permission or register a token yet (`expo-notifications` is not installed); the admin dispatcher has no device to reach.
 - Scheduled jobs (`expire_player_verifications`, `finalize_stale_match_reports`) need `pg_cron` enabled on the Supabase project.
-- No live Supabase project is connected; everything is verified in CI against PGlite.
+- A Supabase project exists (`uerqdkomfleopohkzceb`) and an Expo project (`laden1/moba-pro`), but which migrations are applied there has not been checked; everything is verified in CI against PGlite.
 - Editorial depth: guides for 12 / 133 heroes, item notes for 28 / 104, editorial counter reasons for 33.
 - DB tests cover 001–013, 016 and 017; tournaments admin flows (014 guards) have no dedicated DB tests yet.
 
-## Development plan
+## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
-### Phase 1 — Launch foundation (next)
-- [ ] 1.1 Connect a real Supabase project: apply 001–017, create buckets, set `mobapro://auth/reset` redirect, enable `pg_cron` for the two jobs, create the first `super_admin`; document it in `RELEASE_CHECKLIST.md`.
-- [ ] 1.2 Google Play Billing adapter (`react-native-iap` or RevenueCat) behind `BillingService`; products `cosmetic_<slug>` and `moba_pro_pass`; restore purchases.
-- [ ] 1.3 `verify-google-play-receipt`: verify the token with the Android Publisher API (service account secret), check the catalog price on the server, call `complete_google_play_order`, acknowledge the purchase; handle refunds / voided purchases (Real-time Developer Notifications → status `refunded`, item revoked).
-- [ ] 1.4 Push notifications end to end: `expo-notifications` permission flow, `saveExpoPushToken` after sign-in, token removal on sign-out, deep links from a notification, admin dispatcher tested against Expo's push API.
-- [ ] 1.5 DB tests for 014 (match update guard, `has_active_verification` privacy) and the tournaments admin RPCs.
+Rules from the master plan: one phase at a time; a phase closes only when its acceptance criteria pass (UI, logic, backend, errors, security, tests, performance, docs). Never rebuild finished parts without a technical reason; extend the existing tables instead of duplicating them (`teams` = squads, `lfg_posts` = recruitment, `xp_missions` = missions, `cosmetic_items` / `user_cosmetics` = store / inventory, `audit_logs` = admin audit, `profiles` = player profiles).
 
-### Phase 2 — Content depth (what makes the app worth opening daily)
-- [ ] 2.1 Editorial guides (Egyptian Arabic + English) for the 40 most-picked heroes: overview, early / mid / late tips, combos.
-- [ ] 2.2 Item notes for the 50 core items (when to buy / not to buy, alternatives).
-- [ ] 2.3 Counter reasons for the top 100 matchups, written in-house.
-- [ ] 2.4 Patch tracker: patch notes and a tier list page fed by admin snapshots, with "what changed for my heroes".
-- [ ] 2.5 Onboarding slides and empty-state illustrations (10 WebP images, original art).
+### Phase 0 — Lock the decisions
+- [x] 0.1 Google Play-only payments, free tournaments, one push-token table, cleanup, merged docs (PR #1).
+- [x] 0.2 Earn-only Coins economy: one price per item, server-side coin purchase with idempotency key and wallet lock, `grant_reward`, mission coin rewards, append-only ledger (migration 017).
+- [x] 0.3 CI green on Node 22; PR #1 merged into `main`.
 
-### Phase 3 — Competitive growth
-- [ ] 3.1 Double-elimination brackets and match scheduling with reminders (push).
-- [ ] 3.2 Scrim challenges between teams; team pages with history and results.
-- [ ] 3.3 Seasonal leaderboards (tournament points, verified players only) and XP badges.
-- [ ] 3.4 Streamer integration: tournament pages link the live stream (YouTube / Facebook / TikTok) and "going live" notifications.
+### Phase 1 — Foundation
+- [ ] 1.1 Real Supabase project: apply 001–017, buckets, `mobapro://auth/reset` redirect, `pg_cron` jobs, first `super_admin`, documented in `RELEASE_CHECKLIST.md`.
+- [ ] 1.2 Email OTP sign-up: verify / resend with cooldown, expiry and network errors; branded email template.
+- [ ] 1.3 OTA: `expo-updates` runtime version, EAS channels (preview / production), update tested on a release build.
+- [ ] 1.4 Native libraries: gesture handler + root view, toast, bottom sheet, pager view, Skia / Lottie only where used; one development build tested on a real Android phone.
+- [ ] 1.5 Push notifications end to end (`expo-notifications`, permission, token after sign-in, removal on sign-out, deep links, admin dispatcher).
+- [ ] 1.6 Analytics + crash reporting; final native APK (`versionCode` bump); later changes ship as OTA when they need no native change.
 
-### Phase 4 — Monetization that fits Google Play
-- [ ] 4.1 Pro Pass (seasonal, Google Play subscription or one-time product): exclusive cosmetics, advanced Draft insights, no ads.
-- [ ] 4.2 Partner stores: offer pages and click tracking reporting for partners (partners take their own payments outside the app).
-- [ ] 4.3 Sponsored tournaments: sponsor banners on tournament pages and in the bracket, with a sponsor report.
+### Phase 2 — Identity & Home
+- [ ] 2.1 Design system pass (tokens, skeleton / empty / error components, animation presets) without removing existing features.
+- [ ] 2.2 Home dashboard: header & identity, notifications, level & XP & Coins, featured tournament, live center, tournament hub, meta heroes, player tools, community activity.
+- [ ] 2.3 Floating bottom navigation with a centre Draft button, deep links, Android back.
+- [ ] 2.4 Global search: heroes, players, teams, tournaments, streams.
+- [ ] 2.5 Player ID (public profile number), levels, achievements, streaks (gentle, no harsh penalties), basic leaderboards, follow players.
 
-### Phase 5 — Community & sharing
-- [ ] 5.1 Shareable player card and build card images (WhatsApp / Facebook / TikTok) with the MOBA PRO watermark.
-- [ ] 5.2 Community feed (builds, clips, discussions) with moderation, reports and rate limits.
-- [ ] 5.3 MOBA PRO Academy: structured lessons from beginner to Mythical Glory.
+### Phase 3 — Tournaments complete → closed beta
+- [ ] 3.1 Multi-filter listing (type, status, date, server, slots, sponsor) and detail tabs (overview, bracket, matches, participants).
+- [ ] 3.2 Scheduling slots set by admin (1v1 sessions, 5v5 matches), auto-close full slots, reminders.
+- [ ] 3.3 No-show, rescheduling, admin override with audit, double elimination.
+- [ ] 3.4 Realtime registration seats, match status and results.
+- [ ] 3.5 Sponsors and prizes on tournaments; Coins / XP / badge rewards through `grant_reward`; share results.
+- [ ] 3.6 Team challenges (scrims); Streaming Center with stream links managed by admin.
+- [ ] 3.7 Closed testing with real players in Egypt (D1 / D7 retention, crashes).
 
-### Phase 6 — Release
-- [ ] 6.1 Play Console listing (AR + EN), privacy policy, data safety form, content rating; disclaimer that the app is unofficial and artwork belongs to Moonton.
-- [ ] 6.2 Internal → closed testing with real players in Egypt; crash and analytics dashboards.
-- [ ] 6.3 Production release and the Arab-world rollout (more servers, Gulf payment pricing through Play).
+### Phase 4 — Heroes & Meta
+- [ ] 4.1 Win / pick / ban rates with source and date (never shown as official), meta tiers, synergies, lane recommendations.
+- [ ] 4.2 Splash art and skins from Supabase Storage with caching and fallbacks (never in the APK or store graphics).
+- [ ] 4.3 Favorites, recommended teammates, hero history; admin meta editor with dataset versions and incremental sync.
+- [ ] 4.4 Content depth: in-house guides for 40 heroes, notes for 50 items, reasons for 100 counters.
+
+### Phase 5 — Draft
+- [ ] 5.1 Deeper analysis (damage balance, CC, durability, mobility, teamfight) with a radar chart; no full re-render per pick.
+- [ ] 5.2 Save / resume / share drafts and draft history.
+- [ ] 5.3 AI layer through an Edge Function (no keys in the app), timeout and fallback to the rules engine.
+
+### Phase 6 — Community & safety
+- [ ] 6.1 Feed: posts, media upload, comments and replies, reactions, follows, tags, pagination, realtime.
+- [ ] 6.2 Safety first: block, report, mute, moderation dashboard, rate limits, upload checks, policies for under-18 players.
+- [ ] 6.3 Creator hub (basic): creator pages, stream schedule, videos.
+
+### Phase 7 — Monetization & launch
+- [ ] 7.1 Google Play Billing live + real `verify-google-play-receipt` (Android Publisher API, acknowledge, refunds through RTDN).
+- [ ] 7.2 MOBA PRO PLUS subscription (Google Play subscription; no competitive advantage, a free Draft stays useful).
+- [ ] 7.3 Store polish (categories, previews, seasonal offers), admin store / economy / transactions / revenue analytics, feature flags.
+- [ ] 7.4 Final QA (OTP, registration, brackets, sync, draft, wallet, notifications, RLS, offline, OTA, performance, accessibility), Play listing, privacy policy, data safety, release.
+
+### After launch
+Academy, paid coaching, creator revenue share, ELITE tier, clans / guilds — each needs legal and payment review first.
 
 ## Risks to keep in view
 - **Moonton IP:** bundled icons and imported reference data can lead to a takedown or Play rejection; keep the disclaimer, never use splash art or skins in store graphics, and be ready to swap to original art.

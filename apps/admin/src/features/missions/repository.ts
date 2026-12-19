@@ -21,6 +21,7 @@ export interface MissionRow {
   event_key: MissionEventKey;
   target_count: number;
   xp_reward: number;
+  coins_reward: number;
   is_active: boolean;
   created_at: string;
 }
@@ -35,7 +36,7 @@ export async function loadMissionsDashboard(db: SupabaseClient): Promise<Result<
   const [mRes, pRes] = await Promise.all([
     db
       .from('xp_missions')
-      .select('id,slug,title,description,cadence,event_key,target_count,xp_reward,is_active,created_at')
+      .select('id,slug,title,description,cadence,event_key,target_count,xp_reward,coins_reward,is_active,created_at')
       .order('is_active', { ascending: false })
       .order('cadence', { ascending: true })
       .order('xp_reward', { ascending: false }),
@@ -72,6 +73,7 @@ export async function createMission(db: SupabaseClient, input: ValidMissionInput
     event_key: input.eventKey,
     target_count: input.targetCount,
     xp_reward: input.xpReward,
+    coins_reward: input.coinsReward,
     is_active: true,
   });
   return error ? fail(mapDbError(error) ?? 'unknown') : ok(undefined);
@@ -96,6 +98,7 @@ export async function seedStarterMissions(db: SupabaseClient): Promise<Result<vo
     event_key: m.eventKey,
     target_count: m.targetCount,
     xp_reward: m.xpReward,
+    coins_reward: m.coinsReward,
     is_active: true,
   }));
   const { error } = await db.from('xp_missions').upsert(rows, { onConflict: 'slug', ignoreDuplicates: true });

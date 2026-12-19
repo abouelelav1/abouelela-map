@@ -29,5 +29,11 @@ describe('admin XP missions domain', () => {
     assert.deepEqual(validateMissionInput({ ...base, xpReward: 1500 }), { ok: false, error: 'bad_xp' });
     assert.deepEqual(validateMissionInput({ ...base, eventKey: 'hacked_event' }), { ok: false, error: 'bad_event_key' });
     assert.deepEqual(validateMissionInput({ ...base, cadence: 'yearly' }), { ok: false, error: 'bad_cadence' });
+    assert.deepEqual(validateMissionInput({ ...base, coinsReward: -1 }), { ok: false, error: 'bad_coins' });
+    assert.deepEqual(validateMissionInput({ ...base, coinsReward: 10001 }), { ok: false, error: 'bad_coins' });
+    const valid = validateMissionInput({ ...base, coinsReward: 20 });
+    assert.ok(valid.ok && valid.data.coinsReward === 20);
+    const xpOnly = validateMissionInput(base);
+    assert.ok(xpOnly.ok && xpOnly.data.coinsReward === 0);
   });
 });

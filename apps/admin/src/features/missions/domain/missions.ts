@@ -23,6 +23,8 @@ export interface MissionInput {
   eventKey: string;
   targetCount: number;
   xpReward: number;
+  /** Earn-only Coins (0 = XP only). */
+  coinsReward?: number;
 }
 
 export interface ValidMissionInput {
@@ -35,6 +37,7 @@ export interface ValidMissionInput {
   eventKey: MissionEventKey;
   targetCount: number;
   xpReward: number;
+  coinsReward: number;
 }
 
 export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
@@ -48,6 +51,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'daily_login',
     targetCount: 1,
     xpReward: 25,
+    coinsReward: 5,
   },
   {
     slug: 'daily-counter-scout',
@@ -59,6 +63,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'view_counter',
     targetCount: 2,
     xpReward: 40,
+    coinsReward: 8,
   },
   {
     slug: 'weekly-draft-strategist',
@@ -70,6 +75,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'complete_draft',
     targetCount: 3,
     xpReward: 120,
+    coinsReward: 24,
   },
   {
     slug: 'weekly-build-architect',
@@ -81,6 +87,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'save_build',
     targetCount: 2,
     xpReward: 100,
+    coinsReward: 20,
   },
   {
     slug: 'season-verified-pro',
@@ -92,6 +99,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'verify_profile',
     targetCount: 1,
     xpReward: 300,
+    coinsReward: 60,
   },
   {
     slug: 'season-tournament-warrior',
@@ -103,6 +111,7 @@ export const STARTER_MISSIONS: readonly ValidMissionInput[] = [
     eventKey: 'tournament_match_played',
     targetCount: 3,
     xpReward: 500,
+    coinsReward: 100,
   },
 ];
 
@@ -130,6 +139,10 @@ export function validateMissionInput(
   if (!Number.isInteger(input.xpReward) || input.xpReward < 1 || input.xpReward > 1000) {
     return { ok: false, error: 'bad_xp' };
   }
+  const coinsReward = input.coinsReward ?? 0;
+  if (!Number.isInteger(coinsReward) || coinsReward < 0 || coinsReward > 10000) {
+    return { ok: false, error: 'bad_coins' };
+  }
   return {
     ok: true,
     data: {
@@ -142,6 +155,7 @@ export function validateMissionInput(
       eventKey: input.eventKey as MissionEventKey,
       targetCount: input.targetCount,
       xpReward: input.xpReward,
+      coinsReward,
     },
   };
 }

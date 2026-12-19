@@ -12,7 +12,7 @@ import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 
 export const cosmeticKeys = {
   catalogue: ['cosmetics', 'catalogue'] as const,
-  progress: (userId: string | null) => ['cosmetics', 'progress', userId] as const,
+  wallet: (userId: string | null) => ['cosmetics', 'wallet', userId] as const,
   owned: (userId: string | null) => ['cosmetics', 'owned', userId] as const,
 };
 
@@ -25,12 +25,12 @@ export function useCosmeticsCatalogue() {
   });
 }
 
-/** XP progress (level bar). MOBA PRO has no virtual currency. */
-export function useProgress() {
+/** Earn-only Coins + XP (Coins are never bought). */
+export function useWallet() {
   const { userId, ready } = useAuthSession();
   return useQuery({
-    queryKey: cosmeticKeys.progress(userId),
-    queryFn: () => getCosmeticsRepository().getProgress(userId),
+    queryKey: cosmeticKeys.wallet(userId),
+    queryFn: () => getCosmeticsRepository().getWallet(userId),
     enabled: ready,
   });
 }
@@ -56,9 +56,17 @@ export function useLoadout() {
   return { loadout, isPending: catalogue.isPending, hasPreview: Object.keys(preview).length > 0 };
 }
 
+/** Random key for one purchase attempt (the server refuses to charge the same key twice). */
+export function newIdempotencyKey(): string {
+  const rand = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 8)).join('');
+  return `${Date.now().toString(36)}-${rand}`.slice(0, 64);
+}
+
 /**
- * Google Play purchase of a cosmetic: Play Billing → send the purchase token → the backend
- * verifies it with Google and grants the item (ownership refreshes when that lands).
+ * Buys a cosmetic with its single price:
+ * - Coins → server RPC with an idempotency key (balance and price checked in the database);
+ * - Google Play → Play Billing, then the purchase token goes to the Edge Function, which
+ *   verifies it with Google and grants the item.
  */
 export function usePurchaseCosmetic() {
   const queryClient = useQueryClient();
@@ -66,6 +74,12 @@ export function usePurchaseCosmetic() {
   return useMutation({
     mutationFn: async (item: CosmeticItem): Promise<CosmeticPurchaseOutcome> => {
       if (!userId) throw new CosmeticsError('sign_in_required');
+      if (item.priceCoins !== null) {
+        analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'coins' });
+        await getCosmeticsRepository().purchaseWithCoins(item, newIdempotencyKey());
+        analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
+        return 'unlocked';
+      }
       const productId = cosmeticProductId(item.slug);
       analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'egp' });
       const result = await getBillingService().purchase(productId);
@@ -79,6 +93,7 @@ export function usePurchaseCosmetic() {
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
+      void queryClient.invalidateQueries({ queryKey: cosmeticKeys.wallet(userId) });
     },
   });
 }

@@ -1,7 +1,7 @@
 /**
  * MOBA PRO — payment abstraction (Google Play policy, owner decision 2026-12-16).
  *
- * - No virtual currency. Digital goods (cosmetics, Pro Pass) are bought for real money ONLY
+ * - Coins are earned only (never sold). Digital goods (cosmetics, Pro Pass) are bought for real money ONLY
  *   through Google Play Billing inside the Android app. No web / wallet / transfer checkout.
  * - The device never grants anything: after a successful Play purchase the app sends the
  *   purchase token to the `verify-google-play-receipt` Edge Function, which checks it with

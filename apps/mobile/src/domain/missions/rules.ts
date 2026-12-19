@@ -26,6 +26,8 @@ export interface MissionWithProgress {
   eventKey: MissionEventKey;
   targetCount: number;
   xpReward: number;
+  /** Earn-only Coins paid with the XP (0 = XP only). */
+  coinsReward: number;
   progress: number;
   completedAt: string | null;
   claimedAt: string | null;

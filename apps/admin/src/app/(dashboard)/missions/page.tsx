@@ -51,8 +51,8 @@ export default async function MissionsAdminPage({
           </h1>
           <p className="mt-1 text-sm text-purple-100/90">
             {isAr
-              ? 'مهام يومية وأسبوعية وموسمية تمنح اللاعبين نقاط XP فقط (بدون أي عملات افتراضية).'
-              : 'Daily, weekly and seasonal missions rewarding pure XP only (zero virtual coins).'}
+              ? 'مهام يومية وأسبوعية وموسمية بتدي اللاعبين XP وكوينز. الكوينز بتتكسب بس ومبتتشتريش.'
+              : 'Daily, weekly and seasonal missions that reward XP and earn-only Coins (Coins are never sold).'}
           </p>
         </div>
         <form action={seedStarterMissionsAction}>
@@ -153,6 +153,17 @@ export default async function MissionsAdminPage({
                 className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
               />
             </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-muted">{isAr ? 'كوينز (0–10000)' : 'Coins (0–10000)'}</label>
+              <input
+                name="coins_reward"
+                type="number"
+                min={0}
+                max={10000}
+                defaultValue={10}
+                className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
+              />
+            </div>
           </div>
 
           <div className="md:col-span-3 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -203,7 +214,9 @@ export default async function MissionsAdminPage({
                       {m.slug} • {m.cadence} • {m.event_key}
                     </p>
                   </div>
-                  <StatusPill tone={m.is_active ? 'gold' : 'muted'}>+{m.xp_reward} XP</StatusPill>
+                  <StatusPill tone={m.is_active ? 'gold' : 'muted'}>
+                    +{m.xp_reward} XP{m.coins_reward > 0 ? ` · +${m.coins_reward} Coins` : ''}
+                  </StatusPill>
                 </div>
 
                 {m.description ? (

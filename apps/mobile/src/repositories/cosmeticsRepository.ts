@@ -1,10 +1,10 @@
 import {
   cosmeticItemSchema,
   ownedCosmeticSchema,
-  playerProgressSchema,
+  walletSchema,
   type CosmeticItem,
   type OwnedCosmetic,
-  type PlayerProgress,
+  type Wallet,
 } from '@abouelela/shared';
 import bundled from '@abouelela/shared/seed/cosmetics.json';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -14,8 +14,13 @@ import { withOfflineCache } from '@/lib/offlineCache';
 export interface CosmeticsRepository {
   readonly kind: 'remote' | 'bundled';
   listCatalogue(): Promise<CosmeticItem[]>;
-  /** XP progress; `null` for guests. */
-  getProgress(userId: string | null): Promise<PlayerProgress | null>;
+  /** Earn-only Coins + XP; `null` for guests. */
+  getWallet(userId: string | null): Promise<Wallet | null>;
+  /**
+   * Server-side Coin purchase (price, balance and ownership are checked in the database).
+   * The idempotency key makes a retried request safe: it never charges twice.
+   */
+  purchaseWithCoins(item: CosmeticItem, idempotencyKey: string): Promise<void>;
   listOwned(userId: string | null): Promise<OwnedCosmetic[]>;
   /**
    * Sends a successful Google Play purchase to the backend, which verifies the token with
@@ -33,7 +38,7 @@ export interface PlayPurchaseRef {
 
 export class CosmeticsError extends Error {
   constructor(
-    readonly code: 'sign_in_required' | 'owned' | 'not_owned' | 'unavailable' | 'network',
+    readonly code: 'sign_in_required' | 'insufficient_coins' | 'owned' | 'not_owned' | 'unavailable' | 'network',
     message?: string,
   ) {
     super(message ?? code);
@@ -55,6 +60,7 @@ export function mapCosmeticRow(r: Row): CosmeticItem {
     nameAr: r.name_ar,
     nameEn: r.name_en,
     rarity: r.rarity,
+    priceCoins: r.price_coins === null ? null : Number(r.price_coins),
     priceEgp: r.price_egp === null ? null : Number(r.price_egp),
     previewConfig: r.preview_config_json ?? {},
     sortOrder: Number(r.sort_order ?? 100),
@@ -63,6 +69,7 @@ export function mapCosmeticRow(r: Row): CosmeticItem {
 
 /** Maps Postgres error text from the security-definer functions onto stable codes. */
 export function toCosmeticsError(message: string): CosmeticsError {
+  if (/insufficient coins/i.test(message)) return new CosmeticsError('insufficient_coins', message);
   if (/already owned/i.test(message)) return new CosmeticsError('owned', message);
   if (/not owned/i.test(message)) return new CosmeticsError('not_owned', message);
   if (/sign in required/i.test(message)) return new CosmeticsError('sign_in_required', message);
@@ -88,11 +95,19 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     }
   }
 
-  async getProgress(userId: string | null): Promise<PlayerProgress | null> {
+  async getWallet(userId: string | null): Promise<Wallet | null> {
     if (!userId) return null;
-    const { data, error } = await this.client.from('wallets').select('xp_balance').eq('user_id', userId).maybeSingle();
+    const { data, error } = await this.client.from('wallets').select('coins_balance, xp_balance').eq('user_id', userId).maybeSingle();
     if (error) throw new CosmeticsError('network', error.message);
-    return playerProgressSchema.parse({ xpBalance: data?.xp_balance ?? 0 });
+    return walletSchema.parse({ coinsBalance: data?.coins_balance ?? 0, xpBalance: data?.xp_balance ?? 0 });
+  }
+
+  async purchaseWithCoins(item: CosmeticItem, idempotencyKey: string): Promise<void> {
+    const { error } = await this.client.rpc('purchase_cosmetic_with_coins', {
+      p_cosmetic_id: item.id,
+      p_idempotency_key: idempotencyKey,
+    });
+    if (error) throw toCosmeticsError(error.message);
   }
 
   async listOwned(userId: string | null): Promise<OwnedCosmetic[]> {
@@ -147,8 +162,12 @@ export class BundledCosmeticsRepository implements CosmeticsRepository {
     return bundledCatalogue();
   }
 
-  async getProgress(): Promise<PlayerProgress | null> {
+  async getWallet(): Promise<Wallet | null> {
     return null;
+  }
+
+  async purchaseWithCoins(): Promise<void> {
+    throw new CosmeticsError('sign_in_required');
   }
 
   async listOwned(): Promise<OwnedCosmetic[]> {

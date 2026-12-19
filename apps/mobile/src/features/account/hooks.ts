@@ -33,9 +33,9 @@ export function useSignOut() {
   return useMutation({
     mutationFn: () => getAuthService().signOut(),
     onSuccess: () => {
-      // Drop everything tied to the previous account (profile, XP progress, owned cosmetics). The catalogue stays.
+      // Drop everything tied to the previous account (profile, wallet, owned cosmetics). The catalogue stays.
       queryClient.removeQueries({ queryKey: ['profile'] });
-      queryClient.removeQueries({ queryKey: ['cosmetics', 'progress'] });
+      queryClient.removeQueries({ queryKey: ['cosmetics', 'wallet'] });
       queryClient.removeQueries({ queryKey: ['cosmetics', 'owned'] });
     },
   });

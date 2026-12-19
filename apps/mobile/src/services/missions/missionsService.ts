@@ -47,7 +47,7 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
   const [missionsRes, dailyKeyRes, weeklyKeyRes, seasonKeyRes] = await Promise.all([
     supabase
       .from('xp_missions')
-      .select('id,slug,title,description,cadence,event_key,target_count,xp_reward')
+      .select('id,slug,title,description,cadence,event_key,target_count,xp_reward,coins_reward')
       .eq('is_active', true)
       .order('xp_reward', { ascending: false }),
     supabase.rpc('mission_period_key', { p_cadence: 'daily' }),
@@ -98,6 +98,7 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
       eventKey: String(row.event_key ?? 'daily_login') as MissionEventKey,
       targetCount: Number(row.target_count ?? 1),
       xpReward: Number(row.xp_reward ?? 10),
+      coinsReward: Number(row.coins_reward ?? 0),
       progress: prog?.progress ?? 0,
       completedAt: prog?.completedAt ?? null,
       claimedAt: prog?.claimedAt ?? null,

@@ -222,7 +222,9 @@ export default function MissionsScreen() {
                         ) : null}
                       </View>
                       <View style={styles.xpPill}>
-                        <Text numeric style={styles.xpText}>+{m.xpReward} XP</Text>
+                        <Text numeric style={styles.xpText}>
+                          +{m.xpReward} XP{m.coinsReward > 0 ? ` · +${m.coinsReward} Coins` : ''}
+                        </Text>
                       </View>
                     </View>
 
@@ -245,7 +247,9 @@ export default function MissionsScreen() {
                         label={
                           isClaiming
                             ? isAr ? 'جاري الاستلام...' : 'Claiming...'
-                            : isAr ? `استلام +${m.xpReward} XP` : `Collect +${m.xpReward} XP`
+                            : isAr
+                              ? `استلام +${m.xpReward} XP${m.coinsReward > 0 ? ` و ${m.coinsReward} كوين` : ''}`
+                              : `Collect +${m.xpReward} XP${m.coinsReward > 0 ? ` + ${m.coinsReward} coins` : ''}`
                         }
                         variant="gold"
                         disabled={isClaiming}

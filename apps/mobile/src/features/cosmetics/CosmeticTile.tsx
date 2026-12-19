@@ -1,6 +1,6 @@
 import type { CosmeticItem } from '@abouelela/shared';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Check, Lock, UserRound } from 'lucide-react-native';
+import { Check, Coins, Lock, UserRound } from 'lucide-react-native';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -87,6 +87,13 @@ export const CosmeticTile = memo(function CosmeticTile({ item, owned, equipped, 
       <View style={styles.priceRow}>
         {status ? (
           <Text style={[styles.status, equipped && { color: colors.success }]}>{status}</Text>
+        ) : item.priceCoins !== null ? (
+          <>
+            <Coins size={13} color={colors.goldHighlight} />
+            <Text numeric style={styles.price}>
+              {item.priceCoins.toLocaleString('en-US')}
+            </Text>
+          </>
         ) : item.priceEgp !== null ? (
           <Text numeric style={styles.price}>
             {t('cosmetics.buyEgp', { price: item.priceEgp })}
