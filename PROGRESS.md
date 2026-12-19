@@ -255,3 +255,4 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Crash reporting: `lib/sentry.ts`, enabled only with `EXPO_PUBLIC_SENTRY_DSN`; root wrapped with `Sentry.wrap`.
 - Root wrapped with `GestureHandlerRootView` + `BottomSheetModalProvider`.
 - These are native changes: they reach phones with a new `eas build`, not OTA.
+- App version 1.0.0 → 1.1.0: with the `appVersion` runtime policy, OTA updates from now on only reach 1.1.0 builds, so the new native code never lands on old APKs.
