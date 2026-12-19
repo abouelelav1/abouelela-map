@@ -177,3 +177,34 @@ export function getCaptainSide(
   if (match.participantB === myRegistrationId) return 'b';
   return null;
 }
+
+/**
+ * The one tournament to feature on Home: open registration with free seats first (closing soonest),
+ * then a live one, then the next upcoming start. Null when nothing is worth showing.
+ */
+export function pickFeaturedTournament(list: readonly TournamentSummary[], nowMs: number): TournamentSummary | null {
+  const time = (iso: string) => {
+    const t = Date.parse(iso);
+    return Number.isFinite(t) ? t : Number.POSITIVE_INFINITY;
+  };
+  const open = list
+    .filter(
+      (t) =>
+        t.status === 'registration' &&
+        t.registeredCount < t.maxParticipants &&
+        time(t.registrationClosesAt) > nowMs &&
+        (Number.isFinite(time(t.registrationOpensAt)) ? time(t.registrationOpensAt) <= nowMs : true),
+    )
+    .sort((a, b) => time(a.registrationClosesAt) - time(b.registrationClosesAt));
+  if (open[0]) return open[0];
+  const live = list.filter((t) => t.status === 'in_progress').sort((a, b) => time(a.startsAt) - time(b.startsAt));
+  if (live[0]) return live[0];
+  const upcoming = list
+    .filter((t) => t.status === 'registration' && time(t.startsAt) > nowMs)
+    .sort((a, b) => time(a.startsAt) - time(b.startsAt));
+  return upcoming[0] ?? null;
+}
+
+/** Seats left, never negative. */
+export const seatsLeft = (t: Pick<TournamentSummary, 'maxParticipants' | 'registeredCount'>) =>
+  Math.max(0, t.maxParticipants - t.registeredCount);

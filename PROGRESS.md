@@ -256,3 +256,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Root wrapped with `GestureHandlerRootView` + `BottomSheetModalProvider`.
 - These are native changes: they reach phones with a new `eas build`, not OTA.
 - App version 1.0.0 → 1.1.0: with the `appVersion` runtime policy, OTA updates from now on only reach 1.1.0 builds, so the new native code never lands on old APKs.
+
+## Phase 2.2 + 2.3 — new Home and floating tab bar (2026-12-19)
+- Tab bar: Home · Heroes · [Draft] · Compete · Profile, floating and rounded; the centre button opens `/draft` as a full screen; Explore stays as a route opened from Home ("All tools"); `backBehavior: firstRoute`.
+- Home: `PlayerSummaryCard` (identity → own player card, XP bar, Coins, streak, unread bell → inbox, missions link; guest sign-up prompt), `FeaturedTournamentCard` (`pickFeaturedTournament`, seats left, closing time; empty / error collapse to a calm prompt), `TopPlayersStrip` (top 3 by XP → player cards), quick tools fixed to their real screens (counters, items, draft were pointing to tabs) and extended to builds, compare, missions, LFG.
+- Unit tests: featured tournament choice and seats left.
+- JS-only: ships to 1.1.0 builds as an OTA update.

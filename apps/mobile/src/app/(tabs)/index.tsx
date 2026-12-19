@@ -30,6 +30,9 @@ import {
 } from '@/components/ui';
 import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes, useItems } from '@/db';
 import { heroGuideScore } from '@/features/hero/score';
+import { FeaturedTournamentCard } from '@/features/home/FeaturedTournamentCard';
+import { PlayerSummaryCard } from '@/features/home/PlayerSummaryCard';
+import { TopPlayersStrip } from '@/features/home/TopPlayersStrip';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
@@ -48,13 +51,16 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Header />
+        <PlayerSummaryCard />
         <SearchBar onPress={() => router.push('/search')} placeholder={t('search.placeholder')} />
+        <FeaturedTournamentCard />
         <Spotlight onOpen={openHero} />
-        <KpiRow />
         <QuickAccess />
         <HomeSponsoredBanner />
         <FeaturedHeroes onOpen={openHero} />
+        <TopPlayersStrip />
         <TopCounters onOpen={openHero} />
+        <KpiRow />
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </ScrollView>
     </SafeAreaView>
@@ -163,13 +169,17 @@ function QuickAccess() {
   const router = useRouter();
   const tiles: { key: string; icon: IconName; color: string; title: string; desc: string; href: Href }[] = [
     { key: 'heroes', icon: 'people', color: colors.primaryHover, title: t('home.quickHeroes'), desc: t('home.quickHeroesDesc'), href: '/heroes' },
-    { key: 'counters', icon: 'shield-half', color: colors.danger, title: t('home.quickCounters'), desc: t('home.quickCountersDesc'), href: '/compete' },
-    { key: 'items', icon: 'cube', color: colors.gold, title: t('home.quickItems'), desc: t('home.quickItemsDesc'), href: '/explore' },
-    { key: 'draft', icon: 'git-network', color: roleColors.tank, title: t('home.quickDraft'), desc: t('home.quickDraftDesc'), href: '/compete' },
+    { key: 'counters', icon: 'shield-half', color: colors.danger, title: t('home.quickCounters'), desc: t('home.quickCountersDesc'), href: '/counters' },
+    { key: 'items', icon: 'cube', color: colors.gold, title: t('home.quickItems'), desc: t('home.quickItemsDesc'), href: '/items' },
+    { key: 'draft', icon: 'git-network', color: roleColors.tank, title: t('home.quickDraft'), desc: t('home.quickDraftDesc'), href: '/draft' },
+    { key: 'builds', icon: 'construct', color: colors.success, title: t('home.quickBuilds'), desc: t('home.quickBuildsDesc'), href: '/builds' },
+    { key: 'compare', icon: 'git-compare', color: colors.goldHighlight, title: t('home.quickCompare'), desc: t('home.quickCompareDesc'), href: '/compare' },
+    { key: 'missions', icon: 'flag', color: colors.primary, title: t('home.quickMissions'), desc: t('home.quickMissionsDesc'), href: '/missions' },
+    { key: 'lfg', icon: 'people-circle', color: roleColors.support, title: t('home.quickLfg'), desc: t('home.quickLfgDesc'), href: '/lfg' },
   ];
   return (
     <View style={styles.section}>
-      <SectionHeader title={t('home.quickAccess')} />
+      <SectionHeader title={t('home.quickAccess')} actionLabel={t('home.allTools')} onAction={() => router.push('/explore')} />
       <View style={styles.quickGrid}>
         {tiles.map((tile) => (
           <Pressable
