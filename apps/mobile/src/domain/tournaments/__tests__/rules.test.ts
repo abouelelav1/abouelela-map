@@ -121,7 +121,7 @@ describe('featured tournament on Home', () => {
 
 describe('tournament list filters, timeline and schedule (3.1)', () => {
   const list = [
-    tour('open'),
+    tour('open', {}),
     tour('full', { registeredCount: 16 }),
     tour('solo', { teamSize: 1 }),
     tour('soon', { registrationOpensAt: '2026-12-21T00:00:00Z' }),
@@ -141,14 +141,14 @@ describe('tournament list filters, timeline and schedule (3.1)', () => {
   });
 
   it('closes registration when full or out of the window', () => {
-    assert.equal(isRegistrationOpen(tour('a'), NOW), true);
+    assert.equal(isRegistrationOpen(tour('a', {}), NOW), true);
     assert.equal(isRegistrationOpen(tour('b', { registeredCount: 16 }), NOW), false);
     assert.equal(isFull(tour('b', { registeredCount: 16 })), true);
     assert.equal(isRegistrationOpen(tour('c', { registrationClosesAt: '2026-12-01T00:00:00Z' }), NOW), false);
   });
 
   it('builds the timeline and orders the schedule', () => {
-    const steps = tournamentTimeline(tour('x'), NOW);
+    const steps = tournamentTimeline(tour('x', {}), NOW);
     assert.deepEqual(steps.map((s) => [s.key, s.done]), [['opens', true], ['closes', false], ['starts', false]]);
     const m = (id: string, round: number, position: number, scheduledAt: string | null, isBye = false) => ({
       id, tournamentId: 't', round, position, participantA: null, participantB: null, winnerId: null, scoreA: null, scoreB: null,
