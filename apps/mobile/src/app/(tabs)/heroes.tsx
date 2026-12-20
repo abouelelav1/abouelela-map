@@ -1,4 +1,5 @@
 import { DIFFICULTIES, HERO_ROLES, LANES, type Difficulty, type Hero, type HeroRole, type Lane } from '@abouelela/shared';
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { FlashList } from '@shopify/flash-list';
@@ -17,7 +18,7 @@ import {
 } from '@/components/ui';
 import { useHeroes, type HeroFilters } from '@/db';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { colors, fontSize, fontWeight, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
 import { Text } from '@/components/ui/AppText';
 
 const COLUMNS = 3;
@@ -29,6 +30,8 @@ export default function HeroesScreen() {
   const [roles, setRoles] = useState<HeroRole[]>([]);
   const [lanes, setLanes] = useState<Lane[]>([]);
   const [difficulties, setDifficulties] = useState<Difficulty[]>([]);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const extraCount = lanes.length + difficulties.length;
   const debouncedQuery = useDebouncedValue(query, 120);
 
   const filters: HeroFilters = useMemo(
@@ -74,22 +77,42 @@ export default function HeroesScreen() {
           </Text>
         ) : null}
       </View>
-      <SearchBar value={query} onChangeText={setQuery} placeholder={t('heroes.searchPlaceholder')} returnKeyType="done" />
-      <FilterRow label={t('heroes.role')}>
-        <FilterChips options={roleOptions} selected={roles} onChange={setRoles} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.role')} />
-      </FilterRow>
-      <FilterRow label={t('heroes.lane')}>
-        <FilterChips options={laneOptions} selected={lanes} onChange={setLanes} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.lane')} />
-      </FilterRow>
-      <FilterRow label={t('heroes.difficulty')}>
-        <FilterChips
-          options={difficultyOptions}
-          selected={difficulties}
-          onChange={setDifficulties}
-          allLabel={t('heroes.all')}
-          accessibilityLabel={t('heroes.difficulty')}
-        />
-      </FilterRow>
+      <View style={styles.searchRow}>
+        <View style={styles.flex}>
+          <SearchBar value={query} onChangeText={setQuery} placeholder={t('heroes.searchPlaceholder')} returnKeyType="done" />
+        </View>
+        <Pressable
+          onPress={() => setMoreOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: moreOpen }}
+          accessibilityLabel={`${t('heroes.lane')} / ${t('heroes.difficulty')}`}
+          style={({ pressed }) => [styles.filterBtn, (moreOpen || extraCount > 0) && styles.filterBtnOn, pressed && styles.pressed]}
+        >
+          <Ionicons name="options-outline" size={22} color={moreOpen || extraCount > 0 ? colors.goldHighlight : colors.text} />
+          {extraCount > 0 ? (
+            <View style={styles.filterBadge}>
+              <Text style={styles.filterBadgeText}>{extraCount}</Text>
+            </View>
+          ) : null}
+        </Pressable>
+      </View>
+      <FilterChips options={roleOptions} selected={roles} onChange={setRoles} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.role')} />
+      {moreOpen ? (
+        <View style={styles.morePanel}>
+          <FilterRow label={t('heroes.lane')}>
+            <FilterChips options={laneOptions} selected={lanes} onChange={setLanes} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.lane')} />
+          </FilterRow>
+          <FilterRow label={t('heroes.difficulty')}>
+            <FilterChips
+              options={difficultyOptions}
+              selected={difficulties}
+              onChange={setDifficulties}
+              allLabel={t('heroes.all')}
+              accessibilityLabel={t('heroes.difficulty')}
+            />
+          </FilterRow>
+        </View>
+      ) : null}
       {hasFilters ? (
         <Pressable onPress={clearAll} accessibilityRole="button" style={styles.clear} hitSlop={6}>
           <Text style={styles.clearText}>{t('heroes.clearFilters')}</Text>
@@ -150,6 +173,34 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
   count: { color: colors.textSecondary, fontSize: fontSize.sm },
+  flex: { flex: 1 },
+  pressed: { opacity: 0.8 },
+  searchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  filterBtn: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  filterBtnOn: { borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
+  filterBadge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.gold,
+  },
+  filterBadgeText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.bold },
+  morePanel: { gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   filterRow: { gap: spacing.xs },
   filterLabel: {
     color: colors.textMuted,

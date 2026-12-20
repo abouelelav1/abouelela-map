@@ -92,8 +92,8 @@ function Ticker({ isAr }: { isAr: boolean }) {
         live ? (isAr ? 'شغالة دلوقتي' : 'Running now') : isAr ? 'التسجيل مفتوح' : 'Registration open'
       }`
     : isAr
-      ? 'ساحة MOBA PRO • البطولات مجانية والجوايز من الرعاة'
-      : 'MOBA PRO Arena • Free tournaments, sponsor prizes';
+      ? 'ساحة MOBA PRO • بطولات مجانية'
+      : 'MOBA PRO Arena • Free tournaments';
   const stripes = (
     <Svg width={28} height={22} viewBox="0 0 28 22">
       {[0, 7, 14, 21].map((x) => (
@@ -121,18 +121,6 @@ function Ticker({ isAr }: { isAr: boolean }) {
       </Text>
       {stripes}
     </Pressable>
-  );
-}
-
-/** One glowing draft slot (empty: no fake picks). */
-function DraftSlot({ side }: { side: 'blue' | 'red' }) {
-  const color = side === 'blue' ? tactical.blueTeam : tactical.redTeam;
-  const glowBg = side === 'blue' ? tactical.blueTeamGlow : tactical.redTeamGlow;
-  return (
-    <View style={styles.slotCol}>
-      <View style={[styles.slot, { borderColor: color, backgroundColor: glowBg, shadowColor: color }]} />
-      <View style={[styles.banDot, { borderColor: color }]} />
-    </View>
   );
 }
 
@@ -248,55 +236,8 @@ export default function CompeteScreen() {
         <Ticker isAr={isAr} />
       </Animated.View>
 
-      {/* 3. Smart 5v5 draft stage */}
-      <Animated.View entering={enter(60)}>
-        <TacticalFrame contentStyle={styles.cardContent}>
-          <View style={styles.cardHeader}>
-            <Image source={competeArt.draftSwords} style={styles.cardIcon} contentFit="contain" />
-            <View style={styles.flex}>
-              <Text style={styles.cardTitle}>{isAr ? 'مساعد الدرافت الذكي 5v5' : 'Smart 5v5 Draft Assistant'}</Text>
-              <View style={styles.pillRow}>
-                <View style={styles.pill}>
-                  <Text style={styles.pillText}>
-                    {heroCount} {isAr ? 'بطل متاح' : 'heroes'}
-                  </Text>
-                </View>
-                {version.data?.id ? (
-                  <View style={[styles.pill, styles.pillGold]}>
-                    <Text style={[styles.pillText, styles.pillGoldText]}>PATCH {version.data.id}</Text>
-                  </View>
-                ) : null}
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.stage}>
-            <Image source={competeArt.draftStageBg} style={StyleSheet.absoluteFill} contentFit="cover" />
-            <LinearGradient colors={[colors.transparent, tactical.gunmetalDeep]} style={StyleSheet.absoluteFill} />
-            <View style={styles.stageRow}>
-              <View style={styles.team}>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <DraftSlot key={`b${i}`} side="blue" />
-                ))}
-              </View>
-              <Animated.View style={[styles.vsWrap, vsStyle]}>
-                <Image source={competeArt.vsEmblem} style={styles.vs} contentFit="contain" accessibilityLabel="VS" />
-              </Animated.View>
-              <View style={styles.team}>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <DraftSlot key={`r${i}`} side="red" />
-                ))}
-              </View>
-            </View>
-          </View>
-
-          <Text style={styles.cardDesc}>{t('compete.draftDesc')}</Text>
-          <ChamferButton label={isAr ? 'ابدأ الدرافت الآن ➔' : 'Start the draft ➔'} onPress={() => router.push('/draft')} accessibilityLabel={t('compete.draft')} />
-        </TacticalFrame>
-      </Animated.View>
-
       {/* 4. Tournaments arena & bracket hub */}
-      <Animated.View entering={enter(120)}>
+      <Animated.View entering={enter(60)}>
         <TacticalFrame contentStyle={styles.cardContent}>
           <View style={styles.cardHeader}>
             <Image source={competeArt.trophyArena} style={styles.cardIcon} contentFit="contain" />
@@ -314,11 +255,38 @@ export default function CompeteScreen() {
         </TacticalFrame>
       </Animated.View>
 
-      {/* 5. HUD pods */}
+      {/* Draft assistant (compact: the Draft also has its own button in the tab bar) */}
+      <Animated.View entering={enter(120)} style={styles.spaced}>
+        <TacticalFrame contentStyle={styles.cardContent}>
+          <View style={styles.cardHeader}>
+            <Animated.View style={vsStyle}>
+              <Image source={competeArt.vsEmblem} style={styles.vsSmall} contentFit="contain" accessibilityLabel="VS" />
+            </Animated.View>
+            <View style={styles.flex}>
+              <Text style={styles.cardTitle}>{isAr ? 'مساعد الدرافت الذكي 5v5' : 'Smart 5v5 Draft Assistant'}</Text>
+              <View style={styles.pillRow}>
+                <View style={styles.pill}>
+                  <Text style={styles.pillText}>
+                    {heroCount} {isAr ? 'بطل متاح' : 'heroes'}
+                  </Text>
+                </View>
+                {version.data?.id ? (
+                  <View style={[styles.pill, styles.pillGold]}>
+                    <Text style={[styles.pillText, styles.pillGoldText]}>PATCH {version.data.id}</Text>
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          </View>
+          <ChamferButton label={isAr ? 'ابدأ الدرافت الآن ➔' : 'Start the draft ➔'} onPress={() => router.push('/draft')} accessibilityLabel={t('compete.draft')} />
+        </TacticalFrame>
+      </Animated.View>
+
+      {/* HUD pods */}
       <Animated.View entering={enter(170)} style={styles.grid}>
         <HudPod icon={competeArt.iconTeams} title={isAr ? 'إدارة الفرق 5v5' : '5v5 Teams'} subtitle={isAr ? 'كوّن فريقك وادعي صحابك' : 'Build your squad'} onPress={() => router.push('/teams' as Href)} />
         <HudPod icon={competeArt.iconLfg} title={isAr ? 'البحث عن لاعبين LFG' : 'Find players (LFG)'} subtitle={isAr ? 'لاقي تيم أو لاعب ناقص' : 'Find a team or player'} onPress={() => router.push('/lfg' as Href)} />
-        <HudPod icon={competeArt.iconCounters} title={t('compete.counters')} subtitle={t('compete.countersDesc')} onPress={() => router.push('/counters')} />
+        <HudPod icon={competeArt.trophyArena} title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'} subtitle={isAr ? 'أعلى XP في MOBA PRO' : 'Top XP in MOBA PRO'} onPress={() => router.push('/leaderboard' as Href)} />
         <HudPod icon={competeArt.iconXp} title={isAr ? 'مهام الـ XP والموسم' : 'XP & season missions'} subtitle={isAr ? 'كمّل مهامك واكسب XP' : 'Complete missions, earn XP'} onPress={() => router.push('/missions' as Href)}>
           {xpRatio !== null && xp !== null ? (
             <View style={styles.xpWrap} accessibilityLabel={isAr ? `المستوى ${levelFromXp(xp)}` : `Level ${levelFromXp(xp)}`}>
@@ -331,10 +299,13 @@ export default function CompeteScreen() {
         </HudPod>
       </Animated.View>
 
-      {/* 6. Compact bars */}
+      {/* Compact bars */}
       <Animated.View entering={enter(220)} style={styles.compactRow}>
+        <CompactBar icon={competeArt.iconCounters} title={t('compete.counters')} subtitle={isAr ? 'مين بيكسر مين' : 'Who beats whom'} onPress={() => router.push('/counters')} />
         <CompactBar icon={competeArt.iconCompare} title={t('compete.compare')} subtitle={isAr ? 'بطلين جنب بعض' : 'Side by side'} onPress={() => router.push('/compare')} />
-        <CompactBar icon={competeArt.iconSupport} title={isAr ? 'مركز الدعم والتذاكر' : 'Support & tickets'} subtitle={isAr ? 'كلّم الفريق' : 'Talk to the team'} onPress={() => router.push('/support' as Href)} />
+      </Animated.View>
+      <Animated.View entering={enter(250)} style={styles.compactLast}>
+        <CompactBar icon={competeArt.iconSupport} title={isAr ? 'الدعم الفني' : 'Support'} subtitle={isAr ? 'تذاكر ورد سريع من الفريق' : 'Tickets and quick replies'} onPress={() => router.push('/support' as Href)} />
       </Animated.View>
     </Screen>
   );
@@ -400,16 +371,10 @@ const styles = StyleSheet.create({
   pillGoldText: { color: tactical.goldBright },
   metalPill: { paddingHorizontal: spacing.sm, paddingVertical: 3, borderWidth: 1, borderColor: tactical.steelLight, backgroundColor: tactical.gunmetalLight },
   metalPillText: { color: colors.textSecondary, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700'), letterSpacing: 0.6 },
-  stage: { height: 170, borderWidth: 1, borderColor: tactical.steel, overflow: 'hidden', justifyContent: 'center' },
-  stageRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.sm },
-  team: { gap: spacing.xs },
-  slotCol: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  slot: { width: 26, height: 22, borderWidth: 1.5, borderRadius: 4, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
-  banDot: { width: 8, height: 8, borderRadius: 4, borderWidth: 1.5 },
-  vsWrap: { alignItems: 'center', justifyContent: 'center' },
-  vs: { width: 92, height: 92 },
   bracketWrap: { height: 150, justifyContent: 'center', alignItems: 'center' },
   bracketTrophy: { position: 'absolute', top: 30, left: 0, right: 0, height: 90 },
+  spaced: { marginTop: spacing.lg },
+  vsSmall: { width: 60, height: 60 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.lg },
   pod: { width: '47.5%', flexGrow: 1 },
   podContent: { padding: spacing.md, gap: spacing.xs, minHeight: 150 },
@@ -420,7 +385,8 @@ const styles = StyleSheet.create({
   xpTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: tactical.gunmetalDeep, borderWidth: 1, borderColor: tactical.steel, overflow: 'hidden' },
   xpFill: { height: '100%', borderRadius: 3 },
   xpText: { color: tactical.goldBright, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700') },
-  compactRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md, marginBottom: spacing.lg },
+  compactRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
+  compactLast: { marginTop: spacing.md, marginBottom: spacing.lg },
   compact: { flex: 1 },
   compactContent: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, minHeight: 64 },
   compactIcon: { width: 38, height: 38 },
