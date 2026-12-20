@@ -47,9 +47,9 @@ await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${ADMIN}
    ('layla', '{"en":"Layla","ar":"ليلى"}', '{"en":"Malefic Gunner","ar":"المدفعية"}', '{marksman}', '{gold}', 'easy', '{"en":"x","ar":"س"}', '{"early":{"en":"a","ar":"ا"},"mid":{"en":"b","ar":"ب"},"late":{"en":"c","ar":"ج"}}', '1.9.62');
 `);
 
-async function as(role, uid, sql) {
+async function as(role, uid, sql, params) {
   await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub', '${uid ?? ''}', false);`);
-  try { return await db.query(sql); } finally { await db.exec('reset role;'); }
+  try { return await db.query(sql, params); } finally { await db.exec('reset role;'); }
 }
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) process.exitCode = 1; };
 
@@ -1162,6 +1162,20 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('030: official data is public to read', (await as('anon', null, `select slug from public.official_hero_stats`)).rows.length === 1);
   await expectError('030: players cannot write official data', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `insert into public.official_patches (version, title) values ('9.9.8', 'y')`));
   await expectError('030: players cannot start a sync', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `select public.admin_official_sync_now()`));
+}
+
+// 031: patch import from the admin dashboard + news detection
+{
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const news = { data: { records: [{ id: 3900001, data: { title: '2.2.50 PATCH NOTES', start_time: 1798000000000 } }, { id: 3900002, data: { title: 'Punishment for Cheating', start_time: 1 } }] } };
+  check('031: news list records new patches only', (await db.query(`select public.official_ingest_news($1::jsonb) as n`, [JSON.stringify(news)])).rows[0].n === 1
+    && (await db.query(`select jsonb_array_length(hero_changes) as n from public.official_patches where version = '2.2.50'`)).rows[0].n === 0);
+  const text = ['2.2.50 PATCH NOTES', '1. New Hero', '[Dori] (↑)', '2. Hero Adjustments', '[Layla] (↑)', '[Skill 1] (↑)', 'Damage: 100 >> 120', '[Fanny] (↓)', 'Cooldown: 5s >> 6s', '3. Battlefield Adjustments', '[Turtle] (~)'].join('\n');
+  const res = (await as('authenticated', ADMIN, `select public.admin_import_patch('2.2.50', $1, '2026-12-30') as r`, [text])).rows[0].r;
+  check('031: admin pastes patch notes', res.heroes === 2 && res.buffs === 1 && res.nerfs === 1);
+  check('031: details stored for the app', (await db.query(`select hero_changes from public.official_patches where version = '2.2.50'`)).rows[0].hero_changes[1].lines[0] === 'Cooldown: 5s >> 6s');
+  await expectError('031: players cannot import patches', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `select public.admin_import_patch('2.2.51', $1)`, [text]));
+  await expectError('031: text without adjustments is refused', () => as('authenticated', ADMIN, `select public.admin_import_patch('2.2.52', 'hello')`));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

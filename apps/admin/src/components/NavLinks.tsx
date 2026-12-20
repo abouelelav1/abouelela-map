@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { Award, RefreshCw, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -9,6 +9,7 @@ import { cx } from './ui';
 const ICONS = {
   overview: LayoutDashboard,
   users: Users,
+  official: RefreshCw,
   heroes: Swords,
   items: Shield,
   counters: Crosshair,

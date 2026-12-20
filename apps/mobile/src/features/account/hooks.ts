@@ -166,3 +166,19 @@ export function useAvatar() {
   });
   return { change, remove };
 }
+
+/** Bookmark a hero (adds/removes it from the profile's favourite heroes, max 20). */
+export function useToggleFavoriteHero() {
+  const { userId } = useAuthSession();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ heroId, current }: { heroId: string; current: readonly string[] }) => {
+      const repo = getProfileRepository();
+      if (!repo || !userId) throw new Error('not signed in');
+      const next = current.includes(heroId) ? current.filter((id) => id !== heroId) : [...current, heroId].slice(-20);
+      await repo.setFavoriteHeroes(userId, next);
+      return next;
+    },
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
+  });
+}

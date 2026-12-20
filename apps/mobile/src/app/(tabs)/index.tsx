@@ -40,7 +40,7 @@ import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing, tactical } from '@/theme';
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { KineticHeroShowcase } from '@/features/home/KineticHeroShowcase';
-import { SlantedTournamentCard } from '@/features/home/SlantedTournamentCard';
+import { ChampionshipCarousel } from '@/features/home/ChampionshipCarousel';
 import { Text } from '@/components/ui/AppText';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -57,9 +57,9 @@ export default function HomeScreen() {
         <Header />
         <PlayerSummaryCard />
         <SearchBar onPress={() => router.push('/search')} placeholder={t('search.placeholder')} />
-        <KineticHeroShowcase />
+        <ChampionshipCarousel />
         <QuickAccess />
-        <SlantedTournamentCard />
+        <KineticHeroShowcase />
         <HomeSponsoredBanner />
         <TopPlayersStrip />
         <KpiRow />
