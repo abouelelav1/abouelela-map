@@ -54,6 +54,15 @@ export const tactical = {
   live: '#EF4444',
 } as const;
 
+/** Glow colour per hero tier (S gold, A purple, B blue, C steel, unrated muted steel). */
+export const tierGlow = {
+  S: '#FBBF24',
+  A: '#A855F7',
+  B: '#38BDF8',
+  C: '#5B606B',
+  none: '#3A3D45',
+} as const;
+
 /** Accent per hero role — used by RoleBadge, cards and filters. */
 export const roleColors: Record<HeroRole, string> = {
   tank: '#38BDF8',
