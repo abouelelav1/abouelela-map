@@ -12,7 +12,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Line } from 'react-native-svg';
+import { BlurView } from 'expo-blur';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -36,7 +36,7 @@ const VISIBLE_TABS = ['index', 'heroes', 'play', 'compete', 'profile'] as const;
 /** The raised glowing Draft hexagon in the middle of the bar. */
 const CENTER_TAB = 'play';
 const BAR_HEIGHT = 68;
-const BAR_INSET = 12;
+const BAR_INSET = 20;
 const INDICATOR_W = 26;
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
@@ -84,20 +84,14 @@ function TabIcon({ art, focused }: { art: number; focused: boolean }) {
   );
 }
 
-/** Dark metallic bar with faint diagonal stripes and a gold top highlight. */
+/** Airy glass bar: blurred, translucent violet-black with a soft rim and a thin gold highlight. */
 function TacticalBarBackground() {
-  const stripes = [];
-  for (let x = -40; x < 520; x += 18) {
-    stripes.push(<Line key={x} x1={x} y1={BAR_HEIGHT} x2={x + 30} y2={0} stroke={tactical.steel} strokeOpacity={0.28} strokeWidth={1} />);
-  }
   return (
     <View style={[StyleSheet.absoluteFill, styles.barClip]} pointerEvents="none">
-      <LinearGradient colors={gradients.gunmetal} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} viewBox={`0 0 480 ${BAR_HEIGHT}`} preserveAspectRatio="none">
-        {stripes}
-      </Svg>
+      <BlurView tint="dark" intensity={Platform.OS === 'android' ? 30 : 45} experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['rgba(40,30,72,0.62)', 'rgba(14,11,26,0.78)']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       <LinearGradient
-        colors={[colors.transparent, tactical.goldEdge, tactical.goldBright, tactical.goldEdge, colors.transparent]}
+        colors={[colors.transparent, 'rgba(251,191,36,0.55)', colors.transparent]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         style={styles.topGlowLine}
@@ -131,7 +125,7 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
 
   return (
     <View
-      style={[styles.bar, { bottom: Math.max(insets.bottom, 8) + 4 }]}
+      style={[styles.bar, { bottom: Math.max(insets.bottom, 8) + 10 }]}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
     >
       <TacticalBarBackground />
@@ -221,15 +215,18 @@ const styles = StyleSheet.create({
     left: BAR_INSET,
     right: BAR_INSET,
     height: BAR_HEIGHT,
-    borderRadius: 22,
+    borderRadius: 34,
     borderWidth: 1,
-    borderColor: tactical.steel,
-    backgroundColor: tactical.gunmetal,
-    ...shadow.card,
-    elevation: 12,
+    borderColor: 'rgba(196,181,253,0.18)',
+    backgroundColor: 'transparent',
+    shadowColor: '#7C3AED',
+    shadowOpacity: 0.35,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 14,
   },
-  barClip: { borderRadius: 22, overflow: 'hidden' },
-  topGlowLine: { position: 'absolute', top: 0, left: 24, right: 24, height: 1.5, opacity: 0.75 },
+  barClip: { borderRadius: 34, overflow: 'hidden' },
+  topGlowLine: { position: 'absolute', top: 0, left: 40, right: 40, height: 1, opacity: 0.8 },
   row: { flex: 1, flexDirection: 'row' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 4, minHeight: 48 },
   indicator: {

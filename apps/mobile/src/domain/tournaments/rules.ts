@@ -279,3 +279,24 @@ export function scheduleMatches(matches: readonly TournamentMatchItem[]): Tourna
     .slice()
     .sort((a, b) => time(a) - time(b) || a.round - b.round || a.position - b.position);
 }
+
+/** Home carousel: running first, then open registration (closing soonest), then upcoming; max 4. */
+export function homeShowcaseTournaments(list: readonly TournamentSummary[], nowMs: number, max = 4): TournamentSummary[] {
+  const t = (iso: string) => {
+    const v = Date.parse(iso);
+    return Number.isFinite(v) ? v : Number.POSITIVE_INFINITY;
+  };
+  const live = list.filter((x) => x.status === 'in_progress').sort((a, b) => t(a.startsAt) - t(b.startsAt));
+  const open = list.filter((x) => x.status === 'registration' && t(x.registrationClosesAt) > nowMs).sort((a, b) => t(a.registrationClosesAt) - t(b.registrationClosesAt));
+  return [...live, ...open].slice(0, max);
+}
+
+/** "2d 04:10:05" / "04:10:05" until `targetMs`; "00:00:00" once passed. */
+export function countdownText(targetMs: number, nowMs: number): string {
+  const s = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+  const d = Math.floor(s / 86400);
+  const hh = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return d > 0 ? `${d}d ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+}

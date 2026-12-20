@@ -97,6 +97,7 @@ export const en = {
     verifications: 'Verifications',
     tournaments: 'Tournaments',
     missions: 'XP Missions',
+    official: 'Official data',
     users: 'Users',
     achievements: 'Achievements',
     analytics: 'Analytics',

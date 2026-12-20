@@ -36,6 +36,7 @@ export interface ProfileUpdate {
 export interface ProfileRepository {
   getMine(userId: string): Promise<PlayerProfile | null>;
   updateMine(userId: string, update: ProfileUpdate): Promise<void>;
+  setFavoriteHeroes(userId: string, heroIds: string[]): Promise<void>;
 }
 
 interface ProfileRow {
@@ -101,5 +102,10 @@ export class SupabaseProfileRepository implements ProfileRepository {
       p_in_game_name: account?.inGameName.trim() || null,
     });
     if (accountError) throw new Error(accountError.message);
+  }
+
+  async setFavoriteHeroes(userId: string, heroIds: string[]): Promise<void> {
+    const { error } = await this.client.from('profiles').update({ favorite_hero_ids: heroIds.slice(0, 20) }).eq('id', userId);
+    if (error) throw new Error(error.message);
   }
 }
