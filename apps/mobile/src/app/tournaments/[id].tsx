@@ -51,6 +51,7 @@ import {
   type TournamentActionError,
   type TournamentMatchItem,
 } from '@/domain/tournaments/rules';
+import { MyMatchPanel } from '@/features/tournaments/MyMatchPanel';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import {
@@ -362,6 +363,15 @@ export default function TournamentDetailScreen() {
 
               {tab === 'overview' ? (
               <>
+              {myRegId ? (
+                <MyMatchPanel
+                  tournamentId={tournamentId}
+                  userId={userId}
+                  isAr={isAr}
+                  tx={tx}
+                  opponentName={(rid) => (rid ? participantById.get(rid)?.label ?? null : null)}
+                />
+              ) : null}
               {/* Hero Summary */}
               <GradientCard variant="highlight" contentStyle={styles.block}>
                 {t.prizePool ? (

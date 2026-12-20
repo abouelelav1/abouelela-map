@@ -38,6 +38,9 @@ export interface ActionableMatchRow {
   status: 'ready' | 'awaiting_confirmation' | 'disputed';
   evidence_path: string | null;
   reported_at: string | null;
+  scheduled_at: string | null;
+  needs_referee: boolean;
+  forfeit: boolean;
 }
 
 export interface OpenDisputeRow {
@@ -48,8 +51,16 @@ export interface OpenDisputeRow {
   created_at: string;
 }
 
+export interface RefereeRow {
+  tournament_id: string;
+  user_id: string;
+  display_name: string;
+  player_number: number | null;
+}
+
 export interface TournamentsDashboardData {
   tournaments: TournamentRow[];
+  refereesByTournament: Map<string, RefereeRow[]>;
   registrationCounts: Map<string, number>;
   matches: ActionableMatchRow[];
   disputesByMatch: Map<string, OpenDisputeRow>;
@@ -57,7 +68,7 @@ export interface TournamentsDashboardData {
 }
 
 export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Result<TournamentsDashboardData>> {
-  const [tournamentsRes, regsRes, matchesRes, disputesRes] = await Promise.all([
+  const [tournamentsRes, regsRes, matchesRes, disputesRes, refereesRes] = await Promise.all([
     db
       .from('tournaments')
       .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at')
@@ -70,14 +81,16 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
       .in('status', ['pending_payment', 'registered']),
     db
       .from('tournament_matches')
-      .select('id,tournament_id,round,position,participant_a,participant_b,score_a,score_b,status,evidence_path,reported_at')
+      .select('id,tournament_id,round,position,participant_a,participant_b,score_a,score_b,status,evidence_path,reported_at,scheduled_at,needs_referee,forfeit')
       .in('status', ['disputed', 'awaiting_confirmation', 'ready'])
+      .order('needs_referee', { ascending: false })
       .order('status', { ascending: true })
       .limit(40),
     db
       .from('match_disputes')
       .select('id,match_id,reason,evidence_path,created_at')
       .eq('status', 'open'),
+    db.from('tournament_referees').select('tournament_id,user_id'),
   ]);
 
   if (tournamentsRes.error) return fail(mapDbError(tournamentsRes.error) ?? 'unknown');
@@ -89,6 +102,22 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
   const registrationCounts = new Map<string, number>();
   for (const r of (regsRes.data ?? []) as { tournament_id: string }[]) {
     registrationCounts.set(r.tournament_id, (registrationCounts.get(r.tournament_id) ?? 0) + 1);
+  }
+
+  const refRows = (refereesRes.data ?? []) as { tournament_id: string; user_id: string }[];
+  const refereesByTournament = new Map<string, RefereeRow[]>();
+  if (refRows.length) {
+    const { data: profs } = await db
+      .from('profiles')
+      .select('id,display_name,player_number')
+      .in('id', [...new Set(refRows.map((r) => r.user_id))]);
+    const byId = new Map(((profs ?? []) as { id: string; display_name: string | null; player_number: number | null }[]).map((p) => [p.id, p]));
+    for (const r of refRows) {
+      const p = byId.get(r.user_id);
+      const list = refereesByTournament.get(r.tournament_id) ?? [];
+      list.push({ ...r, display_name: p?.display_name ?? r.user_id.slice(0, 8), player_number: p?.player_number ?? null });
+      refereesByTournament.set(r.tournament_id, list);
+    }
   }
 
   const disputesByMatch = new Map<string, OpenDisputeRow>();
@@ -111,6 +140,7 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
 
   return ok({
     tournaments,
+    refereesByTournament,
     registrationCounts,
     matches,
     disputesByMatch,
@@ -174,4 +204,20 @@ export async function resolveMatchRpc(
 export async function finalizeStaleReportsRpc(db: SupabaseClient, hours = 24): Promise<Result<number>> {
   const { data, error } = await db.rpc('finalize_stale_match_reports', { p_hours: hours });
   return error ? fail(mapDbError(error) ?? 'unknown') : ok(Number(data ?? 0));
+}
+export async function addReferee(db: SupabaseClient, tournamentId: string, playerNumber: number, adminId: string): Promise<Result<void>> {
+  const { data: prof, error: pErr } = await db.from('profiles').select('id').eq('player_number', playerNumber).maybeSingle();
+  if (pErr) return fail(mapDbError(pErr) ?? 'unknown');
+  if (!prof) return fail('not_found');
+  const { error } = await db
+    .from('tournament_referees')
+    .upsert({ tournament_id: tournamentId, user_id: (prof as { id: string }).id, assigned_by: adminId }, { onConflict: 'tournament_id,user_id', ignoreDuplicates: true });
+  if (error) return fail(mapDbError(error) ?? 'unknown');
+  return ok(undefined);
+}
+
+export async function removeReferee(db: SupabaseClient, tournamentId: string, userId: string): Promise<Result<void>> {
+  const { error } = await db.from('tournament_referees').delete().eq('tournament_id', tournamentId).eq('user_id', userId);
+  if (error) return fail(mapDbError(error) ?? 'unknown');
+  return ok(undefined);
 }

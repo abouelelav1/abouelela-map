@@ -334,3 +334,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## Hero showcase pop-out art (2026-12-20)
 - Owner transparent art for Argus, Aldous, Aamon, Selena, Gusion, Akai (WebP, 560px) pops out above the showcase cards in that order; other heroes keep the banner art.
+
+## 2026-12-20 — 3.2 Match operations
+- Migration 028: check-in window (30 min before → grace, default 15 min per tournament), `process_no_shows()` on pg_cron every 5 min (one-sided no-show → forfeit with a best-of score; double no-show → `needs_referee`), reschedule requests (1 h – 7 days, one pending per match, opponent accepts/declines, accepting clears check-ins), `withdraw_from_running_tournament` (forfeits the open match; a withdrawn side reached later is forfeited automatically), `tournament_referees` (admins assign; `admin_resolve_match` now accepts admins or that tournament's referees), `get_my_match_state`, `match_update` notifications.
+- App: `domain/tournaments/matchOps.ts` (+ tests), `services/tournaments/matchOpsService.ts`, `features/tournaments/MyMatchPanel.tsx` on the tournament overview tab (check-in, reschedule quick picks, accept/decline, withdraw), typed `match_action` analytics.
+- Admin: referees per tournament (add by player number, remove), "Double no-show" flag first in the referee queue.
+- PGlite tests cover the window, the no-show job, reschedule rules and privacy, running withdrawal, referee permissions and the tournament finishing.

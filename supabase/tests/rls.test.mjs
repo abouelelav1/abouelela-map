@@ -1047,5 +1047,72 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('027: players cannot trigger reminders', () => as('authenticated', R1, `select public.queue_tournament_reminders()`));
 }
 
+// 028: match operations — check-in / no-show, reschedule, running withdrawal, referees
+{
+  const P = [1, 2, 3, 4].map((i) => `00000000-0000-4000-9028-00000000000${i}`);
+  const REF = '00000000-0000-4000-9028-000000000009';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ${[...P, REF].map((id, i) => `('${id}', '{"display_name":"Ops ${i}"}')`).join(',')}`);
+  const tid = (await db.query(`insert into public.tournaments (slug, title, team_size, max_participants, best_of, registration_opens_at, registration_closes_at, starts_at, status)
+    values ('ops-cup', '{"en":"Ops Cup","ar":"كأس العمليات"}', 1, 4, 3, now() - interval '2 days', now() + interval '1 hour', now() + interval '2 hours', 'registration') returning id`)).rows[0].id;
+  const reg = {};
+  for (const [i, uid] of P.entries()) {
+    reg[uid] = (await db.query(`insert into public.tournament_registrations (tournament_id, user_id, roster, status, seed) values ('${tid}', '${uid}', array['${uid}']::uuid[], 'registered', ${i + 1}) returning id`)).rows[0].id;
+  }
+  await as('authenticated', ADMIN, `select public.generate_tournament_bracket('${tid}')`);
+  const ms = (await db.query(`select id, round, position, participant_a, participant_b from public.tournament_matches where tournament_id = '${tid}' order by round, position`)).rows;
+  const [s1, s2, fin] = ms;
+  const sideA = (m) => P.find((u) => reg[u] === m.participant_a);
+  const sideB = (m) => P.find((u) => reg[u] === m.participant_b);
+
+  // Check-in window and no-show forfeit.
+  await db.exec(`update public.tournament_matches set scheduled_at = now() + interval '2 hours' where id = '${s1.id}'`);
+  await expectError('028: check-in closed long before the match', () => as('authenticated', sideA(s1), `select public.check_in_match('${s1.id}')`));
+  await db.exec(`update public.tournament_matches set scheduled_at = now() - interval '5 minutes' where id = '${s1.id}'`);
+  await as('authenticated', sideA(s1), `select public.check_in_match('${s1.id}')`);
+  await expectError('028: outsiders cannot check in', () => as('authenticated', REF, `select public.check_in_match('${s1.id}')`));
+  const state = (await as('authenticated', sideA(s1), `select public.get_my_match_state('${tid}') as s`)).rows[0].s;
+  check('028: my match state shows my check-in', state.match.id === s1.id && state.match.checked_in_me === true && state.match.checked_in_opponent === false && state.can_withdraw === true);
+  await expectError('028: players cannot run the no-show job', () => as('authenticated', sideA(s1), `select public.process_no_shows()`));
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  check('028: nothing forfeits inside the grace period', (await db.query(`select public.process_no_shows() as n`)).rows[0].n === 0);
+  await db.exec(`update public.tournament_matches set scheduled_at = now() - interval '20 minutes' where id = '${s1.id}'`);
+  check('028: a no-show forfeits after the grace period', (await db.query(`select public.process_no_shows() as n`)).rows[0].n === 1);
+  const s1Done = (await db.query(`select status, winner_id, forfeit, forfeit_reason, score_a, score_b from public.tournament_matches where id = '${s1.id}'`)).rows[0];
+  check('028: forfeit completes with a best-of win for the present side', s1Done.status === 'completed' && s1Done.winner_id === s1.participant_a
+    && s1Done.forfeit && s1Done.forfeit_reason === 'no_show' && s1Done.score_a === 2 && s1Done.score_b === 0);
+  check('028: the absent side is notified', (await db.query(`select count(*)::int as n from public.notifications where user_id = '${sideB(s1)}' and kind = 'match_update'`)).rows[0].n === 1);
+
+  // Rescheduling.
+  const when = `now() + interval '1 day'`;
+  await expectError('028: reschedule too soon is refused', () => as('authenticated', sideA(s2), `select public.request_reschedule('${s2.id}', now() + interval '10 minutes')`));
+  const rq = (await as('authenticated', sideA(s2), `select * from public.request_reschedule('${s2.id}', ${when}, 'Exams tomorrow')`)).rows[0];
+  await expectError('028: one pending request per match', () => as('authenticated', sideB(s2), `select public.request_reschedule('${s2.id}', ${when})`));
+  await expectError('028: requester cannot accept own request', () => as('authenticated', sideA(s2), `select public.respond_reschedule('${rq.id}', true)`));
+  check('028: requests are private to the two sides', (await as('authenticated', REF, `select id from public.match_reschedule_requests`)).rows.length === 0
+    && (await as('authenticated', sideB(s2), `select id from public.match_reschedule_requests`)).rows.length === 1);
+  await as('authenticated', sideB(s2), `select public.respond_reschedule('${rq.id}', true)`);
+  const moved = (await db.query(`select scheduled_at, (select proposed_at from public.match_reschedule_requests where id = '${rq.id}') as p from public.tournament_matches where id = '${s2.id}'`)).rows[0];
+  check('028: accepting moves the match', String(moved.scheduled_at) === String(moved.p));
+
+  // Withdrawal during the tournament forfeits to the opponent and fills the final.
+  const forfeited = (await as('authenticated', sideB(s2), `select public.withdraw_from_running_tournament('${tid}') as n`)).rows[0].n;
+  const finNow = (await db.query(`select participant_a, participant_b, status from public.tournament_matches where id = '${fin.id}'`)).rows[0];
+  check('028: running withdrawal forfeits the open match', forfeited === 1 && finNow.status === 'ready'
+    && finNow.participant_a === s1.participant_a && finNow.participant_b === s2.participant_a);
+  await expectError('028: cannot withdraw twice', () => as('authenticated', sideB(s2), `select public.withdraw_from_running_tournament('${tid}')`));
+
+  // Double no-show goes to a referee; only admins or this tournament's referees resolve.
+  await db.exec(`update public.tournament_matches set scheduled_at = now() - interval '30 minutes' where id = '${fin.id}'`);
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  await db.query(`select public.process_no_shows()`);
+  check('028: double no-show is flagged for a referee', (await db.query(`select needs_referee, status from public.tournament_matches where id = '${fin.id}'`)).rows[0].needs_referee === true);
+  await expectError('028: non-referees cannot resolve', () => as('authenticated', REF, `select public.admin_resolve_match('${fin.id}', '${finNow.participant_a}', 2::smallint, 1::smallint, 'x')`));
+  await expectError('028: players cannot assign referees', () => as('authenticated', REF, `insert into public.tournament_referees (tournament_id, user_id) values ('${tid}', '${REF}')`));
+  await as('authenticated', ADMIN, `insert into public.tournament_referees (tournament_id, user_id, assigned_by) values ('${tid}', '${REF}', '${ADMIN}')`);
+  await as('authenticated', REF, `select public.admin_resolve_match('${fin.id}', '${finNow.participant_a}', 2::smallint, 1::smallint, 'Both late; replay agreed')`);
+  check('028: a referee decision finishes the tournament', (await db.query(`select status, winner_registration_id from public.tournaments where id = '${tid}'`)).rows[0].winner_registration_id === finNow.participant_a);
+  check('028: match updates count as tournament notifications', (await db.query(`select public.notification_category('match_update') as c`)).rows[0].c === 'tournaments');
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

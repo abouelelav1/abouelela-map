@@ -28,7 +28,16 @@ export type AnalyticsEvent =
   | { name: 'app_open' }
   | { name: 'screen_view'; screen: string }
   | { name: 'search_used'; scope: string; results: number }
-  | { name: 'tournament_registered'; teamSize: number };
+  | { name: 'tournament_registered'; teamSize: number }
+  | { name: 'match_action'; action: MatchAction };
+
+export type MatchAction =
+  | 'check_in'
+  | 'reschedule_request'
+  | 'reschedule_accept'
+  | 'reschedule_decline'
+  | 'reschedule_cancel'
+  | 'withdraw_running';
 
 export interface AnalyticsService {
   track(event: AnalyticsEvent): void;
