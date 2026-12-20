@@ -1130,5 +1130,39 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('029: avatars bucket is public', (await db.query(`select public from storage.buckets where id = 'avatars'`)).rows[0]?.public === true);
 }
 
+// 030: official data sync parsers (fixtures shaped like the mobilelegends.com web API)
+{
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const heroes = { code: 0, data: { total: 2, records: [
+    { data: { hero_id: 133, hero: { data: { name: 'Hirara', sortlabel: ['Assassin', ''], roadsortlabel: ['Jungling', ''], speciality: ['Chase', 'Finisher'], difficulty: '60', abilityshow: ['40', '70', '40', '60'], story: '<p>A geisha ninja</p>',
+      heroskilllist: [{ skilllist: [{ skillname: 'Twin Fans: Ukifune', 'skillcd&cost': '', skilldesc: 'Has <font>two</font> skills', skillicon: 'x' }] }] } },
+      relation: { strong: { desc: 'Beats squishies', target_hero_id: [52, 55] }, weak: { desc: 'Struggles vs CC', target_hero_id: [3] } } } },
+    { data: { hero_id: 55, hero: { data: { name: "Chang'e", sortlabel: ['Mage', ''], roadsortlabel: ['Mid Lane', ''], speciality: [], difficulty: '30', abilityshow: [], heroskilllist: [] } } } },
+  ] } };
+  check('030: heroes ingest', (await db.query(`select public.official_ingest_heroes($1::jsonb) as n`, [JSON.stringify(heroes)])).rows[0].n === 2);
+  const h = (await db.query(`select * from public.official_heroes where official_id = 133`)).rows[0];
+  check('030: hero facts parsed', h.slug === 'hirara' && h.roles[0] === 'assassin' && h.lanes[0] === 'jungle' && h.lore === 'A geisha ninja'
+    && h.skills[0].description === 'Has two skills' && h.relations.strong.officialIds.length === 2 && h.ability[1] === 70);
+  check("030: slugs match the app (Chang'e → change)", (await db.query(`select slug from public.official_heroes where official_id = 55`)).rows[0].slug === 'change');
+
+  const stats = (mt) => ({ data: { records: [{ data: { bigrank: '101', main_heroid: 133, main_hero: { data: { name: 'Hirara' } }, main_hero_win_rate: 0.530676, main_hero_appearance_rate: 0.008137, main_hero_ban_rate: 0.566949,
+    sub_hero: [{ heroid: 55, hero_index: 1, increase_win_rate: 0.024111, hero_win_rate: 0.504489 }], sub_hero_last: [{ heroid: 69, hero_index: 1, increase_win_rate: -0.10, hero_win_rate: 0.49 }] } }] } });
+  await db.query(`select public.official_ingest_stats($1::jsonb, 7::smallint, 0::smallint)`, [JSON.stringify(stats(0))]);
+  await db.query(`select public.official_ingest_stats($1::jsonb, 7::smallint, 1::smallint)`, [JSON.stringify(stats(1))]);
+  const st = (await db.query(`select * from public.official_hero_stats where slug = 'hirara' and bigrank = 101 and window_days = 7`)).rows[0];
+  check('030: stats + counters + teammates merged in one row', Number(st.win_rate) === 0.5307 && Number(st.ban_rate) === 0.5669
+    && st.counters_top[0].slug === 'change' && st.counters_bottom[0].officialId === 69 && st.teammates_top[0].delta === 0.0241);
+
+  const html = '<div>1. New Hero</div><div>[Dori] (↑)</div><div>2. Hero Adjustments</div><div><span>[Masha](↓)</span></div><div>[Skill 2] (↓)</div><div>Slow Effect: 50% for 1s &gt;&gt; 30% for 1.5s</div><div>[Ruby] (↑)</div><div>Cooldown: 40-30s &gt;&gt; 36-24s</div><div>[X.Borg] (~)</div><div>3. Battlefield Adjustments</div><div>[Turtle] (~)</div>';
+  const art = { data: { records: [{ id: 3774759, data: { title: '2.2.38 PATCH NOTES', start_time: 1797408000000, body: html } }] } };
+  check('030: patch article ingest', (await db.query(`select public.official_ingest_article($1::jsonb) as v`, [JSON.stringify(art)])).rows[0].v === '2.2.38');
+  const pc = (await db.query(`select hero_changes from public.official_patches where version = '2.2.38'`)).rows[0].hero_changes;
+  check('030: buffs / nerfs parsed per hero, battlefield excluded', pc.length === 3 && pc[0].slug === 'masha' && pc[0].direction === 'nerf'
+    && pc[0].lines.includes('Slow Effect: 50% for 1s >> 30% for 1.5s') && pc[1].direction === 'buff' && pc[2].slug === 'x-borg' && pc[2].direction === 'adjust');
+  check('030: official data is public to read', (await as('anon', null, `select slug from public.official_hero_stats`)).rows.length === 1);
+  await expectError('030: players cannot write official data', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `insert into public.official_patches (version, title) values ('9.9.8', 'y')`));
+  await expectError('030: players cannot start a sync', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `select public.admin_official_sync_now()`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

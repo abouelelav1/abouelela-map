@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "dataVersion": 5,
+    "dataVersion": 6,
     "gameVersionId": "1.9.62",
     "generatedAt": "2026-12-16T13:40:00Z",
     "disclaimer": {
@@ -34,6 +34,19 @@
       "notes": {
         "en": "Game facts imported on 2026-12-15 from a public reference pack (date added, not Moonton's release date).",
         "ar": "حقائق اللعبة اتضافت يوم 2026-12-15 من مرجع عام (ده تاريخ الإضافة، مش تاريخ نزول الباتش من Moonton)."
+      }
+    },
+    {
+      "id": "2.2.38",
+      "name": {
+        "en": "Patch 2.2.38 (official)",
+        "ar": "باتش 2.2.38 (رسمي)"
+      },
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "notes": {
+        "en": "Official Mobile Legends patch released 2026-12-16 (new hero Dori, 41 hero adjustments).",
+        "ar": "باتش رسمي نزل 2026-12-16 (البطلة الجديدة دوري و41 تعديل على الأبطال)."
       }
     }
   ],
@@ -7351,6 +7364,53 @@
       "translationStatus": "draft",
       "dataSource": "reference",
       "gameVersionId": "2.2.23"
+    },
+    {
+      "id": "dori",
+      "name": {
+        "en": "Dori",
+        "ar": "دوري"
+      },
+      "title": {
+        "en": "Shepherd of Smiles",
+        "ar": "راعية الابتسامات"
+      },
+      "roles": [
+        "mage"
+      ],
+      "lanes": [
+        "mid"
+      ],
+      "difficulty": "easy",
+      "specialties": [
+        {
+          "en": "Poke",
+          "ar": "استنزاف (Poke)"
+        },
+        {
+          "en": "Control",
+          "ar": "تحكم (Control)"
+        }
+      ],
+      "overview": null,
+      "ratings": {
+        "durability": 20,
+        "offense": 90,
+        "control": 50,
+        "mobility": null,
+        "support": null
+      },
+      "phaseTips": null,
+      "combos": [],
+      "recommendedEmblemIds": [],
+      "recommendedSpellIds": [],
+      "tier": null,
+      "isMeta": false,
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png",
+      "editorialStatus": "facts",
+      "translationStatus": "draft",
+      "dataSource": "reference",
+      "gameVersionId": "2.2.38"
     }
   ],
   "heroSkills": [
@@ -17942,6 +18002,85 @@
       "tags": [
         "speed-up",
         "buff"
+      ],
+      "translationStatus": "draft"
+    },
+    {
+      "id": "dori-passive",
+      "heroId": "dori",
+      "slot": "passive",
+      "name": {
+        "en": "Merry Mark",
+        "ar": "Merry Mark — مارك المرح"
+      },
+      "description": {
+        "en": "Dori's skill damage applies a mark to targets for 4.5s. Hitting a marked enemy with a skill again detonates the mark, dealing 215 (+15*Hero Level) (+1.1 Total Magic Power) extra Magic Damage.\n\nEach time Dori casts a skill, she gains 30% Movement Speed for 1s.",
+        "ar": "ضرب مهارات دوري بيحط مارك على الهدف لمدة 4.5 ثانية. لما تضرب هدف عليه المارك بمهارة تانية المارك بينفجر ويعمل 215 (+15×مستوى البطل) (+1.1 من الـ Magic Power) Magic Damage زيادة.\n\nكل ما دوري تستخدم مهارة بتاخد 30% Movement Speed لمدة ثانية."
+      },
+      "cooldownSeconds": null,
+      "manaCost": null,
+      "tags": [
+        "damage"
+      ],
+      "translationStatus": "draft"
+    },
+    {
+      "id": "dori-s1",
+      "heroId": "dori",
+      "slot": "s1",
+      "name": {
+        "en": "Timid Courage",
+        "ar": "Timid Courage — الشجاعة الخجولة"
+      },
+      "description": {
+        "en": "Dori gains a 300 (+1.5 Total Magic Power) shield for 3s, knocking back nearby enemies and dealing 250 (+0.8 Total Magic Power) Magic Damage.",
+        "ar": "دوري بتاخد شيلد 300 (+1.5 من الـ Magic Power) لمدة 3 ثواني، وبتزق الأعداء اللي جنبها وتعمل 250 (+0.8 من الـ Magic Power) Magic Damage."
+      },
+      "cooldownSeconds": 14,
+      "manaCost": 75,
+      "tags": [
+        "shield",
+        "knockback"
+      ],
+      "translationStatus": "draft"
+    },
+    {
+      "id": "dori-s2",
+      "heroId": "dori",
+      "slot": "s2",
+      "name": {
+        "en": "Banner Twirl",
+        "ar": "Banner Twirl — لفّة الراية"
+      },
+      "description": {
+        "en": "After a short delay, Dori deals 300 (+1.2 Total Magic Power) Magic Damage to enemies in a ring around her, slowing them by 15% for 1.5s.",
+        "ar": "بعد تأخير بسيط دوري بتعمل 300 (+1.2 من الـ Magic Power) Magic Damage للأعداء في دايرة حواليها، وبتبطّأهم 15% لمدة 1.5 ثانية."
+      },
+      "cooldownSeconds": 3.5,
+      "manaCost": 50,
+      "tags": [
+        "aoe",
+        "slow"
+      ],
+      "translationStatus": "draft"
+    },
+    {
+      "id": "dori-ultimate",
+      "heroId": "dori",
+      "slot": "ultimate",
+      "name": {
+        "en": "Starlit Parade",
+        "ar": "Starlit Parade — موكب النجوم"
+      },
+      "description": {
+        "en": "After a short delay, Dori deals 360 (+1.5 Total Magic Power) Magic Damage to enemies in a large ring area, stunning them for 1s.",
+        "ar": "بعد تأخير بسيط دوري بتعمل 360 (+1.5 من الـ Magic Power) Magic Damage للأعداء في دايرة كبيرة وبتعملهم Stun لمدة ثانية."
+      },
+      "cooldownSeconds": 14,
+      "manaCost": 75,
+      "tags": [
+        "aoe",
+        "stun"
       ],
       "translationStatus": "draft"
     }
