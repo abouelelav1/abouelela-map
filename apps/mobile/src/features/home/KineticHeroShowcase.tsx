@@ -13,7 +13,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Line, LinearGradient, Polygon, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Polygon, Stop, Text as SvgText } from 'react-native-svg';
 
 import { ErrorState, RoleBadge, SectionHeader } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
@@ -27,7 +27,8 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, gradients, radius, spacing, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
-const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
+// Animate a Path `d` (natively animatable); Polygon `points` is converted in JS and does not animate.
+const AnimatedPath = Animated.createAnimatedComponent(Path);
 const CARD_H = 300;
 const GAP = 14;
 const RADAR = 150;
@@ -137,9 +138,9 @@ function HeroRadar({ values, isAr }: { values: number[]; isAr: boolean }) {
       const v = (from.value[i] ?? 0) + ((to.value[i] ?? 0) - (from.value[i] ?? 0)) * t.value;
       const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
       const k = (Math.max(0, Math.min(100, v)) / 100) * RADAR_R;
-      pts.push(`${(c + Math.cos(angle) * k).toFixed(1)},${(c + Math.sin(angle) * k).toFixed(1)}`);
+      pts.push(`${i === 0 ? 'M' : 'L'}${(c + Math.cos(angle) * k).toFixed(1)} ${(c + Math.sin(angle) * k).toFixed(1)}`);
     }
-    return { points: pts.join(' ') };
+    return { d: `${pts.join(' ')} Z` };
   });
 
   const n = RADAR_AXES.length;
@@ -165,7 +166,7 @@ function HeroRadar({ values, isAr }: { values: number[]; isAr: boolean }) {
           </SvgText>,
         ];
       })}
-      <AnimatedPolygon animatedProps={animatedProps} fill={colors.goldMuted} stroke={tactical.goldBright} strokeWidth={2} />
+      <AnimatedPath animatedProps={animatedProps} fill={colors.goldMuted} stroke={tactical.goldBright} strokeWidth={2} />
       <Circle cx={c} cy={c} r={2.5} fill={tactical.goldBright} />
     </Svg>
   );
