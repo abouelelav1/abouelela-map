@@ -1,9 +1,10 @@
-import { UserRound } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Camera, UserRound } from 'lucide-react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/AppText';
 import type { Loadout } from '@/domain/cosmetics/catalog';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { absoluteFillObject, colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { AvatarFrame } from './AvatarFrame';
 import { BannerArt, CosmeticBadge, ThemeBackdrop, TitlePlate } from './CosmeticVisuals';
@@ -15,10 +16,16 @@ interface PlayerCardProps {
   /** Highlights that the card shows try-on items that are not owned yet. */
   previewLabel?: string | null;
   initials?: string;
+  /** Public URL of the player's photo. */
+  avatarUri?: string | null;
+  /** Makes the avatar tappable (change photo) and shows a camera badge. */
+  onAvatarPress?: () => void;
+  avatarBusy?: boolean;
+  avatarA11yLabel?: string;
 }
 
 /** Profile hero card rendering the full cosmetic loadout: theme, banner, frame, title, badges. */
-export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initials }: PlayerCardProps) {
+export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initials, avatarUri, onAvatarPress, avatarBusy, avatarA11yLabel }: PlayerCardProps) {
   const badge = loadout.badge;
   return (
     <View style={[styles.card, { borderColor: loadout.profile_theme?.previewConfig.glow ? `${loadout.profile_theme.previewConfig.glow}88` : colors.glowBorder }]}>
@@ -32,17 +39,35 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
         ) : null}
       </View>
       <View style={styles.body}>
-        <View style={styles.avatarWrap}>
+        <Pressable
+          style={styles.avatarWrap}
+          onPress={onAvatarPress}
+          disabled={!onAvatarPress || avatarBusy}
+          accessibilityRole={onAvatarPress ? 'button' : undefined}
+          accessibilityLabel={avatarA11yLabel}
+        >
           <AvatarFrame size={84} config={loadout.avatar_border?.previewConfig} slug={loadout.avatar_border?.slug}>
-            {initials ? (
+            {avatarUri ? (
+              <Image source={{ uri: avatarUri }} style={styles.photo} contentFit="cover" transition={200} accessible={false} />
+            ) : initials ? (
               <Text numeric style={styles.initials}>
                 {initials}
               </Text>
             ) : (
               <UserRound size={40} color={colors.textSecondary} />
             )}
+            {avatarBusy ? (
+              <View style={styles.busy}>
+                <ActivityIndicator color={colors.goldHighlight} />
+              </View>
+            ) : null}
           </AvatarFrame>
-        </View>
+          {onAvatarPress ? (
+            <View style={styles.camera} pointerEvents="none">
+              <Camera size={14} color={colors.background} />
+            </View>
+          ) : null}
+        </Pressable>
         <View style={styles.identity}>
           <View style={styles.nameRow}>
             <Text style={styles.name} numberOfLines={1}>
@@ -80,4 +105,19 @@ const styles = StyleSheet.create({
   name: { flexShrink: 1, color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.black, textAlign: 'left' },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   initials: { color: colors.text, fontSize: 30, fontWeight: fontWeight.bold },
+  photo: { width: '100%', height: '100%' },
+  busy: { ...absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(9,9,15,0.55)' },
+  camera: {
+    position: 'absolute',
+    bottom: 14,
+    end: 8,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.goldHighlight,
+    borderWidth: 2,
+    borderColor: colors.background,
+  },
 });

@@ -44,3 +44,21 @@ export function metaLabel(hero: Pick<Hero, 'tier' | 'isMeta'>): string | null {
   if (!hero.tier) return hero.isMeta ? 'META' : null;
   return hero.isMeta ? `META ${hero.tier}` : `TIER ${hero.tier}`;
 }
+
+/** Showcase tier: meta S-tier heroes read "S+", otherwise the stored tier. Null when untiered. */
+export function displayTier(hero: Pick<Hero, 'tier' | 'isMeta'>): string | null {
+  if (!hero.tier) return null;
+  return hero.isMeta && hero.tier === 'S' ? 'S+' : hero.tier;
+}
+
+/** The giant backdrop word: "META" + tier for meta heroes, "TIER" + tier otherwise. */
+export function showcaseWord(hero: Pick<Hero, 'tier' | 'isMeta'>): { lead: string; tier: string } | null {
+  const tier = displayTier(hero);
+  if (hero.isMeta) return { lead: 'META', tier: tier ?? '' };
+  return tier ? { lead: 'TIER', tier } : null;
+}
+
+/** Patch-stamped meta mark ("META 2.2.23"); null for heroes that are not meta in their patch. */
+export function patchMetaBadge(hero: Pick<Hero, 'isMeta' | 'gameVersionId'>): string | null {
+  return hero.isMeta ? `META ${hero.gameVersionId}` : null;
+}

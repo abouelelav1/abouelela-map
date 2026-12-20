@@ -330,7 +330,7 @@ export default async function TournamentsPage({
                           name="player_number"
                           inputMode="numeric"
                           required
-                          placeholder={isAr ? 'رقم اللاعب مثلاً 10002' : 'Player number e.g. 10002'}
+                          placeholder={isAr ? 'رقم اللاعب مثلاً 2' : 'Player number e.g. 2'}
                           className="flex-1 rounded-xl border border-line bg-surface-deep px-3 py-2 text-xs text-ink"
                         />
                         <button type="submit" className="btn-esports text-xs">{isAr ? 'إضافة حَكَم' : 'Add referee'}</button>

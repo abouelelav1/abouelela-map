@@ -22,12 +22,11 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
-import { XpBar } from '@/components/cosmetics/WalletPills';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Screen } from '@/components/layout/Screen';
 import { OfflineDataCard } from '@/components/OfflineDataCard';
@@ -36,11 +35,13 @@ import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
-import { StatTile } from '@/components/ui/StatTile';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
 import { levelFromXp } from '@/domain/cosmetics/catalog';
-import { useMyProfile, useSignOut } from '@/features/account/hooks';
+import { useAvatar, useMyProfile, useSignOut } from '@/features/account/hooks';
+import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
+import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
+import { initialsOf } from '@/domain/account/avatar';
 import { useMyBuilds } from '@/features/builds/hooks';
 import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
@@ -74,12 +75,38 @@ export default function ProfileScreen() {
   const signOut = useSignOut();
   const authAvailable = getAuthService().available;
   const displayName = profile.data?.displayName ?? t('profile.player');
-  const initials = displayName.trim().slice(0, 2).toUpperCase();
+  const initials = initialsOf(displayName);
   const [verification, setVerification] = useState<VerificationSummary | null>(null);
 
   useEffect(() => {
     void fetchPlayerVerification(userId).then(setVerification);
   }, [userId]);
+
+  const avatar = useAvatar();
+  const avatarError = (e: unknown) => {
+    const code = e instanceof AvatarFailure ? e.code : 'upload_failed';
+    const msg: Record<string, [string, string]> = {
+      permission: ['اسمح للتطبيق يفتح الصور عشان تختار صورتك.', 'Allow photo access to choose your picture.'],
+      too_large: ['الصورة كبيرة. اختار صورة أصغر من 2 ميجا.', 'That photo is too large (max 2 MB).'],
+      offline: ['مفيش اتصال. جرّب تاني.', 'You are offline. Try again.'],
+      upload_failed: ['معرفناش نرفع الصورة. جرّب تاني.', 'Could not upload the photo. Try again.'],
+    };
+    const [ar, en] = msg[code] ?? msg.upload_failed!;
+    Alert.alert(isAr ? 'صورة البروفايل' : 'Profile photo', isAr ? ar : en);
+  };
+  const onAvatarPress = () => {
+    const current = profile.data?.avatarPath ?? null;
+    const pick = () => avatar.change.mutate(current, { onError: avatarError });
+    if (!current) {
+      pick();
+      return;
+    }
+    Alert.alert(isAr ? 'صورة البروفايل' : 'Profile photo', undefined, [
+      { text: isAr ? 'اختار صورة جديدة' : 'Choose a new photo', onPress: pick },
+      { text: isAr ? 'شيل الصورة' : 'Remove photo', style: 'destructive', onPress: () => avatar.remove.mutate(current, { onError: avatarError }) },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
+  };
 
   const onSignOut = async () => {
     const ok = await confirmAction(t('account.signOutConfirm'), { confirm: t('account.signOut'), cancel: t('common.cancel') });
@@ -127,17 +154,23 @@ export default function ProfileScreen() {
           subtitle={signedIn ? undefined : t('profile.guestBody')}
           initials={signedIn ? initials : undefined}
           loadout={loadout}
+          avatarUri={signedIn ? avatarUrlFor(profile.data?.avatarPath) : null}
+          onAvatarPress={signedIn && profile.data ? onAvatarPress : undefined}
+          avatarBusy={avatar.change.isPending || avatar.remove.isPending}
+          avatarA11yLabel={isAr ? 'تغيير صورة البروفايل' : 'Change profile photo'}
         />
       )}
 
       {signedIn ? (
         <>
           <SuspensionBanner />
-          <GradientCard contentStyle={styles.xpCard}>
-            <XpBar xp={xp} />
-          </GradientCard>
+          <XpProgressCard xp={xp} isAr={isAr} />
+          <View style={styles.gems}>
+            <StatGem kind="level" value={String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} />
+            <StatGem kind="xp" value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} />
+            <StatGem kind="id" value={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : '—'} label={isAr ? 'رقم اللاعب' : 'Player ID'} />
+          </View>
           <View style={styles.grid}>
-            <StatTile value={String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} icon="trophy" accent={colors.goldHighlight} style={styles.kpi} />
             <Pressable
               onPress={() => router.push('/account/verify')}
               accessibilityRole="button"
@@ -147,19 +180,11 @@ export default function ProfileScreen() {
               <ArtStat
                 art={kineticArt.verified}
                 value={verifyValue}
-                label={isAr ? 'توثيق الموسم (اضغط)' : 'Season verify (tap)'}
+                label={isAr ? 'توثيق الموسم' : 'Season verify'}
                 accent={verifyStatus === 'approved' ? colors.success : colors.gold}
               />
             </Pressable>
-            <StatTile value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} icon="flash" accent={colors.primaryHover} style={styles.kpi} />
-            <StatTile
-              value={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : '—'}
-              label={isAr ? 'رقم اللاعب' : 'Player ID'}
-              icon="id-card"
-              accent={colors.primaryHover}
-              style={styles.kpi}
-            />
-<View style={styles.kpi}>
+            <View style={styles.kpi}>
               <ArtStat art={kineticArt.streak} value={String(card?.currentStreak ?? 0)} label={isAr ? 'أيام ورا بعض' : 'Day streak'} accent={colors.goldHighlight} />
             </View>
           </View>
@@ -332,6 +357,7 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.md },
   xpCard: { padding: spacing.md, flexDirection: 'row' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  gems: { flexDirection: 'row', gap: spacing.sm },
   kpi: { flexBasis: '48%', flexGrow: 1 },
   guest: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   guestIcon: {

@@ -5,6 +5,7 @@ import { getProfileRepository, type ProfileUpdate } from '@/repositories';
 import type { PrivacySettings } from '@/domain/account/privacy';
 import type { NotificationPrefs } from '@/domain/notifications/preferences';
 import { fetchMyAccountStatus } from '@/services/account/accountStatusService';
+import { AvatarFailure, pickAvatar, removeAvatar, uploadAvatar } from '@/services/account/avatarService';
 import {
   deleteMyAccount,
   fetchNotificationPrefs,
@@ -136,4 +137,32 @@ export function useDeleteAccount() {
       queryClient.clear();
     },
   });
+}
+
+/** Pick + upload a profile photo (or remove it). Refreshes the profile and leaderboards. */
+export function useAvatar() {
+  const { userId } = useAuthSession();
+  const queryClient = useQueryClient();
+  const refresh = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
+      queryClient.invalidateQueries({ queryKey: ['progression', 'leaderboard'] }),
+    ]);
+  const change = useMutation({
+    mutationFn: async (previousPath: string | null) => {
+      if (!userId) throw new AvatarFailure('offline');
+      const file = await pickAvatar();
+      if (!file) return null;
+      return uploadAvatar(userId, file, previousPath);
+    },
+    onSuccess: () => void refresh(),
+  });
+  const remove = useMutation({
+    mutationFn: async (previousPath: string | null) => {
+      if (!userId) throw new AvatarFailure('offline');
+      await removeAvatar(userId, previousPath);
+    },
+    onSuccess: () => void refresh(),
+  });
+  return { change, remove };
 }
