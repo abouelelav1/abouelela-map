@@ -43,6 +43,11 @@ import {
   requiredWinsForBestOf,
   roundLabel,
   validateBestOfScore,
+  isFull,
+  scheduleMatches,
+  tournamentTimeline,
+  DETAIL_TABS,
+  type DetailTab,
   type TournamentActionError,
   type TournamentMatchItem,
 } from '@/domain/tournaments/rules';
@@ -93,6 +98,7 @@ export default function TournamentDetailScreen() {
 
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<DetailTab>('overview');
 
   // Modal state for Reporting / Disputing a match
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -330,6 +336,32 @@ export default function TournamentDetailScreen() {
             </GradientCard>
           ) : (
             <>
+              {/* Tabs */}
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsRow}>
+                {DETAIL_TABS.map((k) => {
+                  const active = tab === k;
+                  const label = {
+                    overview: isAr ? 'نظرة عامة' : 'Overview',
+                    bracket: isAr ? 'المواجهات' : 'Bracket',
+                    schedule: isAr ? 'المواعيد' : 'Schedule',
+                    players: isAr ? `المشاركين (${detail.participants.length})` : `Players (${detail.participants.length})`,
+                  }[k];
+                  return (
+                    <Pressable
+                      key={k}
+                      onPress={() => setTab(k)}
+                      accessibilityRole="tab"
+                      accessibilityState={{ selected: active }}
+                      style={[styles.tabBtn, active && styles.tabBtnActive]}
+                    >
+                      <Text style={[styles.tabText, active && styles.tabTextActive]}>{label}</Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+
+              {tab === 'overview' ? (
+              <>
               {/* Hero Summary */}
               <GradientCard variant="highlight" contentStyle={styles.block}>
                 {t.prizePool ? (
@@ -432,12 +464,14 @@ export default function TournamentDetailScreen() {
                       ) : null}
                       <GradientButton
                         label={
-                          busy
+                          isFull(t)
+                            ? isAr ? 'اكتمل العدد — التسجيل اتقفل' : 'Full — registration closed'
+                            : busy
                             ? isAr ? 'جاري التسجيل...' : 'Registering...'
                             : isAr ? 'تسجيل في البطولة' : 'Register for Tournament'
                         }
                         variant="gold"
-                        disabled={busy}
+                        disabled={busy || isFull(t)}
                         onPress={() => void handleRegister()}
                       />
                     </View>
@@ -445,6 +479,17 @@ export default function TournamentDetailScreen() {
                 ) : null}
               </GradientCard>
 
+              {t.rules ? (
+                <GradientCard contentStyle={styles.block}>
+                  <Text style={styles.sectionTitle}>{isAr ? 'القوانين' : 'Rules'}</Text>
+                  <Text style={styles.bodyText}>{isAr ? t.rules.ar : t.rules.en}</Text>
+                </GradientCard>
+              ) : null}
+              </>
+              ) : null}
+
+              {tab === 'bracket' ? (
+              <>
               {/* Bracket Section */}
               <View style={styles.sectionHead}>
                 <Swords size={18} color={colors.goldHighlight} />
@@ -558,8 +603,62 @@ export default function TournamentDetailScreen() {
                 ))
               )}
 
+              </>
+              ) : null}
+
+              {tab === 'schedule' ? (
+                <>
+                  <GradientCard contentStyle={styles.block}>
+                    <Text style={styles.sectionTitle}>{isAr ? 'مواعيد البطولة' : 'Key dates'}</Text>
+                    {tournamentTimeline(t, Date.now()).map((step) => (
+                      <View key={step.key} style={styles.timelineRow}>
+                        <View style={[styles.timelineDot, step.done && styles.timelineDotDone]} />
+                        <Text style={[styles.timelineLabel, step.done && styles.timelineDone]}>
+                          {{ opens: isAr ? 'فتح التسجيل' : 'Registration opens', closes: isAr ? 'قفل التسجيل' : 'Registration closes', starts: isAr ? 'بداية البطولة' : 'Tournament starts' }[step.key]}
+                        </Text>
+                        <Text numeric style={styles.timelineDate}>
+                          {new Date(step.at).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        </Text>
+                      </View>
+                    ))}
+                  </GradientCard>
+                  <GradientCard contentStyle={styles.block}>
+                    <Text style={styles.sectionTitle}>{isAr ? 'جدول الماتشات' : 'Match schedule'}</Text>
+                    {scheduleMatches(detail.matches).length === 0 ? (
+                      <Text style={styles.muted}>{isAr ? 'الجدول هيظهر بعد ما الأدمن يعمل المواجهات.' : 'The schedule appears once the bracket is generated.'}</Text>
+                    ) : (
+                      scheduleMatches(detail.matches).map((m) => {
+                        const name = (rid: string | null) => detail.participants.find((p) => p.registrationId === rid)?.label ?? (isAr ? 'لسه' : 'TBD');
+                        return (
+                          <View key={m.id} style={styles.scheduleRow}>
+                            <Text numeric style={styles.scheduleRound}>R{m.round}</Text>
+                            <Text style={styles.scheduleTeams} numberOfLines={1}>
+                              {name(m.participantA)} vs {name(m.participantB)}
+                            </Text>
+                            <Text numeric style={styles.scheduleTime}>
+                              {m.scheduledAt
+                                ? new Date(m.scheduledAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+                                : m.status === 'completed'
+                                  ? `${m.scoreA ?? 0}-${m.scoreB ?? 0}`
+                                  : isAr
+                                    ? 'بدون معاد'
+                                    : 'No time set'}
+                            </Text>
+                          </View>
+                        );
+                      })
+                    )}
+                  </GradientCard>
+                </>
+              ) : null}
+
               {/* Registered Roster List */}
-              {detail.participants.length > 0 ? (
+              {tab === 'players' && detail.participants.length === 0 ? (
+                <GradientCard contentStyle={styles.centerBox}>
+                  <Text style={styles.muted}>{isAr ? 'لسه محدش سجّل.' : 'Nobody has registered yet.'}</Text>
+                </GradientCard>
+              ) : null}
+              {tab === 'players' && detail.participants.length > 0 ? (
                 <GradientCard contentStyle={styles.block}>
                   <Text style={styles.sectionTitle}>
                     {isAr ? `المشاركون المسجلون (${detail.participants.length})` : `Registered (${detail.participants.length})`}
@@ -757,6 +856,21 @@ const styles = StyleSheet.create({
   },
   teamChipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.primaryMuted },
   teamChipText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
+  tabsRow: { flexDirection: 'row', gap: spacing.xs },
+  tabBtn: { minHeight: 40, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip },
+  tabBtnActive: { borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
+  tabText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  tabTextActive: { color: colors.goldHighlight },
+  timelineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 32 },
+  timelineDot: { width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: colors.textMuted },
+  timelineDotDone: { borderColor: colors.success, backgroundColor: colors.success },
+  timelineLabel: { flex: 1, color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },
+  timelineDone: { color: colors.textSecondary },
+  timelineDate: { color: colors.textSecondary, fontSize: fontSize.xs },
+  scheduleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 36, borderBottomWidth: 1, borderBottomColor: colors.border },
+  scheduleRound: { color: colors.goldHighlight, fontSize: fontSize.xs, width: 28 },
+  scheduleTeams: { flex: 1, color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },
+  scheduleTime: { color: colors.textSecondary, fontSize: fontSize.xs },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
   sectionTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black, textAlign: 'left' },
   roundSection: { gap: spacing.sm },

@@ -63,7 +63,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 3 — Tournaments → closed beta
 - [ ] 3.0 Split the large screens (tournament detail 851 lines, LFG 756, teams) with no visual change.
-- [ ] 3.1 Multi-filter listing, detail tabs, match schedule, auto-close full slots, reminders. *(Reminders + server push delivery done — migration 027; the rest pending.)*
+- [x] 3.1 Multi-filter listing, detail tabs, match schedule, auto-close full slots, reminders.
 - [ ] 3.2 No-show (forfeit after a grace period), rescheduling, withdrawal, disputes and refereeing.
 - [ ] 3.3 Results log and verification: proof image, both sides confirm, referee decision, full tournament change history.
 - [ ] 3.4 Realtime seats / match status / results; double elimination.

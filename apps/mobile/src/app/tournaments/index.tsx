@@ -11,12 +11,19 @@ import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
-import type { TournamentStatus, TournamentSummary } from '@/domain/tournaments/rules';
+import {
+  DEFAULT_TOURNAMENT_FILTERS,
+  filterTournaments,
+  isFull,
+  type StatusFilter,
+  type TournamentFilters,
+  type TournamentStatus,
+  type TournamentSummary,
+} from '@/domain/tournaments/rules';
 import { useLocale } from '@/hooks/useLocale';
 import { fetchTournaments } from '@/services/tournaments/tournamentService';
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
-type FormatFilter = 'all' | '5' | '1';
 
 function formatShortDate(iso: string, isAr: boolean): string {
   const d = new Date(iso);
@@ -45,18 +52,23 @@ function statusMeta(status: TournamentStatus, isAr: boolean): { label: string; c
 export default function TournamentsListScreen() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const [filter, setFilter] = useState<FormatFilter>('all');
+  const [filters, setFilters] = useState<TournamentFilters>(DEFAULT_TOURNAMENT_FILTERS);
+  const filter = filters.format;
+  const setFilter = (format: TournamentFilters['format']) => setFilters((f) => ({ ...f, format }));
+  const STATUS_CHIPS: { key: StatusFilter; label: string }[] = [
+    { key: 'all', label: isAr ? 'كل الحالات' : 'Any status' },
+    { key: 'open', label: isAr ? 'التسجيل مفتوح' : 'Open' },
+    { key: 'live', label: isAr ? 'شغالة' : 'Live' },
+    { key: 'upcoming', label: isAr ? 'قريباً' : 'Upcoming' },
+    { key: 'finished', label: isAr ? 'خلصت' : 'Finished' },
+  ];
 
   const query = useQuery({
     queryKey: ['tournaments', 'list'],
     queryFn: fetchTournaments,
   });
 
-  const filtered = useMemo(() => {
-    const rows = query.data ?? [];
-    if (filter === 'all') return rows;
-    return rows.filter((t) => String(t.teamSize) === filter);
-  }, [query.data, filter]);
+  const filtered = useMemo(() => filterTournaments(query.data ?? [], filters, Date.now()), [query.data, filters]);
 
   const liveCount = useMemo(() => (query.data ?? []).filter((t) => t.status === 'in_progress').length, [query.data]);
   const openCount = useMemo(() => (query.data ?? []).filter((t) => t.status === 'registration').length, [query.data]);
@@ -133,6 +145,31 @@ export default function TournamentsListScreen() {
             })}
           </View>
 
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+            {STATUS_CHIPS.map((item) => {
+              const active = filters.status === item.key;
+              return (
+                <Pressable
+                  key={item.key}
+                  onPress={() => setFilters((f) => ({ ...f, status: item.key }))}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  style={[styles.chip, active && styles.chipActive]}
+                >
+                  <Text style={[styles.chipText, active && styles.chipTextActive]}>{item.label}</Text>
+                </Pressable>
+              );
+            })}
+            <Pressable
+              onPress={() => setFilters((f) => ({ ...f, seatsOnly: !f.seatsOnly }))}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: filters.seatsOnly }}
+              style={[styles.chip, filters.seatsOnly && styles.chipActive]}
+            >
+              <Text style={[styles.chipText, filters.seatsOnly && styles.chipTextActive]}>{isAr ? 'فيها أماكن' : 'Has seats'}</Text>
+            </Pressable>
+          </ScrollView>
+
           {query.isPending ? (
             <View style={styles.centerBox}>
               <ActivityIndicator size="large" color={colors.goldHighlight} />
@@ -150,7 +187,15 @@ export default function TournamentsListScreen() {
           ) : filtered.length === 0 ? (
             <GradientCard contentStyle={styles.centerBox}>
               <Trophy size={32} color={colors.textSecondary} />
-              <Text style={styles.emptyTitle}>{isAr ? 'لا توجد بطولات حالياً' : 'No tournaments yet'}</Text>
+              <Text style={styles.emptyTitle}>
+                {(query.data ?? []).length > 0
+                  ? isAr
+                    ? 'مفيش بطولات بالفلتر ده'
+                    : 'No tournaments match these filters'
+                  : isAr
+                    ? 'لا توجد بطولات حالياً'
+                    : 'No tournaments yet'}
+              </Text>
               <Text style={styles.muted}>
                 {isAr
                   ? 'سيتم الإعلان عن البطولات القادمة قريباً من إدارة MOBA PRO.'
@@ -175,6 +220,11 @@ export default function TournamentsListScreen() {
                               {t.teamSize === 5 ? '5v5' : '1v1'} • BO{t.bestOf}
                             </Text>
                           </View>
+                          {isFull(t) ? (
+                            <View style={[styles.pill, styles.fullPill]}>
+                              <Text style={[styles.pillText, styles.fullText]}>{isAr ? 'اكتمل العدد' : 'FULL'}</Text>
+                            </View>
+                          ) : null}
                         </View>
                         <ChevronRight size={18} color={colors.textSecondary} />
                       </View>
@@ -243,6 +293,8 @@ const styles = StyleSheet.create({
   kpiValue: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black },
   kpiLabel: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.semibold },
   filterRow: { flexDirection: 'row', gap: spacing.sm },
+  fullPill: { borderColor: colors.danger, backgroundColor: colors.dangerMuted },
+  fullText: { color: colors.danger },
   chip: {
     paddingHorizontal: spacing.md,
     paddingVertical: 8,

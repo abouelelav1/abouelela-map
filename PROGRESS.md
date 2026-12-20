@@ -326,3 +326,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Dock: owner 3D tab art, ambient glow orb + sliding gold highlight on the active tab.
 - Theme: `tierGlow` tokens. Owner art compressed to WebP in `assets/ui/kinetic/` (~70 MB → ~150 KB).
 - Not built: a win-rate sparkline — the data has no win-rate history, so nothing is invented.
+
+## 3.1 Tournaments: filters, tabs, schedule, full slots (2026-12-20)
+- Domain: `filterTournaments` (format, status open / live / upcoming / finished, free seats), `isRegistrationOpen` (window + seats), `isFull`, `tournamentTimeline`, `scheduleMatches` (+ tests).
+- List: status chips + "has seats" toggle, FULL badge, filter-aware empty state.
+- Detail: tabs (overview + rules / bracket / schedule / players), key-dates timeline, match schedule in play order, register button closes when full (server already refuses).

@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  DEFAULT_TOURNAMENT_FILTERS,
+  filterTournaments,
+  isFull,
+  isRegistrationOpen,
+  scheduleMatches,
+  tournamentTimeline,
   getCaptainSide,
   groupMatchesByRound,
   mapTournamentError,
@@ -110,5 +116,45 @@ describe('featured tournament on Home', () => {
   it('counts seats left', () => {
     assert.equal(seatsLeft({ maxParticipants: 16, registeredCount: 4 }), 12);
     assert.equal(seatsLeft({ maxParticipants: 8, registeredCount: 9 }), 0);
+  });
+});
+
+describe('tournament list filters, timeline and schedule (3.1)', () => {
+  const list = [
+    tour('open'),
+    tour('full', { registeredCount: 16 }),
+    tour('solo', { teamSize: 1 }),
+    tour('soon', { registrationOpensAt: '2026-12-21T00:00:00Z' }),
+    tour('live', { status: 'in_progress' }),
+    tour('done', { status: 'completed' }),
+  ];
+  const ids = (f: Partial<typeof DEFAULT_TOURNAMENT_FILTERS>) => filterTournaments(list, { ...DEFAULT_TOURNAMENT_FILTERS, ...f }, NOW).map((t) => t.id);
+
+  it('filters by format, status and free seats', () => {
+    assert.equal(ids({}).length, 6);
+    assert.deepEqual(ids({ format: '1' }), ['solo']);
+    assert.deepEqual(ids({ status: 'open' }), ['open', 'solo']);
+    assert.deepEqual(ids({ status: 'live' }), ['live']);
+    assert.deepEqual(ids({ status: 'upcoming' }), ['soon']);
+    assert.deepEqual(ids({ status: 'finished' }), ['done']);
+    assert.deepEqual(ids({ seatsOnly: true, format: '5' }), ['open']);
+  });
+
+  it('closes registration when full or out of the window', () => {
+    assert.equal(isRegistrationOpen(tour('a'), NOW), true);
+    assert.equal(isRegistrationOpen(tour('b', { registeredCount: 16 }), NOW), false);
+    assert.equal(isFull(tour('b', { registeredCount: 16 })), true);
+    assert.equal(isRegistrationOpen(tour('c', { registrationClosesAt: '2026-12-01T00:00:00Z' }), NOW), false);
+  });
+
+  it('builds the timeline and orders the schedule', () => {
+    const steps = tournamentTimeline(tour('x'), NOW);
+    assert.deepEqual(steps.map((s) => [s.key, s.done]), [['opens', true], ['closes', false], ['starts', false]]);
+    const m = (id: string, round: number, position: number, scheduledAt: string | null, isBye = false) => ({
+      id, tournamentId: 't', round, position, participantA: null, participantB: null, winnerId: null, scoreA: null, scoreB: null,
+      status: 'pending' as const, isBye, scheduledAt, reportedByRegistration: null, evidencePath: null,
+    });
+    const order = scheduleMatches([m('late', 1, 1, '2026-12-27T20:00:00Z'), m('bye', 1, 2, null, true), m('early', 1, 3, '2026-12-27T18:00:00Z'), m('r2', 2, 1, null)]);
+    assert.deepEqual(order.map((x) => x.id), ['early', 'late', 'r2']);
   });
 });
