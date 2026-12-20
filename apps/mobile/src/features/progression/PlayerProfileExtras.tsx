@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -6,7 +7,8 @@ import { Text } from '@/components/ui/AppText';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
-import { LANGUAGE_LABELS, PLAY_TIME_LABELS, RANK_LABELS, type ActivityEvent } from '@/domain/progression/profileExtras';
+import { rankBadgeArt } from '@/assets/uiArt';
+import { LANGUAGE_LABELS, PLAY_TIME_LABELS, RANK_LABELS, rankBadgeKey, type ActivityEvent } from '@/domain/progression/profileExtras';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { usePlayerProfile } from './hooks';
@@ -33,11 +35,16 @@ export function PlayerProfileExtras({ playerNumber, locale }: { playerNumber: nu
           <Text style={styles.title}>{isAr ? 'عن اللاعب' : 'About'}</Text>
           {p.bio ? <Text style={styles.body}>{p.bio}</Text> : null}
           {p.inGameRank ? (
+            <View style={styles.rankRow}>
+            {rankBadgeKey(p.inGameRank) ? (
+              <Image source={rankBadgeArt[rankBadgeKey(p.inGameRank)!]} style={styles.rankImg} contentFit="contain" />
+            ) : null}
             <Text style={styles.body}>
               {isAr ? 'الرانك: ' : 'Rank: '}
               <Text style={styles.strong}>{RANK_LABELS[p.inGameRank]}</Text>
               <Text style={styles.muted}>{isAr ? ' (بيقول اللاعب)' : ' (self-reported)'}</Text>
             </Text>
+            </View>
           ) : null}
           {p.roles.length ? (
             <View style={styles.wrap}>
@@ -139,6 +146,8 @@ const styles = StyleSheet.create({
   strong: { color: colors.text, fontWeight: fontWeight.bold },
   muted: { color: colors.textSecondary, fontSize: fontSize.xs },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  rankRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  rankImg: { width: 44, height: 44 },
   chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
   chipText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   activity: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, minHeight: 32 },

@@ -33,6 +33,27 @@ export const colors = {
   transparent: 'transparent',
 } as const;
 
+/**
+ * Tactical "forged steel & gold" tokens for the esports arena surfaces (Compete hub, tab bar).
+ * Gunmetal frames with steel borders, gold accents and hazard stripes.
+ */
+export const tactical = {
+  gunmetal: '#14151A',
+  gunmetalLight: '#1E2027',
+  gunmetalDeep: '#0C0D11',
+  steel: '#3A3D45',
+  steelLight: '#5B606B',
+  rivet: '#8A8F99',
+  goldEdge: '#C99A2E',
+  goldBright: '#FFD66B',
+  hazard: 'rgba(245, 158, 11, 0.55)',
+  blueTeam: '#38BDF8',
+  blueTeamGlow: 'rgba(56, 189, 248, 0.35)',
+  redTeam: '#EF4444',
+  redTeamGlow: 'rgba(239, 68, 68, 0.35)',
+  live: '#EF4444',
+} as const;
+
 /** Accent per hero role — used by RoleBadge, cards and filters. */
 export const roleColors: Record<HeroRole, string> = {
   tank: '#38BDF8',
@@ -63,6 +84,10 @@ export const gradients = {
   card: ['#12101E', '#09090F'] as Stops,
   /** Fades any banner into the obsidian background. */
   fadeToBackground: ['rgba(9,9,15,0)', 'rgba(9,9,15,0.65)', '#09090F'] as Stops,
+  /** Brushed gunmetal fill for tactical frames. */
+  gunmetal: ['#1E2027', '#14151A', '#0C0D11'] as Stops,
+  /** Forged gold for chamfered call-to-action buttons. */
+  forgedGold: ['#FFD66B', '#F59E0B', '#B45309'] as Stops,
 } as const;
 
 /** Glow colours used for SVG rings and shadow halos. */

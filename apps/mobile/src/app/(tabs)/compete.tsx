@@ -1,24 +1,7 @@
-import { useEffect } from 'react';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Award,
-  Bell,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  GitCompare,
-  Headphones,
-  Search,
-  Shield,
-  ShieldAlert,
-  Sparkles,
-  Swords,
-  Trophy,
-  Users,
-} from 'lucide-react-native';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -29,237 +12,189 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Line, LinearGradient as SvgGradient, Polygon, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, Line, LinearGradient as SvgGradient, Polygon, Stop } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
+import { competeArt, rankBadgeArt } from '@/assets/uiArt';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/AppText';
-import { useHeroes } from '@/db';
-import { absoluteFillObject, colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { ChamferButton, chamferPoints, TacticalFrame } from '@/components/ui/TacticalFrame';
+import { useCurrentGameVersion, useHeroes } from '@/db';
+import { RANK_LABELS, rankBadgeKey } from '@/domain/progression/profileExtras';
+import { levelFromXp } from '@/domain/progression/rules';
+import { pickFeaturedTournament } from '@/domain/tournaments/rules';
+import { useTournamentList, useUnreadNotificationCount } from '@/features/home/hooks';
+import { useMyPlayerCard, useMyProfileDetails } from '@/features/progression/hooks';
+import { useAuthSession } from '@/hooks/useAuthSession';
+import { colors, fontSize, radius, spacing, tactical } from '@/theme';
+import { fontFamilyFor } from '@/theme/typography';
 
-/** Subtle animated watermark background: "Laden - MOBA PRO" */
-function AnimatedBrandBackdrop({ reduceMotion }: { reduceMotion: boolean }) {
-  const drift = useSharedValue(0);
+const XP_PER_LEVEL = 500;
 
-  useEffect(() => {
-    if (reduceMotion) {
-      drift.value = 0;
-      return;
-    }
-    drift.value = withRepeat(
-      withTiming(1, { duration: 14000, easing: Easing.inOut(Easing.sin) }),
-      -1,
-      true,
-    );
-  }, [drift, reduceMotion]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      { rotate: '-18deg' },
-      { translateX: (drift.value - 0.5) * 44 },
-      { translateY: (drift.value - 0.5) * 18 },
-    ],
-  }));
-
+/** Small round tactical button (search / notifications) with an optional red dot. */
+function HudIconButton({ icon, label, dot, onPress }: { icon: number; label: string; dot?: boolean; onPress: () => void }) {
   return (
-    <View style={styles.watermarkLayer} pointerEvents="none" accessible={false}>
-      <Animated.View style={[styles.watermarkInner, animatedStyle]}>
-        {[0, 1, 2, 3, 4].map((row) => (
-          <View key={row} style={styles.watermarkRow}>
-            <Text numeric style={styles.watermarkText}>
-              LADEN • MOBA PRO
-            </Text>
-            <Text numeric style={styles.watermarkText}>
-              LADEN • MOBA PRO
-            </Text>
-          </View>
-        ))}
-      </Animated.View>
-    </View>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={4} style={({ pressed }) => [styles.hudBtn, pressed && styles.pressed]}>
+      <Image source={icon} style={styles.hudBtnIcon} contentFit="contain" />
+      {dot ? <View style={styles.redDot} /> : null}
+    </Pressable>
   );
 }
 
-/** 5v5 Esports Draft Stage graphic with tilted cards, ban indicators & glowing VS */
-function DraftStageGraphic() {
-  return (
-    <View style={styles.stageWrap} accessible={false} importantForAccessibility="no-hide-descendants">
-      <Svg width="100%" height="92" viewBox="0 0 320 92" preserveAspectRatio="xMidYMid meet">
-        <Defs>
-          <SvgGradient id="leftSlot" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0%" stopColor={colors.primary} stopOpacity="0.45" />
-            <Stop offset="100%" stopColor={colors.surface} stopOpacity="0.95" />
-          </SvgGradient>
-          <SvgGradient id="rightSlot" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0%" stopColor={colors.danger} stopOpacity="0.45" />
-            <Stop offset="100%" stopColor={colors.surface} stopOpacity="0.95" />
-          </SvgGradient>
-          <SvgGradient id="arenaFloor" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0%" stopColor={colors.primary} stopOpacity="0" />
-            <Stop offset="50%" stopColor={colors.primaryHover} stopOpacity="0.85" />
-            <Stop offset="100%" stopColor={colors.danger} stopOpacity="0" />
-          </SvgGradient>
-        </Defs>
-
-        {/* Stadium spotlights */}
-        <Circle cx="132" cy="8" r="2.5" fill={colors.goldHighlight} opacity="0.7" />
-        <Circle cx="144" cy="8" r="2" fill={colors.text} opacity="0.5" />
-        <Circle cx="176" cy="8" r="2" fill={colors.text} opacity="0.5" />
-        <Circle cx="188" cy="8" r="2.5" fill={colors.danger} opacity="0.7" />
-
-        {/* Arena circular stage floor */}
-        <Circle cx="160" cy="76" r="46" fill={colors.primaryMuted} opacity="0.35" />
-        <Line x1="12" y1="84" x2="308" y2="84" stroke="url(#arenaFloor)" strokeWidth="2" />
-
-        {/* Left Team 5 Hero Cards */}
-        {[8, 35, 62, 89, 116].map((x, idx) => (
-          <Rect
-            key={`l-${idx}`}
-            x={x}
-            y="18"
-            width="22"
-            height="46"
-            rx="5"
-            fill="url(#leftSlot)"
-            stroke={colors.primaryHover}
-            strokeWidth="1.1"
-          />
-        ))}
-        {/* Left Ban circles */}
-        {[19, 46, 73, 100, 127].map((cx, idx) => (
-          <Circle key={`lb-${idx}`} cx={cx} cy="64" r="4.5" fill={colors.background} stroke={colors.primary} strokeWidth="1" />
-        ))}
-
-        {/* Center VS Emblem */}
-        <Circle cx="160" cy="42" r="17" fill={colors.background} stroke={colors.goldHighlight} strokeWidth="1.6" />
-        <Circle cx="160" cy="42" r="12" fill={colors.goldMuted} />
-
-        {/* Right Team 5 Hero Cards */}
-        {[182, 209, 236, 263, 290].map((x, idx) => (
-          <Rect
-            key={`r-${idx}`}
-            x={x}
-            y="18"
-            width="22"
-            height="46"
-            rx="5"
-            fill="url(#rightSlot)"
-            stroke={colors.danger}
-            strokeWidth="1.1"
-          />
-        ))}
-        {/* Right Ban circles */}
-        {[193, 220, 247, 274, 301].map((cx, idx) => (
-          <Circle key={`rb-${idx}`} cx={cx} cy="64" r="4.5" fill={colors.background} stroke={colors.danger} strokeWidth="1" />
-        ))}
-      </Svg>
-      <View style={styles.vsBadgeOverlay} pointerEvents="none">
-        <Text numeric style={styles.vsText}>
-          VS
-        </Text>
-      </View>
-    </View>
-  );
-}
-
-/** Full Tournament Bracket Tree with Quarter-finals, Semi-finals & Golden Trophy */
-function BracketTreeGraphic({ isAr }: { isAr: boolean }) {
-  return (
-    <View style={styles.bracketSvgWrap} accessible={false} importantForAccessibility="no-hide-descendants">
-      <Svg width="100%" height="96" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid meet">
-        {/* Left Quarter-finals */}
-        <Rect x="4" y="8" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="4" y="29" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="4" y="54" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="4" y="75" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-
-        {/* Left Connectors */}
-        <Line x1="62" y1="16" x2="74" y2="16" stroke={colors.primaryHover} strokeWidth="1.3" />
-        <Line x1="62" y1="37" x2="74" y2="37" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="74" y1="16" x2="74" y2="37" stroke={colors.primaryHover} strokeWidth="1.3" />
-        <Line x1="74" y1="26" x2="86" y2="26" stroke={colors.primaryHover} strokeWidth="1.3" />
-
-        <Line x1="62" y1="62" x2="74" y2="62" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="62" y1="83" x2="74" y2="83" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="74" y1="62" x2="74" y2="83" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="74" y1="72" x2="86" y2="72" stroke={colors.border} strokeWidth="1.2" />
-
-        {/* Left Semi-final */}
-        <Rect x="86" y="38" width="46" height="20" rx="4" fill={colors.primaryMuted} stroke={colors.gold} strokeWidth="1.1" />
-        <Line x1="132" y1="48" x2="140" y2="48" stroke={colors.goldHighlight} strokeWidth="1.6" />
-
-        {/* Center Championship Trophy Node */}
-        <Circle cx="160" cy="48" r="22" fill={colors.goldMuted} stroke={colors.goldHighlight} strokeWidth="1.8" />
-        <Circle cx="160" cy="48" r="16" fill={colors.surface} stroke={colors.gold} strokeWidth="1" />
-
-        {/* Right Semi-final */}
-        <Line x1="180" y1="48" x2="188" y2="48" stroke={colors.goldHighlight} strokeWidth="1.6" />
-        <Rect x="188" y="38" width="46" height="20" rx="4" fill={colors.primaryMuted} stroke={colors.gold} strokeWidth="1.1" />
-
-        {/* Right Connectors */}
-        <Line x1="234" y1="26" x2="246" y2="26" stroke={colors.primaryHover} strokeWidth="1.3" />
-        <Line x1="246" y1="16" x2="246" y2="37" stroke={colors.primaryHover} strokeWidth="1.3" />
-        <Line x1="246" y1="16" x2="258" y2="16" stroke={colors.primaryHover} strokeWidth="1.3" />
-        <Line x1="246" y1="37" x2="258" y2="37" stroke={colors.border} strokeWidth="1.2" />
-
-        <Line x1="234" y1="72" x2="246" y2="72" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="246" y1="62" x2="246" y2="83" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="246" y1="62" x2="258" y2="62" stroke={colors.border} strokeWidth="1.2" />
-        <Line x1="246" y1="83" x2="258" y2="83" stroke={colors.border} strokeWidth="1.2" />
-
-        {/* Right Quarter-finals */}
-        <Rect x="258" y="8" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="258" y="29" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="258" y="54" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-        <Rect x="258" y="75" width="58" height="17" rx="4" fill={colors.surfaceAlt} stroke={colors.border} strokeWidth="1" />
-      </Svg>
-
-      <View style={styles.bracketTrophyOverlay} pointerEvents="none">
-        <Trophy size={20} color={colors.goldHighlight} />
-      </View>
-
-      <View style={styles.bracketLabelsRow} pointerEvents="none">
-        <Text style={styles.bracketStageLabel}>{isAr ? 'الربع النهائي' : 'QF'}</Text>
-        <Text style={styles.bracketStageLabel}>{isAr ? 'النهائي' : 'FINAL'}</Text>
-        <Text style={styles.bracketStageLabel}>{isAr ? 'الربع النهائي' : 'QF'}</Text>
-      </View>
-    </View>
-  );
-}
-
-type HudPodProps = {
-  title: string;
-  subtitle: string;
-  accentColor: string;
-  accentBg: string;
-  icon: React.ReactNode;
-  onPress: () => void;
-};
-
-/** Chamfered Esports HUD Pod */
-function HudPod({ title, subtitle, accentColor, accentBg, icon, onPress }: HudPodProps) {
+/** Player's own rank (from the profile) — real data only; prompts to set it when missing. */
+function RankBadge({ isAr }: { isAr: boolean }) {
+  const { userId } = useAuthSession();
+  const details = useMyProfileDetails();
+  const { card } = useMyPlayerCard();
+  const rank = details.data?.inGameRank ?? null;
+  const key = rankBadgeKey(rank);
+  const name = card.data?.displayName;
+  const label = !userId
+    ? isAr
+      ? 'سجّل وحدد رانكك'
+      : 'Sign in to set rank'
+    : rank
+      ? `${RANK_LABELS[rank].toUpperCase()}${name ? ` • ${name}` : ''}`
+      : isAr
+        ? 'حدد رانكك'
+        : 'Set your rank';
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => router.push((userId ? '/account/profile-details' : '/auth/login') as Href)}
       accessibilityRole="button"
-      accessibilityLabel={title}
-      style={({ pressed }) => [styles.podItem, pressed && styles.pressed]}
+      accessibilityLabel={label}
+      style={({ pressed }) => [styles.rankBadge, pressed && styles.pressed]}
     >
-      <LinearGradient colors={gradients.card} style={styles.podCard}>
-        {/* Top glowing esports bar */}
-        <View style={[styles.podTopBar, { backgroundColor: accentColor }]} />
-        <View style={styles.podRow}>
-          <View style={[styles.podIconBox, { backgroundColor: accentBg, borderColor: accentColor }]}>{icon}</View>
-          <View style={styles.flex}>
-            <Text style={styles.podTitle} numberOfLines={1}>
-              {title}
-            </Text>
-            <Text style={styles.podSub} numberOfLines={2}>
-              {subtitle}
-            </Text>
-          </View>
-        </View>
-      </LinearGradient>
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} viewBox="0 0 180 44" preserveAspectRatio="none">
+        <Defs>
+          <SvgGradient id="rankFill" x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0%" stopColor={tactical.gunmetalLight} />
+            <Stop offset="100%" stopColor={tactical.gunmetalDeep} />
+          </SvgGradient>
+        </Defs>
+        <Polygon points={chamferPoints(180, 44, 10, 0.75)} fill="url(#rankFill)" stroke={tactical.goldEdge} strokeWidth={1.5} />
+      </Svg>
+      {key ? <Image source={rankBadgeArt[key]} style={styles.rankImg} contentFit="contain" /> : null}
+      <Text style={styles.rankText} numberOfLines={1}>
+        {label}
+      </Text>
     </Pressable>
+  );
+}
+
+/** Slim tactical ticker: the real featured tournament, or a plain arena label. */
+function Ticker({ isAr }: { isAr: boolean }) {
+  const list = useTournamentList();
+  const featured = useMemo(() => (list.data ? pickFeaturedTournament(list.data, Date.now()) : null), [list.data]);
+  const live = featured?.status === 'in_progress';
+  const text = featured
+    ? `${isAr ? featured.title.ar : featured.title.en} • ${
+        live ? (isAr ? 'شغالة دلوقتي' : 'Running now') : isAr ? 'التسجيل مفتوح' : 'Registration open'
+      }`
+    : isAr
+      ? 'ساحة MOBA PRO • البطولات مجانية والجوايز من الرعاة'
+      : 'MOBA PRO Arena • Free tournaments, sponsor prizes';
+  const stripes = (
+    <Svg width={28} height={22} viewBox="0 0 28 22">
+      {[0, 7, 14, 21].map((x) => (
+        <Line key={x} x1={x} y1={22} x2={x + 10} y2={0} stroke={tactical.hazard} strokeWidth={3} />
+      ))}
+    </Svg>
+  );
+  return (
+    <Pressable
+      onPress={() => router.push((featured ? `/tournaments/${featured.id}` : '/tournaments') as Href)}
+      accessibilityRole="link"
+      accessibilityLabel={text}
+      style={styles.ticker}
+    >
+      {stripes}
+      {live ? (
+        <View style={styles.liveTag}>
+          <Text style={styles.liveText}>LIVE</Text>
+        </View>
+      ) : (
+        <View style={styles.tickerDot} />
+      )}
+      <Text style={styles.tickerText} numberOfLines={1}>
+        {text}
+      </Text>
+      {stripes}
+    </Pressable>
+  );
+}
+
+/** One glowing draft slot (empty: no fake picks). */
+function DraftSlot({ side }: { side: 'blue' | 'red' }) {
+  const color = side === 'blue' ? tactical.blueTeam : tactical.redTeam;
+  const glowBg = side === 'blue' ? tactical.blueTeamGlow : tactical.redTeamGlow;
+  return (
+    <View style={styles.slotCol}>
+      <View style={[styles.slot, { borderColor: color, backgroundColor: glowBg, shadowColor: color }]} />
+      <View style={[styles.banDot, { borderColor: color }]} />
+    </View>
+  );
+}
+
+/** Clean SVG bracket (8 → 4 → 2 → final) around a trophy. */
+function BracketTree() {
+  const W = 300;
+  const H = 150;
+  const leftX = [8, 44, 80];
+  const rightX = [W - 8, W - 44, W - 80];
+  const rows8 = [15, 45, 105, 135];
+  const rows4 = [30, 120];
+  const mid = 75;
+  const seg = (x1: number, y1: number, x2: number, y2: number, k: string, gold = false) => (
+    <Line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke={gold ? tactical.goldEdge : tactical.steelLight} strokeWidth={gold ? 2 : 1.5} />
+  );
+  const side = (xs: number[], dir: 1 | -1, p: string) => [
+    ...rows8.map((y, i) => seg(xs[0]!, y, xs[1]!, y, `${p}a${i}`)),
+    ...rows4.map((y, i) => seg(xs[1]!, y - 15, xs[1]!, y + 15, `${p}b${i}`)),
+    ...rows4.map((y, i) => seg(xs[1]!, y, xs[2]!, y, `${p}c${i}`)),
+    seg(xs[2]!, rows4[0]!, xs[2]!, rows4[1]!, `${p}d`),
+    seg(xs[2]!, mid, xs[2]! + dir * 50, mid, `${p}e`, true),
+  ];
+  return (
+    <View style={styles.bracketWrap}>
+      <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
+        {side(leftX, 1, 'l')}
+        {side(rightX, -1, 'r')}
+      </Svg>
+      <Image source={competeArt.trophyArena} style={styles.bracketTrophy} contentFit="contain" />
+    </View>
+  );
+}
+
+/** 2×2 HUD pod. */
+function HudPod({ icon, title, subtitle, onPress, children }: { icon: number; title: string; subtitle: string; onPress: () => void; children?: ReactNode }) {
+  return (
+    <TacticalFrame cut={12} hazard={false} onPress={onPress} accessibilityLabel={title} style={styles.pod} contentStyle={styles.podContent}>
+      <Image source={icon} style={styles.podIcon} contentFit="contain" />
+      <Text style={styles.podTitle} numberOfLines={2}>
+        {title}
+      </Text>
+      <Text style={styles.podSub} numberOfLines={2}>
+        {subtitle}
+      </Text>
+      {children}
+    </TacticalFrame>
+  );
+}
+
+function CompactBar({ icon, title, subtitle, onPress }: { icon: number; title: string; subtitle: string; onPress: () => void }) {
+  return (
+    <TacticalFrame cut={10} hazard={false} ornaments={false} onPress={onPress} accessibilityLabel={title} style={styles.compact} contentStyle={styles.compactContent}>
+      <Image source={icon} style={styles.compactIcon} contentFit="contain" />
+      <View style={styles.flex}>
+        <Text style={styles.compactTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <Text style={styles.compactSub} numberOfLines={1}>
+          {subtitle}
+        </Text>
+      </View>
+    </TacticalFrame>
   );
 }
 
@@ -269,729 +204,226 @@ export default function CompeteScreen() {
   const reduceMotion = useReducedMotion();
   const heroes = useHeroes({});
   const heroCount = heroes.data?.length ?? 133;
+  const version = useCurrentGameVersion();
+  const unread = useUnreadNotificationCount();
+  const { card } = useMyPlayerCard();
+  const xp = card.data?.xp ?? null;
+  const xpRatio = xp === null ? null : (xp % XP_PER_LEVEL) / XP_PER_LEVEL;
 
   const openTournaments = () => router.push('/tournaments' as Href);
-  const ChevronIcon = isAr ? ChevronLeft : ChevronRight;
-  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
-  const enterHeader = reduceMotion ? undefined : FadeInDown.duration(260);
-  const enterHero = reduceMotion ? undefined : FadeInDown.delay(60).duration(300);
-  const enterArena = reduceMotion ? undefined : FadeInDown.delay(120).duration(300);
-  const enterGrid1 = reduceMotion ? undefined : FadeInDown.delay(170).duration(300);
-  const enterGrid2 = reduceMotion ? undefined : FadeInDown.delay(220).duration(300);
+  // Slow VS pulse on the draft stage (off with Reduce Motion).
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    if (reduceMotion) {
+      pulse.value = 0;
+      return;
+    }
+    pulse.value = withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.sin) }), -1, true);
+  }, [pulse, reduceMotion]);
+  const vsStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 + pulse.value * 0.06 }] }));
+
+  const enter = (delay: number) => (reduceMotion ? undefined : FadeInDown.delay(delay).duration(280));
 
   return (
     <Screen>
-      <AnimatedBrandBackdrop reduceMotion={reduceMotion} />
-
-      {/* 1. Custom Esports Header: Title + Rank Emblem + Search & Notifications */}
-      <Animated.View entering={enterHeader} style={styles.esportsHeader}>
-        <View style={styles.headerTopRow}>
-          <View style={styles.flex}>
-            <Text style={styles.arenaTitle}>{t('compete.title')}</Text>
-            <View style={styles.tickerPill}>
-              <View style={styles.tickerDot} />
-              <Text style={styles.tickerText} numberOfLines={1}>
-                {isAr ? 'بطولة MOBA PRO الكبرى • مباشر الآن' : 'MOBA PRO Major • Live Arena'}
-              </Text>
-            </View>
-          </View>
-
+      {/* 1. Header */}
+      <Animated.View entering={enter(0)} style={styles.header}>
+        <View style={styles.headerRow}>
+          <RankBadge isAr={isAr} />
           <View style={styles.headerActions}>
-            <Pressable
-              onPress={() => router.push('/search' as Href)}
-              accessibilityRole="button"
-              accessibilityLabel={isAr ? 'بحث' : 'Search'}
-              style={({ pressed }) => [styles.iconCircleBtn, pressed && styles.pressed]}
-            >
-              <Search size={18} color={colors.text} />
-            </Pressable>
-
-            <Pressable
+            <HudIconButton icon={competeArt.iconSearch} label={isAr ? 'بحث' : 'Search'} onPress={() => router.push('/search' as Href)} />
+            <HudIconButton
+              icon={competeArt.iconNotifications}
+              label={isAr ? 'الإشعارات' : 'Notifications'}
+              dot={(unread.data ?? 0) > 0}
               onPress={() => router.push('/notifications' as Href)}
-              accessibilityRole="button"
-              accessibilityLabel={isAr ? 'الإشعارات' : 'Notifications'}
-              style={({ pressed }) => [styles.iconCircleBtn, pressed && styles.pressed]}
-            >
-              <Bell size={18} color={colors.text} />
-              <View style={styles.notifDotBadge} />
-            </Pressable>
-
-            <View style={styles.rankBadgeWrap}>
-              <LinearGradient colors={gradients.gold} style={styles.rankEmblem}>
-                <Shield size={16} color={colors.background} />
-              </LinearGradient>
-              <Text numeric style={styles.rankLabel}>
-                PRO
-              </Text>
-            </View>
+            />
           </View>
         </View>
+        <Text style={styles.title} accessibilityRole="header">
+          {t('compete.title')}
+        </Text>
+        <Text style={styles.subtitle}>{t('compete.subtitle')}</Text>
+        <Ticker isAr={isAr} />
       </Animated.View>
 
-      {/* 2. Esports Draft Stage Card */}
-      <Animated.View entering={enterHero}>
-        <Pressable
-          onPress={() => router.push('/draft')}
-          accessibilityRole="button"
-          accessibilityLabel={t('compete.draft')}
-          style={({ pressed }) => [pressed && styles.pressed]}
-        >
-          <LinearGradient colors={gradients.highlight} style={styles.stageCard}>
-            <LinearGradient
-              colors={[colors.primary, colors.goldHighlight, colors.primary]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.topAccentBar}
-            />
-
-            <View style={styles.stageHeaderRow}>
-              <View style={styles.goldBadge}>
-                <Swords size={12} color={colors.background} strokeWidth={2.5} />
-                <Text style={styles.goldBadgeText}>{isAr ? 'مساعد الدرافت الذكي' : 'SMART 5v5 DRAFT'}</Text>
-              </View>
-              <View style={styles.countPill}>
-                <Text numeric style={styles.countText}>
-                  {heroCount} {isAr ? 'بطل' : 'Heroes'}
-                </Text>
-              </View>
-            </View>
-
-            <DraftStageGraphic />
-
-            <View style={styles.stageFooterRow}>
-              <Pressable
-                onPress={() => router.push('/draft')}
-                accessibilityRole="button"
-                accessibilityLabel={isAr ? 'ابدأ الدرافت الآن' : 'Launch Draft'}
-                style={({ pressed }) => [pressed && styles.pressed]}
-              >
-                <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.draftCtaBtn}>
-                  <Text style={styles.draftCtaText}>{isAr ? 'ابدأ الدرافت الآن' : 'Launch Draft'}</Text>
-                  <ArrowIcon size={15} color={colors.background} strokeWidth={2.5} />
-                </LinearGradient>
-              </Pressable>
-
-              <Text style={styles.stageDescMini} numberOfLines={2}>
-                {t('compete.draftDesc')}
-              </Text>
-            </View>
-          </LinearGradient>
-        </Pressable>
-      </Animated.View>
-
-      {/* 3. Tournaments Arena & Bracket Hub */}
-      <Animated.View entering={enterArena}>
-        <Pressable
-          onPress={openTournaments}
-          accessibilityRole="button"
-          accessibilityLabel={isAr ? 'ساحة البطولات' : 'Tournaments Arena'}
-          style={({ pressed }) => [pressed && styles.pressed]}
-        >
-          <LinearGradient colors={gradients.card} style={styles.arenaCard}>
-            <LinearGradient
-              colors={[colors.goldHighlight, colors.primaryHover, colors.goldHighlight]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.topAccentBar}
-            />
-
-            <View style={styles.bracketHeader}>
-              <View style={styles.flex}>
-                <Text style={styles.bracketTitle}>{isAr ? 'ساحة البطولات' : 'Tournaments Arena'}</Text>
-                <Text style={styles.bracketSub}>
-                  {isAr ? 'تسجيل 1v1 و 5v5، نتائج مباشرة، وتحكيم رسمي' : '1v1 & 5v5 brackets & official refereeing'}
-                </Text>
-              </View>
-              <View style={styles.livePill}>
-                <View style={styles.liveDot} />
-                <Text style={styles.liveText}>{isAr ? 'مفتوح' : 'LIVE'}</Text>
-              </View>
-            </View>
-
-            <BracketTreeGraphic isAr={isAr} />
-
-            {/* Chamfered Gold Enter Arena Button */}
-            <Pressable
-              onPress={openTournaments}
-              accessibilityRole="button"
-              accessibilityLabel={isAr ? 'دخول ساحة البطولات' : 'Enter Tournaments Arena'}
-              style={({ pressed }) => [styles.chamferBtnWrap, pressed && styles.pressed]}
-            >
-              <Svg style={StyleSheet.absoluteFill} viewBox="0 0 320 56" preserveAspectRatio="none">
-                <Defs>
-                  <SvgGradient id="goldBtnGrad" x1="0" y1="0" x2="1" y2="0">
-                    <Stop offset="0%" stopColor={colors.gold} />
-                    <Stop offset="50%" stopColor={colors.goldHighlight} />
-                    <Stop offset="100%" stopColor={colors.gold} />
-                  </SvgGradient>
-                </Defs>
-                <Polygon
-                  points="14,2 306,2 318,28 306,54 14,54 2,28"
-                  fill="url(#goldBtnGrad)"
-                  stroke={colors.text}
-                  strokeOpacity="0.35"
-                  strokeWidth="1.2"
-                />
-              </Svg>
-              <View style={styles.chamferBtnContent}>
-                <Trophy size={18} color={colors.background} />
-                <Text style={styles.chamferBtnText}>{isAr ? 'دخول ساحة البطولات' : 'Enter Tournaments Arena'}</Text>
-                <Sparkles size={15} color={colors.background} />
-              </View>
-            </Pressable>
-
-            <View style={styles.specsRow}>
-              <View style={styles.specChipGold}>
-                <Text numeric style={styles.specChipGoldText}>
-                  BO3 / BO5
-                </Text>
-              </View>
-              <View style={styles.specChip}>
-                <Text numeric style={styles.specChipText}>
-                  {isAr ? '5v5 فرق' : '5v5 TEAMS'}
-                </Text>
-              </View>
-              <View style={styles.specChip}>
-                <Text numeric style={styles.specChipText}>
-                  {isAr ? '1v1 سولو' : '1v1 SOLO'}
-                </Text>
-              </View>
-            </View>
-          </LinearGradient>
-        </Pressable>
-      </Animated.View>
-
-      {/* 4. Teams & LFG HUD Pods */}
-      <Animated.View entering={enterGrid1} style={styles.grid}>
-        <HudPod
-          title={isAr ? 'إدارة الفرق 5v5' : 'Teams 5v5'}
-          subtitle={isAr ? 'تيمك جاهز للمنافسة؟' : 'Build & manage your roster'}
-          accentColor={colors.primaryHover}
-          accentBg={colors.primaryMuted}
-          icon={<Users size={20} color={colors.primaryHover} />}
-          onPress={() => router.push('/teams' as Href)}
-        />
-        <HudPod
-          title={isAr ? 'البحث عن لاعبين LFG' : 'Find Players LFG'}
-          subtitle={isAr ? 'اعثر على فريق أو لاعب' : 'Match with active players'}
-          accentColor={colors.success}
-          accentBg={colors.successMuted}
-          icon={<Compass size={20} color={colors.success} />}
-          onPress={() => router.push('/lfg' as Href)}
-        />
-      </Animated.View>
-
-      {/* 5. Counters & Missions HUD Pods */}
-      <Animated.View entering={enterGrid2} style={styles.grid}>
-        <HudPod
-          title={t('compete.counters')}
-          subtitle={t('compete.countersDesc')}
-          accentColor={colors.danger}
-          accentBg={colors.dangerMuted}
-          icon={<ShieldAlert size={20} color={colors.danger} />}
-          onPress={() => router.push('/counters')}
-        />
-        <HudPod
-          title={isAr ? 'مهام الـ XP والموسم' : 'XP Missions'}
-          subtitle={isAr ? 'أكمل المهام واجمع الجوائز' : 'Complete quests & earn XP'}
-          accentColor={colors.goldHighlight}
-          accentBg={colors.goldMuted}
-          icon={<Award size={20} color={colors.goldHighlight} />}
-          onPress={() => router.push('/missions' as Href)}
-        />
-      </Animated.View>
-
-      {/* 6. Compare Heroes & Support Compact Bars */}
-      <Animated.View entering={enterGrid2} style={styles.compactStack}>
-        <Pressable
-          onPress={() => router.push('/compare')}
-          accessibilityRole="button"
-          accessibilityLabel={t('compete.compare')}
-          style={({ pressed }) => [pressed && styles.pressed]}
-        >
-          <LinearGradient colors={gradients.card} style={styles.compactBar}>
-            <View style={[styles.compactIconBox, { backgroundColor: colors.goldMuted, borderColor: colors.gold }]}>
-              <GitCompare size={18} color={colors.goldHighlight} />
-            </View>
+      {/* 3. Smart 5v5 draft stage */}
+      <Animated.View entering={enter(60)}>
+        <TacticalFrame contentStyle={styles.cardContent}>
+          <View style={styles.cardHeader}>
+            <Image source={competeArt.draftSwords} style={styles.cardIcon} contentFit="contain" />
             <View style={styles.flex}>
-              <Text style={styles.compactTitle}>{t('compete.compare')}</Text>
-              <Text style={styles.compactSub} numberOfLines={1}>
-                {t('compete.compareDesc')}
-              </Text>
+              <Text style={styles.cardTitle}>{isAr ? 'مساعد الدرافت الذكي 5v5' : 'Smart 5v5 Draft Assistant'}</Text>
+              <View style={styles.pillRow}>
+                <View style={styles.pill}>
+                  <Text style={styles.pillText}>
+                    {heroCount} {isAr ? 'بطل متاح' : 'heroes'}
+                  </Text>
+                </View>
+                {version.data?.id ? (
+                  <View style={[styles.pill, styles.pillGold]}>
+                    <Text style={[styles.pillText, styles.pillGoldText]}>PATCH {version.data.id}</Text>
+                  </View>
+                ) : null}
+              </View>
             </View>
-            <ChevronIcon size={18} color={colors.textSecondary} />
-          </LinearGradient>
-        </Pressable>
+          </View>
 
-        <Pressable
-          onPress={() => router.push('/support' as Href)}
-          accessibilityRole="button"
-          accessibilityLabel={isAr ? 'مركز الدعم والتذاكر اللحظية' : 'Support Center & Tickets'}
-          style={({ pressed }) => [pressed && styles.pressed]}
-        >
-          <LinearGradient colors={gradients.card} style={styles.compactBar}>
-            <View style={[styles.compactIconBox, { backgroundColor: colors.primaryMuted, borderColor: colors.glowBorder }]}>
-              <Headphones size={18} color={colors.primaryHover} />
+          <View style={styles.stage}>
+            <Image source={competeArt.draftStageBg} style={StyleSheet.absoluteFill} contentFit="cover" />
+            <LinearGradient colors={[colors.transparent, tactical.gunmetalDeep]} style={StyleSheet.absoluteFill} />
+            <View style={styles.stageRow}>
+              <View style={styles.team}>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <DraftSlot key={`b${i}`} side="blue" />
+                ))}
+              </View>
+              <Animated.View style={[styles.vsWrap, vsStyle]}>
+                <Image source={competeArt.vsEmblem} style={styles.vs} contentFit="contain" accessibilityLabel="VS" />
+              </Animated.View>
+              <View style={styles.team}>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <DraftSlot key={`r${i}`} side="red" />
+                ))}
+              </View>
             </View>
-            <View style={styles.flex}>
-              <Text style={styles.compactTitle}>
-                {isAr ? 'مركز الدعم والتذاكر اللحظية' : 'Support Center & Tickets'}
-              </Text>
-              <Text style={styles.compactSub} numberOfLines={1}>
-                {isAr ? 'التذاكر، المساعدة، وتحكيم المباريات' : 'Tickets, help & match disputes'}
-              </Text>
+          </View>
+
+          <Text style={styles.cardDesc}>{t('compete.draftDesc')}</Text>
+          <ChamferButton label={isAr ? 'ابدأ الدرافت الآن ➔' : 'Start the draft ➔'} onPress={() => router.push('/draft')} accessibilityLabel={t('compete.draft')} />
+        </TacticalFrame>
+      </Animated.View>
+
+      {/* 4. Tournaments arena & bracket hub */}
+      <Animated.View entering={enter(120)}>
+        <TacticalFrame contentStyle={styles.cardContent}>
+          <View style={styles.cardHeader}>
+            <Image source={competeArt.trophyArena} style={styles.cardIcon} contentFit="contain" />
+            <Text style={[styles.cardTitle, styles.flex]}>{isAr ? 'ساحة البطولات الكبرى • جدول المواجهات' : 'Tournament Arena • Brackets'}</Text>
+          </View>
+          <View style={styles.pillRow}>
+            {['BO3 / BO5', '5v5 TEAMS & 1v1 SOLO', 'SINGLE ELIMINATION'].map((p) => (
+              <View key={p} style={styles.metalPill}>
+                <Text style={styles.metalPillText}>{p}</Text>
+              </View>
+            ))}
+          </View>
+          <BracketTree />
+          <ChamferButton label={isAr ? 'دخول ساحة البطولات' : 'Enter the arena'} onPress={openTournaments} chevrons={false} />
+        </TacticalFrame>
+      </Animated.View>
+
+      {/* 5. HUD pods */}
+      <Animated.View entering={enter(170)} style={styles.grid}>
+        <HudPod icon={competeArt.iconTeams} title={isAr ? 'إدارة الفرق 5v5' : '5v5 Teams'} subtitle={isAr ? 'كوّن فريقك وادعي صحابك' : 'Build your squad'} onPress={() => router.push('/teams' as Href)} />
+        <HudPod icon={competeArt.iconLfg} title={isAr ? 'البحث عن لاعبين LFG' : 'Find players (LFG)'} subtitle={isAr ? 'لاقي تيم أو لاعب ناقص' : 'Find a team or player'} onPress={() => router.push('/lfg' as Href)} />
+        <HudPod icon={competeArt.iconCounters} title={t('compete.counters')} subtitle={t('compete.countersDesc')} onPress={() => router.push('/counters')} />
+        <HudPod icon={competeArt.iconXp} title={isAr ? 'مهام الـ XP والموسم' : 'XP & season missions'} subtitle={isAr ? 'كمّل مهامك واكسب XP' : 'Complete missions, earn XP'} onPress={() => router.push('/missions' as Href)}>
+          {xpRatio !== null && xp !== null ? (
+            <View style={styles.xpWrap} accessibilityLabel={isAr ? `المستوى ${levelFromXp(xp)}` : `Level ${levelFromXp(xp)}`}>
+              <View style={styles.xpTrack}>
+                <LinearGradient colors={[colors.primary, colors.goldHighlight]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={[styles.xpFill, { width: `${Math.max(4, xpRatio * 100)}%` }]} />
+              </View>
+              <Text style={styles.xpText}>Lv {levelFromXp(xp)}</Text>
             </View>
-            <ChevronIcon size={18} color={colors.textSecondary} />
-          </LinearGradient>
-        </Pressable>
+          ) : null}
+        </HudPod>
+      </Animated.View>
+
+      {/* 6. Compact bars */}
+      <Animated.View entering={enter(220)} style={styles.compactRow}>
+        <CompactBar icon={competeArt.iconCompare} title={t('compete.compare')} subtitle={isAr ? 'بطلين جنب بعض' : 'Side by side'} onPress={() => router.push('/compare')} />
+        <CompactBar icon={competeArt.iconSupport} title={isAr ? 'مركز الدعم والتذاكر' : 'Support & tickets'} subtitle={isAr ? 'كلّم الفريق' : 'Talk to the team'} onPress={() => router.push('/support' as Href)} />
       </Animated.View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  pressed: { opacity: 0.9, transform: [{ scale: 0.985 }] },
   flex: { flex: 1 },
-
-  /* Animated Brand Watermark Background */
-  watermarkLayer: {
-    ...absoluteFillObject,
-    overflow: 'hidden',
-    zIndex: 0,
-  },
-  watermarkInner: {
-    position: 'absolute',
-    top: -40,
-    left: -80,
-    right: -80,
-    bottom: -40,
-    justifyContent: 'space-around',
-    opacity: 0.05,
-  },
-  watermarkRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    gap: spacing.xxl,
-  },
-  watermarkText: {
-    color: colors.text,
-    fontSize: fontSize.xxl,
-    fontWeight: fontWeight.black,
-    letterSpacing: 4,
-  },
-
-  /* Custom Esports Header */
-  esportsHeader: {
-    gap: spacing.sm,
-    marginBottom: spacing.xs,
-  },
-  headerTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  arenaTitle: {
-    color: colors.text,
-    fontSize: fontSize.display,
-    fontWeight: fontWeight.black,
-    textAlign: 'left',
-  },
-  tickerPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: 6,
-    backgroundColor: colors.surface,
-    borderColor: colors.glowBorder,
-    borderWidth: 1,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    marginTop: 4,
-  },
-  tickerDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: colors.goldHighlight,
-  },
-  tickerText: {
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.bold,
-  },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  iconCircleBtn: {
+  pressed: { opacity: 0.85 },
+  header: { gap: spacing.sm, marginBottom: spacing.lg },
+  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  headerActions: { flexDirection: 'row', gap: spacing.sm },
+  hudBtn: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  notifDotBadge: {
-    position: 'absolute',
-    top: 9,
-    right: 10,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.danger,
-    borderWidth: 1,
-    borderColor: colors.background,
-  },
-  rankBadgeWrap: {
-    alignItems: 'center',
-    gap: 2,
-  },
-  rankEmblem: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: colors.goldHighlight,
+    borderColor: tactical.steel,
+    backgroundColor: tactical.gunmetal,
     alignItems: 'center',
     justifyContent: 'center',
-    ...shadow.glow,
   },
-  rankLabel: {
-    color: colors.goldHighlight,
-    fontSize: 9,
-    fontWeight: fontWeight.black,
-    letterSpacing: 0.8,
-  },
-
-  /* Shared Top Accent Bar */
-  topAccentBar: {
+  hudBtnIcon: { width: 28, height: 28 },
+  redDot: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 2.5,
+    top: 6,
+    right: 7,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: tactical.live,
+    borderWidth: 1.5,
+    borderColor: tactical.gunmetal,
   },
-
-  /* Draft Stage Card */
-  stageCard: {
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.glowBorder,
-    padding: spacing.lg,
+  rankBadge: { height: 44, minWidth: 150, maxWidth: 220, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm },
+  rankImg: { width: 34, height: 34 },
+  rankText: { color: tactical.goldBright, fontSize: fontSize.xs, fontFamily: fontFamilyFor('rajdhani', '700'), flexShrink: 1, letterSpacing: 0.5 },
+  title: { color: colors.text, fontSize: 30, fontFamily: fontFamilyFor('cairo', '900'), lineHeight: 44, textShadowColor: tactical.goldEdge, textShadowRadius: 10 },
+  subtitle: { color: tactical.goldBright, fontSize: fontSize.sm, marginTop: -spacing.xs },
+  ticker: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.sm,
-    overflow: 'hidden',
-    ...shadow.glow,
-  },
-  stageHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  goldBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: colors.goldHighlight,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-  },
-  goldBadgeText: {
-    color: colors.background,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.black,
-    letterSpacing: 0.4,
-  },
-  countPill: {
-    backgroundColor: colors.primaryMuted,
-    borderColor: colors.glowBorder,
-    borderWidth: 1,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-  },
-  countText: {
-    color: colors.text,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.bold,
-  },
-  stageWrap: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    marginVertical: spacing.xs,
-  },
-  vsBadgeOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 8,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  vsText: {
-    color: colors.goldHighlight,
-    fontSize: fontSize.md,
-    fontWeight: fontWeight.black,
-    letterSpacing: 1,
-  },
-  stageFooterRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-  },
-  draftCtaBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: spacing.lg,
-    minHeight: 44,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.goldHighlight,
-  },
-  draftCtaText: {
-    color: colors.background,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.black,
-  },
-  stageDescMini: {
-    flex: 1,
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    lineHeight: 17,
-    textAlign: 'left',
-  },
-
-  /* Tournaments Arena Card */
-  arenaCard: {
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.lg,
-    gap: spacing.md,
-    overflow: 'hidden',
-    ...shadow.card,
-  },
-  bracketHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  bracketTitle: {
-    color: colors.text,
-    fontSize: fontSize.lg,
-    fontWeight: fontWeight.black,
-    textAlign: 'left',
-  },
-  bracketSub: {
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    textAlign: 'left',
-  },
-  livePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.successMuted,
-    borderColor: colors.success,
-    borderWidth: 1,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-  },
-  liveDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: colors.success,
-  },
-  liveText: {
-    color: colors.success,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.black,
-  },
-  bracketSvgWrap: {
-    backgroundColor: colors.background,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.xs,
+    height: 34,
     paddingHorizontal: spacing.xs,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  bracketTrophyOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 18,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bracketLabelsRow: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
-    marginTop: 2,
-  },
-  bracketStageLabel: {
-    color: colors.textMuted,
-    fontSize: 10,
-    fontWeight: fontWeight.bold,
-  },
-
-  /* Chamfered Gold Arena Button */
-  chamferBtnWrap: {
-    height: 54,
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-  },
-  chamferBtnContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-  },
-  chamferBtnText: {
-    color: colors.background,
-    fontSize: fontSize.md,
-    fontWeight: fontWeight.black,
-  },
-  specsRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
-  },
-  specChipGold: {
-    backgroundColor: colors.goldMuted,
-    borderColor: colors.gold,
     borderWidth: 1,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-  },
-  specChipGoldText: {
-    color: colors.goldHighlight,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.black,
-  },
-  specChip: {
-    backgroundColor: colors.chip,
-    borderColor: colors.border,
-    borderWidth: 1,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-  },
-  specChipText: {
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.bold,
-  },
-
-  /* HUD Pods Grid */
-  grid: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  podItem: {
-    flex: 1,
-  },
-  podCard: {
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    minHeight: 88,
-    justifyContent: 'center',
+    borderColor: tactical.steel,
+    backgroundColor: tactical.gunmetalDeep,
     overflow: 'hidden',
-    ...shadow.card,
   },
-  podTopBar: {
-    position: 'absolute',
-    top: 0,
-    left: spacing.md,
-    right: spacing.md,
-    height: 2,
-    opacity: 0.9,
-  },
-  podRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  podIconBox: {
-    width: 42,
-    height: 42,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  podTitle: {
-    color: colors.text,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.bold,
-    textAlign: 'left',
-  },
-  podSub: {
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    lineHeight: 16,
-    textAlign: 'left',
-    marginTop: 2,
-  },
-
-  /* Compact Bars */
-  compactStack: {
-    gap: spacing.sm,
-  },
-  compactBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
-    minHeight: 58,
-    ...shadow.card,
-  },
-  compactIconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  compactTitle: {
-    color: colors.text,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.bold,
-    textAlign: 'left',
-  },
-  compactSub: {
-    color: colors.textSecondary,
-    fontSize: fontSize.xs,
-    textAlign: 'left',
-  },
+  liveTag: { backgroundColor: tactical.live, paddingHorizontal: 6, borderRadius: 3 },
+  liveText: { color: colors.text, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700') },
+  tickerDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold },
+  tickerText: { flex: 1, color: colors.textSecondary, fontSize: fontSize.xs },
+  cardContent: { padding: spacing.lg, gap: spacing.md },
+  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  cardIcon: { width: 52, height: 52 },
+  cardTitle: { color: colors.text, fontSize: fontSize.lg, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 28 },
+  cardDesc: { color: colors.textSecondary, fontSize: fontSize.sm, lineHeight: 21 },
+  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
+  pill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1, borderColor: tactical.steel, backgroundColor: tactical.gunmetalDeep },
+  pillText: { color: colors.text, fontSize: fontSize.xs, fontFamily: fontFamilyFor('rajdhani', '700') },
+  pillGold: { borderColor: tactical.goldEdge },
+  pillGoldText: { color: tactical.goldBright },
+  metalPill: { paddingHorizontal: spacing.sm, paddingVertical: 3, borderWidth: 1, borderColor: tactical.steelLight, backgroundColor: tactical.gunmetalLight },
+  metalPillText: { color: colors.textSecondary, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700'), letterSpacing: 0.6 },
+  stage: { height: 170, borderWidth: 1, borderColor: tactical.steel, overflow: 'hidden', justifyContent: 'center' },
+  stageRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.sm },
+  team: { gap: spacing.xs },
+  slotCol: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  slot: { width: 26, height: 22, borderWidth: 1.5, borderRadius: 4, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
+  banDot: { width: 8, height: 8, borderRadius: 4, borderWidth: 1.5 },
+  vsWrap: { alignItems: 'center', justifyContent: 'center' },
+  vs: { width: 92, height: 92 },
+  bracketWrap: { height: 150, justifyContent: 'center', alignItems: 'center' },
+  bracketTrophy: { position: 'absolute', top: 30, left: 0, right: 0, height: 90 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.lg },
+  pod: { width: '47.5%', flexGrow: 1 },
+  podContent: { padding: spacing.md, gap: spacing.xs, minHeight: 150 },
+  podIcon: { width: 48, height: 48 },
+  podTitle: { color: colors.text, fontSize: fontSize.md, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 22 },
+  podSub: { color: colors.textSecondary, fontSize: fontSize.xs, lineHeight: 18 },
+  xpWrap: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
+  xpTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: tactical.gunmetalDeep, borderWidth: 1, borderColor: tactical.steel, overflow: 'hidden' },
+  xpFill: { height: '100%', borderRadius: 3 },
+  xpText: { color: tactical.goldBright, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700') },
+  compactRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md, marginBottom: spacing.lg },
+  compact: { flex: 1 },
+  compactContent: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, minHeight: 64 },
+  compactIcon: { width: 38, height: 38 },
+  compactTitle: { color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 20 },
+  compactSub: { color: colors.textSecondary, fontSize: 10 },
 });
