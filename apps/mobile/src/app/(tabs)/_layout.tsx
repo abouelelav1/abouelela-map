@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { colors, gradients, shadow } from '@/theme';
+import { absoluteFillObject, colors, gradients, shadow } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 const TAB_ICONS: Record<string, LucideIcon> = {
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   hexIconOverlay: {
-    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
+    ...absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
   },

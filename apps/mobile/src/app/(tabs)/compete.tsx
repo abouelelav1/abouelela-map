@@ -35,7 +35,7 @@ import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/AppText';
 import { useHeroes } from '@/db';
-import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { absoluteFillObject, colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
 
 /** Subtle animated watermark background: "Laden - MOBA PRO" */
 function AnimatedBrandBackdrop({ reduceMotion }: { reduceMotion: boolean }) {
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
 
   /* Animated Brand Watermark Background */
   watermarkLayer: {
-    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
+    ...absoluteFillObject,
     overflow: 'hidden',
     zIndex: 0,
   },

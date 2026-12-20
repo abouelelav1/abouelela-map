@@ -110,9 +110,14 @@ Shared UI components today (`components/ui/`): AppText, AssetImage, BrandBanner,
 
 ## 8. How to deliver
 
-1. From the latest `main`: `git checkout -b ui/<short-name>`.
+1. **Claude creates your branch** from the latest `main` (named `ui/<task>`) and tells the owner its name. Start with:
+   `git fetch origin && git checkout ui/<task> && git pull`
 2. Work only in the files listed under "Gemini" above.
-3. `npm run typecheck` and `npm run test -w apps/mobile` must pass.
-4. Take screenshots in **Arabic and English**.
-5. Push the branch (never to `main`). The owner sends the branch name to Claude, who reviews, merges and the update reaches phones automatically.
-6. If a design needs new data, a new screen state or a new library — write it down in the branch description and Claude builds the logic.
+3. Run `npm run typecheck` and `npm run test -w apps/mobile` yourself and read the output — both must end without errors.
+4. Push to the same `ui/<task>` branch (never to `main`). **Every push is checked automatically on GitHub** (typecheck + tests); a red ❌ in the branch's Actions tab means it will not be merged yet.
+5. Take screenshots in **Arabic and English**.
+6. The owner tells Claude; Claude reviews, merges and the update reaches phones automatically.
+7. If a design needs new data, a new screen state, a library or a helper that does not exist — write it in your summary and Claude adds it.
+
+### React Native 0.88 notes
+- `StyleSheet.absoluteFillObject` no longer exists. Use `StyleSheet.absoluteFill` as a style prop, or spread `absoluteFillObject` from `@/theme`.

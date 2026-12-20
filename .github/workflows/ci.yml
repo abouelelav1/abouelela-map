@@ -2,7 +2,8 @@ name: MOBA PRO CI
 
 on:
   push:
-    branches: [main]
+    # main publishes the OTA update; ui/* (Gemini's branches) are only verified.
+    branches: [main, 'ui/**']
   pull_request:
     branches: [main]
   # Run by hand (Actions tab → Run workflow) to publish the current main to the preview channel.
