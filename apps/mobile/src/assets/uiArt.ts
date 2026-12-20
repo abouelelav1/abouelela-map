@@ -47,3 +47,14 @@ export const kineticArt = {
   playerCard: require('../../assets/ui/kinetic/icon-player-card.webp'),
   settings: require('../../assets/ui/kinetic/icon-settings.webp'),
 } satisfies Record<string, number>;
+
+/** Owner-made transparent pop-out art for the Home hero showcase, in showcase order. */
+export const SHOWCASE_HERO_IDS = ['argus', 'aldous', 'aamon', 'selena', 'gusion', 'akai'] as const;
+export const heroPopArt: Record<string, number> = {
+  argus: require('../../assets/ui/kinetic/hero-argus.webp'),
+  aldous: require('../../assets/ui/kinetic/hero-aldous.webp'),
+  aamon: require('../../assets/ui/kinetic/hero-aamon.webp'),
+  selena: require('../../assets/ui/kinetic/hero-selena.webp'),
+  gusion: require('../../assets/ui/kinetic/hero-gusion.webp'),
+  akai: require('../../assets/ui/kinetic/hero-akai.webp'),
+};

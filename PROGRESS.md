@@ -331,3 +331,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Domain: `filterTournaments` (format, status open / live / upcoming / finished, free seats), `isRegistrationOpen` (window + seats), `isFull`, `tournamentTimeline`, `scheduleMatches` (+ tests).
 - List: status chips + "has seats" toggle, FULL badge, filter-aware empty state.
 - Detail: tabs (overview + rules / bracket / schedule / players), key-dates timeline, match schedule in play order, register button closes when full (server already refuses).
+
+## Hero showcase pop-out art (2026-12-20)
+- Owner transparent art for Argus, Aldous, Aamon, Selena, Gusion, Akai (WebP, 560px) pops out above the showcase cards in that order; other heroes keep the banner art.
