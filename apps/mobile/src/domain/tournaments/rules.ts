@@ -23,6 +23,10 @@ export interface TournamentSummary {
   startsAt: string;
   status: TournamentStatus;
   winnerRegistrationId: string | null;
+  /** 'groups_playoffs' = round-robin groups then a playoff bracket. */
+  format?: 'single_elimination' | 'groups_playoffs';
+  groupCount?: number;
+  advancePerGroup?: number;
 }
 
 export interface TournamentParticipant {
@@ -32,6 +36,8 @@ export interface TournamentParticipant {
   label: string;
   status: 'pending_payment' | 'registered' | 'withdrawn' | 'disqualified';
   seed: number | null;
+  groupLabel?: string | null;
+  substitutesCount?: number;
 }
 
 export interface TournamentMatchItem {
@@ -49,6 +55,8 @@ export interface TournamentMatchItem {
   scheduledAt: string | null;
   reportedByRegistration: string | null;
   evidencePath: string | null;
+  stage?: 'group' | 'playoff';
+  groupLabel?: string | null;
 }
 
 export interface UserTeamOption {
@@ -299,4 +307,58 @@ export function countdownText(targetMs: number, nowMs: number): string {
   const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
   const ss = String(s % 60).padStart(2, '0');
   return d > 0 ? `${d}d ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+}
+
+export interface GroupStandingRow {
+  groupLabel: string;
+  registrationId: string;
+  label: string;
+  played: number;
+  wins: number;
+  losses: number;
+  points: number;
+  gameDiff: number;
+  rank: number;
+}
+
+export const isGroupsFormat = (t: Pick<TournamentSummary, 'format'>) => t.format === 'groups_playoffs';
+
+export function parseStandings(raw: unknown): GroupStandingRow[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((r) => {
+    const o = (r ?? {}) as Record<string, unknown>;
+    return {
+      groupLabel: String(o.group_label ?? 'A'),
+      registrationId: String(o.registration_id ?? ''),
+      label: String(o.label ?? ''),
+      played: Number(o.played ?? 0),
+      wins: Number(o.wins ?? 0),
+      losses: Number(o.losses ?? 0),
+      points: Number(o.points ?? 0),
+      gameDiff: Number(o.game_diff ?? 0),
+      rank: Number(o.rank ?? 0),
+    };
+  });
+}
+
+/** Standings split per group, each sorted by rank. */
+export function standingsByGroup(rows: readonly GroupStandingRow[]): { group: string; rows: GroupStandingRow[] }[] {
+  const map = new Map<string, GroupStandingRow[]>();
+  for (const r of rows) map.set(r.groupLabel, [...(map.get(r.groupLabel) ?? []), r]);
+  return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([group, list]) => ({ group, rows: [...list].sort((a, b) => a.rank - b.rank) }));
+}
+
+export const playoffMatches = (matches: readonly TournamentMatchItem[]) => matches.filter((m) => m.stage !== 'group');
+export const groupStageMatches = (matches: readonly TournamentMatchItem[]) => matches.filter((m) => m.stage === 'group');
+
+/** Matches scheduled on the same local day as `nowMs`, live/next first. */
+export function todaysMatches(matches: readonly TournamentMatchItem[], nowMs: number): TournamentMatchItem[] {
+  const d = new Date(nowMs);
+  const same = (iso: string) => {
+    const x = new Date(iso);
+    return x.getFullYear() === d.getFullYear() && x.getMonth() === d.getMonth() && x.getDate() === d.getDate();
+  };
+  return matches
+    .filter((m) => m.scheduledAt && same(m.scheduledAt) && !m.isBye)
+    .sort((a, b) => Date.parse(a.scheduledAt!) - Date.parse(b.scheduledAt!));
 }

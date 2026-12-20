@@ -899,7 +899,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_group_standings', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1176,6 +1176,51 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('031: details stored for the app', (await db.query(`select hero_changes from public.official_patches where version = '2.2.50'`)).rows[0].hero_changes[1].lines[0] === 'Cooldown: 5s >> 6s');
   await expectError('031: players cannot import patches', () => as('authenticated', '00000000-0000-4000-9029-000000000001', `select public.admin_import_patch('2.2.51', $1)`, [text]));
   await expectError('031: text without adjustments is refused', () => as('authenticated', ADMIN, `select public.admin_import_patch('2.2.52', 'hello')`));
+}
+
+// 032: grand championship — groups (round robin, BO3, win = 1 point) then playoffs
+{
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const P = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `00000000-0000-4000-9032-00000000000${i}`);
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ${P.map((id, i) => `('${id}', '{"display_name":"GC ${i + 1}"}')`).join(',')}`);
+  const tid = (await db.query(`insert into public.tournaments (slug, title, team_size, max_participants, best_of, format, group_count, advance_per_group, registration_opens_at, registration_closes_at, starts_at, status)
+    values ('grand-champ', '{"en":"Grand Championship","ar":"البطولة الكبرى"}', 1, 16, 3, 'groups_playoffs', 2, 2, now() - interval '2 days', now() + interval '1 hour', now() + interval '2 hours', 'registration') returning id`)).rows[0].id;
+  const reg = {};
+  for (const [i, uid] of P.slice(0, 6).entries()) {
+    reg[uid] = (await db.query(`insert into public.tournament_registrations (tournament_id, user_id, roster, substitutes, status, seed) values ('${tid}', '${uid}', array['${uid}']::uuid[], ${i === 0 ? `array['${P[6]}','${P[7]}']::uuid[]` : `'{}'`}, 'registered', ${i + 1}) returning id`)).rows[0].id;
+  }
+  await expectError('032: single-elim generator refuses a groups event', () => as('authenticated', ADMIN, `select public.generate_tournament_bracket('${tid}')`));
+  await expectError('032: players cannot generate groups', () => as('authenticated', P[0], `select public.generate_group_stage('${tid}')`));
+  const made = (await as('authenticated', ADMIN, `select public.generate_group_stage('${tid}') as n`)).rows[0].n;
+  const groups = (await db.query(`select group_label, count(*)::int n from public.tournament_registrations where tournament_id = '${tid}' group by 1 order by 1`)).rows;
+  check('032: snake seeding into 2 groups of 3, round robin = 6 matches', made === 6 && groups.length === 2 && groups.every((g) => g.n === 3));
+  check('032: seeds 1 and 2 in different groups', (await db.query(`select count(distinct group_label)::int n from public.tournament_registrations where id in ('${reg[P[0]]}', '${reg[P[1]]}')`)).rows[0].n === 2);
+  const gm = (await db.query(`select id, participant_a, participant_b from public.tournament_matches where tournament_id = '${tid}' and stage = 'group'`)).rows;
+  check('032: every pair meets once', new Set(gm.map((m) => [m.participant_a, m.participant_b].sort().join())).size === 6);
+  await expectError('032: playoffs wait for the groups', () => as('authenticated', ADMIN, `select public.generate_playoffs('${tid}')`));
+  // Lower seed index wins every group match 2-1 or 2-0.
+  const seedOf = Object.fromEntries(P.slice(0, 6).map((u, i) => [reg[u], i]));
+  for (const m of gm) {
+    const aWins = seedOf[m.participant_a] < seedOf[m.participant_b];
+    await as('authenticated', ADMIN, `select public.admin_resolve_match('${m.id}', '${aWins ? m.participant_a : m.participant_b}', ${aWins ? 2 : 1}::smallint, ${aWins ? 1 : 2}::smallint, 'ok')`);
+  }
+  const st = (await as('anon', null, `select * from public.get_group_standings('${tid}')`)).rows;
+  const top = st.filter((r) => r.rank === 1);
+  check('032: standings give 1 point per win', top.length === 2 && top.every((r) => r.points === 2 && r.wins === 2 && r.played === 2 && r.game_diff === 2)
+    && st.filter((r) => r.rank === 3).every((r) => r.points === 0 && r.losses === 2));
+  check('032: tournament still running after groups', (await db.query(`select status from public.tournaments where id = '${tid}'`)).rows[0].status === 'in_progress');
+  check('032: playoffs bracket of 4 teams', (await as('authenticated', ADMIN, `select public.generate_playoffs('${tid}') as n`)).rows[0].n === 3);
+  const po = (await db.query(`select m.round, m.participant_a, m.participant_b, ra.group_label ga, rb.group_label gb from public.tournament_matches m
+    left join public.tournament_registrations ra on ra.id = m.participant_a left join public.tournament_registrations rb on rb.id = m.participant_b
+    where m.tournament_id = '${tid}' and m.stage = 'playoff' and m.round = 1`)).rows;
+  check('032: semifinals cross groups (A1 vs B2, B1 vs A2)', po.length === 2 && po.every((m) => m.ga !== m.gb));
+  // Line-up swap with a substitute.
+  await expectError('032: other players cannot change a line-up', () => as('authenticated', P[1], `select public.swap_substitute('${reg[P[0]]}', '${P[0]}', '${P[6]}')`));
+  const sw = (await as('authenticated', P[0], `select roster, substitutes from public.swap_substitute('${reg[P[0]]}', '${P[0]}', '${P[6]}')`)).rows[0];
+  check('032: captain swaps a starter with a substitute', sw.roster[0] === P[6] && sw.substitutes.includes(P[0]));
+  const pm = (await db.query(`select id from public.tournament_matches where tournament_id = '${tid}' and stage = 'playoff' and status = 'ready' limit 1`)).rows[0];
+  await as('authenticated', ADMIN, `select public.admin_set_match_time('${pm.id}', now() + interval '3 hours')`);
+  check('032: admin schedules a match', (await db.query(`select scheduled_at is not null as ok from public.tournament_matches where id = '${pm.id}'`)).rows[0].ok === true);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

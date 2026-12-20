@@ -24,6 +24,9 @@ export interface TournamentRow {
   starts_at: string;
   status: TournamentStatus;
   created_at: string;
+  format: 'single_elimination' | 'groups_playoffs';
+  group_count: number;
+  advance_per_group: number;
 }
 
 export interface ActionableMatchRow {
@@ -41,6 +44,8 @@ export interface ActionableMatchRow {
   scheduled_at: string | null;
   needs_referee: boolean;
   forfeit: boolean;
+  stage: 'group' | 'playoff';
+  group_label: string | null;
 }
 
 export interface OpenDisputeRow {
@@ -71,7 +76,7 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
   const [tournamentsRes, regsRes, matchesRes, disputesRes, refereesRes] = await Promise.all([
     db
       .from('tournaments')
-      .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at')
+      .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at,format,group_count,advance_per_group')
       .is('deleted_at', null)
       .order('starts_at', { ascending: false })
       .limit(50),
@@ -81,11 +86,11 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
       .in('status', ['pending_payment', 'registered']),
     db
       .from('tournament_matches')
-      .select('id,tournament_id,round,position,participant_a,participant_b,score_a,score_b,status,evidence_path,reported_at,scheduled_at,needs_referee,forfeit')
+      .select('id,tournament_id,round,position,participant_a,participant_b,score_a,score_b,status,evidence_path,reported_at,scheduled_at,needs_referee,forfeit,stage,group_label')
       .in('status', ['disputed', 'awaiting_confirmation', 'ready'])
       .order('needs_referee', { ascending: false })
       .order('status', { ascending: true })
-      .limit(40),
+      .limit(80),
     db
       .from('match_disputes')
       .select('id,match_id,reason,evidence_path,created_at')
@@ -163,6 +168,9 @@ export async function createTournament(db: SupabaseClient, input: TournamentInpu
     team_size: input.teamSize,
     max_participants: input.maxParticipants,
     best_of: input.bestOf,
+    format: input.format ?? 'single_elimination',
+    group_count: input.groupCount ?? 2,
+    advance_per_group: input.advancePerGroup ?? 2,
     entry_fee_egp: input.entryFeeEgp,
     registration_opens_at: new Date(input.registrationOpensAt).toISOString(),
     registration_closes_at: new Date(input.registrationClosesAt).toISOString(),
@@ -220,4 +228,26 @@ export async function removeReferee(db: SupabaseClient, tournamentId: string, us
   const { error } = await db.from('tournament_referees').delete().eq('tournament_id', tournamentId).eq('user_id', userId);
   if (error) return fail(mapDbError(error) ?? 'unknown');
   return ok(undefined);
+}
+
+export async function rpcVoid(db: SupabaseClient, fn: string, args: Record<string, unknown>): Promise<Result<void>> {
+  const { error } = await db.rpc(fn, args);
+  if (error) return fail(mapDbError(error) ?? (error.message.includes('still open') ? 'conflict' : 'invalid'));
+  return ok(undefined);
+}
+
+/** Registration id → display label (team name or player name) for the referee queue. */
+export async function participantLabels(db: SupabaseClient, ids: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (!ids.length) return out;
+  const { data } = await db.from('tournament_registrations').select('id,user_id,team_id').in('id', ids);
+  const rows = (data ?? []) as { id: string; user_id: string; team_id: string | null }[];
+  const [teams, profs] = await Promise.all([
+    db.from('teams').select('id,name,tag').in('id', rows.map((r) => r.team_id).filter((x): x is string => Boolean(x))),
+    db.from('profiles').select('id,display_name').in('id', rows.map((r) => r.user_id)),
+  ]);
+  const tm = new Map(((teams.data ?? []) as { id: string; name: string; tag: string }[]).map((t) => [t.id, `[${t.tag}] ${t.name}`]));
+  const pm = new Map(((profs.data ?? []) as { id: string; display_name: string | null }[]).map((p) => [p.id, p.display_name ?? 'Player']));
+  for (const r of rows) out.set(r.id, (r.team_id ? tm.get(r.team_id) : null) ?? pm.get(r.user_id) ?? r.id.slice(0, 8));
+  return out;
 }

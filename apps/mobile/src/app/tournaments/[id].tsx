@@ -38,6 +38,9 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import {
   getCaptainSide,
   groupMatchesByRound,
+  isGroupsFormat,
+  playoffMatches,
+  todaysMatches,
   MAX_DISPUTE_REASON,
   MIN_DISPUTE_REASON,
   requiredWinsForBestOf,
@@ -51,6 +54,7 @@ import {
   type TournamentActionError,
   type TournamentMatchItem,
 } from '@/domain/tournaments/rules';
+import { GroupStage } from '@/features/tournaments/GroupStage';
 import { MyMatchPanel } from '@/features/tournaments/MyMatchPanel';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -88,6 +92,8 @@ type ActiveModal =
   | { kind: 'dispute'; match: TournamentMatchItem }
   | null;
 
+type TabKey = DetailTab | 'groups';
+
 export default function TournamentDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const tournamentId = typeof id === 'string' ? id : '';
@@ -99,7 +105,7 @@ export default function TournamentDetailScreen() {
 
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<DetailTab>('overview');
+  const [tab, setTab] = useState<TabKey>('overview');
 
   // Modal state for Reporting / Disputing a match
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -128,7 +134,9 @@ export default function TournamentDetailScreen() {
     () => new Map((detail?.participants ?? []).map((p) => [p.registrationId, p])),
     [detail?.participants],
   );
-  const rounds = useMemo(() => groupMatchesByRound(detail?.matches ?? []), [detail?.matches]);
+  const rounds = useMemo(() => groupMatchesByRound(playoffMatches(detail?.matches ?? [])), [detail?.matches]);
+  const groupsFormat = detail ? isGroupsFormat(detail.tournament) : false;
+  const tabs: TabKey[] = groupsFormat ? ['overview', 'groups', 'bracket', 'schedule', 'players'] : [...DETAIL_TABS];
 
   const refreshAll = async () => {
     await Promise.all([
@@ -339,11 +347,12 @@ export default function TournamentDetailScreen() {
             <>
               {/* Tabs */}
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsRow}>
-                {DETAIL_TABS.map((k) => {
+                {tabs.map((k) => {
                   const active = tab === k;
                   const label = {
                     overview: isAr ? 'نظرة عامة' : 'Overview',
-                    bracket: isAr ? 'المواجهات' : 'Bracket',
+                    groups: isAr ? 'المجموعات' : 'Groups',
+                    bracket: groupsFormat ? (isAr ? 'الأدوار الإقصائية' : 'Playoffs') : isAr ? 'المواجهات' : 'Bracket',
                     schedule: isAr ? 'المواعيد' : 'Schedule',
                     players: isAr ? `المشاركين (${detail.participants.length})` : `Players (${detail.participants.length})`,
                   }[k];
@@ -371,6 +380,20 @@ export default function TournamentDetailScreen() {
                   tx={tx}
                   opponentName={(rid) => (rid ? participantById.get(rid)?.label ?? null : null)}
                 />
+              ) : null}
+              {todaysMatches(detail.matches, Date.now()).length ? (
+                <GradientCard contentStyle={styles.block}>
+                  <Text style={styles.todayTitle}>{isAr ? 'ماتشات اليوم • TODAY’S MATCHES' : 'Today’s matches'}</Text>
+                  {todaysMatches(detail.matches, Date.now()).map((m) => (
+                    <View key={m.id} style={styles.todayRow}>
+                      <Text style={styles.todayTeam} numberOfLines={1}>{m.participantA ? participantById.get(m.participantA)?.label ?? '—' : '—'}</Text>
+                      <Text numeric style={styles.todayMid}>
+                        {m.status === 'completed' ? `${m.scoreA ?? 0} - ${m.scoreB ?? 0}` : new Date(m.scheduledAt!).toLocaleTimeString(isAr ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}
+                      </Text>
+                      <Text style={[styles.todayTeam, { textAlign: 'right' }]} numberOfLines={1}>{m.participantB ? participantById.get(m.participantB)?.label ?? '—' : '—'}</Text>
+                    </View>
+                  ))}
+                </GradientCard>
               ) : null}
               {/* Hero Summary */}
               <GradientCard variant="highlight" contentStyle={styles.block}>
@@ -496,6 +519,17 @@ export default function TournamentDetailScreen() {
                 </GradientCard>
               ) : null}
               </>
+              ) : null}
+
+              {tab === 'groups' && detail ? (
+                <GroupStage
+                  tournamentId={tournamentId}
+                  matches={detail.matches}
+                  participants={detail.participants}
+                  advance={detail.tournament.advancePerGroup ?? 2}
+                  isAr={isAr}
+                  myRegId={myRegId}
+                />
               ) : null}
 
               {tab === 'bracket' ? (
@@ -794,6 +828,10 @@ export default function TournamentDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  todayRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.border, direction: 'ltr' },
+  todayTeam: { flex: 1, color: colors.text, fontSize: fontSize.sm },
+  todayTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
+  todayMid: { minWidth: 64, textAlign: 'center', color: colors.goldHighlight, fontSize: fontSize.sm },
   root: { flex: 1 },
   flex: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },

@@ -5,12 +5,15 @@ import {
   createTournamentAction,
   addRefereeAction,
   finalizeStaleReportsAction,
+  generateGroupsAction,
+  generatePlayoffsAction,
+  setMatchTimeAction,
   removeRefereeAction,
   generateBracketAction,
   resolveMatchAction,
   updateTournamentStatusAction,
 } from '@/features/tournaments/actions';
-import { loadTournamentsDashboard, type TournamentsDashboardData } from '@/features/tournaments/repository';
+import { loadTournamentsDashboard, participantLabels, type TournamentsDashboardData } from '@/features/tournaments/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -42,6 +45,7 @@ export default async function TournamentsPage({
   const dashboard: TournamentsDashboardData = loaded.data;
   const { tournaments, refereesByTournament, registrationCounts, matches, disputesByMatch, evidenceUrls } = dashboard;
   const tournamentById = new Map(tournaments.map((t) => [t.id, t]));
+  const labels = await participantLabels(db, [...new Set(matches.flatMap((m) => [m.participant_a, m.participant_b]).filter((x): x is string => Boolean(x)))]);
   const openRegCount = tournaments.filter((t) => t.status === 'registration').length;
   const inProgressCount = tournaments.filter((t) => t.status === 'in_progress').length;
   const disputedCount = matches.filter((m) => m.status === 'disputed').length;
@@ -167,6 +171,21 @@ export default async function TournamentsPage({
             />
           </div>
           <div>
+            <label className="mb-1 block text-xs font-semibold text-muted">{isAr ? 'النظام' : 'Format'}</label>
+            <select name="format" defaultValue="groups_playoffs" className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink">
+              <option value="groups_playoffs">{isAr ? 'مجموعات ثم أدوار إقصائية (البطولة الكبرى)' : 'Groups then playoffs (Grand Championship)'}</option>
+              <option value="single_elimination">{isAr ? 'خروج المغلوب مباشرة' : 'Single elimination'}</option>
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-muted">{isAr ? 'عدد المجموعات' : 'Groups'}</label>
+            <input name="group_count" type="number" min={1} max={8} defaultValue={2} className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink" />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-muted">{isAr ? 'المتأهلين من كل مجموعة' : 'Advance per group'}</label>
+            <input name="advance_per_group" type="number" min={1} max={4} defaultValue={2} className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink" />
+          </div>
+          <div>
             <label className="mb-1 block text-xs font-semibold text-muted">Best Of</label>
             <select
               name="best_of"
@@ -275,7 +294,7 @@ export default async function TournamentsPage({
                     <div>
                       <h3 className="font-display text-base font-bold text-ink">{title}</h3>
                       <p className="ltr-term text-xs text-faint">
-                        {t.slug} • {t.team_size === 5 ? '5v5' : '1v1'} • BO{t.best_of}
+                        {t.slug} • {t.team_size === 5 ? '5v5' : '1v1'} • BO{t.best_of}{t.format === 'groups_playoffs' ? ` • ${t.group_count}G/${t.advance_per_group}↑` : ''}
                       </p>
                     </div>
                     <StatusPill
@@ -339,7 +358,26 @@ export default async function TournamentsPage({
                   ) : null}
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {t.status === 'registration' ? (
+                    {t.format === 'groups_playoffs' && t.status === 'registration' ? (
+                      <form action={generateGroupsAction}>
+                        <input type="hidden" name="id" value={t.id} />
+                        <button type="submit" className="btn-esports text-xs">
+                          {isAr ? 'اقفل التسجيل واعمل قرعة المجموعات' : 'Close registration & draw groups'}
+                        </button>
+                      </form>
+                    ) : null}
+                    {t.format === 'groups_playoffs' && t.status === 'in_progress' ? (
+                      <form action={generatePlayoffsAction} className="flex items-center gap-2">
+                        <input type="hidden" name="id" value={t.id} />
+                        <label className="flex items-center gap-1 text-xs text-muted">
+                          <input type="checkbox" name="force" /> {isAr ? 'حتى لو فيه ماتشات مفتوحة' : 'even with open matches'}
+                        </label>
+                        <button type="submit" className="btn-gold text-xs">
+                          {isAr ? 'اعمل الأدوار الإقصائية' : 'Generate playoffs'}
+                        </button>
+                      </form>
+                    ) : null}
+                    {t.format !== 'groups_playoffs' && t.status === 'registration' ? (
                       <form action={generateBracketAction}>
                         <input type="hidden" name="id" value={t.id} />
                         <button type="submit" className="btn-esports text-xs">
@@ -388,10 +426,10 @@ export default async function TournamentsPage({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-ink">
-                        {tour ? (isAr ? tour.title.ar : tour.title.en) : m.tournament_id} — Round {m.round} #{m.position + 1}
+                        {tour ? (isAr ? tour.title.ar : tour.title.en) : m.tournament_id} — {m.stage === 'group' ? `${isAr ? 'مجموعة' : 'Group'} ${m.group_label} · R${m.round}` : `Playoff R${m.round} #${m.position + 1}`}
                       </p>
                       <p className="ltr-term text-xs text-muted">
-                        A: {m.participant_a ?? 'TBD'} vs B: {m.participant_b ?? 'TBD'} (BO{tour?.best_of ?? 1})
+                        A: {(m.participant_a && labels.get(m.participant_a)) ?? m.participant_a ?? 'TBD'} vs B: {(m.participant_b && labels.get(m.participant_b)) ?? m.participant_b ?? 'TBD'} (BO{tour?.best_of ?? 1}){m.scheduled_at ? ` · ${new Date(m.scheduled_at).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'short', timeStyle: 'short' })}` : ''}
                       </p>
                     </div>
                     <div className="flex gap-2">
@@ -423,6 +461,13 @@ export default async function TournamentsPage({
                     ) : null}
                   </div>
 
+                  {m.participant_a && m.participant_b ? (
+                    <form action={setMatchTimeAction} className="mt-3 flex flex-wrap items-center gap-2">
+                      <input type="hidden" name="match_id" value={m.id} />
+                      <input name="at" type="datetime-local" required className="rounded-xl border border-line bg-surface-deep px-3 py-2 text-xs text-ink" />
+                      <button type="submit" className="btn-esports text-xs">{isAr ? 'حدد معاد الماتش (القاهرة)' : 'Set match time (Cairo)'}</button>
+                    </form>
+                  ) : null}
                   {m.participant_a && m.participant_b ? (
                     <form action={resolveMatchAction} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-5">
                       <input type="hidden" name="match_id" value={m.id} />

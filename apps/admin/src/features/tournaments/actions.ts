@@ -15,6 +15,7 @@ import {
 import { notifyPlayers } from '@/features/notifications/dispatcher';
 import { matchResolvedPayload, tournamentBracketReadyPayload } from '@/features/notifications/domain/notifications';
 import {
+  rpcVoid,
   addReferee,
   createTournament,
   removeReferee,
@@ -48,6 +49,9 @@ export async function createTournamentAction(fd: FormData): Promise<void> {
     registrationOpensAt: String(fd.get('registration_opens_at') ?? ''),
     registrationClosesAt: String(fd.get('registration_closes_at') ?? ''),
     startsAt: String(fd.get('starts_at') ?? ''),
+    format: String(fd.get('format') ?? '') === 'groups_playoffs' ? 'groups_playoffs' : 'single_elimination',
+    groupCount: Number(fd.get('group_count') ?? 2),
+    advancePerGroup: Number(fd.get('advance_per_group') ?? 2),
   });
   if (!parsed.ok) go({ error: parsed.error });
 
@@ -161,4 +165,53 @@ export async function removeRefereeAction(fd: FormData): Promise<void> {
   if (!res.ok) go({ error: res.error });
   revalidatePath('/tournaments');
   go({ notice: 'referee_removed' });
+}
+
+export async function generateGroupsAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const id = String(fd.get('id') ?? '');
+  if (!UUID.test(id)) go({ error: 'invalid_request' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await rpcVoid(db, 'generate_group_stage', { p_tournament_id: id });
+  if (!res.ok) go({ error: res.error });
+  const [tRes, rRes] = await Promise.all([
+    db.from('tournaments').select('title').eq('id', id).maybeSingle(),
+    db.from('tournament_registrations').select('user_id').eq('tournament_id', id).eq('status', 'registered'),
+  ]);
+  const tourTitle = (tRes.data?.title ?? {}) as { ar?: string; en?: string };
+  await notifyPlayers(db, ((rRes.data ?? []) as { user_id: string }[]).map((r) => r.user_id), tournamentBracketReadyPayload(id, tourTitle.ar ?? 'البطولة', tourTitle.en ?? 'Tournament'));
+  revalidatePath('/tournaments');
+  go({ notice: 'groups_generated' });
+}
+
+export async function generatePlayoffsAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const id = String(fd.get('id') ?? '');
+  const force = String(fd.get('force') ?? '') === 'on';
+  if (!UUID.test(id)) go({ error: 'invalid_request' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await rpcVoid(db, 'generate_playoffs', { p_tournament_id: id, p_force: force });
+  if (!res.ok) go({ error: res.error === 'conflict' ? 'groups_open' : res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'playoffs_generated' });
+}
+
+export async function setMatchTimeAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const id = String(fd.get('match_id') ?? '');
+  const at = String(fd.get('at') ?? '');
+  const ms = Date.parse(at);
+  if (!UUID.test(id) || !Number.isFinite(ms)) go({ error: 'invalid_request' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  // datetime-local has no zone: treat it as Cairo time (with Egypt's summer time when it applies).
+  const zone = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'shortOffset' }).formatToParts(new Date(ms)).find((p) => p.type === 'timeZoneName')?.value ?? 'GMT+2';
+  const hours = Number(zone.replace('GMT', '') || '0');
+  const iso = `${at.length === 16 ? `${at}:00` : at}${hours >= 0 ? '+' : '-'}${String(Math.abs(hours)).padStart(2, '0')}:00`;
+  const res = await rpcVoid(db, 'admin_set_match_time', { p_match_id: id, p_at: iso });
+  if (!res.ok) go({ error: res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'match_scheduled' });
 }
