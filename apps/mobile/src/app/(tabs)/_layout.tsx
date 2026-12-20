@@ -42,6 +42,11 @@ const BAR_INSET = 12;
 const INDICATOR_W = 26;
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
+/** React Navigation passes its tab navigator helpers to every custom tab bar at runtime. */
+interface TabNavigationHelpers {
+  emit: (event: { type: 'tabPress' | 'tabLongPress'; target?: string; canPreventDefault?: boolean }) => { defaultPrevented: boolean };
+  navigate: (name: string, params?: object) => void;
+}
 
 const tapFeedback = () => {
   if (Platform.OS !== 'web') void Haptics.selectionAsync();
@@ -108,7 +113,9 @@ function TacticalBarBackground() {
 }
 
 /** Floating tactical tab bar with a gold indicator that slides to the active tab. */
-function TacticalTabBar({ state, descriptors, navigation }: TabBarProps) {
+function TacticalTabBar(props: TabBarProps) {
+  const { state, descriptors } = props;
+  const navigation = (props as unknown as { navigation: TabNavigationHelpers }).navigation;
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const [width, setWidth] = useState(0);
@@ -146,7 +153,7 @@ function TacticalTabBar({ state, descriptors, navigation }: TabBarProps) {
           const onPress = () => {
             tapFeedback();
             const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params as object | undefined);
           };
           const onLongPress = () => navigation.emit({ type: 'tabLongPress', target: route.key });
           const Icon = TAB_ICONS[route.name] ?? Home;
