@@ -672,7 +672,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const [p1, p2] = [players[6], players[7]];
   const nums = (await db.query(`select id, player_number from public.profiles where id in ('${p1}', '${p2}')`)).rows;
   const n1 = nums.find((r) => r.id === p1).player_number;
-  check('018: every profile has a public player number', nums.length === 2 && nums.every((r) => Number(r.player_number) >= 10001));
+  check('018: every profile has a public player number', nums.length === 2 && nums.every((r) => Number(r.player_number) >= 1));
   await expectError('018: a player cannot change their number', () => as('authenticated', p1, `update public.profiles set player_number = 1 where id = '${p1}'`));
   check('018: guests can open a player card', (await as('anon', null, `select * from public.get_player_card(${n1})`)).rows[0]?.display_name !== undefined);
   check('018: the card shows no balances', !('coins_balance' in ((await as('anon', null, `select * from public.get_player_card(${n1})`)).rows[0] ?? {})));
@@ -1112,6 +1112,22 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', REF, `select public.admin_resolve_match('${fin.id}', '${finNow.participant_a}', 2::smallint, 1::smallint, 'Both late; replay agreed')`);
   check('028: a referee decision finishes the tournament', (await db.query(`select status, winner_registration_id from public.tournaments where id = '${tid}'`)).rows[0].winner_registration_id === finNow.participant_a);
   check('028: match updates count as tournament notifications', (await db.query(`select public.notification_category('match_update') as c`)).rows[0].c === 'tournaments');
+}
+
+// 029: player numbers from #1 + profile photos
+{
+  const nums = (await db.query(`select player_number from public.profiles order by player_number`)).rows.map((r) => Number(r.player_number));
+  check('029: player numbers start at 1 and stay unique', nums[0] >= 1 && nums.every((n) => n < 10000) && new Set(nums).size === nums.length);
+  const AV = '00000000-0000-4000-9029-000000000001';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${AV}', '{"display_name":"Avatar Amr"}')`);
+  const mine = Number((await db.query(`select player_number from public.profiles where id = '${AV}'`)).rows[0].player_number);
+  check('029: new players continue after the highest number', mine === Math.max(...nums) + 1);
+  await as('authenticated', AV, `update public.profiles set avatar_url = '${AV}/avatar-1734.webp' where id = '${AV}'`);
+  check('029: a player can set their own photo path', (await db.query(`select avatar_url from public.profiles where id = '${AV}'`)).rows[0].avatar_url === `${AV}/avatar-1734.webp`);
+  await expectError("029: photo must be in the player's own folder", () => as('authenticated', AV, `update public.profiles set avatar_url = '${ADMIN}/avatar-1.webp' where id = '${AV}'`));
+  await expectError('029: photo cannot be an outside URL', () => as('authenticated', AV, `update public.profiles set avatar_url = 'https://evil.example/a.png' where id = '${AV}'`));
+  await expectError('029: number still cannot change', () => as('authenticated', AV, `update public.profiles set player_number = 999 where id = '${AV}'`));
+  check('029: avatars bucket is public', (await db.query(`select public from storage.buckets where id = 'avatars'`)).rows[0]?.public === true);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

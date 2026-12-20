@@ -340,3 +340,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - App: `domain/tournaments/matchOps.ts` (+ tests), `services/tournaments/matchOpsService.ts`, `features/tournaments/MyMatchPanel.tsx` on the tournament overview tab (check-in, reschedule quick picks, accept/decline, withdraw), typed `match_action` analytics.
 - Admin: referees per tournament (add by player number, remove), "Double no-show" flag first in the referee queue.
 - PGlite tests cover the window, the no-show job, reschedule rules and privacy, running withdrawal, referee permissions and the tournament finishing.
+
+## 2026-12-20 — Owner UI round: profile photo, #1 numbering, META showcase, podium, 3D heroes
+- Migration 029: player numbers renumbered to start at #1 (same order; identity continues from the next number), public `avatars` bucket (own folder, ≤2 MB), `profiles.avatar_url` holds a checked storage path, `get_xp_leaderboard` returns `avatar_path`.
+- Profile: tap the avatar to choose/remove a photo (square crop), new forged XP card (level hex, segmented bar with sheen, XP left), faceted SVG gems for level / XP / player ID.
+- Edit account: identity card with photo + name, hex-icon sections (country, playstyle, MLBB account), links to profile details and privacy.
+- Home: "META S+" broadcast showcase (chrome backdrop word with glow, rotating light, floating hero in a fixed box so every hero is the same size, name plate + tier/patch badges, win-rate slot ready with no fake number, radar with native Arabic labels, fanned mini cards, swipe + auto-advance). Leaderboard → podium for top 3, rows #4–#5, link to the full ranking. "Strongest counters" removed from Home (still on each hero's page).
+- Heroes grid: extruded 3D tier cards tilted in perspective, lit plinth, press-to-lift, and a patch-stamped META ribbon (`META 2.2.23`).

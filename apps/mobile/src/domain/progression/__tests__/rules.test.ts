@@ -23,7 +23,9 @@ describe('progression rules', () => {
     assert.equal(formatPlayerNumber(10001), '#10001');
     assert.equal(parsePlayerNumber('#10001'), 10001);
     assert.equal(parsePlayerNumber('١٠٠٠٢'), 10002);
-    assert.equal(parsePlayerNumber('12'), null);
+    assert.equal(parsePlayerNumber('#7'), 7);
+    assert.equal(parsePlayerNumber('0'), null);
+    assert.equal(parsePlayerNumber('12'), 12);
     assert.equal(parsePlayerNumber('abc'), null);
   });
 

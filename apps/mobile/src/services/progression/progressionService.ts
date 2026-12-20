@@ -81,6 +81,7 @@ export async function getXpLeaderboard(limit = 50): Promise<LeaderboardEntry[]> 
     countryCode: String(r.country_code ?? 'EG'),
     level: num(r.level) || 1,
     xp: num(r.xp),
+    avatarPath: typeof r.avatar_path === 'string' ? r.avatar_path : null,
   }));
 }
 

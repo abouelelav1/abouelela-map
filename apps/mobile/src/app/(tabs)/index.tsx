@@ -62,7 +62,6 @@ export default function HomeScreen() {
         <SlantedTournamentCard />
         <HomeSponsoredBanner />
         <TopPlayersStrip />
-        <TopCounters onOpen={openHero} />
         <KpiRow />
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </ScrollView>

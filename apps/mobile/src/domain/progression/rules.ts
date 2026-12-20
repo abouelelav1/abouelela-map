@@ -27,6 +27,8 @@ export interface LeaderboardEntry {
   countryCode: string;
   level: number;
   xp: number;
+  /** Storage path of the player's photo (public `avatars` bucket), if any. */
+  avatarPath?: string | null;
 }
 
 export type AchievementCategory = 'general' | 'tournament' | 'community' | 'draft' | 'knowledge' | 'season';
@@ -49,16 +51,17 @@ export interface Streak {
   lastCheckIn: string | null;
 }
 
-/** "#10001" — the public MOBA PRO ID players share. */
+/** "#1" — the public MOBA PRO ID players share (numbers start at 1). */
 export const formatPlayerNumber = (n: number) => `#${Math.trunc(n)}`;
 
-/** Accepts "#10001", "10001" or Arabic-Indic digits; null when it is not a player number. */
+/** Accepts "#12", "12" or Arabic-Indic digits; null when it is not a player number. */
 export function parsePlayerNumber(raw: string): number | null {
   const digits = raw
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[#\s]/g, '');
-  if (!/^\d{5,12}$/.test(digits)) return null;
-  return Number(digits);
+  if (!/^\d{1,12}$/.test(digits)) return null;
+  const n = Number(digits);
+  return n >= 1 ? n : null;
 }
 
 /** Same rule as public.player_level(): 500 XP per level, capped at 100. */

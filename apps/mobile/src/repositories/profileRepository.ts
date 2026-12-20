@@ -19,6 +19,8 @@ export interface PlayerProfile {
   favoriteRoles: HeroRole[];
   favoriteHeroIds: string[];
   createdAt: string;
+  /** Storage path in the public `avatars` bucket, or null. */
+  avatarPath: string | null;
   gameAccount: GameAccount | null;
 }
 
@@ -44,6 +46,7 @@ interface ProfileRow {
   favorite_roles: HeroRole[] | null;
   favorite_hero_ids: string[] | null;
   created_at: string;
+  avatar_url: string | null;
 }
 interface GameAccountRow {
   mlbb_user_id: string;
@@ -57,7 +60,7 @@ export class SupabaseProfileRepository implements ProfileRepository {
 
   async getMine(userId: string): Promise<PlayerProfile | null> {
     const [profile, account] = await Promise.all([
-      this.client.from('profiles').select('id, display_name, country_code, preferred_locale, favorite_roles, favorite_hero_ids, created_at').eq('id', userId).maybeSingle<ProfileRow>(),
+      this.client.from('profiles').select('id, display_name, country_code, preferred_locale, favorite_roles, favorite_hero_ids, created_at, avatar_url').eq('id', userId).maybeSingle<ProfileRow>(),
       this.client.from('game_accounts').select('mlbb_user_id, server_id, in_game_name, is_verified').eq('user_id', userId).eq('is_primary', true).maybeSingle<GameAccountRow>(),
     ]);
     if (profile.error) throw new Error(profile.error.message);
@@ -72,6 +75,7 @@ export class SupabaseProfileRepository implements ProfileRepository {
       favoriteRoles: p.favorite_roles ?? [],
       favoriteHeroIds: p.favorite_hero_ids ?? [],
       createdAt: p.created_at,
+      avatarPath: p.avatar_url ?? null,
       gameAccount: account.data
         ? { mlbbUserId: account.data.mlbb_user_id, serverId: account.data.server_id, inGameName: account.data.in_game_name, isVerified: account.data.is_verified }
         : null,

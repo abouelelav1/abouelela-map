@@ -1,73 +1,143 @@
 import type { Hero } from '@abouelela/shared';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Defs, LinearGradient, Polygon, Stop } from 'react-native-svg';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Svg, { Defs, Ellipse, LinearGradient, Polygon, RadialGradient, Stop } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
+import { patchMetaBadge } from '@/domain/heroes/radar';
 import { useLocalized } from '@/hooks/useLocalized';
-import { fontSize, gradients, spacing, tactical, tierGlow, colors } from '@/theme';
+import { colors, fontSize, roleColors, tactical, tierGlow } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 import { Text } from './AppText';
-import { HeroAvatar } from './HeroAvatar';
+import { HeroArtwork } from './HeroArtwork';
 import { chamferPoints } from './TacticalFrame';
 
-/** Chamfered gunmetal hero tile with a border and glow in its tier colour (heroes grid). */
+const DEPTH = 6;
+const CUT = 12;
+
+/**
+ * 3D hero tile for the heroes grid: an extruded chamfered card in the hero's tier colour, tilted
+ * back in perspective, with the portrait standing on a lit plinth. Pressing straightens and lifts
+ * it. Meta heroes get a corner ribbon stamped with the patch they are meta in.
+ */
 export function TierHeroCard({ hero, onPress }: { hero: Hero; onPress: () => void }) {
   const { t } = useTranslation();
   const l = useLocalized();
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const glow = hero.tier ? tierGlow[hero.tier] : tierGlow.none;
+  const tier = hero.tier;
+  const edge = tier ? tierGlow[tier] : tierGlow.none;
+  const role = roleColors[hero.roles[0] ?? 'fighter'];
   const name = l(hero.name);
+  const meta = patchMetaBadge(hero);
+  const press = useSharedValue(0);
+  const tilt = useAnimatedStyle(() => ({
+    transform: [
+      { perspective: 700 },
+      { rotateX: `${10 - press.value * 10}deg` },
+      { translateY: -press.value * 4 },
+      { scale: 1 + press.value * 0.04 },
+    ],
+  }));
+
+  const w = size.w;
+  const h = size.h;
+  const art = Math.max(0, Math.min(96, w - 26));
+
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={() => (press.value = withSpring(1, { damping: 14, stiffness: 220 }))}
+      onPressOut={() => (press.value = withSpring(0, { damping: 14, stiffness: 180 }))}
       accessibilityRole="button"
-      accessibilityLabel={`${name}, ${hero.roles.map((r) => t(`roles.${r}`)).join(' / ')}${hero.tier ? `, Tier ${hero.tier}` : ''}`}
+      accessibilityLabel={`${name}, ${hero.roles.map((r) => t(`roles.${r}`)).join(' / ')}${tier ? `, Tier ${tier}` : ''}${meta ? `, ${meta}` : ''}`}
       onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
-      style={({ pressed }) => [styles.card, { shadowColor: glow }, pressed && styles.pressed]}
+      style={styles.hit}
     >
-      {size.w > 0 ? (
-        <Svg width={size.w} height={size.h} style={StyleSheet.absoluteFill} pointerEvents="none">
-          <Defs>
-            <LinearGradient id={`tier-${hero.id}`} x1="0" y1="0" x2="0" y2="1">
-              {gradients.gunmetal.map((c, i) => (
-                <Stop key={c + i} offset={`${(i / (gradients.gunmetal.length - 1)) * 100}%`} stopColor={c} />
-              ))}
-            </LinearGradient>
-          </Defs>
-          <Polygon points={chamferPoints(size.w, size.h, 10, 1)} fill={`url(#tier-${hero.id})`} stroke={glow} strokeWidth={hero.tier === 'S' ? 2 : 1.5} />
-        </Svg>
-      ) : null}
-      <HeroAvatar hero={hero} size={58} glow={hero.tier === 'S'} />
-      <Text style={styles.name} numberOfLines={1}>
-        {name}
-      </Text>
-      <View style={styles.tierRow}>
-        <View style={[styles.tierPill, { borderColor: glow }]}>
-          <Text style={[styles.tierText, { color: glow }]}>{hero.tier ? `TIER ${hero.tier}` : '—'}</Text>
+      <Animated.View style={[styles.card, tilt, { shadowColor: edge }]}>
+        {w > 0 ? (
+          <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Defs>
+              <LinearGradient id={`face-${hero.id}`} x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor="#221D3D" />
+                <Stop offset="0.6" stopColor={tactical.gunmetal} />
+                <Stop offset="1" stopColor={tactical.gunmetalDeep} />
+              </LinearGradient>
+              <RadialGradient id={`stage-${hero.id}`} cx="50%" cy="42%" r="55%">
+                <Stop offset="0" stopColor={role} stopOpacity={0.45} />
+                <Stop offset="1" stopColor={role} stopOpacity={0} />
+              </RadialGradient>
+              <LinearGradient id={`gloss-${hero.id}`} x1="0" y1="0" x2="1" y2="1">
+                <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.16} />
+                <Stop offset="0.35" stopColor="#FFFFFF" stopOpacity={0} />
+              </LinearGradient>
+            </Defs>
+            {/* Extruded side (depth) */}
+            <Polygon points={chamferPoints(w, h - DEPTH, CUT, 0).split(' ').map((p) => { const [x, y] = p.split(',').map(Number); return `${x},${(y ?? 0) + DEPTH}`; }).join(' ')} fill={edge} fillOpacity={0.35} />
+            {/* Face */}
+            <Polygon points={chamferPoints(w, h - DEPTH, CUT, 1)} fill={`url(#face-${hero.id})`} stroke={edge} strokeWidth={tier === 'S' ? 2 : 1.5} />
+            <Ellipse cx={w / 2} cy={(h - DEPTH) * 0.42} rx={w * 0.46} ry={(h - DEPTH) * 0.36} fill={`url(#stage-${hero.id})`} />
+            {/* Plinth under the portrait */}
+            <Ellipse cx={w / 2} cy={14 + art * 0.92} rx={art * 0.42} ry={7} fill={edge} fillOpacity={0.35} />
+            <Ellipse cx={w / 2} cy={14 + art * 0.92} rx={art * 0.3} ry={4} fill="#FFFFFF" fillOpacity={0.18} />
+            <Polygon points={chamferPoints(w, h - DEPTH, CUT, 3)} fill={`url(#gloss-${hero.id})`} />
+          </Svg>
+        ) : null}
+
+        <View style={[styles.portrait, { width: art, height: art, borderColor: `${edge}AA` }]}>
+          {art > 0 ? <HeroArtwork hero={hero} width={art - 4} height={art - 4} shape="circle" /> : null}
         </View>
-        {hero.isMeta ? <Text style={styles.meta}>META</Text> : null}
-      </View>
+
+        <Text style={styles.name} numberOfLines={1}>
+          {name}
+        </Text>
+        <View style={[styles.tierPill, { borderColor: edge }]}>
+          <Text style={[styles.tierText, { color: edge }]}>{tier ? `TIER ${tier}` : '—'}</Text>
+        </View>
+
+        {meta ? (
+          <View style={styles.ribbonWrap} pointerEvents="none">
+            <View style={styles.ribbon}>
+              <Text style={styles.ribbonText} numberOfLines={1}>
+                {meta}
+              </Text>
+            </View>
+          </View>
+        ) : null}
+      </Animated.View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  hit: { paddingTop: 4 },
   card: {
     alignItems: 'center',
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xs,
-    gap: spacing.xs,
-    minHeight: 132,
-    shadowOpacity: 0.55,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 0 },
+    paddingTop: 12,
+    paddingBottom: 12 + DEPTH,
+    paddingHorizontal: 4,
+    gap: 4,
+    minHeight: 170,
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
   },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-  name: { color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamilyFor('cairo', '700'), lineHeight: 20 },
-  tierRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  tierPill: { paddingHorizontal: 6, borderWidth: 1, backgroundColor: tactical.gunmetalDeep },
+  portrait: { borderRadius: 999, borderWidth: 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', maxWidth: 96, maxHeight: 96 },
+  name: { color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 20, marginTop: 4 },
+  tierPill: { paddingHorizontal: 8, borderWidth: 1, backgroundColor: tactical.gunmetalDeep, transform: [{ skewX: '-12deg' }] },
   tierText: { fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700') },
-  meta: { color: tactical.goldBright, fontSize: 9, fontFamily: fontFamilyFor('rajdhani', '700') },
+  ribbonWrap: { position: 'absolute', top: 0, left: 0, width: 74, height: 74, overflow: 'hidden', direction: 'ltr' },
+  ribbon: {
+    position: 'absolute',
+    top: 14,
+    left: -26,
+    width: 110,
+    paddingVertical: 2,
+    backgroundColor: tactical.goldBright,
+    transform: [{ rotate: '-45deg' }],
+    alignItems: 'center',
+  },
+  ribbonText: { color: '#1A1205', fontSize: 8, fontFamily: fontFamilyFor('rajdhani', '700') },
 });

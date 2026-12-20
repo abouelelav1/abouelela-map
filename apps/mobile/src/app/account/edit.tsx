@@ -1,14 +1,15 @@
 import { HERO_ROLES, type HeroRole } from '@abouelela/shared';
 import { router, type Href } from 'expo-router';
-import { BadgeCheck, Info, Plus, ShieldQuestion, X } from 'lucide-react-native';
+import { BadgeCheck, Camera, ChevronLeft, ChevronRight, Gamepad2, Globe, Info, LockKeyhole, Plus, ShieldQuestion, Sparkles, Swords, X, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { BackHeader } from '@/components/layout/BackHeader';
-import { EmptyState, ErrorState, FormField, HeroAvatar, SkeletonList } from '@/components/ui';
+import { EmptyState, ErrorState, FormField, HeroAvatar, HexIcon, SkeletonList } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -27,7 +28,9 @@ import {
   type FormErrors,
   type ProfileForm,
 } from '@/domain/account/validation';
-import { useMyProfile, useUpdateProfile } from '@/features/account/hooks';
+import { useAvatar, useMyProfile, useUpdateProfile } from '@/features/account/hooks';
+import { initialsOf } from '@/domain/account/avatar';
+import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -74,18 +77,6 @@ export default function EditProfileScreen() {
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.root}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <BackHeader title={t('account.editTitle')} />
-            {userId ? (
-              <Pressable
-                onPress={() => router.push('/account/profile-details' as Href)}
-                accessibilityRole="link"
-                style={({ pressed }) => [styles.detailsLink, pressed && { opacity: 0.8 }]}
-              >
-                <Text style={styles.detailsLinkTitle}>{locale === 'ar' ? 'تفاصيل البروفايل ←' : 'Profile details →'}</Text>
-                <Text style={styles.detailsLinkSub}>
-                  {locale === 'ar' ? 'النبذة، والرانك، واللغات، ووقت اللعب، والإنجازات اللي تعرضها.' : 'Bio, rank, languages, play times and showcased achievements.'}
-                </Text>
-              </Pressable>
-            ) : null}
             {body}
           </ScrollView>
         </KeyboardAvoidingView>
@@ -149,13 +140,44 @@ function Editor({
     router.back();
   };
 
+  const isAr = locale === 'ar';
+  const profile = useMyProfile();
+  const avatar = useAvatar();
+  const avatarPath = profile.data?.avatarPath ?? null;
+  const avatarUri = avatarUrlFor(avatarPath);
+  const changePhoto = () =>
+    avatar.change.mutate(avatarPath, {
+      onError: (e) =>
+        Alert.alert(
+          isAr ? 'صورة البروفايل' : 'Profile photo',
+          e instanceof AvatarFailure && e.code === 'too_large'
+            ? isAr ? 'الصورة كبيرة. اختار صورة أصغر من 2 ميجا.' : 'That photo is too large (max 2 MB).'
+            : e instanceof AvatarFailure && e.code === 'permission'
+              ? isAr ? 'اسمح للتطبيق يفتح الصور.' : 'Allow photo access.'
+              : isAr ? 'معرفناش نرفع الصورة. جرّب تاني.' : 'Could not upload the photo.',
+        ),
+    });
+
   return (
     <>
-      <GradientCard contentStyle={styles.card}>
-        <FormField label={t('account.displayName')} value={form.displayName} onChangeText={(v) => patch({ displayName: v })} error={err('displayName')} hint={t('account.displayNameHint')} maxLength={NAME_MAX + 8} />
+      {/* Identity: photo + name */}
+      <GradientCard variant="highlight" contentStyle={styles.identity}>
+        <Pressable onPress={changePhoto} disabled={avatar.change.isPending} accessibilityRole="button" accessibilityLabel={isAr ? 'تغيير الصورة' : 'Change photo'} style={styles.avatarBox}>
+          {avatarUri ? (
+            <Image source={{ uri: avatarUri }} style={styles.avatarImg} contentFit="cover" transition={200} />
+          ) : (
+            <Text numeric style={styles.avatarInitials}>{initialsOf(form.displayName || '?')}</Text>
+          )}
+          <View style={styles.avatarCam}>
+            <Camera size={13} color={colors.background} />
+          </View>
+        </Pressable>
+        <View style={styles.flex1}>
+          <FormField label={t('account.displayName')} value={form.displayName} onChangeText={(v) => patch({ displayName: v })} error={err('displayName')} hint={t('account.displayNameHint')} maxLength={NAME_MAX + 8} />
+        </View>
       </GradientCard>
 
-      <Section title={t('account.country')}>
+      <Section icon={Globe} title={t('account.country')} subtitle={isAr ? 'بتظهر جنب اسمك وفي الترتيب' : 'Shown next to your name and on rankings'}>
         <View style={styles.chips}>
           {COUNTRIES.map((code) => (
             <Chip key={code} label={`${COUNTRY_NAMES[code].flag} ${COUNTRY_NAMES[code][locale]}`} selected={form.countryCode === code} onPress={() => patch({ countryCode: code })} />
@@ -164,15 +186,15 @@ function Editor({
         {err('countryCode') ? <Text style={styles.error}>{err('countryCode')}</Text> : null}
       </Section>
 
-      <Section title={t('account.favoriteRoles')}>
+      <Section icon={Swords} title={isAr ? 'أسلوب لعبك' : 'Your playstyle'} subtitle={isAr ? `اختار لحد ${MAX_FAVORITE_ROLES} أدوار و ${MAX_FAVORITE_HEROES} أبطال` : `Up to ${MAX_FAVORITE_ROLES} roles and ${MAX_FAVORITE_HEROES} heroes`}>
+        <Text style={styles.subLabel}>{t('account.favoriteRoles')}</Text>
         <View style={styles.chips}>
           {HERO_ROLES.map((role) => (
             <Chip key={role} label={t(`roles.${role}`)} selected={form.favoriteRoles.includes(role)} color={roleColors[role]} onPress={() => toggleRole(role)} />
           ))}
         </View>
-      </Section>
-
-      <Section title={t('account.favoriteHeroes')}>
+        <View style={styles.divider} />
+        <Text style={styles.subLabel}>{t('account.favoriteHeroes')}</Text>
         <View style={styles.heroes}>
           {(heroes.data ?? []).map((hero) => (
             <Pressable
@@ -199,7 +221,7 @@ function Editor({
         </View>
       </Section>
 
-      <Section title={t('account.mlbbSection')}>
+      <Section icon={Gamepad2} title={t('account.mlbbSection')} accent="#67E8F9">
         <View style={[styles.status, showVerified ? styles.statusVerified : styles.statusSelf]}>
           {showVerified ? <BadgeCheck size={16} color={colors.success} /> : <ShieldQuestion size={16} color={colors.goldHighlight} />}
           <Text style={[styles.statusText, { color: showVerified ? colors.success : colors.goldHighlight }]}>{showVerified ? t('account.verified') : t('account.selfReported')}</Text>
@@ -219,6 +241,11 @@ function Editor({
         </View>
       </Section>
 
+      <View style={styles.links}>
+        <LinkRow icon={Sparkles} title={isAr ? 'تفاصيل البروفايل' : 'Profile details'} subtitle={isAr ? 'النبذة، الرانك، اللغات، وقت اللعب، والإنجازات' : 'Bio, rank, languages, play times, achievements'} href="/account/profile-details" isAr={isAr} />
+        <LinkRow icon={LockKeyhole} title={isAr ? 'الخصوصية' : 'Privacy'} subtitle={isAr ? 'مين يشوف بروفايلك ونشاطك' : 'Who sees your profile and activity'} href="/account/privacy" isAr={isAr} accent="#C084FC" />
+      </View>
+
       {update.isError ? <Text style={styles.error}>{t('account.errors.unknown')}</Text> : null}
       <GradientButton label={update.isPending ? t('common.loading') : t('account.save')} onPress={() => void save()} disabled={update.isPending} />
 
@@ -233,14 +260,34 @@ function Editor({
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ icon, title, subtitle, accent, children }: { icon: LucideIcon; title: string; subtitle?: string; accent?: string; children: ReactNode }) {
   return (
     <GradientCard contentStyle={styles.card}>
-      <Text style={styles.sectionTitle} accessibilityRole="header">
-        {title}
-      </Text>
+      <View style={styles.sectionHead}>
+        <HexIcon icon={icon} accent={accent} />
+        <View style={styles.flex1}>
+          <Text style={styles.sectionTitle} accessibilityRole="header">
+            {title}
+          </Text>
+          {subtitle ? <Text style={styles.sectionSub}>{subtitle}</Text> : null}
+        </View>
+      </View>
       {children}
     </GradientCard>
+  );
+}
+
+function LinkRow({ icon, title, subtitle, href, isAr, accent }: { icon: LucideIcon; title: string; subtitle: string; href: string; isAr: boolean; accent?: string }) {
+  const Chevron = isAr ? ChevronLeft : ChevronRight;
+  return (
+    <Pressable onPress={() => router.push(href as Href)} accessibilityRole="link" style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}>
+      <HexIcon icon={icon} size={34} accent={accent} />
+      <View style={styles.flex1}>
+        <Text style={styles.linkTitle}>{title}</Text>
+        <Text style={styles.sectionSub} numberOfLines={1}>{subtitle}</Text>
+      </View>
+      <Chevron size={18} color={colors.textSecondary} />
+    </Pressable>
   );
 }
 
@@ -264,7 +311,19 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
   card: { padding: spacing.lg, gap: spacing.md },
-  sectionTitle: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
+  sectionTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
+  sectionSub: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  subLabel: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
+  divider: { height: 1, backgroundColor: colors.border },
+  identity: { padding: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  avatarBox: { width: 76, height: 76, borderRadius: 38, borderWidth: 2, borderColor: colors.goldHighlight, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  avatarImg: { width: 72, height: 72, borderRadius: 36 },
+  avatarInitials: { color: colors.text, fontSize: 26, fontWeight: fontWeight.bold },
+  avatarCam: { position: 'absolute', bottom: -2, end: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: colors.goldHighlight, borderWidth: 2, borderColor: colors.background, alignItems: 'center', justifyContent: 'center' },
+  links: { gap: spacing.sm },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  linkTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'left' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 6 },
   chipText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
