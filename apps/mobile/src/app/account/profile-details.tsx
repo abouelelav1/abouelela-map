@@ -1,8 +1,10 @@
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { rankBadgeArt } from '@/assets/uiArt';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { EmptyState, ErrorState, FormField, SkeletonList } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
@@ -17,6 +19,7 @@ import {
   PLAY_TIMES,
   PROFILE_LANGUAGES,
   RANK_LABELS,
+  rankBadgeKey,
   SHOWCASE_MAX,
   toggleIn,
   validateDetails,
@@ -71,7 +74,7 @@ export default function ProfileDetailsScreen() {
   );
 }
 
-function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+function Chip({ label, selected, onPress, image }: { label: string; selected: boolean; onPress: () => void; image?: number }) {
   return (
     <Pressable
       onPress={onPress}
@@ -79,7 +82,10 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
       accessibilityState={{ checked: selected }}
       style={[styles.chip, selected && styles.chipOn]}
     >
-      <Text style={[styles.chipText, selected && styles.chipTextOn]}>{label}</Text>
+      <View style={styles.chipRow}>
+        {image ? <Image source={image} style={styles.chipImg} contentFit="contain" /> : null}
+        <Text style={[styles.chipText, selected && styles.chipTextOn]}>{label}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -123,7 +129,16 @@ function Editor({ isAr, form, setForm }: { isAr: boolean; form: ProfileDetails; 
         <View style={styles.wrap}>
           <Chip label={isAr ? 'مش عايز أقول' : 'Prefer not to say'} selected={form.inGameRank === null} onPress={() => setForm({ ...form, inGameRank: null })} />
           {IN_GAME_RANKS.map((r) => (
-            <Chip key={r} label={RANK_LABELS[r]} selected={form.inGameRank === r} onPress={() => setForm({ ...form, inGameRank: r })} />
+            <Chip
+              key={r}
+              label={RANK_LABELS[r]}
+              image={(() => {
+                const key = rankBadgeKey(r);
+                return key ? rankBadgeArt[key] : undefined;
+              })()}
+              selected={form.inGameRank === r}
+              onPress={() => setForm({ ...form, inGameRank: r })}
+            />
           ))}
         </View>
       </GradientCard>
@@ -196,6 +211,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   chipOn: { borderColor: colors.primary, backgroundColor: colors.primaryMuted },
+  chipRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  chipImg: { width: 28, height: 28 },
   chipText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   chipTextOn: { color: colors.text },
 });

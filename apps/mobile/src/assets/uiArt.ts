@@ -21,9 +21,13 @@ export const competeArt = {
 } satisfies Record<string, number>;
 
 export const rankBadgeArt: Record<RankBadgeKey, number> = {
-  epic: require('../../assets/ui/compete/rank-epic.webp'),
+  warrior: require('../../assets/ui/compete/rank-warrior.webp'),
+  master: require('../../assets/ui/compete/rank-master.webp'),
   grandmaster: require('../../assets/ui/compete/rank-grandmaster.webp'),
+  epic: require('../../assets/ui/compete/rank-epic.webp'),
   legend: require('../../assets/ui/compete/rank-legend.webp'),
   mythic: require('../../assets/ui/compete/rank-mythic.webp'),
-  mythicalGlory: require('../../assets/ui/compete/rank-mythical-glory.webp'),
+  mythical_honor: require('../../assets/ui/compete/rank-mythical-honor.webp'),
+  mythical_glory: require('../../assets/ui/compete/rank-mythical-glory.webp'),
+  mythical_immortal: require('../../assets/ui/compete/rank-mythical-immortal.webp'),
 };

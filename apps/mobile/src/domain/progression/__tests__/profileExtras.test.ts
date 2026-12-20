@@ -39,11 +39,12 @@ describe('player profile extras', () => {
     assert.deepEqual(toggleIn(['a'], 'b', 3), ['a', 'b']);
   });
 
-  it('maps ranks to badge artwork', () => {
+  it('maps every rank to its own badge artwork', () => {
     assert.equal(rankBadgeKey('epic'), 'epic');
-    assert.equal(rankBadgeKey('mythical_honor'), 'mythic');
-    assert.equal(rankBadgeKey('mythical_immortal'), 'mythicalGlory');
-    assert.equal(rankBadgeKey('warrior'), null);
+    assert.equal(rankBadgeKey('warrior'), 'warrior');
+    assert.equal(rankBadgeKey('mythical_honor'), 'mythical_honor');
+    assert.equal(rankBadgeKey('mythical_immortal'), 'mythical_immortal');
+    assert.equal(rankBadgeKey('elite'), null);
     assert.equal(rankBadgeKey(null), null);
   });
 });
