@@ -1,4 +1,6 @@
 import {
+  parseStandings,
+  type GroupStandingRow,
   mapTournamentError,
   matchEvidencePath,
   MAX_EVIDENCE_BYTES,
@@ -60,6 +62,9 @@ function toSummary(row: Record<string, unknown>, registeredCount: number): Tourn
     startsAt: String(row.starts_at ?? ''),
     status: String(row.status ?? 'registration') as TournamentStatus,
     winnerRegistrationId: row.winner_registration_id ? String(row.winner_registration_id) : null,
+    format: row.format === 'groups_playoffs' ? 'groups_playoffs' : 'single_elimination',
+    groupCount: Number(row.group_count ?? 2),
+    advancePerGroup: Number(row.advance_per_group ?? 2),
   };
 }
 
@@ -70,7 +75,7 @@ export async function fetchTournaments(): Promise<TournamentSummary[]> {
   const [tRes, rRes] = await Promise.all([
     supabase
       .from('tournaments')
-      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id')
+      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group')
       .is('deleted_at', null)
       .neq('status', 'draft')
       .order('starts_at', { ascending: false })
@@ -103,20 +108,20 @@ export async function fetchTournamentDetail(
   const [tRes, regRes, matchRes] = await Promise.all([
     supabase
       .from('tournaments')
-      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id')
+      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group')
       .eq('id', tournamentId)
       .is('deleted_at', null)
       .maybeSingle(),
     supabase
       .from('tournament_registrations')
-      .select('id,user_id,team_id,status,seed')
+      .select('id,user_id,team_id,status,seed,group_label,substitutes')
       .eq('tournament_id', tournamentId)
       .in('status', ['pending_payment', 'registered'])
       .order('seed', { ascending: true, nullsFirst: false })
       .order('created_at', { ascending: true }),
     supabase
       .from('tournament_matches')
-      .select('id,tournament_id,round,position,participant_a,participant_b,winner_id,score_a,score_b,status,is_bye,scheduled_at,reported_by_registration,evidence_path')
+      .select('id,tournament_id,round,position,participant_a,participant_b,winner_id,score_a,score_b,status,is_bye,scheduled_at,reported_by_registration,evidence_path,stage,group_label')
       .eq('tournament_id', tournamentId)
       .order('round', { ascending: true })
       .order('position', { ascending: true }),
@@ -131,6 +136,8 @@ export async function fetchTournamentDetail(
     team_id: string | null;
     status: TournamentParticipant['status'];
     seed: number | null;
+    group_label?: string | null;
+    substitutes?: string[] | null;
   }[];
 
   const userIds = [...new Set(regRows.map((r) => r.user_id))];
@@ -168,6 +175,8 @@ export async function fetchTournamentDetail(
     label: (r.team_id ? teamMap.get(r.team_id) : null) ?? profileMap.get(r.user_id) ?? 'Player',
     status: r.status,
     seed: r.seed,
+    groupLabel: r.group_label ?? null,
+    substitutesCount: Array.isArray(r.substitutes) ? r.substitutes.length : 0,
   }));
 
   const matches: TournamentMatchItem[] = ((matchRes.data ?? []) as Record<string, unknown>[]).map((m) => ({
@@ -185,6 +194,8 @@ export async function fetchTournamentDetail(
     scheduledAt: m.scheduled_at ? String(m.scheduled_at) : null,
     reportedByRegistration: m.reported_by_registration ? String(m.reported_by_registration) : null,
     evidencePath: m.evidence_path ? String(m.evidence_path) : null,
+    stage: m.stage === 'group' ? 'group' : 'playoff',
+    groupLabel: m.group_label ? String(m.group_label) : null,
   }));
 
   const myRegistration = userId ? participants.find((p) => p.userId === userId) ?? null : null;
@@ -296,4 +307,12 @@ export async function disputeMatchResult(input: {
     p_evidence_path: evidencePath,
   });
   if (error) throw new TournamentActionFailure(mapTournamentError(error));
+}
+
+export async function fetchGroupStandings(tournamentId: string): Promise<GroupStandingRow[]> {
+  const supabase = getSupabaseClient();
+  if (!supabase) throw new TournamentActionFailure('offline');
+  const { data, error } = await supabase.rpc('get_group_standings', { p_tournament_id: tournamentId });
+  if (error) throw new TournamentActionFailure(mapTournamentError(error));
+  return parseStandings(data);
 }

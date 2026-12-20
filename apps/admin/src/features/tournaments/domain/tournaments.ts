@@ -25,6 +25,9 @@ export interface TournamentInput {
   registrationOpensAt: string;
   registrationClosesAt: string;
   startsAt: string;
+  format?: 'single_elimination' | 'groups_playoffs';
+  groupCount?: number;
+  advancePerGroup?: number;
 }
 
 export function validateTournamentInput(input: TournamentInput):
@@ -48,6 +51,12 @@ export function validateTournamentInput(input: TournamentInput):
   }
   if (!Number.isFinite(input.entryFeeEgp) || input.entryFeeEgp < 0) {
     return { ok: false, error: 'bad_entry_fee' };
+  }
+  if (input.format === 'groups_playoffs') {
+    const g = input.groupCount ?? 2;
+    const a = input.advancePerGroup ?? 2;
+    if (!Number.isInteger(g) || g < 1 || g > 8 || !Number.isInteger(a) || a < 1 || a > 4) return { ok: false, error: 'bad_groups' };
+    if (input.maxParticipants < g * 2) return { ok: false, error: 'bad_groups' };
   }
 
   const opens = Date.parse(input.registrationOpensAt);
