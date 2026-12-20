@@ -15,26 +15,22 @@ export const IN_GAME_RANKS = [
 ] as const;
 export type InGameRank = (typeof IN_GAME_RANKS)[number];
 
-/** Artwork keys for rank badges (owner-supplied art). Warrior → Master have no badge yet. */
-export type RankBadgeKey = 'epic' | 'grandmaster' | 'legend' | 'mythic' | 'mythicalGlory';
+/** Ranks that have badge artwork (owner-supplied, one distinct image per rank). Elite has none yet. */
+export const RANKS_WITH_BADGE = [
+  'warrior',
+  'master',
+  'grandmaster',
+  'epic',
+  'legend',
+  'mythic',
+  'mythical_honor',
+  'mythical_glory',
+  'mythical_immortal',
+] as const satisfies readonly InGameRank[];
+export type RankBadgeKey = (typeof RANKS_WITH_BADGE)[number];
 
 export function rankBadgeKey(rank: InGameRank | null): RankBadgeKey | null {
-  switch (rank) {
-    case 'grandmaster':
-      return 'grandmaster';
-    case 'epic':
-      return 'epic';
-    case 'legend':
-      return 'legend';
-    case 'mythic':
-    case 'mythical_honor':
-      return 'mythic';
-    case 'mythical_glory':
-    case 'mythical_immortal':
-      return 'mythicalGlory';
-    default:
-      return null;
-  }
+  return rank && (RANKS_WITH_BADGE as readonly string[]).includes(rank) ? (rank as RankBadgeKey) : null;
 }
 
 export const PROFILE_LANGUAGES = ['ar', 'en', 'fr', 'tr'] as const;
