@@ -318,3 +318,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Heroes: role chips stay visible; lane + difficulty sit behind a filter button next to search (badge shows active count).
 - Profile: gear → new `/settings` (language, offline data, account & privacy, notifications, about, sign out); verification stat tile opens verification (big card removed); one edit button (edit screen links to profile details); 4 shortcuts (my builds, my player card, achievements, store with style shop + partner stores).
 - Tab bar: custom tactical bar with a gold indicator that slides to the active tab, pulse glow on the active icon and the hex Draft button (Reduce Motion respected), RTL-aware.
+
+## Kinetic Broadcast design system (2026-12-20, owner request, branch ui/design-system)
+- Home: kinetic 3D hero carousel (snap, rotateY/scale/parallax, layered META typography, break-out art, gold/indigo rim) with an animated 5-axis radar from editorial ratings (damage, durability, mobility, CC, difficulty); slanted live-tournament card (real data, LIVE only while running); 3D-art quick pods.
+- Heroes: tier-glowing chamfered hero tiles; lane + difficulty in a bottom filter modal.
+- Profile: 3D art for settings gear, verification and streak stats, shortcuts and store buttons.
+- Dock: owner 3D tab art, ambient glow orb + sliding gold highlight on the active tab.
+- Theme: `tierGlow` tokens. Owner art compressed to WebP in `assets/ui/kinetic/` (~70 MB → ~150 KB).
+- Not built: a win-rate sparkline — the data has no win-rate history, so nothing is invented.

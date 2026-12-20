@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import type { Hero, HeroCounter } from '@abouelela/shared';
 import { useRouter, type Href } from 'expo-router';
@@ -36,7 +37,10 @@ import { TopPlayersStrip } from '@/features/home/TopPlayersStrip';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
-import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing, tactical } from '@/theme';
+import { competeArt, kineticArt } from '@/assets/uiArt';
+import { KineticHeroShowcase } from '@/features/home/KineticHeroShowcase';
+import { SlantedTournamentCard } from '@/features/home/SlantedTournamentCard';
 import { Text } from '@/components/ui/AppText';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -53,11 +57,10 @@ export default function HomeScreen() {
         <Header />
         <PlayerSummaryCard />
         <SearchBar onPress={() => router.push('/search')} placeholder={t('search.placeholder')} />
-        <FeaturedTournamentCard />
-        <Spotlight onOpen={openHero} />
+        <KineticHeroShowcase />
         <QuickAccess />
+        <SlantedTournamentCard />
         <HomeSponsoredBanner />
-        <FeaturedHeroes onOpen={openHero} />
         <TopPlayersStrip />
         <TopCounters onOpen={openHero} />
         <KpiRow />
@@ -168,11 +171,11 @@ function QuickAccess() {
   const { t } = useTranslation();
   const router = useRouter();
   // Only tools without their own tab (heroes, draft and compete have tabs; compare / LFG live in Compete).
-  const tiles: { key: string; icon: IconName; color: string; title: string; href: Href }[] = [
-    { key: 'items', icon: 'cube', color: colors.gold, title: t('home.quickItems'), href: '/items' },
-    { key: 'builds', icon: 'construct', color: colors.success, title: t('home.quickBuilds'), href: '/builds' },
-    { key: 'counters', icon: 'shield-half', color: colors.danger, title: t('home.quickCounters'), href: '/counters' },
-    { key: 'missions', icon: 'flag', color: colors.primaryHover, title: t('home.quickMissions'), href: '/missions' },
+  const tiles: { key: string; art: number; color: string; title: string; href: Href }[] = [
+    { key: 'items', art: kineticArt.items, color: colors.gold, title: t('home.quickItems'), href: '/items' },
+    { key: 'builds', art: kineticArt.builds, color: colors.success, title: t('home.quickBuilds'), href: '/builds' },
+    { key: 'counters', art: competeArt.iconCounters, color: colors.danger, title: t('home.quickCounters'), href: '/counters' },
+    { key: 'missions', art: competeArt.iconXp, color: colors.primaryHover, title: t('home.quickMissions'), href: '/missions' },
   ];
   return (
     <View style={styles.section}>
@@ -184,11 +187,9 @@ function QuickAccess() {
             onPress={() => router.push(tile.href)}
             accessibilityRole="button"
             accessibilityLabel={tile.title}
-            style={({ pressed }) => [styles.quickTile, { borderColor: `${tile.color}55` }, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.quickTile, pressed && styles.pressed]}
           >
-            <GlowRing size={40} color={tile.color}>
-              <Ionicons name={tile.icon} size={18} color={tile.color} />
-            </GlowRing>
+            <Image source={tile.art} style={styles.quickArt} contentFit="contain" />
             <Text style={styles.quickTitle} numberOfLines={2}>
               {tile.title}
             </Text>
@@ -346,12 +347,14 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.82 },
   section: { gap: spacing.md },
   quickRow: { flexDirection: 'row', gap: spacing.sm },
+  quickArt: { width: 46, height: 46 },
   quickTile: {
     flex: 1,
-    minHeight: 92,
+    minHeight: 96,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: tactical.gunmetal,
+    borderColor: tactical.steel,
     borderWidth: 1,
     borderRadius: radius.lg,
     paddingVertical: spacing.md,

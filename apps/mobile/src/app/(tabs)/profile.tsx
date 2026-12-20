@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import {
   Award,
@@ -24,6 +25,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { competeArt, kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { XpBar } from '@/components/cosmetics/WalletPills';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -113,7 +115,7 @@ export default function ProfileScreen() {
           hitSlop={6}
           style={({ pressed }) => [styles.gear, pressed && styles.pressed]}
         >
-          <Settings size={22} color={colors.text} />
+          <Image source={kineticArt.settings} style={styles.gearArt} contentFit="contain" />
         </Pressable>
       }
     >
@@ -142,10 +144,10 @@ export default function ProfileScreen() {
               accessibilityLabel={`${verifyValue}, ${isAr ? 'توثيق حساب MLBB' : 'MLBB verification'}`}
               style={({ pressed }) => [styles.kpi, pressed && styles.pressed]}
             >
-              <StatTile
+              <ArtStat
+                art={kineticArt.verified}
                 value={verifyValue}
                 label={isAr ? 'توثيق الموسم (اضغط)' : 'Season verify (tap)'}
-                icon="shield-checkmark"
                 accent={verifyStatus === 'approved' ? colors.success : colors.gold}
               />
             </Pressable>
@@ -157,13 +159,9 @@ export default function ProfileScreen() {
               accent={colors.primaryHover}
               style={styles.kpi}
             />
-            <StatTile
-              value={String(card?.currentStreak ?? 0)}
-              label={isAr ? 'أيام ورا بعض' : 'Day streak'}
-              icon="flame"
-              accent={colors.goldHighlight}
-              style={styles.kpi}
-            />
+<View style={styles.kpi}>
+              <ArtStat art={kineticArt.streak} value={String(card?.currentStreak ?? 0)} label={isAr ? 'أيام ورا بعض' : 'Day streak'} accent={colors.goldHighlight} />
+            </View>
           </View>
           {profile.data ? <AccountCard /> : null}
         </>
@@ -187,21 +185,21 @@ export default function ProfileScreen() {
       {/* Four shortcuts only; settings live behind the gear, the leaderboard lives in Compete. */}
       <View style={styles.shortcuts}>
         <Shortcut
-          icon={Hammer}
+          art={kineticArt.builds}
           color={colors.primaryHover}
           title={isAr ? 'بيلداتي' : 'My builds'}
           subtitle={t('account.savedBuildsDesc', { count: myBuilds.data?.length ?? 0 })}
           onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })}
         />
         <Shortcut
-          icon={IdCard}
+          art={kineticArt.playerCard}
           color={colors.goldHighlight}
           title={isAr ? 'كارت اللاعب بتاعي' : 'My player card'}
           subtitle={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : isAr ? 'سجّل الأول' : 'Sign in first'}
           onPress={() => router.push((myCard.playerNumber ? `/player/${myCard.playerNumber}` : '/auth/login') as Href)}
         />
         <Shortcut
-          icon={Award}
+          art={competeArt.trophyArena}
           color={colors.success}
           title={isAr ? 'الإنجازات' : 'Achievements'}
           subtitle={isAr ? 'بتدي كوينز و XP' : 'Pay Coins and XP'}
@@ -209,14 +207,14 @@ export default function ProfileScreen() {
         />
         <View style={styles.storeTile}>
           <View style={styles.storeHead}>
-            <Gem size={18} color={colors.primaryHover} />
             <Text style={styles.label}>{isAr ? 'المتجر' : 'Store'}</Text>
           </View>
           <Pressable onPress={() => router.push('/cosmetics')} accessibilityRole="link" style={({ pressed }) => [styles.storeBtn, pressed && styles.pressed]}>
+            <Image source={kineticArt.styleShop} style={styles.storeArt} contentFit="contain" />
             <Text style={styles.storeBtnText}>{t('profile.shop')}</Text>
           </Pressable>
           <Pressable onPress={() => router.push('/stores')} accessibilityRole="link" style={({ pressed }) => [styles.storeBtn, pressed && styles.pressed]}>
-            <Store size={14} color={colors.goldHighlight} />
+            <Image source={kineticArt.partners} style={styles.storeArt} contentFit="contain" />
             <Text style={styles.storeBtnText}>{t('profile.stores')}</Text>
           </Pressable>
         </View>
@@ -225,12 +223,10 @@ export default function ProfileScreen() {
   );
 }
 
-function Shortcut({ icon: Icon, color, title, subtitle, onPress }: { icon: LucideIcon; color: string; title: string; subtitle: string; onPress: () => void }) {
+function Shortcut({ art, color, title, subtitle, onPress }: { art: number; color: string; title: string; subtitle: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={title} style={({ pressed }) => [styles.shortcut, pressed && styles.pressed]}>
-      <View style={[styles.rowIcon, { borderColor: color, borderWidth: 1 }]}>
-        <Icon size={18} color={color} />
-      </View>
+    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={title} style={({ pressed }) => [styles.shortcut, { borderColor: `${color}55` }, pressed && styles.pressed]}>
+      <Image source={art} style={styles.shortcutArt} contentFit="contain" />
       <Text style={styles.label} numberOfLines={1}>
         {title}
       </Text>
@@ -238,6 +234,23 @@ function Shortcut({ icon: Icon, color, title, subtitle, onPress }: { icon: Lucid
         {subtitle}
       </Text>
     </Pressable>
+  );
+}
+
+/** Stat tile with 3D art instead of a flat icon. */
+function ArtStat({ art, value, label, accent }: { art: number; value: string; label: string; accent: string }) {
+  return (
+    <View style={[styles.artStat, { borderColor: `${accent}55` }]} accessible accessibilityLabel={`${value} ${label}`}>
+      <Image source={art} style={styles.artStatImg} contentFit="contain" />
+      <View style={styles.flex}>
+        <Text numeric style={[styles.artStatValue, { color: accent }]} numberOfLines={1}>
+          {value}
+        </Text>
+        <Text style={styles.muted} numberOfLines={1}>
+          {label}
+        </Text>
+      </View>
+    </View>
   );
 }
 
@@ -333,6 +346,21 @@ const styles = StyleSheet.create({
   },
   guestText: { flex: 1, color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   links: { gap: spacing.sm },
+  gearArt: { width: 30, height: 30 },
+  shortcutArt: { width: 44, height: 44 },
+  storeArt: { width: 22, height: 22 },
+  artStat: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.sm,
+    minHeight: 64,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    backgroundColor: colors.surface,
+  },
+  artStatImg: { width: 38, height: 38 },
+  artStatValue: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   gear: {
     width: 44,
     height: 44,

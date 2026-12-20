@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,14 +11,14 @@ import {
   EmptyState,
   ErrorState,
   FilterChips,
-  HeroCard,
   SearchBar,
   SkeletonList,
   type FilterOption,
 } from '@/components/ui';
+import { TierHeroCard } from '@/components/ui/TierHeroCard';
 import { useHeroes, type HeroFilters } from '@/db';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, roleColors, spacing, tactical } from '@/theme';
 import { Text } from '@/components/ui/AppText';
 
 const COLUMNS = 3;
@@ -59,7 +59,7 @@ export default function HeroesScreen() {
   const renderItem = useCallback(
     ({ item }: { item: Hero }) => (
       <View style={styles.cell}>
-        <HeroCard hero={item} onPress={() => router.push({ pathname: '/hero/[id]', params: { id: item.id } })} />
+        <TierHeroCard hero={item} onPress={() => router.push({ pathname: '/hero/[id]', params: { id: item.id } })} />
       </View>
     ),
     [router],
@@ -97,22 +97,6 @@ export default function HeroesScreen() {
         </Pressable>
       </View>
       <FilterChips options={roleOptions} selected={roles} onChange={setRoles} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.role')} />
-      {moreOpen ? (
-        <View style={styles.morePanel}>
-          <FilterRow label={t('heroes.lane')}>
-            <FilterChips options={laneOptions} selected={lanes} onChange={setLanes} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.lane')} />
-          </FilterRow>
-          <FilterRow label={t('heroes.difficulty')}>
-            <FilterChips
-              options={difficultyOptions}
-              selected={difficulties}
-              onChange={setDifficulties}
-              allLabel={t('heroes.all')}
-              accessibilityLabel={t('heroes.difficulty')}
-            />
-          </FilterRow>
-        </View>
-      ) : null}
       {hasFilters ? (
         <Pressable onPress={clearAll} accessibilityRole="button" style={styles.clear} hitSlop={6}>
           <Text style={styles.clearText}>{t('heroes.clearFilters')}</Text>
@@ -153,6 +137,42 @@ export default function HeroesScreen() {
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       />
+      <Modal visible={moreOpen} transparent animationType="fade" onRequestClose={() => setMoreOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setMoreOpen(false)} accessibilityRole="button" accessibilityLabel={t('common.close')}>
+          <Pressable style={styles.sheet} onPress={() => undefined}>
+            <Text style={styles.sheetTitle}>{`${t('heroes.lane')} / ${t('heroes.difficulty')}`}</Text>
+            <FilterRow label={t('heroes.lane')}>
+              <FilterChips options={laneOptions} selected={lanes} onChange={setLanes} allLabel={t('heroes.all')} accessibilityLabel={t('heroes.lane')} />
+            </FilterRow>
+            <FilterRow label={t('heroes.difficulty')}>
+              <FilterChips
+                options={difficultyOptions}
+                selected={difficulties}
+                onChange={setDifficulties}
+                allLabel={t('heroes.all')}
+                accessibilityLabel={t('heroes.difficulty')}
+              />
+            </FilterRow>
+            <View style={styles.sheetActions}>
+              {extraCount > 0 ? (
+                <Pressable
+                  onPress={() => {
+                    setLanes([]);
+                    setDifficulties([]);
+                  }}
+                  accessibilityRole="button"
+                  style={styles.sheetBtn}
+                >
+                  <Text style={styles.clearText}>{t('heroes.clearFilters')}</Text>
+                </Pressable>
+              ) : null}
+              <Pressable onPress={() => setMoreOpen(false)} accessibilityRole="button" style={[styles.sheetBtn, styles.sheetDone]}>
+                <Text style={styles.sheetDoneText}>{t('heroes.count', { count: heroes.data?.length ?? 0 })}</Text>
+              </Pressable>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -200,6 +220,22 @@ const styles = StyleSheet.create({
     backgroundColor: colors.gold,
   },
   filterBadgeText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.bold },
+  backdrop: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'flex-end' },
+  sheet: {
+    gap: spacing.md,
+    padding: spacing.lg,
+    paddingBottom: spacing.xxl,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: tactical.steel,
+    backgroundColor: tactical.gunmetal,
+  },
+  sheetTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.bold, textAlign: 'left' },
+  sheetActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.sm },
+  sheetBtn: { minHeight: 44, paddingHorizontal: spacing.lg, justifyContent: 'center', borderRadius: radius.md },
+  sheetDone: { backgroundColor: colors.gold },
+  sheetDoneText: { color: colors.background, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   morePanel: { gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   filterRow: { gap: spacing.xs },
   filterLabel: {

@@ -2,7 +2,6 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, Tabs, router } from 'expo-router';
-import { Compass, Home, Network, Swords, Trophy, UserRound, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState, type ComponentProps } from 'react';
 import { I18nManager, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -17,20 +16,19 @@ import Svg, { Line } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { competeArt } from '@/assets/uiArt';
+import { competeArt, kineticArt } from '@/assets/uiArt';
 import { Text } from '@/components/ui/AppText';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, gradients, shadow, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
-const TAB_ICONS: Record<string, LucideIcon> = {
-  index: Home,
-  heroes: Swords,
-  compete: Trophy,
-  play: Network,
-  explore: Compass,
-  profile: UserRound,
+/** 3D tab art (owner-supplied). The Draft hexagon has its own art. */
+const TAB_ART: Record<string, number> = {
+  index: kineticArt.tabHome,
+  heroes: kineticArt.tabHeroes,
+  compete: kineticArt.tabCompete,
+  profile: kineticArt.tabProfile,
 };
 
 /** Tabs shown in the bar, in order. `explore` is reachable from Home only. */
@@ -71,15 +69,17 @@ function HexCenterButton() {
   );
 }
 
-function TabIcon({ Icon, focused }: { Icon: LucideIcon; focused: boolean }) {
+function TabIcon({ art, focused }: { art: number; focused: boolean }) {
   const pulse = usePulse(focused);
-  const glowStyle = useAnimatedStyle(() => ({ opacity: focused ? 0.35 + pulse.value * 0.4 : 0, transform: [{ scale: 0.9 + pulse.value * 0.2 }] }));
+  const orbStyle = useAnimatedStyle(() => ({
+    opacity: focused ? 0.45 + pulse.value * 0.4 : 0,
+    transform: [{ scale: 0.85 + pulse.value * 0.25 }],
+  }));
   return (
     <View style={styles.iconWrap}>
-      <Animated.View style={[styles.iconGlow, glowStyle]} pointerEvents="none" />
-      <View style={[styles.iconPill, focused && styles.iconPillActive]}>
-        <Icon size={21} color={focused ? colors.goldHighlight : colors.textSecondary} strokeWidth={focused ? 2.5 : 1.9} />
-      </View>
+      {/* Ambient glow orb behind the active tab. */}
+      <Animated.View style={[styles.orb, orbStyle]} pointerEvents="none" />
+      <Image source={art} style={[styles.tabArt, !focused && styles.tabArtIdle]} contentFit="contain" />
     </View>
   );
 }
@@ -151,7 +151,7 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
           const onLongPress = () => {
             emitter.emit({ type: 'tabLongPress', target: route.key });
           };
-          const Icon = TAB_ICONS[route.name] ?? Home;
+          const art = TAB_ART[route.name] ?? kineticArt.tabHome;
           return (
             <Pressable
               key={route.key}
@@ -162,7 +162,7 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
               accessibilityLabel={options?.tabBarAccessibilityLabel ?? label}
               style={styles.tab}
             >
-              {route.name === CENTER_TAB ? <HexCenterButton /> : <TabIcon Icon={Icon} focused={focused} />}
+              {route.name === CENTER_TAB ? <HexCenterButton /> : <TabIcon art={art} focused={focused} />}
               <Text style={[styles.label, focused && styles.labelActive]} numberOfLines={1}>
                 {label}
               </Text>
@@ -253,20 +253,21 @@ const styles = StyleSheet.create({
     fontFamily: fontFamilyFor('cairo', '700'),
   },
   labelActive: { color: colors.goldHighlight },
-  iconWrap: { alignItems: 'center', justifyContent: 'center' },
-  iconGlow: {
+  iconWrap: { alignItems: 'center', justifyContent: 'center', width: 44, height: 34 },
+  tabArt: { width: 32, height: 32 },
+  tabArtIdle: { opacity: 0.55 },
+  orb: {
     position: 'absolute',
-    width: 40,
-    height: 34,
-    borderRadius: 14,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: colors.goldMuted,
-    shadowColor: colors.goldHighlight,
-    shadowOpacity: 0.8,
-    shadowRadius: 10,
+    shadowColor: tactical.goldBright,
+    shadowOpacity: 0.9,
+    shadowRadius: 12,
     shadowOffset: { width: 0, height: 0 },
+    elevation: 6,
   },
-  iconPill: { width: 36, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  iconPillActive: { backgroundColor: colors.goldMuted },
   centerWrap: { marginTop: -34, width: 66, height: 66, alignItems: 'center', justifyContent: 'center' },
   hexGlow: {
     position: 'absolute',

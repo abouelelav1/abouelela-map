@@ -31,3 +31,19 @@ export const rankBadgeArt: Record<RankBadgeKey, number> = {
   mythical_glory: require('../../assets/ui/compete/rank-mythical-glory.webp'),
   mythical_immortal: require('../../assets/ui/compete/rank-mythical-immortal.webp'),
 };
+
+/** Kinetic design system art (tab dock, quick pods, profile shortcuts). */
+export const kineticArt = {
+  tabHome: require('../../assets/ui/kinetic/tab-home.webp'),
+  tabHeroes: require('../../assets/ui/kinetic/tab-heroes.webp'),
+  tabCompete: require('../../assets/ui/kinetic/tab-compete.webp'),
+  tabProfile: require('../../assets/ui/kinetic/tab-profile.webp'),
+  items: require('../../assets/ui/kinetic/icon-items.webp'),
+  builds: require('../../assets/ui/kinetic/icon-builds.webp'),
+  verified: require('../../assets/ui/kinetic/icon-verified.webp'),
+  streak: require('../../assets/ui/kinetic/icon-streak.webp'),
+  styleShop: require('../../assets/ui/kinetic/icon-style-shop.webp'),
+  partners: require('../../assets/ui/kinetic/icon-partners.webp'),
+  playerCard: require('../../assets/ui/kinetic/icon-player-card.webp'),
+  settings: require('../../assets/ui/kinetic/icon-settings.webp'),
+} satisfies Record<string, number>;
