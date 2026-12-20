@@ -34,3 +34,7 @@ overnight.log
 .env.local
 
 *.zip
+
+# Owner-supplied UI art originals (2048px PNG/JPG) — only the compressed WebP copies are committed.
+apps/mobile/assets/ui/**/*.png
+apps/mobile/assets/ui/**/*.jpg

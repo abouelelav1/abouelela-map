@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { detailsRow, parsePlayerProfile, parseProfileDetails, toggleIn, validateDetails } from '../profileExtras';
+import { detailsRow, rankBadgeKey, parsePlayerProfile, parseProfileDetails, toggleIn, validateDetails } from '../profileExtras';
 
 describe('player profile extras', () => {
   it('parses the public profile and drops unknown values', () => {
@@ -37,5 +37,13 @@ describe('player profile extras', () => {
     assert.deepEqual(toggleIn(['a'], 'a', 3), []);
     assert.deepEqual(toggleIn(['a', 'b', 'c'], 'd', 3), ['a', 'b', 'c']);
     assert.deepEqual(toggleIn(['a'], 'b', 3), ['a', 'b']);
+  });
+
+  it('maps ranks to badge artwork', () => {
+    assert.equal(rankBadgeKey('epic'), 'epic');
+    assert.equal(rankBadgeKey('mythical_honor'), 'mythic');
+    assert.equal(rankBadgeKey('mythical_immortal'), 'mythicalGlory');
+    assert.equal(rankBadgeKey('warrior'), null);
+    assert.equal(rankBadgeKey(null), null);
   });
 });

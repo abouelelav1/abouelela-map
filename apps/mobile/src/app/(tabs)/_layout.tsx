@@ -1,16 +1,17 @@
-import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, Tabs, router } from 'expo-router';
 import { Compass, Home, Network, Swords, Trophy, UserRound, type LucideIcon } from 'lucide-react-native';
 import { Platform, StyleSheet, View } from 'react-native';
-import Svg, { Defs, LinearGradient as SvgGradient, Polygon, Stop } from 'react-native-svg';
+import Svg, { Line } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { absoluteFillObject, colors, gradients, shadow } from '@/theme';
+import { competeArt } from '@/assets/uiArt';
+import { colors, gradients, shadow, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 const TAB_ICONS: Record<string, LucideIcon> = {
@@ -32,35 +33,32 @@ const tapFeedback = () => {
   if (Platform.OS !== 'web') void Haptics.selectionAsync();
 };
 
-function HexCenterButton({ focused, Icon }: { focused: boolean; Icon: LucideIcon }) {
+function HexCenterButton({ focused }: { focused: boolean }) {
   return (
-    <View style={[styles.centerWrap, shadow.glow]}>
-      <Svg width={62} height={62} viewBox="0 0 64 64">
-        <Defs>
-          <SvgGradient id="hexFill" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0%" stopColor={focused ? colors.goldHighlight : colors.primaryHover} />
-            <Stop offset="100%" stopColor={focused ? colors.gold : colors.primary} />
-          </SvgGradient>
-        </Defs>
-        {/* Outer obsidian cutout border */}
-        <Polygon
-          points="32,2 58,17 58,47 32,62 6,47 6,17"
-          fill={colors.background}
-          stroke={focused ? colors.goldHighlight : colors.glowBorder}
-          strokeWidth="2"
-        />
-        {/* Inner glowing hexagon */}
-        <Polygon
-          points="32,7 53,19.5 53,44.5 32,57 11,44.5 11,19.5"
-          fill="url(#hexFill)"
-          stroke={colors.text}
-          strokeOpacity="0.35"
-          strokeWidth="1.2"
-        />
+    <View style={[styles.centerWrap, focused && shadow.glow]}>
+      <Image source={competeArt.tabDraftHex} style={[styles.hexImg, !focused && styles.hexIdle]} contentFit="contain" />
+    </View>
+  );
+}
+
+/** Dark metallic bar with faint diagonal stripes and a gold top highlight. */
+function TacticalBarBackground() {
+  const stripes = [];
+  for (let x = -40; x < 520; x += 18) {
+    stripes.push(<Line key={x} x1={x} y1={BAR_HEIGHT} x2={x + 30} y2={0} stroke={tactical.steel} strokeOpacity={0.28} strokeWidth={1} />);
+  }
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.barClip]}>
+      <LinearGradient colors={gradients.gunmetal} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} viewBox={`0 0 480 ${BAR_HEIGHT}`} preserveAspectRatio="none">
+        {stripes}
       </Svg>
-      <View style={styles.hexIconOverlay} pointerEvents="none">
-        <Icon size={23} color={focused ? colors.background : colors.text} strokeWidth={2.4} />
-      </View>
+      <LinearGradient
+        colors={[colors.transparent, tactical.goldEdge, tactical.goldBright, tactical.goldEdge, colors.transparent]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.topGlowLine}
+      />
     </View>
   );
 }
@@ -98,31 +96,16 @@ export default function TabsLayout() {
           bottom: Math.max(insets.bottom, 8) + 4,
           height: BAR_HEIGHT,
           borderRadius: 22,
-          backgroundColor: Platform.OS === 'android' ? colors.surface : colors.transparent,
+          backgroundColor: tactical.gunmetal,
           borderTopWidth: 0,
           borderWidth: 1,
-          borderColor: colors.glowBorder,
+          borderColor: tactical.steel,
           paddingTop: 6,
           paddingBottom: 6,
           ...shadow.card,
           elevation: 12,
         },
-        tabBarBackground: () => (
-          <BlurView
-            tint="dark"
-            intensity={65}
-            experimentalBlurMethod="dimezisBlurView"
-            style={[StyleSheet.absoluteFill, styles.barClip]}
-          >
-            <View style={[StyleSheet.absoluteFill, styles.barTint]} />
-            <LinearGradient
-              colors={[colors.transparent, colors.primaryHover, colors.goldHighlight, colors.primaryHover, colors.transparent]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.topGlowLine}
-            />
-          </BlurView>
-        ),
+        tabBarBackground: () => <TacticalBarBackground />,
         sceneStyle: {
           backgroundColor: colors.background,
           paddingBottom: BAR_HEIGHT + Math.max(insets.bottom, 8) + 12,
@@ -131,7 +114,7 @@ export default function TabsLayout() {
           const Icon = TAB_ICONS[route.name] ?? Home;
           const tint = typeof color === 'string' ? color : colors.textSecondary;
           if (route.name === CENTER_TAB) {
-            return <HexCenterButton focused={focused} Icon={Icon} />;
+            return <HexCenterButton focused={focused} />;
           }
           return (
             <View style={styles.iconWrap}>
@@ -166,9 +149,6 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  barTint: {
-    backgroundColor: colors.overlay,
-  },
   barClip: {
     borderRadius: 22,
     overflow: 'hidden',
@@ -204,17 +184,14 @@ const styles = StyleSheet.create({
   iconPillActive: {
     backgroundColor: colors.goldMuted,
   },
+  hexImg: { width: 64, height: 64 },
+  hexIdle: { opacity: 0.92 },
   centerWrap: {
-    marginTop: -28,
-    width: 62,
-    height: 62,
+    marginTop: -30,
+    width: 66,
+    height: 66,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-  },
-  hexIconOverlay: {
-    ...absoluteFillObject,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
