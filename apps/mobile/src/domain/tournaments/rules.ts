@@ -208,3 +208,74 @@ export function pickFeaturedTournament(list: readonly TournamentSummary[], nowMs
 /** Seats left, never negative. */
 export const seatsLeft = (t: Pick<TournamentSummary, 'maxParticipants' | 'registeredCount'>) =>
   Math.max(0, t.maxParticipants - t.registeredCount);
+
+// ---------------------------------------------------------------------------------------
+// 3.1 — list filters, detail tabs and schedule
+// ---------------------------------------------------------------------------------------
+
+export type FormatFilter = 'all' | '1' | '5';
+export type StatusFilter = 'all' | 'open' | 'live' | 'upcoming' | 'finished';
+export interface TournamentFilters {
+  format: FormatFilter;
+  status: StatusFilter;
+  /** Only tournaments that still have free seats (registration open). */
+  seatsOnly: boolean;
+}
+export const DEFAULT_TOURNAMENT_FILTERS: TournamentFilters = { format: 'all', status: 'all', seatsOnly: false };
+
+/** Registration is open, not yet closed and the bracket is not full. */
+export function isRegistrationOpen(t: TournamentSummary, nowMs: number): boolean {
+  if (t.status !== 'registration') return false;
+  const opens = Date.parse(t.registrationOpensAt);
+  const closes = Date.parse(t.registrationClosesAt);
+  if (Number.isFinite(opens) && nowMs < opens) return false;
+  if (Number.isFinite(closes) && nowMs > closes) return false;
+  return seatsLeft(t) > 0;
+}
+
+/** Shown on cards when a registration-stage tournament has no seats left. */
+export const isFull = (t: TournamentSummary) => t.status === 'registration' && seatsLeft(t) === 0;
+
+export function filterTournaments(list: readonly TournamentSummary[], f: TournamentFilters, nowMs: number): TournamentSummary[] {
+  return list.filter((t) => {
+    if (f.format !== 'all' && String(t.teamSize) !== f.format) return false;
+    if (f.seatsOnly && !isRegistrationOpen(t, nowMs)) return false;
+    switch (f.status) {
+      case 'open':
+        return isRegistrationOpen(t, nowMs);
+      case 'live':
+        return t.status === 'in_progress';
+      case 'upcoming': {
+        const opens = Date.parse(t.registrationOpensAt);
+        return t.status === 'registration' && Number.isFinite(opens) && nowMs < opens;
+      }
+      case 'finished':
+        return t.status === 'completed' || t.status === 'cancelled';
+      default:
+        return true;
+    }
+  });
+}
+
+export const DETAIL_TABS = ['overview', 'bracket', 'schedule', 'players'] as const;
+export type DetailTab = (typeof DETAIL_TABS)[number];
+
+export interface TimelineStep {
+  key: 'opens' | 'closes' | 'starts';
+  at: string;
+  done: boolean;
+}
+
+export function tournamentTimeline(t: Pick<TournamentSummary, 'registrationOpensAt' | 'registrationClosesAt' | 'startsAt'>, nowMs: number): TimelineStep[] {
+  const step = (key: TimelineStep['key'], at: string): TimelineStep => ({ key, at, done: Number.isFinite(Date.parse(at)) && Date.parse(at) <= nowMs });
+  return [step('opens', t.registrationOpensAt), step('closes', t.registrationClosesAt), step('starts', t.startsAt)];
+}
+
+/** Real (non-bye) matches in play order: scheduled ones by time, then by round / position. */
+export function scheduleMatches(matches: readonly TournamentMatchItem[]): TournamentMatchItem[] {
+  const time = (m: TournamentMatchItem) => (m.scheduledAt && Number.isFinite(Date.parse(m.scheduledAt)) ? Date.parse(m.scheduledAt) : Number.POSITIVE_INFINITY);
+  return matches
+    .filter((m) => !m.isBye)
+    .slice()
+    .sort((a, b) => time(a) - time(b) || a.round - b.round || a.position - b.position);
+}

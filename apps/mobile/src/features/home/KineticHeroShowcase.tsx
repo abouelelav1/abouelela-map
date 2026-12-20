@@ -1,4 +1,5 @@
 import type { Hero } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -20,7 +21,8 @@ import { Text } from '@/components/ui/AppText';
 import { HeroArtwork } from '@/components/ui/HeroArtwork';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { chamferPoints } from '@/components/ui/TacticalFrame';
-import { useCurrentGameVersion, useFeaturedHeroes } from '@/db';
+import { heroPopArt, SHOWCASE_HERO_IDS } from '@/assets/uiArt';
+import { useCurrentGameVersion, useFeaturedHeroes, useHeroesByIds } from '@/db';
 import { hasFullRadar, heroRadarValues, metaLabel, RADAR_AXES, RADAR_LABELS, radarPoint } from '@/domain/heroes/radar';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -91,9 +93,16 @@ function ShowcaseCard({ hero, index, cardW, scrollX, isAr }: { hero: Hero; index
           <Polygon points={chamferPoints(cardW, CARD_H - 24, 18, 1)} fill={`url(#fill-${hero.id})`} stroke={`url(#rim-${hero.id})`} strokeWidth={2} />
         </Svg>
         {/* Art breaks out of the top edge of the frame. */}
-        <Animated.View style={[styles.art, artStyle]}>
-          <HeroArtwork hero={hero} width={cardW - 28} height={CARD_H - 96} shape="banner" monogram={false} style={styles.artInner} />
-        </Animated.View>
+        {heroPopArt[hero.id] ? (
+          // Transparent owner art pops out above the frame (3D break-out).
+          <Animated.View style={[styles.popArt, { width: cardW + 20 }, artStyle]} pointerEvents="none">
+            <Image source={heroPopArt[hero.id]} style={styles.popImg} contentFit="contain" />
+          </Animated.View>
+        ) : (
+          <Animated.View style={[styles.art, artStyle]}>
+            <HeroArtwork hero={hero} width={cardW - 28} height={CARD_H - 96} shape="banner" monogram={false} style={styles.artInner} />
+          </Animated.View>
+        )}
         <View style={[styles.info, { direction: isAr ? 'rtl' : 'ltr' }]}>
           <Text style={styles.name} numberOfLines={1}>
             {l(hero.name)} • <Text style={styles.title}>{l(hero.title)}</Text>
@@ -182,6 +191,7 @@ export function KineticHeroShowcase() {
   const l = useLocalized();
   const { width } = useWindowDimensions();
   const featured = useFeaturedHeroes(8);
+  const showcase = useHeroesByIds(SHOWCASE_HERO_IDS);
   const version = useCurrentGameVersion();
   const cardW = Math.min(300, width - 96);
   const step = cardW + GAP;
@@ -192,14 +202,18 @@ export function KineticHeroShowcase() {
     scrollX.value = e.contentOffset.x;
   });
 
-  const heroes = featured.data ?? [];
+  // Owner-picked heroes with pop-out art first (in the given order), else the top meta heroes.
+  const heroes = useMemo(() => {
+    const picked = SHOWCASE_HERO_IDS.map((id) => (showcase.data ?? []).find((h) => h.id === id)).filter((h): h is Hero => Boolean(h));
+    return picked.length ? picked : (featured.data ?? []);
+  }, [showcase.data, featured.data]);
   const hero = heroes[Math.min(active, heroes.length - 1)];
   const radarValues = useMemo(() => (hero ? heroRadarValues(hero) : [0, 0, 0, 0, 0]), [hero]);
   const full = hasFullRadar(radarValues);
   const numeric = useMemo(() => radarValues.map((v) => v ?? 0), [radarValues]);
 
-  if (featured.isPending) return <SkeletonBlock height={CARD_H + 180} rounded={radius.xl} />;
-  if (featured.isError) return <ErrorState onRetry={() => void featured.refetch()} />;
+  if (featured.isPending && showcase.isPending) return <SkeletonBlock height={CARD_H + 180} rounded={radius.xl} />;
+  if (featured.isError && showcase.isError) return <ErrorState onRetry={() => void featured.refetch()} />;
   if (!hero) return null;
 
   return (
@@ -264,6 +278,8 @@ const styles = StyleSheet.create({
   kineticText: { color: colors.text, fontSize: 64, lineHeight: 80, fontFamily: fontFamilyFor('rajdhani', '700'), letterSpacing: 2 },
   art: { position: 'absolute', top: -18, left: 14, right: 14, alignItems: 'center' },
   artInner: { borderRadius: radius.lg },
+  popArt: { position: 'absolute', top: -54, left: -10, height: CARD_H - 40, alignItems: 'center' },
+  popImg: { width: '100%', height: '100%' },
   info: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.xs },
   name: { color: tactical.goldBright, fontSize: fontSize.lg, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 28 },
   title: { color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamilyFor('cairo', '600') },
