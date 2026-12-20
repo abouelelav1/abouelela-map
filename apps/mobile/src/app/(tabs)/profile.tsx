@@ -16,7 +16,9 @@ import {
   ShieldQuestion,
   Store,
   Trophy,
+  Settings,
   UserRound,
+  type LucideIcon,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -101,7 +103,20 @@ export default function ProfileScreen() {
             : 'Unverified';
 
   return (
-    <Screen title={t('profile.title')}>
+    <Screen
+      title={t('profile.title')}
+      headerAccessory={
+        <Pressable
+          onPress={() => router.push('/settings' as Href)}
+          accessibilityRole="button"
+          accessibilityLabel={isAr ? 'الإعدادات' : 'Settings'}
+          hitSlop={6}
+          style={({ pressed }) => [styles.gear, pressed && styles.pressed]}
+        >
+          <Settings size={22} color={colors.text} />
+        </Pressable>
+      }
+    >
       {isPending ? (
         <SkeletonBlock height={170} rounded={radius.xl} />
       ) : (
@@ -121,15 +136,20 @@ export default function ProfileScreen() {
           </GradientCard>
           <View style={styles.grid}>
             <StatTile value={String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} icon="trophy" accent={colors.goldHighlight} style={styles.kpi} />
-            <StatTile
-              value={verifyValue}
-              label={isAr ? 'توثيق الموسم (90 يوم)' : 'Season Verify (90d)'}
-              icon="shield-checkmark"
-              accent={verifyStatus === 'approved' ? colors.success : colors.gold}
-              style={styles.kpi}
-            />
+            <Pressable
+              onPress={() => router.push('/account/verify')}
+              accessibilityRole="button"
+              accessibilityLabel={`${verifyValue}, ${isAr ? 'توثيق حساب MLBB' : 'MLBB verification'}`}
+              style={({ pressed }) => [styles.kpi, pressed && styles.pressed]}
+            >
+              <StatTile
+                value={verifyValue}
+                label={isAr ? 'توثيق الموسم (اضغط)' : 'Season verify (tap)'}
+                icon="shield-checkmark"
+                accent={verifyStatus === 'approved' ? colors.success : colors.gold}
+              />
+            </Pressable>
             <StatTile value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} icon="flash" accent={colors.primaryHover} style={styles.kpi} />
-            <StatTile value={String(owned.data?.length ?? 0)} label={t('profile.kpiOwned')} icon="sparkles" accent={colors.success} style={styles.kpi} />
             <StatTile
               value={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : '—'}
               label={isAr ? 'رقم اللاعب' : 'Player ID'}
@@ -164,127 +184,60 @@ export default function ProfileScreen() {
         </GradientCard>
       )}
 
-      {/* Seasonal 90-Day Player Verification Card */}
-      <Pressable onPress={() => router.push('/account/verify')} accessibilityRole="link" style={({ pressed }) => pressed && styles.pressed}>
-        <GradientCard variant="highlight" contentStyle={styles.rowCard}>
-          <View style={styles.rowIcon}>
-            {verifyStatus === 'expired' ? (
-              <CalendarClock size={18} color={colors.danger} />
-            ) : (
-              <ShieldCheck size={18} color={verifyStatus === 'approved' ? colors.success : colors.goldHighlight} />
-            )}
-          </View>
-          <View style={styles.flex}>
-            <Text style={styles.label}>
-              {isAr ? 'توثيق حساب MLBB الموسمي (كل 90 يوم)' : 'Seasonal MLBB Verification (90 Days)'}
-            </Text>
-            <Text style={styles.muted}>
-              {verifyStatus === 'approved'
-                ? isAr
-                  ? `موثّق — متبقي ${verification?.daysRemaining ?? 0} يوم على التجديد`
-                  : `Verified — ${verification?.daysRemaining ?? 0} days until renewal`
-                : isAr
-                  ? 'أكد الـ ID والسيرفر وإجمالي الأجيام بسكرين شوت البروفايل'
-                  : 'Verify Player ID, Server & Total Matches with a profile screenshot'}
-            </Text>
-          </View>
-        </GradientCard>
-      </Pressable>
-
-      <Pressable onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })} accessibilityRole="link" style={({ pressed }) => pressed && styles.pressed}>
-        <GradientCard contentStyle={styles.rowCard}>
-          <View style={styles.rowIcon}>
-            <Hammer size={18} color={colors.primaryHover} />
-          </View>
-          <View style={styles.flex}>
-            <Text style={styles.label}>{t('account.savedBuilds')}</Text>
-            <Text style={styles.muted}>{t('account.savedBuildsDesc', { count: myBuilds.data?.length ?? 0 })}</Text>
-          </View>
-        </GradientCard>
-      </Pressable>
-
-      <View style={styles.links}>
-        <ProfileLinkCard href="/cosmetics" title={t('profile.shop')} description={t('profile.shopDesc')} icon={Gem} stops={['#9333EA', '#4C1D95']} />
-        <ProfileLinkCard href="/stores" title={t('profile.stores')} description={t('profile.storesDesc')} icon={Store} stops={['#FBBF24', '#B45309']} />
-        {signedIn ? (
-          <ProfileLinkCard
-            href={'/account/profile-details' as Href}
-            title={isAr ? 'تفاصيل البروفايل' : 'Profile details'}
-            description={isAr ? 'النبذة، والرانك، واللغات، ووقت اللعب، والإنجازات اللي تعرضها.' : 'Bio, rank, languages, play times and showcased achievements.'}
-            icon={UserRound}
-            stops={['#F59E0B', '#78350F']}
-          />
-        ) : null}
-        {signedIn ? (
-          <ProfileLinkCard
-            href={'/account/privacy' as Href}
-            title={isAr ? 'الحساب والخصوصية' : 'Account & privacy'}
-            description={isAr ? 'مين يشوف الكارت، الإيميل والباسورد، ومسح الحساب.' : 'Card visibility, e-mail, password and account deletion.'}
-            icon={LockKeyhole}
-            stops={['#334155', '#0F172A']}
-          />
-        ) : null}
-        {signedIn ? (
-          <ProfileLinkCard
-            href={'/account/notifications' as Href}
-            title={isAr ? 'إعدادات الإشعارات' : 'Notification settings'}
-            description={isAr ? 'اختار إيه يرن على موبايلك وساعات الهدوء.' : 'Choose what rings your phone and quiet hours.'}
-            icon={BellRing}
-            stops={['#7C3AED', '#1E1B4B']}
-          />
-        ) : null}
-        {myCard.playerNumber ? (
-          <ProfileLinkCard
-            href={`/player/${myCard.playerNumber}` as Href}
-            title={isAr ? 'كارت اللاعب بتاعي' : 'My player card'}
-            description={isAr ? 'الكارت اللي الناس بتشوفه، وشاركه مع صحابك.' : 'What others see — share it with friends.'}
-            icon={IdCard}
-            stops={['#9333EA', '#1E1B4B']}
-          />
-        ) : null}
-        <ProfileLinkCard
-          href={"/leaderboard" as Href}
-          title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'}
-          description={isAr ? 'أعلى اللاعبين في الـ XP وترتيبك بينهم.' : 'Top players by XP and where you stand.'}
-          icon={Trophy}
-          stops={['#F59E0B', '#7C2D12']}
+      {/* Four shortcuts only; settings live behind the gear, the leaderboard lives in Compete. */}
+      <View style={styles.shortcuts}>
+        <Shortcut
+          icon={Hammer}
+          color={colors.primaryHover}
+          title={isAr ? 'بيلداتي' : 'My builds'}
+          subtitle={t('account.savedBuildsDesc', { count: myBuilds.data?.length ?? 0 })}
+          onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })}
         />
-        <ProfileLinkCard
-          href={"/achievements" as Href}
-          title={isAr ? 'الإنجازات' : 'Achievements'}
-          description={isAr ? 'إنجازات بتدي كوينز و XP.' : 'Achievements that pay Coins and XP.'}
+        <Shortcut
+          icon={IdCard}
+          color={colors.goldHighlight}
+          title={isAr ? 'كارت اللاعب بتاعي' : 'My player card'}
+          subtitle={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : isAr ? 'سجّل الأول' : 'Sign in first'}
+          onPress={() => router.push((myCard.playerNumber ? `/player/${myCard.playerNumber}` : '/auth/login') as Href)}
+        />
+        <Shortcut
           icon={Award}
-          stops={['#7C3AED', '#312E81']}
+          color={colors.success}
+          title={isAr ? 'الإنجازات' : 'Achievements'}
+          subtitle={isAr ? 'بتدي كوينز و XP' : 'Pay Coins and XP'}
+          onPress={() => router.push('/achievements' as Href)}
         />
-      </View>
-
-      <Text style={styles.section}>{t('profile.settings')}</Text>
-      <GradientCard contentStyle={styles.card}>
-        <Text style={styles.label}>{t('profile.language')}</Text>
-        <LanguageSwitcher />
-      </GradientCard>
-
-      <OfflineDataCard />
-
-      <Text style={styles.section}>{t('profile.about')}</Text>
-      <GradientCard contentStyle={styles.card}>
-        <View style={styles.between}>
-          <Text style={styles.label}>{t('profile.version')}</Text>
-          <Text numeric style={styles.muted}>
-            {version}
-          </Text>
+        <View style={styles.storeTile}>
+          <View style={styles.storeHead}>
+            <Gem size={18} color={colors.primaryHover} />
+            <Text style={styles.label}>{isAr ? 'المتجر' : 'Store'}</Text>
+          </View>
+          <Pressable onPress={() => router.push('/cosmetics')} accessibilityRole="link" style={({ pressed }) => [styles.storeBtn, pressed && styles.pressed]}>
+            <Text style={styles.storeBtnText}>{t('profile.shop')}</Text>
+          </Pressable>
+          <Pressable onPress={() => router.push('/stores')} accessibilityRole="link" style={({ pressed }) => [styles.storeBtn, pressed && styles.pressed]}>
+            <Store size={14} color={colors.goldHighlight} />
+            <Text style={styles.storeBtnText}>{t('profile.stores')}</Text>
+          </Pressable>
         </View>
-        <Text style={styles.muted}>{t('profile.dataNotice')}</Text>
-        <Text style={styles.muted}>{t('common.disclaimer')}</Text>
-      </GradientCard>
-
-      {signedIn ? (
-        <Pressable onPress={() => void onSignOut()} accessibilityRole="button" style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}>
-          <LogOut size={16} color={colors.danger} />
-          <Text style={styles.signOutText}>{t('account.signOut')}</Text>
-        </Pressable>
-      ) : null}
+      </View>
     </Screen>
+  );
+}
+
+function Shortcut({ icon: Icon, color, title, subtitle, onPress }: { icon: LucideIcon; color: string; title: string; subtitle: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={title} style={({ pressed }) => [styles.shortcut, pressed && styles.pressed]}>
+      <View style={[styles.rowIcon, { borderColor: color, borderWidth: 1 }]}>
+        <Icon size={18} color={color} />
+      </View>
+      <Text style={styles.label} numberOfLines={1}>
+        {title}
+      </Text>
+      <Text style={styles.muted} numberOfLines={1}>
+        {subtitle}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -380,6 +333,50 @@ const styles = StyleSheet.create({
   },
   guestText: { flex: 1, color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   links: { gap: spacing.sm },
+  gear: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.chip,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  shortcut: {
+    flexBasis: '48%',
+    flexGrow: 1,
+    minHeight: 120,
+    padding: spacing.md,
+    gap: spacing.xs,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  storeTile: {
+    flexBasis: '48%',
+    flexGrow: 1,
+    minHeight: 120,
+    padding: spacing.md,
+    gap: spacing.xs,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.glowBorder,
+    backgroundColor: colors.surface,
+  },
+  storeHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  storeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: 36,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.chip,
+  },
+  storeBtnText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   section: {
     color: colors.textSecondary,

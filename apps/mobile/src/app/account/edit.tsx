@@ -1,5 +1,5 @@
 import { HERO_ROLES, type HeroRole } from '@abouelela/shared';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { BadgeCheck, Info, Plus, ShieldQuestion, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -36,6 +36,7 @@ import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/the
 /** Edit display name, country, favourites and the optional self-reported MLBB account. */
 export default function EditProfileScreen() {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const { userId, ready } = useAuthSession();
   const profile = useMyProfile();
   const [form, setForm] = useState<ProfileForm | null>(null);
@@ -73,6 +74,18 @@ export default function EditProfileScreen() {
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.root}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <BackHeader title={t('account.editTitle')} />
+            {userId ? (
+              <Pressable
+                onPress={() => router.push('/account/profile-details' as Href)}
+                accessibilityRole="link"
+                style={({ pressed }) => [styles.detailsLink, pressed && { opacity: 0.8 }]}
+              >
+                <Text style={styles.detailsLinkTitle}>{locale === 'ar' ? 'تفاصيل البروفايل ←' : 'Profile details →'}</Text>
+                <Text style={styles.detailsLinkSub}>
+                  {locale === 'ar' ? 'النبذة، والرانك، واللغات، ووقت اللعب، والإنجازات اللي تعرضها.' : 'Bio, rank, languages, play times and showcased achievements.'}
+                </Text>
+              </Pressable>
+            ) : null}
             {body}
           </ScrollView>
         </KeyboardAvoidingView>
@@ -245,6 +258,9 @@ function Chip({ label, selected, onPress, color = colors.primaryHover }: { label
 }
 
 const styles = StyleSheet.create({
+  detailsLink: { padding: spacing.md, gap: 2, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
+  detailsLinkTitle: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.bold },
+  detailsLinkSub: { color: colors.textSecondary, fontSize: fontSize.xs },
   root: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
   card: { padding: spacing.lg, gap: spacing.md },

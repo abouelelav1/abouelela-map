@@ -167,41 +167,30 @@ function Header() {
 function QuickAccess() {
   const { t } = useTranslation();
   const router = useRouter();
-  const tiles: { key: string; icon: IconName; color: string; title: string; desc: string; href: Href }[] = [
-    { key: 'heroes', icon: 'people', color: colors.primaryHover, title: t('home.quickHeroes'), desc: t('home.quickHeroesDesc'), href: '/heroes' },
-    { key: 'counters', icon: 'shield-half', color: colors.danger, title: t('home.quickCounters'), desc: t('home.quickCountersDesc'), href: '/counters' },
-    { key: 'items', icon: 'cube', color: colors.gold, title: t('home.quickItems'), desc: t('home.quickItemsDesc'), href: '/items' },
-    { key: 'draft', icon: 'git-network', color: roleColors.tank, title: t('home.quickDraft'), desc: t('home.quickDraftDesc'), href: '/draft' },
-    { key: 'builds', icon: 'construct', color: colors.success, title: t('home.quickBuilds'), desc: t('home.quickBuildsDesc'), href: '/builds' },
-    { key: 'compare', icon: 'git-compare', color: colors.goldHighlight, title: t('home.quickCompare'), desc: t('home.quickCompareDesc'), href: '/compare' },
-    { key: 'missions', icon: 'flag', color: colors.primary, title: t('home.quickMissions'), desc: t('home.quickMissionsDesc'), href: '/missions' },
-    { key: 'lfg', icon: 'people-circle', color: roleColors.support, title: t('home.quickLfg'), desc: t('home.quickLfgDesc'), href: '/lfg' },
+  // Only tools without their own tab (heroes, draft and compete have tabs; compare / LFG live in Compete).
+  const tiles: { key: string; icon: IconName; color: string; title: string; href: Href }[] = [
+    { key: 'items', icon: 'cube', color: colors.gold, title: t('home.quickItems'), href: '/items' },
+    { key: 'builds', icon: 'construct', color: colors.success, title: t('home.quickBuilds'), href: '/builds' },
+    { key: 'counters', icon: 'shield-half', color: colors.danger, title: t('home.quickCounters'), href: '/counters' },
+    { key: 'missions', icon: 'flag', color: colors.primaryHover, title: t('home.quickMissions'), href: '/missions' },
   ];
   return (
     <View style={styles.section}>
       <SectionHeader title={t('home.quickAccess')} actionLabel={t('home.allTools')} onAction={() => router.push('/explore')} />
-      <View style={styles.quickGrid}>
+      <View style={styles.quickRow}>
         {tiles.map((tile) => (
           <Pressable
             key={tile.key}
             onPress={() => router.push(tile.href)}
             accessibilityRole="button"
-            accessibilityLabel={`${tile.title}, ${tile.desc}`}
+            accessibilityLabel={tile.title}
             style={({ pressed }) => [styles.quickTile, { borderColor: `${tile.color}55` }, pressed && styles.pressed]}
           >
-            <LinearGradient
-              colors={[`${tile.color}2E`, 'rgba(20,18,34,0)']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={StyleSheet.absoluteFill}
-              pointerEvents="none"
-            />
-            <GlowRing size={40} color={tile.color} style={styles.quickIcon}>
+            <GlowRing size={40} color={tile.color}>
               <Ionicons name={tile.icon} size={18} color={tile.color} />
             </GlowRing>
-            <Text style={styles.quickTitle}>{tile.title}</Text>
-            <Text style={styles.quickDesc} numberOfLines={1}>
-              {tile.desc}
+            <Text style={styles.quickTitle} numberOfLines={2}>
+              {tile.title}
             </Text>
           </Pressable>
         ))}
@@ -356,19 +345,20 @@ const styles = StyleSheet.create({
   bannerActions: { flexDirection: 'row', gap: spacing.sm },
   pressed: { opacity: 0.82 },
   section: { gap: spacing.md },
-  quickGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md },
+  quickRow: { flexDirection: 'row', gap: spacing.sm },
   quickTile: {
-    width: '48.5%',
+    flex: 1,
+    minHeight: 92,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderRadius: radius.lg,
-    padding: spacing.md,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xs,
     gap: spacing.xs,
-    overflow: 'hidden',
   },
-  quickIcon: { marginBottom: spacing.xs },
-  quickTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
-  quickDesc: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
+  quickTitle: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'center', lineHeight: 18 },
   hRow: { flexDirection: 'row', gap: spacing.md },
   featuredCard: { width: 136 },
   counterCard: {

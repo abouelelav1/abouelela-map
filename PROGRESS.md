@@ -311,3 +311,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## 3.1 (part) Tournament reminders + server push delivery (2026-12-19)
 - Migration 027: `queue_tournament_reminders()` (one in-app reminder per registered player / roster member about an hour before start), `deliver_pending_pushes()` (Expo push through pg_net for server-created notifications, preferences and quiet hours respected, rows marked before sending so nothing goes twice; admin-dispatched rows are left to the dashboard), new kind `tournament_reminder` (tournaments category). pg_cron: reminders every 10 min, delivery every minute. 4 DB checks.
+
+## UX restructure from the owner's review (2026-12-20)
+- Home: quick access is now 4 compact buttons for tools without a tab (items, builds, counters, missions).
+- Compete: tournaments arena first; draft assistant is a compact card; leaderboard moved here (from Profile); counters / compare / support bars; shorter ticker and support labels (no truncation).
+- Heroes: role chips stay visible; lane + difficulty sit behind a filter button next to search (badge shows active count).
+- Profile: gear → new `/settings` (language, offline data, account & privacy, notifications, about, sign out); verification stat tile opens verification (big card removed); one edit button (edit screen links to profile details); 4 shortcuts (my builds, my player card, achievements, store with style shop + partner stores).
+- Tab bar: custom tactical bar with a gold indicator that slides to the active tab, pulse glow on the active icon and the hex Draft button (Reduce Motion respected), RTL-aware.
