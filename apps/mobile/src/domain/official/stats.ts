@@ -1,0 +1,162 @@
+/** Official Mobile Legends data (mobilelegends.com) as stored by the sync (migration 030). */
+
+export const OFFICIAL_RANKS = [
+  { id: 101, ar: 'كل الرانكات', en: 'All ranks' },
+  { id: 5, ar: 'Epic', en: 'Epic' },
+  { id: 6, ar: 'Legend', en: 'Legend' },
+  { id: 7, ar: 'Mythic', en: 'Mythic' },
+  { id: 8, ar: 'Mythical Honor', en: 'Mythical Honor' },
+  { id: 9, ar: 'Mythical Glory+', en: 'Mythical Glory+' },
+] as const;
+export type OfficialRankId = (typeof OFFICIAL_RANKS)[number]['id'];
+
+export const OFFICIAL_WINDOWS = [
+  { days: 1, ar: 'آخر يوم', en: 'Past day' },
+  { days: 7, ar: 'آخر 7 أيام', en: 'Past 7 days' },
+  { days: 30, ar: 'آخر 30 يوم', en: 'Past 30 days' },
+] as const;
+export type OfficialWindow = (typeof OFFICIAL_WINDOWS)[number]['days'];
+
+export interface MatchupEntry {
+  officialId: number;
+  slug: string | null;
+  delta: number;
+  winRate: number;
+}
+
+export interface OfficialHeroStats {
+  slug: string;
+  bigrank: number;
+  windowDays: number;
+  winRate: number | null;
+  pickRate: number | null;
+  banRate: number | null;
+  countersTop: MatchupEntry[];
+  countersBottom: MatchupEntry[];
+  teammatesTop: MatchupEntry[];
+  teammatesBottom: MatchupEntry[];
+  syncedAt: string;
+}
+
+export interface OfficialRelation {
+  description: string;
+  officialIds: number[];
+}
+
+export interface OfficialHero {
+  officialId: number;
+  slug: string;
+  name: string;
+  lore: string | null;
+  specialities: string[];
+  /** durability, offense, ability effects, difficulty (0–100) */
+  ability: (number | null)[];
+  relations: Partial<Record<'strong' | 'weak' | 'assist', OfficialRelation>>;
+  syncedAt: string;
+}
+
+export interface PatchChange {
+  name: string;
+  slug: string;
+  direction: 'buff' | 'nerf' | 'adjust';
+  lines: string[];
+}
+
+export interface HeroSkin {
+  id: number;
+  heroSlug: string;
+  name: string;
+  tier: string;
+  price: string | null;
+  cardPath: string | null;
+  hdPath: string | null;
+  sortOrder: number;
+}
+
+const num = (v: unknown): number | null => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
+
+export function parseMatchups(raw: unknown): MatchupEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((r) => {
+      const o = (r ?? {}) as Record<string, unknown>;
+      return {
+        officialId: Number(o.officialId ?? 0),
+        slug: typeof o.slug === 'string' && o.slug ? o.slug : null,
+        delta: num(o.delta) ?? 0,
+        winRate: num(o.winRate) ?? 0,
+      };
+    })
+    .filter((m) => m.officialId > 0);
+}
+
+export function parseStatsRow(r: Record<string, unknown>): OfficialHeroStats {
+  return {
+    slug: String(r.slug ?? ''),
+    bigrank: Number(r.bigrank ?? 101),
+    windowDays: Number(r.window_days ?? 7),
+    winRate: num(r.win_rate),
+    pickRate: num(r.pick_rate),
+    banRate: num(r.ban_rate),
+    countersTop: parseMatchups(r.counters_top),
+    countersBottom: parseMatchups(r.counters_bottom),
+    teammatesTop: parseMatchups(r.teammates_top),
+    teammatesBottom: parseMatchups(r.teammates_bottom),
+    syncedAt: String(r.synced_at ?? ''),
+  };
+}
+
+/** 0.530676 → "53.07%"; null → "—". */
+export function formatRate(rate: number | null | undefined, digits = 2): string {
+  if (rate === null || rate === undefined || !Number.isFinite(rate)) return '—';
+  return `${(rate * 100).toFixed(digits)}%`;
+}
+
+/** Win-rate delta as the site's score: 0.0423 → "+4.23". */
+export function formatDelta(delta: number): string {
+  const v = delta * 100;
+  return `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
+}
+
+export function patchChangeFor(changes: readonly PatchChange[], slug: string): PatchChange | null {
+  return changes.find((c) => c.slug === slug) ?? null;
+}
+
+export function parsePatchChanges(raw: unknown): PatchChange[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((c) => (c ?? {}) as Record<string, unknown>)
+    .filter((c) => typeof c.slug === 'string')
+    .map((c) => ({
+      name: String(c.name ?? c.slug),
+      slug: String(c.slug),
+      direction: c.direction === 'buff' || c.direction === 'nerf' ? c.direction : 'adjust',
+      lines: Array.isArray(c.lines) ? c.lines.map(String) : [],
+    }));
+}
+
+/** Skin tiers, highest first, with the colours used on the skin cards. */
+export const SKIN_TIERS: Record<string, { rank: number; color: string; ar: string }> = {
+  Supreme: { rank: 7, color: '#F43F5E', ar: 'سوبريم' },
+  Grand: { rank: 6, color: '#FBBF24', ar: 'جراند' },
+  Exquisite: { rank: 5, color: '#C084FC', ar: 'إكسكويزيت' },
+  Deluxe: { rank: 4, color: '#60A5FA', ar: 'ديلوكس' },
+  Exceptional: { rank: 3, color: '#34D399', ar: 'إكسبشنال' },
+  Common: { rank: 2, color: '#94A3B8', ar: 'عادي' },
+  Default: { rank: 1, color: '#64748B', ar: 'الافتراضي' },
+};
+
+export function skinTier(tier: string) {
+  return SKIN_TIERS[tier] ?? { rank: 0, color: '#94A3B8', ar: tier };
+}
+
+/** Default first, then by the catalogue order. */
+export function sortSkins(skins: readonly HeroSkin[]): HeroSkin[] {
+  return [...skins].sort((a, b) => (a.tier === 'Default' ? -1 : b.tier === 'Default' ? 1 : a.sortOrder - b.sortOrder));
+}
+
+/** Public Storage URL for a bucket path. */
+export function storagePublicUrl(supabaseUrl: string | null | undefined, bucket: string, path: string | null | undefined): string | null {
+  if (!supabaseUrl || !path) return null;
+  return `${supabaseUrl.replace(/\/$/, '')}/storage/v1/object/public/${bucket}/${path.split('/').map(encodeURIComponent).join('/')}`;
+}

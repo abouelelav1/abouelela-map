@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { formatDelta, formatRate, parsePatchChanges, parseStatsRow, patchChangeFor, skinTier, sortSkins, storagePublicUrl } from '../stats';
+
+describe('official data', () => {
+  it('parses a stats row', () => {
+    const s = parseStatsRow({ slug: 'hirara', bigrank: 101, window_days: 7, win_rate: '0.5307', pick_rate: 0.0081, ban_rate: null, counters_top: [{ officialId: 55, slug: 'change', delta: 0.0241, winRate: 0.5 }, { foo: 1 }], synced_at: 'x' });
+    assert.equal(s.winRate, 0.5307);
+    assert.equal(s.banRate, null);
+    assert.equal(s.countersTop.length, 1);
+    assert.equal(s.countersTop[0]!.slug, 'change');
+    assert.deepEqual(s.teammatesTop, []);
+  });
+  it('formats rates and deltas', () => {
+    assert.equal(formatRate(0.530676), '53.07%');
+    assert.equal(formatRate(null), '—');
+    assert.equal(formatDelta(0.0423), '+4.23');
+    assert.equal(formatDelta(-0.1029), '-10.29');
+  });
+  it('patch changes', () => {
+    const c = parsePatchChanges([{ slug: 'masha', name: 'Masha', direction: 'nerf', lines: ['a'] }, { name: 'x' }, { slug: 'ruby', direction: 'weird' }]);
+    assert.equal(c.length, 2);
+    assert.equal(c[1]!.direction, 'adjust');
+    assert.equal(patchChangeFor(c, 'masha')?.direction, 'nerf');
+    assert.equal(patchChangeFor(c, 'zilong'), null);
+  });
+  it('skins', () => {
+    const list = sortSkins([
+      { id: 2, heroSlug: 'a', name: 'B', tier: 'Epic', price: null, cardPath: null, hdPath: null, sortOrder: 2 },
+      { id: 1, heroSlug: 'a', name: 'D', tier: 'Default', price: null, cardPath: null, hdPath: null, sortOrder: 5 },
+    ]);
+    assert.equal(list[0]!.tier, 'Default');
+    assert.equal(skinTier('Grand').ar, 'جراند');
+    assert.equal(skinTier('???').rank, 0);
+    assert.equal(storagePublicUrl('https://p.co/', 'hero-skins', 'aamon/1-card.webp'), 'https://p.co/storage/v1/object/public/hero-skins/aamon/1-card.webp');
+  });
+});
