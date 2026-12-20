@@ -15,7 +15,9 @@ import {
 import { notifyPlayers } from '@/features/notifications/dispatcher';
 import { matchResolvedPayload, tournamentBracketReadyPayload } from '@/features/notifications/domain/notifications';
 import {
+  addReferee,
   createTournament,
+  removeReferee,
   finalizeStaleReportsRpc,
   generateBracketRpc,
   resolveMatchRpc,
@@ -134,4 +136,29 @@ export async function finalizeStaleReportsAction(): Promise<void> {
 
   revalidatePath('/tournaments');
   go({ notice: 'stale_finalized' });
+}
+export async function addRefereeAction(fd: FormData): Promise<void> {
+  const { user } = await requireAdmin();
+  const tournamentId = String(fd.get('tournament_id') ?? '');
+  const playerNumber = Number(String(fd.get('player_number') ?? '').replace(/^#/, ''));
+  if (!UUID.test(tournamentId) || !Number.isInteger(playerNumber) || playerNumber <= 0) go({ error: 'invalid_player_number' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await addReferee(db, tournamentId, playerNumber, user.id);
+  if (!res.ok) go({ error: res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'referee_added' });
+}
+
+export async function removeRefereeAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const tournamentId = String(fd.get('tournament_id') ?? '');
+  const userId = String(fd.get('user_id') ?? '');
+  if (!UUID.test(tournamentId) || !UUID.test(userId)) go({ error: 'invalid_match' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await removeReferee(db, tournamentId, userId);
+  if (!res.ok) go({ error: res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'referee_removed' });
 }

@@ -3,7 +3,9 @@ import { redirect } from 'next/navigation';
 import { StatKpiCard, StatusPill } from '@/components/EsportsUi';
 import {
   createTournamentAction,
+  addRefereeAction,
   finalizeStaleReportsAction,
+  removeRefereeAction,
   generateBracketAction,
   resolveMatchAction,
   updateTournamentStatusAction,
@@ -38,7 +40,7 @@ export default async function TournamentsPage({
   }
 
   const dashboard: TournamentsDashboardData = loaded.data;
-  const { tournaments, registrationCounts, matches, disputesByMatch, evidenceUrls } = dashboard;
+  const { tournaments, refereesByTournament, registrationCounts, matches, disputesByMatch, evidenceUrls } = dashboard;
   const tournamentById = new Map(tournaments.map((t) => [t.id, t]));
   const openRegCount = tournaments.filter((t) => t.status === 'registration').length;
   const inProgressCount = tournaments.filter((t) => t.status === 'in_progress').length;
@@ -306,6 +308,36 @@ export default async function TournamentsPage({
                     </span>
                   </div>
 
+                  {t.status === 'registration' || t.status === 'in_progress' ? (
+                    <div className="mt-4 space-y-2 text-xs">
+                      <p className="font-bold text-ink">{isAr ? 'الحكّام' : 'Referees'}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {(refereesByTournament.get(t.id) ?? []).map((r) => (
+                          <form key={r.user_id} action={removeRefereeAction} className="flex items-center gap-1 rounded-full border border-line px-2 py-1">
+                            <input type="hidden" name="tournament_id" value={t.id} />
+                            <input type="hidden" name="user_id" value={r.user_id} />
+                            <span className="text-ink">{r.display_name}{r.player_number ? ` #${r.player_number}` : ''}</span>
+                            <button type="submit" className="text-danger" aria-label={isAr ? 'إزالة' : 'Remove'}>×</button>
+                          </form>
+                        ))}
+                        {(refereesByTournament.get(t.id) ?? []).length === 0 ? (
+                          <span className="text-muted">{isAr ? 'لسه مفيش حكّام — الأدمن بيحكم.' : 'No referees yet — admins decide.'}</span>
+                        ) : null}
+                      </div>
+                      <form action={addRefereeAction} className="flex gap-2">
+                        <input type="hidden" name="tournament_id" value={t.id} />
+                        <input
+                          name="player_number"
+                          inputMode="numeric"
+                          required
+                          placeholder={isAr ? 'رقم اللاعب مثلاً 10002' : 'Player number e.g. 10002'}
+                          className="flex-1 rounded-xl border border-line bg-surface-deep px-3 py-2 text-xs text-ink"
+                        />
+                        <button type="submit" className="btn-esports text-xs">{isAr ? 'إضافة حَكَم' : 'Add referee'}</button>
+                      </form>
+                    </div>
+                  ) : null}
+
                   <div className="mt-4 flex flex-wrap gap-2">
                     {t.status === 'registration' ? (
                       <form action={generateBracketAction}>
@@ -362,9 +394,14 @@ export default async function TournamentsPage({
                         A: {m.participant_a ?? 'TBD'} vs B: {m.participant_b ?? 'TBD'} (BO{tour?.best_of ?? 1})
                       </p>
                     </div>
-                    <StatusPill tone={m.status === 'disputed' ? 'live' : m.status === 'awaiting_confirmation' ? 'gold' : 'purple'}>
-                      {m.status}
-                    </StatusPill>
+                    <div className="flex gap-2">
+                      {m.needs_referee ? (
+                        <StatusPill tone="live">{isAr ? 'غياب الطرفين' : 'Double no-show'}</StatusPill>
+                      ) : null}
+                      <StatusPill tone={m.status === 'disputed' ? 'live' : m.status === 'awaiting_confirmation' ? 'gold' : 'purple'}>
+                        {m.status}
+                      </StatusPill>
+                    </div>
                   </div>
 
                   {dispute ? (
