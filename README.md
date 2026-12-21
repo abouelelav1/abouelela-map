@@ -41,6 +41,7 @@ npm run test:db
 
 | File | Purpose |
 | --- | --- |
+| `HANDOFF.md` | **Start here** — full handoff in Arabic: what's done, where everything lives, how to continue |
 | `CLAUDE.md` | Project rules, architecture and owner decisions |
 | `ROADMAP.md` | Current status, known gaps and the development plan |
 | `PROGRESS.md` | History of finished work |
