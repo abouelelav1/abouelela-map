@@ -1223,5 +1223,12 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('032: admin schedules a match', (await db.query(`select scheduled_at is not null as ok from public.tournament_matches where id = '${pm.id}'`)).rows[0].ok === true);
 }
 
+// 033: CRLF + [Bug Fixes] handling
+{
+  const t = ['2. Hero Adjustments', '[Masha](↓)', 'Stun Duration: 1s >> 0.5s', '[Khufra] (~)', 'Changed X.', '[Bug Fixes]', '1. Fixed Y'].join('\r\n');
+  const r = (await db.query(`select public.official_parse_patch($1) as c`, [t])).rows[0].c;
+  check('033: Windows line endings parse', r.length === 2 && r[0].lines[0] === 'Stun Duration: 1s >> 0.5s' && r[1].lines.length === 1);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);
