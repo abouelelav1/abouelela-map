@@ -137,7 +137,7 @@ export function SkinsStrip({ hero, isAr, onAll }: { hero: Hero; isAr: boolean; o
 
 export function SkinCard({ skin, isAr, wide, onPress }: { skin: HeroSkin; isAr: boolean; wide?: boolean; onPress?: () => void }) {
   const t = skinTier(skin.tier);
-  const uri = skinImageUrl(skin.cardPath);
+  const uri = skinImageUrl(skin.cardPath ?? skin.hdPath);
   return (
     <Pressable onPress={onPress} disabled={!onPress} style={[styles.skin, wide && styles.skinWide, { borderColor: `${t.color}AA` }]} accessibilityRole={onPress ? 'button' : undefined} accessibilityLabel={skin.name}>
       {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} /> : <View style={[StyleSheet.absoluteFill, styles.skinEmpty]} />}
