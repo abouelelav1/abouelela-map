@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "dataVersion": 7,
+    "dataVersion": 8,
     "gameVersionId": "1.9.62",
     "generatedAt": "2026-12-16T13:40:00Z",
     "disclaimer": {
@@ -1030,7 +1030,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A stealth mage-assassin who stacks shards on one target, then finishes with them.",
+        "ar": "قاتل ماجيك بيختفي، بيجمّع الشظايا على هدف واحد وبعدها يخلّص بيها."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -1038,8 +1041,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear fast and gank from the side; use the camouflage to arrive unseen.",
+          "ar": "خلّص الجانجل بسرعة وادخل الجانك من الجنب، والاختفاء يوصّلك من غير ما حد يشوفك."
+        },
+        "mid": {
+          "en": "Hunt heroes who walk alone and leave as soon as the shards are spent.",
+          "ar": "دوّر على اللي ماشي لوحده، واخرج أول ما الشظايا تخلص."
+        },
+        "late": {
+          "en": "Wait for the enemy control to be used, then go for the back line.",
+          "ar": "استنى مهارات الكنترول تتحرق، وبعدها ادخل على الصف الخلفي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Slayer Shards hides you, attack to release the shards, then Endless Shards to finish.",
+            "ar": "الـ s2 بيخفيك، اضرب عشان الشظايا تطلع، وبعدها الألتميت يخلّص."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -1082,7 +1110,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who pushes enemies away from their team and pins them to walls with his spin.",
+        "ar": "تانك بيزق العدو بعيد عن تيمه ويزنقه في الحيطة باللفة بتاعته."
+      },
       "ratings": {
         "durability": 90,
         "offense": 30,
@@ -1090,8 +1121,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Protect your jungler's camps and poke with Headbutt when a fight is 2v2.",
+          "ar": "احمي الجانجل بتاع تيمك، وادخل بـ Headbutt لما الفايت يبقى 2 ضد 2."
+        },
+        "mid": {
+          "en": "Use the ultimate near the Turtle or Lord to push their jungler out.",
+          "ar": "استخدم الألتميت عند الـ Turtle أو الـ Lord عشان تطلّع الجانجلر بتاعهم برّه."
+        },
+        "late": {
+          "en": "Pin their carry to a wall; do not spin him toward safety.",
+          "ar": "ازنق الكاري في الحيطة، وماتزقوش ناحية الأمان."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Headbutt knocks up, Body Slam slows, then Heavy Spin carries the target to a wall.",
+            "ar": "الـ s1 بيرفع، الـ s2 بيبطّأ، وبعدها لف بالألتميت لحد الحيطة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -1134,7 +1190,10 @@
           "ar": "دعم (Support)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A scaling fighter: every last hit with Soul Steal makes his punch stronger for the rest of the game.",
+        "ar": "فايتر بيكبر مع الوقت: كل ضربة أخيرة بـ Soul Steal بتخلّي بوكسه أقوى لآخر الماتش."
+      },
       "ratings": {
         "durability": 70,
         "offense": 30,
@@ -1142,8 +1201,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Play safe and take every minion with Soul Steal, siege minions first.",
+          "ar": "العب بأمان وخد كل جندي بـ Soul Steal، وابدأ بجندي المدفع."
+        },
+        "mid": {
+          "en": "Watch the map with the ultimate and join only fights you can finish.",
+          "ar": "اكشف الخريطة بالألتميت، وادخل الفايت اللي تقدر تخلّصه بس."
+        },
+        "late": {
+          "en": "Fly to a lone carry; one punch can decide the fight.",
+          "ar": "طير على الكاري لما يبقى لوحده، بوكس واحد ممكن ينهي الفايت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Charge Soul Steal first, fly in with Chase Fate, hit, then Explosion to stun and take less damage.",
+            "ar": "جهّز الـ s1 الأول، طير بالألتميت، اضرب، وبعدها الـ s2 يعمل Stun ويقلل الضرر عليك."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -1188,7 +1272,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A long-fight mage-tank who heals more the longer she stays next to enemies.",
+        "ar": "تانك ماجيك للفايت الطويل: كل ما فضلت جنب العدو أكتر هيلت أكتر."
+      },
       "ratings": {
         "durability": 50,
         "offense": 50,
@@ -1196,8 +1283,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm from range with Crimson Gleam and stack the passive.",
+          "ar": "فارم من بعيد بـ s1 وكمّل ستاكات الـ Passive."
+        },
+        "mid": {
+          "en": "Blink into the side of a fight with the recast, not into the middle alone.",
+          "ar": "ادخل الفايت من الجنب بإعادة الـ s1، مش في النص لوحدك."
+        },
+        "late": {
+          "en": "Enemies will buy anti-heal; fight in short rounds and stay near your team.",
+          "ar": "العدو هيشتري أيتمز ضد الهيل، فخش وارجع وخليك قريب من تيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Throw Crimson Gleam, blink to it, Doom Waltz around the targets, then land the ultimate.",
+            "ar": "ارمي الـ s1 وانقل ليها، الـ s2 وسطهم، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -1242,7 +1354,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A simple, sturdy fighter whose robot Beta adds true damage to every skill.",
+        "ar": "فايتر سهل ومتين، والروبوت Beta بيزود True Damage مع كل مهارة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 40,
@@ -1250,8 +1365,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with both skills so Beta locks on; it wins most short trades.",
+          "ar": "صيب بالمهارتين عشان Beta يمسك الهدف، كده بتكسب أغلب التبادلات القصيرة."
+        },
+        "mid": {
+          "en": "Start fights with the ultimate; the stun and knock-up help your team follow.",
+          "ar": "ابدأ الفايت بالألتميت، الـ Stun والرفع بيسهّلوا على تيمك."
+        },
+        "late": {
+          "en": "Dive the back line only with a teammate; you have no way out.",
+          "ar": "ماتدخلش على الصف الخلفي لوحدك، مفيش معاك هروب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s1",
+            "s2"
+          ],
+          "description": {
+            "en": "Spear of Alpha stuns, Rotary Impact slows, Force Swing damages and heals.",
+            "ar": "الألتميت Stun، الـ s1 تبطيء، والـ s2 ضرر وهيل."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -1296,7 +1436,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A lifesteal duelist who can dash to the target after every skill.",
+        "ar": "بطل 1 ضد 1 بيعيش على الـ Lifesteal، وبيـ Dash على الهدف بعد كل مهارة."
+      },
       "ratings": {
         "durability": 50,
         "offense": 50,
@@ -1304,8 +1447,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Weave one basic attack after each skill to use the dash.",
+          "ar": "اضرب ضربة عادية بعد كل مهارة عشان الـ Dash يشتغل."
+        },
+        "mid": {
+          "en": "Look for weak heroes on the side lanes, and avoid heavy control.",
+          "ar": "دوّر على الأبطال الضعيفة في الجناحات، وابعد عن الكنترول الكتير."
+        },
+        "late": {
+          "en": "Enter after the first stuns are gone; you need time to heal back.",
+          "ar": "ادخل بعد ما أول Stun يخلص، لأنك محتاج وقت تهيل."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Groundsplitter in, attack, Whirling Smash, attack, and open the ultimate when several enemies are close.",
+            "ar": "انزل بالـ s1، ضربة، الـ s2، ضربة، والألتميت لما يبقى حواليك كذا عدو."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -1349,7 +1517,10 @@
           "ar": "دعم (Support)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support who hides inside a teammate, shields him from any distance and slows whoever he fights.",
+        "ar": "سبورت بتدخل جوه زميلها، تديله شيلد من أي مكان وتبطّأ اللي بيحاربه."
+      },
       "ratings": {
         "durability": 30,
         "offense": 20,
@@ -1357,8 +1528,32 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Poke with Love Waves and keep the string on until it immobilizes.",
+          "ar": "اضربي بـ Love Waves وخلّي الخيط ماسك لحد ما يثبّت."
+        },
+        "mid": {
+          "en": "Attach to whoever starts the fight, not whoever is running away.",
+          "ar": "ادخلي في اللي بيبدأ الفايت، مش اللي بيهرب."
+        },
+        "late": {
+          "en": "Save the ultimate for your carry; the shield can turn one fight.",
+          "ar": "وفّري الألتميت للكاري، الشيلد ممكن يقلب فايت كامل."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1"
+          ],
+          "description": {
+            "en": "Puppet String first, then Love Waves to add marks and make the pull stronger.",
+            "ar": "الخيط الأول، وبعده Love Waves تزود العلامات والتأثير."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -1401,7 +1596,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A sword fighter who cannot die for a few seconds, and hits hardest when he is about to.",
+        "ar": "فايتر بالسيف مابيموتش كام ثانية، وأقوى ضرره لما يبقى خلاص هيموت."
+      },
       "ratings": {
         "durability": 70,
         "offense": 50,
@@ -1409,8 +1607,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Fight around Demonic Grip; without it you are easy to kite.",
+          "ar": "حارب على الـ s1، من غيرها سهل يلعبوا بيك من بعيد."
+        },
+        "mid": {
+          "en": "Split-push a side lane and force two enemies to answer.",
+          "ar": "زق لاين جانبي واجبر اتنين منهم يردوا عليك."
+        },
+        "late": {
+          "en": "Do not open the ultimate early; wait until the killing blow is coming.",
+          "ar": "ماتفتحش الألتميت بدري، استنى الضربة اللي كانت هتموتك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Grip pulls you together, Meteoric Sword stuns, attack, then Eternal Evil at low health.",
+            "ar": "الـ s1 بيقرّبكم، الـ s2 Stun، اضرب، والألتميت لما دمك يقل."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -1454,7 +1677,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A lancer who resets his dash on marked enemies and chains it again and again.",
+        "ar": "بطل برمح، الـ Dash بتاعه بيرجع على اللي عليه علامة، فبيعيده كذا مرة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 60,
@@ -1462,8 +1688,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with the tip of the lance to get the longer stun.",
+          "ar": "صيب بطرف الرمح عشان الـ Stun يبقى أطول."
+        },
+        "mid": {
+          "en": "Every control effect near you marks a target; follow your tank in.",
+          "ar": "أي كنترول جنبك بيحط علامة، فادخل ورا التانك بتاعك."
+        },
+        "late": {
+          "en": "Keep one marked dash to leave the fight.",
+          "ar": "سيب Dash واحد على هدف عليه علامة عشان تخرج بيه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Dauntless Strike stuns and marks, Vengeance dashes with double damage, Final Slash pushes them to the edge.",
+            "ar": "الـ s1 Stun وعلامة، الـ s2 ضرر مضاعف، والألتميت يزقّهم لبعيد."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -1506,7 +1757,10 @@
           "ar": "بادئ الفايت (Initiator)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who drags a whole team together; one good ultimate can win the game.",
+        "ar": "تانك بيسحب تيم كامل في نقطة واحدة، ألتميت واحد مظبوط ممكن يكسب الماتش."
+      },
       "ratings": {
         "durability": 80,
         "offense": 10,
@@ -1514,8 +1768,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hold the bushes around the mid lane and protect vision.",
+          "ar": "امسك الأحراش حوالين الميد وأمّن الرؤية."
+        },
+        "mid": {
+          "en": "Walk in with Perfect Match, where slows do not work on you.",
+          "ar": "امشي عليهم بـ Perfect Match، التبطيء مابيأثرش عليك فيه."
+        },
+        "late": {
+          "en": "Wait until your damage dealers are close, then pull.",
+          "ar": "استنى أصحاب الضرر يقرّبوا، وبعدها اسحب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Eject and reach them, catch them with Fatal Links, drag them back, then Annihilate.",
+            "ar": "اخرج بالـ s2 ووصّلهم، امسكهم بالألتميت، اسحبهم، وبعدها الـ s1."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -1560,7 +1839,10 @@
           "ar": "اندفاع (Charge)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "An axe fighter who gets stronger with every level of the match and shreds up close.",
+        "ar": "فايتر بفاس، قوته بتزيد مع الماتش وضرره من قريب عالي جداً."
+      },
       "ratings": {
         "durability": 60,
         "offense": 60,
@@ -1568,8 +1850,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm well first; pick fights when Aulus, Charge! is ready.",
+          "ar": "فارم كويس الأول، وحارب لما الـ s1 يبقى جاهز."
+        },
+        "mid": {
+          "en": "Charge from outside their view so nobody stuns you before you are enraged.",
+          "ar": "اجري من مكان مش شايفينك فيه عشان محدش يوقفك قبل الغضب."
+        },
+        "late": {
+          "en": "Let the tank go first; you need to stand and hit.",
+          "ar": "خلّي التانك يدخل الأول، لأنك محتاج تقف وتضرب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Charge in, swing the axe to stun, recast to follow, then Cleaving Axe on the group.",
+            "ar": "اجري بالـ s1، الـ s2 Stun وأعيده تلحقهم، وبعدها الألتميت في الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -1612,7 +1919,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A freeze mage who locks a group in place and hits them all at once.",
+        "ar": "ساحرة تجميد بتثبّت مجموعة كاملة وتضربهم مرة واحدة."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -1620,8 +1930,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear the wave from range and stay behind your minions.",
+          "ar": "نضّفي الموجة من بعيد وخليكي ورا الجنود."
+        },
+        "mid": {
+          "en": "Stand with your tank; his stun makes the slow freeze easy to land.",
+          "ar": "امشي مع التانك، الـ Stun بتاعه بيسهّل عليكي التجميد."
+        },
+        "late": {
+          "en": "Your passive saves you once, so take the risk only when the team is there.",
+          "ar": "الـ Passive بينقذك مرة، فخاطري لما تيمك يبقى موجود بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Freeze with the far end of Frosty Breeze, then Frigid Glacier and Hailstone Blast on top.",
+            "ar": "جمّدي بآخر مدى الـ s2، وبعدها الألتميت والـ s1 فوقهم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -1665,7 +2000,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A boxer who builds a wall behind his target and punches him against it.",
+        "ar": "ملاكم بيبني حيطة ورا الهدف ويفضل يضربه عليها."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -1673,8 +2011,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Trade when the passive is full; the next hit pushes them.",
+          "ar": "حارب لما الـ Passive يكمل، الضربة اللي بعدها بتزق."
+        },
+        "mid": {
+          "en": "Come from behind so the wall cuts their way home.",
+          "ar": "تعالى من وراهم عشان الحيطة تقطع طريق الرجوع."
+        },
+        "late": {
+          "en": "Lock one carry and trust your team with the rest.",
+          "ar": "اقفل على كاري واحد وسيب الباقي لتيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fist Break makes the wall, Fist Wind explodes on it, then Fist Crack while they are stuck.",
+            "ar": "الـ s2 بيعمل الحيطة، الـ s1 بينفجر عليها، والألتميت وهو محبوس."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -1718,7 +2081,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A pirate who heals in lane and knocks towers down with his sharks.",
+        "ar": "قرصان بيهيل في اللاين وبيوقّع الأبراج بأسماك القرش."
+      },
       "ratings": {
         "durability": 50,
         "offense": 60,
@@ -1726,8 +2092,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Use Sea Ink to heal and stay in lane longer than your rival.",
+          "ar": "هيل بـ Sea Ink وافضل في اللاين أكتر من خصمك."
+        },
+        "mid": {
+          "en": "After winning a lane, use the ultimate on the turret.",
+          "ar": "لما تكسب اللاين، استخدم الألتميت على البرج."
+        },
+        "late": {
+          "en": "Push a side lane while your team holds the middle.",
+          "ar": "زق لاين جانبي وتيمك ماسك النص."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Spit the ink, fire Crab Claw Cannon, attack between skills, then send the sharks.",
+            "ar": "الحبر الأول، بعده المدفع، اضرب بين المهارات، وبعدها القروش."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -1772,7 +2163,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A dinosaur rider who grows as he hits and swallows an enemy whole.",
+        "ar": "راكب ديناصور بيكبر كل ما يضرب، وبيبلع عدو كامل."
+      },
       "ratings": {
         "durability": 100,
         "offense": 30,
@@ -1780,8 +2174,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Keep hitting the wave and the enemy together to grow.",
+          "ar": "اضرب الموجة والعدو سوا عشان تكبر."
+        },
+        "mid": {
+          "en": "Join fights already big; a small Detona is an easy target.",
+          "ar": "ادخل الفايت وانت كبير، لأن Detona الصغير هدف سهل."
+        },
+        "late": {
+          "en": "Swallow their most important hero and spit him toward your team.",
+          "ar": "ابلع أهم بطل عندهم وارميه ناحية تيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Oil and fire first, missiles pull them close, then swallow with Detona's Welcome.",
+            "ar": "الزيت والنار الأول، الصواريخ تقرّبهم، وبعدها ابلع بالألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [
         "retribution",
@@ -1822,7 +2241,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A rolling tank-jungler who reduces the shields and healing of the enemies he hits.",
+        "ar": "تانك جانجل بيتدحرج، وبيقلل الشيلد والهيل بتاع اللي بيصيبهم."
+      },
       "ratings": {
         "durability": 100,
         "offense": 30,
@@ -1830,8 +2252,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Roll between lanes quickly and gank more than you farm.",
+          "ar": "اتنقل بين اللاينات بسرعة وخلي الجانك أكتر من الفارم."
+        },
+        "mid": {
+          "en": "Pick him against healers, and hit the healer first.",
+          "ar": "اختاره ضد أبطال الهيل، وابدأ بيهم."
+        },
+        "late": {
+          "en": "Run through the fight with the ultimate and leave the lava under them.",
+          "ar": "اجري وسط الفايت بالألتميت وسيب النار تحتهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Roll in to stun, throw the shield, roll again on the marked target, then sprint.",
+            "ar": "ادخل بالـ s1 Stun، ارمي الشيلد، وارجع على اللي عليه علامة، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -1875,7 +2322,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman with four guns: her power is choosing the right one for each fight.",
+        "ar": "ماركسمان بأربع أسلحة، وقوتها إنك تختاري السلاح الصح لكل فايت."
+      },
       "ratings": {
         "durability": 30,
         "offense": 80,
@@ -1883,8 +2333,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Take the sniper for safe lanes and the shotgun when they come close.",
+          "ar": "القناصة للعب من بعيد، والشوت جن لما يقرّبوا."
+        },
+        "mid": {
+          "en": "Swap weapons before the fight, not during it.",
+          "ar": "بدّلي السلاح قبل الفايت مش جواه."
+        },
+        "late": {
+          "en": "Stay behind the tank and roll only to dodge or reload.",
+          "ar": "خليكي ورا التانك، والتدحرج للهروب أو تعمير السلاح."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fire, swap with Masterful Gunner, use the second weapon's ultimate, and roll to reload.",
+            "ar": "اضربي، بدّلي بالـ s1، ألتميت السلاح التاني، واتدحرجي عشان تعمّري."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -1928,7 +2403,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who forces enemies to attack him and hurts them for it.",
+        "ar": "تانك بيجبر العدو يضربه، وبيوجعهم وهما بيضربوا."
+      },
       "ratings": {
         "durability": 90,
         "offense": 40,
@@ -1936,8 +2414,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Stand in front of your marksman and let the thorns work.",
+          "ar": "اقف قدام الماركسمان بتاعك وسيب الشوك يشتغل."
+        },
+        "mid": {
+          "en": "Great against fast attackers; look for their marksman.",
+          "ar": "ممتاز ضد أصحاب الضرب السريع، دوّر على الماركسمان."
+        },
+        "late": {
+          "en": "Taunt the whole team while your carry is free to shoot.",
+          "ar": "اعمل Taunt للتيم كله والكاري بتاعك بيضرب براحته."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Plant Ancient Seed, walk in with Nature's Strike, then taunt everyone with the ultimate.",
+            "ar": "ازرع الـ s1، ادخل بالـ s2، وبعدها Taunt للكل بالألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -1981,7 +2484,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fast swordswoman who blocks one hit completely and slips through fights.",
+        "ar": "مبارزة سريعة بتصد أي ضربة بالكامل وبتعدّي وسط الفايت."
+      },
       "ratings": {
         "durability": 60,
         "offense": 50,
@@ -1989,8 +2495,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Charge the sword before each trade and dash through the minions.",
+          "ar": "اشحني السيف قبل كل تبادل وعدّي من وسط الجنود."
+        },
+        "mid": {
+          "en": "Use An Eye for An Eye exactly when their stun comes.",
+          "ar": "استخدمي الـ s2 في نفس لحظة الـ Stun بتاعهم."
+        },
+        "late": {
+          "en": "Start from the side, cut through the back line and leave.",
+          "ar": "ابدئي من الجنب، عدّي على الصف الخلفي واخرجي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Phantom Slash in, block with the second skill, Swordout through them, then Alecto on the group.",
+            "ar": "ادخلي بالـ s1، صدّي بالـ s2، ضربة السيف المشحونة، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -2033,7 +2564,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman with slow, heavy shots who wins the lane early.",
+        "ar": "ماركسمان ضرباته بطيئة وتقيلة وبيكسب اللاين من بدري."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -2041,8 +2575,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "You are strongest now: trade often and hit the turret when he leaves.",
+          "ar": "دي أقوى فترة ليك: ادخل في تبادلات كتير واضرب البرج لما يمشي."
+        },
+        "mid": {
+          "en": "Hit every shockwave through the wave to add marks.",
+          "ar": "عدّي الـ s1 من وسط الجنود عشان العلامات تزيد."
+        },
+        "late": {
+          "en": "Mark several enemies before using the ultimate.",
+          "ar": "حط علامات على كذا عدو قبل الألتميت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Shockwave, dash to stun, attack to add marks, then Torn-Apart Memory.",
+            "ar": "الـ s1، بعدها Dash يعمل Stun، ضربات تزود العلامات، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -2084,7 +2643,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A footballer marksman whose balls slow, stun and bounce between enemies.",
+        "ar": "ماركسمان لاعيب كورة، الكورة بتبطّأ وتـ Stun وتنط بين الأعداء."
+      },
       "ratings": {
         "durability": 20,
         "offense": 60,
@@ -2092,8 +2654,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Pick the ball up each time; that is where your damage comes from.",
+          "ar": "الحق الكورة كل مرة، ضررك جاي منها."
+        },
+        "mid": {
+          "en": "Build critical hits and stay close to your roamer.",
+          "ar": "ركّز على الـ Crit وخليك قريب من الروم."
+        },
+        "late": {
+          "en": "Kick the ultimate at the closest diver to push him away.",
+          "ar": "شوط الألتميت في اللي داخل عليك عشان يبعد."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Kick Volley Shot, collect it, Slide to stun, kick again, then Worldie into the group.",
+            "ar": "شوط الـ s1، خدها، ازحلق Stun، شوط تاني، وبعدها الألتميت في الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -2139,7 +2726,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support who links enemies so that hurting one hurts the others.",
+        "ar": "سبورت بتربط الأعداء ببعض، فاللي يوجع واحد يوجع الباقي."
+      },
       "ratings": {
         "durability": 90,
         "offense": 20,
@@ -2147,8 +2737,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Walk near enemies with the flowers and heal while you trade.",
+          "ar": "امشي جنبهم بالورد وهيلي وانتي بتضربي."
+        },
+        "mid": {
+          "en": "Follow your tank's engage and link the group he caught.",
+          "ar": "ادخلي ورا التانك واربطي اللي مسكهم."
+        },
+        "late": {
+          "en": "One good link with an area mage ends the fight.",
+          "ar": "ربطة واحدة مظبوطة مع ساحر ضرر جماعي بتنهي الفايت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Flowers first, charge Bloodbath to stun one, then curse the crowd.",
+            "ar": "الورد الأول، اشحني الـ s2 وStun لواحد، وبعدها اللعنة على الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -2191,7 +2806,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A late-game mage: every hit adds mana, and more mana means more damage.",
+        "ar": "ساحر الليت جيم: كل إصابة بتزود المانا، والمانا بتزود الضرر."
+      },
       "ratings": {
         "durability": 40,
         "offense": 100,
@@ -2199,8 +2817,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit the enemy with every bat, but keep your distance.",
+          "ar": "صيب العدو بكل خفاش، بس من بعيد."
+        },
+        "mid": {
+          "en": "Farm safely and keep stacking; do not trade your life for a kill.",
+          "ar": "فارم بأمان وكمّل ستاكات، وماتبدّلش حياتك بكيل."
+        },
+        "late": {
+          "en": "Now you out-range most mages; stand behind the front line and never stop throwing.",
+          "ar": "دلوقتي مداك أبعد من أغلب السحرة، اقف ورا الصف الأول وماتوقفش ضرب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "s3"
+          ],
+          "description": {
+            "en": "Claws hold them, the far end of the bat hits hardest, then Bats Feast when they come close.",
+            "ar": "المخالب تثبّتهم، آخر الخفاش أقوى ضرر، وBats Feast لما يقرّبوا."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [
         "flicker",
@@ -2241,7 +2884,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A mobile mage who fires a long stream of meteors while walking.",
+        "ar": "ساحرة خفيفة الحركة بترمي سيل نيازك وهي ماشية."
+      },
       "ratings": {
         "durability": 40,
         "offense": 80,
@@ -2249,8 +2895,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear waves fast and poke with Starmoon Shockwave.",
+          "ar": "نضّفي الموجات بسرعة واضربي بـ s1 من بعيد."
+        },
+        "mid": {
+          "en": "Rotate to the side lane after clearing mid.",
+          "ar": "روحي لاين جانبي بعد ما تنضّفي الميد."
+        },
+        "late": {
+          "en": "Fire the ultimate from the edge; do not walk into them.",
+          "ar": "اضربي الألتميت من الطرف وماتدخليش عليهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Put the moon shield on, open with the shockwave, then Meteor Shower while they are slowed.",
+            "ar": "البسي شيلد القمر، ابدئي بالـ s1، وبعدها الألتميت وهما بطيئين."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -2295,7 +2966,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support who builds portals so the whole team can arrive at once.",
+        "ar": "سبورت بيعمل بوابات عشان التيم كله يوصل مرة واحدة."
+      },
       "ratings": {
         "durability": 80,
         "offense": 20,
@@ -2303,8 +2977,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Learn where your beacons are and answer ganks with them.",
+          "ar": "احفظ أماكن البوابات بتاعتك ورد بيها على الجانك."
+        },
+        "mid": {
+          "en": "Tell your team before you open a portal; a portal nobody uses is wasted.",
+          "ar": "عرّف تيمك قبل ما تفتح البوابة، البوابة اللي محدش دخلها ضاعت."
+        },
+        "late": {
+          "en": "Open Shortcut on their carry when four of you are ready to jump.",
+          "ar": "افتح الـ s3 على الكاري بتاعهم لما أربعة منكم يبقوا جاهزين."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "description": {
+            "en": "Rush in with Overtime, Crash Course for the shield, then Shortcut to bring the team.",
+            "ar": "ادخل بالـ s2، الـ s1 للشيلد، وبعدها الـ s3 يجيب التيم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -2348,7 +3047,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A light fighter who keeps her yo-yo spinning while she jumps around the target.",
+        "ar": "فايتر خفيفة، اليويو شغال وهي بتنط حوالين الهدف."
+      },
       "ratings": {
         "durability": 50,
         "offense": 60,
@@ -2356,8 +3058,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Take short trades: yo-yo, one jump in, one jump out.",
+          "ar": "تبادل قصير: يويو، نطة لجوه ونطة لبره."
+        },
+        "mid": {
+          "en": "You beat tanks well because the damage follows their health.",
+          "ar": "بتكسبي التانكات عشان ضررك على قد دمهم."
+        },
+        "late": {
+          "en": "Tie two heroes together only when your team can hit them.",
+          "ar": "اربطي اتنين ببعض لما تيمك يقدر يضربهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Start the yo-yo, bounce on the target, then Curtain Call on two heroes.",
+            "ar": "شغّلي اليويو، نطي على الهدف، وبعدها الألتميت على اتنين."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -2400,7 +3127,10 @@
           "ar": "مطاردة (Chase)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A thief marksman who jumps into the middle and shoots everyone around him.",
+        "ar": "ماركسمان حرامي بينط في النص ويضرب كل اللي حواليه."
+      },
       "ratings": {
         "durability": 30,
         "offense": 60,
@@ -2408,8 +3138,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm first; you are weak before your main items.",
+          "ar": "فارم الأول، انت ضعيف قبل أيتمزك الأساسية."
+        },
+        "mid": {
+          "en": "Always place the mirror image as a way back.",
+          "ar": "دايماً حط الصورة كطريق رجوع."
+        },
+        "late": {
+          "en": "Jump in after the big stuns, spin the ultimate and jump out.",
+          "ar": "انط بعد ما الـ Stun الكبير يتحرق، شغّل الألتميت وارجع."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Steal speed, send the image, swap into the group, Blazing Duet, and leave.",
+            "ar": "اسرق السرعة، ابعت الصورة، بدّل مكانك وسطهم، الألتميت واخرج."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -2452,7 +3207,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A gunslinger whose first shot after each skill goes through a whole line.",
+        "ar": "كاوبوي، أول طلقة بعد كل مهارة بتعدّي من صف كامل."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -2460,8 +3218,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "One skill, one shot: repeat this to win the lane.",
+          "ar": "مهارة وبعدها طلقة، كرر ده وهتكسب اللاين."
+        },
+        "mid": {
+          "en": "Keep grenades ready and never use two skills without attacking between them.",
+          "ar": "خلّي القنابل جاهزة، وماتستخدمش مهارتين من غير ضربة بينهم."
+        },
+        "late": {
+          "en": "Save the net for whoever dives you.",
+          "ar": "وفّر الشبكة للي هيدخل عليك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Net to hold, shoot, grenade, shoot, Quick Draw, shoot.",
+            "ar": "الشبكة تثبّت، طلقة، قنبلة، طلقة، الـ s1، طلقة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -2505,7 +3288,10 @@
           "ar": "تحكم (Control)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A small mage whose skills come back quickly every time he hits.",
+        "ar": "ساحر صغير، مهاراته بترجع بسرعة كل ما يصيب."
+      },
       "ratings": {
         "durability": 30,
         "offense": 100,
@@ -2513,8 +3299,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit the wave and the enemy with the same disk.",
+          "ar": "صيب الموجة والعدو بنفس القرص."
+        },
+        "mid": {
+          "en": "Catch lone heroes from a bush with the ultimate.",
+          "ar": "امسك اللي ماشي لوحده من الأحراش بالألتميت."
+        },
+        "late": {
+          "en": "Stay at the edge and keep casting; standing still wastes your passive.",
+          "ar": "خليك على الطرف وكمّل مهارات، الوقوف بيضيّع الـ Passive."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Spheres on, walk close, lock with the sphere, then disks while they are held.",
+            "ar": "شغّل الكور، قرّب، اقفل بالألتميت، وبعدها الأقراص وهو متثبّت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -2558,7 +3369,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "The answer to stun teams: he removes control from everyone near him.",
+        "ar": "الحل ضد تيمات الـ Stun: بيشيل الكنترول من كل اللي حواليه."
+      },
       "ratings": {
         "durability": 40,
         "offense": 40,
@@ -2566,8 +3380,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Leave bombs in the bushes for vision and safety.",
+          "ar": "سيب القنابل في الأحراش للرؤية والأمان."
+        },
+        "mid": {
+          "en": "Even as an egg you can watch the map for your team.",
+          "ar": "حتى وانت بيضة تقدر تكشف الخريطة لتيمك."
+        },
+        "late": {
+          "en": "Hold the ultimate for their biggest engage and do not use it early.",
+          "ar": "امسك الألتميت لأكبر دخلة عندهم وماتستعجلش."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Mark a hero to pull him back, drop bombs where he returns, and keep the ultimate for the answer.",
+            "ar": "علّم على بطل عشان يرجع، حط القنابل مكان الرجوع، ووفّر الألتميت للرد."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -2610,7 +3449,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A brutal early fighter whose full rage makes both skills hit much harder.",
+        "ar": "فايتر عنيف من بدري، ولما الغضب يكمل مهارتيه بيبقوا أقوى بكتير."
+      },
       "ratings": {
         "durability": 50,
         "offense": 50,
@@ -2618,8 +3460,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Fight at level two and again whenever your rage is full.",
+          "ar": "حارب من ليفل 2، وكل ما الغضب يكمل."
+        },
+        "mid": {
+          "en": "Win your lane quickly and help with the first Turtle.",
+          "ar": "اكسب اللاين بسرعة وساعد في أول Turtle."
+        },
+        "late": {
+          "en": "You slow down late, so end the game with your lead.",
+          "ar": "في الآخر قوتك بتقل، فانهي الماتش وانت متقدم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Enhanced Burst Strike to slow, Spectre Step twice, attack, then Abysm Strike to finish.",
+            "ar": "الـ s1 المشحون يبطّأ، الـ s2 مرتين، اضرب، وبعدها الألتميت يخلّص."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -2663,7 +3530,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank in a robot who jumps out and becomes a flying marksman.",
+        "ar": "تانك جوه روبوت، وبتخرج منه تبقى ماركسمان طاير."
+      },
       "ratings": {
         "durability": 70,
         "offense": 30,
@@ -2671,8 +3541,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm in the robot and take safe trades with the throw.",
+          "ar": "فارمي وانتي جوه الروبوت، وخدي تبادلات آمنة بالرمية."
+        },
+        "mid": {
+          "en": "Collect wrath by fighting in front before you fly.",
+          "ar": "جمّعي الغضب في الصف الأول قبل ما تطيري."
+        },
+        "late": {
+          "en": "Fly when their divers are busy; outside the robot you are an easy target.",
+          "ar": "طيري لما اللي بيدخلوا عندهم مشغولين، برّه الروبوت انتي هدف سهل."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Knock up with Earth Shatter, throw with Onward, then fly out and shoot.",
+            "ar": "ارفعي بالـ s1، ارمي بالـ s2، وبعدها طيري واضربي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -2716,7 +3611,10 @@
           "ar": "ضرر مختلط (Mixed Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who steals shields, so the more they protect themselves, the stronger she is.",
+        "ar": "تانك بتسرق الشيلد، فكل ما يحموا نفسهم أكتر هي بتقوى."
+      },
       "ratings": {
         "durability": 90,
         "offense": 30,
@@ -2724,8 +3622,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Trade when your shield is up, then step back.",
+          "ar": "حاربي والشيلد شغال، وبعدها ارجعي."
+        },
+        "mid": {
+          "en": "Join fights with many shields, such as teams with supports.",
+          "ar": "ادخلي الفايت اللي فيه شيلدات كتير زي تيمات السبورت."
+        },
+        "late": {
+          "en": "Walk through the front line and stay on the back line with Stardust Dance.",
+          "ar": "عدّي من الصف الأول وافضلي على الصف الخلفي بالـ s2."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fall in with the ultimate, Frostmoon Shield, then Stardust Dance again and again.",
+            "ar": "انزلي بالألتميت، الشيلد، وبعدها كرري الـ s2."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -2769,7 +3692,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "An assassin who flies on cables; her power is your aim and your energy.",
+        "ar": "قاتلة بتطير بالكابلات، وقوتها في تصويبك وإدارة الطاقة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 70,
@@ -2777,8 +3703,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Take the purple buff first; without energy you cannot fly.",
+          "ar": "خدي البف البنفسجي الأول، من غير طاقة مش هتطيري."
+        },
+        "mid": {
+          "en": "Plan two cables in and one cable out before every gank.",
+          "ar": "قبل كل جانك احسبي كابلين للدخول وواحد للخروج."
+        },
+        "late": {
+          "en": "Pick off their carry alone; one stun in the air ends you.",
+          "ar": "اصطادي الكاري لوحده، Stun واحد وانتي طايرة بيخلّص عليكي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Cable through the target, Tornado Strike as you pass, repeat, then Cut Throat with the marks on.",
+            "ar": "كابل من وسط الهدف، الـ s1 وانتي معدّية، كرري، وبعدها الألتميت بالعلامات."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -2821,7 +3772,10 @@
           "ar": "اندفاع (Charge)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support-mage who gives his whole team a second life inside his zone.",
+        "ar": "سبورت ماجيك بيدّي تيمه كله حياة تانية جوه منطقته."
+      },
       "ratings": {
         "durability": 40,
         "offense": 60,
@@ -2829,8 +3783,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Poke through the wave and pick up the soul fragments.",
+          "ar": "اضرب من خلال الموجة ولم الشظايا."
+        },
+        "mid": {
+          "en": "Use Shadow Stampede to walk through walls and escape ganks.",
+          "ar": "استخدم الـ s1 تعدّي من الحيطان وتهرب من الجانك."
+        },
+        "late": {
+          "en": "Open Nether Realm as the fight starts, not after two teammates have died.",
+          "ar": "افتح الألتميت مع بداية الفايت، مش بعد ما اتنين يموتوا."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Ghost Bursters on the group, run through them with the shadow, then place the realm where your team fights.",
+            "ar": "الـ s2 على الزحمة، عدّي منهم بالـ s1، وبعدها الألتميت مكان ما تيمك بيحارب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -2874,7 +3853,10 @@
           "ar": "حماية (Guard)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A healer who heals every teammate, wherever they are on the map.",
+        "ar": "سبورت هيل بتهيل كل زمايلها في أي مكان في الخريطة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 10,
@@ -2882,8 +3864,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Use Sow on the enemy near your marksman so the fruit heals him.",
+          "ar": "اضربي العدو بـ s1 جنب الماركسمان عشان الثمرة تهيله."
+        },
+        "mid": {
+          "en": "Look at the health bars on the map; your ultimate can save a far fight.",
+          "ar": "بصي على دم زمايلك، الألتميت بينقذ فايت بعيد."
+        },
+        "late": {
+          "en": "Stay behind and heal in two waves instead of all at once.",
+          "ar": "خليكي ورا وهيلي على مرتين مش مرة واحدة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Stun with Sprout, Sow to heal the front line, then Bloom when several are hurt.",
+            "ar": "الـ s2 Stun، الـ s1 هيل للصف الأول، والألتميت لما كذا واحد يتعوّر."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -2927,7 +3934,10 @@
           "ar": "مطاردة (Chase)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank-jungler who stores points, taunts a group and turns the damage he took into a blow.",
+        "ar": "تانك جانجل بيجمّع نقط، بيعمل Taunt لمجموعة، وبيرجّع الضرر اللي خده ضربة."
+      },
       "ratings": {
         "durability": 80,
         "offense": 50,
@@ -2935,8 +3945,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear is healthy; invade if your lanes are winning.",
+          "ar": "تنضيفك للجانجل مريح، ادخل جانجل العدو لو لايناتك كسبانة."
+        },
+        "mid": {
+          "en": "Always keep points for Energy Eruption before a fight.",
+          "ar": "دايماً وفّر نقط للـ s3 قبل الفايت."
+        },
+        "late": {
+          "en": "Take damage first, then answer with the big strike.",
+          "ar": "استحمل الضرر الأول، وبعدها رد بالضربة الكبيرة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "description": {
+            "en": "Pierce to slow, dash and hit to knock up, taunt with the third skill, then the ultimate.",
+            "ar": "الـ s1 تبطيء، الـ s2 وضربة ترفع، الـ s3 يعمل Taunt، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -2981,7 +4016,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A warrior who builds orbs with attacks and spends them on slash after slash.",
+        "ar": "محاربة بتجمّع كور بالضرب العادي وتصرفها ضربة ورا ضربة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 70,
@@ -2989,8 +4027,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit the wave to stack orbs, then trade.",
+          "ar": "اضربي الموجة عشان الكور تتجمع، وبعدها ادخلي في تبادل."
+        },
+        "mid": {
+          "en": "With the ultimate on, you win most duels; start them.",
+          "ar": "والألتميت شغال بتكسبي أغلب الـ 1 ضد 1، ابدئي انتي."
+        },
+        "late": {
+          "en": "Dive only with full orbs and leave when they are gone.",
+          "ar": "ادخلي والكور كاملة، واخرجي لما تخلص."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Leap to knock up, Valkyrie Slash with attacks between, then descend with the ultimate.",
+            "ar": "انزلي بالـ s1 ترفعيهم، الـ s2 وبينها ضربات عادية، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -3035,7 +4098,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who grows tougher as he loses health and taunts everyone on his way.",
+        "ar": "تانك دفاعه بيزيد كل ما دمه يقل، وبيعمل Taunt للي في طريقه."
+      },
       "ratings": {
         "durability": 90,
         "offense": 30,
@@ -3043,8 +4109,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Strong against physical heroes; stand in their way.",
+          "ar": "قوي ضد أبطال الفيزيكال، اقف في طريقهم."
+        },
+        "mid": {
+          "en": "Charge Unbreakable from a bush for a longer taunt.",
+          "ar": "اشحن الـ s2 من الأحراش عشان الـ Taunt يطول."
+        },
+        "late": {
+          "en": "Jump on the back line only when your team can reach it.",
+          "ar": "انط على الصف الخلفي لما تيمك يقدر يوصل بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Land the ultimate, taunt with Unbreakable, then Blast Iron Fist under them.",
+            "ar": "انزل بالألتميت، Taunt بالـ s2، وبعدها الـ s1 تحتهم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -3089,7 +4180,10 @@
           "ar": "تحكم (Control)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A slime tank who sticks to an enemy and shares the damage with him.",
+        "ar": "تانك لزج بيلزق في العدو ويخلّيه يشيل معاه الضرر."
+      },
       "ratings": {
         "durability": 100,
         "offense": 30,
@@ -3097,8 +4191,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Leave a goo in their path and make it explode.",
+          "ar": "سيب الـ Goo في طريقهم وخليه ينفجر."
+        },
+        "mid": {
+          "en": "Be patient: you need the sticky stacks before the ultimate opens.",
+          "ar": "اصبر، الألتميت مابيفتحش غير لما ستاكات اللزق تكمل."
+        },
+        "late": {
+          "en": "Grab their strongest hero and walk him into your team.",
+          "ar": "امسك أقوى بطل عندهم وامشي بيه ناحية تيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Slam to leave a goo, Spread to jump to it, stack the target, then Grab.",
+            "ar": "الـ s1 يسيب Goo، الـ s2 يوصّلك ليه، كمّل الستاكات، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [
         "flicker",
@@ -3140,7 +4259,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A static mage with huge damage when the enemy cannot move.",
+        "ar": "ساحر ثابت، ضرره ضخم لما العدو مايقدرش يتحرك."
+      },
       "ratings": {
         "durability": 10,
         "offense": 70,
@@ -3148,8 +4270,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Land the stun before you place the field.",
+          "ar": "صيب الـ Stun قبل ما تحط الحقل."
+        },
+        "mid": {
+          "en": "Stay behind walls and use the beam's long range.",
+          "ar": "خليك ورا الحيطان واستغل مدى الشعاع."
+        },
+        "late": {
+          "en": "You have no dash, so always keep the stun for whoever jumps on you.",
+          "ar": "مفيش معاك Dash، فوفّر الـ Stun للي ينط عليك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Orb to stun, field under them, then the beam while they are slowed.",
+            "ar": "الـ s1 Stun، الحقل تحتهم، وبعدها الشعاع وهما بطيئين."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -3192,7 +4339,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman who empties his gun in one burst and snipes with a cannon.",
+        "ar": "ماركسمان بيفضّي سلاحه في دفعة واحدة وبيقنص بالمدفع."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -3200,8 +4350,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit all of Rhapsody; the last bullet matters most.",
+          "ar": "صيب بكل طلقات الـ s1، آخر طلقة هي الأهم."
+        },
+        "mid": {
+          "en": "You are strong now; take towers and dragons with your jungler.",
+          "ar": "دي فترة قوتك، خد الأبراج والـ Turtle مع الجانجلر."
+        },
+        "late": {
+          "en": "Shoot the cannon from far, and dash only to stay alive.",
+          "ar": "اضرب المدفع من بعيد، والـ Dash عشان تعيش بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Rhapsody, Rondo during it to follow, reload, Rhapsody again, then the cannon to finish.",
+            "ar": "الـ s1، الـ s2 وسطها تلحقه، عمّر، الـ s1 تاني، والمدفع يخلّص."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -3246,7 +4421,10 @@
           "ar": "بادئ الفايت (Initiator)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A walking wall: he hits hardest when there is an obstacle behind you.",
+        "ar": "حيطة ماشية: أقوى ضرره لما يبقى فيه حاجز وراك."
+      },
       "ratings": {
         "durability": 90,
         "offense": 40,
@@ -3254,8 +4432,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Fight near walls and avoid open ground.",
+          "ar": "حارب جنب الحيطان وابعد عن المكان المفتوح."
+        },
+        "mid": {
+          "en": "Block the river path with the wall during Turtle fights.",
+          "ar": "اقفل طريق النهر بالجدار في فايت الـ Turtle."
+        },
+        "late": {
+          "en": "Split their team with the wall, then hit the half that is alone.",
+          "ar": "اقسم تيمهم بالجدار، واضرب النص اللي لوحده."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Raise the wall behind them, Mighty Swing into it, then Tectonic Charge.",
+            "ar": "ارفع الجدار وراهم، اخبطهم فيه بالـ s1، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -3300,7 +4503,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A magic fighter who lifts one enemy and does not let him land.",
+        "ar": "فايتر ماجيك بترفع العدو ومابتسيبوش ينزل."
+      },
       "ratings": {
         "durability": 40,
         "offense": 50,
@@ -3308,8 +4514,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit Energy Wave often; it makes your other skills come back.",
+          "ar": "صيبي بالـ s1 كتير، بيرجّع مهاراتك أسرع."
+        },
+        "mid": {
+          "en": "Save the second skill for the kill, not for moving.",
+          "ar": "وفّري الـ s2 للكيل مش للمشي."
+        },
+        "late": {
+          "en": "Jump on one target your team can follow, and use the illusion to leave.",
+          "ar": "انطي على هدف تيمك يلحقه، واستخدمي الخيال تخرجي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Leap to knock up, open the ultimate while he is in the air, then Energy Wave.",
+            "ar": "انزلي بالـ s2 يترفع، افتحي الألتميت وهو في الهوا، وبعدها الـ s1."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -3353,7 +4584,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A dagger assassin with the fastest burst in the game, if your hands can keep up.",
+        "ar": "قاتل خناجر، الـ Burst بتاعه من أسرع اللي في اللعبة لو إيدك سريعة."
+      },
       "ratings": {
         "durability": 30,
         "offense": 90,
@@ -3361,8 +4595,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Practise the recall of the daggers on minions first.",
+          "ar": "اتمرن على رجوع الخناجر على الجنود الأول."
+        },
+        "mid": {
+          "en": "Mark a carry from the side and come from behind.",
+          "ar": "علّم على الكاري من الجنب واظهر من وراه."
+        },
+        "late": {
+          "en": "Go in only with every skill ready; half a combo gets you killed.",
+          "ar": "ادخل وكل مهاراتك جاهزة، نص كومبو معناه موتك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Throw Sword Spike, daggers, blink behind, recall them, ultimate to reset, and throw again.",
+            "ar": "ارمي الـ s1، الخناجر، انقل وراه، رجّعهم، الألتميت يرجّع المهارات، وارمي تاني."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -3405,7 +4664,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman whose hits bounce, and who cannot be stunned while shielded.",
+        "ar": "ماركسمان ضربها بينط من عدو للتاني، ومابتاخدش Stun والشيلد شغال."
+      },
       "ratings": {
         "durability": 20,
         "offense": 70,
@@ -3413,8 +4675,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm quietly; you need items first.",
+          "ar": "فارمي بهدوء، محتاجة أيتمز الأول."
+        },
+        "mid": {
+          "en": "Turn the shield on before the enemy engage, not after.",
+          "ar": "شغّلي الشيلد قبل دخلة العدو مش بعدها."
+        },
+        "late": {
+          "en": "Stay grouped: the more enemies stand together, the more you deal.",
+          "ar": "خليكي مع تيمك، كل ما الأعداء واقفين جنب بعض ضررك يزيد."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Shield on, mark with Soul Scroll, attack so it bounces, then Higanbana on the crowd.",
+            "ar": "الشيلد، علّمي بالـ s2، اضربي عشان ينط، وبعدها الألتميت على الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -3456,7 +4743,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A ninja who sends a demon to fight while his body hides.",
+        "ar": "نينجا بيبعت شيطان يحارب وجسمه مستخبي."
+      },
       "ratings": {
         "durability": 70,
         "offense": 80,
@@ -3464,8 +4754,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Eat the big camps with Demon Feast to clear fast.",
+          "ar": "كُل الوحوش الكبيرة بالـ s1 عشان تخلّص بسرعة."
+        },
+        "mid": {
+          "en": "Hide your body well before the ultimate; if they find it, you are done.",
+          "ar": "خبّي جسمك كويس قبل الألتميت، لو لقوه خلاص."
+        },
+        "late": {
+          "en": "Hit the back line with the demon and return before it dies.",
+          "ar": "اضرب الصف الخلفي بالشيطان وارجع قبل ما يموت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Dark Mist to slow and stack, attack to full stacks, Demon Feast, and use the demon form for the real fight.",
+            "ar": "الـ s2 يبطّأ ويجمّع، اضرب لحد ما الستاكات تكمل، الـ s1، والألتميت للفايت الكبير."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -3507,7 +4822,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A cat mage who dashes over and over inside his own rift.",
+        "ar": "ساحر قطة بيعمل Dash ورا Dash جوه الشق بتاعه."
+      },
       "ratings": {
         "durability": 40,
         "offense": 50,
@@ -3515,8 +4833,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Use the shield from Chrono Dash to win short trades.",
+          "ar": "استغل شيلد الـ s2 وكسّب التبادلات القصيرة."
+        },
+        "mid": {
+          "en": "Never fight without the ultimate; it is what makes you fast.",
+          "ar": "ماتحاربش من غير الألتميت، هو اللي بيديك السرعة."
+        },
+        "late": {
+          "en": "Enter from the side and stay close; more enemies means more healing.",
+          "ar": "ادخل من الجنب وخليك قريب، كل ما الأعداء أكتر الهيل أكتر."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s2",
+            "s1"
+          ],
+          "description": {
+            "en": "Place the rift, dash and hit, dash again, and use Synchro Fission so the waves meet on them.",
+            "ar": "حط الشق، Dash وضربة، Dash تاني، والـ s1 بحيث الموجتين يتقابلوا عليهم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -3562,7 +4905,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tricky mage-assassin who jumps in, throws his cards and is back at his hat.",
+        "ar": "ساحر قاتل بينط، يرمي الكروت ويرجع لقبعته."
+      },
       "ratings": {
         "durability": 30,
         "offense": 90,
@@ -3570,8 +4916,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Throw the cards from close so more of them hit.",
+          "ar": "ارمي الكروت من قريب عشان أكبر عدد يصيب."
+        },
+        "mid": {
+          "en": "Gank with the hat placed somewhere safe.",
+          "ar": "اعمل جانك وقبعتك في مكان أمان."
+        },
+        "late": {
+          "en": "Put the ring on a carry and make every hit count before it explodes.",
+          "ar": "حط الحلقة على الكاري واضربه بكل اللي معاك قبل ما تنفجر."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Blink in, ring of fire, all the cards, attack, then return to the hat.",
+            "ar": "انقل، الحلقة، كل الكروت، ضربات، وارجع للقبعة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -3614,7 +4985,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A shadow ninja who moves between his phantoms and kills a lone target.",
+        "ar": "نينجا ظل بيتنقل بين ظلاله وبيخلّص على اللي لوحده."
+      },
       "ratings": {
         "durability": 40,
         "offense": 50,
@@ -3622,8 +4996,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear quickly and look at the gold lane.",
+          "ar": "خلّص الجانجل بسرعة وعينك على لاين الجولد."
+        },
+        "mid": {
+          "en": "The ultimate is best on one enemy; minions share the hits.",
+          "ar": "الألتميت أقوى على عدو واحد، الجنود بتاخد من الضربات."
+        },
+        "late": {
+          "en": "Split-push and vanish through the shadows when three come.",
+          "ar": "زق لاين واختفي بالظلال لما تلاتة ييجوا."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Send the shadows, jump to the one on the target, shurikens, then Shadow Kill with the marks on.",
+            "ar": "ابعت الظلال، انقل للي على الهدف، الشوريكن، وبعدها الألتميت بالعلامات."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -3666,7 +5065,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A stalker who turns the lights off and terrifies whoever he lands on.",
+        "ar": "صياد بيضلّم الخريطة وبيرعب اللي ينزل عليه."
+      },
       "ratings": {
         "durability": 30,
         "offense": 50,
@@ -3674,8 +5076,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Stay out of sight; being unseen makes you faster.",
+          "ar": "خليك مش متشاف، ده بيزود سرعتك."
+        },
+        "mid": {
+          "en": "Use the darkness to gank or to take the Lord, not only to run.",
+          "ar": "استخدم الضلمة للجانك أو الـ Lord مش للهروب بس."
+        },
+        "late": {
+          "en": "Land on the mage first so he cannot answer.",
+          "ar": "انزل على الساحر الأول عشان مايلحقش يرد."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Save stingers, blink with Hidden Terror, attack twice, then release all of Deadly Stinger.",
+            "ar": "جمّع الإبر، انقل بالـ s1، ضربتين، وبعدها ارمي كل الإبر."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -3720,7 +5147,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A bush warrior who heals in the grass and bullies the enemy jungle.",
+        "ar": "محاربة أحراش بتهيل جوه العشب وبتضايق جانجل العدو."
+      },
       "ratings": {
         "durability": 90,
         "offense": 40,
@@ -3728,8 +5158,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Invade early with your jungler; few heroes can fight you at this stage.",
+          "ar": "ادخلي جانجل العدو بدري مع الجانجلر، قليل اللي يقدر عليكي دلوقتي."
+        },
+        "mid": {
+          "en": "Move from bush to bush and mark their jungler.",
+          "ar": "اتنقلي من حشيش لحشيش وطاردي الجانجلر بتاعهم."
+        },
+        "late": {
+          "en": "Protect your carry; you start slower fights than other tanks.",
+          "ar": "احمي الكاري، دخلتك في الفايت أضعف من باقي التانكات."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Shield and run, attack from the bush, the three hits of Art of Hunting, then the slash.",
+            "ar": "الشيلد واجري، ضربة من الحشيش، التلات ضربات بتوع الـ s2، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -3773,7 +5228,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "An assassin with only two weapons, which she drags onto each other to make new skills.",
+        "ar": "قاتلة معاها سلاحين بس، بتسحبهم على بعض وتعمل مهارات جديدة."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -3781,8 +5239,32 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Learn the two combo skills in practice mode first.",
+          "ar": "اتعلمي مهارتين الدمج في التدريب الأول."
+        },
+        "mid": {
+          "en": "Use both dashes to go in, and keep one if you are not sure.",
+          "ar": "الـ Dash مرتين للدخول، ووفّري واحد لو مش متأكدة."
+        },
+        "late": {
+          "en": "Wait at the side; the second hit of the fan is the strong one.",
+          "ar": "استني على الجنب، الضربة التانية بتاعة المروحة هي القوية."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Ride the wave in, dash through them, open Kaerazu so the second hit lands on the target.",
+            "ar": "ادخلي بالموجة، عدّي منهم، وافتحي الألتميت بحيث الضربة التانية تيجي على الهدف."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -3825,7 +5307,10 @@
           "ar": "بادئ الفايت (Initiator)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A centaur with a mountain of health who opens a road for his team.",
+        "ar": "قنطور دمه جبل وبيفتح طريق لتيمه."
+      },
       "ratings": {
         "durability": 100,
         "offense": 20,
@@ -3833,8 +5318,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Run at a hero with Law and Order and stun him for your laner.",
+          "ar": "اجري على البطل بالـ s1 واعمله Stun لزميلك."
+        },
+        "mid": {
+          "en": "Keep the ring on in every fight; it slows and weakens them.",
+          "ar": "شغّل الـ s2 في كل فايت، بيبطّأهم ويضعفهم."
+        },
+        "late": {
+          "en": "Use the pathway to start or to carry your team out.",
+          "ar": "استخدم الألتميت تبدأ الفايت أو تخرّج تيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Open the pathway, run along it, stun with the first skill, then the ring around you.",
+            "ar": "افتح الطريق، اجري عليه، Stun بالـ s1، وبعدها الحلقة حواليك."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -3877,7 +5387,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman who never has to stop to shoot.",
+        "ar": "ماركسمان مابتقفش عشان تضرب."
+      },
       "ratings": {
         "durability": 10,
         "offense": 80,
@@ -3885,8 +5398,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Keep moving between hits to charge the next bolt.",
+          "ar": "اتحركي بين الضربات عشان السهم الجاي يتشحن."
+        },
+        "mid": {
+          "en": "Lower their armour with Strafe before you attack.",
+          "ar": "قللي دفاعهم بالـ s1 قبل ما تضربي."
+        },
+        "late": {
+          "en": "Leap to a better place with the ultimate, not into the middle.",
+          "ar": "انطي بالألتميت لمكان أحسن مش في نصهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Strafe the group, leap with Heavy Crossbow, shoot while walking, roar if they come close.",
+            "ar": "الـ s1 على الزحمة، الألتميت، اضربي وانتي ماشية، والـ s2 لو قرّبوا."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -3930,7 +5468,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman who shoots a whole area once her ultimate is set up.",
+        "ar": "ماركسمان بتضرب مساحة كاملة لما تفتح الألتميت."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -3938,8 +5479,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with both beams to win the trade.",
+          "ar": "صيبي بالشعاعين عشان تكسبي التبادل."
+        },
+        "mid": {
+          "en": "Pull enemies together before you start shooting.",
+          "ar": "لمّي الأعداء قبل ما تبدئي ضرب."
+        },
+        "late": {
+          "en": "Set up from far behind the tank, because you should not need to move.",
+          "ar": "ابدئي من ورا التانك بمسافة، عشان ماتحتاجيش تتحركي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Star Helix pulls them to one line, Dual Beam through it, then Full Barrage.",
+            "ar": "الـ s2 يلمّهم في خط، الـ s1 من خلاله، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -3983,7 +5549,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A robot who picks up a hero and throws him wherever he wants.",
+        "ar": "روبوت بيشيل البطل ويرميه في المكان اللي عايزه."
+      },
       "ratings": {
         "durability": 60,
         "offense": 30,
@@ -3991,8 +5560,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Gank with the ultimate at level four; it is a sure hit.",
+          "ar": "اعمل جانك بالألتميت من ليفل 4، إصابته مضمونة."
+        },
+        "mid": {
+          "en": "Throw enemies under your turret, or throw your tank at them.",
+          "ar": "ارمي العدو تحت برجك، أو ارمي التانك بتاعك عليهم."
+        },
+        "late": {
+          "en": "One good throw on the carry is your whole job.",
+          "ar": "رمية واحدة صح للكاري هي شغلتك كلها."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Charge with the ultimate, missiles on, then Ejector to throw him back to your team.",
+            "ar": "اجري بالألتميت، شغّل الصواريخ، وبعدها ارميه لتيمك بالـ s2."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -4036,7 +5630,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who becomes a car and brings a friend to the kill.",
+        "ar": "تانك بيتحول عربية وبيوصّل صاحبه للكيل."
+      },
       "ratings": {
         "durability": 80,
         "offense": 30,
@@ -4044,8 +5641,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear mid, then look for a lane to crash into.",
+          "ar": "نضّف الميد ودوّر على لاين تخبط فيه."
+        },
+        "mid": {
+          "en": "Tell a damage hero to hop in; the crash alone does not kill.",
+          "ar": "خلّي بطل ضرر يركب معاك، الخبطة لوحدها مابتموّتش."
+        },
+        "late": {
+          "en": "Drive around the side so they do not see you coming.",
+          "ar": "سوق من الجنب عشان مايشوفوكش جاي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s2",
+            "s1"
+          ],
+          "description": {
+            "en": "Crash with Full Throttle, Electromagnetic Waves on the stunned group, then the wrench.",
+            "ar": "اخبط بالعربية، الـ s2 على اللي اتثبّت، وبعدها المفتاح."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -4089,7 +5711,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A dancer who dashes to the rhythm and cannot be caught while she keeps the beat.",
+        "ar": "راقصة بتعمل Dash على الإيقاع، وطول ما هي ماشية معاه صعب تتمسك."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -4097,8 +5722,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Practise the beat; missing it is what kills you.",
+          "ar": "اتمرني على الإيقاع، اللي بيموّتك إنك تفوّتيه."
+        },
+        "mid": {
+          "en": "Put the crystal where you want to end, not where you start.",
+          "ar": "حطي الكريستالة في المكان اللي عايزة توصليله."
+        },
+        "late": {
+          "en": "Skip the front line and dance on the back line.",
+          "ar": "عدّي الصف الأول وارقصي على الصف الخلفي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Crystal, dash on every beat through the target, then the ultimate with full energy.",
+            "ar": "الكريستالة، Dash مع كل دقة من وسط الهدف، وبعدها الألتميت والطاقة كاملة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -4143,7 +5793,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter with three weapons: the third skill is always the strongest.",
+        "ar": "فايتر بتلات أسلحة، والمهارة التالتة دايماً الأقوى."
+      },
       "ratings": {
         "durability": 60,
         "offense": 60,
@@ -4151,8 +5804,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Decide first which skill you want as the third.",
+          "ar": "قرر الأول عايز أنهي مهارة تبقى التالتة."
+        },
+        "mid": {
+          "en": "Finish with the chain to hold them, or the sword to chase.",
+          "ar": "اقفل بالسلسلة عشان تثبّت، أو بالسيف عشان تلحق."
+        },
+        "late": {
+          "en": "Wait out the shared cooldown at the edge before you go again.",
+          "ar": "استنى الكول داون على الطرف قبل ما تدخل تاني."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Scythe to slow, sword to reach, enhanced chain to hold them, then attack.",
+            "ar": "المنجل يبطّأ، السيف يوصّلك، السلسلة المقواة تثبّت، واضرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -4197,7 +5875,10 @@
           "ar": "اندفاع (Charge)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A sea mage who dives into a group and wipes out the soft heroes.",
+        "ar": "ساحرة بحر بتنزل وسط الزحمة وتمسح الأبطال الضعيفة."
+      },
       "ratings": {
         "durability": 40,
         "offense": 80,
@@ -4205,8 +5886,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Walk forward when the ocean blessing is ready.",
+          "ar": "اتقدمي لما بركة البحر تبقى جاهزة."
+        },
+        "mid": {
+          "en": "Use the wave to dodge a stun and hit back on the way.",
+          "ar": "عدّي الـ Stun بالموجة واضربي وانتي راجعة."
+        },
+        "late": {
+          "en": "Come from the side bush; the front way gives them time.",
+          "ar": "تعالي من حشيش جانبي، من قدام بتديهم وقت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Ride Ocean Ode, cast Breath of the Ocean inside it to knock up, then Rough Waves.",
+            "ar": "اركبي الموجة، الـ s2 وانتي جواها ترفعهم، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -4248,7 +5954,10 @@
           "ar": "اندفاع (Charge)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support who grabs one hero and drags him away from his team.",
+        "ar": "سبورت بيمسك بطل ويجرّه بعيد عن تيمه."
+      },
       "ratings": {
         "durability": 80,
         "offense": 20,
@@ -4256,8 +5965,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Poke with the ring and heal from it.",
+          "ar": "اضرب بالحلقة وهيل منها."
+        },
+        "mid": {
+          "en": "Hide in a bush; nobody sees the lasso coming.",
+          "ar": "استخبى في الأحراش، محدش هيشوف الحبل جاي."
+        },
+        "late": {
+          "en": "Take the carry only; a tank is a wasted ultimate.",
+          "ar": "خد الكاري بس، الألتميت على تانك ضايع."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Fly in to stun, throw the lasso, drag him back, and the ring while he is held.",
+            "ar": "ادخل بالـ s2 Stun، الحبل، اسحبه، والحلقة وهو متمسك."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -4302,7 +6036,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter-support who grabs an enemy with her tail and slams him where she likes.",
+        "ar": "فايتر سبورت بتمسك العدو بديلها وتخبطه في المكان اللي عايزاه."
+      },
       "ratings": {
         "durability": 60,
         "offense": 20,
@@ -4310,8 +6047,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Leave a water zone first, then charge toward it.",
+          "ar": "سيبي منطقة مية الأول، وبعدها اهجمي ناحيتها."
+        },
+        "mid": {
+          "en": "Carry their hero toward your turret or your team.",
+          "ar": "اخبطي البطل بتاعهم ناحية برجك أو تيمك."
+        },
+        "late": {
+          "en": "You cannot be stopped during the slam, so use it when they throw their stuns.",
+          "ar": "مابتتوقفيش وانتي بتخبطي، فاستخدميها وهما بيرموا الـ Stun."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Wavebreaker to slow, Tidal Strike to knock up, then Tsunami Slam toward your side.",
+            "ar": "الـ s1 يبطّأ، الـ s2 يرفع، وبعدها الألتميت ناحيتكم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -4354,7 +6116,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A clean-up assassin: each kill lets her jump to the next one.",
+        "ar": "قاتلة تنضيف: كل كيل بيخليها تنط على اللي بعده."
+      },
       "ratings": {
         "durability": 50,
         "offense": 70,
@@ -4362,8 +6127,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Count three hits; the third is the one that hurts.",
+          "ar": "عدّي تلات ضربات، التالتة هي اللي بتوجع."
+        },
+        "mid": {
+          "en": "Block a marksman's hits with Dance of Blades.",
+          "ar": "صدّي ضرب الماركسمان بالـ s1."
+        },
+        "late": {
+          "en": "Enter last, when their health is low, and chain the kills.",
+          "ar": "ادخلي في الآخر ودمهم قليل، وانطي من واحد للتاني."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s2",
+            "s1"
+          ],
+          "description": {
+            "en": "Shadow Assault in, Dance of Death, attack to the third hit, block with Dance of Blades, then use the ultimate again.",
+            "ar": "الألتميت، الـ s2، ضرب لحد التالتة، الـ s1 للصد، وبعدها الألتميت تاني."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -4405,7 +6195,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "The tank killer: her marks turn into true damage on big health bars.",
+        "ar": "قاتلة التانكات: علاماتها بتتحول True Damage على الدم الكبير."
+      },
       "ratings": {
         "durability": 30,
         "offense": 80,
@@ -4413,8 +6206,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Farm safely; your range is short.",
+          "ar": "فارمي بأمان، مداكي قصير."
+        },
+        "mid": {
+          "en": "Hit whoever is closest, even the tank; that is your strength.",
+          "ar": "اضربي الأقرب حتى لو تانك، دي قوتك."
+        },
+        "late": {
+          "en": "Dual Wield plus attack speed melts the front line.",
+          "ar": "الألتميت مع الـ Attack Speed بيدوّب الصف الأول."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Open the ultimate, step in, sphere on the target, and attack without stopping.",
+            "ar": "افتحي الألتميت، ادخلي بالـ s2، الكرة على الهدف، واضربي من غير ما تقفي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -4458,7 +6276,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A desert prince who slides in, pulls enemies and heals under his sand.",
+        "ar": "أمير الصحرا بيتزحلق، يسحب الأعداء ويهيل تحت الرملة."
+      },
       "ratings": {
         "durability": 80,
         "offense": 50,
@@ -4466,8 +6287,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Walk before you trade so Desert Power is full.",
+          "ar": "امشي قبل التبادل عشان قوة الصحرا تكمل."
+        },
+        "mid": {
+          "en": "Rotate more than other fighters; the glide is made for it.",
+          "ar": "اتنقل أكتر من باقي الفايترز، الانزلاق معمول لكده."
+        },
+        "late": {
+          "en": "Sweep their back line into yours with the storm.",
+          "ar": "زق صفهم الخلفي ناحيتكم بالعاصفة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Ride the storm, spin the scimitar to keep them in, then guard to heal.",
+            "ar": "ادخل بالعاصفة، لف بالسيف تمسكهم، وبعدها الـ s2 تهيل."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -4511,7 +6357,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "The wall against dashing heroes: nobody jumps past his ball.",
+        "ar": "الحيطة قدام أبطال الـ Dash: محدش بيعدّي من فوق كورته."
+      },
       "ratings": {
         "durability": 90,
         "offense": 20,
@@ -4519,8 +6368,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Block their jungler's way out of the first gank.",
+          "ar": "اقفل طريق الجانجلر بتاعهم في أول جانك."
+        },
+        "mid": {
+          "en": "Stand next to your carry with the ball ready.",
+          "ar": "اقف جنب الكاري والكورة جاهزة."
+        },
+        "late": {
+          "en": "Push them into a wall with the ultimate, so they are stunned and not only moved.",
+          "ar": "زقهم في حيطة بالألتميت، عشان ياخدوا Stun مش زقة بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fly in to knock up, bounce through them, then Tyrant's Rage against a wall.",
+            "ar": "ادخل بالـ s1 ترفعه، نط عليهم بالكورة، وبعدها الألتميت ناحية حيطة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "tank-emblem"
       ],
@@ -4565,7 +6439,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A marksman-mage who flies and sprays while moving in any direction.",
+        "ar": "ماركسمان ماجيك بتطير وترش في أي اتجاه."
+      },
       "ratings": {
         "durability": 30,
         "offense": 80,
@@ -4573,8 +6450,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Aim by hand; you do not lock on a target.",
+          "ar": "صوّبي بإيدك، مفيش قفل على الهدف."
+        },
+        "mid": {
+          "en": "Poke before the fight starts; that is when you are best.",
+          "ar": "اضربي قبل الفايت ما يبدأ، دي أحسن حالاتك."
+        },
+        "late": {
+          "en": "Fly over a wall when they dive you.",
+          "ar": "طيري من فوق حيطة لما يدخلوا عليكي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Beam to hold them, spray while flying, then the charged pulse into the group.",
+            "ar": "الشعاع يثبّت، رشي وانتي طايرة، وبعدها الألتميت المشحون في الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -4617,7 +6519,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fencer who dashes from mark to mark and is untouchable during his thrusts.",
+        "ar": "مبارز بيعمل Dash من علامة للتانية، ومحدش يلمسه وهو بيطعن."
+      },
       "ratings": {
         "durability": 40,
         "offense": 50,
@@ -4625,8 +6530,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Dash through the camps in a circle to clear faster.",
+          "ar": "عدّي على الوحوش في دايرة عشان تخلّص أسرع."
+        },
+        "mid": {
+          "en": "Thorned Rose is your shield: use it when the stun flies.",
+          "ar": "الـ s2 هي درعك، استخدمها والـ Stun جاي."
+        },
+        "late": {
+          "en": "Reach the carry through the minions, and leave the same way.",
+          "ar": "وصّل للكاري عن طريق الجنود واخرج بنفس الطريقة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Dash to mark, dash to a new target to reset, Thorned Rose on the centre, then the ultimate.",
+            "ar": "Dash يعلّم، Dash على هدف جديد يرجّعها، الـ s2 في النص، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -4668,7 +6598,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter with two styles: boomerangs from afar, then one great sword.",
+        "ar": "فايتر بأسلوبين: بوميرانج من بعيد وبعدها سيف واحد كبير."
+      },
       "ratings": {
         "durability": 80,
         "offense": 40,
@@ -4676,8 +6609,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with both boomerangs, going and coming back.",
+          "ar": "صيب بالبوميرانجين رايح وجاي."
+        },
+        "mid": {
+          "en": "Fill the bravery bar on the wave before a fight.",
+          "ar": "املا شريط الشجاعة من الموجة قبل الفايت."
+        },
+        "late": {
+          "en": "Leap into three or more; the great sword hits them all.",
+          "ar": "انط على تلاتة أو أكتر، السيف الكبير بيصيبهم كلهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Boomerangs, dash in, attack with the blessing, then leap and swing the heavy sword.",
+            "ar": "البوميرانج، Dash، ضربة الشجاعة، وبعدها انط واضرب بالسيف الكبير."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -4722,7 +6680,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A knight who calls his horse and runs people down.",
+        "ar": "فارس بينادي حصانه ويدوس اللي قدامه."
+      },
       "ratings": {
         "durability": 70,
         "offense": 50,
@@ -4730,8 +6691,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Your sword crits weak targets, so finish those under half health.",
+          "ar": "سيفك بيعمل Crit على اللي دمه قليل، فخلّص عليهم."
+        },
+        "mid": {
+          "en": "Call the horse so it passes through them on its way.",
+          "ar": "نادي الحصان بحيث يعدّي من وسطهم."
+        },
+        "late": {
+          "en": "Chase after the first fight breaks; few can outrun you.",
+          "ar": "طارد بعد أول فايت، قليل اللي يهرب منك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Charge Momentum, call Phantom Steed through them, ride, and dash to finish.",
+            "ar": "اشحن الـ s1، نادي الحصان من وسطهم، اركب، وخلّص بالـ Dash."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -4775,7 +6761,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A sniper whose quiet first shot is true damage from very far.",
+        "ar": "قناصة، أول طلقة ليها وهي هادية True Damage ومن بعيد جداً."
+      },
       "ratings": {
         "durability": 10,
         "offense": 70,
@@ -4783,8 +6772,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Step back out of damage, then shoot again.",
+          "ar": "ارجعي من الضرر وبعدها اضربي تاني."
+        },
+        "mid": {
+          "en": "Use the snipe on low-health heroes who are running.",
+          "ar": "القنص على اللي دمه قليل وبيهرب."
+        },
+        "late": {
+          "en": "Stay hidden and take one shot at a time.",
+          "ar": "خليكي مستخبية، طلقة طلقة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Camouflage, one long shot, grenade if they reach you, then snipe the one who runs.",
+            "ar": "اختفي، طلقة بعيدة، القنبلة لو وصلولك، وبعدها اقنصي اللي بيهرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -4828,7 +6842,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A shield tank who stops bullets and lands one long, heavy stun.",
+        "ar": "تانك بدرع بتوقف الطلقات وبتنزّل Stun جماعي تقيل."
+      },
       "ratings": {
         "durability": 100,
         "offense": 10,
@@ -4836,8 +6853,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Stand between your marksman and theirs.",
+          "ar": "اقفي بين الماركسمان بتاعك وبتاعهم."
+        },
+        "mid": {
+          "en": "Raise the shield against projectiles; it does not stop melee hits.",
+          "ar": "ارفعي الدرع قدام المقذوفات، مابيصدش الضرب القريب."
+        },
+        "late": {
+          "en": "Charge the ultimate from a bush or after a teammate's stun.",
+          "ar": "اشحني الألتميت من الأحراش أو بعد Stun من زميلك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Dash and stun with the first skill, charge the hammer, and shield your team after it.",
+            "ar": "ادخلي بالـ s1 Stun، اشحني المطرقة، وبعدها الدرع لتيمك."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -4881,7 +6923,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter who fills his resolve and turns into a sacred beast.",
+        "ar": "فايتر بيملا العزيمة وبعدها يتحول لوحش مقدس."
+      },
       "ratings": {
         "durability": 70,
         "offense": 50,
@@ -4889,8 +6934,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Trade often: hitting heroes fills the bar faster.",
+          "ar": "ادخل في تبادلات كتير، ضرب الأبطال بيملا الشريط أسرع."
+        },
+        "mid": {
+          "en": "Start the fight only when the beast is ready.",
+          "ar": "ابدأ الفايت لما التحويل يبقى جاهز بس."
+        },
+        "late": {
+          "en": "Go for the back line in beast form and leave before it ends.",
+          "ar": "في شكل الوحش ادخل على الصف الخلفي واخرج قبل ما يخلص."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Attack to stack, Flash Combo, Flash Step behind him, then transform and fire the shockwave.",
+            "ar": "ضرب يجمّع، الـ s1، الـ s2 وراه، وبعدها اتحول واضرب الموجة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -4933,7 +7003,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A mage of two sides: light keeps her alive, chaos kills.",
+        "ar": "ساحرة بوجهين: النور بيعيّشها والفوضى بتقتل."
+      },
       "ratings": {
         "durability": 30,
         "offense": 90,
@@ -4941,8 +7014,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Heal with starlight, then switch to chaos when they are weak.",
+          "ar": "هيلي بالنور، وحوّلي للفوضى لما يضعفوا."
+        },
+        "mid": {
+          "en": "Decide which ultimate you want before the fight starts.",
+          "ar": "قرري عايزة أنهي ألتميت قبل الفايت ما يبدأ."
+        },
+        "late": {
+          "en": "Against tanks use chaos; when dived, use Brilliance and be untouchable.",
+          "ar": "قدام التانكات الفوضى، ولما يدخلوا عليكي استخدمي Brilliance ومحدش يلمسك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "description": {
+            "en": "Cosmic Fission to slow, Chaos Assault again and again, and keep the light ultimate for danger.",
+            "ar": "الـ s3 تبطّأ، الـ s2 كذا مرة، ووفّري ألتميت النور للخطر."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -4986,7 +7084,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A mage of opposites: different marks crash together and stun a group.",
+        "ar": "ساحرة الأضداد: العلامات المختلفة بتخبط في بعض وتعمل Stun لمجموعة."
+      },
       "ratings": {
         "durability": 20,
         "offense": 100,
@@ -4994,8 +7095,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Change the colour with every skill; the same colour does nothing.",
+          "ar": "بدّلي اللون مع كل مهارة، نفس اللون مابيعملش حاجة."
+        },
+        "mid": {
+          "en": "Teleport your team to a side lane before the enemy can answer.",
+          "ar": "انقلي تيمك للاين جانبي قبل ما العدو يرد."
+        },
+        "late": {
+          "en": "Mark two enemies who stand close and pull them together.",
+          "ar": "علّمي على اتنين واقفين جنب بعض عشان يتخبطوا."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Mark one with yin, the next with yang, drop Rotation between them, and repeat.",
+            "ar": "علامة Yin على واحد، Yang على التاني، الـ s2 بينهم، وكرري."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -5038,7 +7164,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fast little mage with explosions and a rewind for her mistakes.",
+        "ar": "ساحرة صغيرة سريعة، انفجارات ورجوع بالزمن لغلطاتها."
+      },
       "ratings": {
         "durability": 50,
         "offense": 100,
@@ -5046,8 +7175,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Drop the energy, then send Gloom to explode it.",
+          "ar": "حطي الطاقة، وبعدها ابعتي Gloom يفجّرها."
+        },
+        "mid": {
+          "en": "Poke hard, get hit, and rewind to full health.",
+          "ar": "اضربي بجرأة، ولو اتعورتي ارجعي بدمك."
+        },
+        "late": {
+          "en": "Remember where your shoes are before you press the ultimate.",
+          "ar": "خلي بالك جزمتك فين قبل ما تدوسي الألتميت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Shadow Energy on them, Shockwave through it, repeat, and rewind when they dive.",
+            "ar": "الـ s2 عليهم، الـ s1 من خلالها، كرري، وارجعي لما يدخلوا عليكي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -5089,7 +7243,10 @@
           "ar": "دعم (Support)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A photographer support whose picture freezes a whole fight for a moment.",
+        "ar": "سبورت مصوّر، صورته بتجمّد الفايت كله لحظة."
+      },
       "ratings": {
         "durability": 70,
         "offense": 30,
@@ -5097,8 +7254,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Run at them with Tracking Shot to help your lane.",
+          "ar": "اجري عليهم بالـ s2 تساعد اللاين."
+        },
+        "mid": {
+          "en": "Take the photo where they must stand, such as the Turtle pit.",
+          "ar": "صوّر المكان اللي لازم يقفوا فيه زي حفرة الـ Turtle."
+        },
+        "late": {
+          "en": "He is banned a lot; if you get him, save the ultimate for the Lord fight.",
+          "ar": "بيتعمله بان كتير، لو خدته وفّر الألتميت لفايت الـ Lord."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Speed up, dash in, Framed Moment to slow, then Golden Hour on the group.",
+            "ar": "اسرع، ادخل بالـ Dash، الـ s1 تبطّأ، وبعدها الألتميت على الزحمة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -5142,7 +7324,10 @@
           "ar": "اندفاع (Charge)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter who pulls a group in and executes them one after another.",
+        "ar": "فايتر بيلم مجموعة وبيخلّص عليهم واحد ورا واحد."
+      },
       "ratings": {
         "durability": 60,
         "offense": 30,
@@ -5150,8 +7335,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "You win early fights; look for them near the river.",
+          "ar": "بتكسب الفايتات البدري، دوّر عليها عند النهر."
+        },
+        "mid": {
+          "en": "Pull first so the second skill hits everybody.",
+          "ar": "اسحب الأول عشان الـ s2 يصيب الكل."
+        },
+        "late": {
+          "en": "Keep the ultimate for a hero who is nearly dead, then reuse it.",
+          "ar": "وفّر الألتميت للي دمه قليل، وبعدها كرره."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Asura Aura to pull, Mortal Coil and turn it toward them, attack fast, then Decimation.",
+            "ar": "الـ s1 يسحب، الـ s2 ولفّها ناحيتهم، اضرب بسرعة، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -5197,7 +7407,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A bear-blessed fighter with several health bars who eats towers.",
+        "ar": "فايتر ببركة الدب، عندها كذا شريط دم وبتاكل الأبراج."
+      },
       "ratings": {
         "durability": 50,
         "offense": 70,
@@ -5205,8 +7418,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Losing a bar is not dying; it even resets your dash.",
+          "ar": "خسارة شريط مش موت، ده كمان بيرجّع الـ Dash."
+        },
+        "mid": {
+          "en": "Push the lane nobody is watching.",
+          "ar": "زقي اللاين اللي محدش باصصله."
+        },
+        "late": {
+          "en": "Make them choose between you and the Lord.",
+          "ar": "خلّيهم يختاروا بينك وبين الـ Lord."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Claw Strike in, Feral Swipe, attack, Savage Maul to stun, and dash again when a bar breaks.",
+            "ar": "ادخلي بالـ s2، الـ s1، ضرب، الألتميت Stun، وDash تاني لما الشريط يتكسر."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -5252,7 +7490,10 @@
           "ar": "حماية (Guard)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support-assassin who gives a teammate wings to go in or get out.",
+        "ar": "سبورت قاتلة بتدّي زميلها جناحات للدخول أو الهروب."
+      },
       "ratings": {
         "durability": 80,
         "offense": 20,
@@ -5260,8 +7501,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Keep moving to charge the passive.",
+          "ar": "فضلي ماشية عشان الـ Passive يتشحن."
+        },
+        "mid": {
+          "en": "Leave the wind field where your jungler can use it.",
+          "ar": "سيبي مجال الريح في مكان الجانجلر يقدر يستخدمه."
+        },
+        "late": {
+          "en": "Use the field to save your carry before you use it to attack.",
+          "ar": "انقذي الكاري بالمجال قبل ما تستخدميه للهجوم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Collect wisps while moving, leap in, circle the target, and release the wisps.",
+            "ar": "لمّي الأرواح وانتي ماشية، انطي، لفي حوالين الهدف، واطلقيها."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -5305,7 +7571,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tailor marksman: hitting her doll hurts everyone tied to it.",
+        "ar": "ماركسمان خياطة: ضرب العروسة بيوجع كل اللي مربوط بيها."
+      },
       "ratings": {
         "durability": 20,
         "offense": 90,
@@ -5313,8 +7582,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Throw Muddles behind them, then hit whichever is easier.",
+          "ar": "ارمي العروسة وراهم واضربي الأسهل."
+        },
+        "mid": {
+          "en": "Slide before you attack to get the speed.",
+          "ar": "ازحلقي قبل الضرب عشان السرعة."
+        },
+        "late": {
+          "en": "Drop the field when divers jump; they cannot walk in.",
+          "ar": "افتحي المجال لما ينطوا عليكي، مايقدروش يدخلوه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Throw the doll, slide, attack the doll with everyone linked, and use the ultimate for protection.",
+            "ar": "ارمي العروسة، ازحلقي، اضربيها والكل مربوط، والألتميت للحماية."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -5355,7 +7649,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A support-tank who heals his team and smashes the ground until everyone is in the air.",
+        "ar": "تانك سبورت بيهيل تيمه ويخبط الأرض لحد ما يرفع الكل."
+      },
       "ratings": {
         "durability": 100,
         "offense": 10,
@@ -5363,8 +7660,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Heal your marksman after each trade.",
+          "ar": "هيل الماركسمان بعد كل تبادل."
+        },
+        "mid": {
+          "en": "Jump in only when the ultimate is ready.",
+          "ar": "انط لما الألتميت يبقى جاهز بس."
+        },
+        "late": {
+          "en": "Flicker into their middle while you smash; control does not stop you.",
+          "ar": "Flicker في نصهم وانت بتخبط، الكنترول مابيوقفكش."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Leap to knock up, start the ultimate, then the enraged roar to heal everyone.",
+            "ar": "انط ترفعهم، ابدأ الألتميت، وبعدها الـ s2 يهيل الكل."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "support-emblem"
       ],
@@ -5407,7 +7729,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A king whose field stops everyone inside from dashing or blinking.",
+        "ar": "ملك، مجاله بيمنع أي حد جواه من الـ Dash والـ Blink."
+      },
       "ratings": {
         "durability": 60,
         "offense": 40,
@@ -5415,8 +7740,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with the tip of the spear to stun.",
+          "ar": "صيب بطرف الرمح عشان الـ Stun."
+        },
+        "mid": {
+          "en": "Pick him against heroes who live on dashes.",
+          "ar": "اختاره ضد الأبطال اللي عايشة على الـ Dash."
+        },
+        "late": {
+          "en": "Close the field on their jungler during the Lord fight.",
+          "ar": "اقفل المجال على الجانجلر بتاعهم في فايت الـ Lord."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Spear to stun and pull, call the guards on them, then the shield to slow and defend.",
+            "ar": "الرمح Stun وسحب، نادي الحرس عليهم، وبعدها الدرع يبطّأ ويحمي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -5458,7 +7808,10 @@
           "ar": "مطاردة (Chase)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A spear marksman whose hits pass through one enemy to the next.",
+        "ar": "ماركسمان رمح، ضربته بتعدّي من عدو للي وراه."
+      },
       "ratings": {
         "durability": 20,
         "offense": 60,
@@ -5466,8 +7819,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Aim so the enemy hero stands behind his minions.",
+          "ar": "صوّب بحيث بطلهم يبقى ورا الجنود."
+        },
+        "mid": {
+          "en": "Teleport sideways, not forward.",
+          "ar": "انقل للجنب مش لقدام."
+        },
+        "late": {
+          "en": "Push one diver into another to stun both.",
+          "ar": "زق اللي داخل عليك في زميله عشان الاتنين ياخدوا Stun."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Knock him back with the spear, blink for speed, attack through them, then the long spear.",
+            "ar": "زقه بالرمح، انقل للسرعة، اضرب من خلالهم، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -5511,7 +7889,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A playful mage who turns heroes into small animals.",
+        "ar": "ساحرة لذيذة بتحوّل الأبطال لحيوانات صغيرة."
+      },
       "ratings": {
         "durability": 50,
         "offense": 60,
@@ -5519,8 +7900,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with the boomerang both ways.",
+          "ar": "صيبي بالبوميرانج رايح وجاي."
+        },
+        "mid": {
+          "en": "Leave Molina in a bush as a trap.",
+          "ar": "سيبي Molina في حشيش كمصيدة."
+        },
+        "late": {
+          "en": "Keep her for the assassin who comes to you; your passive saves you once.",
+          "ar": "وفّريها للقاتل اللي هيجيلك، والـ Passive بينقذك مرة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Molina to transform, Molina Blitz on the same spot to stun, then the boomerang.",
+            "ar": "Molina تحوّله، الألتميت في نفس المكان Stun، وبعدها البوميرانج."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -5564,7 +7970,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A hunter from the bushes who ruins a marksman's day.",
+        "ar": "صيادة من الأحراش بتبوّظ يوم الماركسمان."
+      },
       "ratings": {
         "durability": 10,
         "offense": 60,
@@ -5572,8 +7981,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Wait in the bush until you vanish.",
+          "ar": "استني في الحشيش لحد ما تختفي."
+        },
+        "mid": {
+          "en": "Kill one carry again and again so he falls behind.",
+          "ar": "موّتي نفس الكاري كذا مرة عشان يتأخر."
+        },
+        "late": {
+          "en": "Stand in the smoke: basic attacks do not touch you there.",
+          "ar": "اقفي في الدخان، الضرب العادي مابيلمسكيش فيه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Hit from camouflage, Claw Dash twice, smoke under you, and use The Hunt to hide again.",
+            "ar": "ضربة وانتي مختفية، الـ s1 مرتين، الدخان تحتك، والألتميت تختفي تاني."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -5616,7 +8050,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A magic marksman who fights with a copy that mirrors him.",
+        "ar": "ماركسمان ماجيك بيحارب ومعاه نسخة بتقلّده بالعكس."
+      },
       "ratings": {
         "durability": 20,
         "offense": 60,
@@ -5624,8 +8061,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Weak start: last-hit and wait for your items.",
+          "ar": "بدايتك ضعيفة، خد الضربة الأخيرة واستنى أيتمزك."
+        },
+        "mid": {
+          "en": "Keep the stacks alive with skills between attacks.",
+          "ar": "حافظ على الستاكات بمهارات بين الضربات."
+        },
+        "late": {
+          "en": "Stand so the enemy is between you and your clone.",
+          "ar": "اقف بحيث العدو يبقى بينك وبين النسخة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Clone behind them, Interference to push, Superposition, then attack at full stacks.",
+            "ar": "النسخة وراهم، الـ s2 يزق، الـ s1، وبعدها اضرب بالستاكات كاملة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -5669,7 +8131,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A rift assassin: cross two cuts and the space between them explodes.",
+        "ar": "قاتل شقوق: اقطع شقين على بعض والمكان بينهم ينفجر."
+      },
       "ratings": {
         "durability": 30,
         "offense": 60,
@@ -5677,8 +8142,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Learn to cross the rifts on camps first.",
+          "ar": "اتمرن تقاطع الشقوق على الوحوش الأول."
+        },
+        "mid": {
+          "en": "Hit from the side and let the ultimate carry you out.",
+          "ar": "اضرب من الجنب وسيب الألتميت يخرّجك."
+        },
+        "late": {
+          "en": "One quick burst, then wait; you are fragile.",
+          "ar": "ضربة سريعة واستنى، دمك خفيف."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Expansion on the target, Gauge across it to open the rift, then Fracture and back away.",
+            "ar": "الـ s1 على الهدف، الـ s2 يعدّي عليه يفتح الشق، وبعدها الألتميت وارجع."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -5720,7 +8210,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A long-range star mage who snipes through walls and shows where they hide.",
+        "ar": "ساحرة نجوم بتقنص من ورا الحيطان وبتكشف مكانهم."
+      },
       "ratings": {
         "durability": 30,
         "offense": 90,
@@ -5728,8 +8221,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Slow the lane with the sphere and stay far.",
+          "ar": "بطّئي اللاين بالكرة وخليكي بعيد."
+        },
+        "mid": {
+          "en": "Look into bushes with the sphere before your team enters.",
+          "ar": "اكشفي الأحراش بالكرة قبل ما تيمك يدخل."
+        },
+        "late": {
+          "en": "Hit heroes who already carry the ring; they are easier targets.",
+          "ar": "اضربي اللي عليه الحلقة، بيبقى هدف أسهل."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Astral Echo to mark them, pull the sphere, and shoot it through the biggest target.",
+            "ar": "الألتميت يعلّمهم، اسحبي الكرة، واضربيها في أكبر هدف."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -5772,7 +8290,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A bone marksman who ties herself to one enemy until he falls.",
+        "ar": "ماركسمان عظام بتربط نفسها بعدو واحد لحد ما يقع."
+      },
       "ratings": {
         "durability": 30,
         "offense": 80,
@@ -5780,8 +8301,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Collect bone energy from the wave before you trade.",
+          "ar": "جمّعي الطاقة من الموجة قبل التبادل."
+        },
+        "mid": {
+          "en": "Use the shadow form to reach a better place or to leave.",
+          "ar": "استخدمي شكل الظل لمكان أحسن أو للخروج."
+        },
+        "late": {
+          "en": "Tether only when their stuns are used, because it holds you close.",
+          "ar": "اربطي بعد ما الـ Stun بتاعهم يتحرق، لأنه بيمسكك قريب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Needle to hit first, attack for energy, Hunt of Bone to stun and tether, and the shadow to escape.",
+            "ar": "الإبرة الأول، ضرب يجمّع الطاقة، الألتميت Stun وربط، والظل للهروب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -5824,7 +8370,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A singer mage whose dance fills the whole fight.",
+        "ar": "ساحرة مغنية، رقصتها بتملا الفايت كله."
+      },
       "ratings": {
         "durability": 30,
         "offense": 100,
@@ -5832,8 +8381,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Your swan and attacks bounce, so hit the wave near them.",
+          "ar": "البجعة وضربك بينطوا، فاضربي الموجة القريبة منهم."
+        },
+        "mid": {
+          "en": "Follow a tank who can hold a group.",
+          "ar": "امشي ورا تانك يقدر يمسك مجموعة."
+        },
+        "late": {
+          "en": "Flicker in while singing, and only when they have no strong stun left.",
+          "ar": "Flicker وانتي بتغني، لما مايبقاش معاهم Stun قوي بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Blue Nova to hold them, start Swan Song close to them, then the swan.",
+            "ar": "الـ s2 يثبّت، ابدئي الأغنية قريب منهم، وبعدها البجعة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -5879,7 +8453,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A boxer whose fourth skill is always the big one.",
+        "ar": "ملاكم، المهارة الرابعة دايماً هي الكبيرة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 50,
@@ -5887,8 +8464,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Count your skills and keep the strong one for the trade.",
+          "ar": "عدّ مهاراتك ووفّر القوية للتبادل."
+        },
+        "mid": {
+          "en": "Jab in and out; you should never stand still.",
+          "ar": "ادخل واخرج بالـ Jab، ماتقفش مكانك."
+        },
+        "late": {
+          "en": "Push the carry toward your team with the elbow.",
+          "ar": "زق الكاري ناحية تيمك بالألتميت."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Stack three skills, enhanced punch for the shield, knock him back, then jab after him.",
+            "ar": "تلات مهارات، البوكس المقوى للشيلد، زقه، وبعدها Jab وراه."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -5931,7 +8533,10 @@
           "ar": "ضرب من بعيد (Poke)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A bird mage who bombs from the sky, far from the fight.",
+        "ar": "ساحرة طيور بتقصف من السما بعيد عن الفايت."
+      },
       "ratings": {
         "durability": 20,
         "offense": 90,
@@ -5939,8 +8544,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Mark first, then hit to stun.",
+          "ar": "علّمي الأول وبعدها اضربي Stun."
+        },
+        "mid": {
+          "en": "Bomb the Turtle fight from behind a wall.",
+          "ar": "اقصفي فايت الـ Turtle من ورا حيطة."
+        },
+        "late": {
+          "en": "You cannot move while bombing, so choose the place well and keep the bird form to leave.",
+          "ar": "مابتتحركيش وانتي بتقصفي، اختاري مكانك ووفّري شكل الطير للهروب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "description": {
+            "en": "Curse of Crow, Energy Impact to stun, then three rounds of Feathered Air Strike.",
+            "ar": "الـ s1، الـ s2 يعمل Stun، وبعدها القصف كله."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -5983,7 +8613,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "The punisher of dashes: the more they jump, the more he smashes.",
+        "ar": "عقاب الـ Dash: كل ما ينطوا أكتر يخبطهم أكتر."
+      },
       "ratings": {
         "durability": 60,
         "offense": 80,
@@ -5991,8 +8624,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Leave an eye on the ground and fight near it.",
+          "ar": "سيب العين على الأرض وحارب جنبها."
+        },
+        "mid": {
+          "en": "Pick him against jumping heroes; he is ordinary without them.",
+          "ar": "اختاره ضد أبطال النط، من غيرهم عادي."
+        },
+        "late": {
+          "en": "Jump from marked hero to marked hero with the ultimate.",
+          "ar": "انط بالألتميت من واحد عليه علامة للتاني."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Demonic Impact twice for the eye, Dark Wave to carry them, then the ultimate on whoever is marked.",
+            "ar": "الـ s1 مرتين للعين، الـ s2 يشيلهم، وبعدها الألتميت على اللي عليه علامة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6036,7 +8694,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A hunter and his wolf: two bodies, one fight, and traps everywhere.",
+        "ar": "صياد وديبه: جسمين في فايت واحد ومصايد في كل حتة."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -6044,8 +8705,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Let Kupa take the hits, and pull him back before he dies.",
+          "ar": "سيب Kupa ياخد الضرب ورجّعه قبل ما يموت."
+        },
+        "mid": {
+          "en": "Put traps in the river and near the buffs.",
+          "ar": "حط المصايد في النهر وجنب البفات."
+        },
+        "late": {
+          "en": "Without the wolf you are half a hero; protect him.",
+          "ar": "من غير الديب انت نص بطل، حافظ عليه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s3",
+            "s2"
+          ],
+          "description": {
+            "en": "Trap under them, spear so Kupa bites, attack the marked target, and ride away if needed.",
+            "ar": "مصيدة تحتهم، الرمح عشان Kupa يعض، اضرب اللي عليه علامة، واركب لو محتاج تهرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -6089,7 +8775,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A hunter who shoots as a man and finishes as a wolf.",
+        "ar": "صياد بيضرب وهو إنسان وبيخلّص وهو ديب."
+      },
       "ratings": {
         "durability": 60,
         "offense": 40,
@@ -6097,8 +8786,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Shoot from range to clear the camps safely.",
+          "ar": "اضرب من بعيد عشان تنضّف الوحوش بأمان."
+        },
+        "mid": {
+          "en": "Weaken them as a human; change only to finish.",
+          "ar": "ضعّفهم وانت إنسان، واتحول عشان تخلّص بس."
+        },
+        "late": {
+          "en": "Wolf form is also your exit: lunge out as well as in.",
+          "ar": "شكل الديب كمان مخرج، انط لبره زي ما نطيت لجوه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Net and bullet, shoot, become the wolf on a weak target, attack, and jump back.",
+            "ar": "الشبكة والطلقة، اضرب، اتحول على الضعيف، اضرب، وارجع."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -6142,7 +8856,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A little fighter with a big scythe who heals by hitting and never stops pulling.",
+        "ar": "فايتر صغيرة بمنجل كبير، بتهيل من الضرب وبتسحب على طول."
+      },
       "ratings": {
         "durability": 90,
         "offense": 20,
@@ -6150,8 +8867,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Dash after every skill to stay safe.",
+          "ar": "Dash بعد كل مهارة عشان تفضلي بأمان."
+        },
+        "mid": {
+          "en": "Pull enemies under your turret or into your team.",
+          "ar": "اسحبيهم تحت برجك أو وسط تيمك."
+        },
+        "late": {
+          "en": "Hold their front line; you are hard to kill while your skills land.",
+          "ar": "امسكي الصف الأول، صعب تموتي طول ما مهاراتك بتصيب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Slow with the first skill, hook them with the ultimate, then the two spins to stun.",
+            "ar": "الـ s1 تبطّأ، الألتميت يسحب، وبعدها اللفتين Stun."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6196,7 +8938,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A two-form assassin: a long arrow stun, then claws.",
+        "ar": "قاتلة بشكلين: سهم Stun من بعيد وبعدها مخالب."
+      },
       "ratings": {
         "durability": 30,
         "offense": 70,
@@ -6204,8 +8949,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Put traps in bushes to see ganks coming.",
+          "ar": "حطي المصايد في الأحراش تشوفي الجانك جاي."
+        },
+        "mid": {
+          "en": "The farther the arrow flies, the longer the stun.",
+          "ar": "كل ما السهم يطير أبعد الـ Stun يطول."
+        },
+        "late": {
+          "en": "An arrow that lands on their carry is a won fight.",
+          "ar": "سهم على الكاري بتاعهم يعني فايت مكسوب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Trap, arrow to stun, change form, dash in, claw, and return before they turn.",
+            "ar": "مصيدة، سهم Stun، غيّري الشكل، ادخلي، مخالب، وارجعي قبل ما يلفوا عليكي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -6247,7 +9017,10 @@
           "ar": "ضرر سحري (Magic Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A princess who locks one hero with her in a circle of light.",
+        "ar": "أميرة بتقفل على بطل واحد معاها في دايرة نور."
+      },
       "ratings": {
         "durability": 50,
         "offense": 40,
@@ -6255,8 +9028,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit to add marks; they break his defence.",
+          "ar": "اضربي عشان العلامات تزيد وتكسر دفاعه."
+        },
+        "mid": {
+          "en": "Jump on whoever has no escape.",
+          "ar": "انطي على اللي مالوش هروب."
+        },
+        "late": {
+          "en": "Choose the carry carefully; the circle takes the closest hero.",
+          "ar": "اختاري الكاري كويس، الدايرة بتمسك الأقرب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "ultimate",
+            "s1",
+            "s2"
+          ],
+          "description": {
+            "en": "Leap to lock him, lance to stun, spin with the shield, and keep attacking.",
+            "ar": "انطي اقفلي عليه، الرمح Stun، اللفة بالشيلد، وكمّلي ضرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6300,7 +9098,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fighter with two storms: thunder to kill, torrent to last.",
+        "ar": "فايتر بعاصفتين: رعد يقتل، وسيل يستحمل."
+      },
       "ratings": {
         "durability": 60,
         "offense": 60,
@@ -6308,8 +9109,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with Windstride so it comes back faster.",
+          "ar": "صيب بالـ s2 عشان يرجع أسرع."
+        },
+        "mid": {
+          "en": "Pick the form for the fight: thunder on a lone hero, torrent in a crowd.",
+          "ar": "اختار الشكل حسب الفايت: الرعد لواحد لوحده، السيل للزحمة."
+        },
+        "late": {
+          "en": "Change at the last moment so they cannot guess.",
+          "ar": "غيّر في آخر لحظة عشان مايخمنوش."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Leap in, Sundering Strike and dash, then ascend to thunder to finish.",
+            "ar": "انط بالـ s2، الـ s1 وDash، وبعدها الرعد يخلّص."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6353,7 +9179,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "The monkey king: too many copies to know which one is real.",
+        "ar": "ملك القرود: نسخ كتير ومحدش عارف مين الحقيقي."
+      },
       "ratings": {
         "durability": 50,
         "offense": 50,
@@ -6361,8 +9190,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Copies weaken armour; fight with them, not alone.",
+          "ar": "النسخ بتقلل الدفاع، حارب معاهم مش لوحدك."
+        },
+        "mid": {
+          "en": "Send copies to a tower while your team is seen elsewhere.",
+          "ar": "ابعت النسخ على برج وتيمك باين في مكان تاني."
+        },
+        "late": {
+          "en": "You are at your best against single targets and empty lanes.",
+          "ar": "أحسن حالاتك ضد هدف واحد ولاين فاضي."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "s3"
+          ],
+          "description": {
+            "en": "Swift Exchange to hide, staff for another copy, all strike together, then the ultimate clone.",
+            "ar": "الـ s2 تتخفى، العصاية تعمل نسخة، الكل يضرب بالـ s3، وبعدها نسخة الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -6407,7 +9261,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A masked assassin: tap for speed, hold for strength.",
+        "ar": "قاتل بقناع: دوسة سريعة للسرعة، ودوسة طويلة للقوة."
+      },
       "ratings": {
         "durability": 60,
         "offense": 60,
@@ -6415,8 +9272,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Tap to clear and move, hold only when it is safe.",
+          "ar": "دوسة سريعة للتنضيف والحركة، والطويلة لما تبقى في أمان."
+        },
+        "mid": {
+          "en": "Start in one form and finish in the other.",
+          "ar": "ابدأ بشكل واقفل بالتاني."
+        },
+        "late": {
+          "en": "Hold skills to hit the back line from the side.",
+          "ar": "الدوسة الطويلة للصف الخلفي من الجنب."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Tap Blade Surge to reach, hold Soul Sever for damage, then tap the ultimate to glide out.",
+            "ar": "الـ s1 سريعة توصل، الـ s2 طويلة للضرر، والألتميت سريعة تخرج."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -6460,7 +9342,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A slow blacksmith whose hammer hurts more than it looks.",
+        "ar": "حداد بطيء، مطرقته أوجع مما تتخيل."
+      },
       "ratings": {
         "durability": 90,
         "offense": 30,
@@ -6468,8 +9353,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "You are tougher at low health, so do not panic.",
+          "ar": "كل ما دمك يقل بتستحمل أكتر، ماتتوترش."
+        },
+        "mid": {
+          "en": "Fight in narrow paths where they cannot walk around you.",
+          "ar": "حارب في الممرات الضيقة عشان مايلفوش حواليك."
+        },
+        "late": {
+          "en": "Hook the group and let your mage do the rest.",
+          "ar": "اسحب المجموعة وسيب الباقي للساحر."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "ultimate",
+            "s2"
+          ],
+          "description": {
+            "en": "Fissure to slow, jump and hook with Penalty Zone, then three hammer strikes.",
+            "ar": "الـ s1 يبطّأ، انط واسحب بالألتميت، وبعدها تلات ضربات."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6513,7 +9423,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A lava lord who throws his scythes, follows them and burns.",
+        "ar": "سيد الحمم بيرمي مناجله، يلحقها ويولّع."
+      },
       "ratings": {
         "durability": 70,
         "offense": 40,
@@ -6521,8 +9434,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Attack a lot; the lava comes from your basic hits.",
+          "ar": "اضرب كتير، الحمم بتطلع من الضرب العادي."
+        },
+        "mid": {
+          "en": "Walk through your scythes to pick them up faster.",
+          "ar": "عدّي على المناجل عشان تاخدها أسرع."
+        },
+        "late": {
+          "en": "Open the ultimate in the middle of them, not on the way.",
+          "ar": "افتح الألتميت وانت وسطهم مش في الطريق."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Throw the scythes, jump to them, open the inferno, and keep attacking.",
+            "ar": "ارمي المناجل، انط عليهم، افتح الألتميت، وكمّل ضرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6562,7 +9500,10 @@
           "ar": "استعادة HP (Regen)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A tank who heals more the more they hit him.",
+        "ar": "تانك كل ما يضربوه أكتر يهيل أكتر."
+      },
       "ratings": {
         "durability": 100,
         "offense": 20,
@@ -6570,8 +9511,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Take small hits from the wave to heal through the lane.",
+          "ar": "خد ضربات صغيرة من الموجة وهيل بيها."
+        },
+        "mid": {
+          "en": "Hold a side lane alone against two.",
+          "ar": "امسك لاين جانبي لوحدك قدام اتنين."
+        },
+        "late": {
+          "en": "Fear anti-heal: fight in front, but watch who bought it.",
+          "ar": "خاف من أيتمز ضد الهيل، شوف مين اشتراها."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Charge in for the shield, blades around you, stay until the stacks are full, then the ultimate.",
+            "ar": "ادخل بالـ s2 للشيلد، الشفرات حواليك، افضل لحد ما الستاكات تكمل، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [
         "vengeance",
@@ -6612,7 +9578,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A wind mage with one job: blow up a whole group.",
+        "ar": "ساحر ريح شغلته واحدة: يفجّر مجموعة كاملة."
+      },
       "ratings": {
         "durability": 20,
         "offense": 100,
@@ -6620,8 +9589,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear waves and collect assists for speed.",
+          "ar": "نضّف الموجات ولم أسيست عشان السرعة."
+        },
+        "mid": {
+          "en": "Your knock-up is slow; use it after a teammate's stun.",
+          "ar": "الرفع بتاعك بطيء، استخدمه بعد Stun من زميلك."
+        },
+        "late": {
+          "en": "Wait in a bush for the perfect moment, then use everything.",
+          "ar": "استنى في حشيش للحظة الصح واضرب بكل حاجة."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Windblow to lift them, Windstorm on the same spot, then both blades.",
+            "ar": "الـ s2 يرفعهم، الألتميت في نفس المكان، وبعدها الشفرتين."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -6665,7 +9659,10 @@
           "ar": "قاضي على الأعداء (Finisher)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A shadow mage who steals the enemy's ultimate and uses it better.",
+        "ar": "ساحرة ظل بتسرق ألتميت العدو وتستخدمه أحسن منه."
+      },
       "ratings": {
         "durability": 50,
         "offense": 40,
@@ -6673,8 +9670,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit heroes often: you gain extra experience.",
+          "ar": "اضربي الأبطال كتير، بتاخدي خبرة زيادة."
+        },
+        "mid": {
+          "en": "Before the fight, choose whose ultimate you want.",
+          "ar": "قبل الفايت اختاري عايزة ألتميت مين."
+        },
+        "late": {
+          "en": "Steal the big engage and turn it on them.",
+          "ar": "اسرقي دخلتهم الكبيرة واقلبيها عليهم."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Shadow Strike to mark, dash twice, strike again to terrify, then steal and cast.",
+            "ar": "الـ s1 تعلّم، Dash مرتين، الـ s1 تاني يخوّف، وبعدها اسرقي واستخدمي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -6718,7 +9740,10 @@
           "ar": "حماية (Guard)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A fire mage who does not let anyone come near him.",
+        "ar": "ساحر نار مابيسيبش حد يقرّب منه."
+      },
       "ratings": {
         "durability": 20,
         "offense": 70,
@@ -6726,8 +9751,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit fireballs to get them back quickly.",
+          "ar": "صيب بكرات النار عشان ترجع بسرعة."
+        },
+        "mid": {
+          "en": "Excellent against melee teams; push them off again and again.",
+          "ar": "ممتاز ضد التيمات القريبة، زقهم كل شوية."
+        },
+        "late": {
+          "en": "Stand near your marksman and push the divers away from him.",
+          "ar": "اقف جنب الماركسمان وزق اللي داخل عليه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fireballs to slow, torrent to push, ultimate, then the stronger fireballs and the wall of fire.",
+            "ar": "كرات تبطّأ، السيل يزق، الألتميت، وبعدها الكرات الأقوى وحيطة النار."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [
         "flicker"
@@ -6767,7 +9817,10 @@
           "ar": "تحكم (Control)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A dead queen who summons a giant guard to fight beside her.",
+        "ar": "ملكة الأموات بتنادي حارس عملاق يحارب معاها."
+      },
       "ratings": {
         "durability": 20,
         "offense": 90,
@@ -6775,8 +9828,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Kill the wave with one explosion after another.",
+          "ar": "نضّفي الموجة بانفجار ورا انفجار."
+        },
+        "mid": {
+          "en": "Drop the guard on their back line; it starts the fight for you.",
+          "ar": "نزّلي الحارس على الصف الخلفي، هو اللي يبدأ الفايت."
+        },
+        "late": {
+          "en": "Stay behind him; he takes the space, you do the damage.",
+          "ar": "خليكي وراه، هو ياخد المكان وانتي الضرر."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Grasp to terrify, the guard on top to knock up, then Cursed Blast.",
+            "ar": "الـ s1 يخوّف، الحارس فوقهم يرفع، وبعدها الـ s2."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -6819,7 +9897,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A jumping marksman who must hit every weak point before she can fly.",
+        "ar": "ماركسمان بتنط، لازم تضرب كل نقط الضعف قبل ما تطير."
+      },
       "ratings": {
         "durability": 20,
         "offense": 60,
@@ -6827,8 +9908,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hop after each attack to dodge skillshots.",
+          "ar": "انطي بعد كل ضربة تفادي المهارات."
+        },
+        "mid": {
+          "en": "Go around the target to reach all of his weak points.",
+          "ar": "لفي حوالين الهدف توصّلي لكل نقط ضعفه."
+        },
+        "late": {
+          "en": "Open the ultimate on one hero and let it move to the next after a kill.",
+          "ar": "افتحي الألتميت على واحد، وبعد الكيل بينقل على اللي بعده."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Swallow to hold them, hit the sides while jumping, needles to clean the stun, then the crossbow.",
+            "ar": "السنونو يثبّت، اضربي الجوانب وانتي بتنطي، الإبر تشيل الكنترول، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "marksman-emblem"
       ],
@@ -6871,7 +9977,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A flame-throwing robot in armour, who leaves by exploding.",
+        "ar": "روبوت بيرمي نار ولابس درع، وبيخرج بانفجار."
+      },
       "ratings": {
         "durability": 80,
         "offense": 30,
@@ -6879,8 +9988,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Burn them until the supplies drop, and pick them up.",
+          "ar": "احرقهم لحد ما الحاجات تقع ولمّها."
+        },
+        "mid": {
+          "en": "Strong against melee fighters; keep the distance of your fire.",
+          "ar": "قوي ضد القريبين، خليك على قد مدى النار."
+        },
+        "late": {
+          "en": "After the armour breaks, play as a ranged hero until it returns.",
+          "ar": "لما الدرع يتكسر العب من بعيد لحد ما يرجع."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Stakes to pull, burn with the first skill, then Last Insanity into them.",
+            "ar": "الأوتاد تسحب، النار، وبعدها الألتميت فيهم."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -6923,7 +10057,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A light mage who can hit from the other side of the map.",
+        "ar": "ساحر نور بيضرب من آخر الخريطة."
+      },
       "ratings": {
         "durability": 20,
         "offense": 100,
@@ -6931,8 +10068,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Shoot through the barrier so the bullet flies farther.",
+          "ar": "اضرب من خلال الحاجز عشان الطلقة تبعد."
+        },
+        "mid": {
+          "en": "Watch side fights and send the beam to steal a kill or save a friend.",
+          "ar": "تابع الفايتات البعيدة وابعت الشعاع يخلّص أو ينقذ."
+        },
+        "late": {
+          "en": "Keep one barrier for whoever dives you.",
+          "ar": "وفّر حاجز للي يدخل عليك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Barrier on them, bullet through it to open the field, then the beam while they are held.",
+            "ar": "الحاجز عليهم، الطلقة تعدّي منه تفتح المجال، وبعدها الشعاع وهما متمسكين."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -6977,7 +10139,10 @@
           "ar": "مطاردة (Chase)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "An admiral who changes from bow to blade and sees the whole map.",
+        "ar": "أدميرال بيبدّل بين القوس والسيف وبيشوف الخريطة كلها."
+      },
       "ratings": {
         "durability": 40,
         "offense": 90,
@@ -6985,8 +10150,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Change weapon often; the hits after it are the strong ones.",
+          "ar": "بدّل السلاح كتير، الضربات اللي بعده هي القوية."
+        },
+        "mid": {
+          "en": "Use the ultimate to find their jungler before the Turtle.",
+          "ar": "افتح الألتميت تعرف مكان الجانجلر قبل الـ Turtle."
+        },
+        "late": {
+          "en": "Shoot first, and go close only to finish.",
+          "ar": "اضرب من بعيد الأول، وقرّب عشان تخلّص بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Charged arrow, attack, dash through a stun, blade hits, then ram with the ship.",
+            "ar": "السهم المشحون، ضرب، Dash من خلال الـ Stun، السيف، وبعدها السفينة."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -7030,7 +10220,10 @@
           "ar": "تحكم (Control)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A lone fighter who drags one hero into a private duel.",
+        "ar": "فايتر وحداني بيسحب بطل لخناقة لوحدهم."
+      },
       "ratings": {
         "durability": 50,
         "offense": 60,
@@ -7038,8 +10231,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "You are stronger when no teammate is near.",
+          "ar": "بتبقى أقوى لما مايكونش جنبك زميل."
+        },
+        "mid": {
+          "en": "Pick the hero you beat, never the one with a full escape.",
+          "ar": "اختار اللي بتكسبه، مش اللي معاه هروب كامل."
+        },
+        "late": {
+          "en": "Take their carry out of the fight for a few seconds.",
+          "ar": "شيل الكاري بتاعهم من الفايت كام ثانية."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Dash and wait for the ring to stun, charged punch, pull him in, and fight as Lieh.",
+            "ar": "Dash واستنى الحلقة تعمل Stun، البوكس المشحون، اسحبه، وحارب بشكل Lieh."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -7082,7 +10300,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A dragon who heals from every curse he bursts.",
+        "ar": "تنين بيهيل من كل لعنة بينفجر بيها."
+      },
       "ratings": {
         "durability": 70,
         "offense": 40,
@@ -7090,8 +10311,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit with the edge of the cloak, not the middle.",
+          "ar": "صيب بطرف العباية مش النص."
+        },
+        "mid": {
+          "en": "Trade until the curse bursts; that is your heal.",
+          "ar": "كمّل تبادل لحد ما اللعنة تنفجر، ده هيلك."
+        },
+        "late": {
+          "en": "Fly over the front line as a dragon and land on the carries.",
+          "ar": "طير من فوق الصف الأول وانزل على الكاري."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "s3"
+          ],
+          "description": {
+            "en": "Soul Grip and attack, Dragon Tail at its edge, dive to knock up, and the dragon form to start or leave.",
+            "ar": "الـ s2 وضربة، طرف الـ s1، الـ s3 يرفع، والألتميت للدخول أو الخروج."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "fighter-emblem"
       ],
@@ -7133,7 +10379,10 @@
           "ar": "ضرر مفاجئ (Burst)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A cosmic mage who owns a whole piece of the map for a while.",
+        "ar": "ساحرة فضاء بتملك حتة كاملة من الخريطة شوية وقت."
+      },
       "ratings": {
         "durability": 40,
         "offense": 80,
@@ -7141,8 +10390,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit heroes to build your shield.",
+          "ar": "اضربي الأبطال عشان الشيلد يتبني."
+        },
+        "mid": {
+          "en": "Set the field where they must pass.",
+          "ar": "افتحي الحقل في المكان اللي لازم يعدّوا منه."
+        },
+        "late": {
+          "en": "Protect yourself before the ultimate; you stand still inside it.",
+          "ar": "أمّني نفسك قبل الألتميت، بتقفي مكانك جواه."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Crystal to slow, blast on top, then the starfield: swipe to slow and tap to hit.",
+            "ar": "الكريستالة تبطّأ، الـ s1 فوقهم، وبعدها الحقل: اسحبي للتبطيء ودوسي للضرر."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -7184,7 +10458,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "An empress whose command hits every enemy hero, wherever he is.",
+        "ar": "إمبراطورة، أمرها بيوصل لكل أبطال العدو في أي مكان."
+      },
       "ratings": {
         "durability": 40,
         "offense": 70,
@@ -7192,8 +10469,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Clear with waves; each one follows the last.",
+          "ar": "نضّفي بالموجات، كل واحدة بتطلع ورا اللي قبلها."
+        },
+        "mid": {
+          "en": "Use the ultimate when a fight starts anywhere, not only near you.",
+          "ar": "استخدمي الألتميت لما فايت يبدأ في أي حتة مش جنبك بس."
+        },
+        "late": {
+          "en": "Tell your team before you press it, so they go in with the stun.",
+          "ar": "عرّفي تيمك قبل ما تدوسي عشان يدخلوا مع الـ Stun."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Phoenix Descent under them, the strikes through it, then the ultimate to stun and finish.",
+            "ar": "الـ s2 تحتهم، الموجات من خلالها، وبعدها الألتميت Stun وخلّصي."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -7236,7 +10538,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A king of the swarm who fights through his spawn.",
+        "ar": "ملك السرب بيحارب عن طريق الوحش بتاعه."
+      },
       "ratings": {
         "durability": 10,
         "offense": 100,
@@ -7244,8 +10549,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Keep the spawn alive and near the wave.",
+          "ar": "حافظ على الوحش قريب من الموجة."
+        },
+        "mid": {
+          "en": "Drop it at a turret and the turret falls quickly.",
+          "ar": "حطه عند البرج والبرج هيقع بسرعة."
+        },
+        "late": {
+          "en": "Ride the big one only when you are protected.",
+          "ar": "اركب الوحش الكبير لما تبقى محمي بس."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Spawn close to them, Mind Eater to stun, clones to slow, and the ultimate for the big fight.",
+            "ar": "الوحش قريب منهم، الـ s2 Stun، الـ s3 يبطّأ، والألتميت للفايت الكبير."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -7288,7 +10618,10 @@
           "ar": "تحكم بالحشود (CC)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A lantern mage who hooks a group and throws them where she wants.",
+        "ar": "ساحرة فانوس بتمسك مجموعة وترميهم في المكان اللي عايزاه."
+      },
       "ratings": {
         "durability": 40,
         "offense": 80,
@@ -7296,8 +10629,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Watch your mana; the lantern drinks it.",
+          "ar": "خلي بالك من المانا، الفانوس بيشربها."
+        },
+        "mid": {
+          "en": "Move the lantern slowly over them until they are caught.",
+          "ar": "حرّكي الفانوس عليهم بالراحة لحد ما يتمسكوا."
+        },
+        "late": {
+          "en": "Throw the caught group back toward your team.",
+          "ar": "ارمي اللي اتمسكوا ناحية تيمك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s1",
+            "s2",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Fan to slow and stack, lantern over them, throw them, then blink in with the field.",
+            "ar": "الـ s1 تبطّأ وتجمّع، الفانوس فوقهم، ارميهم، وبعدها الألتميت."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "mage-emblem"
       ],
@@ -7341,7 +10699,10 @@
           "ar": "ضرر (Damage)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A simple spearman who flips one hero and runs down towers.",
+        "ar": "بطل رمح بسيط بيقلب عدو وراه وبيجري على الأبراج."
+      },
       "ratings": {
         "durability": 20,
         "offense": 50,
@@ -7349,8 +10710,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Trade when the passive is ready.",
+          "ar": "حارب لما الـ Passive يبقى جاهز."
+        },
+        "mid": {
+          "en": "Flip their hero into your team.",
+          "ar": "اقلب البطل بتاعهم ناحية تيمك."
+        },
+        "late": {
+          "en": "Push the empty lane while everyone is at the Lord.",
+          "ar": "زق اللاين الفاضي والكل عند الـ Lord."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "s1",
+            "ultimate"
+          ],
+          "description": {
+            "en": "Ultimate for speed, Spear Strike in, flip him behind you, and attack.",
+            "ar": "الألتميت للسرعة، ادخل بالـ s2، اقلبه وراك، واضرب."
+          }
+        }
+      ],
       "recommendedEmblemIds": [
         "assassin-emblem"
       ],
@@ -7392,7 +10778,10 @@
           "ar": "تحكم (Control)"
         }
       ],
-      "overview": null,
+      "overview": {
+        "en": "A cheerful mage who marks everyone around her and then bursts the marks.",
+        "ar": "ساحرة مرحة بتعلّم على اللي حواليها وبعدها تفجّر العلامات."
+      },
       "ratings": {
         "durability": 20,
         "offense": 90,
@@ -7400,8 +10789,33 @@
         "mobility": null,
         "support": null
       },
-      "phaseTips": null,
-      "combos": [],
+      "phaseTips": {
+        "early": {
+          "en": "Hit once to mark, hit again to burst.",
+          "ar": "ضربة تعلّم وضربة تفجّر."
+        },
+        "mid": {
+          "en": "Her rings hit at a distance, so keep them at the edge, not on top of you.",
+          "ar": "حلقاتها بتصيب على مسافة، خليهم على الطرف مش لازقين فيكي."
+        },
+        "late": {
+          "en": "Stun the group with the big ring, then push away whoever reaches you.",
+          "ar": "ثبّتي المجموعة بالحلقة الكبيرة، وزقي اللي يوصلك."
+        }
+      },
+      "combos": [
+        {
+          "sequence": [
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "description": {
+            "en": "Banner Twirl to mark and slow, Starlit Parade to stun and burst, then Timid Courage if they come close.",
+            "ar": "الـ s2 يعلّم ويبطّأ، الألتميت Stun ويفجّر، والـ s1 لو قرّبوا."
+          }
+        }
+      ],
       "recommendedEmblemIds": [],
       "recommendedSpellIds": [],
       "tier": null,

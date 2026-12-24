@@ -439,3 +439,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Hero page: the official matchup rows are now labelled "strong against" / "weak against" (the old "best counters" label had the direction backwards).
 - `npx tsx scripts/draft-lab.ts`: 1,000 drafts each against popular picks and the old engine: better draft in 100% and 98%, judged by the brain's own scoring (not real wins). Official matchups agree in direction with our counter table in 469 of 473 pairs.
 - Limits: the percentage is an estimate; player skill is not counted; hole penalties are our judgement. No video or pro-match source is used.
+
+## Hero guides for every hero (2026-12-25, owner request)
+- 122 new guides (overview, early / mid / late tips, one combo) in Egyptian Arabic and English, written from the skill descriptions in the seed, without invented numbers. Source: `packages/shared/seed/guides/*.txt`; `npm run hero-guides` checks them and loads them into the seed (v8).
+- The overview and phase tips had disappeared from the hero page in an earlier redesign, also for the 12 full guides; they are back at the end of the Overview tab.
+- These are first drafts by Claude: an experienced player should read them before the public release. The heroes stay `reference` / `facts`, as their stats are imported.
