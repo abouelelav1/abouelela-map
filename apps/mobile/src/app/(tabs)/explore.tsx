@@ -155,6 +155,23 @@ export default function ExploreScreen() {
         ))}
       </Animated.View>
 
+      {/* Academy: map, lessons, trainer, roles, glossary, Pro */}
+      <Animated.View entering={FadeInDown.delay(130).duration(300)}>
+        <Pressable onPress={() => router.push('/academy' as Href)} accessibilityRole="button" style={({ pressed }) => [pressed && styles.pressed]}>
+          <GradientCard variant="highlight" contentStyle={styles.laneBanner}>
+            <LinearGradient colors={['#2F6E3F', '#173F2E']} style={[styles.iconCircle, { borderColor: '#EDB51C' }]}>
+              <Ionicons name="school" size={22} color="#EDB51C" />
+            </LinearGradient>
+            <View style={styles.flex}>
+              <Text style={styles.cardTitle}>{isAr ? 'الأكاديمية' : 'Academy'}</Text>
+              <Text style={styles.cardDesc} numberOfLines={2}>
+                {isAr ? 'الخريطة، الدروس، التدريب، الأدوار، القاموس والبرو.' : 'Map, lessons, trainer, roles, glossary and Pro.'}
+              </Text>
+            </View>
+          </GradientCard>
+        </Pressable>
+      </Animated.View>
+
       {/* Full-width Roles & Lanes Tactical Guide Card */}
       <Animated.View entering={FadeInDown.delay(160).duration(300)}>
         <Pressable onPress={() => router.push('/lanes')} style={({ pressed }) => [pressed && styles.pressed]}>

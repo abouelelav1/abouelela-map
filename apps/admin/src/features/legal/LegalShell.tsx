@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { BrandMark } from '@/components/ui';
 import { dirFor, type Locale } from '@/lib/i18n';
 
-import { contactLine } from './content';
+import { CONTACT_EMAIL, contactLabel } from './content';
 
 const PAGES = [
   { path: 'privacy', ar: 'سياسة الخصوصية', en: 'Privacy policy' },
@@ -37,7 +37,7 @@ export function LegalShell({ locale, path, title, children }: { locale: Locale; 
         <p className="mt-1 text-xs text-muted">{locale === 'ar' ? 'آخر تحديث' : 'Last updated'}: <span dir="ltr">{LEGAL_VERSION}</span></p>
       </div>
       {children}
-      <footer className="border-t border-line pt-4 text-sm text-muted">{contactLine(locale)}</footer>
+      <footer className="border-t border-line pt-4 text-sm text-muted">{contactLabel(locale)} <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="font-bold text-violet-300">{CONTACT_EMAIL}</a></footer>
     </main>
   );
 }

@@ -26,7 +26,7 @@ const privacyAr: LegalDocument = {
       'بيانات الحساب: الإيميل، والباسورد (بيتخزن مشفّر ومحدش يقدر يقراه)، واسم العرض، والدولة، واللغة.',
       'البروفايل، لو حبيت تكمله: الصورة، النبذة، الرتبة، الرولات، الأبطال، وأوقات اللعب.',
       'حساب اللعبة: رقم اللاعب والسيرفر، ولقطة شاشة للتوثيق. إحنا مش بنطلب باسورد حساب اللعبة أبدًا.',
-      'اللي بتعمله جوه التطبيق: البيلدات، الفرق، إعلانات LFG، البطولات والنتائج وصور الإثبات، الكوينز والـ XP، المتابعات، الحظر، البلاغات، ورسائل الدعم.',
+      'اللي بتعمله جوه التطبيق: البيلدات، الفرق، إعلانات LFG، البطولات والنتائج وصور الإثبات، الكوينز والـ XP، المتابعات، الحظر، البلاغات، ورسائل الدعم، ونتايج الدروس وجولات التدريب.',
       'لو فعّلت الإشعارات: رمز الإشعارات بتاع جهازك.',
       'وانت مسجّل دخول، إحصائيات الاستخدام والضغط على عروض الشركاء بيترتبطوا بحسابك.',
     ] },
@@ -73,7 +73,7 @@ const privacyEn: LegalDocument = {
       'Account: e-mail, password (stored hashed, nobody can read it), display name, country and language.',
       'Profile, if you fill it in: photo, bio, rank, roles, heroes and play times.',
       'Game account: player ID, server and a screenshot for verification. We never ask for your game password.',
-      'What you do in the app: builds, teams, LFG posts, tournaments, results and proof images, Coins and XP, follows, blocks, reports and support messages.',
+      'What you do in the app: builds, teams, LFG posts, tournaments, results and proof images, Coins and XP, follows, blocks, reports, support messages, lesson results and training rounds.',
       'If you turn notifications on: your device\'s notification token.',
       'While you are signed in, usage statistics and clicks on partner offers are linked to your account.',
     ] },
@@ -169,8 +169,7 @@ export const LEGAL: Record<'privacy' | 'terms', Record<Locale, LegalDocument>> =
   terms: { ar: termsAr, en: termsEn },
 };
 
-/** Set LEGAL_CONTACT_EMAIL on Vercel; without it the pages point to support inside the app. */
-export function contactLine(locale: Locale, email = process.env.LEGAL_CONTACT_EMAIL?.trim()): string {
-  if (email) return locale === 'ar' ? `للتواصل: ${email}` : `Contact: ${email}`;
-  return locale === 'ar' ? 'للتواصل: من شاشة الدعم الفني داخل التطبيق.' : 'Contact: the Support screen inside the app.';
-}
+/** Public contact address (owner, 2026-12-24). */
+export const CONTACT_EMAIL = 'MobaProTQ@gmail.com';
+
+export const contactLabel = (locale: Locale) => (locale === 'ar' ? 'للتواصل:' : 'Contact:');

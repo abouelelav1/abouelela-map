@@ -931,7 +931,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1589,6 +1589,75 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', ADMIN, `update public.tournaments set sponsor_name = 'Cairo Gaming', sponsor_url = 'https://example.com' where id = '${T}'`);
   await expectError('041: sponsor links must be https', () => as('authenticated', ADMIN, `update public.tournaments set sponsor_url = 'javascript:alert(1)' where id = '${T}'`));
   await expectError('041: a sponsor link needs a name', () => as('authenticated', ADMIN, `update public.tournaments set sponsor_name = null where id = '${T}'`));
+}
+
+// 042: academy
+{
+  const { createRun, replay, DAMAGE, DURATION } = await import('../../apps/mobile/src/domain/academy/lasthit.ts');
+  const [P, Q] = ['a1', 'a2'].map((x) => `00000000-0000-4000-8042-0000000000${x}`);
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Trainee"}'), ('${Q}', '{"display_name":"Other"}')`);
+  const lesson = (who, slug, score) => as('authenticated', who, `select public.save_lesson_result('${slug}', ${score})`);
+  await lesson(P, 'the-map', 3);
+  await lesson(P, 'the-map', 1);
+  const prog = (await as('authenticated', P, `select score, passed from public.academy_progress`)).rows;
+  check('042: the best lesson result is kept', prog.length === 1 && prog[0].score === 3 && prog[0].passed === true);
+  check('042: progress is private', (await as('authenticated', Q, `select 1 from public.academy_progress`)).rows.length === 0);
+  await expectError('042: a score above 3 is refused', () => lesson(P, 'the-map', 4));
+  await expectError('042: guests cannot save', () => as('anon', null, `select public.save_lesson_result('the-map', 3)`));
+
+  // The database replays rounds exactly like the app.
+  let rnd = 7;
+  const next = () => (rnd = (rnd * 48271) % 2147483647) / 2147483647;
+  let same = 0;
+  for (let k = 0; k < 40; k++) {
+    const seed = k === 0 ? 0 : k === 1 ? 2147483647 : Math.floor(next() * 2147483647);
+    const run = createRun(seed);
+    const taps = [];
+    for (let t = 0, free = 0; t < DURATION && taps.length < 190; t += 10) {
+      if (t < free) continue;
+      run.advance(t);
+      for (let slot = 0; slot < 4; slot++) {
+        const c = run.creepIn(slot, t);
+        if (c && run.hpAt(c, t) <= DAMAGE + (next() < 0.03 ? 60 : 0)) { run.tap(slot, t); taps.push([slot, t]); free = t + 100 + Math.floor(next() * 400); break; }
+      }
+    }
+    const js = replay(seed, taps);
+    const sql = (await db.query(`select * from public.replay_training(${seed}, '${JSON.stringify(taps)}')`)).rows[0];
+    if (sql.gold === js.gold && sql.last_hits === js.lastHits && js.gold > 0) same++;
+    else console.log('replay differs', seed, js, sql);
+  }
+  check('042: server and app agree on 40 rounds', same === 40);
+
+  const start = async (who) => (await as('authenticated', who, `select * from public.start_training_run()`)).rows[0];
+  const finish = (who, id, taps) => as('authenticated', who, `select * from public.finish_training_run('${id}', '${JSON.stringify(taps)}')`);
+  const run = await start(P);
+  await expectError('042: a round cannot end early', () => finish(P, run.id, []));
+  await db.exec(`update public.training_runs set started_at = now() - interval '43 seconds'`);
+  await expectError('042: another player cannot finish it', () => finish(Q, run.id, []));
+  for (const [name, bad] of [['order', [[0, 500], [0, 400]]], ['slot', [[4, 500]]], ['time', [[0, 40000]]], ['type', [['0', 5]]], ['count', Array.from({ length: 201 }, (_, i) => [0, i])]])
+    await expectError(`042: bad taps refused (${name})`, () => finish(P, run.id, bad));
+  const game = createRun(run.seed);
+  const taps = [];
+  for (let t = 0, free = 0; t < DURATION; t += 10) {
+    if (t < free) continue;
+    game.advance(t);
+    const slot = [0, 1, 2, 3].find((x) => { const c = game.creepIn(x, t); return c && game.hpAt(c, t) <= DAMAGE; });
+    if (slot !== undefined) { game.tap(slot, t); taps.push([slot, t]); free = t + 300; }
+  }
+  const res = (await finish(P, run.id, taps)).rows[0];
+  check('042: the server scores the round', res.gold === replay(run.seed, taps).gold && res.gold > 0 && res.record === true);
+  await expectError('042: a round is saved once', () => finish(P, run.id, taps));
+  await expectError('042: scores cannot be written', () => as('authenticated', P, `update public.training_runs set gold = 99999`));
+  const boardRows = async () => (await as('anon', null, `select * from public.get_training_leaderboard()`)).rows;
+  check('042: guests see the board', (await boardRows()).some((r) => r.display_name === 'Trainee' && r.gold === res.gold));
+  await as('authenticated', P, `update public.profiles set show_on_leaderboard = false where id = '${P}'`);
+  check('042: leaving the leaderboard hides the score', !(await boardRows()).some((r) => r.display_name === 'Trainee'));
+
+  await expectError('042: players cannot give themselves Pro', () => as('authenticated', P, `insert into public.pro_entitlements values ('${P}', now() + interval '1 year', 'admin')`));
+  await expectError('042: players cannot call the grant', () => as('authenticated', P, `select public.admin_grant_pro('${P}', 30, 'please')`));
+  await as('authenticated', ADMIN, `select public.admin_grant_pro('${P}', 30, 'beta tester')`);
+  check('042: Pro is granted for the days', (await as('authenticated', P, `select active_until > now() + interval '29 days' as ok from public.pro_entitlements`)).rows[0].ok === true);
+  check('042: Pro of others is private', (await as('authenticated', Q, `select 1 from public.pro_entitlements`)).rows.length === 0);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

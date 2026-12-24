@@ -221,6 +221,11 @@ export async function updateProfile(
   return error ? fail(userActionError(error)) : ok(undefined);
 }
 
+export async function grantPro(db: SupabaseClient, userId: string, days: number, reason: string): Promise<UsersResult<void>> {
+  const { error } = await db.rpc('admin_grant_pro', { p_user_id: userId, p_days: days, p_reason: reason });
+  return error ? fail(userActionError(error)) : ok(undefined);
+}
+
 export async function setSuspension(
   db: SupabaseClient,
   userId: string,

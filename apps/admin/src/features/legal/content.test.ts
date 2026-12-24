@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { contactLine, LEGAL } from './content';
+import { CONTACT_EMAIL, LEGAL } from './content';
 
 describe('legal pages', () => {
   it('say the same things in both languages', () => {
@@ -19,7 +19,6 @@ describe('legal pages', () => {
   });
 
   it('always give a way to make contact', () => {
-    assert.match(contactLine('en', 'help@example.com'), /help@example\.com/);
-    assert.match(contactLine('ar', ''), /الدعم/);
+    assert.match(CONTACT_EMAIL, /^[^@\s]+@[^@\s]+\.[a-z]+$/i);
   });
 });
