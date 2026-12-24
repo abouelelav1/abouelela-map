@@ -29,6 +29,8 @@ export type AnalyticsEvent =
   | { name: 'player_card_shared'; own: boolean }
   | { name: 'lesson_quiz_done'; lesson: string; score: number }
   | { name: 'training_finished'; gold: number }
+  | { name: 'retri_level_finished'; level: number; stars: number }
+  | { name: 'map_play_opened'; play: string }
   | { name: 'content_reported'; target: string; reason: string }
   | { name: 'player_blocked'; block: boolean }
   | { name: 'app_open' }

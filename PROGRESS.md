@@ -445,10 +445,18 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - The overview and phase tips had disappeared from the hero page in an earlier redesign, also for the 12 full guides; they are back at the end of the Overview tab.
 - These are first drafts by Claude: an experienced player should read them before the public release. The heroes stay `reference` / `facts`, as their stats are imported.
 
+
 ## Phase 4C.1 — Protection and income (2026-12-25, owner request)
 - Checked the live database as a guest and as a normal player: 60 attempts to read others' data, analytics or admin functions, or to change Coins, Pro, items and roles. None succeeded, except that anyone could list the avatar files.
 - Found: Pro lessons and plans were inside the app and only hidden. They move to `premium_content`; the Android bundle no longer contains them.
 - Rewarded ads: `price_ads`, `ad_views`, `record_ad_view`, `admob-ssv` (signature check tested with our own keys). The shop shows the option only when an ad network is connected.
 - Phone: login session in the Android Keystore from the next build, no local analytics buffer in release builds, R8, no backup.
 - Offline data stays: it is public game information, and the server would hand the same data to anyone.
-- Verified: typecheck, lint, unit tests, 617 DB and signature checks. NOT applied to the live database yet, `admob-ssv` not deployed, hardened build not made.
+- Verified: typecheck, lint, unit tests, 617 DB and signature checks. Applied to the live database on 2026-12-25 with the owner's approval; `admob-ssv` not deployed (needs the AdMob account), hardened build not made.
+
+## Phase 4B.3 — Retribution trainer and animated plays (2026-12-25, owner request)
+- Training now has two games. New: steal Turtle and Lord with Retribution in 10 levels (enemy jungler, burst damage, skill + Retribution combo, hidden line, hidden numbers), three rounds each, stars saved on the phone. The last-hit game and its leaderboard are unchanged.
+- Numbers from patch 2.2.38: Retribution 1,000 + 200 per full minute (official patch notes); Turtle and Lord health per minute from mlbbhub.com (reference). Team damage, skill damage and enemy speed are ours, and the screen says so.
+- Simulated 300 rounds per level: a 200 ms player wins at least 65% on every level; slow presses and playing without the skill fail the late levels.
+- Animated plays: opening, gank, Turtle, bushes, Lord. A real map picture can replace the drawn ground: `apps/mobile/assets/images/academy/map.webp`, square, our base bottom left.
+

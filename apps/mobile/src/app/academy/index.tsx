@@ -15,6 +15,7 @@ import { AcButton, AcScreen, AcText } from '@/features/academy/ui';
 const SECTIONS: { label: string; href: string }[] = [
   { label: 'الدروس', href: '/academy/learn' },
   { label: 'التدريب', href: '/academy/train' },
+  { label: 'خطط متحركة', href: '/academy/plays' },
   { label: 'الأدوار', href: '/academy/roles' },
   { label: 'القاموس', href: '/academy/glossary' },
   { label: 'البرو', href: '/academy/pro' },
@@ -77,6 +78,12 @@ export default function AcademyHome() {
           </>
         ) : null}
         <AcText color={ac.muted}>{`خلّصت ${done} من ${LESSONS.length} درس.`}</AcText>
+      </View>
+
+      <View style={styles.block}>
+        <AcText face="display" size={28} header>شوف الخطة بتتحرك</AcText>
+        <AcText color={ac.muted}>الجانك وفايت التيرتل واللورد، خطوة خطوة على الخريطة.</AcText>
+        <AcButton label="افتح الخطط" tone="ink" onPress={() => router.push('/academy/plays' as Href)} />
       </View>
 
       <View style={styles.block}>

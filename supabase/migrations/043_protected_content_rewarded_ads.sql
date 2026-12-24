@@ -115,9 +115,9 @@ do $$ begin
 end $$;
 
 -- 3. Avatars: links still open for everyone; listing the bucket is for the owner and admins ---------
+-- The policy keeps its old name: Supabase owns this table and does not allow renaming.
 alter policy "avatars: public read" on storage.objects to authenticated
   using (bucket_id = 'avatars' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
-alter policy "avatars: public read" on storage.objects rename to "avatars: owner list";
 
 -- 4. Analytics flood limit --------------------------------------------------------------------
 create index if not exists analytics_events_received_idx on public.analytics_events (received_at);

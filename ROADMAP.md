@@ -23,14 +23,14 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–042 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–043 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
 - Live Supabase project `uerqdkomfleopohkzceb` has every migration applied (checked 2026-12-24); 7 `pg_cron` jobs run. Expo project: `laden1/moba-pro`.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–042, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–043, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -88,10 +88,11 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 4B — Academy (owner request 2026-12-24)
 - [x] 4B.1 Map, 12 lessons with quizzes, last-hit trainer with a server-scored leaderboard, 5 roles, glossary, Pro (migration 042).
+- [x] 4B.3 Retribution trainer (10 levels with a skill) and animated map plays (5). Next: a leaderboard scored by the server.
 - [ ] 4B.2 Role and lesson artwork (missing from the owner's ZIP), English text, Pro sold through Google Play.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)
-- [ ] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043: written and tested, waiting for the owner's approval to apply it).
+- [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
 - [ ] 4C.2 Private repository; hardened Android build tested on a phone.
 - [ ] 4C.3 AdMob adapter, consent, first ad-unlockable items.
 - [ ] 4C.4 Pro subscription through Google Play Billing, with server verification.

@@ -1,8 +1,10 @@
 import { useEffect, type ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedProps, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
+import { Image } from 'expo-image';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
+import { LOCAL_ASSETS } from '@/assets/localAssets.generated';
 import type { RegionId } from '@/domain/academy/map';
 
 import { ac } from './theme';
@@ -84,6 +86,12 @@ function Marching() {
   );
 }
 
+/**
+ * Optional picture of the real map: drop a square image at `assets/images/academy/map.webp` (our base
+ * bottom left) and it replaces the drawn ground. Lanes, turrets and labels stay tappable on top.
+ */
+const PHOTO = LOCAL_ASSETS['academy/map'] ?? null;
+
 interface MapBoardProps {
   active?: RegionId | null;
   onPick?: (id: RegionId) => void;
@@ -99,23 +107,24 @@ export function MapBoard({ active = null, onPick, animate = false, label, childr
   const on = (id: RegionId) => active === id;
   return (
     <View accessible={!onPick} accessibilityLabel={label} style={{ width: '100%', aspectRatio: 1 }}>
-      <Svg width="100%" height="100%" viewBox="0 0 400 400">
-        <Rect width={400} height={400} rx={14} fill={ac.ink} />
-        <Rect x={14} y={14} width={372} height={372} rx={8} fill={on('jungle') ? ac.mossLight : ac.moss} {...pick('jungle')} />
-        {[...TREES, ...TREES.map(([x, y, r]): [number, number, number] => [400 - x, 400 - y, r])].map(([x, y, r]) => (
+      {PHOTO ? <Image source={PHOTO} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+      <Svg width="100%" height="100%" viewBox="0 0 400 400" style={StyleSheet.absoluteFill}>
+        {PHOTO ? null : <Rect width={400} height={400} rx={14} fill={ac.ink} />}
+        <Rect x={14} y={14} width={372} height={372} rx={8} fill={on('jungle') ? ac.mossLight : ac.moss} fillOpacity={PHOTO ? (on('jungle') ? 0.35 : 0) : 1} {...pick('jungle')} />
+        {PHOTO ? null : [...TREES, ...TREES.map(([x, y, r]): [number, number, number] => [400 - x, 400 - y, r])].map(([x, y, r]) => (
           <Path key={`${x}-${y}`} d={`M${x} ${y - r * 1.4}L${x + r} ${y + r * 0.7}H${x - r}Z`} fill={ac.forest} pointerEvents="none" />
         ))}
         {[...CAMPS, ...CAMPS.map(mirror)].map(([x, y]) => (
           <Circle key={`${x}-${y}`} cx={x} cy={y} r={6} fill={on('jungle') ? ac.gold : ac.forest} stroke={ac.ink} strokeWidth={2} pointerEvents="none" />
         ))}
-        <Path d={RIVER} stroke={on('river') ? ac.gold : ac.river} strokeWidth={30} fill="none" strokeLinecap="round" {...pick('river')} />
+        <Path d={RIVER} stroke={on('river') ? ac.gold : ac.river} strokeWidth={30} strokeOpacity={PHOTO ? (on('river') ? 0.55 : 0) : 1} fill="none" strokeLinecap="round" {...pick('river')} />
         {BUSHES.map(([x, y]) => (
           <Ellipse key={x} cx={x} cy={y} rx={10} ry={6} fill={ac.bush} stroke={ac.ink} strokeWidth={1.5} pointerEvents="none" />
         ))}
         {(['top', 'mid', 'bottom'] as const).map((id) => (
           <G key={id} {...pick(id)}>
-            <Path d={LANES[id]} stroke={ac.ink} strokeWidth={25} fill="none" />
-            <Path d={LANES[id]} stroke={on(id) ? ac.gold : ac.lane} strokeWidth={19} fill="none" />
+            {PHOTO ? null : <Path d={LANES[id]} stroke={ac.ink} strokeWidth={25} fill="none" />}
+            <Path d={LANES[id]} stroke={on(id) ? ac.gold : ac.lane} strokeWidth={19} strokeOpacity={PHOTO ? (on(id) ? 0.55 : 0) : 1} fill="none" />
           </G>
         ))}
         {([[128, 118], [272, 282]] as Point[]).map(([x, y]) => (
