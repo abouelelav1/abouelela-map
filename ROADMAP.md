@@ -88,6 +88,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 4B — Academy (owner request 2026-12-24)
 - [x] 4B.1 Map, 12 lessons with quizzes, last-hit trainer with a server-scored leaderboard, 5 roles, glossary, Pro (migration 042).
+- [x] 4B.3 Retribution trainer (10 levels with a skill) and animated map plays (5). Next: a leaderboard scored by the server.
 - [ ] 4B.2 Role and lesson artwork (missing from the owner's ZIP), English text, Pro sold through Google Play.
 
 ### Phase 5 — Draft
