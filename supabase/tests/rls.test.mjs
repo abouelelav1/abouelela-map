@@ -930,7 +930,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_group_standings', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1259,6 +1259,85 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const t = ['2. Hero Adjustments', '[Masha](↓)', 'Stun Duration: 1s >> 0.5s', '[Khufra] (~)', 'Changed X.', '[Bug Fixes]', '1. Fixed Y'].join('\r\n');
   const r = (await db.query(`select public.official_parse_patch($1) as c`, [t])).rows[0].c;
   check('033: Windows line endings parse', r.length === 2 && r[0].lines[0] === 'Stun Duration: 1s >> 0.5s' && r[1].lines.length === 1);
+}
+
+// 035: results log — history, private details, evidence access
+{
+  const sql = async (q) => (await db.query(q)).rows;
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const [A, B, REF, OUT] = [1, 2, 3, 4].map((i) => `00000000-0000-4000-9035-00000000000${i}`);
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ${[A, B, REF, OUT].map((id, i) => `('${id}', '{"display_name":"H ${i + 1}"}')`).join(',')}`);
+  const tid = (await sql(`insert into public.tournaments (slug, title, team_size, max_participants, best_of, registration_opens_at, registration_closes_at, starts_at, status)
+    values ('history-cup', '{"en":"History Cup","ar":"كأس السجل"}', 1, 4, 3, now() - interval '2 days', now() + interval '1 hour', now() + interval '2 hours', 'registration') returning id`))[0].id;
+  const reg = {};
+  for (const u of [A, B]) reg[u] = (await sql(`insert into public.tournament_registrations (tournament_id, user_id, roster, status) values ('${tid}', '${u}', array['${u}']::uuid[], 'registered') returning id`))[0].id;
+  await db.exec(`insert into public.tournament_referees (tournament_id, user_id) values ('${tid}', '${REF}')`);
+  const mk = async (pos) => (await sql(`insert into public.tournament_matches (tournament_id, round, position, participant_a, participant_b, status) values ('${tid}', 1, ${pos}, '${reg[A]}', '${reg[B]}', 'ready') returning id`))[0].id;
+  // advance_match_winner needs somewhere to go; a spare final keeps the tournament open.
+  const fin = (await sql(`insert into public.tournament_matches (tournament_id, round, position) values ('${tid}', 2, 0) returning id`))[0].id;
+  const m1 = await mk(0); const m2 = await mk(1); const m3 = await mk(2);
+  await db.exec(`update public.tournament_matches set next_match_id = '${fin}', next_slot = 'a' where id in ('${m1}', '${m2}', '${m3}')`);
+  const hist = async (role, uid, match) => (await as(role, uid, `select * from public.get_tournament_history('${tid}', ${match ? `'${match}'` : 'null'})`)).rows;
+  const kinds = (rows) => rows.map((r) => `${r.kind}:${r.actor_role}`).reverse().join(' ');
+
+  // m1: report -> dispute -> referee overturns
+  await as('authenticated', A, `select public.report_match_result('${m1}', '${reg[A]}', 2::smallint, 1::smallint, '${A}/one.jpg')`);
+  await as('authenticated', B, `select public.dispute_match_result('${m1}', 'The screenshot is from another game', '${B}/counter.jpg')`);
+  await as('authenticated', REF, `select public.admin_resolve_match('${m1}', '${reg[B]}', 0::smallint, 2::smallint, 'Replay checked')`);
+  const mine = await hist('authenticated', B, m1);
+  check('035: every step is logged in order with its actor', kinds(mine) === 'reported:side_a disputed:side_b resolved:referee');
+  const res = mine.find((r) => r.kind === 'resolved');
+  check('035: a decision keeps the note and the overturned score', res.data.note === 'Replay checked' && res.data.previous.score_a === 2 && res.data.score_b === 2);
+  const dis = mine.find((r) => r.kind === 'disputed');
+  check('035: captains see the reason and both screenshots', dis.reason === 'The screenshot is from another game' && dis.data.evidence_path === `${B}/counter.jpg`
+    && mine.find((r) => r.kind === 'reported').data.evidence_path === `${A}/one.jpg`);
+  for (const [who, role, uid] of [['guests', 'anon', null], ['other players', 'authenticated', OUT]]) {
+    const pub = await hist(role, uid, m1);
+    check(`035: ${who} see the timeline without private details`, pub.length === 3 && pub.every((r) => r.reason === null && !('note' in r.data) && !('evidence_path' in r.data))
+      && !JSON.stringify(pub).includes('jpg'));
+  }
+
+  // m2: report -> confirm;  m3: referee decision with a note but no dispute
+  await as('authenticated', B, `select public.report_match_result('${m2}', '${reg[B]}', 1::smallint, 2::smallint, '${B}/two.jpg')`);
+  await as('authenticated', A, `select public.confirm_match_result('${m2}')`);
+  check('035: a confirmation is credited to the other captain', kinds(await hist('anon', null, m2)) === 'reported:side_b confirmed:side_a');
+  await as('authenticated', REF, `select public.admin_resolve_match('${m3}', '${reg[A]}', 2::smallint, 0::smallint, 'Opponent left')`);
+  check('035: a note without a dispute is no longer lost', (await hist('authenticated', A, m3))[0].data.note === 'Opponent left');
+
+  // Unattended paths
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const m4 = await mk(3); const m5 = await mk(4);
+  await db.exec(`update public.tournament_matches set next_match_id = '${fin}', next_slot = 'a' where id in ('${m4}', '${m5}')`);
+  await db.exec(`update public.tournament_matches set scheduled_at = now() - interval '1 hour', check_in_a_at = now() - interval '1 hour' where id = '${m4}'`);
+  await db.exec(`update public.tournament_matches set scheduled_at = now() - interval '1 hour' where id = '${m5}'`);
+  await db.query(`select public.process_no_shows()`);
+  check('035: the no-show job is logged as the system', kinds(await hist('anon', null, m4)) === 'scheduled:system forfeited:system'
+    && kinds(await hist('anon', null, m5)) === 'scheduled:system needs_referee:system');
+  await as('authenticated', ADMIN, `update public.tournament_matches set scheduled_at = now() + interval '1 day' where id = '${m5}'`);
+  check('035: direct admin scheduling is logged too', (await hist('anon', null, m5))[0].actor_role === 'referee');
+
+  // Tournament-level events
+  await as('authenticated', ADMIN, `update public.tournaments set status = 'in_progress' where id = '${tid}'`);
+  const all = await hist('anon', null, null);
+  check('035: tournament status and sign-ups are in the full history', all.some((r) => r.kind === 'status_changed' && r.data.to === 'in_progress') && all.filter((r) => r.kind === 'registered').length === 2);
+  const page = (await as('anon', null, `select id from public.get_tournament_history('${tid}', null, 2)`)).rows;
+  check('035: the history is limited', page.length === 2);
+
+  // Nobody edits history
+  await expectError('035: players cannot add history', () => as('authenticated', A, `insert into public.tournament_events (tournament_id, kind, actor_role) values ('${tid}', 'resolved', 'referee')`));
+  await expectError('035: admins cannot rewrite history', () => as('authenticated', ADMIN, `update public.tournament_events set data = '{}' where tournament_id = '${tid}'`));
+  await expectError('035: admins cannot delete history', () => as('authenticated', ADMIN, `delete from public.tournament_events where tournament_id = '${tid}'`));
+  check('035: the raw table is for referees only', (await as('authenticated', A, `select id from public.tournament_events`)).rows.length === 0
+    && (await as('authenticated', REF, `select id from public.tournament_events where tournament_id = '${tid}'`)).rows.length > 0);
+
+  // Evidence files
+  await db.exec(`insert into storage.objects (bucket_id, name, owner) values ('match-evidence', '${A}/one.jpg', '${A}'), ('match-evidence', '${B}/counter.jpg', '${B}'), ('match-evidence', '${A}/unused.jpg', '${A}'), ('verification-screenshots', '${A}/one.jpg', '${A}')`);
+  const files = async (uid) => (await as('authenticated', uid, `select bucket_id || ':' || name as f from storage.objects where name like '%9035%' order by 1`)).rows.map((r) => r.f);
+  check('035: the opponent can open the evidence of their match only', JSON.stringify(await files(B)) === JSON.stringify([`match-evidence:${A}/one.jpg`, `match-evidence:${B}/counter.jpg`]));
+  check('035: referees can open evidence of their tournament', (await files(REF)).length === 2);
+  check('035: outsiders cannot open evidence', (await files(OUT)).length === 0);
+  check('035: referees can read the dispute', (await as('authenticated', REF, `select id from public.match_disputes where match_id = '${m1}'`)).rows.length === 1
+    && (await as('authenticated', OUT, `select id from public.match_disputes where match_id = '${m1}'`)).rows.length === 0);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

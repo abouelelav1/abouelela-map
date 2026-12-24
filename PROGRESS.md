@@ -368,3 +368,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - An unknown verification is no longer shown as "not verified" (tournament registration, LFG, teams, verify screen).
 - Result form: switching the winner no longer leaves an impossible score such as 2–2 (`scoresForWinner`).
 - Match and tournament statuses are translated, and empty "TBD" slots are no longer highlighted as winners.
+
+## 2026-12-24 — 3.3 Results log and verification
+- Migration 035: append-only `tournament_events`, written only by triggers, so captain reports, confirmations, disputes, referee decisions, no-show forfeits, withdrawals, scheduling, sign-ups and status changes are all recorded with who and when. `get_tournament_history()` is public; dispute reasons, referee notes and screenshots go only to the two captains, the tournament's referees and admins. Older matches are backfilled and marked as such.
+- The opposing captain can open the screenshot before confirming. Referees who are not admins can read the screenshots and disputes of their tournaments. Referee notes are kept even without a dispute.
+- App: match history on each match card, tournament history in the schedule tab, screenshot viewer, and the captain's own group matches with report / confirm / dispute (the group stage had no way to report a result).
+- Admin: change history (last 60) on the tournaments page.
+- `get_tournament_history` was added to the reviewed list of functions guests may call.
+- 034 and 035 were applied to the live database by the owner on 2026-12-24 and checked there: both recorded, 3 history triggers and 3 referee policies present, players cannot write history.

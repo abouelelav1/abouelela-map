@@ -188,4 +188,7 @@ export const styles = StyleSheet.create({
   },
   pickBtnText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   evidencePreview: { width: '100%', height: 150, borderRadius: radius.md, backgroundColor: colors.background },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: spacing.xs },
+  linkText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  linkMuted: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
 });

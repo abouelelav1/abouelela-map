@@ -1,17 +1,20 @@
-import { AlertTriangle, CheckCircle2 } from 'lucide-react-native';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ImageIcon } from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { getCaptainSide, matchStatusLabel, type TournamentMatchItem } from '@/domain/tournaments/rules';
+import { EvidenceViewer } from '@/features/tournaments/history/EvidenceViewer';
+import { HistoryList } from '@/features/tournaments/history/HistoryList';
 import { colors } from '@/theme';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
 
 /** One bracket match with the captain’s report / confirm / dispute actions. */
 export function MatchCard({ c, match: m }: { c: TournamentDetailController; match: TournamentMatchItem }) {
-  const { isAr, busy, participantById, openReportModal, openDisputeModal, handleConfirmMatch, myRegId } = c;
+  const { isAr, busy, detail, participantById, openReportModal, openDisputeModal, handleConfirmMatch, myRegId } = c;
   const labelA = m.participantA ? (participantById.get(m.participantA)?.label ?? 'Player A') : 'TBD';
   const labelB = m.participantB ? (participantById.get(m.participantB)?.label ?? 'Player B') : 'TBD';
   const mySide = getCaptainSide(m, myRegId);
@@ -22,6 +25,10 @@ export function MatchCard({ c, match: m }: { c: TournamentDetailController; matc
       m.reportedByRegistration &&
       m.reportedByRegistration !== myRegId,
   );
+
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
+  const hasHistory = !m.isBye && (m.status !== 'pending' || m.scheduledAt !== null);
 
   return (
     <GradientCard contentStyle={styles.matchCard}>
@@ -70,6 +77,13 @@ export function MatchCard({ c, match: m }: { c: TournamentDetailController; matc
         </View>
       ) : null}
 
+      {canConfirmOrDispute && m.evidencePath ? (
+        <Pressable onPress={() => setEvidenceOpen(true)} style={styles.linkRow} accessibilityRole="button">
+          <ImageIcon size={16} color={colors.goldHighlight} />
+          <Text style={styles.linkText}>{isAr ? 'شوف صورة الإثبات قبل ما تأكد' : 'View the screenshot before you confirm'}</Text>
+        </Pressable>
+      ) : null}
+
       {canConfirmOrDispute ? (
         <View style={styles.dualActions}>
           <Pressable
@@ -98,6 +112,22 @@ export function MatchCard({ c, match: m }: { c: TournamentDetailController; matc
           {isAr ? 'النزاع قيد المراجعة من طاقم تحكيم MOBA PRO.' : 'Dispute under review by MOBA PRO referees.'}
         </Text>
       ) : null}
+
+      {hasHistory ? (
+        <Pressable
+          onPress={() => setHistoryOpen((open) => !open)}
+          style={styles.linkRow}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: historyOpen }}
+        >
+          {historyOpen ? <ChevronUp size={16} color={colors.textSecondary} /> : <ChevronDown size={16} color={colors.textSecondary} />}
+          <Text style={styles.linkMuted}>{isAr ? 'سجل الماتش' : 'Match history'}</Text>
+        </Pressable>
+      ) : null}
+      {historyOpen ? (
+        <HistoryList tournamentId={m.tournamentId} matchId={m.id} matches={detail?.matches ?? []} participantById={participantById} isAr={isAr} />
+      ) : null}
+      <EvidenceViewer path={evidenceOpen ? m.evidencePath : null} isAr={isAr} onClose={() => setEvidenceOpen(false)} />
     </GradientCard>
   );
 }

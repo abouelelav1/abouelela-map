@@ -5,6 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 import type { Localized } from '@/lib/forms';
 
+import type { TournamentEventRow } from './domain/history';
 import type { TournamentInput, TournamentStatus } from './domain/tournaments';
 
 export const MATCH_EVIDENCE_BUCKET = 'match-evidence';
@@ -70,10 +71,12 @@ export interface TournamentsDashboardData {
   matches: ActionableMatchRow[];
   disputesByMatch: Map<string, OpenDisputeRow>;
   evidenceUrls: Map<string, string>;
+  /** Newest first; null when the history could not be read (migration 035 not applied yet). */
+  events: TournamentEventRow[] | null;
 }
 
 export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Result<TournamentsDashboardData>> {
-  const [tournamentsRes, regsRes, matchesRes, disputesRes, refereesRes] = await Promise.all([
+  const [tournamentsRes, regsRes, matchesRes, disputesRes, refereesRes, eventsRes] = await Promise.all([
     db
       .from('tournaments')
       .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at,format,group_count,advance_per_group')
@@ -96,6 +99,11 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
       .select('id,match_id,reason,evidence_path,created_at')
       .eq('status', 'open'),
     db.from('tournament_referees').select('tournament_id,user_id'),
+    db
+      .from('tournament_events')
+      .select('id,tournament_id,match_id,registration_id,kind,actor_id,actor_role,data,backfilled,created_at')
+      .order('id', { ascending: false })
+      .limit(60),
   ]);
 
   if (tournamentsRes.error) return fail(mapDbError(tournamentsRes.error) ?? 'unknown');
@@ -150,6 +158,7 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
     matches,
     disputesByMatch,
     evidenceUrls,
+    events: eventsRes.error ? null : ((eventsRes.data ?? []) as TournamentEventRow[]),
   });
 }
 

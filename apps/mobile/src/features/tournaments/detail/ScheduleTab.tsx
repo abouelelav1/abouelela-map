@@ -3,12 +3,13 @@ import { View } from 'react-native';
 import { Text } from '@/components/ui/AppText';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { scheduleMatches, tournamentTimeline, type TournamentDetail } from '@/domain/tournaments/rules';
+import { HistoryList } from '@/features/tournaments/history/HistoryList';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
 
 /** Key dates and the match schedule. */
 export function ScheduleTab({ c, detail }: { c: TournamentDetailController; detail: TournamentDetail }) {
-  const { isAr } = c;
+  const { isAr, participantById } = c;
   const t = detail.tournament;
 
   return (
@@ -53,6 +54,10 @@ export function ScheduleTab({ c, detail }: { c: TournamentDetailController; deta
             );
           })
         )}
+      </GradientCard>
+      <GradientCard contentStyle={styles.block}>
+        <Text style={styles.sectionTitle}>{isAr ? 'سجل البطولة' : 'Tournament history'}</Text>
+        <HistoryList tournamentId={t.id} matches={detail.matches} participantById={participantById} isAr={isAr} />
       </GradientCard>
     </>
   );

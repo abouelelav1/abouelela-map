@@ -14,6 +14,7 @@ import {
   type TournamentSummary,
   type UserTeamOption,
 } from '@/domain/tournaments/rules';
+import { parseHistory, type HistoryEvent } from '@/domain/tournaments/history';
 import { getSupabaseClient } from '@/lib/supabase';
 
 export const MATCH_EVIDENCE_BUCKET = 'match-evidence';
@@ -318,4 +319,22 @@ export async function fetchGroupStandings(tournamentId: string): Promise<GroupSt
   const { data, error } = await supabase.rpc('get_group_standings', { p_tournament_id: tournamentId });
   if (error) throw new TournamentActionFailure(mapTournamentError(error));
   return parseStandings(data);
+}
+
+/** Newest first. Private details are included only for this match's captains, referees and admins. */
+export async function fetchTournamentHistory(tournamentId: string, matchId: string | null = null, limit = 50): Promise<HistoryEvent[]> {
+  const supabase = getSupabaseClient();
+  if (!supabase) throw new TournamentActionFailure('offline');
+  const { data, error } = await supabase.rpc('get_tournament_history', { p_tournament_id: tournamentId, p_match_id: matchId, p_limit: limit });
+  if (error) throw new TournamentActionFailure(mapTournamentError(error));
+  return parseHistory(data);
+}
+
+/** Short-lived link to a result or dispute screenshot (the bucket is private). */
+export async function fetchEvidenceUrl(path: string): Promise<string> {
+  const supabase = getSupabaseClient();
+  if (!supabase) throw new TournamentActionFailure('offline');
+  const { data, error } = await supabase.storage.from(MATCH_EVIDENCE_BUCKET).createSignedUrl(path, 600);
+  if (error || !data?.signedUrl) throw new TournamentActionFailure(mapTournamentError(error));
+  return data.signedUrl;
 }
