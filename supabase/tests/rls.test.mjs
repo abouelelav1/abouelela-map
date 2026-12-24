@@ -57,6 +57,7 @@ const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`)
 {
   const seedSql = readFileSync(fileURLToPath(new URL('../seed/cosmetics.sql', import.meta.url)), 'utf8');
   const bundled = JSON.parse(readFileSync(fileURLToPath(new URL('../../packages/shared/seed/cosmetics.json', import.meta.url)), 'utf8'));
+  check('038: the original catalogue ships with the migrations', (await db.query(`select count(*)::int as n from public.cosmetic_items where is_active`)).rows[0].n === bundled.items.length);
   await db.exec(seedSql);
   await db.exec(seedSql);
   const { rows } = await db.query('select count(*)::int as n from public.cosmetic_items');
@@ -1401,6 +1402,24 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
     await expectError(`037: ${role} cannot read snapshots`, () => as(role, USER, `select * from backup.snapshot_tables`));
     await expectError(`037: ${role} cannot take or restore`, () => as(role, USER, `select backup.take_snapshot()`));
   }
+}
+
+// 038: live shop
+{
+  const seeded = (await db.query(`insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins) values ('shop-test', 'badge', 'اختبار', 'Shop Test', 'rare', 250) returning id, price_coins`)).rows[0];
+  const SHOPPER = '00000000-0000-4000-8000-0000000380aa';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${SHOPPER}', '{"display_name":"Shopper"}') on conflict do nothing;
+    insert into public.wallets (user_id, coins_balance) values ('${SHOPPER}', 1000) on conflict (user_id) do update set coins_balance = 1000`);
+  const coins = async () => (await db.query(`select coins_balance as c from public.wallets where user_id = '${SHOPPER}'`)).rows[0].c;
+  const buyAt = (price, key) => as('authenticated', SHOPPER, `select * from public.purchase_cosmetic_with_coins('${seeded.id}', '${key}', ${price})`);
+  await expectError('038: a changed price is refused', () => buyAt(seeded.price_coins - 1, 'shop-key-0001'));
+  check('038: a refused purchase charges nothing', (await coins()) === 1000);
+  await buyAt(seeded.price_coins, 'shop-key-0002');
+  await buyAt(seeded.price_coins, 'shop-key-0002');
+  check('038: buying a catalogue item works and charges once', (await coins()) === 1000 - seeded.price_coins);
+  await expectError('038: guests cannot buy', () => as('anon', null, `select public.purchase_cosmetic_with_coins('${seeded.id}', 'shop-key-0003', 1)`));
+  await as('authenticated', SHOPPER, `update public.cosmetic_items set price_coins = 1 where id = '${seeded.id}'`).catch(() => undefined);
+  check('038: players cannot change prices', (await db.query(`select price_coins as p from public.cosmetic_items where id = '${seeded.id}'`)).rows[0].p === seeded.price_coins);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

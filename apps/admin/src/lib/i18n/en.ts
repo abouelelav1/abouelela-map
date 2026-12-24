@@ -100,6 +100,7 @@ export const en = {
     official: 'Official data',
     users: 'Users',
     achievements: 'Achievements',
+    shop: 'Shop',
     analytics: 'Analytics',
     support: 'Support',
     notifications: 'Notifications',

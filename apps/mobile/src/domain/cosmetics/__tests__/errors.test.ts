@@ -6,6 +6,7 @@ import { CosmeticsError, toCosmeticsError } from '../errors';
 describe('toCosmeticsError', () => {
   it('maps server economy messages to stable codes', () => {
     assert.equal(toCosmeticsError('insufficient coins').code, 'insufficient_coins');
+    assert.equal(toCosmeticsError('price changed').code, 'price_changed');
     assert.equal(toCosmeticsError('already owned').code, 'owned');
     assert.equal(toCosmeticsError('not owned').code, 'not_owned');
     assert.equal(toCosmeticsError('sign in required').code, 'sign_in_required');

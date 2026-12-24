@@ -13,6 +13,7 @@
 | 2026-12-16 | Brand is **MOBA PRO** (`com.mobapro.app`, `mobapro://`). The npm scope `@abouelela/*` stays as an internal name only. |
 | 2026-12-16 | `mlbbhub.com` tiers, builds and counters may be imported, tagged `reference` under patch `2.2.23`; hero banners are self-hosted. |
 | 2026-12-16 | **Payments follow Google Play policy:** digital goods only through Google Play Billing; no InstaPay / Vodafone Cash / Fawry checkout. |
+| 2026-12-24 | Operating rules: Claude works phase by phase; preview updates go out after green CI; **public release and irreversible database changes need the owner's explicit approval each time**. No Credits, Coins only. iOS after Android. Existing documents are extended, not duplicated. |
 | 2026-12-19 | Master plan adopted (8 phases below). Name stays **MOBA PRO**. **Coins are earn-only** (never bought, sold or cashed out); paid items have a direct Google Play price; one price per item. **Tournaments are free**, prizes from sponsors. Sign-up OTP by **email**. Launch with a closed beta after Phase 3 instead of waiting for everything. |
 
 ## Where the product stands (2026-12-19)
@@ -22,15 +23,14 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–037 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–038 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
-- Scheduled jobs (`expire_player_verifications`, `finalize_stale_match_reports`) need `pg_cron` enabled on the Supabase project.
-- A Supabase project exists (`uerqdkomfleopohkzceb`) and an Expo project (`laden1/moba-pro`), but which migrations are applied there has not been checked; everything is verified in CI against PGlite.
+- Live Supabase project `uerqdkomfleopohkzceb` has every migration applied (checked 2026-12-24); 7 `pg_cron` jobs run. Expo project: `laden1/moba-pro`.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–037, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–038, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -107,6 +107,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 7.1 Real Google Play Billing + server receipt verification.
 - [ ] 7.2 PLUS subscription (looks and comfort, no competitive advantage).
 - [ ] 7.3 Cosmetics store: categories, previews, seasonal offers.
+  - [x] 7.3a Live catalogue (migration 038) and admin shop page (add, edit, price, show / hide).
 - [ ] 7.4 Restore purchases and manage subscriptions in the app.
 - [ ] 7.5 Payment and refund tests (RTDN).
 - [ ] 7.6 Privacy policy, terms of use, Data Safety.

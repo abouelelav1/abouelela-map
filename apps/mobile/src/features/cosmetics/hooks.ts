@@ -95,6 +95,9 @@ export function usePurchaseCosmetic() {
       void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
       void queryClient.invalidateQueries({ queryKey: cosmeticKeys.wallet(userId) });
     },
+    onError: (error) => {
+      if (error instanceof CosmeticsError && error.code === 'price_changed') void queryClient.invalidateQueries({ queryKey: cosmeticKeys.catalogue });
+    },
   });
 }
 

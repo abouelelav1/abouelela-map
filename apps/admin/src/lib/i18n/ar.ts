@@ -102,6 +102,7 @@ export const ar: Dictionary = {
     official: 'الداتا الرسمية',
     users: 'المستخدمين',
     achievements: 'الإنجازات',
+    shop: 'المتجر',
     analytics: 'الإحصائيات',
     support: 'الدعم الفني',
     notifications: 'الإشعارات',
