@@ -1,0 +1,65 @@
+import 'server-only';
+
+import type { CosmeticPreviewConfig, CosmeticRarity, CosmeticType } from '@abouelela/shared';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
+
+import type { ValidShopItem } from './domain/shop';
+
+export interface ShopItemRow {
+  id: string;
+  slug: string;
+  type: CosmeticType;
+  name_ar: string;
+  name_en: string;
+  rarity: CosmeticRarity;
+  price_coins: number | null;
+  price_egp: number | null;
+  preview_config_json: CosmeticPreviewConfig;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export async function loadShopItems(db: SupabaseClient): Promise<Result<ShopItemRow[]>> {
+  const { data, error } = await db
+    .from('cosmetic_items')
+    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,preview_config_json,is_active,sort_order')
+    .is('deleted_at', null)
+    .order('type')
+    .order('sort_order')
+    .order('slug');
+  return error ? fail(mapDbError(error) ?? 'unknown') : ok((data ?? []) as ShopItemRow[]);
+}
+
+function row(item: ValidShopItem) {
+  return {
+    name_ar: item.nameAr,
+    name_en: item.nameEn,
+    rarity: item.rarity,
+    price_coins: item.priceCoins,
+    price_egp: item.priceEgp,
+    preview_config_json: item.preview,
+    sort_order: item.sortOrder,
+  };
+}
+
+/** New items start hidden, so the look can be checked before players see them. */
+export async function createShopItem(db: SupabaseClient, item: ValidShopItem): Promise<Result<void>> {
+  const { error } = await db.from('cosmetic_items').insert({ ...row(item), slug: item.slug, type: item.type, is_active: false });
+  return error ? fail(mapDbError(error) ?? 'unknown') : ok(undefined);
+}
+
+/** The slug and type never change: owners, Google Play products and equipped slots depend on them. */
+export async function updateShopItem(db: SupabaseClient, id: string, item: ValidShopItem): Promise<Result<void>> {
+  const { data, error } = await db.from('cosmetic_items').update(row(item)).eq('id', id).eq('type', item.type).eq('slug', item.slug).select('id');
+  if (error) return fail(mapDbError(error) ?? 'unknown');
+  return (data ?? []).length === 1 ? ok(undefined) : fail('not_found');
+}
+
+/** Hidden items leave the shop; players who own them keep them. */
+export async function setShopItemActive(db: SupabaseClient, id: string, active: boolean): Promise<Result<void>> {
+  const { data, error } = await db.from('cosmetic_items').update({ is_active: active }).eq('id', id).select('id');
+  if (error) return fail(mapDbError(error) ?? 'unknown');
+  return (data ?? []).length === 1 ? ok(undefined) : fail('not_found');
+}

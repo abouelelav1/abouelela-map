@@ -54,7 +54,7 @@ export default function CosmeticsShopScreen() {
   const purchase = usePurchaseCosmetic();
   const equip = useEquipCosmetic();
   const [type, setType] = useState<CosmeticType>('avatar_border');
-  const [selected, setSelected] = useState<CosmeticItem | null>(null);
+  const [picked, setSelected] = useState<CosmeticItem | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
 
   // Leaving the shop drops try-on items so the profile shows what is really equipped.
@@ -65,6 +65,8 @@ export default function CosmeticsShopScreen() {
   const isOwned = (item: CosmeticItem) => ownedIds.has(item.id) || ownedIds.has(item.slug);
   const isEquipped = (item: CosmeticItem) => equippedIds.has(item.id) || equippedIds.has(item.slug);
   const items = useMemo(() => (catalogue.data ?? []).filter((i) => i.type === type), [catalogue.data, type]);
+  // Follow the catalogue, so a refreshed price also updates the buy button.
+  const selected = picked ? (catalogue.data?.find((i) => i.id === picked.id) ?? picked) : null;
 
   const tryOn = (item: CosmeticItem) => {
     if (Platform.OS !== 'web') void Haptics.selectionAsync();

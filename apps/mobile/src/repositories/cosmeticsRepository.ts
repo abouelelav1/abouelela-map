@@ -91,6 +91,8 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     const { error } = await this.client.rpc('purchase_cosmetic_with_coins', {
       p_cosmetic_id: item.id,
       p_idempotency_key: idempotencyKey,
+      // Refused if an admin changed the price after the player opened the shop.
+      p_expected_price: item.priceCoins,
     });
     if (error) throw toCosmeticsError(error.message);
   }

@@ -625,6 +625,7 @@ const en = {
       sign_in_required: 'Create a free account to own cosmetics. You can still try everything on.',
       insufficient_coins: 'You need more coins for this item. Coins come from missions, tournaments and achievements.',
       owned: 'You already own this item.',
+      price_changed: 'The price has changed. Check the new price and try again. You were not charged.',
       not_owned: 'Buy this item before equipping it.',
       unavailable: 'This item is not available right now.',
       network: 'Could not reach the server. Check your connection and try again.',

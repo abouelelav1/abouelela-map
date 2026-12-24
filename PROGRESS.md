@@ -389,3 +389,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Profile: unknown values show "—" instead of "not verified", level 1 and 0 XP, with one retry for everything. `useMyPlayerCard` exposes `failed` and `retry`.
 - Removed the InstaPay example from the support form (not a payment method in the app).
 - Checked in a browser with the server down and after recovery (AR). Not tested on a phone.
+
+## 2026-12-24 — Live shop
+- Migration 038: the 19 original items are now in the database. Before, the live catalogue was empty and the app showed its bundled copy, so every Coin purchase failed.
+- A purchase carries the price the player saw; if an admin changed it meanwhile, the server refuses and charges nothing.
+- Admin → Shop: add (hidden first), edit, price (Coins, Google Play or reward only), show / hide. Every change is in the audit log.
