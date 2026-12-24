@@ -46,7 +46,7 @@ describe('draft engine — team analysis', () => {
 
 describe('draft engine — suggestions', () => {
   it('suggests counters to enemy picks and explains why', () => {
-    const report = analyzeDraft(heroes, counters, { allies: [], enemies: ['layla'], bans: [] });
+    const report = analyzeDraft(heroes, counters, { allies: [], enemies: ['layla'], bans: [], enemyBans: [] });
     const layCounters = counters.filter((c) => c.heroId === 'layla').map((c) => c.counterHeroId);
     assert.ok(layCounters.length > 0);
     assert.ok(layCounters.includes(report.picks[0]!.heroId), 'top pick counters Layla');
@@ -55,7 +55,7 @@ describe('draft engine — suggestions', () => {
   });
 
   it('never suggests picked or banned heroes', () => {
-    const state = { allies: ['tigreal'], enemies: ['layla', 'saber'], bans: ['ling', 'kagura'] };
+    const state = { allies: ['tigreal'], enemies: ['layla', 'saber'], bans: ['ling', 'kagura'], enemyBans: [] };
     const report = analyzeDraft(heroes, counters, state, 20);
     const taken = new Set([...state.allies, ...state.enemies, ...state.bans]);
     assert.ok(report.picks.every((p) => !taken.has(p.heroId)));
@@ -63,7 +63,7 @@ describe('draft engine — suggestions', () => {
   });
 
   it('fills missing lanes and fixes weaknesses before duplicating roles', () => {
-    const report = analyzeDraft(heroes, counters, { allies: ['layla', 'ling', 'eudora'], enemies: [], bans: [] }, 12);
+    const report = analyzeDraft(heroes, counters, { allies: ['layla', 'ling', 'eudora'], enemies: [], bans: [], enemyBans: [] }, 12);
     const top = report.picks[0]!;
     assert.ok(top.reasons.some((r) => r.kind === 'fills_lane'));
     assert.ok(top.reasons.some((r) => r.kind === 'fixes' && r.weakness === 'no_frontline'));
@@ -73,24 +73,24 @@ describe('draft engine — suggestions', () => {
 
   it('bans heroes that threaten our picks', () => {
     const threat = counters.find((c) => c.heroId === 'layla')!;
-    const report = analyzeDraft(heroes, counters, { allies: ['layla'], enemies: [], bans: [] }, 12);
+    const report = analyzeDraft(heroes, counters, { allies: ['layla'], enemies: [], bans: [], enemyBans: [] }, 12);
     const ban = report.bans.find((b) => b.heroId === threat.counterHeroId);
     assert.ok(ban?.reasons.some((r) => r.kind === 'threatens' && r.heroId === 'layla'));
   });
 
   it('advantage is positive when our picks counter theirs', () => {
     const c = counters[0]!; // c.counterHeroId counters c.heroId
-    const report = analyzeDraft(heroes, counters, { allies: [c.counterHeroId], enemies: [c.heroId], bans: [] });
+    const report = analyzeDraft(heroes, counters, { allies: [c.counterHeroId], enemies: [c.heroId], bans: [], enemyBans: [] });
     assert.ok(report.advantage > 0);
-    const flipped = analyzeDraft(heroes, counters, { allies: [c.heroId], enemies: [c.counterHeroId], bans: [] });
+    const flipped = analyzeDraft(heroes, counters, { allies: [c.heroId], enemies: [c.counterHeroId], bans: [], enemyBans: [] });
     assert.ok(flipped.advantage < 0);
   });
 
   it('full teams get no pick suggestions; sanitize drops duplicates and unknown ids', () => {
-    const full = analyzeDraft(heroes, counters, { allies: ['tigreal', 'chou', 'saber', 'kagura', 'layla'], enemies: [], bans: [] });
+    const full = analyzeDraft(heroes, counters, { allies: ['tigreal', 'chou', 'saber', 'kagura', 'layla'], enemies: [], bans: [], enemyBans: [] });
     assert.equal(full.picks.length, 0);
-    const clean = sanitizeDraft({ allies: ['layla', 'ghost', 'layla'], enemies: ['layla', 'miya'], bans: ['miya'] }, new Set(heroes.map((h) => h.id)));
-    assert.deepEqual(clean, { allies: ['layla'], enemies: [], bans: ['miya'] });
+    const clean = sanitizeDraft({ allies: ['layla', 'ghost', 'layla'], enemies: ['layla', 'miya'], bans: ['miya'], enemyBans: [] }, new Set(heroes.map((h) => h.id)));
+    assert.deepEqual(clean, { allies: ['layla'], enemies: [], bans: ['miya'], enemyBans: [] });
   });
 
   it('handles reference-only heroes across the full 133-hero roster cleanly', () => {
@@ -101,7 +101,7 @@ describe('draft engine — suggestions', () => {
     assert.ok(Number.isFinite(analysis.averages.durability));
     assert.ok(Number.isFinite(analysis.averages.control));
     assert.ok(Number.isFinite(analysis.averages.mobility));
-    const report = analyzeDraft(heroes, counters, { allies: [sample[0]!.id], enemies: [sample[1]!.id], bans: [sample[2]!.id] }, 10);
+    const report = analyzeDraft(heroes, counters, { allies: [sample[0]!.id], enemies: [sample[1]!.id], bans: [sample[2]!.id], enemyBans: [] }, 10);
     assert.ok(report.picks.length > 0);
     assert.ok(report.picks.every((p) => Number.isFinite(p.score) && p.score >= 0 && p.score <= 100));
     assert.ok(report.bans.every((b) => Number.isFinite(b.score) && b.score >= 0 && b.score <= 100));

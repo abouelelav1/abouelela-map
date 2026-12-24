@@ -21,7 +21,7 @@ export type AnalyticsEvent =
   | { name: 'build_deleted' }
   | { name: 'build_shared'; method: 'share' | 'copy_code' }
   | { name: 'build_imported'; heroId: string }
-  | { name: 'draft_hero_added'; side: 'allies' | 'enemies' | 'bans'; fromSuggestion: boolean }
+  | { name: 'draft_hero_added'; side: 'allies' | 'enemies' | 'bans' | 'enemyBans'; fromSuggestion: boolean }
   | { name: 'draft_reset' }
   | { name: 'player_card_viewed'; own: boolean }
   | { name: 'player_followed'; follow: boolean }
