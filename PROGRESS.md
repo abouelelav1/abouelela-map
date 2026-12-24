@@ -394,3 +394,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Migration 038: the 19 original items are now in the database. Before, the live catalogue was empty and the app showed its bundled copy, so every Coin purchase failed.
 - A purchase carries the price the player saw; if an admin changed it meanwhile, the server refuses and charges nothing.
 - Admin → Shop: add (hidden first), edit, price (Coins, Google Play or reward only), show / hide. Every change is in the audit log.
+
+## Fix — Repeated skins and Arabic names (2026-12-24, owner report)
+- 153 of the 1,213 skins are recolours of another skin, and 68 of them use exactly the same card picture, so they looked repeated. The app now shows 1,060 skins with their recolours listed under them. No row was deleted.
+- Arabic names corrected in the seed (`dataVersion` 7): Bane, Vale, Sun, Harith, Estes, Cici, Knife, Windtalker and a few titles. Ten heroes were spelled differently in the list and in their own skills; each has one spelling now.
+- No official Arabic hero list was found, so spelling follows pronunciation. Search treats ڤ as ف.
