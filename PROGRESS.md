@@ -395,6 +395,14 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - A purchase carries the price the player saw; if an admin changed it meanwhile, the server refuses and charges nothing.
 - Admin → Shop: add (hidden first), edit, price (Coins, Google Play or reward only), show / hide. Every change is in the audit log.
 
+## Phase 6.1a — Reports, blocks and player names (2026-12-24)
+- **Bug found:** other players' names always showed as "Player" in tournaments, teams and LFG, because a player can read only their own profile row. `get_player_names()` returns the display name (and number, when the card is visible) of people who share a tournament, team or live LFG post. Nothing else about them.
+- Migration 039: `user_blocks` (both ways: card, search, follow, LFG), `content_reports` (reported text is copied, 20 a day, one open report per target), `admin_resolve_report` (reason required, audited, one decision closes every report of the target).
+- App: report on player card, LFG post and team; block on the player card; blocked list with unblock in Account & privacy; LFG posts link to the author's card.
+- Admin: `/reports`. Taking down closes a post, clears a bio and photo, or gives a team a neutral name. Renaming or suspending a player stays on the player file.
+- Not covered: a blocked player still appears in shared tournaments, teams and the leaderboard. A cleared photo's file stays in storage.
+- Verified: typecheck, lint, unit tests, 542 DB checks, and a browser run of report, limit, block, unblock and an admin decision against a fake server. Not applied to the live database, not run on a phone.
+
 ## Fix — Repeated skins and Arabic names (2026-12-24, owner report)
 - 153 of the 1,213 skins are recolours of another skin, and 68 of them use exactly the same card picture, so they looked repeated. The app now shows 1,060 skins with their recolours listed under them. No row was deleted.
 - Arabic names corrected in the seed (`dataVersion` 7): Bane, Vale, Sun, Harith, Estes, Cici, Knife, Windtalker and a few titles. Ten heroes were spelled differently in the list and in their own skills; each has one spelling now.

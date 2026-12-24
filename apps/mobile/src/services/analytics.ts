@@ -26,6 +26,8 @@ export type AnalyticsEvent =
   | { name: 'player_card_viewed'; own: boolean }
   | { name: 'player_followed'; follow: boolean }
   | { name: 'player_card_shared'; own: boolean }
+  | { name: 'content_reported'; target: string; reason: string }
+  | { name: 'player_blocked'; block: boolean }
   | { name: 'app_open' }
   | { name: 'screen_view'; screen: string }
   | { name: 'search_used'; scope: string; results: number }

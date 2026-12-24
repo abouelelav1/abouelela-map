@@ -931,7 +931,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1420,6 +1420,90 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('038: guests cannot buy', () => as('anon', null, `select public.purchase_cosmetic_with_coins('${seeded.id}', 'shop-key-0003', 1)`));
   await as('authenticated', SHOPPER, `update public.cosmetic_items set price_coins = 1 where id = '${seeded.id}'`).catch(() => undefined);
   check('038: players cannot change prices', (await db.query(`select price_coins as p from public.cosmetic_items where id = '${seeded.id}'`)).rows[0].p === seeded.price_coins);
+}
+
+// 039: names, blocks, reports
+{
+  const ids = ['a1', 'a2', 'a3', 'a4'].map((x) => `00000000-0000-4000-8039-0000000000${x}`);
+  const [ANA, BAD, CAP, OUT] = ids;
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${ANA}','{"display_name":"Ana"}'),('${BAD}','{"display_name":"Bad Actor"}'),('${CAP}','{"display_name":"Cap"}'),('${OUT}','{"display_name":"Outsider"}');
+    update public.profiles set bio = 'rude words', avatar_url = '${BAD}/avatar-x.jpg' where id = '${BAD}'`);
+  const num = async (id) => (await db.query(`select player_number as n from public.profiles where id = '${id}'`)).rows[0].n;
+  const [nAna, nBad] = [await num(ANA), await num(BAD)];
+  await db.exec(`alter table public.lfg_posts disable trigger user; insert into public.lfg_posts (id, user_id, kind, roles, rank, server_id, total_matches, note)
+    values ('00000000-0000-4000-8039-00000000f001', '${BAD}', 'player_looking_for_team', '{mage}', 'epic', '1', 10, 'insulting note'); alter table public.lfg_posts enable trigger user;
+    alter table public.teams disable trigger user; alter table public.team_members disable trigger user;
+    insert into public.teams (id, name, tag, captain_id) values ('00000000-0000-4000-8039-00000000f002', 'Report Team', 'RPT', '${CAP}');
+    insert into public.team_members (team_id, user_id) values ('00000000-0000-4000-8039-00000000f002', '${CAP}') on conflict do nothing;
+    alter table public.teams enable trigger user; alter table public.team_members enable trigger user;`);
+  const POST = '00000000-0000-4000-8039-00000000f001';
+  const TEAM = '00000000-0000-4000-8039-00000000f002';
+  const names = async (role, who) => (await as(role, who, `select id, display_name, player_number from public.get_player_names(array['${ids.join("','")}']::uuid[])`)).rows;
+
+  const seen = await names('authenticated', ANA);
+  check('039: names of people in teams and LFG are readable', seen.some((r) => r.display_name === 'Cap') && seen.some((r) => r.display_name === 'Bad Actor'));
+  check('039: a player who shares nothing stays unnamed', !seen.some((r) => r.id === OUT));
+  const guest = await names('anon', null);
+  check('039: guests see team members, not LFG authors', guest.some((r) => r.id === CAP) && !guest.some((r) => r.id === BAD));
+  check('039: profile rows of others are still closed', (await as('authenticated', ANA, `select id from public.profiles where id = '${BAD}'`)).rows.length === 0);
+
+  await as('authenticated', ANA, `select public.set_follow(${nBad}, true)`);
+  await as('authenticated', BAD, `select public.set_follow(${nAna}, true)`);
+  await as('authenticated', ANA, `select public.set_block(${nBad}, true)`);
+  check('039: blocking ends both follows', (await db.query(`select 1 from public.user_follows where '${ANA}' in (follower_id, followee_id)`)).rows.length === 0);
+  const card = async (who, n) => (await as('authenticated', who, `select * from public.get_player_card(${n})`)).rows.length;
+  check('039: a block hides both cards', (await card(ANA, nBad)) === 0 && (await card(BAD, nAna)) === 0);
+  check('039: others still see both', (await card(OUT, nBad)) === 1 && (await card(OUT, nAna)) === 1);
+  check('039: a block hides search results', !JSON.stringify((await as('authenticated', BAD, `select public.search_community('Ana') as r`)).rows[0].r.players).includes('"Ana"'));
+  const sees = async (who) => (await as('authenticated', who, `select id from public.lfg_posts where id = '${POST}'`)).rows.length;
+  check('039: a block hides LFG posts', (await sees(ANA)) === 0 && (await sees(OUT)) === 1 && (await sees(BAD)) === 1);
+  await expectError('039: a blocked player cannot follow', () => as('authenticated', BAD, `select public.set_follow(${nAna}, true)`));
+  await expectError('039: nor insert the follow directly', () => as('authenticated', BAD, `insert into public.user_follows (follower_id, followee_id) values ('${BAD}', '${ANA}')`));
+  check('039: the blocked player cannot see the block', (await as('authenticated', BAD, `select * from public.user_blocks`)).rows.length === 0 && (await as('authenticated', BAD, `select * from public.my_blocks()`)).rows.length === 0);
+  check('039: my list shows whom I blocked', (await as('authenticated', ANA, `select display_name from public.my_blocks()`)).rows[0].display_name === 'Bad Actor');
+  await expectError('039: blocks are written only through the function', () => as('authenticated', ANA, `delete from public.user_blocks`));
+  await expectError('039: cannot block yourself', () => as('authenticated', ANA, `select public.set_block(${nAna}, true)`));
+  await expectError('039: guests cannot block', () => as('anon', null, `select public.set_block(${nBad}, true)`));
+
+  const report = (who, type, target, reason = 'harassment', details = 'null') => as('authenticated', who, `select public.report_content('${type}', '${target}', '${reason}', ${details})`);
+  await report(ANA, 'lfg_post', POST, 'harassment', `'he insulted me'`);
+  await report(ANA, 'lfg_post', POST);
+  await report(OUT, 'lfg_post', POST, 'spam');
+  await report(OUT, 'player', nBad);
+  await report(OUT, 'team', TEAM, 'hate');
+  const open = async () => (await db.query(`select * from public.content_reports where status = 'open' and reported_user_id in ('${BAD}', '${CAP}')`)).rows;
+  check('039: a repeated report is not counted twice', (await open()).length === 4);
+  check('039: the reported text is kept', (await open()).some((r) => r.snapshot.note === 'insulting note') && (await open()).some((r) => r.snapshot.bio === 'rude words'));
+  check('039: players cannot read reports', (await as('authenticated', ANA, `select * from public.content_reports`)).rows.length === 0);
+  await expectError('039: cannot report yourself', () => report(BAD, 'player', nBad));
+  await expectError('039: unknown reason refused', () => report(ANA, 'player', nBad, 'boring'));
+  await expectError('039: unknown target refused', () => report(ANA, 'lfg_post', TEAM));
+  await expectError('039: guests cannot report', () => as('anon', null, `select public.report_content('player', '${nBad}', 'spam')`));
+  await expectError('039: reports cannot be written directly', () => as('authenticated', ANA, `insert into public.content_reports (reporter_id, reported_user_id, target_type, target_id, reason) values ('${ANA}', '${BAD}', 'player', '1', 'spam')`));
+
+  const first = (await open()).find((r) => r.target_type === 'lfg_post');
+  const resolve = (who, id, status, remove = false) => as('authenticated', who, `select public.admin_resolve_report('${id}', '${status}', 'Checked the text', ${remove}) as n`);
+  await expectError('039: players cannot decide reports', () => resolve(ANA, first.id, 'dismissed'));
+  check('039: one decision closes every report of the post', (await resolve(ADMIN, first.id, 'actioned', true)).rows[0].n === 2);
+  check('039: the post is taken down', (await sees(OUT)) === 0);
+  await expectError('039: a decided report cannot be changed', () => resolve(ADMIN, first.id, 'dismissed'));
+  const pl = (await open()).find((r) => r.target_type === 'player');
+  await resolve(ADMIN, pl.id, 'actioned', true);
+  const after = (await db.query(`select bio, avatar_url, display_name from public.profiles where id = '${BAD}'`)).rows[0];
+  check('039: removing clears the bio and photo only', after.bio === null && after.avatar_url === null && after.display_name === 'Bad Actor');
+  const tm = (await open()).find((r) => r.target_type === 'team');
+  await expectError('039: dismissing cannot remove content', () => resolve(ADMIN, tm.id, 'dismissed', true));
+  await resolve(ADMIN, tm.id, 'actioned', true);
+  const team = (await db.query(`select name, tag, deleted_at from public.teams where id = '${TEAM}'`)).rows[0];
+  check('039: a reported team gets a neutral name and stays', /^Team [0-9A-F]{8}$/.test(team.name) && team.tag !== 'RPT' && team.deleted_at === null);
+  check('039: decisions are audited', (await db.query(`select 1 from public.audit_logs where table_name = 'content_reports'`)).rows.length === 3);
+
+  await db.exec(`insert into public.content_reports (reporter_id, reported_user_id, target_type, target_id, reason) select '${CAP}', '${BAD}', 'player', 'x' || g, 'spam' from generate_series(1, 20) g`);
+  await expectError('039: daily report limit', () => report(CAP, 'player', nBad));
+  await as('authenticated', ANA, `select public.set_block(${nBad}, false)`);
+  check('039: unblocking restores the card', (await card(ANA, nBad)) === 1);
+  await as('authenticated', BAD, `select public.delete_my_account('DELETE')`);
+  check('039: deleting an account removes reports about it', (await db.query(`select 1 from public.content_reports where reported_user_id = '${BAD}'`)).rows.length === 0);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

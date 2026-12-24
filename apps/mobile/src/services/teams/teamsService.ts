@@ -7,6 +7,7 @@ import {
   type TeamSummary,
 } from '@/domain/teams/rules';
 import { getSupabaseClient } from '@/lib/supabase';
+import { fetchPlayerNames } from '@/services/players/playerNames';
 
 export class TeamActionFailure extends Error {
   constructor(readonly code: TeamActionError) {
@@ -102,10 +103,8 @@ export async function fetchTeamDetail(teamId: string): Promise<TeamDetail | null
 
   const userIds = rawMembers.map((m) => m.user_id);
 
-  const [profilesRes, verifications] = await Promise.all([
-    userIds.length
-      ? supabase.from('profiles').select('id,display_name').in('id', userIds)
-      : Promise.resolve({ data: [] }),
+  const [names, verifications] = await Promise.all([
+    fetchPlayerNames(userIds),
     Promise.all(
       userIds.map(async (uid) => {
         const { data } = await supabase.rpc('has_active_verification', { p_user_id: uid });
@@ -114,18 +113,12 @@ export async function fetchTeamDetail(teamId: string): Promise<TeamDetail | null
     ),
   ]);
 
-  const nameMap = new Map(
-    ((profilesRes.data ?? []) as { id: string; display_name: string | null }[]).map((p) => [
-      p.id,
-      p.display_name?.trim() || 'Player',
-    ]),
-  );
   const verifiedMap = new Map(verifications);
 
   const members: TeamMemberInfo[] = rawMembers
     .map((m) => ({
       userId: m.user_id,
-      displayName: nameMap.get(m.user_id) ?? 'Player',
+      displayName: names.get(m.user_id)?.displayName ?? 'Player',
       memberRole: m.member_role,
       gameRole: m.game_role,
       joinedAt: m.joined_at,

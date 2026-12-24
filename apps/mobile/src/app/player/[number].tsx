@@ -18,6 +18,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { StatTile } from '@/components/ui/StatTile';
 import { formatPlayerNumber, parsePlayerNumber, playerShareMessage } from '@/domain/progression/rules';
 import { useFollow, useMyPlayerCard, usePlayerCard } from '@/features/progression/hooks';
+import { PlayerSafetyRow } from '@/features/moderation/PlayerSafetyRow';
 import { PlayerProfileExtras } from '@/features/progression/PlayerProfileExtras';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
@@ -169,6 +170,7 @@ export default function PlayerCardScreen() {
               </Animated.View>
 
               <PlayerProfileExtras playerNumber={c.playerNumber} locale={locale} />
+              {isMe ? null : <PlayerSafetyRow playerNumber={c.playerNumber} name={c.displayName} />}
 
               {isMe ? (
                 <GradientButton label={isAr ? 'تعديل تفاصيل البروفايل' : 'Edit profile details'} variant="ghost" onPress={() => router.push('/account/profile-details' as Href)} />

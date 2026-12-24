@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, ShoppingBag, RefreshCw, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { Award, Flag, ShoppingBag, RefreshCw, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -21,6 +21,7 @@ const ICONS = {
   achievements: Award,
   shop: ShoppingBag,
   analytics: ChartColumn,
+  reports: Flag,
   support: MessageSquare,
   notifications: Bell,
   payments: CreditCard,

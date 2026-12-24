@@ -23,14 +23,14 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–038 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–039 (039 is not live yet) with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
 - Live Supabase project `uerqdkomfleopohkzceb` has every migration applied (checked 2026-12-24); 7 `pg_cron` jobs run. Expo project: `laden1/moba-pro`.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–038, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–039, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -95,6 +95,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase 6 — Community & safety (safety first)
 - [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.
+  - [x] 6.1a Block (both ways), reports on players / LFG posts / teams with the text kept, admin reports page, real player names (migration 039).
+  - [ ] 6.1b Mute, posting limits, image checks.
 - [ ] 6.2 Friends (mutual follows) and follow.
 - [ ] 6.3 Find players by rank / role / main hero / language / play times; squads and friend invites.
 - [ ] 6.4 Posts, comments, reactions, pagination, realtime.

@@ -16,6 +16,7 @@ import {
 } from '@/domain/tournaments/rules';
 import { parseHistory, type HistoryEvent } from '@/domain/tournaments/history';
 import { getSupabaseClient } from '@/lib/supabase';
+import { fetchPlayerNames } from '@/services/players/playerNames';
 
 export const MATCH_EVIDENCE_BUCKET = 'match-evidence';
 
@@ -147,10 +148,8 @@ export async function fetchTournamentDetail(
   const userIds = [...new Set(regRows.map((r) => r.user_id))];
   const teamIds = [...new Set(regRows.map((r) => r.team_id).filter((id): id is string => Boolean(id)))];
 
-  const [profilesRes, teamsRes, myTeamsRes] = await Promise.all([
-    userIds.length
-      ? supabase.from('profiles').select('id,display_name').in('id', userIds)
-      : Promise.resolve({ data: [] }),
+  const [names, teamsRes, myTeamsRes] = await Promise.all([
+    fetchPlayerNames(userIds),
     teamIds.length
       ? supabase.from('teams').select('id,name,tag').in('id', teamIds)
       : Promise.resolve({ data: [] }),
@@ -159,12 +158,6 @@ export async function fetchTournamentDetail(
       : Promise.resolve({ data: [] }),
   ]);
 
-  const profileMap = new Map(
-    ((profilesRes.data ?? []) as { id: string; display_name: string | null }[]).map((p) => [
-      p.id,
-      p.display_name?.trim() || 'Player',
-    ]),
-  );
   const teamMap = new Map(
     ((teamsRes.data ?? []) as { id: string; name: string; tag: string }[]).map((t) => [
       t.id,
@@ -176,7 +169,7 @@ export async function fetchTournamentDetail(
     registrationId: r.id,
     userId: r.user_id,
     teamId: r.team_id,
-    label: (r.team_id ? teamMap.get(r.team_id) : null) ?? profileMap.get(r.user_id) ?? 'Player',
+    label: (r.team_id ? teamMap.get(r.team_id) : null) ?? names.get(r.user_id)?.displayName ?? 'Player',
     status: r.status,
     seed: r.seed,
     groupLabel: r.group_label ?? null,

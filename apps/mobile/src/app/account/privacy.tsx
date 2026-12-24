@@ -12,6 +12,7 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { deleteAccountError, isDeleteConfirmation, PROFILE_VISIBILITIES, type PrivacySettings, type ProfileVisibility } from '@/domain/account/privacy';
 import { validateEmail, validatePassword } from '@/domain/account/validation';
 import { useDeleteAccount, usePrivacySettings, useRequestEmailChange, useUpdatePrivacy } from '@/features/account/hooks';
+import { useBlockedPlayers, useSetBlock } from '@/features/moderation/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { confirmAction } from '@/lib/confirm';
@@ -58,6 +59,7 @@ export default function PrivacySettingsScreen() {
     body = (
       <>
         <VisibilitySection isAr={isAr} settings={privacy.data} />
+        <BlockedSection isAr={isAr} />
         <EmailSection isAr={isAr} />
         <PasswordSection isAr={isAr} />
         <DeleteSection isAr={isAr} />
@@ -135,6 +137,36 @@ function VisibilitySection({ isAr, settings }: { isAr: boolean; settings: Privac
         onChange={(v) => set({ showOnLeaderboard: v })}
       />
       {update.isError ? <Text style={styles.error}>{isAr ? 'متحفظش. جرّب تاني.' : 'Not saved. Try again.'}</Text> : null}
+    </GradientCard>
+  );
+}
+
+function BlockedSection({ isAr }: { isAr: boolean }) {
+  const blocked = useBlockedPlayers();
+  const unblock = useSetBlock();
+  return (
+    <GradientCard contentStyle={styles.card}>
+      <Text style={styles.title}>{isAr ? 'اللاعبين المحظورين' : 'Blocked players'}</Text>
+      {blocked.isError && !blocked.data ? (
+        <ErrorState onRetry={() => void blocked.refetch()} />
+      ) : !blocked.data ? (
+        <SkeletonList count={1} />
+      ) : blocked.data.length === 0 ? (
+        <Text style={styles.muted}>{isAr ? 'مفيش حد محظور. تقدر تحظر أي لاعب من الكارت بتاعه.' : 'Nobody is blocked. You can block a player from their card.'}</Text>
+      ) : (
+        blocked.data.map((p) => (
+          <View key={p.playerNumber} style={styles.toggleRow}>
+            <Text style={[styles.label, styles.flex]}>{p.displayName}</Text>
+            <GradientButton
+              label={isAr ? 'فك الحظر' : 'Unblock'}
+              variant="ghost"
+              disabled={unblock.isPending}
+              onPress={() => unblock.mutate({ playerNumber: p.playerNumber, block: false })}
+            />
+          </View>
+        ))
+      )}
+      {unblock.isError ? <Text style={styles.error}>{isAr ? 'متفكش. جرّب تاني.' : 'Not unblocked. Try again.'}</Text> : null}
     </GradientCard>
   );
 }
