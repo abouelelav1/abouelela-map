@@ -361,3 +361,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Broadcasts reach every player: ordered paging plus chunks of 200 (one big call saved inbox rows but pushed to at most 1,000 devices).
 - Safe parsing of stored JSON, session-restore failure handled, billing stub reported as "unavailable".
 - ESLint in CI, `packages/shared` tests, portable test runner (`file://` import so it also runs on Windows). Unused home and profile code removed, with no visual change.
+
+## 2026-12-24 — 3.0 Large screens split + honest error states
+- Tournament detail (1015 lines), LFG (755) and both team screens (~430 each) are now under 100 lines each. State and actions live in `useTournamentDetail`, `useLfg`, `useMyTeams`, `useTeamDetail`; the parts are in `features/tournaments/detail`, `features/lfg`, `features/teams`. 40 AR + EN screenshots were identical before and after the split.
+- A failed load now shows an error with "try again". Before, it said "tournament deleted", "team disbanded", "no teams" or "no posts".
+- An unknown verification is no longer shown as "not verified" (tournament registration, LFG, teams, verify screen).
+- Result form: switching the winner no longer leaves an impossible score such as 2–2 (`scoresForWinner`).
+- Match and tournament statuses are translated, and empty "TBD" slots are no longer highlighted as winners.

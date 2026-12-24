@@ -52,7 +52,7 @@ export default function ProfileScreen() {
   const [verification, setVerification] = useState<VerificationSummary | null>(null);
 
   useEffect(() => {
-    void fetchPlayerVerification(userId).then(setVerification);
+    void fetchPlayerVerification(userId).then(setVerification, () => setVerification(null));
   }, [userId]);
 
   const avatar = useAvatar();

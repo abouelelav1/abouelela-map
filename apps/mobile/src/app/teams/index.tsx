@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors } from '@/theme';
@@ -43,6 +44,8 @@ export default function TeamsListScreen() {
               <View style={styles.centerBox}>
                 <ActivityIndicator size="large" color={colors.goldHighlight} />
               </View>
+            ) : teamsQuery.isError && !teamsQuery.data ? (
+              <ErrorState onRetry={() => void teamsQuery.refetch()} />
             ) : teams.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <Users size={32} color={colors.textSecondary} />

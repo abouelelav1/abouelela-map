@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
-import { getCaptainSide, type TournamentMatchItem } from '@/domain/tournaments/rules';
+import { getCaptainSide, matchStatusLabel, type TournamentMatchItem } from '@/domain/tournaments/rules';
 import { colors } from '@/theme';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
@@ -37,13 +37,13 @@ export function MatchCard({ c, match: m }: { c: TournamentDetailController; matc
             m.status === 'awaiting_confirmation' && styles.tagGold,
           ]}
         >
-          <Text style={styles.statusTagText}>{m.isBye ? 'BYE' : m.status}</Text>
+          <Text style={styles.statusTagText}>{m.isBye ? 'BYE' : matchStatusLabel(m.status, isAr)}</Text>
         </View>
       </View>
 
       <View style={styles.teamLine}>
         <Text
-          style={[styles.teamLabel, m.winnerId === m.participantA && styles.winnerText]}
+          style={[styles.teamLabel, m.winnerId !== null && m.winnerId === m.participantA && styles.winnerText]}
           numberOfLines={1}
         >
           {labelA}
@@ -53,7 +53,7 @@ export function MatchCard({ c, match: m }: { c: TournamentDetailController; matc
       <View style={styles.divider} />
       <View style={styles.teamLine}>
         <Text
-          style={[styles.teamLabel, m.winnerId === m.participantB && styles.winnerText]}
+          style={[styles.teamLabel, m.winnerId !== null && m.winnerId === m.participantB && styles.winnerText]}
           numberOfLines={1}
         >
           {labelB}

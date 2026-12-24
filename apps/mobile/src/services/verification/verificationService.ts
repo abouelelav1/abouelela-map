@@ -31,12 +31,16 @@ const localCacheKey = (userId: string) => `${LOCAL_CACHE_PREFIX}${userId}`;
 /** Device-global key used by earlier builds; removed on first read so the old record does not linger. */
 const LEGACY_CACHE_KEY = 'moba_pro_player_verification_v1';
 
-/** Loads latest verification from Supabase (online) with instant fallback to local cache (offline). */
+/**
+ * Loads the latest verification from Supabase, or the cached copy when the server cannot be reached.
+ * Throws when neither is available: "could not check" must never be shown as "not verified".
+ */
 export async function fetchPlayerVerification(userId: string | null): Promise<VerificationSummary> {
   void AsyncStorage.removeItem(LEGACY_CACHE_KEY).catch(() => {});
   const supabase = getSupabaseClient();
+  let failed = false;
   if (supabase && userId) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('player_verifications')
       .select('*')
       .eq('user_id', userId)
@@ -44,6 +48,7 @@ export async function fetchPlayerVerification(userId: string | null): Promise<Ve
       .limit(1)
       .maybeSingle();
 
+    failed = Boolean(error);
     if (data) {
       const record: PlayerVerificationRecord = {
         id: String(data.id),
@@ -72,6 +77,7 @@ export async function fetchPlayerVerification(userId: string | null): Promise<Ve
   } catch {
     // ignore corrupt cache
   }
+  if (failed) throw new Error('verification_unavailable');
   return evaluateSeasonalVerification(null);
 }
 

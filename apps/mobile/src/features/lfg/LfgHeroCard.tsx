@@ -7,12 +7,13 @@ import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors, gradients } from '@/theme';
+import { VerificationPending } from '@/features/account/VerificationPending';
 import { styles } from './styles';
 import type { LfgController } from './useLfg';
 
 /** Intro card with the sign-in / verification / publish action. */
 export function LfgHeroCard({ c }: { c: LfgController }) {
-  const { isAr, userId, setModalOpen, isVerified } = c;
+  const { isAr, userId, setModalOpen, isVerified, verificationQuery } = c;
 
   return (
     <GradientCard variant="highlight" contentStyle={styles.heroCard}>
@@ -35,6 +36,8 @@ export function LfgHeroCard({ c }: { c: LfgController }) {
           label={isAr ? 'سجل الدخول للاستعراض والنشر' : 'Sign in to browse & post'}
           onPress={() => router.push('/auth/login' as Href)}
         />
+      ) : !verificationQuery.isSuccess ? (
+        <VerificationPending isAr={isAr} failed={verificationQuery.isError} onRetry={() => void verificationQuery.refetch()} />
       ) : !isVerified ? (
         <View style={styles.gateBox}>
           <View style={styles.rowGap}>

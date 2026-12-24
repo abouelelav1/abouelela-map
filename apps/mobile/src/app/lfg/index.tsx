@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors } from '@/theme';
@@ -47,6 +48,8 @@ export default function LfgScreen() {
                 <View style={styles.centerBox}>
                   <ActivityIndicator size="large" color={colors.goldHighlight} />
                 </View>
+              ) : postsQuery.isError && !postsQuery.data ? (
+                <ErrorState onRetry={() => void postsQuery.refetch()} />
               ) : filteredPosts.length === 0 ? (
                 <GradientCard contentStyle={styles.centerBox}>
                   <Users size={30} color={colors.textSecondary} />

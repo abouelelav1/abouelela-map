@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors } from '@/theme';
@@ -41,6 +42,8 @@ export default function TeamDetailScreen() {
             <View style={styles.centerBox}>
               <ActivityIndicator size="large" color={colors.goldHighlight} />
             </View>
+          ) : query.isError && !team ? (
+            <ErrorState onRetry={() => void query.refetch()} />
           ) : !team ? (
             <GradientCard contentStyle={styles.centerBox}>
               <Text style={styles.muted}>{isAr ? 'الفريق غير موجود أو تم حله.' : 'Team not found.'}</Text>

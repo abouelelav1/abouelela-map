@@ -127,6 +127,7 @@ export function useMyTeams() {
     busy,
     teamsQuery,
     isVerified,
+    verificationQuery,
     teams,
     handleCreate,
     handleJoin,

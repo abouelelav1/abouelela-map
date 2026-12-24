@@ -5,7 +5,7 @@ import { router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Alert, Platform } from 'react-native';
 
-import { DETAIL_TABS, groupMatchesByRound, isGroupsFormat, playoffMatches, MAX_DISPUTE_REASON, MIN_DISPUTE_REASON, requiredWinsForBestOf, validateBestOfScore, type DetailTab, type TournamentActionError, type TournamentMatchItem } from '@/domain/tournaments/rules';
+import { DETAIL_TABS, scoresForWinner, groupMatchesByRound, isGroupsFormat, playoffMatches, MAX_DISPUTE_REASON, MIN_DISPUTE_REASON, requiredWinsForBestOf, validateBestOfScore, type DetailTab, type TournamentActionError, type TournamentMatchItem } from '@/domain/tournaments/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
@@ -139,6 +139,13 @@ export function useTournamentDetail(tournamentId: string) {
     }
   };
 
+  const chooseWinner = (side: 'a' | 'b') => {
+    const next = scoresForWinner(detail?.tournament.bestOf ?? 1, side, Number(scoreA), Number(scoreB));
+    setWinnerSide(side);
+    setScoreA(String(next.a));
+    setScoreB(String(next.b));
+  };
+
   const openReportModal = (match: TournamentMatchItem) => {
     const wins = requiredWinsForBestOf(detail?.tournament.bestOf ?? 1);
     setWinnerSide('a');
@@ -267,7 +274,7 @@ export function useTournamentDetail(tournamentId: string) {
     modal,
     setModal,
     winnerSide,
-    setWinnerSide,
+    chooseWinner,
     scoreA,
     setScoreA,
     scoreB,
@@ -278,6 +285,7 @@ export function useTournamentDetail(tournamentId: string) {
     detailQuery,
     detail,
     isVerified,
+    verificationQuery,
     participantById,
     rounds,
     groupsFormat,

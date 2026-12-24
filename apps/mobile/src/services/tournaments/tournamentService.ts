@@ -129,6 +129,9 @@ export async function fetchTournamentDetail(
 
   if (tRes.error) throw new TournamentActionFailure(mapTournamentError(tRes.error));
   if (!tRes.data) return null;
+  // An incomplete answer must not look like "nobody registered" or "no matches yet".
+  if (regRes.error) throw new TournamentActionFailure(mapTournamentError(regRes.error));
+  if (matchRes.error) throw new TournamentActionFailure(mapTournamentError(matchRes.error));
 
   const regRows = (regRes.data ?? []) as {
     id: string;

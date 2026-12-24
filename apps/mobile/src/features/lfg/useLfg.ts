@@ -182,6 +182,7 @@ export function useLfg() {
     busy,
     postsQuery,
     isVerified,
+    verificationQuery,
     captainedTeams,
     filteredPosts,
     toggleRole,

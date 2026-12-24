@@ -7,12 +7,13 @@ import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors, gradients } from '@/theme';
+import { VerificationPending } from '@/features/account/VerificationPending';
 import { listStyles as styles } from './styles';
 import type { MyTeamsController } from './useMyTeams';
 
 /** Intro card with the sign-in / verification / create / join actions. */
 export function TeamsHeroCard({ c }: { c: MyTeamsController }) {
-  const { isAr, userId, setModal, isVerified } = c;
+  const { isAr, userId, setModal, isVerified, verificationQuery } = c;
 
   return (
     <GradientCard variant="highlight" contentStyle={styles.heroCard}>
@@ -35,6 +36,8 @@ export function TeamsHeroCard({ c }: { c: MyTeamsController }) {
           label={isAr ? 'سجل الدخول لإدارة فرقك' : 'Sign in to manage teams'}
           onPress={() => router.push('/auth/login' as Href)}
         />
+      ) : !verificationQuery.isSuccess ? (
+        <VerificationPending isAr={isAr} failed={verificationQuery.isError} onRetry={() => void verificationQuery.refetch()} />
       ) : !isVerified ? (
         <View style={styles.gateBox}>
           <View style={styles.rowGap}>

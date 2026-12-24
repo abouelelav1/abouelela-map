@@ -6,12 +6,13 @@ import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { isFull, type TournamentDetail } from '@/domain/tournaments/rules';
 import { colors, spacing } from '@/theme';
+import { VerificationPending } from '@/features/account/VerificationPending';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
 
 /** Register / withdraw box: sign-in, verification and captain checks. */
 export function RegistrationGate({ c, detail }: { c: TournamentDetailController; detail: TournamentDetail }) {
-  const { isAr, userId, selectedTeamId, setSelectedTeamId, busy, isVerified, handleRegister, handleWithdraw } = c;
+  const { isAr, userId, selectedTeamId, setSelectedTeamId, busy, isVerified, verificationQuery, handleRegister, handleWithdraw } = c;
   const t = detail.tournament;
 
   return detail.myRegistration ? (
@@ -31,6 +32,8 @@ export function RegistrationGate({ c, detail }: { c: TournamentDetailController;
       label={isAr ? 'سجل الدخول للمشاركة' : 'Sign in to register'}
       onPress={() => router.push('/auth/login' as Href)}
     />
+  ) : !verificationQuery.isSuccess ? (
+    <VerificationPending isAr={isAr} failed={verificationQuery.isError} onRetry={() => void verificationQuery.refetch()} />
   ) : !isVerified ? (
     <View style={styles.verifyGate}>
       <View style={styles.rowGap}>

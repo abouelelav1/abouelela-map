@@ -10,6 +10,7 @@ import { HeroPickerSheet } from '@/components/HeroPicker';
 import { Screen } from '@/components/layout/Screen';
 import { HeroAvatar } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { useHeroesByIds } from '@/db';
@@ -81,6 +82,8 @@ export default function PlayerVerificationScreen() {
   const [errors, setErrors] = useState<VerificationFormErrors>({});
   const [pickerOpen, setPickerOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const heroes = useHeroesByIds(heroIds);
 
   useEffect(() => {
@@ -97,11 +100,18 @@ export default function PlayerVerificationScreen() {
           setHeroIds(res.record.favoriteHeroIds.slice(0, VERIFICATION_LIMITS.maxHeroes));
         }
       })
+      .catch(() => alive && setLoadFailed(true))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
     };
-  }, [userId]);
+  }, [userId, attempt]);
+
+  const retryLoad = () => {
+    setLoadFailed(false);
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
 
   const status = summary?.effectiveStatus ?? 'unverified';
   // A new request is possible when unverified, rejected, expired, or in the renewal window.
@@ -158,6 +168,14 @@ export default function PlayerVerificationScreen() {
   };
 
   const fieldError = (key: keyof VerificationFormValues) => (errors[key] ? <Text style={styles.error}>{tx(FIELD_MESSAGES[errors[key]!])}</Text> : null);
+
+  if (loadFailed) {
+    return (
+      <Screen title={isAr ? 'توثيق حساب اللاعب (موسمي)' : 'Seasonal Player Verification'}>
+        <ErrorState onRetry={retryLoad} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen title={isAr ? 'توثيق حساب اللاعب (موسمي)' : 'Seasonal Player Verification'}>

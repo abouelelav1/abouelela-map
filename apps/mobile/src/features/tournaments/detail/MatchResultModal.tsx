@@ -4,14 +4,13 @@ import { Modal, Pressable, TextInput, View } from 'react-native';
 
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
-import { requiredWinsForBestOf } from '@/domain/tournaments/rules';
 import { colors } from '@/theme';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
 
 /** Report a result or open a dispute, with a screenshot. */
 export function MatchResultModal({ c }: { c: TournamentDetailController }) {
-  const { isAr, busy, modal, setModal, winnerSide, setWinnerSide, scoreA, setScoreA, scoreB, setScoreB, disputeReason, setDisputeReason, evidence, detail, participantById, pickEvidence, submitModal } = c;
+  const { isAr, busy, modal, setModal, winnerSide, chooseWinner, scoreA, setScoreA, scoreB, setScoreB, disputeReason, setDisputeReason, evidence, participantById, pickEvidence, submitModal } = c;
 
   return (
     <Modal visible={modal !== null} transparent animationType="slide" onRequestClose={() => setModal(null)}>
@@ -33,10 +32,7 @@ export function MatchResultModal({ c }: { c: TournamentDetailController }) {
               <Text style={styles.smallLabel}>{isAr ? 'اختر الفائز:' : 'Select Winner:'}</Text>
               <View style={styles.dualActions}>
                 <Pressable
-                  onPress={() => {
-                    setWinnerSide('a');
-                    setScoreA(String(requiredWinsForBestOf(detail?.tournament.bestOf ?? 1)));
-                  }}
+                  onPress={() => chooseWinner('a')}
                   style={[styles.teamChip, winnerSide === 'a' && styles.teamChipActive, styles.flex]}
                 >
                   <Text style={styles.teamChipText} numberOfLines={1}>
@@ -44,10 +40,7 @@ export function MatchResultModal({ c }: { c: TournamentDetailController }) {
                   </Text>
                 </Pressable>
                 <Pressable
-                  onPress={() => {
-                    setWinnerSide('b');
-                    setScoreB(String(requiredWinsForBestOf(detail?.tournament.bestOf ?? 1)));
-                  }}
+                  onPress={() => chooseWinner('b')}
                   style={[styles.teamChip, winnerSide === 'b' && styles.teamChipActive, styles.flex]}
                 >
                   <Text style={styles.teamChipText} numberOfLines={1}>

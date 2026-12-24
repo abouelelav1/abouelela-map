@@ -4,10 +4,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { GroupStage } from '@/features/tournaments/GroupStage';
 import { colors } from '@/theme';
+import { tournamentStatusLabel } from '@/domain/tournaments/rules';
 import { BracketTab } from '@/features/tournaments/detail/BracketTab';
 import { DetailTabs } from '@/features/tournaments/detail/DetailTabs';
 import { MatchResultModal } from '@/features/tournaments/detail/MatchResultModal';
@@ -40,13 +42,15 @@ export default function TournamentDetailScreen() {
         >
           <BackHeader
             title={t ? (isAr ? t.title.ar : t.title.en) : isAr ? 'تفاصيل البطولة' : 'Tournament'}
-            subtitle={t ? `${t.teamSize === 5 ? '5v5' : '1v1'} • BO${t.bestOf} • ${t.status}` : undefined}
+            subtitle={t ? `${t.teamSize === 5 ? '5v5' : '1v1'} • BO${t.bestOf} • ${tournamentStatusLabel(t.status, isAr)}` : undefined}
           />
 
           {detailQuery.isPending ? (
             <View style={styles.centerBox}>
               <ActivityIndicator size="large" color={colors.goldHighlight} />
             </View>
+          ) : detailQuery.isError && !detail ? (
+            <ErrorState onRetry={() => void detailQuery.refetch()} />
           ) : !detail || !t ? (
             <GradientCard contentStyle={styles.centerBox}>
               <Text style={styles.muted}>{isAr ? 'البطولة غير موجودة أو تم حذفها.' : 'Tournament not found.'}</Text>
