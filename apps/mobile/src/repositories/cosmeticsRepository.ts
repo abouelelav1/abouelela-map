@@ -9,7 +9,11 @@ import {
 import bundled from '@abouelela/shared/seed/cosmetics.json';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { CosmeticsError, toCosmeticsError } from '@/domain/cosmetics/errors';
+
 import { withOfflineCache } from '@/lib/offlineCache';
+
+export { CosmeticsError, toCosmeticsError } from '@/domain/cosmetics/errors';
 
 export interface CosmeticsRepository {
   readonly kind: 'remote' | 'bundled';
@@ -36,15 +40,6 @@ export interface PlayPurchaseRef {
   purchaseToken: string;
 }
 
-export class CosmeticsError extends Error {
-  constructor(
-    readonly code: 'sign_in_required' | 'insufficient_coins' | 'owned' | 'not_owned' | 'unavailable' | 'network',
-    message?: string,
-  ) {
-    super(message ?? code);
-  }
-}
-
 /** Bundled catalogue (slug doubles as id offline). */
 export function bundledCatalogue(): CosmeticItem[] {
   return bundled.items.map((i) => cosmeticItemSchema.parse({ ...i, id: i.slug }));
@@ -65,16 +60,6 @@ export function mapCosmeticRow(r: Row): CosmeticItem {
     previewConfig: r.preview_config_json ?? {},
     sortOrder: Number(r.sort_order ?? 100),
   });
-}
-
-/** Maps Postgres error text from the security-definer functions onto stable codes. */
-export function toCosmeticsError(message: string): CosmeticsError {
-  if (/insufficient coins/i.test(message)) return new CosmeticsError('insufficient_coins', message);
-  if (/already owned/i.test(message)) return new CosmeticsError('owned', message);
-  if (/not owned/i.test(message)) return new CosmeticsError('not_owned', message);
-  if (/sign in required/i.test(message)) return new CosmeticsError('sign_in_required', message);
-  if (/not available|cannot be bought/i.test(message)) return new CosmeticsError('unavailable', message);
-  return new CosmeticsError('network', message);
 }
 
 export class SupabaseCosmeticsRepository implements CosmeticsRepository {

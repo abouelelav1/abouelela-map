@@ -40,6 +40,8 @@ export interface ExpoPushMessage {
 
 export const EXPO_TOKEN_REGEX = /^(ExponentPushToken|ExpoPushToken)\[[A-Za-z0-9_-]+\]$/;
 export const EXPO_BATCH_SIZE = 100;
+/** Players handled per call of a broadcast; small enough for row caps and id-list URLs. */
+export const BROADCAST_CHUNK_SIZE = 200;
 
 export function isValidExpoPushToken(token: string): boolean {
   return EXPO_TOKEN_REGEX.test(token.trim());

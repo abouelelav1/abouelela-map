@@ -4,7 +4,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 
+import { collectPages } from './domain/paging';
 import {
+  BROADCAST_CHUNK_SIZE,
   buildExpoMessages,
   chunkArray,
   EXPO_BATCH_SIZE,
@@ -134,23 +136,36 @@ export async function sendBroadcastNotification(
 
   if (audience === 'self') {
     targetIds = [adminUserId];
-  } else if (audience === 'verified') {
-    const { data, error } = await db
-      .from('player_verifications')
-      .select('user_id')
-      .eq('status', 'approved')
-      .gt('expires_at', new Date().toISOString());
-    if (error) return fail(mapDbError(error) ?? 'unknown');
-    targetIds = [...new Set(((data ?? []) as { user_id: string }[]).map((r) => r.user_id))];
   } else {
-    const { data, error } = await db.from('profiles').select('id').limit(1000);
-    if (error) return fail(mapDbError(error) ?? 'unknown');
-    targetIds = [...new Set(((data ?? []) as { id: string }[]).map((r) => r.id))];
+    const nowIso = new Date().toISOString();
+    // Every page is ordered by primary key: without a stable order, pages can overlap or skip players.
+    const ids = await collectPages<string>(async (from, to) => {
+      if (audience === 'verified') {
+        const { data, error } = await db
+          .from('player_verifications')
+          .select('user_id')
+          .eq('status', 'approved')
+          .gt('expires_at', nowIso)
+          .order('id')
+          .range(from, to);
+        return error ? fail(mapDbError(error) ?? 'unknown') : ok(((data ?? []) as { user_id: string }[]).map((r) => r.user_id));
+      }
+      const { data, error } = await db.from('profiles').select('id').order('id').range(from, to);
+      return error ? fail(mapDbError(error) ?? 'unknown') : ok(((data ?? []) as { id: string }[]).map((r) => r.id));
+    });
+    if (!ids.ok) return fail(ids.error);
+    targetIds = [...new Set(ids.data)];
   }
 
-  if (!targetIds.length) return ok({ inserted: 0, pushed: 0 });
-  const res = await notifyPlayers(db, targetIds, payload);
-  return ok(res);
+  // Sent in chunks: the API returns at most 1,000 rows per call, so one big call would save every
+  // inbox row but push to only the first 1,000 devices.
+  const total = { inserted: 0, pushed: 0 };
+  for (const chunk of chunkArray(targetIds, BROADCAST_CHUNK_SIZE)) {
+    const res = await notifyPlayers(db, chunk, payload);
+    total.inserted += res.inserted;
+    total.pushed += res.pushed;
+  }
+  return ok(total);
 }
 
 export async function loadNotificationsDashboard(db: SupabaseClient): Promise<Result<NotificationsDashboardData>> {

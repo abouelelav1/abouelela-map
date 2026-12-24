@@ -554,6 +554,37 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('010: confirming the final completes the tournament with its winner', done.status === 'completed' && done.winner_registration_id === regs[n2]);
 }
 
+// =====================================================================================
+// MOBA PRO 014: direct tournament-match updates are limited to scheduling, and payment
+// fulfilment is service-role only.
+// =====================================================================================
+{
+  // The 010 block plays the whole bracket out, so use the finished final: it has both
+  // participants, a recorded winner and a score, which lets each guarded column be changed
+  // to a *different* value (a no-op update would not exercise the trigger).
+  const match = (await db.query(`select id, participant_a, participant_b, winner_id from public.tournament_matches
+    where participant_a is not null and participant_b is not null
+    order by round desc, position desc limit 1`)).rows[0];
+  check('014: a match exists to guard', Boolean(match?.id));
+
+  // Scheduling is the one field a direct UPDATE may still change (admin RLS allows it).
+  const rescheduled = await as('authenticated', ADMIN, `update public.tournament_matches set scheduled_at = now() + interval '1 day' where id = '${match.id}' returning id`);
+  check('014: an admin can reschedule directly', rescheduled.rows.length === 1);
+
+  // Outcomes and bracket wiring must always go through the audited RPCs.
+  await expectError('014: an admin cannot set a winner directly', () => as('authenticated', ADMIN, `update public.tournament_matches set winner_id = '${match.participant_a}' where id = '${match.id}'`));
+  await expectError('014: an admin cannot set a score directly', () => as('authenticated', ADMIN, `update public.tournament_matches set score_a = 2, score_b = 0 where id = '${match.id}'`));
+  await expectError('014: an admin cannot complete a match directly', () => as('authenticated', ADMIN, `update public.tournament_matches set status = 'disputed' where id = '${match.id}'`));
+  await expectError('014: an admin cannot rewire the bracket directly', () => as('authenticated', ADMIN, `update public.tournament_matches set next_match_id = '${match.id}' where id = '${match.id}'`));
+
+  // Players cannot touch matches at all: RLS filters the row out, so the UPDATE matches
+  // nothing rather than raising.
+  const playerUpdate = await as('authenticated', players[11], `update public.tournament_matches set scheduled_at = now() where id = '${match.id}' returning id`).catch(() => ({ rows: [] }));
+  check('014: players cannot update matches directly', playerUpdate.rows.length === 0);
+  await expectError('014: players cannot fulfil a payment order directly', () => as('authenticated', players[11], `select public._fulfill_payment_order(null::public.payment_orders)`));
+  await expectError('014: guests cannot fulfil a payment order directly', () => as('anon', null, `select public._fulfill_payment_order(null::public.payment_orders)`));
+}
+
 {
   // XP missions
   const mission = (await as('authenticated', ADMIN, `insert into public.xp_missions (slug, title, cadence, event_key, target_count, xp_reward)
@@ -1145,7 +1176,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
     && h.skills[0].description === 'Has two skills' && h.relations.strong.officialIds.length === 2 && h.ability[1] === 70);
   check("030: slugs match the app (Chang'e → change)", (await db.query(`select slug from public.official_heroes where official_id = 55`)).rows[0].slug === 'change');
 
-  const stats = (mt) => ({ data: { records: [{ data: { bigrank: '101', main_heroid: 133, main_hero: { data: { name: 'Hirara' } }, main_hero_win_rate: 0.530676, main_hero_appearance_rate: 0.008137, main_hero_ban_rate: 0.566949,
+  const stats = () => ({ data: { records: [{ data: { bigrank: '101', main_heroid: 133, main_hero: { data: { name: 'Hirara' } }, main_hero_win_rate: 0.530676, main_hero_appearance_rate: 0.008137, main_hero_ban_rate: 0.566949,
     sub_hero: [{ heroid: 55, hero_index: 1, increase_win_rate: 0.024111, hero_win_rate: 0.504489 }], sub_hero_last: [{ heroid: 69, hero_index: 1, increase_win_rate: -0.10, hero_win_rate: 0.49 }] } }] } });
   await db.query(`select public.official_ingest_stats($1::jsonb, 7::smallint, 0::smallint)`, [JSON.stringify(stats(0))]);
   await db.query(`select public.official_ingest_stats($1::jsonb, 7::smallint, 1::smallint)`, [JSON.stringify(stats(1))]);

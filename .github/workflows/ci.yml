@@ -28,6 +28,9 @@ jobs:
       - name: Validate offline game seed
         run: npm run validate-seed
 
+      - name: Lint
+        run: npm run lint
+
       - name: Typecheck shared, mobile & admin
         run: |
           npm --workspace @abouelela/shared run typecheck || npx tsc --noEmit -p packages/shared/tsconfig.json

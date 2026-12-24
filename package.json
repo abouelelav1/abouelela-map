@@ -11,6 +11,7 @@
     "mobile": "npm --workspace @abouelela/mobile run start",
     "admin": "npm --workspace @abouelela/admin run dev",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
     "test": "npm test --workspaces --if-present",
     "test:db": "node supabase/tests/rls.test.mjs",
     "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs",
@@ -19,11 +20,15 @@
     "validate-seed": "tsx scripts/validate-seed.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^24.19.5",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16"
   }

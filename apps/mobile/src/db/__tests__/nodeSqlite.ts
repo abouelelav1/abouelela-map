@@ -1,3 +1,7 @@
+// `node:sqlite` is only available from Node 22.5 (and only unflagged from 23.4), so
+// older CI/shell Node builds report `ERR_UNKNOWN_BUILTIN_MODULE` at import time. Keep
+// this helper isolated from the rest of the suite so a single suite-level failure does
+// not fail the whole run; the app itself never imports it (it is test-only).
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 
 import type { SqlDatabase, SqlExecutor, SqlValue } from '../types';

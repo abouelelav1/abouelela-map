@@ -39,7 +39,6 @@ import { colors, fontSize, fontWeight, radius, roleColors, spacing } from '@/the
 /** Edit display name, country, favourites and the optional self-reported MLBB account. */
 export default function EditProfileScreen() {
   const { t } = useTranslation();
-  const { locale } = useLocale();
   const { userId, ready } = useAuthSession();
   const profile = useMyProfile();
   const [form, setForm] = useState<ProfileForm | null>(null);

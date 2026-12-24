@@ -38,6 +38,18 @@ export async function getNextDataVersionNumber(db: SupabaseClient): Promise<Resu
   return ok(typeof latest === 'number' ? latest + 1 : 1);
 }
 
+/**
+ * Highest version that is actually published. The export endpoint must stamp a version the
+ * app can resolve in `data_versions`; `getNextDataVersionNumber` would label the download
+ * with a version that does not exist yet (and can collide with an unpublished draft).
+ */
+export async function getLatestPublishedDataVersionNumber(db: SupabaseClient): Promise<Result<number>> {
+  const { data, error } = await db.from('data_versions').select('version').eq('is_published', true).order('version', { ascending: false }).limit(1);
+  if (error) return fail(mapDbError(error) ?? 'unknown');
+  const latest = data?.[0]?.version;
+  return ok(typeof latest === 'number' ? latest : 1);
+}
+
 export async function publishDataVersion(db: SupabaseClient, write: DataVersionWrite): Promise<Result<{ id: number; version: number; checksum: string }>> {
   const { data, error } = await db.from('data_versions').insert(write).select('id,version,checksum').single();
   if (error) return fail(mapDbError(error) ?? 'unknown');
@@ -180,7 +192,7 @@ interface DbLaneGuide {
 
 export async function exportPublishedDataset(db: SupabaseClient): Promise<Result<GameDataset>> {
   const [
-    nextVersionRes,
+    publishedVersionRes,
     versionsRes,
     heroesRes,
     skillsRes,
@@ -192,7 +204,7 @@ export async function exportPublishedDataset(db: SupabaseClient): Promise<Result
     buildsRes,
     laneGuidesRes,
   ] = await Promise.all([
-    getNextDataVersionNumber(db),
+    getLatestPublishedDataVersionNumber(db),
     db.from('game_versions').select('id,name,released_at,is_current,notes').eq('is_published', true).order('released_at', { ascending: false }),
     db.from('heroes').select('*').eq('is_published', true).is('deleted_at', null).order('id'),
     db.from('hero_skills').select('*').order('hero_id').order('slot'),
@@ -215,7 +227,7 @@ export async function exportPublishedDataset(db: SupabaseClient): Promise<Result
       .order('lane'),
   ]);
 
-  if (!nextVersionRes.ok) return fail(nextVersionRes.error);
+  if (!publishedVersionRes.ok) return fail(publishedVersionRes.error);
 
   const firstError =
     versionsRes.error ??
@@ -385,7 +397,7 @@ export async function exportPublishedDataset(db: SupabaseClient): Promise<Result
 
   return ok(
     assemblePublishedDataset({
-      nextDataVersion: nextVersionRes.data,
+      dataVersion: publishedVersionRes.data,
       gameVersions,
       heroes,
       heroSkills,

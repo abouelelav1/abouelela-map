@@ -22,9 +22,9 @@ import { fileURLToPath } from 'node:url';
 
 import {
   canonicalJson,
+  DATASET_SCHEMA_VERSION,
   gameDatasetSchema,
   HERO_ROLES,
-  LANES,
   STAT_KEYS,
   type BattleSpell,
   type Hero,
@@ -377,7 +377,7 @@ export function mergeFacts(seed: Seed, raw: RawData, translations: Translations)
     ...seed,
     meta: {
       ...seed.meta,
-      schemaVersion: 2,
+      schemaVersion: DATASET_SCHEMA_VERSION,
       dataVersion: Math.max(seed.meta.dataVersion, 4),
       generatedAt: raw.scrapedAt.replace(/\.\d+Z$/, 'Z'),
       disclaimer: {

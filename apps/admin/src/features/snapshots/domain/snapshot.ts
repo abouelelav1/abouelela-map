@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 
 import {
+  canonicalJson,
+  DATASET_SCHEMA_VERSION,
   DISCLAIMER_AR,
   DISCLAIMER_EN,
   findDatasetIntegrityIssues,
@@ -164,7 +166,10 @@ export function buildDataVersionWrite(params: {
       generatedAt: publishedAt,
     },
   };
-  const checksum = computeSha256(JSON.stringify(payload));
+  // The mobile sync verifier hashes `canonicalJson(payload)` (see packages/shared/text.ts:
+  // Postgres jsonb does not preserve key order). Hashing `JSON.stringify` here would produce a
+  // checksum the app rejects, so the publisher must use the same canonical form.
+  const checksum = computeSha256(canonicalJson(payload));
   return {
     version: params.nextVersion,
     game_version_id: payload.meta.gameVersionId,
@@ -179,7 +184,8 @@ export function buildDataVersionWrite(params: {
 }
 
 export interface ExportTablesInput {
-  nextDataVersion: number;
+  /** Version stamped into `meta.dataVersion`. Must be a version that already exists. */
+  dataVersion: number;
   schemaVersion?: number;
   nowIso?: string;
   gameVersions: GameVersion[];
@@ -198,8 +204,8 @@ export function assemblePublishedDataset(input: ExportTablesInput): GameDataset 
   const currentVersion = input.gameVersions.find((v) => v.isCurrent)?.id ?? input.gameVersions[0]?.id ?? '1.0.0';
   return {
     meta: {
-      schemaVersion: input.schemaVersion ?? 3,
-      dataVersion: input.nextDataVersion,
+      schemaVersion: input.schemaVersion ?? DATASET_SCHEMA_VERSION,
+      dataVersion: input.dataVersion,
       gameVersionId: currentVersion,
       generatedAt: input.nowIso ?? new Date().toISOString(),
       disclaimer: { en: DISCLAIMER_EN, ar: DISCLAIMER_AR },

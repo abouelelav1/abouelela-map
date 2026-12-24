@@ -353,3 +353,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Hero details redesign (mockup): HD banner, EN — AR name, tier/role/META badges, share + bookmark, six bilingual tabs (overview, lore, skills, skins, builds, counters), skins strip, combat stats, skills, patch changes, official stats with rank/window pickers, official matchups.
 - Home: airy glass tab bar; championship carousel (LIVE / open registration, prize, countdown) replaces the slanted card.
 - 032: Grand Championship format — 5v5 + up to 2 verified substitutes, snake-seeded round-robin groups (BO3, win = 1 point), standings (`get_group_standings`), cross-seeded playoff bracket (`generate_playoffs`), admin match scheduling, captain line-up swaps. App: Groups tab with standings and group matches, Playoffs tab, today's matches. Admin: format/groups fields, draw groups, generate playoffs, schedule matches.
+
+## 2026-12-24 — Review fixes (Arena patch, checked and corrected)
+- Admin-published datasets now use the checksum (`canonicalJson`) and schema version (`DATASET_SCHEMA_VERSION`) the app verifies; before, the app rejected every one.
+- Verification cache is per account, and the old device-wide entry is deleted.
+- Migration 034: the 014 match guard was `security definer`, so it never blocked anything. Now direct result edits are refused. **Not applied to the live database yet.**
+- Broadcasts reach every player: ordered paging plus chunks of 200 (one big call saved inbox rows but pushed to at most 1,000 devices).
+- Safe parsing of stored JSON, session-restore failure handled, billing stub reported as "unavailable".
+- ESLint in CI, `packages/shared` tests, portable test runner (`file://` import so it also runs on Windows). Unused home and profile code removed, with no visual change.

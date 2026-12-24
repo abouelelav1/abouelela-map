@@ -1,3 +1,5 @@
+import { DATASET_SCHEMA_VERSION } from '@abouelela/shared';
+
 import type { SqlDatabase } from './types';
 
 /**
@@ -8,7 +10,7 @@ import type { SqlDatabase } from './types';
 export const LOCAL_SCHEMA_VERSION = 2;
 
 /** Highest `data_versions.schema_version` this build of the app understands. */
-export const SUPPORTED_DATASET_SCHEMA_VERSION = 2;
+export const SUPPORTED_DATASET_SCHEMA_VERSION = DATASET_SCHEMA_VERSION;
 
 const V1 = `
 CREATE TABLE IF NOT EXISTS meta (

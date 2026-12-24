@@ -6,7 +6,6 @@ import { router, type Href } from 'expo-router';
 import {
   BadgeCheck,
   Globe,
-  Plus,
   Search,
   Shield,
   ShieldAlert,

@@ -11,11 +11,18 @@ Independent companion platform for **Mobile Legends: Bang Bang** — not affilia
 | `packages/shared` | Shared TypeScript types, Zod schemas, constants and seed data |
 | `supabase` | PostgreSQL migrations, RLS policies, DB tests and Edge Functions |
 
+## Prerequisites
+
+- **Node.js `>=22.13`** (pinned in `.nvmrc`; CI uses Node 22). The test tooling needs `node:sqlite`
+  (Node 22.5+) and Node's built-in `--test` glob expansion, so Node 20 cannot run the suites.
+- npm 10+.
+
 ## Getting started
 
 ```bash
 npm install
-cp .env.example apps/mobile/.env   # fill in the public Supabase URL + anon key
+cp .env.example apps/mobile/.env              # public Supabase URL + anon key
+cp apps/admin/.env.example apps/admin/.env.local   # only needed for the admin dashboard
 npm run mobile
 ```
 

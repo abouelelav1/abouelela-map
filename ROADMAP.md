@@ -18,19 +18,19 @@
 ## Where the product stands (2026-12-19)
 
 **Done**
-- Offline game intelligence: 133 heroes, 541 skills (Arabic translated), 104 items, emblems, spells, counters, builds, lane guides; SQLite with versioned sync; search, compare, Draft Assistant.
+- Offline game intelligence: 134 heroes, 545 skills (Arabic translated), 104 items, emblems, spells, counters, builds, lane guides; SQLite with versioned sync; search, compare, Draft Assistant.
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–017 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–034 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
-- Push: tokens are stored (`push_tokens`, `upsert_push_token`) but the app does not request permission or register a token yet (`expo-notifications` is not installed); the admin dispatcher has no device to reach.
+- Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
 - Scheduled jobs (`expire_player_verifications`, `finalize_stale_match_reports`) need `pg_cron` enabled on the Supabase project.
 - A Supabase project exists (`uerqdkomfleopohkzceb`) and an Expo project (`laden1/moba-pro`), but which migrations are applied there has not been checked; everything is verified in CI against PGlite.
-- Editorial depth: guides for 12 / 133 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–013, 016 and 017; tournaments admin flows (014 guards) have no dedicated DB tests yet.
+- Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
+- DB tests cover 001–034, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 

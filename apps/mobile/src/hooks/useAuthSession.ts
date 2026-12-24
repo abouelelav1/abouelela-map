@@ -15,11 +15,21 @@ export function useAuthSession(): { session: Session | null; userId: string | nu
   useEffect(() => {
     if (!client) return;
     let mounted = true;
-    void client.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      setSession(data.session);
-      setReady(true);
-    });
+    void client.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!mounted) return;
+        setSession(data.session);
+        setReady(true);
+      })
+      .catch((error: unknown) => {
+        // A failed restore must not surface as an unhandled rejection, and must not leave
+        // `ready` false forever — every session-gated screen waits on it.
+        if (!mounted) return;
+        if (__DEV__) console.warn('[auth] could not restore the session', error);
+        setSession(null);
+        setReady(true);
+      });
     const { data } = client.auth.onAuthStateChange((_event, next) => setSession(next));
     return () => {
       mounted = false;

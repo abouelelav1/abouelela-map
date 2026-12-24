@@ -8,5 +8,6 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "seed/**/*.json"]
+  "include": ["src/**/*.ts", "seed/**/*.json"],
+  "exclude": ["src/**/__tests__/**"]
 }

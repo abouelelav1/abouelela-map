@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Updates from 'expo-updates';
 import { DevSettings, I18nManager, Platform } from 'react-native';
 
+import { parseStoredJson } from './storedJson';
+
 const RELOAD_GUARD_KEY = 'abouelela.rtl-reload-guard';
 const RELOAD_GUARD_WINDOW_MS = 15_000;
 
@@ -43,8 +45,8 @@ export async function applyLayoutDirection(wantRTL: boolean): Promise<boolean> {
   const target = wantRTL ? 'rtl' : 'ltr';
   const raw = await AsyncStorage.getItem(RELOAD_GUARD_KEY);
   if (raw) {
-    const guard = JSON.parse(raw) as { target: string; at: number };
-    if (guard.target === target && Date.now() - guard.at < RELOAD_GUARD_WINDOW_MS) {
+    const guard = parseStoredJson<{ target: string; at: number } | null>(raw, null);
+    if (guard?.target === target && Date.now() - guard.at < RELOAD_GUARD_WINDOW_MS) {
       return false;
     }
   }
