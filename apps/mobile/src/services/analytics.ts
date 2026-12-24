@@ -16,6 +16,7 @@ export type AnalyticsEvent =
   | { name: 'cosmetic_purchase_started'; slug: string; currency: 'coins' | 'egp' }
   | { name: 'cosmetic_purchased'; slug: string }
   | { name: 'cosmetic_equipped'; slug: string }
+  | { name: 'rewarded_ad'; slug: string; result: string }
   | { name: 'build_viewed'; buildId: string; mine: boolean }
   | { name: 'build_saved'; heroId: string; isNew: boolean; synced: boolean }
   | { name: 'build_deleted' }
@@ -63,8 +64,8 @@ const INSTALL_KEY = 'mobapro.analytics.install.v1';
 const MAX = 200;
 
 /**
- * Local-first analytics: events go to a bounded on-device buffer (debug panel) and an offline
- * queue that `flush` uploads in batches of 50 through `log_analytics_events` (migration 020).
+ * Local-first analytics: events go to an offline queue (and, in development only, to a bounded
+ * buffer for the debug panel) that `flush` uploads in batches of 50 through `log_analytics_events` (migration 020).
  * Nothing personal is sent: a random install id, the event name, the screen with ids masked and
  * flat props without ids. The account id is attached by the server from the session.
  */
@@ -101,6 +102,8 @@ class LocalAnalyticsService implements AnalyticsService {
   flush(): Promise<void> {
     if (this.flushing) return this.flushing;
     this.flushing = (async () => {
+      // Earlier versions kept the player's last 200 events on the phone.
+      if (!__DEV__) await AsyncStorage.removeItem(KEY);
       const supabase = getSupabaseClient();
       if (!supabase) return;
       await this.writing;
@@ -143,10 +146,12 @@ class LocalAnalyticsService implements AnalyticsService {
     if (__DEV__) console.debug('[analytics]', event.name, event);
     this.writing = this.writing
       .then(async () => {
-        const buffer = await this.load();
-        buffer.push({ ...event, at: new Date().toISOString() });
-        if (buffer.length > MAX) buffer.splice(0, buffer.length - MAX);
-        await AsyncStorage.setItem(KEY, JSON.stringify(buffer));
+        if (__DEV__) {
+          const buffer = await this.load();
+          buffer.push({ ...event, at: new Date().toISOString() });
+          if (buffer.length > MAX) buffer.splice(0, buffer.length - MAX);
+          await AsyncStorage.setItem(KEY, JSON.stringify(buffer));
+        }
         const queued: QueuedEvent = {
           name: event.name,
           at: new Date().toISOString(),

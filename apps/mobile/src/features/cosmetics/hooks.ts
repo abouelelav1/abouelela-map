@@ -7,6 +7,7 @@ import { purchaseOutcome, type CosmeticPurchaseOutcome } from '@/domain/cosmetic
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { CosmeticsError, getCosmeticsRepository } from '@/repositories';
 import { analytics } from '@/services/analytics';
+import { getAdsService, type RewardedResult } from '@/services/ads';
 import { cosmeticProductId, getBillingService } from '@/services/billing';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 
@@ -14,6 +15,7 @@ export const cosmeticKeys = {
   catalogue: ['cosmetics', 'catalogue'] as const,
   wallet: (userId: string | null) => ['cosmetics', 'wallet', userId] as const,
   owned: (userId: string | null) => ['cosmetics', 'owned', userId] as const,
+  adViews: (userId: string | null) => ['cosmetics', 'ad-views', userId] as const,
 };
 
 export function useCosmeticsCatalogue() {
@@ -97,6 +99,41 @@ export function usePurchaseCosmetic() {
     },
     onError: (error) => {
       if (error instanceof CosmeticsError && error.code === 'price_changed') void queryClient.invalidateQueries({ queryKey: cosmeticKeys.catalogue });
+    },
+  });
+}
+
+export function useAdViews() {
+  const { userId, ready } = useAuthSession();
+  return useQuery({
+    queryKey: cosmeticKeys.adViews(userId),
+    queryFn: () => getCosmeticsRepository().listAdViews(userId),
+    enabled: ready && getAdsService().isAvailable(),
+  });
+}
+
+/** Google's callback reaches the server a moment after the ad closes. */
+const AD_CREDIT_DELAYS = [1500, 5000, 12000];
+
+/** Shows a rewarded ad, then re-reads what the server counted. */
+export function useWatchAd() {
+  const queryClient = useQueryClient();
+  const { userId } = useAuthSession();
+  return useMutation({
+    mutationFn: async (item: CosmeticItem): Promise<RewardedResult> => {
+      if (!userId) throw new CosmeticsError('sign_in_required');
+      const result = await getAdsService().showRewarded({ userId, cosmeticId: item.id });
+      analytics.track({ name: 'rewarded_ad', slug: item.slug, result });
+      return result;
+    },
+    onSuccess: (result) => {
+      if (result !== 'watched') return;
+      for (const ms of AD_CREDIT_DELAYS) {
+        setTimeout(() => {
+          void queryClient.invalidateQueries({ queryKey: cosmeticKeys.adViews(userId) });
+          void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
+        }, ms);
+      }
     },
   });
 }

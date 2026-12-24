@@ -1660,5 +1660,49 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('042: Pro of others is private', (await as('authenticated', Q, `select 1 from public.pro_entitlements`)).rows.length === 0);
 }
 
+// 043: protected Pro content, rewarded ads, avatar list, analytics flood -----------------------
+{
+  const P = '00000000-0000-0000-0000-000000004301';
+  const Q = '00000000-0000-0000-0000-000000004302';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Paying"}'), ('${Q}', '{"display_name":"Free"}')`);
+  const read = async (who) => (await as('authenticated', who, `select kind, slug, body from public.premium_content`)).rows;
+  await db.exec(`insert into public.pro_entitlements values ('${P}', now() + interval '1 day', 'admin')`);
+  const content = await read(P);
+  check('043: Pro players read the 4 lessons and 5 plans', content.length === 9);
+  check('043: Pro lessons are complete', content.filter((r) => r.kind === 'lesson').every((r) => r.body.blocks.length > 3 && r.body.quiz.length === 3 && r.body.quiz.every((q) => q.options[q.answer] && q.why)));
+  check('043: role plans have three phases', content.filter((r) => r.kind === 'role_plan').every((r) => r.body.plan.length === 3 && r.body.plan.every((p) => p.steps.length > 0)));
+  check('043: other players get nothing', (await read(Q)).length === 0);
+  await expectError('043: guests are refused', () => as('anon', null, `select 1 from public.premium_content`));
+  await expectError('043: nobody edits it from the app', () => as('authenticated', P, `update public.premium_content set body = '{}'`));
+  await db.exec(`update public.pro_entitlements set active_until = now() - interval '1 second' where user_id = '${P}'`);
+  check('043: an expired Pro is locked again', (await read(P)).length === 0);
+
+  const make = async (slug, ads) => (await db.query(`insert into public.cosmetic_items (slug, type, name_ar, name_en, rarity, price_coins, price_ads, is_active, preview_config_json)
+    values ('${slug}', 'banner', 'بانر', 'Banner', 'epic', 500, ${ads}, true, '{"stops":["#111111","#222222"]}') returning id`)).rows[0].id;
+  const item = await make('ads-banner', 3);
+  const other = await make('coins-banner', null);
+  const view = async (tx, who = Q, what = item) => (await db.query(`select public.record_ad_view('${who}', '${what}', '${tx}') as r`)).rows[0].r;
+  await expectError('043: the app cannot report a view', () => as('authenticated', Q, `select public.record_ad_view('${Q}', '${item}', 'hack-000001')`));
+  await expectError('043: the app cannot insert a view', () => as('authenticated', Q, `insert into public.ad_views values ('hack-000002', '${Q}', '${item}')`));
+  check('043: a verified view counts once', (await view('tx-000001')) === 'counted' && (await view('tx-000001')) === 'duplicate');
+  check('043: items without the option are refused', (await view('tx-000009', Q, other)) === 'not_offered');
+  check('043: the last view unlocks the item', (await view('tx-000002')) === 'counted' && (await view('tx-000003')) === 'unlocked');
+  check('043: the item is owned, no Coins given', (await db.query(`select source::text from public.user_cosmetics where user_id = '${Q}' and cosmetic_id = '${item}'`)).rows[0]?.source === 'ad_reward'
+    && !(await db.query(`select 1 from public.wallet_transactions where user_id = '${Q}'`)).rows.length);
+  check('043: no more views after that', (await view('tx-000004')) === 'owned');
+  check('043: views of others are private', (await as('authenticated', P, `select 1 from public.ad_views`)).rows.length === 0);
+  await db.exec(`update public.cosmetic_items set price_ads = 50 where id = '${item}'`);
+  const results = [];
+  for (let i = 0; i < 21; i++) results.push(await view(`day-0000${i}`, P));
+  check('043: 20 views a day at most', results.slice(0, 20).every((r) => r === 'counted') && results[20] === 'daily_limit');
+
+  await as('authenticated', P, `insert into storage.objects (bucket_id, name) values ('avatars', '${P}/avatar-43.jpg')`);
+  const list = async (role, who) => (await as(role, who, `select 1 from storage.objects where bucket_id = 'avatars' and name like '${P}/%'`)).rows.length;
+  check('043: only the owner lists avatar files', (await list('authenticated', P)) === 1 && (await list('authenticated', Q)) === 0 && (await list('anon', null)) === 0);
+
+  await db.exec(`insert into public.analytics_events (install_id, name, occurred_at) select gen_random_uuid(), 'app_open', now() from generate_series(1, 20000)`);
+  await expectError('043: invented install ids cannot flood analytics', () => as('anon', null, `select public.log_analytics_events(gen_random_uuid(), 'android', '1.1.0', '[{"name":"app_open"}]')`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

@@ -4,8 +4,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { RoleIcon } from '@/components/ui/RoleIcon';
 import { useHeroes } from '@/db';
-import { getRole, ROLES, type Role } from '@/domain/academy/roles';
-import { usePro } from '@/features/academy/hooks';
+import { getRole, ROLES, type Role, type RolePlan } from '@/domain/academy/roles';
+import { usePremium, usePro } from '@/features/academy/hooks';
+import { PremiumState } from '@/features/academy/PremiumState';
 import { ProLock } from '@/features/academy/ProLock';
 import { roleText } from '@/features/academy/RolePosters';
 import { ac, acRadius } from '@/features/academy/theme';
@@ -44,6 +45,17 @@ function Steps({ items }: { items: string[] }) {
     <View key={x} style={styles.point}>
       <AcText face="bold" color={ac.moss}>{`${i + 1}.`}</AcText>
       <AcText style={styles.flex}>{x}</AcText>
+    </View>
+  ));
+}
+
+function Plan({ slug }: { slug: string }) {
+  const plan = usePremium<{ plan: RolePlan }>('role_plan', slug, true);
+  if (!plan.data) return <PremiumState failed={plan.isError} onRetry={() => void plan.refetch()} />;
+  return plan.data.plan.map((p) => (
+    <View key={p.phase} style={styles.block}>
+      <AcText face="display" size={22} color={ac.moss}>{p.phase}</AcText>
+      <Steps items={p.steps} />
     </View>
   ));
 }
@@ -98,12 +110,7 @@ function RoleDetail({ role }: { role: Role }) {
       <View style={styles.block}>
         <AcText face="display" size={26} header>خطة الجيم كاملة</AcText>
         {pro ? (
-          role.plan.map((p) => (
-            <View key={p.phase} style={styles.block}>
-              <AcText face="display" size={22} color={ac.moss}>{p.phase}</AcText>
-              <Steps items={p.steps} />
-            </View>
-          ))
+          <Plan slug={role.slug} />
         ) : (
           <ProLock text={`تعمل إيه مع ${role.name} في أول الجيم ونصه وآخره، خطوة خطوة. موجودة لمشتركين برو.`} />
         )}

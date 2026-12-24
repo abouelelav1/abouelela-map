@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import { priceKindOf, validateShopItem, type ShopItemInput } from './shop';
 
 const base: ShopItemInput = {
-  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300,
+  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300, adViews: 0,
   sortOrder: 60, stops: ['#FDE68A', '#B45309', '', ''], glow: '#FBBF24', textColor: '', ornament: 'crown', icon: '', animated: true,
 };
 const error = (patch: Partial<ShopItemInput>) => {
@@ -21,6 +21,9 @@ describe('admin shop domain', () => {
     const egp = validateShopItem({ ...base, priceKind: 'egp', price: 29.99 });
     assert.ok(egp.ok);
     assert.deepEqual([egp.data.priceCoins, egp.data.priceEgp], [null, 29.99]);
+    const withAds = validateShopItem({ ...base, adViews: 5 });
+    assert.ok(withAds.ok && withAds.data.priceAds === 5 && withAds.data.priceCoins === 300);
+    assert.deepEqual(validateShopItem({ ...base, adViews: 51 }), { ok: false, error: 'bad_ads' });
     const reward = validateShopItem({ ...base, priceKind: 'reward', price: Number.NaN });
     assert.ok(reward.ok);
     assert.deepEqual([reward.data.priceCoins, reward.data.priceEgp], [null, null]);

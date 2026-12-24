@@ -36,6 +36,7 @@ const ERRORS: Record<string, Pair> = {
   bad_name: ['الاسم بالعربي والإنجليزي مطلوب (2–48 حرف).', 'Arabic and English names are required (2–48).'],
   bad_type: ['اختار نوع من القايمة.', 'Choose a type.'],
   bad_rarity: ['اختار ندرة من القايمة.', 'Choose a rarity.'],
+  bad_ads: ['عدد الإعلانات من 0 لـ 50.', 'Ads: 0 to 50.'],
   bad_price: ['السعر لازم يكون أكبر من صفر، والكوينز رقم صحيح.', 'The price must be above zero; Coins are whole numbers.'],
   bad_color: ['الألوان بصيغة ‎#RRGGBB‎.', 'Colours use #RRGGBB.'],
   bad_stops: ['محتاج من لونين لـ 4 ألوان. اللقب محتاج لون نص.', 'Use 2–4 colours. A title needs a text colour.'],
@@ -112,6 +113,10 @@ function Fields({ isAr, item }: { isAr: boolean; item?: ShopItemRow }) {
       <div>
         <label className={LABEL}>{tr(['السعر', 'Price'])}</label>
         <input name="price" type="number" min={0} step="0.01" defaultValue={item?.price_coins ?? item?.price_egp ?? ''} className={INPUT} />
+      </div>
+      <div>
+        <label className={LABEL}>{tr(['أو بكام إعلان؟ (0 = لأ)', 'Or how many ads? (0 = no)'])}</label>
+        <input name="ad_views" type="number" min={0} max={50} required defaultValue={item?.price_ads ?? 0} className={INPUT} />
       </div>
       <div>
         <label className={LABEL}>{tr(['الترتيب', 'Order'])}</label>

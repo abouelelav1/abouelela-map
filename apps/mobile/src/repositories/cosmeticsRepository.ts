@@ -26,6 +26,8 @@ export interface CosmeticsRepository {
    */
   purchaseWithCoins(item: CosmeticItem, idempotencyKey: string): Promise<void>;
   listOwned(userId: string | null): Promise<OwnedCosmetic[]>;
+  /** Verified rewarded-ad views per cosmetic id. */
+  listAdViews(userId: string | null): Promise<Record<string, number>>;
   /**
    * Sends a successful Google Play purchase to the backend, which verifies the token with
    * Google and grants the item. Nothing is granted on the device.
@@ -57,6 +59,7 @@ export function mapCosmeticRow(r: Row): CosmeticItem {
     rarity: r.rarity,
     priceCoins: r.price_coins === null ? null : Number(r.price_coins),
     priceEgp: r.price_egp === null ? null : Number(r.price_egp),
+    priceAds: r.price_ads === null || r.price_ads === undefined ? null : Number(r.price_ads),
     previewConfig: r.preview_config_json ?? {},
     sortOrder: Number(r.sort_order ?? 100),
   });
@@ -114,6 +117,15 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     );
   }
 
+  async listAdViews(userId: string | null): Promise<Record<string, number>> {
+    if (!userId) return {};
+    const { data, error } = await this.client.from('ad_views').select('cosmetic_id').eq('user_id', userId);
+    if (error) throw new CosmeticsError('network', error.message);
+    const out: Record<string, number> = {};
+    for (const r of data ?? []) out[String(r.cosmetic_id)] = (out[String(r.cosmetic_id)] ?? 0) + 1;
+    return out;
+  }
+
   async verifyPlayPurchase(_userId: string, item: CosmeticItem, purchase: PlayPurchaseRef): Promise<void> {
     if (item.priceEgp === null) throw new CosmeticsError('unavailable');
     // The Edge Function checks the token with Google Play and fulfils the order with the
@@ -155,6 +167,10 @@ export class BundledCosmeticsRepository implements CosmeticsRepository {
 
   async purchaseWithCoins(): Promise<void> {
     throw new CosmeticsError('sign_in_required');
+  }
+
+  async listAdViews(): Promise<Record<string, number>> {
+    return {};
   }
 
   async listOwned(): Promise<OwnedCosmetic[]> {

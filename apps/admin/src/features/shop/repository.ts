@@ -16,6 +16,7 @@ export interface ShopItemRow {
   rarity: CosmeticRarity;
   price_coins: number | null;
   price_egp: number | null;
+  price_ads: number | null;
   preview_config_json: CosmeticPreviewConfig;
   is_active: boolean;
   sort_order: number;
@@ -24,7 +25,7 @@ export interface ShopItemRow {
 export async function loadShopItems(db: SupabaseClient): Promise<Result<ShopItemRow[]>> {
   const { data, error } = await db
     .from('cosmetic_items')
-    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,preview_config_json,is_active,sort_order')
+    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,price_ads,preview_config_json,is_active,sort_order')
     .is('deleted_at', null)
     .order('type')
     .order('sort_order')
@@ -39,6 +40,7 @@ function row(item: ValidShopItem) {
     rarity: item.rarity,
     price_coins: item.priceCoins,
     price_egp: item.priceEgp,
+    price_ads: item.priceAds,
     preview_config_json: item.preview,
     sort_order: item.sortOrder,
   };

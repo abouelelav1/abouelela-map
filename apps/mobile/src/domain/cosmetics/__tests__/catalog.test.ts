@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { canBuy, levelFromXp, resolveLoadout, sortCatalogue } from '../catalog';
+import { adOffer, canBuy, levelFromXp, resolveLoadout, sortCatalogue } from '../catalog';
 
 const raw = JSON.parse(readFileSync(new URL('../../../../../../packages/shared/seed/cosmetics.json', import.meta.url), 'utf8')) as {
   items: Omit<CosmeticItem, 'id'>[];
@@ -59,5 +59,17 @@ describe('cosmetics domain', () => {
     assert.deepEqual(levelFromXp(0), { level: 1, progress: 0, nextAt: 500 });
     assert.deepEqual(levelFromXp(750), { level: 2, progress: 0.5, nextAt: 1000 });
     assert.equal(levelFromXp(10_000_000).level, 100);
+  });
+});
+
+describe('rewarded ads', () => {
+  const item = { id: 'c1', slug: 'galaxy', priceAds: 5 };
+  const context = { signedIn: true, adsAvailable: true, owned: [], views: { c1: 2 } };
+  it('is offered only when it can work', () => {
+    assert.deepEqual(adOffer(item, context), { watched: 2, needed: 5 });
+    assert.equal(adOffer({ ...item, priceAds: null }, context), null);
+    assert.equal(adOffer(item, { ...context, signedIn: false }), null);
+    assert.equal(adOffer(item, { ...context, adsAvailable: false }), null);
+    assert.equal(adOffer(item, { ...context, owned: [{ cosmeticId: 'c1', type: 'banner', isEquipped: false, acquiredAt: '2026-01-01T00:00:00.000Z' }] }), null);
   });
 });

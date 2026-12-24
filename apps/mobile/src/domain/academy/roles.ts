@@ -15,8 +15,10 @@ export type Role = {
   beats: string;
   losesTo: string;
   names: { game: string; name: string }[];
-  plan: { phase: string; steps: string[] }[];
 };
+
+/** The game plan of a role is Pro content and comes from the server (premium_content). */
+export type RolePlan = { phase: string; steps: string[] }[];
 
 export const ROLES: Role[] = [
   {
@@ -37,11 +39,6 @@ export const ROLES: Role[] = [
       { game: "Wild Rift", name: "Support" },
       { game: "Honor of Kings", name: "Roaming" },
     ],
-    plan: [
-      { phase: "أول الجيم", steps: ["ساعد الميد يخلّص أول موجة", "امشي مع الجانجلر على أول لاين ضعيف", "اكشف النهر قبل أول وحش كبير"] },
-      { phase: "نص الجيم", steps: ["خليك قريب من الرامي أو الساحر", "ابدأ القتال بس لو عددكم أكتر", "كشّف الجانجل بتاع الخصم مع الفريق"] },
-      { phase: "آخر الجيم", steps: ["متموتش قبل الوحش المتأخر", "وفّر مهارة التثبيت للرامي أو القاتل", "اقف بين خصمك وخطك الخلفي"] },
-    ],
   },
   {
     slug: "fighter",
@@ -60,11 +57,6 @@ export const ROLES: Role[] = [
       { game: "Mobile Legends", name: "EXP Lane" },
       { game: "Wild Rift", name: "Baron Lane" },
       { game: "Honor of Kings", name: "Clash Lane" },
-    ],
-    plan: [
-      { phase: "أول الجيم", steps: ["ركّز على الضربة الأخيرة والمستوى", "ثبّت اللاين قريب من برجك لو خصمك أقوى", "انزل النهر بس لو موجتك خلصت"] },
-      { phase: "نص الجيم", steps: ["اكسر أول برج في اللاين", "اضغط اللاين البعيد عن الوحش الكبير", "ارجع للفريق قبل القتال مش بعده"] },
-      { phase: "آخر الجيم", steps: ["زق لاين جانبي وشد مدافع", "ادخل على الخط الخلفي من الجنب", "متموتش لوحدك في الجنب والوحش عايش"] },
     ],
   },
   {
@@ -85,11 +77,6 @@ export const ROLES: Role[] = [
       { game: "Wild Rift", name: "Mid Lane" },
       { game: "Honor of Kings", name: "Mid Lane" },
     ],
-    plan: [
-      { phase: "أول الجيم", steps: ["خلّص الموجة أسرع من خصمك", "اتحرك مع التانك على لاين جانبي", "احتفظ بمهارة هروب لو الجانجلر مختفي"] },
-      { phase: "نص الجيم", steps: ["احمي برج الميد لأنه بيفتح الخريطة", "كن موجود عند كل وحش كبير", "كشّف الأحراش بمهارة رخيصة"] },
-      { phase: "آخر الجيم", steps: ["مهارتك الكبيرة للي التانك مسكه", "نضّف الموجات لو بتدافعوا", "متبانش في الأول، خلي الخصم يدوّر عليك"] },
-    ],
   },
   {
     slug: "assassin",
@@ -109,11 +96,6 @@ export const ROLES: Role[] = [
       { game: "Wild Rift", name: "Jungle" },
       { game: "Honor of Kings", name: "Jungling" },
     ],
-    plan: [
-      { phase: "أول الجيم", steps: ["ابدأ بالباف اللي بطلك محتاجه", "خلّص نص الجانجل وبص على اللاينات", "كن عند أول وحش كبير في ميعاده"] },
-      { phase: "نص الجيم", steps: ["اسرق وحوش الخصم لو شايفه بعيد", "ادخل على اللي ماشي لوحده", "بعد كل قتلة خد هدف"] },
-      { phase: "آخر الجيم", steps: ["وفّر مهارة الخطف للوحش المتأخر", "استنى مهارات التثبيت تخلص", "هدفك الرامي، مش أقرب واحد"] },
-    ],
   },
   {
     slug: "marksman",
@@ -132,11 +114,6 @@ export const ROLES: Role[] = [
       { game: "Mobile Legends", name: "Gold Lane" },
       { game: "Wild Rift", name: "Dragon Lane" },
       { game: "Honor of Kings", name: "Farm Lane" },
-    ],
-    plan: [
-      { phase: "أول الجيم", steps: ["جمّع ذهب وخليك قريب من برجك", "متدخلش قتال من غير التانك", "ارجع اشتري لما ذهبك يكفي سلاح كامل"] },
-      { phase: "نص الجيم", steps: ["اكسر أول برج بعد أي قتلة", "خد موجات اللاين الأقرب للفريق", "امشي ورا التانك مش قدامه"] },
-      { phase: "آخر الجيم", steps: ["متظهرش لوحدك خالص", "كل ثانية انت عايش فيها ضرر للفريق", "البرج قبل الأبطال لو الطريق فاضي"] },
     ],
   },
 ];
