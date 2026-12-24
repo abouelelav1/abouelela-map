@@ -1,54 +1,23 @@
 import { Image } from 'expo-image';
-import { Ionicons } from '@expo/vector-icons';
-import type { Hero, HeroCounter } from '@abouelela/shared';
 import { useRouter, type Href } from 'expo-router';
-import { useMemo } from 'react';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import {
-  BrandBanner,
-  DataSourceBadge,
-  EffectivenessBar,
-  EmptyState,
-  ErrorState,
-  GlowRing,
-  GradientBackground,
-  GradientButton,
-  GradientCard,
-  HeroArtwork,
-  HeroAvatar,
-  HeroCard,
-  RatingRing,
-  RoleBadge,
-  SearchBar,
-  SectionHeader,
-  SkeletonBlock,
-  SkeletonCard,
-  StatTile,
-} from '@/components/ui';
-import { useAllCounters, useCurrentGameVersion, useFeaturedHeroes, useHeroes, useItems } from '@/db';
-import { heroGuideScore } from '@/features/hero/score';
-import { FeaturedTournamentCard } from '@/features/home/FeaturedTournamentCard';
+import { GradientBackground, SearchBar, SectionHeader, SkeletonBlock, StatTile } from '@/components/ui';
+import { useAllCounters, useCurrentGameVersion, useHeroes, useItems } from '@/db';
 import { PlayerSummaryCard } from '@/features/home/PlayerSummaryCard';
 import { TopPlayersStrip } from '@/features/home/TopPlayersStrip';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
-import { useLocalized } from '@/hooks/useLocalized';
-import { isRTL } from '@/lib/rtl';
-import { colors, fontSize, fontWeight, gradients, radius, roleColors, spacing, tactical } from '@/theme';
+import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { KineticHeroShowcase } from '@/features/home/KineticHeroShowcase';
 import { ChampionshipCarousel } from '@/features/home/ChampionshipCarousel';
 import { Text } from '@/components/ui/AppText';
 
-type IconName = keyof typeof Ionicons.glyphMap;
-
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const openHero = (id: string) => router.push({ pathname: '/hero/[id]', params: { id } });
 
   return (
     <GradientBackground>
@@ -67,62 +36,6 @@ export default function HomeScreen() {
       </ScrollView>
     </SafeAreaView>
     </GradientBackground>
-  );
-}
-
-/** Featured banner card: top meta hero on the purple highlight gradient with its editorial rating ring. */
-function Spotlight({ onOpen }: { onOpen: (id: string) => void }) {
-  const { t } = useTranslation();
-  const l = useLocalized();
-  const featured = useFeaturedHeroes(6);
-  const hero = featured.data?.[0];
-
-  if (featured.isPending) return <SkeletonBlock height={188} rounded={radius.xl} />;
-  if (featured.isError) return <ErrorState onRetry={() => void featured.refetch()} />;
-  if (!hero) return null;
-
-  return (
-    <Pressable onPress={() => onOpen(hero.id)} accessibilityRole="button" accessibilityLabel={`${t('home.spotlight')}: ${l(hero.name)}`}>
-      {({ pressed }) => (
-        <GradientCard variant="highlight" style={pressed && styles.pressed} contentStyle={styles.spotlightCard}>
-          <BrandBanner image="homeSpotlight" contentStyle={styles.spotlight}>
-            <View style={styles.spotlightText}>
-              <LinearGradient colors={gradients.gold} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.spotlightTag}>
-                <Text style={styles.spotlightTagText}>{t('home.spotlight')}</Text>
-              </LinearGradient>
-              <View style={styles.spotlightIdentity}>
-                <HeroAvatar hero={hero} size={46} />
-                <View style={styles.flex}>
-                  <Text style={styles.spotlightName} numberOfLines={1} adjustsFontSizeToFit>
-                    {l(hero.name)}
-                  </Text>
-                  <Text style={styles.spotlightTitle} numberOfLines={1}>
-                    {l(hero.title)}
-                  </Text>
-                </View>
-              </View>
-              <View style={styles.badgeRow}>
-                {hero.roles.map((role) => (
-                  <RoleBadge key={role} role={role} />
-                ))}
-              </View>
-              <View style={styles.spotlightActions}>
-                <GradientButton label={t('home.openGuide')} variant="gold" />
-                <RatingRing
-                  score={heroGuideScore(hero)}
-                  label={t('home.scoreShort')}
-                  size={74}
-                  innerValues={[
-                    { value: hero.ratings.offense ?? 0, color: colors.danger },
-                    { value: hero.ratings.durability ?? 0, color: colors.success },
-                  ]}
-                />
-              </View>
-            </View>
-          </BrandBanner>
-        </GradientCard>
-      )}
-    </Pressable>
   );
 }
 
@@ -199,113 +112,6 @@ function QuickAccess() {
   );
 }
 
-function FeaturedHeroes({ onOpen }: { onOpen: (id: string) => void }) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const featured = useFeaturedHeroes(6);
-
-  let body;
-  if (featured.isPending) {
-    body = (
-      <View style={styles.hRow}>
-        {[0, 1, 2].map((i) => (
-          <SkeletonCard key={i} variant="hero" style={styles.featuredCard} />
-        ))}
-      </View>
-    );
-  } else if (featured.isError) {
-    body = <ErrorState onRetry={() => void featured.refetch()} />;
-  } else if (featured.data.length === 0) {
-    body = <EmptyState icon="star-outline" title={t('common.emptyTitle')} message={t('home.noFeatured')} />;
-  } else {
-    body = (
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hRow}>
-        {featured.data.map((hero) => (
-          <HeroCard key={hero.id} hero={hero} onPress={() => onOpen(hero.id)} style={styles.featuredCard} />
-        ))}
-      </ScrollView>
-    );
-  }
-
-  return (
-    <View style={styles.section}>
-      <SectionHeader
-        title={t('home.featured')}
-        subtitle={t('home.featuredSubtitle')}
-        actionLabel={t('common.seeAll')}
-        onAction={() => router.push('/heroes')}
-      />
-      {body}
-      {featured.data?.[0] ? (
-        <DataSourceBadge source={featured.data[0].dataSource} gameVersionId={featured.data[0].gameVersionId} />
-      ) : null}
-    </View>
-  );
-}
-
-function TopCounters({ onOpen }: { onOpen: (id: string) => void }) {
-  const { t } = useTranslation();
-  const l = useLocalized();
-  const counters = useAllCounters();
-  const heroes = useHeroes();
-
-  const top = useMemo(() => {
-    if (!counters.data || !heroes.data) return [];
-    const byId = new Map(heroes.data.map((h) => [h.id, h]));
-    return [...counters.data]
-      .sort((a, b) => b.effectiveness - a.effectiveness)
-      .slice(0, 3)
-      .map((c) => ({ c, hero: byId.get(c.heroId), counter: byId.get(c.counterHeroId) }))
-      .filter((x): x is { c: HeroCounter; hero: Hero; counter: Hero } => Boolean(x.hero && x.counter));
-  }, [counters.data, heroes.data]);
-
-  let body;
-  if (counters.isPending || heroes.isPending) {
-    body = <SkeletonCard variant="detail" />;
-  } else if (counters.isError || heroes.isError) {
-    body = (
-      <ErrorState
-        onRetry={() => {
-          void counters.refetch();
-          void heroes.refetch();
-        }}
-      />
-    );
-  } else if (top.length === 0) {
-    body = <EmptyState icon="shield-outline" title={t('common.emptyTitle')} />;
-  } else {
-    body = top.map(({ c, hero, counter }) => (
-      <Pressable
-        key={`${c.counterHeroId}-${c.heroId}`}
-        onPress={() => onOpen(c.heroId)}
-        accessibilityRole="button"
-        style={({ pressed }) => [styles.counterCard, pressed && styles.pressed]}
-      >
-        <View style={styles.counterHead}>
-          <HeroAvatar hero={counter} size={40} showRoleBadge />
-          <Text style={styles.counterTitle} numberOfLines={1}>
-            {t('home.counterLine', { counter: l(counter.name), hero: l(hero.name) })}
-          </Text>
-          <HeroAvatar hero={hero} size={40} ringColor={colors.danger} />
-        </View>
-        <EffectivenessBar value={c.effectiveness} />
-        {c.reason ? (
-          <Text style={styles.counterReason} numberOfLines={2}>
-            {l(c.reason)}
-          </Text>
-        ) : null}
-      </Pressable>
-    ));
-  }
-
-  return (
-    <View style={styles.section}>
-      <SectionHeader title={t('home.topCounters')} subtitle={t('home.topCountersSubtitle')} accent={colors.danger} />
-      {body}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.xl },
@@ -313,17 +119,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   welcome: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   appName: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
-  spotlightCard: { padding: 0 },
-  spotlight: { minHeight: 214, flexDirection: 'row', alignItems: 'center', padding: spacing.lg },
-  // The trailing ~38% stays clear so the banner artwork reads behind the card.
-  spotlightText: { width: '62%', minWidth: 210, gap: spacing.xs, alignItems: 'flex-start' },
-  spotlightIdentity: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, alignSelf: 'stretch' },
-  spotlightActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
-  spotlightTag: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
-  spotlightTagText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black, letterSpacing: 1, textTransform: 'uppercase' },
-  spotlightName: { color: colors.text, fontSize: fontSize.display, fontWeight: fontWeight.black, letterSpacing: 0.5, textAlign: 'left' },
-  spotlightTitle: { color: '#DDD6FE', fontSize: fontSize.sm, textAlign: 'left' },
-  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
   kpiRow: { flexDirection: 'row', gap: spacing.sm },
   patchBadge: {
     flexDirection: 'row',
@@ -338,11 +133,6 @@ const styles = StyleSheet.create({
   },
   patchDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.success },
   patchText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
-  banner: { gap: spacing.md },
-  bannerTop: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
-  bannerTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
-  bannerBody: { color: colors.textSecondary, fontSize: fontSize.sm, lineHeight: 20, textAlign: 'left' },
-  bannerActions: { flexDirection: 'row', gap: spacing.sm },
   pressed: { opacity: 0.82 },
   section: { gap: spacing.md },
   quickRow: { flexDirection: 'row', gap: spacing.sm },
@@ -361,18 +151,5 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   quickTitle: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'center', lineHeight: 18 },
-  hRow: { flexDirection: 'row', gap: spacing.md },
-  featuredCard: { width: 136 },
-  counterCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    gap: spacing.sm,
-  },
-  counterHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  counterTitle: { flex: 1, color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'center' },
-  counterReason: { color: colors.textSecondary, fontSize: fontSize.sm, lineHeight: 20, textAlign: 'left' },
   disclaimer: { color: colors.textMuted, fontSize: fontSize.xs, textAlign: 'center' },
 });

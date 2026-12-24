@@ -1,35 +1,13 @@
-import Constants from 'expo-constants';
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
-import {
-  Award,
-  BadgeCheck,
-  BellRing,
-  CalendarClock,
-  Gem,
-  Hammer,
-  IdCard,
-  LockKeyhole,
-  LogOut,
-  MapPin,
-  Pencil,
-  ShieldCheck,
-  ShieldQuestion,
-  Store,
-  Trophy,
-  Settings,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react-native';
+import { BadgeCheck, MapPin, Pencil, ShieldQuestion, UserRound } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Screen } from '@/components/layout/Screen';
-import { OfflineDataCard } from '@/components/OfflineDataCard';
 import { HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -38,20 +16,18 @@ import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
 import { levelFromXp } from '@/domain/cosmetics/catalog';
-import { useAvatar, useMyProfile, useSignOut } from '@/features/account/hooks';
+import { useAvatar, useMyProfile } from '@/features/account/hooks';
 import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
 import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
 import { initialsOf } from '@/domain/account/avatar';
 import { useMyBuilds } from '@/features/builds/hooks';
-import { useLoadout, useOwnedCosmetics, useWallet } from '@/features/cosmetics/hooks';
-import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
+import { useLoadout, useWallet } from '@/features/cosmetics/hooks';
 import { SuspensionBanner } from '@/features/account/SuspensionBanner';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
-import { confirmAction } from '@/lib/confirm';
 import { getAuthService } from '@/services/auth/authService';
 import { fetchPlayerVerification, type VerificationSummary } from '@/services/verification/verificationService';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -60,11 +36,9 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const version = Constants.expoConfig?.version ?? '1.0.0';
   const { userId } = useAuthSession();
   const { loadout, isPending } = useLoadout();
   const wallet = useWallet();
-  const owned = useOwnedCosmetics();
   const xp = wallet.data?.xpBalance ?? null;
   useDailyCheckIn();
   const myCard = useMyPlayerCard();
@@ -72,7 +46,6 @@ export default function ProfileScreen() {
   const signedIn = Boolean(userId);
   const profile = useMyProfile();
   const myBuilds = useMyBuilds();
-  const signOut = useSignOut();
   const authAvailable = getAuthService().available;
   const displayName = profile.data?.displayName ?? t('profile.player');
   const initials = initialsOf(displayName);
@@ -106,11 +79,6 @@ export default function ProfileScreen() {
       { text: isAr ? 'شيل الصورة' : 'Remove photo', style: 'destructive', onPress: () => avatar.remove.mutate(current, { onError: avatarError }) },
       { text: t('common.cancel'), style: 'cancel' },
     ]);
-  };
-
-  const onSignOut = async () => {
-    const ok = await confirmAction(t('account.signOutConfirm'), { confirm: t('account.signOut'), cancel: t('common.cancel') });
-    if (ok) signOut.mutate();
   };
 
   const verifyStatus = verification?.effectiveStatus ?? 'unverified';
@@ -341,8 +309,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.8 },
   guestCard: { padding: spacing.lg, gap: spacing.md },
   authRow: { flexDirection: 'row', gap: spacing.sm },
-  rowCard: { padding: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  rowIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.chip },
   inline: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
   edit: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.glowBorder },
   editText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
@@ -352,10 +318,7 @@ const styles = StyleSheet.create({
   idVerified: { borderColor: 'rgba(16,185,129,0.5)', backgroundColor: 'rgba(16,185,129,0.1)' },
   idSelf: { borderColor: 'rgba(245,158,11,0.5)', backgroundColor: 'rgba(245,158,11,0.1)' },
   idBadgeText: { fontSize: fontSize.xs, fontWeight: fontWeight.bold },
-  signOut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs, paddingVertical: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: 'rgba(239,68,68,0.45)' },
-  signOutText: { color: colors.danger, fontSize: fontSize.md, fontWeight: fontWeight.bold },
   card: { padding: spacing.lg, gap: spacing.md },
-  xpCard: { padding: spacing.md, flexDirection: 'row' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   gems: { flexDirection: 'row', gap: spacing.sm },
   kpi: { flexBasis: '48%', flexGrow: 1 },
@@ -371,7 +334,6 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(245,158,11,0.5)',
   },
   guestText: { flex: 1, color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
-  links: { gap: spacing.sm },
   gearArt: { width: 30, height: 30 },
   shortcutArt: { width: 44, height: 44 },
   storeArt: { width: 22, height: 22 },
@@ -432,14 +394,6 @@ const styles = StyleSheet.create({
   },
   storeBtnText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  section: {
-    color: colors.textSecondary,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.bold,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    textAlign: 'left',
-  },
   label: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'left' },
   muted: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
 });

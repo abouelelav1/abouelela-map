@@ -6,6 +6,14 @@
 
 export const APP_NAME = 'MOBA PRO' as const;
 
+/**
+ * Current offline dataset schema version (`gameDatasetSchema` → `meta.schemaVersion`).
+ * Single source of truth for the admin publisher, the mobile sync gate and the seed tools:
+ * the admin must never emit a version the app refuses, and the app must not hardcode a
+ * different number than the publisher.
+ */
+export const DATASET_SCHEMA_VERSION = 2 as const;
+
 /** Legal notice shown wherever game data is presented. */
 export const DISCLAIMER_EN =
   'MOBA PRO is an independent, unofficial fan-made companion and is not affiliated with or endorsed by Moonton. Hero, skill and item artwork belongs to Moonton and is shown for identification only.' as const;

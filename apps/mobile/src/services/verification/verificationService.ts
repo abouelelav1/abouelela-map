@@ -21,10 +21,19 @@ export {
 } from './seasonal';
 import { evaluateSeasonalVerification, type PlayerVerificationRecord, type VerificationStatus, type VerificationSummary } from './seasonal';
 
-const LOCAL_CACHE_KEY = 'moba_pro_player_verification_v1';
+/**
+ * Cache keys are per account. A device-global key would leak one player's MLBB id, roles and
+ * screenshot to the next account that signs in on the same phone (the fallback below returns the
+ * cached record whenever the signed-in account has no row of its own).
+ */
+const LOCAL_CACHE_PREFIX = 'moba_pro_player_verification_v1_';
+const localCacheKey = (userId: string) => `${LOCAL_CACHE_PREFIX}${userId}`;
+/** Device-global key used by earlier builds; removed on first read so the old record does not linger. */
+const LEGACY_CACHE_KEY = 'moba_pro_player_verification_v1';
 
 /** Loads latest verification from Supabase (online) with instant fallback to local cache (offline). */
 export async function fetchPlayerVerification(userId: string | null): Promise<VerificationSummary> {
+  void AsyncStorage.removeItem(LEGACY_CACHE_KEY).catch(() => {});
   const supabase = getSupabaseClient();
   if (supabase && userId) {
     const { data } = await supabase
@@ -50,13 +59,13 @@ export async function fetchPlayerVerification(userId: string | null): Promise<Ve
         reviewerNotes: data.reviewer_notes ?? null,
         updatedAt: String(data.updated_at ?? new Date().toISOString()),
       };
-      await AsyncStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(record)).catch(() => {});
+      await AsyncStorage.setItem(localCacheKey(userId), JSON.stringify(record)).catch(() => {});
       return evaluateSeasonalVerification(record);
     }
   }
 
   try {
-    const cached = await AsyncStorage.getItem(LOCAL_CACHE_KEY);
+    const cached = userId ? await AsyncStorage.getItem(localCacheKey(userId)) : null;
     if (cached) {
       return evaluateSeasonalVerification(JSON.parse(cached) as PlayerVerificationRecord);
     }
@@ -134,6 +143,6 @@ export async function submitPlayerVerification(input: SubmitVerificationInput): 
     reviewerNotes: data.reviewer_notes ?? null,
     updatedAt: String(data.updated_at ?? new Date().toISOString()),
   };
-  await AsyncStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(record)).catch(() => {});
+  await AsyncStorage.setItem(localCacheKey(input.userId), JSON.stringify(record)).catch(() => {});
   return evaluateSeasonalVerification(record);
 }

@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 
 import { ANALYTICS_BATCH, enqueue, eventProps, makeInstallId, nextBatch, normalizeScreen, type QueuedEvent } from '@/domain/analytics/rules';
 import { getSupabaseClient } from '@/lib/supabase';
+import { parseStoredJson } from '@/lib/storedJson';
 
 /** Product analytics events. Add new names here so every call site stays typed. */
 export type AnalyticsEvent =
@@ -125,7 +126,9 @@ class LocalAnalyticsService implements AnalyticsService {
   private async load() {
     if (this.buffer) return this.buffer;
     const raw = await AsyncStorage.getItem(KEY).catch(() => null);
-    this.buffer = raw ? (JSON.parse(raw) as (AnalyticsEvent & { at: string })[]) : [];
+    const parsed = parseStoredJson<unknown>(raw, []);
+    // A non-array entry (older format, partial write) would break `push`, so drop it.
+    this.buffer = Array.isArray(parsed) ? (parsed as (AnalyticsEvent & { at: string })[]) : [];
     return this.buffer;
   }
 

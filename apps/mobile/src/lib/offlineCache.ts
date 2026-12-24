@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { parseStoredJson } from './storedJson';
+
 export interface CachedResult<T> {
   data: T;
   /** True when the network failed and the last saved copy was returned instead. */
@@ -21,8 +23,9 @@ export async function withOfflineCache<T>(key: string, fetcher: () => Promise<T>
     return { data, stale: false, savedAt };
   } catch (error) {
     const raw = await AsyncStorage.getItem(PREFIX + key).catch(() => null);
-    if (!raw) throw error;
-    const cached = JSON.parse(raw) as { data: T; savedAt: string };
+    // Corrupt entry: report the original network failure rather than a JSON parse error.
+    const cached = parseStoredJson<{ data: T; savedAt: string } | null>(raw, null);
+    if (!cached) throw error;
     return { data: cached.data, stale: true, savedAt: cached.savedAt };
   }
 }

@@ -1,13 +1,13 @@
-import { DISCLAIMER_AR, DISCLAIMER_EN, type GameDataset } from '@abouelela/shared';
+import { canonicalJson, DATASET_SCHEMA_VERSION, DISCLAIMER_AR, DISCLAIMER_EN, type GameDataset } from '@abouelela/shared';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { buildDataVersionWrite, computeSha256, normalizeChangelog, validateDatasetJson } from './snapshot';
+import { assemblePublishedDataset, buildDataVersionWrite, computeSha256, normalizeChangelog, validateDatasetJson } from './snapshot';
 
 function minimalValidDataset(): GameDataset {
   return {
     meta: {
-      schemaVersion: 3,
+      schemaVersion: DATASET_SCHEMA_VERSION,
       dataVersion: 1,
       gameVersionId: '1.9.62',
       generatedAt: '2026-01-01T00:00:00.000Z',
@@ -128,6 +128,29 @@ describe('validateDatasetJson', () => {
   });
 });
 
+describe('assemblePublishedDataset', () => {
+  it('stamps the given published version and defaults schemaVersion from the shared constant', () => {
+    const ds = assemblePublishedDataset({
+      dataVersion: 7,
+      nowIso: '2026-02-01T12:00:00.000Z',
+      gameVersions: [{ id: '1.9.62', name: { en: 'a', ar: 'ب' }, releasedAt: '2026-01-01', isCurrent: true, notes: null }],
+      heroes: [],
+      heroSkills: [],
+      heroCounters: [],
+      items: [],
+      itemComponents: [],
+      emblems: [],
+      battleSpells: [],
+      builds: [],
+      laneGuides: [],
+    });
+    assert.equal(ds.meta.dataVersion, 7);
+    assert.equal(ds.meta.schemaVersion, DATASET_SCHEMA_VERSION);
+    assert.equal(ds.meta.gameVersionId, '1.9.62');
+    assert.equal(ds.meta.generatedAt, '2026-02-01T12:00:00.000Z');
+  });
+});
+
 describe('buildDataVersionWrite', () => {
   it('increments dataVersion, computes deterministic SHA-256, and attaches changelog', () => {
     const ds = minimalValidDataset();
@@ -141,9 +164,10 @@ describe('buildDataVersionWrite', () => {
     assert.equal(write.version, 7);
     assert.equal(write.payload.meta.dataVersion, 7);
     assert.equal(write.game_version_id, '1.9.62');
-    assert.equal(write.schema_version, 3);
+    assert.equal(write.schema_version, DATASET_SCHEMA_VERSION);
     assert.equal(write.checksum.length, 64);
-    assert.equal(write.checksum, computeSha256(JSON.stringify(write.payload)));
+    // Must match what apps/mobile/src/db/sync.ts verifies, or the app rejects the dataset.
+    assert.equal(write.checksum, computeSha256(canonicalJson(write.payload)));
     assert.deepEqual(write.changelog, { en: 'Added items', ar: 'إضافة معدات' });
     assert.equal(write.is_published, true);
   });

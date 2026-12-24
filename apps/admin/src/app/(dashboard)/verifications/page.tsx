@@ -108,7 +108,6 @@ export default async function VerificationsPage({ searchParams }: { searchParams
                   <div className="flex flex-col gap-2">
                     {shot ? (
                       <a href={shot} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line bg-obsidian">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL from a private bucket */}
                         <img src={shot} alt={`${v.player} ${item.playerId}`} className="max-h-[420px] w-full object-contain transition group-hover:opacity-90" />
                       </a>
                     ) : (

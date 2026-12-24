@@ -29,7 +29,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
 import { getCachedRemoteMedia } from '@/services/hybridMedia';
 import { skinImageUrl } from '@/services/official/officialService';
-import { colors, fontSize, fontWeight, radius, roleColors, spacing, tactical } from '@/theme';
+import { colors, fontSize, radius, roleColors, spacing, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 const TABS = [

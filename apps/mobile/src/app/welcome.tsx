@@ -1,5 +1,4 @@
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { CloudUpload, Swords, WifiOff } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View, Pressable } from 'react-native';
@@ -15,7 +14,7 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { brandImages } from '@/lib/brandImages';
 import { getAuthService } from '@/services/auth/authService';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 /** First-launch screen: create account, log in, or continue as a guest (Game Intelligence works without login). */
 export default function WelcomeScreen() {

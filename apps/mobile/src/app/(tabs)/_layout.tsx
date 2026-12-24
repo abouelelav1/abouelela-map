@@ -20,7 +20,7 @@ import { competeArt, kineticArt } from '@/assets/uiArt';
 import { Text } from '@/components/ui/AppText';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { colors, gradients, shadow, tactical } from '@/theme';
+import { colors, shadow, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 /** 3D tab art (owner-supplied). The Draft hexagon has its own art. */

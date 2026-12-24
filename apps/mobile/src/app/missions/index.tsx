@@ -80,7 +80,7 @@ export default function MissionsScreen() {
     });
   }, [userId, qc]);
 
-  const allMissions = query.data ?? [];
+  const allMissions = useMemo(() => query.data ?? [], [query.data]);
   const summary = useMemo(() => summarizeMissionXp(allMissions), [allMissions]);
   const visibleMissions = useMemo(
     () => sortMissionsForDisplay(allMissions.filter((m) => m.cadence === tab)),
