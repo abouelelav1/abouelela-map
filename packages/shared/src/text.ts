@@ -14,6 +14,7 @@ export function normalizeSearchText(input: string): string {
     .replace(/ة/g, 'ه') // ة -> ه
     .replace(/ؤ/g, 'و') // ؤ -> و
     .replace(/ئ/g, 'ي') // ئ -> ي
+    .replace(/ڤ/g, 'ف') // ڤ -> ف (not on most Arabic keyboards)
     .replace(/[⁦-⁩‎‏]/g, '') // bidi isolates / marks
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();

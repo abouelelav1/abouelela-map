@@ -413,3 +413,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## Phase 1.6b (prepared) — Off-site backup (2026-12-24)
 - Daily GitHub workflow: dump, encrypt (AES-256), verify, copy to Google Drive, delete copies older than 7 days. Inactive until the owner adds three secrets.
 - Tested on a local sample database: dump, verify, restore, wrong passphrase, unreachable database. Not run against Supabase or Google Drive.
+
+## Fix — Repeated skins and Arabic names (2026-12-24, owner report)
+- 153 of the 1,213 skins are recolours of another skin, and 68 of them use exactly the same card picture, so they looked repeated. The app now shows 1,060 skins with their recolours listed under them. No row was deleted.
+- Arabic names corrected in the seed (`dataVersion` 7): Bane, Vale, Sun, Harith, Estes, Cici, Knife, Windtalker and a few titles. Ten heroes were spelled differently in the list and in their own skills; each has one spelling now.
+- No official Arabic hero list was found, so spelling follows pronunciation. Search treats ڤ as ف.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "dataVersion": 6,
+    "dataVersion": 7,
     "gameVersionId": "1.9.62",
     "generatedAt": "2026-12-16T13:40:00Z",
     "disclaimer": {
@@ -466,7 +466,7 @@
       },
       "title": {
         "en": "Cloud Walker",
-        "ar": "ماشي السحاب"
+        "ar": "سائر السحاب"
       },
       "roles": [
         "assassin"
@@ -698,7 +698,7 @@
       },
       "title": {
         "en": "Malefic Gunner",
-        "ar": "المدفعية الشريرة"
+        "ar": "الرامية الشريرة"
       },
       "roles": [
         "marksman"
@@ -929,7 +929,7 @@
       "id": "estes",
       "name": {
         "en": "Estes",
-        "ar": "إستس"
+        "ar": "إستيس"
       },
       "title": {
         "en": "The Moon Elf King",
@@ -1693,7 +1693,7 @@
       "id": "bane",
       "name": {
         "en": "Bane",
-        "ar": "بين"
+        "ar": "باين"
       },
       "title": {
         "en": "Frozen King",
@@ -2324,7 +2324,7 @@
       "id": "cici",
       "name": {
         "en": "Cici",
-        "ar": "سيسي"
+        "ar": "سي سي"
       },
       "title": {
         "en": "Buoyant Performer",
@@ -3484,7 +3484,7 @@
       "id": "harith",
       "name": {
         "en": "Harith",
-        "ar": "هاريث"
+        "ar": "حارث"
       },
       "title": {
         "en": "Time Traveler",
@@ -4229,7 +4229,7 @@
       },
       "title": {
         "en": "Nazar King",
-        "ar": "ملك النظر"
+        "ar": "ملك النازار"
       },
       "roles": [
         "support"
@@ -4751,7 +4751,7 @@
       "id": "lesley",
       "name": {
         "en": "Lesley",
-        "ar": "ليزلي"
+        "ar": "ليسلي"
       },
       "title": {
         "en": "Deadly Sniper",
@@ -4963,7 +4963,7 @@
       "id": "luo-yi",
       "name": {
         "en": "Luo Yi",
-        "ar": "لوو يي"
+        "ar": "لو يي"
       },
       "title": {
         "en": "Yin-yang Geomancer",
@@ -6329,7 +6329,7 @@
       "id": "sun",
       "name": {
         "en": "Sun",
-        "ar": "سن"
+        "ar": "صن"
       },
       "title": {
         "en": "Monkey King",
@@ -6589,11 +6589,11 @@
       "id": "vale",
       "name": {
         "en": "Vale",
-        "ar": "فيل"
+        "ar": "ڤيل"
       },
       "title": {
         "en": "Windtalker",
-        "ar": "محدّث الرياح"
+        "ar": "متحدث الرياح"
       },
       "roles": [
         "mage"
@@ -6796,7 +6796,7 @@
       "id": "wanwan",
       "name": {
         "en": "Wanwan",
-        "ar": "وان وان"
+        "ar": "وانوان"
       },
       "title": {
         "en": "Agile Tiger",
@@ -8246,7 +8246,7 @@
       },
       "description": {
         "en": "Estes' basic attacks are empowered after casting skills, dealing extra magic damage.",
-        "ar": "الهجمات العادية لإستس بتتقوّى بعد المهارات وتعمل ضرر Magic إضافي."
+        "ar": "الهجمات العادية لإستيس بتتقوّى بعد المهارات وتعمل ضرر Magic إضافي."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -8264,7 +8264,7 @@
       },
       "description": {
         "en": "Links to an ally, continuously healing them; also heals Estes.",
-        "ar": "يربط نفسه بحليف ويعالجه بشكل مستمر؛ وبيعالج إستس كمان."
+        "ar": "يربط نفسه بحليف ويعالجه بشكل مستمر؛ وبيعالج إستيس كمان."
       },
       "cooldownSeconds": 6,
       "manaCost": 80,
@@ -8869,7 +8869,7 @@
       "slot": "passive",
       "name": {
         "en": "Warmonger",
-        "ar": "Warmonger — تاجر الحرب"
+        "ar": "Warmonger — مُشعل الحروب"
       },
       "description": {
         "en": "Malice Energy grants Argus an initial Crit Chance of 30%. Instead of dealing normal critical damage, Argus's Crits are converted into Demonic Slash, which ignores 30% of the target's Physical Defense, deals 90 (+25% Total Physical Attack) Physical Damage to the target, and recovers 140 HP.\n\nDemonic Slash cannot Crit, but can still trigger Crit-related effects.",
@@ -9347,7 +9347,7 @@
       },
       "description": {
         "en": "Bane infuses his weapon with a stack of Power of Tide each time he uses a skill (up to 2 stacks). Each of his subsequent Basic Attacks consumes a stack to deal (95% Total Physical Attack) (+ 4 (+0.4*Hero Level)% target's Max HP) Physical Damage to nearby enemies.",
-        "ar": "بين بيشحن سلاحه بـ Stack من قوة المد كل ما يستخدم مهارة (لحد 2). كل Basic Attack بعدها بتستهلك Stack وبتعمل (95% Total Physical Attack) (+ 4 (+0.4 × ليفل البطل)% من Max HP بتاع الهدف) Physical Damage للأعداء القريبين."
+        "ar": "باين بيشحن سلاحه بـ Stack من قوة المد كل ما يستخدم مهارة (لحد 2). كل Basic Attack بعدها بتستهلك Stack وبتعمل (95% Total Physical Attack) (+ 4 (+0.4 × ليفل البطل)% من Max HP بتاع الهدف) Physical Damage للأعداء القريبين."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -9366,7 +9366,7 @@
       },
       "description": {
         "en": "Bane fires his Crab Claw Cannon in the target direction, dealing 150 (+160% Total Physical Attack) Physical Damage to the first enemy hit and then 150% damage to a random enemy behind them (prioritizes enemy heroes). Enemies hit are slowed by 10 (+10% Total Magic Power)% for 1s.\nEvery 100 Physical Attack Bane possesses reduces this skill's cooldown by an additional 8%.",
-        "ar": "بين بيضرب بمدفع مخلب الكابوريا في الاتجاه اللي تختاره، بيعمل 150 (+160% Total Physical Attack) Physical Damage لأول عدو، وبعدين 150% من الضرر لعدو عشوائي وراه (الأولوية لأبطال العدو). اللي يتصاب بيتبطّئ 10 (+10% Total Magic Power)% لمدة ثانية.\nكل 100 Physical Attack عند بين بتقلّل الـ Cooldown بتاع المهارة 8% زيادة."
+        "ar": "باين بيضرب بمدفع مخلب الكابوريا في الاتجاه اللي تختاره، بيعمل 150 (+160% Total Physical Attack) Physical Damage لأول عدو، وبعدين 150% من الضرر لعدو عشوائي وراه (الأولوية لأبطال العدو). اللي يتصاب بيتبطّئ 10 (+10% Total Magic Power)% لمدة ثانية.\nكل 100 Physical Attack عند باين بتقلّل الـ Cooldown بتاع المهارة 8% زيادة."
       },
       "cooldownSeconds": 8,
       "manaCost": 30,
@@ -9385,7 +9385,7 @@
       },
       "description": {
         "en": "Bane swallows a cup of sea ink, recovering HP equal to 200 (+150% Total Magic Power) + 5 (+1.5% Total Magic Power)% of his Lost HP, and gaining 50% Movement Speed that decays over 2.5s.\n\nUse Again: Bane spits corrosive ink in a fan-shaped area, dealing 140 (+130% Total Magic Power) Magic Damage (up to 200% with charging time).\nEvery 100 Magic Power Bane possesses reduces this skill's cooldown by an additional 7%.",
-        "ar": "بين بيشرب كوباية حبر بحر، بيرجّع HP قدّ 200 (+150% Total Magic Power) + 5 (+1.5% Total Magic Power)% من الـ HP اللي خسرها، وبياخد 50% Movement Speed بتقل على 2.5 ثانية.\n\nاستخدام تاني: بين بيبصق حبر حارق على شكل مروحة بيعمل 140 (+130% Total Magic Power) Magic Damage (لحد 200% على حسب وقت الشحن).\nكل 100 Magic Power عند بين بتقلّل الـ Cooldown بتاع المهارة 7% زيادة."
+        "ar": "باين بيشرب كوباية حبر بحر، بيرجّع HP قدّ 200 (+150% Total Magic Power) + 5 (+1.5% Total Magic Power)% من الـ HP اللي خسرها، وبياخد 50% Movement Speed بتقل على 2.5 ثانية.\n\nاستخدام تاني: باين بيبصق حبر حارق على شكل مروحة بيعمل 140 (+130% Total Magic Power) Magic Damage (لحد 200% على حسب وقت الشحن).\nكل 100 Magic Power عند باين بتقلّل الـ Cooldown بتاع المهارة 7% زيادة."
       },
       "cooldownSeconds": 7.5,
       "manaCost": 50,
@@ -9405,7 +9405,7 @@
       },
       "description": {
         "en": "Bane summons a school of sharks to charge in the target direction, dealing 700 (+80% Total Physical Attack) (+150% Total Magic Power) Magic Damage to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s).\nThis skill deals 40% damage to turrets.",
-        "ar": "بين بيستدعي سرب قروش يندفع في الاتجاه اللي تختاره، بيعمل 700 (+80% Total Physical Attack) (+150% Total Magic Power) Magic Damage، وبيطيّر الأعداء في الهوا 0.6 ثانية، وبيبطّئهم 75% (بتقل على 3 ثواني).\nالمهارة بتعمل 40% بس من ضررها على الأبراج."
+        "ar": "باين بيستدعي سرب قروش يندفع في الاتجاه اللي تختاره، بيعمل 700 (+80% Total Physical Attack) (+150% Total Magic Power) Magic Damage، وبيطيّر الأعداء في الهوا 0.6 ثانية، وبيبطّئهم 75% (بتقل على 3 ثواني).\nالمهارة بتعمل 40% بس من ضررها على الأبراج."
       },
       "cooldownSeconds": 40,
       "manaCost": 120,
@@ -10349,7 +10349,7 @@
       },
       "description": {
         "en": "Cici generates a stack of Delight after dealing damage, increasing her Movement Speed by 0.75% and Spell Vamp by 1.25% per stack up to 10 times, doubling the effects at full stacks.",
-        "ar": "سيسي بتاخد Stack من البهجة بعد ما تعمل ضرر، كل Stack بيزوّد الـ Movement Speed بتاعها 0.75% والـ Spell Vamp 1.25%، لحد 10 مرات، والتأثيرات بتتضاعف عند الأقصى."
+        "ar": "سي سي بتاخد Stack من البهجة بعد ما تعمل ضرر، كل Stack بيزوّد الـ Movement Speed بتاعها 0.75% والـ Spell Vamp 1.25%، لحد 10 مرات، والتأثيرات بتتضاعف عند الأقصى."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -10368,7 +10368,7 @@
       },
       "description": {
         "en": "Cici uses Yoyo to continuously attack the nearest enemy within range (prioritizing heroes) for 3.5s, hitting them up to 10 times, and dealing Physical Damage equal to 65 plus 3.5 (+1.2% Extra Physical Attack)% of the target's Max HP per hit. Cici can move and use other skills during this attack.\n\nIf there is no enemy within range, Yoyo will attack Turrets or the Base instead.\n\nThis skill deals 20% extra damage to Minions.",
-        "ar": "سيسي بتستخدم اليويو تهاجم أقرب عدو في المدى باستمرار (الأولوية للأبطال) لمدة 3.5 ثانية، لحد 10 ضربات، كل ضربة بتعمل Physical Damage قدّ 65 + 3.5 (+1.2% Extra Physical Attack)% من Max HP بتاع الهدف. تقدر تتحرك وتستخدم مهارات تانية وهي بتهاجم.\n\nلو مفيش عدو في المدى، اليويو بيهاجم الأبراج أو القاعدة.\n\nالمهارة بتعمل 20% ضرر زيادة على الـ Minions."
+        "ar": "سي سي بتستخدم اليويو تهاجم أقرب عدو في المدى باستمرار (الأولوية للأبطال) لمدة 3.5 ثانية، لحد 10 ضربات، كل ضربة بتعمل Physical Damage قدّ 65 + 3.5 (+1.2% Extra Physical Attack)% من Max HP بتاع الهدف. تقدر تتحرك وتستخدم مهارات تانية وهي بتهاجم.\n\nلو مفيش عدو في المدى، اليويو بيهاجم الأبراج أو القاعدة.\n\nالمهارة بتعمل 20% ضرر زيادة على الـ Minions."
       },
       "cooldownSeconds": 6.5,
       "manaCost": null,
@@ -10387,7 +10387,7 @@
       },
       "description": {
         "en": "Cici leaps to a target location. If she lands on any unit (not including Turrets and Base), she can leap again in the Joystick's direction. If she lands on an enemy with the first leap, she deals 200 (+40% Total Physical Attack) Physical Damage to them.",
-        "ar": "سيسي بتنط على المكان اللي تختاره. لو نزلت على أي وحدة (غير الأبراج والقاعدة) تقدر تنط تاني في اتجاه الجويستيك. لو نزلت على عدو في أول نطة بتعمله 200 (+40% Total Physical Attack) Physical Damage."
+        "ar": "سي سي بتنط على المكان اللي تختاره. لو نزلت على أي وحدة (غير الأبراج والقاعدة) تقدر تنط تاني في اتجاه الجويستيك. لو نزلت على عدو في أول نطة بتعمله 200 (+40% Total Physical Attack) Physical Damage."
       },
       "cooldownSeconds": 9.5,
       "manaCost": null,
@@ -10406,7 +10406,7 @@
       },
       "description": {
         "en": "Cici throws Yoyo at the target enemy hero and links them with another nearby enemy hero, dealing 100 (+10% Total Physical Attack) Physical Damage, slowing them by 30%, and pulling them together for 4s. \n\nDuring this time, Cici can use Yo-Yo Blitz to attack both linked targets at the same time. If only one target is within the range of Yo-Yo Blitz, Cici will attack the target twice, but the damage of the second attack will be reduced to 25%.",
-        "ar": "سيسي بترمي اليويو على بطل عدو وتربطه ببطل عدو تاني قريب، بتعمل 100 (+10% Total Physical Attack) Physical Damage، وبتبطّئهم 30%، وبتشدّهم لبعض 4 ثواني.\n\nفي الوقت ده تقدر تستخدم Yo-Yo Blitz تهاجم الاتنين في نفس الوقت. لو واحد بس في المدى، بتهاجمه مرتين بس ضرر الضربة التانية بيبقى 25%."
+        "ar": "سي سي بترمي اليويو على بطل عدو وتربطه ببطل عدو تاني قريب، بتعمل 100 (+10% Total Physical Attack) Physical Damage، وبتبطّئهم 30%، وبتشدّهم لبعض 4 ثواني.\n\nفي الوقت ده تقدر تستخدم Yo-Yo Blitz تهاجم الاتنين في نفس الوقت. لو واحد بس في المدى، بتهاجمه مرتين بس ضرر الضربة التانية بيبقى 25%."
       },
       "cooldownSeconds": 40,
       "manaCost": null,
@@ -11212,7 +11212,7 @@
       },
       "description": {
         "en": "Fredrinn gains 1 Combo Point that lasts 5s each time his skill hits a non-minion enemy, up to 4 Combo Points. His Ultimates cost different numbers of Combo Points.\n\nFredrinn stores 100% of the damage he receives as Crystal Energy, which decays after 5s at a rate of 10% Max HP per second.\nFredrinn can convert the stored Crystal Energy into HP by 20% of his damage dealt (10% for damage dealt to minions). Gaining a Combo Point resets the decaying timer.",
-        "ar": "فريديرين بياخد 1 Combo Point بتستمر 5 ثواني كل مرة مهاراته تصيب عدو مش Minion، لحد 4 Combo Points. الألتيميتات بتاعته بتكلّف أعداد مختلفة من الـ Combo Points.\n\nفريديرين بيخزّن 100% من الضرر اللي بياخده كـ Crystal Energy، ودي بتبدأ تقل بعد 5 ثواني بمعدل 10% Max HP في الثانية.\nفريديرين يقدر يحوّل الـ Crystal Energy المتخزّنة لـ HP بنسبة 20% من الضرر اللي بيعمله (10% للضرر على الـ Minions). لما ياخد Combo Point، تايمر النقصان بيتصفّر."
+        "ar": "فريدرين بياخد 1 Combo Point بتستمر 5 ثواني كل مرة مهاراته تصيب عدو مش Minion، لحد 4 Combo Points. الألتيميتات بتاعته بتكلّف أعداد مختلفة من الـ Combo Points.\n\nفريدرين بيخزّن 100% من الضرر اللي بياخده كـ Crystal Energy، ودي بتبدأ تقل بعد 5 ثواني بمعدل 10% Max HP في الثانية.\nفريدرين يقدر يحوّل الـ Crystal Energy المتخزّنة لـ HP بنسبة 20% من الضرر اللي بيعمله (10% للضرر على الـ Minions). لما ياخد Combo Point، تايمر النقصان بيتصفّر."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -11232,7 +11232,7 @@
       },
       "description": {
         "en": "Fredrinn thrusts his sword in the target direction, dealing 125 (+7% Max HP) (+120% Extra Physical Attack) Physical Damage to enemies hit and slowing them by 30% for 2s. His next Basic Attack gains extra attack range and deals 85 (+100% Total Physical Attack) Physical Damage.\nThis skill deals 170% damage to non-hero enemies.",
-        "ar": "فريديرين بيطعن بسيفه في الاتجاه المحدّد، ويعمل 125 (+7% Max HP) (+120% Extra Physical Attack) Physical Damage للأعداء اللي يصيبهم ويبطّئهم 30% لمدة ثانيتين. الـ Basic Attack الجاية بتاخد مدى هجوم زيادة وبتعمل 85 (+100% Total Physical Attack) Physical Damage.\nالمهارة دي بتعمل 170% ضرر على الوحدات اللي مش أبطال."
+        "ar": "فريدرين بيطعن بسيفه في الاتجاه المحدّد، ويعمل 125 (+7% Max HP) (+120% Extra Physical Attack) Physical Damage للأعداء اللي يصيبهم ويبطّئهم 30% لمدة ثانيتين. الـ Basic Attack الجاية بتاخد مدى هجوم زيادة وبتعمل 85 (+100% Total Physical Attack) Physical Damage.\nالمهارة دي بتعمل 170% ضرر على الوحدات اللي مش أبطال."
       },
       "cooldownSeconds": 7.5,
       "manaCost": null,
@@ -11251,7 +11251,7 @@
       },
       "description": {
         "en": "Fredrinn dashes in the target direction, dealing 140 (+80% Extra Physical Attack) Physical Damage to the first non-minion enemy hit. His next Basic Attack knocks the target airborne for 0.3s.",
-        "ar": "فريديرين بيعمل Dash في الاتجاه المحدّد، ويعمل 140 (+80% Extra Physical Attack) Physical Damage لأول عدو مش Minion يصيبه. الـ Basic Attack الجاية بترفع الهدف Airborne لمدة 0.3 ثانية."
+        "ar": "فريدرين بيعمل Dash في الاتجاه المحدّد، ويعمل 140 (+80% Extra Physical Attack) Physical Damage لأول عدو مش Minion يصيبه. الـ Basic Attack الجاية بترفع الهدف Airborne لمدة 0.3 ثانية."
       },
       "cooldownSeconds": 7.5,
       "manaCost": null,
@@ -11271,7 +11271,7 @@
       },
       "description": {
         "en": "Fredrinn deals 210 (+100% Extra Physical Attack) Physical Damage to nearby enemies and taunts them for 1s. Hitting a non-minion enemy grants Fredrinn 25 Hybrid Defense for 3s and reduces the cooldowns of Piercing Strike and Brave Assault by 75%.\nThis skill costs 1 Combo Point.",
-        "ar": "فريديرين بيعمل 210 (+100% Extra Physical Attack) Physical Damage للأعداء القريبين وبيعملهم Taunt لمدة ثانية. لو صاب عدو مش Minion، بياخد 25 Hybrid Defense لمدة 3 ثواني وبيقلّل الـ Cooldown بتاع Piercing Strike و Brave Assault بنسبة 75%.\nالمهارة دي بتكلّف 1 Combo Point."
+        "ar": "فريدرين بيعمل 210 (+100% Extra Physical Attack) Physical Damage للأعداء القريبين وبيعملهم Taunt لمدة ثانية. لو صاب عدو مش Minion، بياخد 25 Hybrid Defense لمدة 3 ثواني وبيقلّل الـ Cooldown بتاع Piercing Strike و Brave Assault بنسبة 75%.\nالمهارة دي بتكلّف 1 Combo Point."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -11291,7 +11291,7 @@
       },
       "description": {
         "en": "Fredrinn slams his sword in the target direction (this skill can only be interrupted by Suppression), dealing 600 plus 21% of his Crystal Energy as Physical Damage to enemies in a fan-shaped area after a short delay. Enemies in the center of the area take 175% damage. This skill doubles the conversion ratio based on damage dealt to enemy heroes from stored Crystal Energy to HP.\nThis skill costs 3 Combo Points.",
-        "ar": "فريديرين بيخبط بسيفه في الاتجاه المحدّد (المهارة دي متتقطعش غير بـ Suppression)، ويعمل 600 زائد 21% من الـ Crystal Energy بتاعته كـ Physical Damage للأعداء في منطقة على شكل مروحة بعد تأخير بسيط. الأعداء اللي في نص المنطقة بياخدوا 175% ضرر. المهارة دي بتضاعف نسبة تحويل الـ Crystal Energy المتخزّنة لـ HP من الضرر اللي بيتعمل على أبطال الأعداء.\nالمهارة دي بتكلّف 3 Combo Points."
+        "ar": "فريدرين بيخبط بسيفه في الاتجاه المحدّد (المهارة دي متتقطعش غير بـ Suppression)، ويعمل 600 زائد 21% من الـ Crystal Energy بتاعته كـ Physical Damage للأعداء في منطقة على شكل مروحة بعد تأخير بسيط. الأعداء اللي في نص المنطقة بياخدوا 175% ضرر. المهارة دي بتضاعف نسبة تحويل الـ Crystal Energy المتخزّنة لـ HP من الضرر اللي بيتعمل على أبطال الأعداء.\nالمهارة دي بتكلّف 3 Combo Points."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -11390,7 +11390,7 @@
       },
       "description": {
         "en": "Gatotkaca gains Physical Defense equal to 2% of his lost HP (up to 200). He gains 5 Rage (up to 100) for every 300 damage taken (calculated before reduction).\n\nUpon reaching 25 Rage, Gatotkaca's next Basic Attack is enhanced, consuming all Rage to deal (100% Total Physical Attack)(200% Total Magic Power) (+ 8.2-11 * Consumed Rage) Magic Damage (scales with hero level) and recover (8 * Consumed Rage) HP.",
-        "ar": "جاتوتكاكا بياخد Physical Defense قدّ 2% من الـ HP الناقص بتاعه (لحد 200). وبياخد 5 Rage (لحد 100) على كل 300 ضرر بياخده (بيتحسب قبل التقليل).\n\nلما يوصل لـ 25 Rage، الـ Basic Attack الجاية بتتعزّز وتستهلك كل الـ Rage عشان تعمل (100% Total Physical Attack) (+200% Total Magic Power) (+8.2-11 × الـ Rage المستهلك) Magic Damage (بتزيد مع ليفل البطل) وترجّع (8 × الـ Rage المستهلك) HP."
+        "ar": "جاتوتكاتشا بياخد Physical Defense قدّ 2% من الـ HP الناقص بتاعه (لحد 200). وبياخد 5 Rage (لحد 100) على كل 300 ضرر بياخده (بيتحسب قبل التقليل).\n\nلما يوصل لـ 25 Rage، الـ Basic Attack الجاية بتتعزّز وتستهلك كل الـ Rage عشان تعمل (100% Total Physical Attack) (+200% Total Magic Power) (+8.2-11 × الـ Rage المستهلك) Magic Damage (بتزيد مع ليفل البطل) وترجّع (8 × الـ Rage المستهلك) HP."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -11410,7 +11410,7 @@
       },
       "description": {
         "en": "Gatotkaca slams the ground, creating a shattered zone in the target direction while dealing 200 (+150% Total Magic Power) Magic Damage to enemies within. Enemies in the shattered zone will take 100 (+20% Total Magic Power) Magic Damage per second and be slowed by 30%.",
-        "ar": "جاتوتكاكا بيخبط الأرض ويعمل منطقة متشقّقة في الاتجاه المحدّد، وبيعمل 200 (+150% Total Magic Power) Magic Damage للأعداء اللي فيها. الأعداء اللي في المنطقة المتشقّقة بياخدوا 100 (+20% Total Magic Power) Magic Damage كل ثانية وبيتبطّئوا 30%."
+        "ar": "جاتوتكاتشا بيخبط الأرض ويعمل منطقة متشقّقة في الاتجاه المحدّد، وبيعمل 200 (+150% Total Magic Power) Magic Damage للأعداء اللي فيها. الأعداء اللي في المنطقة المتشقّقة بياخدوا 100 (+20% Total Magic Power) Magic Damage كل ثانية وبيتبطّئوا 30%."
       },
       "cooldownSeconds": 8,
       "manaCost": null,
@@ -11430,7 +11430,7 @@
       },
       "description": {
         "en": "Gatotkaca begins channeling, then sprints in the target direction with a battle cry, taunting enemies on the path to attack him, dealing 200 (+100% Total Magic Power) Magic Damage for 0.9 - 1.5s. The taunt duration and sprint distance scale with the channel time. Canceling the skill reduces 50% of the remaining cooldown.",
-        "ar": "جاتوتكاكا بيبدأ يشحن، وبعدها بيجري في الاتجاه المحدّد بصرخة معركة، بيعمل Taunt للأعداء اللي في الطريق عشان يضربوه، ويعمل 200 (+100% Total Magic Power) Magic Damage لمدة 0.9 - 1.5 ثانية. مدة الـ Taunt ومسافة الجري بيزيدوا مع وقت الشحن. لو لغى المهارة بيقلّل 50% من الـ Cooldown الباقي."
+        "ar": "جاتوتكاتشا بيبدأ يشحن، وبعدها بيجري في الاتجاه المحدّد بصرخة معركة، بيعمل Taunt للأعداء اللي في الطريق عشان يضربوه، ويعمل 200 (+100% Total Magic Power) Magic Damage لمدة 0.9 - 1.5 ثانية. مدة الـ Taunt ومسافة الجري بيزيدوا مع وقت الشحن. لو لغى المهارة بيقلّل 50% من الـ Cooldown الباقي."
       },
       "cooldownSeconds": 12,
       "manaCost": null,
@@ -11450,7 +11450,7 @@
       },
       "description": {
         "en": "Gatotkaca jumps to the target location, dealing 500 (+300% Total Magic Power) Magic Damage to nearby enemies and knocking them airborne for 1s. Enemies near the center of the area will be knocked airborne for a longer duration, while enemies on the fringes will be pulled to the center.\n\nThe camera will move with the skill indicator but won't grant extra sight.",
-        "ar": "جاتوتكاكا بينط للمكان المحدّد، ويعمل 500 (+300% Total Magic Power) Magic Damage للأعداء القريبين ويرفعهم Airborne لمدة ثانية. الأعداء القريبين من نص المنطقة بيترفعوا Airborne لمدة أطول، والأعداء اللي على الأطراف بيتشدّوا للنص.\n\nالكاميرا بتتحرّك مع مؤشّر المهارة لكن مش بتدي رؤية إضافية."
+        "ar": "جاتوتكاتشا بينط للمكان المحدّد، ويعمل 500 (+300% Total Magic Power) Magic Damage للأعداء القريبين ويرفعهم Airborne لمدة ثانية. الأعداء القريبين من نص المنطقة بيترفعوا Airborne لمدة أطول، والأعداء اللي على الأطراف بيتشدّوا للنص.\n\nالكاميرا بتتحرّك مع مؤشّر المهارة لكن مش بتدي رؤية إضافية."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -12101,7 +12101,7 @@
       },
       "description": {
         "en": "Harith gains insight from his Key. He gains 7% Hybrid Lifesteal for each nearby enemy hero, stacking up to 35%.",
-        "ar": "هاريث بياخد بصيرة من مفتاحه. بياخد 7% Hybrid Lifesteal على كل بطل عدو قريب منه، بتتراكم لحد 35%."
+        "ar": "حارث بياخد بصيرة من مفتاحه. بياخد 7% Hybrid Lifesteal على كل بطل عدو قريب منه، بتتراكم لحد 35%."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -12120,7 +12120,7 @@
       },
       "description": {
         "en": "Harith creates a phantom of himself in a distant location. Harith and his phantom then release Synchro Fission toward each other, dealing 150 (+60% Total Magic Power) Magic Damage to all enemy units on the path.\n\nWhen the 2 energy waves collide, they explode, dealing 450 (+180% Total Magic Power) Magic Damage to all enemies in the area.\nThis skill deals 60% extra damage to creeps (up to 1500 damage).",
-        "ar": "هاريث بيعمل طيف لنفسه في مكان بعيد. بعدها هاريث وطيفه بيطلقوا Synchro Fission ناحية بعض، بيعملوا 150 (+60% Total Magic Power) Magic Damage لكل وحدات العدو في الطريق.\n\nلما موجتين الطاقة يخبطوا في بعض، بينفجروا ويعملوا 450 (+180% Total Magic Power) Magic Damage لكل الأعداء في المنطقة.\nالمهارة دي بتعمل 60% ضرر زيادة على الـ Creeps (بحد أقصى 1500 ضرر)."
+        "ar": "حارث بيعمل طيف لنفسه في مكان بعيد. بعدها حارث وطيفه بيطلقوا Synchro Fission ناحية بعض، بيعملوا 150 (+60% Total Magic Power) Magic Damage لكل وحدات العدو في الطريق.\n\nلما موجتين الطاقة يخبطوا في بعض، بينفجروا ويعملوا 450 (+180% Total Magic Power) Magic Damage لكل الأعداء في المنطقة.\nالمهارة دي بتعمل 60% ضرر زيادة على الـ Creeps (بحد أقصى 1500 ضرر)."
       },
       "cooldownSeconds": 5,
       "manaCost": 50,
@@ -12139,7 +12139,7 @@
       },
       "description": {
         "en": "Harith dashes towards the target direction, gaining a 120 (+120% Total Magic Power) shield that stacks up to 3 times and enhancing his next Basic Attack. His enhanced Basic Attack deals 200 (+100% Total Physical Attack) (+60% Total Magic Power) Magic Damage and slows enemies by 40%. Hitting an enemy reduces the cooldown of Chrono Dash by 3s.\n\nThe enhanced Basic Attack only deals 50 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage to Turrets.",
-        "ar": "هاريث بيعمل Dash ناحية الاتجاه المحدّد، بياخد Shield بقيمة 120 (+120% Total Magic Power) بيتراكم لحد 3 مرات وبيقوّي الـ Basic Attack الجاي بتاعه. الـ Basic Attack المقوّى بيعمل 200 (+100% Total Physical Attack) (+60% Total Magic Power) Magic Damage وبيبطّئ الأعداء 40%. ولو أصاب عدو، الـ Cooldown بتاع Chrono Dash بيقل 3 ثواني.\n\nالـ Basic Attack المقوّى بيعمل 50 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage بس على الـ Turrets."
+        "ar": "حارث بيعمل Dash ناحية الاتجاه المحدّد، بياخد Shield بقيمة 120 (+120% Total Magic Power) بيتراكم لحد 3 مرات وبيقوّي الـ Basic Attack الجاي بتاعه. الـ Basic Attack المقوّى بيعمل 200 (+100% Total Physical Attack) (+60% Total Magic Power) Magic Damage وبيبطّئ الأعداء 40%. ولو أصاب عدو، الـ Cooldown بتاع Chrono Dash بيقل 3 ثواني.\n\nالـ Basic Attack المقوّى بيعمل 50 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage بس على الـ Turrets."
       },
       "cooldownSeconds": 9.3,
       "manaCost": 50,
@@ -12159,7 +12159,7 @@
       },
       "description": {
         "en": "Harith uses his Key to summon the Zaman Force, creating a multidimensional rift. Upon appearing, it reduces the cooldown of Chrono Dash by 4s. The rift continuously slows enemy heroes in the area by 40%.\n\nWhen Harith comes into contact with the rift using Chrono Dash, he absorbs its energy, reducing the cooldown of Synchro Fission by 1s and Chrono Dash by 3s. Harith gains 15% Resilience while on the rift.",
-        "ar": "هاريث بيستخدم مفتاحه عشان يستدعي Zaman Force ويعمل صدع متعدّد الأبعاد. أول ما يظهر، بيقلّل الـ Cooldown بتاع Chrono Dash 4 ثواني. الصدع بيبطّئ أبطال الأعداء في المنطقة باستمرار 40%.\n\nلما هاريث يلمس الصدع باستخدام Chrono Dash، بيمتص طاقته ويقلّل الـ Cooldown بتاع Synchro Fission ثانية وChrono Dash 3 ثواني. وهاريث بياخد 15% Resilience طول ما هو على الصدع."
+        "ar": "حارث بيستخدم مفتاحه عشان يستدعي Zaman Force ويعمل صدع متعدّد الأبعاد. أول ما يظهر، بيقلّل الـ Cooldown بتاع Chrono Dash 4 ثواني. الصدع بيبطّئ أبطال الأعداء في المنطقة باستمرار 40%.\n\nلما حارث يلمس الصدع باستخدام Chrono Dash، بيمتص طاقته ويقلّل الـ Cooldown بتاع Synchro Fission ثانية وChrono Dash 3 ثواني. وحارث بياخد 15% Resilience طول ما هو على الصدع."
       },
       "cooldownSeconds": 40,
       "manaCost": 120,
@@ -12336,7 +12336,7 @@
       },
       "description": {
         "en": "Helcurt remains in Prowler state until spotted by the enemy team, gaining 15% extra Movement Speed, and continuously regenerating (30% Total Physical Attack) HP if he has not dealt any damage.\nHe gains 50% extra Attack Speed and 50% extra Movement Speed (decreasing over time) for 4s upon being spotted and leaves Prowler state 0.75s later.\nAny hero killed after being hit by Helcurt leaves a dark fog that explodes and spreads with a cooldown of 10s. Helcurt Conceals himself while within the dark fog.",
-        "ar": "هيلكورت بيفضل في حالة Prowler لحد ما فريق العدو يكشفه، بياخد 15% Movement Speed زيادة، وبيرجّع باستمرار (30% Total Physical Attack) HP لو معملش أي ضرر.\nبياخد 50% Attack Speed زيادة و50% Movement Speed زيادة (بتقل مع الوقت) لمدة 4 ثواني أول ما يتكشف، وبيخرج من حالة Prowler بعدها بـ 0.75 ثانية.\nأي بطل يموت بعد ما هيلكورت يضربه بيسيب ضباب أسود بينفجر وينتشر بـ Cooldown 10 ثواني. هيلكورت بيختفي (Conceal) طول ما هو جوه الضباب الأسود."
+        "ar": "هيلكرت بيفضل في حالة Prowler لحد ما فريق العدو يكشفه، بياخد 15% Movement Speed زيادة، وبيرجّع باستمرار (30% Total Physical Attack) HP لو معملش أي ضرر.\nبياخد 50% Attack Speed زيادة و50% Movement Speed زيادة (بتقل مع الوقت) لمدة 4 ثواني أول ما يتكشف، وبيخرج من حالة Prowler بعدها بـ 0.75 ثانية.\nأي بطل يموت بعد ما هيلكرت يضربه بيسيب ضباب أسود بينفجر وينتشر بـ Cooldown 10 ثواني. هيلكرت بيختفي (Conceal) طول ما هو جوه الضباب الأسود."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -12355,7 +12355,7 @@
       },
       "description": {
         "en": "Passive: When Helcurt is in the Prowler state, Terrify also affects enemy heroes hit and briefly reveals them. Its cooldown decreases 3 times as fast as normal.\nActive: Helcurt blinks to the target location and deals 150 (+70% Total Physical Attack) Physical Damage to enemies in the area, reducing their Movement Speed by 60% for 0.75s.",
-        "ar": "Passive: لما هيلكورت يكون في حالة Prowler، الـ Terrify بيأثّر كمان على أبطال الأعداء اللي تصيبهم وبيكشف مكانهم لحظة. والـ Cooldown بتاعها بيقل أسرع 3 مرات من الطبيعي.\nActive: هيلكورت بيعمل Blink للمكان المحدّد ويعمل 150 (+70% Total Physical Attack) Physical Damage للأعداء في المنطقة، ويقلّل الـ Movement Speed بتاعهم 60% لمدة 0.75 ثانية."
+        "ar": "Passive: لما هيلكرت يكون في حالة Prowler، الـ Terrify بيأثّر كمان على أبطال الأعداء اللي تصيبهم وبيكشف مكانهم لحظة. والـ Cooldown بتاعها بيقل أسرع 3 مرات من الطبيعي.\nActive: هيلكرت بيعمل Blink للمكان المحدّد ويعمل 150 (+70% Total Physical Attack) Physical Damage للأعداء في المنطقة، ويقلّل الـ Movement Speed بتاعهم 60% لمدة 0.75 ثانية."
       },
       "cooldownSeconds": 15,
       "manaCost": null,
@@ -12375,7 +12375,7 @@
       },
       "description": {
         "en": "Passive: Helcurt gains 1 Deadly Stinger for every 1.5s spent in Prowler state or on each Basic Attack. Up to 5 Deadly Stingers can be stored.\n\nActive: Helcurt fires all Deadly Stingers forward, each dealing 180 (+50% Extra Physical Attack) Physical Damage to enemies (minions and creeps take only 70% of the damage).\nDeadly Stinger counts as a Basic Attack but cannot Crit.",
-        "ar": "Passive: هيلكورت بياخد 1 Deadly Stinger كل 1.5 ثانية يقضيها في حالة Prowler أو مع كل Basic Attack. يقدر يخزّن لحد 5 Deadly Stingers.\n\nActive: هيلكورت بيطلق كل الـ Deadly Stingers لقدّام، كل واحدة بتعمل 180 (+50% Extra Physical Attack) Physical Damage للأعداء (الـ Minions والـ Creeps بياخدوا 70% بس من الضرر).\nDeadly Stinger بتتحسب Basic Attack بس مبتعملش Crit."
+        "ar": "Passive: هيلكرت بياخد 1 Deadly Stinger كل 1.5 ثانية يقضيها في حالة Prowler أو مع كل Basic Attack. يقدر يخزّن لحد 5 Deadly Stingers.\n\nActive: هيلكرت بيطلق كل الـ Deadly Stingers لقدّام، كل واحدة بتعمل 180 (+50% Extra Physical Attack) Physical Damage للأعداء (الـ Minions والـ Creeps بياخدوا 70% بس من الضرر).\nDeadly Stinger بتتحسب Basic Attack بس مبتعملش Crit."
       },
       "cooldownSeconds": 4,
       "manaCost": null,
@@ -12394,7 +12394,7 @@
       },
       "description": {
         "en": "Helcurt summons the Dark Night, reducing all enemies' sight range and blocking ally vision sharing for 3s. During Dark Night, Helcurt gains 40% extra Movement Speed.\n\nThe Dark Night makes it easier for Helcurt to leave enemies' sight range.",
-        "ar": "هيلكورت بيستدعي Dark Night، بيقلّل مدى الرؤية بتاع كل الأعداء ويمنع مشاركة الرؤية بين الحلفاء لمدة 3 ثواني. خلال Dark Night، هيلكورت بياخد 40% Movement Speed زيادة.\n\nالـ Dark Night بيخلّي أسهل على هيلكورت إنه يخرج من مدى رؤية الأعداء."
+        "ar": "هيلكرت بيستدعي Dark Night، بيقلّل مدى الرؤية بتاع كل الأعداء ويمنع مشاركة الرؤية بين الحلفاء لمدة 3 ثواني. خلال Dark Night، هيلكرت بياخد 40% Movement Speed زيادة.\n\nالـ Dark Night بيخلّي أسهل على هيلكرت إنه يخرج من مدى رؤية الأعداء."
       },
       "cooldownSeconds": 60,
       "manaCost": null,
@@ -13810,7 +13810,7 @@
       },
       "description": {
         "en": "Lapu-Lapu gains 10 Bravery Blessing each time he deals damage (halved against non-hero units).\n\nAt max Bravery Blessing stacks, he dashes toward the target with his next Basic Attack, dealing (150% Total Physical Attack) Physical Damage (cannot Crit) and granting him a 250 (+65*Hero Level) shield for 2.5s.",
-        "ar": "لابو-لابو بياخد 10 Bravery Blessing كل مرة يعمل فيها ضرر (بتتقلّل للنص على الوحدات اللي مش أبطال).\n\nعند أقصى Stacks من Bravery Blessing، بيعمل Dash ناحية الهدف مع الـ Basic Attack الجاية، وبيعمل (150% Total Physical Attack) Physical Damage (مش بتعمل Crit) وبياخد Shield بقيمة 250 (+65 × ليفل البطل) لمدة 2.5 ثانية."
+        "ar": "لابو لابو بياخد 10 Bravery Blessing كل مرة يعمل فيها ضرر (بتتقلّل للنص على الوحدات اللي مش أبطال).\n\nعند أقصى Stacks من Bravery Blessing، بيعمل Dash ناحية الهدف مع الـ Basic Attack الجاية، وبيعمل (150% Total Physical Attack) Physical Damage (مش بتعمل Crit) وبياخد Shield بقيمة 250 (+65 × ليفل البطل) لمدة 2.5 ثانية."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -13830,7 +13830,7 @@
       },
       "description": {
         "en": "Lapu-Lapu releases two boomerangs in the target direction, each boomerang dealing 140 (+50% Total Physical Attack) Physical Damage to enemies hit on its way out and back.\n\nEnemies hit by both boomerangs take 50% damage from the second hit.",
-        "ar": "لابو-لابو بيرمي نصلين بوميرانج في الاتجاه المستهدف، كل بوميرانج بيعمل 140 (+50% Total Physical Attack) Physical Damage للأعداء اللي يصيبهم وهو رايح وهو راجع.\n\nالأعداء اللي يصيبهم البوميرانجين بياخدوا 50% ضرر من الضربة التانية."
+        "ar": "لابو لابو بيرمي نصلين بوميرانج في الاتجاه المستهدف، كل بوميرانج بيعمل 140 (+50% Total Physical Attack) Physical Damage للأعداء اللي يصيبهم وهو رايح وهو راجع.\n\nالأعداء اللي يصيبهم البوميرانجين بياخدوا 50% ضرر من الضربة التانية."
       },
       "cooldownSeconds": 6,
       "manaCost": null,
@@ -13849,7 +13849,7 @@
       },
       "description": {
         "en": "Lapu-Lapu dashes in the target direction, dealing 100 (+50% Total Physical Attack) Physical Damage to enemies along the way.",
-        "ar": "لابو-لابو بيعمل Dash في الاتجاه المستهدف، بيعمل 100 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق."
+        "ar": "لابو لابو بيعمل Dash في الاتجاه المستهدف، بيعمل 100 (+50% Total Physical Attack) Physical Damage للأعداء في الطريق."
       },
       "cooldownSeconds": 10,
       "manaCost": null,
@@ -13869,7 +13869,7 @@
       },
       "description": {
         "en": "Lapu-Lapu leaps to the target location while combining his twin blades into one, dealing 300 (+80% Total Physical Attack) Physical Damage to nearby enemies upon landing and slowing them by 60% for 1s.\nLapu-Lapu gains 3 times the normal amount of Bravery Blessing from this skill and skills cast in the transformed state.\nLapu-Lapu then enters the Great Sword stance for 10s, gaining 30 Hybrid Defense, enhancing all his skills, and increasing his Basic Attack damage to 120%.\nThis skill cannot be interrupted.",
-        "ar": "لابو-لابو بينط على المكان المستهدف وهو بيدمج نصليه في سيف واحد، بيعمل 300 (+80% Total Physical Attack) Physical Damage للأعداء القريبين أول ما ينزل وبيبطّئهم 60% لمدة ثانية.\nلابو-لابو بياخد 3 أضعاف الكمية العادية من Bravery Blessing من المهارة دي والمهارات اللي بيستخدمها وهو متحوّل.\nبعدها لابو-لابو بيدخل وضعية Great Sword لمدة 10 ثواني، بياخد 30 Hybrid Defense، وبيقوّي كل مهاراته، وبيزوّد ضرر الـ Basic Attack بتاعته لـ 120%.\nالمهارة دي متتقطعش."
+        "ar": "لابو لابو بينط على المكان المستهدف وهو بيدمج نصليه في سيف واحد، بيعمل 300 (+80% Total Physical Attack) Physical Damage للأعداء القريبين أول ما ينزل وبيبطّئهم 60% لمدة ثانية.\nلابو لابو بياخد 3 أضعاف الكمية العادية من Bravery Blessing من المهارة دي والمهارات اللي بيستخدمها وهو متحوّل.\nبعدها لابو لابو بيدخل وضعية Great Sword لمدة 10 ثواني، بياخد 30 Hybrid Defense، وبيقوّي كل مهاراته، وبيزوّد ضرر الـ Basic Attack بتاعته لـ 120%.\nالمهارة دي متتقطعش."
       },
       "cooldownSeconds": 30,
       "manaCost": null,
@@ -14691,7 +14691,7 @@
       },
       "description": {
         "en": "Mathilda gains Ancestral Guidance while moving. When it's fully charged, her next Basic Attack will be enhanced, dealing 200 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage to the target and granting her 80 extra Movement Speed that decays over 2.5s.",
-        "ar": "ماثيلدا بتجمع Ancestral Guidance وهي بتتحرّك. لما تتشحن بالكامل، الـ Basic Attack الجاية بتاعتها بتبقى معزّزة، بتعمل 200 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage للهدف وبتديها 80 Movement Speed زيادة بتقل على مدار 2.5 ثانية."
+        "ar": "ماتيلدا بتجمع Ancestral Guidance وهي بتتحرّك. لما تتشحن بالكامل، الـ Basic Attack الجاية بتاعتها بتبقى معزّزة، بتعمل 200 (+100% Total Physical Attack) (+100% Total Magic Power) Magic Damage للهدف وبتديها 80 Movement Speed زيادة بتقل على مدار 2.5 ثانية."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -14711,7 +14711,7 @@
       },
       "description": {
         "en": "Mathilda resonates with the power of her ancestors for 4s, attracting wisps as her movement distance increases (up to 6 wisps).\n\nAt the end of the skill's duration, or when Mathilda casts this skill again, the wisps will seek and attack nearby enemies, each dealing 275 (+125% Total Magic Power) Magic Damage and revealing the enemies' positions briefly. Subsequent damage dealt by wisps to the same target decays to 40%.",
-        "ar": "ماثيلدا بتتناغم مع قوة أجدادها لمدة 4 ثواني، وبتجذب أرواح مضيئة كل ما تتحرّك مسافة أكبر (لحد 6 أرواح).\n\nفي نهاية مدة المهارة، أو لما ماثيلدا تستخدم المهارة تاني، الأرواح بتدور على الأعداء القريبين وتهاجمهم، كل روح بتعمل 275 (+125% Total Magic Power) Magic Damage وبتكشف أماكن الأعداء لفترة قصيرة. الضرر المتتالي من الأرواح على نفس الهدف بيقل لـ 40%."
+        "ar": "ماتيلدا بتتناغم مع قوة أجدادها لمدة 4 ثواني، وبتجذب أرواح مضيئة كل ما تتحرّك مسافة أكبر (لحد 6 أرواح).\n\nفي نهاية مدة المهارة، أو لما ماتيلدا تستخدم المهارة تاني، الأرواح بتدور على الأعداء القريبين وتهاجمهم، كل روح بتعمل 275 (+125% Total Magic Power) Magic Damage وبتكشف أماكن الأعداء لفترة قصيرة. الضرر المتتالي من الأرواح على نفس الهدف بيقل لـ 40%."
       },
       "cooldownSeconds": 7.5,
       "manaCost": 50,
@@ -14730,7 +14730,7 @@
       },
       "description": {
         "en": "Mathilda leaps in the target direction and creates a field around her, gaining a 350 (+180% Total Magic Power) shield and 25% extra Movement Speed for 3s. Allied heroes who come into contact with the field will receive a 50% shield and Guiding Wind. The first allied hero that triggers Guiding Wind will be guided to Mathilda, and both of them will gain the same Movement Speed boost.\n\nWhen casting this skill during Circling Eagle, Mathilda won't change her position.\nGuiding Wind expires 2s after the hero leaves Mathilda's field.",
-        "ar": "ماثيلدا بتنط في الاتجاه المستهدف وتعمل مجال حواليها، وبتاخد Shield بقيمة 350 (+180% Total Magic Power) و25% Movement Speed زيادة لمدة 3 ثواني. أبطال الحلفاء اللي يلمسوا المجال بياخدوا 50% Shield وGuiding Wind. أول بطل حليف يفعّل Guiding Wind بيتسحب ناحية ماثيلدا، والاتنين بياخدوا نفس زيادة الـ Movement Speed.\n\nلما تستخدم المهارة دي أثناء Circling Eagle، ماثيلدا مش بتغيّر مكانها.\nGuiding Wind بتنتهي بعد ثانيتين من خروج البطل من مجال ماثيلدا."
+        "ar": "ماتيلدا بتنط في الاتجاه المستهدف وتعمل مجال حواليها، وبتاخد Shield بقيمة 350 (+180% Total Magic Power) و25% Movement Speed زيادة لمدة 3 ثواني. أبطال الحلفاء اللي يلمسوا المجال بياخدوا 50% Shield وGuiding Wind. أول بطل حليف يفعّل Guiding Wind بيتسحب ناحية ماتيلدا، والاتنين بياخدوا نفس زيادة الـ Movement Speed.\n\nلما تستخدم المهارة دي أثناء Circling Eagle، ماتيلدا مش بتغيّر مكانها.\nGuiding Wind بتنتهي بعد ثانيتين من خروج البطل من مجال ماتيلدا."
       },
       "cooldownSeconds": 13.5,
       "manaCost": 60,
@@ -14750,7 +14750,7 @@
       },
       "description": {
         "en": "Mathilda applies a Soul Mark to the target enemy hero and circles around them for up to 3.5s, during which her wisps will fly into nearby enemies, each dealing 40 (+15% Total Magic Power) Magic Damage. The Soul Mark will also slow the target by 15% and Soul Bloom will prioritize the target with Soul Mark.\nWithin the duration, Mathilda can select an area to dash to. At the end of the duration, she'll dash at the target with Soul Mark, dealing 320 (+120% Total Magic Power) Magic Damage while knocking enemies in her path airborne for 0.6s, transferring the Soul Mark to the first enemy hero that she knocks airborne, and reducing the skill cooldown by 40%.\nMathilda gains Control Immunity and a 400 (+180% Total Magic Power) shield for the skill duration.",
-        "ar": "ماثيلدا بتحط Soul Mark على بطل العدو المستهدف وبتلف حواليه لمدة توصل لـ 3.5 ثانية، وخلال الوقت ده الأرواح بتاعتها بتطير على الأعداء القريبين، كل واحدة بتعمل 40 (+15% Total Magic Power) Magic Damage. الـ Soul Mark كمان بتبطّئ الهدف 15% وSoul Bloom بتدي أولوية للهدف اللي عليه Soul Mark.\nخلال المدة دي، ماثيلدا تقدر تختار منطقة تعمل Dash ليها. وفي نهاية المدة، بتعمل Dash على الهدف اللي عليه Soul Mark، بتعمل 320 (+120% Total Magic Power) Magic Damage وبتعمل Airborne للأعداء في طريقها لمدة 0.6 ثانية، وبتنقل الـ Soul Mark لأول بطل عدو تعمله Airborne، وبتقلّل الـ Cooldown بتاع المهارة 40%.\nماثيلدا بتاخد Control Immunity وShield بقيمة 400 (+180% Total Magic Power) طول مدة المهارة."
+        "ar": "ماتيلدا بتحط Soul Mark على بطل العدو المستهدف وبتلف حواليه لمدة توصل لـ 3.5 ثانية، وخلال الوقت ده الأرواح بتاعتها بتطير على الأعداء القريبين، كل واحدة بتعمل 40 (+15% Total Magic Power) Magic Damage. الـ Soul Mark كمان بتبطّئ الهدف 15% وSoul Bloom بتدي أولوية للهدف اللي عليه Soul Mark.\nخلال المدة دي، ماتيلدا تقدر تختار منطقة تعمل Dash ليها. وفي نهاية المدة، بتعمل Dash على الهدف اللي عليه Soul Mark، بتعمل 320 (+120% Total Magic Power) Magic Damage وبتعمل Airborne للأعداء في طريقها لمدة 0.6 ثانية، وبتنقل الـ Soul Mark لأول بطل عدو تعمله Airborne، وبتقلّل الـ Cooldown بتاع المهارة 40%.\nماتيلدا بتاخد Control Immunity وShield بقيمة 400 (+180% Total Magic Power) طول مدة المهارة."
       },
       "cooldownSeconds": 65,
       "manaCost": 120,
@@ -16793,7 +16793,7 @@
       },
       "description": {
         "en": "Vale gains 1 stack of Windtalk each time he gets a kill or an assist that increases his Movement Speed by 8. This effect can stack up to 10 times.",
-        "ar": "فيل بياخد Stack واحد من Windtalk كل مرة يعمل Kill أو Assist، بيزوّد الـ Movement Speed بتاعه بمقدار 8. التأثير ده بيتراكم لحد 10 مرات."
+        "ar": "ڤيل بياخد Stack واحد من Windtalk كل مرة يعمل Kill أو Assist، بيزوّد الـ Movement Speed بتاعه بمقدار 8. التأثير ده بيتراكم لحد 10 مرات."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -16813,7 +16813,7 @@
       },
       "description": {
         "en": "Vale unleashes two wind blades toward the left and right of a target area, each dealing 250 (+80% Total Magic Power) Magic Damage to enemies hit.",
-        "ar": "فيل بيطلق نصلين رياح يمين وشمال المنطقة المستهدفة، كل واحد بيعمل 250 (+80% Total Magic Power) Magic Damage للأعداء اللي يصيبهم."
+        "ar": "ڤيل بيطلق نصلين رياح يمين وشمال المنطقة المستهدفة، كل واحد بيعمل 250 (+80% Total Magic Power) Magic Damage للأعداء اللي يصيبهم."
       },
       "cooldownSeconds": 6,
       "manaCost": 60,
@@ -17502,7 +17502,7 @@
       },
       "description": {
         "en": "Yu Zhong applies Sha Residue to enemy heroes each time he damages them.\n\nSha Residue erupts upon reaching 5 stacks on a target. Then it begins consuming 1 stack every 0.4s to deal Physical Damage equal to 20 (+20% Extra Physical Attack) (+ 2.5% of target's Lost HP) to the target. Each stack consumed recovers 6% of Yu Zhong's Lost HP. Yu Zhong also gains 30% Movement Speed for 3s.",
-        "ar": "يو زونج بيحط Sha Residue على أبطال العدو كل مرة يعملهم ضرر.\n\nالـ Sha Residue بتنفجر أول ما توصل 5 Stacks على هدف، وبعدها بتبدأ تستهلك Stack كل 0.4 ثانية عشان تعمل Physical Damage بيساوي 20 (+20% Extra Physical Attack) (+2.5% من Lost HP الهدف). كل Stack بيتستهلك بيرجّع 6% من Lost HP يو زونج، وكمان بياخد 30% Movement Speed لمدة 3 ثواني."
+        "ar": "يو تشونج بيحط Sha Residue على أبطال العدو كل مرة يعملهم ضرر.\n\nالـ Sha Residue بتنفجر أول ما توصل 5 Stacks على هدف، وبعدها بتبدأ تستهلك Stack كل 0.4 ثانية عشان تعمل Physical Damage بيساوي 20 (+20% Extra Physical Attack) (+2.5% من Lost HP الهدف). كل Stack بيتستهلك بيرجّع 6% من Lost HP يو تشونج، وكمان بياخد 30% Movement Speed لمدة 3 ثواني."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -17521,7 +17521,7 @@
       },
       "description": {
         "en": "Yu Zhong infuses his power into his cloak and turns it into a weapon, which starts to attack nearby enemies after a short delay. The inner area of the cloak deals 220 (+100% Extra Physical Attack) Physical Damage, whereas the sharpened edge deals 275% damage and applies 2 stacks of Sha Residue.",
-        "ar": "يو زونج بيشحن عباءته بقوته ويحوّلها لسلاح يبدأ يهاجم الأعداء القريبين بعد تأخير بسيط. الجزء الداخلي من العباءة بيعمل 220 (+100% Extra Physical Attack) Physical Damage، أما الحافة الحادة فبتعمل 275% ضرر وبتحط 2 Stacks من Sha Residue."
+        "ar": "يو تشونج بيشحن عباءته بقوته ويحوّلها لسلاح يبدأ يهاجم الأعداء القريبين بعد تأخير بسيط. الجزء الداخلي من العباءة بيعمل 220 (+100% Extra Physical Attack) Physical Damage، أما الحافة الحادة فبتعمل 275% ضرر وبتحط 2 Stacks من Sha Residue."
       },
       "cooldownSeconds": 6,
       "manaCost": null,
@@ -17540,7 +17540,7 @@
       },
       "description": {
         "en": "Yu Zhong unleashes the Dragon Soul, dealing 150 (+120% Extra Physical Attack) Physical Damage to all enemies in front and slowing them by 60% for 1s. \n\nUpon hitting an enemy, Yu Zhong's next Basic Attack will be enhanced, dealing 108 (+100% Total Physical Attack) Physical Damage. Upon hitting multiple enemies, the enhanced Basic Attack will apply multiple stacks of Sha Residue and deal up to 200% damage.",
-        "ar": "يو زونج بيطلق روح التنين Dragon Soul، بيعمل 150 (+120% Extra Physical Attack) Physical Damage لكل الأعداء اللي قدّامه وبيبطّئهم 60% لمدة ثانية.\n\nأول ما يصيب عدو، الـ Basic Attack الجاية ليو زونج بتتقوّى وتعمل 108 (+100% Total Physical Attack) Physical Damage. لو أصاب أكتر من عدو، الـ Basic Attack المقوّاة بتحط Stacks متعددة من Sha Residue وبتعمل ضرر يوصل لـ 200%."
+        "ar": "يو تشونج بيطلق روح التنين Dragon Soul، بيعمل 150 (+120% Extra Physical Attack) Physical Damage لكل الأعداء اللي قدّامه وبيبطّئهم 60% لمدة ثانية.\n\nأول ما يصيب عدو، الـ Basic Attack الجاية ليو تشونج بتتقوّى وتعمل 108 (+100% Total Physical Attack) Physical Damage. لو أصاب أكتر من عدو، الـ Basic Attack المقوّاة بتحط Stacks متعددة من Sha Residue وبتعمل ضرر يوصل لـ 200%."
       },
       "cooldownSeconds": 12,
       "manaCost": null,
@@ -17560,7 +17560,7 @@
       },
       "description": {
         "en": "Yu Zhong leaps towards the designated area with his full strength, dealing 180 (+90% Extra Physical Attack) Physical Damage. He is able to dash one more time in the movement direction. \nAfter a short delay, enemies within the area of effect will be knocked airborne for 0.6s and take 180 (+90% Extra Physical Attack) additional Physical Damage.",
-        "ar": "يو زونج بينط بكل قوته ناحية المنطقة المحددة، بيعمل 180 (+90% Extra Physical Attack) Physical Damage، وبيقدر يعمل Dash مرة تانية في اتجاه حركته.\nبعد تأخير بسيط، الأعداء اللي جوه منطقة التأثير بيتعملهم Airborne لمدة 0.6 ثانية وبياخدوا 180 (+90% Extra Physical Attack) Physical Damage زيادة."
+        "ar": "يو تشونج بينط بكل قوته ناحية المنطقة المحددة، بيعمل 180 (+90% Extra Physical Attack) Physical Damage، وبيقدر يعمل Dash مرة تانية في اتجاه حركته.\nبعد تأخير بسيط، الأعداء اللي جوه منطقة التأثير بيتعملهم Airborne لمدة 0.6 ثانية وبياخدوا 180 (+90% Extra Physical Attack) Physical Damage زيادة."
       },
       "cooldownSeconds": 14,
       "manaCost": null,
@@ -17580,7 +17580,7 @@
       },
       "description": {
         "en": "After channeling for 0.6s, Yu Zhong transforms into his Black Dragon Form. For up to 7s, he cannot use other skills but can move freely and will knock back enemy heroes in his path while dealing 180 (+80% Total Physical Attack) Physical Damage. He also gains 1000 (+200% Extra Physical Attack) Max HP, becomes immune to control effects, and ignores obstacles in this form.\nUpon exiting the Black Dragon Form, Yu Zhong enters Dragonoid Form, gaining increased range on all of his skills for 10s.",
-        "ar": "بعد شحن لمدة 0.6 ثانية، يو زونج بيتحوّل لهيئة التنين الأسود Black Dragon Form. لمدة توصل لـ 7 ثواني، مايقدرش يستخدم مهارات تانية بس بيتحرك بحرية وبيزقّ أبطال العدو اللي في طريقه وهو بيعمل 180 (+80% Total Physical Attack) Physical Damage. كمان بياخد 1000 (+200% Extra Physical Attack) Max HP، وبيبقى محصّن ضد تأثيرات التحكم، وبيعدّي العوائق في الهيئة دي.\nأول ما يخرج من Black Dragon Form، يو زونج بيدخل هيئة Dragonoid Form وبياخد مدى زيادة لكل مهاراته لمدة 10 ثواني."
+        "ar": "بعد شحن لمدة 0.6 ثانية، يو تشونج بيتحوّل لهيئة التنين الأسود Black Dragon Form. لمدة توصل لـ 7 ثواني، مايقدرش يستخدم مهارات تانية بس بيتحرك بحرية وبيزقّ أبطال العدو اللي في طريقه وهو بيعمل 180 (+80% Total Physical Attack) Physical Damage. كمان بياخد 1000 (+200% Extra Physical Attack) Max HP، وبيبقى محصّن ضد تأثيرات التحكم، وبيعدّي العوائق في الهيئة دي.\nأول ما يخرج من Black Dragon Form، يو تشونج بيدخل هيئة Dragonoid Form وبياخد مدى زيادة لكل مهاراته لمدة 10 ثواني."
       },
       "cooldownSeconds": 85,
       "manaCost": null,
@@ -17856,7 +17856,7 @@
       },
       "description": {
         "en": "Every time Zhuxin channels Lantern Flare, she converts the Mana spent into up to 15 Crimson Butterflies to follow her Spirit Lantern. After Zhuxin stops channeling Lantern Flare, the Crimson Butterflies will gradually disappear, each restoring 5% of her Max Mana.\nZhuxin has a naturally high base Max Mana, but it doesn't scale with her level.",
-        "ar": "كل مرة زوكسين تشحن Lantern Flare، بتحوّل الـ Mana اللي اتصرفت لحد 15 فراشة Crimson Butterflies تمشي ورا الـ Spirit Lantern بتاعها. بعد ما زوكسين توقّف شحن Lantern Flare، الفراشات القرمزية بتختفي تدريجياً وكل واحدة بترجّع 5% من الـ Max Mana بتاعتها.\nزوكسين عندها Max Mana أساسية عالية بطبيعتها، بس ما بتزيدش مع الليفل."
+        "ar": "كل مرة تشوشين تشحن Lantern Flare، بتحوّل الـ Mana اللي اتصرفت لحد 15 فراشة Crimson Butterflies تمشي ورا الـ Spirit Lantern بتاعها. بعد ما تشوشين توقّف شحن Lantern Flare، الفراشات القرمزية بتختفي تدريجياً وكل واحدة بترجّع 5% من الـ Max Mana بتاعتها.\nتشوشين عندها Max Mana أساسية عالية بطبيعتها، بس ما بتزيدش مع الليفل."
       },
       "cooldownSeconds": null,
       "manaCost": null,
@@ -17875,7 +17875,7 @@
       },
       "description": {
         "en": "Zhuxin deals 150 (+30% Total Magic Power) Magic Damage to all enemies in a fan-shaped area and applies 1 stack(s) of Soul Snare. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s.",
-        "ar": "زوكسين بتعمل 150 (+30% Total Magic Power) Magic Damage لكل الأعداء في منطقة على شكل مروحة وبتحط 1 Stack من Soul Snare. وكمان بتبطّئ كل أبطال العدو اللي تصيبهم 20% وبتاخد هي 20% Movement Speed زيادة لمدة 1.5 ثانية."
+        "ar": "تشوشين بتعمل 150 (+30% Total Magic Power) Magic Damage لكل الأعداء في منطقة على شكل مروحة وبتحط 1 Stack من Soul Snare. وكمان بتبطّئ كل أبطال العدو اللي تصيبهم 20% وبتاخد هي 20% Movement Speed زيادة لمدة 1.5 ثانية."
       },
       "cooldownSeconds": 12,
       "manaCost": 100,
@@ -17915,7 +17915,7 @@
       },
       "description": {
         "en": "Zhuxin blinks to the target location, gaining a 400 (+100% Total Magic Power) shield and creating a field for 6s. The field deals 30 (+10% Total Magic Power) Magic Damage and applies 1 stack of Soul Snare to nearby enemies every 0.5s.",
-        "ar": "زوكسين بتعمل Blink للمكان المحدد، وبتاخد Shield بمقدار 400 (+100% Total Magic Power) وبتعمل مجال بيفضل 6 ثواني. المجال بيعمل 30 (+10% Total Magic Power) Magic Damage وبيحط 1 Stack من Soul Snare على الأعداء القريبين كل 0.5 ثانية."
+        "ar": "تشوشين بتعمل Blink للمكان المحدد، وبتاخد Shield بمقدار 400 (+100% Total Magic Power) وبتعمل مجال بيفضل 6 ثواني. المجال بيعمل 30 (+10% Total Magic Power) Magic Damage وبيحط 1 Stack من Soul Snare على الأعداء القريبين كل 0.5 ثانية."
       },
       "cooldownSeconds": 60,
       "manaCost": 200,
@@ -18011,7 +18011,7 @@
       "slot": "passive",
       "name": {
         "en": "Merry Mark",
-        "ar": "Merry Mark — مارك المرح"
+        "ar": "Merry Mark — علامة المرح"
       },
       "description": {
         "en": "Dori's skill damage applies a mark to targets for 4.5s. Hitting a marked enemy with a skill again detonates the mark, dealing 215 (+15*Hero Level) (+1.1 Total Magic Power) extra Magic Damage.\n\nEach time Dori casts a skill, she gains 30% Movement Speed for 1s.",
@@ -18383,7 +18383,7 @@
       "effectiveness": 68,
       "reason": {
         "en": "Estes heals his team through Tigreal's crowd control, turning the engage into a losing trade.",
-        "ar": "إستس بيعالج فريقه وسط الـ CC بتاع تيجريال فبيبقى الدخول خسارة."
+        "ar": "إستيس بيعالج فريقه وسط الـ CC بتاع تيجريال فبيبقى الدخول خسارة."
       },
       "keySkillIds": [
         "estes-ultimate",
@@ -18755,7 +18755,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Triple Sweep deletes Estes instantly; without him the enemy team loses all sustain.",
-        "ar": "Triple Sweep بيقتل إستس فوراً؛ ومن غيره فريق الخصم بيخسر كل العلاج."
+        "ar": "Triple Sweep بيقتل إستيس فوراً؛ ومن غيره فريق الخصم بيخسر كل العلاج."
       },
       "keySkillIds": [
         "saber-ultimate"
@@ -18766,7 +18766,7 @@
       ],
       "mistakesToAvoid": {
         "en": "Buy Sea Halberd early — anti-heal is mandatory versus Estes.",
-        "ar": "اشتري Sea Halberd بدري — الـ Anti-Heal إجباري ضد إستس."
+        "ar": "اشتري Sea Halberd بدري — الـ Anti-Heal إجباري ضد إستيس."
       },
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -18777,7 +18777,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "A hook pulls Estes out of his team; suppression stops all his healing.",
-        "ar": "الخطاف بيسحب إستس بعيد عن فريقه، والـ Suppress بيوقف كل العلاج."
+        "ar": "الخطاف بيسحب إستيس بعيد عن فريقه، والـ Suppress بيوقف كل العلاج."
       },
       "keySkillIds": [
         "franco-s1",
@@ -18788,7 +18788,7 @@
       ],
       "mistakesToAvoid": {
         "en": "Don't hook the tank — save it for Estes.",
-        "ar": "متسحبش التانك — خلّيه لإستس."
+        "ar": "متسحبش التانك — خلّيه لإستيس."
       },
       "dataSource": "editorial",
       "gameVersionId": "1.9.62"
@@ -18799,7 +18799,7 @@
       "effectiveness": 74,
       "reason": {
         "en": "Ling reaches Estes over walls and his ultimate ignores the Domain's root.",
-        "ar": "لينج بيوصل لإستس من فوق الحيطان والألتميت بتاعه بيتجاهل تثبيت الـ Domain."
+        "ar": "لينج بيوصل لإستيس من فوق الحيطان والألتميت بتاعه بيتجاهل تثبيت الـ Domain."
       },
       "keySkillIds": [
         "ling-s1",
@@ -20868,7 +20868,7 @@
       "effectiveness": 79,
       "reason": {
         "en": "Across Franco's matchups, Franco is weakest in the early game. Apply pressure with Sun before Franco can scale.",
-        "ar": "سن بيتفوق في المواجهة ضد فرانكو بفارق +2.5% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد فرانكو بفارق +2.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -20980,7 +20980,7 @@
       "effectiveness": 87,
       "reason": {
         "en": "Across Balmond's matchups, Balmond is weakest in the early game. Apply pressure with Cici before Balmond can scale.",
-        "ar": "سيسي بيتفوق في المواجهة ضد بالموند بفارق +4.5% في نسبة الفوز."
+        "ar": "سي سي بيتفوق في المواجهة ضد بالموند بفارق +4.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21078,7 +21078,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Sun's durability and kit give them a strong matchup advantage against Saber throughout the game.",
-        "ar": "سن بيتفوق في المواجهة ضد سيبر بفارق +3.1% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد سيبر بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21246,7 +21246,7 @@
       "effectiveness": 76,
       "reason": {
         "en": "Harith holds a +2.0% matchup advantage against Kagura.",
-        "ar": "هاريث بيتفوق في المواجهة ضد كاجورا بفارق +2.0% في نسبة الفوز."
+        "ar": "حارث بيتفوق في المواجهة ضد كاجورا بفارق +2.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21274,7 +21274,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Across Layla's matchups, Layla is weakest in the early game. Apply pressure with Sun before Layla can scale.",
-        "ar": "سن بيتفوق في المواجهة ضد ليلى بفارق +3.1% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد ليلى بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21414,7 +21414,7 @@
       "effectiveness": 91,
       "reason": {
         "en": "Ixia holds a +5.6% matchup advantage against Estes.",
-        "ar": "إكسيا بيتفوق في المواجهة ضد إستس بفارق +5.6% في نسبة الفوز."
+        "ar": "إكسيا بيتفوق في المواجهة ضد إستيس بفارق +5.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21428,7 +21428,7 @@
       "effectiveness": 89,
       "reason": {
         "en": "Beatrix holds a +5.1% matchup advantage against Estes.",
-        "ar": "بياتريكس بيتفوق في المواجهة ضد إستس بفارق +5.1% في نسبة الفوز."
+        "ar": "بياتريكس بيتفوق في المواجهة ضد إستيس بفارق +5.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21442,7 +21442,7 @@
       "effectiveness": 87,
       "reason": {
         "en": "Sora's durability and kit give them a strong matchup advantage against Estes throughout the game.",
-        "ar": "سورا بيتفوق في المواجهة ضد إستس بفارق +4.5% في نسبة الفوز."
+        "ar": "سورا بيتفوق في المواجهة ضد إستيس بفارق +4.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21456,7 +21456,7 @@
       "effectiveness": 85,
       "reason": {
         "en": "Nolan holds a +4.1% matchup advantage against Estes.",
-        "ar": "نولان بيتفوق في المواجهة ضد إستس بفارق +4.1% في نسبة الفوز."
+        "ar": "نولان بيتفوق في المواجهة ضد إستيس بفارق +4.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21680,7 +21680,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Estes holds a +3.8% matchup advantage against Alice.",
-        "ar": "إستس بيتفوق في المواجهة ضد أليس بفارق +3.8% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد أليس بفارق +3.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -21988,7 +21988,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Wanwan holds a +3.8% matchup advantage against Atlas.",
-        "ar": "وان وان بيتفوق في المواجهة ضد أطلس بفارق +3.8% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد أطلس بفارق +3.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22058,7 +22058,7 @@
       "effectiveness": 76,
       "reason": {
         "en": "Estes holds a +1.9% matchup advantage against Aulus.",
-        "ar": "إستس بيتفوق في المواجهة ضد أولوس بفارق +1.9% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد أولوس بفارق +1.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22198,7 +22198,7 @@
       "effectiveness": 88,
       "reason": {
         "en": "Lolita's durability and kit give them a strong matchup advantage against Bane throughout the game.",
-        "ar": "لوليتا بيتفوق في المواجهة ضد بين بفارق +4.6% في نسبة الفوز."
+        "ar": "لوليتا بيتفوق في المواجهة ضد باين بفارق +4.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22212,7 +22212,7 @@
       "effectiveness": 76,
       "reason": {
         "en": "Hanzo holds a +2.0% matchup advantage against Bane.",
-        "ar": "هانزو بيتفوق في المواجهة ضد بين بفارق +2.0% في نسبة الفوز."
+        "ar": "هانزو بيتفوق في المواجهة ضد باين بفارق +2.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22226,7 +22226,7 @@
       "effectiveness": 76,
       "reason": {
         "en": "Nolan holds a +1.9% matchup advantage against Bane.",
-        "ar": "نولان بيتفوق في المواجهة ضد بين بفارق +1.9% في نسبة الفوز."
+        "ar": "نولان بيتفوق في المواجهة ضد باين بفارق +1.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22240,7 +22240,7 @@
       "effectiveness": 75,
       "reason": {
         "en": "Helcurt holds a +1.7% matchup advantage against Bane.",
-        "ar": "هيلكرت بيتفوق في المواجهة ضد بين بفارق +1.7% في نسبة الفوز."
+        "ar": "هيلكرت بيتفوق في المواجهة ضد باين بفارق +1.7% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22394,7 +22394,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Wanwan's burst damage can eliminate Beatrix before they can deal sustained damage in team fights.",
-        "ar": "وان وان بيتفوق في المواجهة ضد بياتريكس بفارق +2.1% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد بياتريكس بفارق +2.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22590,7 +22590,7 @@
       "effectiveness": 82,
       "reason": {
         "en": "Lesley's burst damage can eliminate Bruno before they can deal sustained damage in team fights.",
-        "ar": "ليزلي بيتفوق في المواجهة ضد برونو بفارق +3.3% في نسبة الفوز."
+        "ar": "ليسلي بيتفوق في المواجهة ضد برونو بفارق +3.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22674,7 +22674,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Across Carmilla's matchups, Carmilla is weakest once matches pass 16 minutes. Take the game long with Lesley.",
-        "ar": "ليزلي بيتفوق في المواجهة ضد كارميلا بفارق +2.2% في نسبة الفوز."
+        "ar": "ليسلي بيتفوق في المواجهة ضد كارميلا بفارق +2.2% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22870,7 +22870,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Aamon holds a +3.9% matchup advantage against Cici.",
-        "ar": "آمون بيتفوق في المواجهة ضد سيسي بفارق +3.9% في نسبة الفوز."
+        "ar": "آمون بيتفوق في المواجهة ضد سي سي بفارق +3.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22884,7 +22884,7 @@
       "effectiveness": 83,
       "reason": {
         "en": "Estes holds a +3.6% matchup advantage against Cici.",
-        "ar": "إستس بيتفوق في المواجهة ضد سيسي بفارق +3.6% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد سي سي بفارق +3.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22898,7 +22898,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "X.Borg's durability and kit give them a strong matchup advantage against Cici throughout the game.",
-        "ar": "إكس بورج بيتفوق في المواجهة ضد سيسي بفارق +3.1% في نسبة الفوز."
+        "ar": "إكس بورج بيتفوق في المواجهة ضد سي سي بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22912,7 +22912,7 @@
       "effectiveness": 80,
       "reason": {
         "en": "Arlott's durability and kit give them a strong matchup advantage against Cici throughout the game.",
-        "ar": "أرلوت بيتفوق في المواجهة ضد سيسي بفارق +2.8% في نسبة الفوز."
+        "ar": "أرلوت بيتفوق في المواجهة ضد سي سي بفارق +2.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -22926,7 +22926,7 @@
       "effectiveness": 85,
       "reason": {
         "en": "Lesley's burst damage can eliminate Claude before they can deal sustained damage in team fights.",
-        "ar": "ليزلي بيتفوق في المواجهة ضد كلود بفارق +3.9% في نسبة الفوز."
+        "ar": "ليسلي بيتفوق في المواجهة ضد كلود بفارق +3.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -23010,7 +23010,7 @@
       "effectiveness": 75,
       "reason": {
         "en": "Across Clint's matchups, Clint is weakest once matches pass 16 minutes. Take the game long with Harith.",
-        "ar": "هاريث بيتفوق في المواجهة ضد كلينت بفارق +1.6% في نسبة الفوز."
+        "ar": "حارث بيتفوق في المواجهة ضد كلينت بفارق +1.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -23038,7 +23038,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Across Cyclops's matchups, Cyclops is weakest in the early game. Apply pressure with Estes before Cyclops can scale.",
-        "ar": "إستس بيتفوق في المواجهة ضد سايكلوبس بفارق +3.8% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد سايكلوبس بفارق +3.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -23374,7 +23374,7 @@
       "effectiveness": 85,
       "reason": {
         "en": "Across Faramis's matchups, Faramis is weakest in the early game. Apply pressure with Estes before Faramis can scale.",
-        "ar": "إستس بيتفوق في المواجهة ضد فاراميس بفارق +4.2% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد فاراميس بفارق +4.2% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -23626,7 +23626,7 @@
       "effectiveness": 80,
       "reason": {
         "en": "Lesley holds a +2.8% matchup advantage against Gatotkaca.",
-        "ar": "ليزلي بيتفوق في المواجهة ضد جاتوتكاتشا بفارق +2.8% في نسبة الفوز."
+        "ar": "ليسلي بيتفوق في المواجهة ضد جاتوتكاتشا بفارق +2.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -23906,7 +23906,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Wanwan holds a +2.3% matchup advantage against Guinevere.",
-        "ar": "وان وان بيتفوق في المواجهة ضد جوينيفير بفارق +2.3% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد جوينيفير بفارق +2.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24018,7 +24018,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Wanwan's burst damage can eliminate Hanabi before they can deal sustained damage in team fights.",
-        "ar": "وان وان بيتفوق في المواجهة ضد هانابي بفارق +3.0% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد هانابي بفارق +3.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24088,7 +24088,7 @@
       "effectiveness": 79,
       "reason": {
         "en": "Wanwan holds a +2.7% matchup advantage against Hanzo.",
-        "ar": "وان وان بيتفوق في المواجهة ضد هانزو بفارق +2.7% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد هانزو بفارق +2.7% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24102,7 +24102,7 @@
       "effectiveness": 91,
       "reason": {
         "en": "Phoveus's durability and kit give them a strong matchup advantage against Harith throughout the game.",
-        "ar": "فوفيوس بيتفوق في المواجهة ضد هاريث بفارق +5.5% في نسبة الفوز."
+        "ar": "فوفيوس بيتفوق في المواجهة ضد حارث بفارق +5.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24116,7 +24116,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Edith's durability and kit give them a strong matchup advantage against Harith throughout the game.",
-        "ar": "إيديث بيتفوق في المواجهة ضد هاريث بفارق +3.0% في نسبة الفوز."
+        "ar": "إيديث بيتفوق في المواجهة ضد حارث بفارق +3.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24130,7 +24130,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Odette holds a +2.4% matchup advantage against Harith.",
-        "ar": "أوديت بيتفوق في المواجهة ضد هاريث بفارق +2.4% في نسبة الفوز."
+        "ar": "أوديت بيتفوق في المواجهة ضد حارث بفارق +2.4% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24144,7 +24144,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Akai's CC abilities disrupt Harith's aggressive playstyle, preventing clean dives and resets.",
-        "ar": "أكاي بيتفوق في المواجهة ضد هاريث بفارق +2.4% في نسبة الفوز."
+        "ar": "أكاي بيتفوق في المواجهة ضد حارث بفارق +2.4% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24172,7 +24172,7 @@
       "effectiveness": 82,
       "reason": {
         "en": "Sun's durability and kit give them a strong matchup advantage against Harley throughout the game.",
-        "ar": "سن بيتفوق في المواجهة ضد هارلي بفارق +3.2% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد هارلي بفارق +3.2% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24480,7 +24480,7 @@
       "effectiveness": 79,
       "reason": {
         "en": "Cici's durability and kit give them a strong matchup advantage against Hylos throughout the game.",
-        "ar": "سيسي بيتفوق في المواجهة ضد هايلوس بفارق +2.6% في نسبة الفوز."
+        "ar": "سي سي بيتفوق في المواجهة ضد هايلوس بفارق +2.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24550,7 +24550,7 @@
       "effectiveness": 85,
       "reason": {
         "en": "Wanwan's burst damage can eliminate Ixia before they can deal sustained damage in team fights.",
-        "ar": "وان وان بيتفوق في المواجهة ضد إكسيا بفارق +4.0% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد إكسيا بفارق +4.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24606,7 +24606,7 @@
       "effectiveness": 85,
       "reason": {
         "en": "Across Jawhead's matchups, Jawhead is weakest in the early game. Apply pressure with Sun before Jawhead can scale.",
-        "ar": "سن بيتفوق في المواجهة ضد جوهيد بفارق +4.0% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد جوهيد بفارق +4.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -24872,7 +24872,7 @@
       "effectiveness": 74,
       "reason": {
         "en": "Wanwan holds a +1.5% matchup advantage against Kadita.",
-        "ar": "وان وان بيتفوق في المواجهة ضد كاديتا بفارق +1.5% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد كاديتا بفارق +1.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25068,7 +25068,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Sun's durability and kit give them a strong matchup advantage against Karrie throughout the game.",
-        "ar": "سن بيتفوق في المواجهة ضد كاري بفارق +3.1% في نسبة الفوز."
+        "ar": "صن بيتفوق في المواجهة ضد كاري بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25348,7 +25348,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Across Lapu-Lapu's matchups, Lapu-Lapu is weakest once matches pass 16 minutes. Take the game long with Harith.",
-        "ar": "هاريث بيتفوق في المواجهة ضد لابو لابو بفارق +2.3% في نسبة الفوز."
+        "ar": "حارث بيتفوق في المواجهة ضد لابو لابو بفارق +2.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25446,7 +25446,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Across Lesley's matchups, Lesley is weakest in the early game. Apply pressure with Masha before Lesley can scale.",
-        "ar": "ماشا بيتفوق في المواجهة ضد ليزلي بفارق +3.0% في نسبة الفوز."
+        "ar": "ماشا بيتفوق في المواجهة ضد ليسلي بفارق +3.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25460,7 +25460,7 @@
       "effectiveness": 80,
       "reason": {
         "en": "Estes's protective abilities and vision control make it difficult for Lesley to find isolated targets.",
-        "ar": "إستس بيتفوق في المواجهة ضد ليزلي بفارق +2.8% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد ليسلي بفارق +2.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25474,7 +25474,7 @@
       "effectiveness": 79,
       "reason": {
         "en": "Across Lesley's matchups, Lesley is weakest in the early game. Apply pressure with Gloo before Lesley can scale.",
-        "ar": "جلو بيتفوق في المواجهة ضد ليزلي بفارق +2.6% في نسبة الفوز."
+        "ar": "جلو بيتفوق في المواجهة ضد ليسلي بفارق +2.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25488,7 +25488,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Popol and Kupa's burst damage can eliminate Lesley before they can deal sustained damage in team fights.",
-        "ar": "بوبول وكوبا بيتفوق في المواجهة ضد ليزلي بفارق +2.4% في نسبة الفوز."
+        "ar": "بوبول وكوبا بيتفوق في المواجهة ضد ليسلي بفارق +2.4% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25670,7 +25670,7 @@
       "effectiveness": 82,
       "reason": {
         "en": "Yve holds a +3.3% matchup advantage against Luo Yi.",
-        "ar": "إيف بيتفوق في المواجهة ضد لوو يي بفارق +3.3% في نسبة الفوز."
+        "ar": "إيف بيتفوق في المواجهة ضد لو يي بفارق +3.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25684,7 +25684,7 @@
       "effectiveness": 79,
       "reason": {
         "en": "Benedetta's durability and kit give them a strong matchup advantage against Luo Yi throughout the game.",
-        "ar": "بينيديتا بيتفوق في المواجهة ضد لوو يي بفارق +2.5% في نسبة الفوز."
+        "ar": "بينيديتا بيتفوق في المواجهة ضد لو يي بفارق +2.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25698,7 +25698,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Novaria holds a +2.1% matchup advantage against Luo Yi.",
-        "ar": "نوفاريا بيتفوق في المواجهة ضد لوو يي بفارق +2.1% في نسبة الفوز."
+        "ar": "نوفاريا بيتفوق في المواجهة ضد لو يي بفارق +2.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25712,7 +25712,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Beatrix holds a +2.1% matchup advantage against Luo Yi.",
-        "ar": "بياتريكس بيتفوق في المواجهة ضد لوو يي بفارق +2.1% في نسبة الفوز."
+        "ar": "بياتريكس بيتفوق في المواجهة ضد لو يي بفارق +2.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25810,7 +25810,7 @@
       "effectiveness": 83,
       "reason": {
         "en": "Across Marcel's matchups, Marcel is weakest once matches pass 16 minutes. Take the game long with Lesley.",
-        "ar": "ليزلي بيتفوق في المواجهة ضد مارسيل بفارق +3.7% في نسبة الفوز."
+        "ar": "ليسلي بيتفوق في المواجهة ضد مارسيل بفارق +3.7% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25894,7 +25894,7 @@
       "effectiveness": 83,
       "reason": {
         "en": "Estes holds a +3.6% matchup advantage against Masha.",
-        "ar": "إستس بيتفوق في المواجهة ضد ماشا بفارق +3.6% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد ماشا بفارق +3.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -25992,7 +25992,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Estes's protective abilities and vision control make it difficult for Mathilda to find isolated targets.",
-        "ar": "إستس بيتفوق في المواجهة ضد ماتيلدا بفارق +3.1% في نسبة الفوز."
+        "ar": "إستيس بيتفوق في المواجهة ضد ماتيلدا بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -26566,7 +26566,7 @@
       "effectiveness": 80,
       "reason": {
         "en": "Vale holds a +2.9% matchup advantage against Odette.",
-        "ar": "فيل بيتفوق في المواجهة ضد أوديت بفارق +2.9% في نسبة الفوز."
+        "ar": "ڤيل بيتفوق في المواجهة ضد أوديت بفارق +2.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27126,7 +27126,7 @@
       "effectiveness": 93,
       "reason": {
         "en": "Natan holds a +6.0% matchup advantage against Sun.",
-        "ar": "ناتان بيتفوق في المواجهة ضد سن بفارق +6.0% في نسبة الفوز."
+        "ar": "ناتان بيتفوق في المواجهة ضد صن بفارق +6.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27140,7 +27140,7 @@
       "effectiveness": 87,
       "reason": {
         "en": "Joy holds a +4.5% matchup advantage against Sun.",
-        "ar": "جوي بيتفوق في المواجهة ضد سن بفارق +4.5% في نسبة الفوز."
+        "ar": "جوي بيتفوق في المواجهة ضد صن بفارق +4.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27154,7 +27154,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Fighter heroes with Lifesteal can counter Sun, however. For example, heroes like Ruby can steal a lot of HP by hitting Sun and his Dopplegangers.",
-        "ar": "روبي بيتفوق في المواجهة ضد سن بفارق +3.8% في نسبة الفوز."
+        "ar": "روبي بيتفوق في المواجهة ضد صن بفارق +3.8% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27168,7 +27168,7 @@
       "effectiveness": 84,
       "reason": {
         "en": "Marcel holds a +3.7% matchup advantage against Sun.",
-        "ar": "مارسيل بيتفوق في المواجهة ضد سن بفارق +3.7% في نسبة الفوز."
+        "ar": "مارسيل بيتفوق في المواجهة ضد صن بفارق +3.7% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27182,7 +27182,7 @@
       "effectiveness": 76,
       "reason": {
         "en": "Harith holds a +1.9% matchup advantage against Suyou.",
-        "ar": "هاريث بيتفوق في المواجهة ضد سويو بفارق +1.9% في نسبة الفوز."
+        "ar": "حارث بيتفوق في المواجهة ضد سويو بفارق +1.9% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27294,7 +27294,7 @@
       "effectiveness": 89,
       "reason": {
         "en": "Cici's durability and kit give them a strong matchup advantage against Thamuz throughout the game.",
-        "ar": "سيسي بيتفوق في المواجهة ضد ثاموز بفارق +5.0% في نسبة الفوز."
+        "ar": "سي سي بيتفوق في المواجهة ضد ثاموز بفارق +5.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27406,7 +27406,7 @@
       "effectiveness": 81,
       "reason": {
         "en": "Gloo's durability and kit give them a strong matchup advantage against Vale throughout the game.",
-        "ar": "جلو بيتفوق في المواجهة ضد فيل بفارق +3.1% في نسبة الفوز."
+        "ar": "جلو بيتفوق في المواجهة ضد ڤيل بفارق +3.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27420,7 +27420,7 @@
       "effectiveness": 78,
       "reason": {
         "en": "Khaleed's sustain and durability allow them to outlast Vale's burst combos and win extended trades.",
-        "ar": "خالد بيتفوق في المواجهة ضد فيل بفارق +2.3% في نسبة الفوز."
+        "ar": "خالد بيتفوق في المواجهة ضد ڤيل بفارق +2.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27434,7 +27434,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Hilda's sustain and durability allow them to outlast Vale's burst combos and win extended trades.",
-        "ar": "هيلدا بيتفوق في المواجهة ضد فيل بفارق +2.3% في نسبة الفوز."
+        "ar": "هيلدا بيتفوق في المواجهة ضد ڤيل بفارق +2.3% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27448,7 +27448,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Across Vale's matchups, Vale is weakest in the early game. Apply pressure with Natalia before Vale can scale.",
-        "ar": "ناتاليا بيتفوق في المواجهة ضد فيل بفارق +2.1% في نسبة الفوز."
+        "ar": "ناتاليا بيتفوق في المواجهة ضد ڤيل بفارق +2.1% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27630,7 +27630,7 @@
       "effectiveness": 95,
       "reason": {
         "en": "Phoveus's sustain and durability allow them to outlast Wanwan's burst combos and win extended trades.",
-        "ar": "فوفيوس بيتفوق في المواجهة ضد وان وان بفارق +6.4% في نسبة الفوز."
+        "ar": "فوفيوس بيتفوق في المواجهة ضد وانوان بفارق +6.4% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27644,7 +27644,7 @@
       "effectiveness": 83,
       "reason": {
         "en": "Lunox's burst damage can eliminate Wanwan before they can deal sustained damage in team fights.",
-        "ar": "لونوكس بيتفوق في المواجهة ضد وان وان بفارق +3.6% في نسبة الفوز."
+        "ar": "لونوكس بيتفوق في المواجهة ضد وانوان بفارق +3.6% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27658,7 +27658,7 @@
       "effectiveness": 83,
       "reason": {
         "en": "Bruno's burst damage can eliminate Wanwan before they can deal sustained damage in team fights.",
-        "ar": "برونو بيتفوق في المواجهة ضد وان وان بفارق +3.5% في نسبة الفوز."
+        "ar": "برونو بيتفوق في المواجهة ضد وانوان بفارق +3.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27672,7 +27672,7 @@
       "effectiveness": 82,
       "reason": {
         "en": "Irithel's burst damage can eliminate Wanwan before they can deal sustained damage in team fights.",
-        "ar": "إيريثيل بيتفوق في المواجهة ضد وان وان بفارق +3.4% في نسبة الفوز."
+        "ar": "إيريثيل بيتفوق في المواجهة ضد وانوان بفارق +3.4% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -27854,7 +27854,7 @@
       "effectiveness": 87,
       "reason": {
         "en": "Across Yin's matchups, Yin is weakest in the early game. Apply pressure with Wanwan before Yin can scale.",
-        "ar": "وان وان بيتفوق في المواجهة ضد يين بفارق +4.5% في نسبة الفوز."
+        "ar": "وانوان بيتفوق في المواجهة ضد يين بفارق +4.5% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -28036,7 +28036,7 @@
       "effectiveness": 77,
       "reason": {
         "en": "Harith holds a +2.0% matchup advantage against Zetian.",
-        "ar": "هاريث بيتفوق في المواجهة ضد زيتيان بفارق +2.0% في نسبة الفوز."
+        "ar": "حارث بيتفوق في المواجهة ضد زيتيان بفارق +2.0% في نسبة الفوز."
       },
       "keySkillIds": [],
       "recommendedItemIds": [],
@@ -28550,7 +28550,7 @@
       "id": "windtalker",
       "name": {
         "en": "Windtalker",
-        "ar": "Windtalker — محدّث الرياح"
+        "ar": "Windtalker — متحدث الرياح"
       },
       "category": "attack",
       "tier": 3,
@@ -30812,7 +30812,7 @@
       "id": "knife",
       "name": {
         "en": "Knife",
-        "ar": "Knife — السكينة"
+        "ar": "Knife — السكين"
       },
       "category": "attack",
       "tier": 1,
@@ -33882,11 +33882,11 @@
       "heroId": "bane",
       "title": {
         "en": "EXP Physical Pressure",
-        "ar": "بيلد بين — مسار EXP"
+        "ar": "بيلد باين — مسار EXP"
       },
       "notes": {
         "en": "Default EXP setup for short side-lane trades: cast a skill, then hit with Shark Bite and Endless Battle. War Axe adds HP and cooldown reduction for Crab Claw Cannon.",
-        "ar": "تشكيلة مسار EXP موصى بها لبطل بين في باتش 2.2.23."
+        "ar": "تشكيلة مسار EXP موصى بها لبطل باين في باتش 2.2.23."
       },
       "lane": "exp",
       "emblemId": "assassin-emblem",
@@ -34326,11 +34326,11 @@
       "heroId": "cici",
       "title": {
         "en": "EXP Lane Bruiser",
-        "ar": "بيلد سيسي — مسار EXP"
+        "ar": "بيلد سي سي — مسار EXP"
       },
       "notes": {
         "en": "Standard ranked EXP build: Hunter Strike and Malefic Roar add penetration, War Axe, Brute Force Breastplate and Oracle add HP, and Vengeance covers the dive.",
-        "ar": "تشكيلة مسار EXP موصى بها لبطل سيسي في باتش 2.2.23."
+        "ar": "تشكيلة مسار EXP موصى بها لبطل سي سي في باتش 2.2.23."
       },
       "lane": "exp",
       "emblemId": "fighter-emblem",
@@ -35060,11 +35060,11 @@
       "heroId": "harith",
       "title": {
         "en": "Gold Anti-CC Sustain",
-        "ar": "بيلد هاريث — مسار الجولد"
+        "ar": "بيلد حارث — مسار الجولد"
       },
       "notes": {
         "en": "Safer gold lane setup for CC-heavy drafts: Tough Boots and Purify to survive the first lockout, then Blood Wings and Chrono Dash shields.",
-        "ar": "تشكيلة مسار الجولد موصى بها لبطل هاريث في باتش 2.2.23."
+        "ar": "تشكيلة مسار الجولد موصى بها لبطل حارث في باتش 2.2.23."
       },
       "lane": "gold",
       "emblemId": "mage-emblem",
@@ -35871,11 +35871,11 @@
       "heroId": "lesley",
       "title": {
         "en": "Gold Lane Burst Default",
-        "ar": "بيلد ليزلي — مسار الجولد"
+        "ar": "بيلد ليسلي — مسار الجولد"
       },
       "notes": {
         "en": "Default ranked build that turns Lesley's skill-reset Lethal Shot pattern into repeated crit true-damage picks while keeping the sixth slot ready for anti-heal or defensive swaps.",
-        "ar": "تشكيلة مسار الجولد موصى بها لبطل ليزلي في باتش 2.2.23."
+        "ar": "تشكيلة مسار الجولد موصى بها لبطل ليسلي في باتش 2.2.23."
       },
       "lane": "gold",
       "emblemId": "marksman-emblem",
@@ -36020,11 +36020,11 @@
       "heroId": "luo-yi",
       "title": {
         "en": "Penetration Burst",
-        "ar": "بيلد لوو يي — مسار الميد"
+        "ar": "بيلد لو يي — مسار الميد"
       },
       "notes": {
         "en": "Damage-first build for games where Luo Yi can play behind a stable front line and convert grouped targets into quick reaction bursts with Genius Wand, Divine Glaive and Arcane Boots penetration.",
-        "ar": "تشكيلة مسار الميد موصى بها لبطل لوو يي في باتش 2.2.23."
+        "ar": "تشكيلة مسار الميد موصى بها لبطل لو يي في باتش 2.2.23."
       },
       "lane": "mid",
       "emblemId": "mage-emblem",
@@ -36945,11 +36945,11 @@
       "heroId": "sun",
       "title": {
         "en": "EXP Lane Default",
-        "ar": "بيلد سن — مسار EXP"
+        "ar": "بيلد صن — مسار EXP"
       },
       "notes": {
         "en": "Default EXP lane split-push build. Corrosion Scythe plus Demon Hunter Sword is the two-item spike: slow and current-HP damage on each basic attack. Golden Staff makes every third basic attack trigger attack effects two more times.",
-        "ar": "تشكيلة مسار EXP موصى بها لبطل سن في باتش 2.2.23."
+        "ar": "تشكيلة مسار EXP موصى بها لبطل صن في باتش 2.2.23."
       },
       "lane": "exp",
       "emblemId": "assassin-emblem",
@@ -37131,11 +37131,11 @@
       "heroId": "vale",
       "title": {
         "en": "Mid Burst Pickoff",
-        "ar": "بيلد فيل — مسار الميد"
+        "ar": "بيلد ڤيل — مسار الميد"
       },
       "notes": {
         "en": "Default ranked mid build that chains Windblow into burst with Genius Wand, Divine Glaive and Holy Crystal, and adds Glowing Wand and Lightning Truncheon for burn and cooldown.",
-        "ar": "تشكيلة مسار الميد موصى بها لبطل فيل في باتش 2.2.23."
+        "ar": "تشكيلة مسار الميد موصى بها لبطل ڤيل في باتش 2.2.23."
       },
       "lane": "mid",
       "emblemId": "mage-emblem",
@@ -37242,11 +37242,11 @@
       "heroId": "wanwan",
       "title": {
         "en": "Gold Lane Default",
-        "ar": "بيلد وان وان — مسار الجولد"
+        "ar": "بيلد وانوان — مسار الجولد"
       },
       "notes": {
         "en": "Default ranked setup built on Corrosion Scythe and Windtalker, with Malefic Gun for range and penetration, Haas's Claws for crit and lifesteal, and Wind Chant as the answer to the first physical burst.",
-        "ar": "تشكيلة مسار الجولد موصى بها لبطل وان وان في باتش 2.2.23."
+        "ar": "تشكيلة مسار الجولد موصى بها لبطل وانوان في باتش 2.2.23."
       },
       "lane": "gold",
       "emblemId": "marksman-emblem",
