@@ -11,6 +11,9 @@ import {
   getCaptainSide,
   groupMatchesByRound,
   mapTournamentError,
+  matchStatusLabel,
+  scoresForWinner,
+  tournamentStatusLabel,
   matchEvidencePath,
   pickFeaturedTournament,
   roundLabel,
@@ -156,5 +159,29 @@ describe('tournament list filters, timeline and schedule (3.1)', () => {
     });
     const order = scheduleMatches([m('late', 1, 1, '2026-12-27T20:00:00Z'), m('bye', 1, 2, null, true), m('early', 1, 3, '2026-12-27T18:00:00Z'), m('r2', 2, 1, null)]);
     assert.deepEqual(order.map((x) => x.id), ['early', 'late', 'r2']);
+  });
+});
+
+describe('result form and status labels', () => {
+  it('switching the winner always leaves a valid score', () => {
+    for (const bestOf of [1, 3, 5, 7]) {
+      for (const from of ['a', 'b'] as const) {
+        const first = scoresForWinner(bestOf, from, 0, 0);
+        const to = from === 'a' ? 'b' : 'a';
+        const flipped = scoresForWinner(bestOf, to, first.a, first.b);
+        assert.equal(validateBestOfScore(bestOf, to, flipped.a, flipped.b), true, `BO${bestOf} ${from}->${to}`);
+      }
+    }
+  });
+
+  it('keeps a loser score that is still possible and drops junk input', () => {
+    assert.deepEqual(scoresForWinner(3, 'b', 1, 0), { a: 1, b: 2 });
+    assert.deepEqual(scoresForWinner(3, 'a', 0, Number('x')), { a: 2, b: 0 });
+  });
+
+  it('shows statuses in the player language', () => {
+    assert.equal(matchStatusLabel('awaiting_confirmation', true), 'مستنية التأكيد');
+    assert.equal(matchStatusLabel('ready', false), 'Ready');
+    assert.equal(tournamentStatusLabel('in_progress', true), 'جارية الآن');
   });
 });

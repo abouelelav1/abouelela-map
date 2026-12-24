@@ -91,6 +91,7 @@ export async function fetchTeamDetail(teamId: string): Promise<TeamDetail | null
 
   if (teamRes.error) throw new TeamActionFailure(mapTeamError(teamRes.error));
   if (!teamRes.data) return null;
+  if (membersRes.error) throw new TeamActionFailure(mapTeamError(membersRes.error));
 
   const rawMembers = (membersRes.data ?? []) as {
     user_id: string;

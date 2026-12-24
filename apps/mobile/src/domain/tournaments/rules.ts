@@ -111,6 +111,44 @@ export function validateBestOfScore(
   return scoreB === wins && scoreA >= 0 && scoreA <= wins - 1;
 }
 
+/**
+ * Scores after the captain switches the winning side: the winner gets the required wins, and a
+ * loser score that is no longer possible drops to 0 (otherwise a 2–0 flipped to the other side
+ * becomes 2–2 and is refused).
+ */
+export function scoresForWinner(bestOf: number, winnerSide: 'a' | 'b', scoreA: number, scoreB: number): { a: number; b: number } {
+  const wins = requiredWinsForBestOf(bestOf);
+  const loser = (n: number) => (Number.isInteger(n) && n >= 0 && n < wins ? n : 0);
+  return winnerSide === 'a' ? { a: wins, b: loser(scoreB) } : { a: loser(scoreA), b: wins };
+}
+
+const TOURNAMENT_STATUS_LABELS: Record<TournamentStatus, LocalizedText> = {
+  draft: { ar: 'مسودة', en: 'Draft' },
+  registration: { ar: 'التسجيل مفتوح', en: 'Registration open' },
+  in_progress: { ar: 'جارية الآن', en: 'Live' },
+  completed: { ar: 'مكتملة', en: 'Completed' },
+  cancelled: { ar: 'ملغاة', en: 'Cancelled' },
+};
+
+const MATCH_STATUS_LABELS: Record<MatchStatus, LocalizedText> = {
+  pending: { ar: 'مستنية الطرفين', en: 'Waiting for players' },
+  ready: { ar: 'جاهزة للعب', en: 'Ready' },
+  awaiting_confirmation: { ar: 'مستنية التأكيد', en: 'Awaiting confirmation' },
+  disputed: { ar: 'عليها اعتراض', en: 'Disputed' },
+  completed: { ar: 'مكتملة', en: 'Completed' },
+};
+
+/** Player-facing status text; an unknown value from a newer server is shown as sent. */
+export function tournamentStatusLabel(status: TournamentStatus, isAr: boolean): string {
+  const label = TOURNAMENT_STATUS_LABELS[status];
+  return label ? (isAr ? label.ar : label.en) : status;
+}
+
+export function matchStatusLabel(status: MatchStatus, isAr: boolean): string {
+  const label = MATCH_STATUS_LABELS[status];
+  return label ? (isAr ? label.ar : label.en) : status;
+}
+
 const MIME_EXT: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/jpg': 'jpg',
