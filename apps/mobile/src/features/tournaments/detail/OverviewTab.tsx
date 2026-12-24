@@ -6,6 +6,7 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { todaysMatches, type TournamentDetail } from '@/domain/tournaments/rules';
 import { MyMatchPanel } from '@/features/tournaments/MyMatchPanel';
 import { colors } from '@/theme';
+import { RewardsCard } from './RewardsCard';
 import { RegistrationGate } from './RegistrationGate';
 import { styles } from './styles';
 import type { TournamentDetailController } from './useTournamentDetail';
@@ -73,6 +74,8 @@ export function OverviewTab({ c, detail }: { c: TournamentDetailController; deta
 
         {t.status === 'registration' ? <RegistrationGate c={c} detail={detail} /> : null}
       </GradientCard>
+
+      <RewardsCard detail={detail} isAr={isAr} />
 
       {t.rules ? (
         <GradientCard contentStyle={styles.block}>

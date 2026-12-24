@@ -32,6 +32,7 @@ export type AnalyticsEvent =
   | { name: 'screen_view'; screen: string }
   | { name: 'search_used'; scope: string; results: number }
   | { name: 'tournament_registered'; teamSize: number }
+  | { name: 'tournament_result_shared' }
   | { name: 'match_action'; action: MatchAction };
 
 export type MatchAction =

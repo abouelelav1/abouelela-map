@@ -6,6 +6,7 @@ import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 import type { Localized } from '@/lib/forms';
 
 import type { TournamentEventRow } from './domain/history';
+import type { Sponsor, TournamentReward } from './domain/rewards';
 import type { TournamentInput, TournamentStatus } from './domain/tournaments';
 
 export const MATCH_EVIDENCE_BUCKET = 'match-evidence';
@@ -28,6 +29,11 @@ export interface TournamentRow {
   format: 'single_elimination' | 'groups_playoffs';
   group_count: number;
   advance_per_group: number;
+  sponsor_name: string | null;
+  sponsor_logo_url: string | null;
+  sponsor_url: string | null;
+  rewards_paid_at: string | null;
+  tournament_rewards: TournamentReward[];
 }
 
 export interface ActionableMatchRow {
@@ -79,7 +85,7 @@ export async function loadTournamentsDashboard(db: SupabaseClient): Promise<Resu
   const [tournamentsRes, regsRes, matchesRes, disputesRes, refereesRes, eventsRes] = await Promise.all([
     db
       .from('tournaments')
-      .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at,format,group_count,advance_per_group')
+      .select('id,slug,title,description,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,created_at,format,group_count,advance_per_group,sponsor_name,sponsor_logo_url,sponsor_url,rewards_paid_at,tournament_rewards(place,coins,xp)')
       .is('deleted_at', null)
       .order('starts_at', { ascending: false })
       .limit(50),
@@ -237,6 +243,28 @@ export async function removeReferee(db: SupabaseClient, tournamentId: string, us
   const { error } = await db.from('tournament_referees').delete().eq('tournament_id', tournamentId).eq('user_id', userId);
   if (error) return fail(mapDbError(error) ?? 'unknown');
   return ok(undefined);
+}
+
+export async function setSponsor(db: SupabaseClient, id: string, s: Sponsor): Promise<Result<void>> {
+  const { error } = await db.from('tournaments').update({ sponsor_name: s.name, sponsor_logo_url: s.logoUrl, sponsor_url: s.url }).eq('id', id);
+  return error ? fail(mapDbError(error) ?? 'unknown') : ok(undefined);
+}
+
+export interface PaidReward extends TournamentReward {
+  user_id: string;
+}
+
+export async function payRewards(db: SupabaseClient, id: string): Promise<{ ok: true; data: PaidReward[] } | { ok: false; error: string }> {
+  const { data, error } = await db.rpc('pay_tournament_rewards', { p_tournament_id: id });
+  if (!error) return { ok: true, data: (data ?? []) as PaidReward[] };
+  const reasons: [RegExp, string][] = [
+    [/already paid/, 'already_paid'],
+    [/not finished/, 'not_finished'],
+    [/dispute/, 'dispute_open'],
+    [/no rewards/, 'no_rewards'],
+    [/nobody/, 'nobody_to_pay'],
+  ];
+  return { ok: false, error: reasons.find(([re]) => re.test(error.message))?.[1] ?? mapDbError(error) ?? 'unknown' };
 }
 
 export async function rpcVoid(db: SupabaseClient, fn: string, args: Record<string, unknown>): Promise<Result<void>> {

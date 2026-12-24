@@ -418,3 +418,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - 153 of the 1,213 skins are recolours of another skin, and 68 of them use exactly the same card picture, so they looked repeated. The app now shows 1,060 skins with their recolours listed under them. No row was deleted.
 - Arabic names corrected in the seed (`dataVersion` 7): Bane, Vale, Sun, Harith, Estes, Cici, Knife, Windtalker and a few titles. Ten heroes were spelled differently in the list and in their own skills; each has one spelling now.
 - No official Arabic hero list was found, so spelling follows pronunciation. Search treats ڤ as ف.
+
+## Phase 3.5a — Tournament rewards and sponsors (2026-12-24)
+- Migration 041: `tournament_rewards` (Coins up to 5,000 and XP up to 10,000 per player for places 1, 2 and semi-finalists), sponsor columns, `admin_set_tournament_rewards`, `pay_tournament_rewards`.
+- Paying is a button for super admins, not automatic. It refuses an unfinished tournament or an open dispute, skips disqualified and suspended players, and cannot pay twice.
+- Admin: "Rewards & sponsor" on each tournament. Winners get a notification. App: champion, rewards, sponsor and "Share the result" on the overview.
+- Verified: typecheck, lint, unit tests, 568 DB checks, both screens in a browser against a fake server. Paying itself was tested in the database tests only.

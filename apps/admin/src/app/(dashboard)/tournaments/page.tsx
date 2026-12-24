@@ -14,6 +14,7 @@ import {
   updateTournamentStatusAction,
 } from '@/features/tournaments/actions';
 import { eventDetails, eventKindLabel, eventRoleLabel } from '@/features/tournaments/domain/history';
+import { RewardsPanel } from '@/features/tournaments/RewardsPanel';
 import { loadTournamentsDashboard, participantLabels, type TournamentsDashboardData } from '@/features/tournaments/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
@@ -24,7 +25,7 @@ export default async function TournamentsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireAdmin();
+  const { role } = await requireAdmin();
   const { locale } = await getI18n();
   const isAr = locale === 'ar';
   const sp = await searchParams;
@@ -329,6 +330,7 @@ export default async function TournamentsPage({
                     </span>
                   </div>
 
+                  <RewardsPanel t={t} isAr={isAr} canPay={role === 'super_admin'} />
                   {t.status === 'registration' || t.status === 'in_progress' ? (
                     <div className="mt-4 space-y-2 text-xs">
                       <p className="font-bold text-ink">{isAr ? 'الحكّام' : 'Referees'}</p>

@@ -1540,5 +1540,56 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('040: then the account goes', (await db.query(`select 1 from auth.users where id = '${ME}'`)).rows.length === 0);
 }
 
+// 041: tournament rewards and sponsors
+{
+  const id = (n) => `00000000-0000-4000-8041-0000000000${n}`;
+  const T = id('f0');
+  const P = ['a1', 'a2', 'a3', 'a4', 'a5'].map(id);
+  const REG = ['b1', 'b2', 'b3', 'b4'].map(id);
+  await db.exec(`insert into auth.users (id) values ${P.map((u) => `('${u}')`).join(',')};
+    alter table public.tournaments disable trigger user; alter table public.tournament_registrations disable trigger user; alter table public.tournament_matches disable trigger user;
+    insert into public.tournaments (id, slug, title, team_size, max_participants, best_of, status, registration_opens_at, registration_closes_at, starts_at)
+      values ('${T}', 'reward-cup', '{"ar":"كأس","en":"Cup"}', 1, 8, 1, 'in_progress', now() - interval '3 days', now() - interval '2 days', now() - interval '1 day');
+    insert into public.tournament_registrations (id, tournament_id, user_id, roster, status) values
+      ('${REG[0]}', '${T}', '${P[0]}', array['${P[0]}', '${P[4]}']::uuid[], 'registered'), ('${REG[1]}', '${T}', '${P[1]}', array['${P[1]}']::uuid[], 'registered'),
+      ('${REG[2]}', '${T}', '${P[2]}', array['${P[2]}']::uuid[], 'registered'), ('${REG[3]}', '${T}', '${P[3]}', array['${P[3]}']::uuid[], 'disqualified');
+    insert into public.tournament_matches (id, tournament_id, round, position, participant_a, participant_b, winner_id, score_a, score_b, status) values
+      ('${id('c9')}', '${T}', 2, 0, '${REG[0]}', '${REG[1]}', '${REG[0]}', 1, 0, 'completed');
+    insert into public.tournament_matches (id, tournament_id, round, position, participant_a, participant_b, winner_id, score_a, score_b, status, next_match_id, next_slot) values
+      ('${id('c1')}', '${T}', 1, 0, '${REG[0]}', '${REG[2]}', '${REG[0]}', 1, 0, 'completed', '${id('c9')}', 'a'),
+      ('${id('c2')}', '${T}', 1, 1, '${REG[1]}', '${REG[3]}', '${REG[1]}', 1, 0, 'completed', '${id('c9')}', 'b');`);
+  const set = (who, list) => as('authenticated', who, `select public.admin_set_tournament_rewards('${T}', '${JSON.stringify(list)}')`);
+  const pay = (who = ADMIN) => as('authenticated', who, `select * from public.pay_tournament_rewards('${T}')`);
+  const RW = [{ place: 1, coins: 300, xp: 500 }, { place: 2, coins: 100, xp: 200 }, { place: 3, coins: 0, xp: 50 }];
+  await expectError('041: players cannot set rewards', () => set(P[0], RW));
+  await expectError('041: players cannot write the table', () => as('authenticated', P[0], `insert into public.tournament_rewards values ('${T}', 1, 1, 1)`));
+  await expectError('041: rewards are capped', () => set(ADMIN, [{ place: 1, coins: 5001, xp: 0 }]));
+  await expectError('041: negative rewards refused', () => set(ADMIN, [{ place: 1, coins: -5, xp: 10 }]));
+  await set(ADMIN, [{ place: 1, coins: 1, xp: 1 }]);
+  await set(ADMIN, RW);
+  check('041: guests read the rewards', (await as('anon', null, `select place from public.tournament_rewards where tournament_id = '${T}'`)).rows.length === 3);
+  await expectError('041: an unfinished tournament is not paid', () => pay());
+  await db.exec(`update public.tournaments set status = 'completed', winner_registration_id = '${REG[0]}' where id = '${T}';
+    insert into public.match_disputes (id, match_id, raised_by_registration, raised_by_user, reason) values ('${id('d1')}', '${id('c9')}', '${REG[1]}', '${P[1]}', 'the score is wrong')`);
+  await expectError('041: not paid while a dispute is open', () => pay());
+  await db.exec(`update public.match_disputes set status = 'resolved', resolved_at = now() where id = '${id('d1')}'`);
+  await expectError('041: players cannot pay', () => pay(P[0]));
+  const paid = (await pay()).rows;
+  const place = (u) => paid.find((x) => x.user_id === u)?.place;
+  check('041: the whole winning roster, the finalist and the semi-finalist are paid', paid.length === 4 && place(P[0]) === 1 && place(P[4]) === 1 && place(P[1]) === 2 && place(P[2]) === 3);
+  check('041: a disqualified entry gets nothing', place(P[3]) === undefined);
+  const bal = async (u) => (await db.query(`select coins_balance as c, xp_balance as x from public.wallets where user_id = '${u}'`)).rows[0];
+  check('041: balances match the rewards', (await bal(P[0])).c === 300 && (await bal(P[0])).x === 500 && (await bal(P[2])).c === 0 && (await bal(P[2])).x === 50);
+  await expectError('041: paying twice is refused', () => pay());
+  await expectError('041: paid rewards cannot be edited', () => set(ADMIN, []));
+  await db.exec(`update public.tournaments set rewards_paid_at = null where id = '${T}'`);
+  await pay();
+  check('041: even if the mark is lost, nobody is paid twice', (await bal(P[0])).c === 300);
+  await db.exec(`alter table public.tournaments enable trigger user; alter table public.tournament_registrations enable trigger user; alter table public.tournament_matches enable trigger user;`);
+  await as('authenticated', ADMIN, `update public.tournaments set sponsor_name = 'Cairo Gaming', sponsor_url = 'https://example.com' where id = '${T}'`);
+  await expectError('041: sponsor links must be https', () => as('authenticated', ADMIN, `update public.tournaments set sponsor_url = 'javascript:alert(1)' where id = '${T}'`));
+  await expectError('041: a sponsor link needs a name', () => as('authenticated', ADMIN, `update public.tournaments set sponsor_name = null where id = '${T}'`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

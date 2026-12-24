@@ -23,14 +23,14 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–040 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–041 (041 is not live yet) with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
 - Live Supabase project `uerqdkomfleopohkzceb` has every migration applied (checked 2026-12-24); 7 `pg_cron` jobs run. Expo project: `laden1/moba-pro`.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–040, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–041, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -71,6 +71,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 3.3 Results log and verification: proof image, both sides confirm, referee decision, full tournament change history.
 - [ ] 3.4 Realtime seats / match status / results; double elimination.
 - [ ] 3.5 Sponsors and prizes; Coins / XP / badge rewards through `grant_reward`; share results.
+  - [x] 3.5a Coins / XP for places 1–3 paid by a super admin, sponsor on the tournament, share the result (migration 041).
+  - [ ] 3.5b Badge or cosmetic rewards.
 - [ ] 3.6 Team challenges (scrims) and Streaming Center.
 - [ ] 3.7 Organizer dashboard: Organizer role granted by admins; organizers create and run tournaments (teams, player checks, schedule, results, prizes). Tournaments stay free; prizes only from sponsors.
 - [ ] 3.8 Closed beta with 30–50 players in Egypt (D1 / D7, crash rate < 1%).
