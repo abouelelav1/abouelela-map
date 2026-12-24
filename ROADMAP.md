@@ -22,7 +22,7 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–034 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–037 with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
@@ -30,7 +30,7 @@
 - Scheduled jobs (`expire_player_verifications`, `finalize_stale_match_reports`) need `pg_cron` enabled on the Supabase project.
 - A Supabase project exists (`uerqdkomfleopohkzceb`) and an Expo project (`laden1/moba-pro`), but which migrations are applied there has not been checked; everything is verified in CI against PGlite.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–034, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–037, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -49,6 +49,9 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 1.4 Growth analytics (migration 020 + app uploader + admin /analytics): events table in Supabase, funnels, D1/D7/D30 retention, top screens and exits, tournament / search / invite usage, admin dashboard. No personal data.
 - [x] 1.5 Supabase production: storage buckets (4 present), `pg_cron` jobs (analytics-purge, migration 023), first `super_admin` (owner account #10001).
 - [ ] 1.6 Monitoring & backups (**owner 2026-12-19: Google Drive backup moved to the very end of the plan**): error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
+  - [x] 1.6a Daily snapshot inside the database (migration 037, 7 days, restore tested live). Covers mistakes, **not** the loss of the Supabase project.
+  - [ ] 1.6b Encrypted daily copy outside Supabase (Google Drive); needs the owner to enter the secrets on GitHub. Storage files are not covered yet either.
+  - [ ] 1.6c Error / latency alerts.
 - [x] 1.7 RLS / permissions / security review of every table plus common attack tests (see `SECURITY_REVIEW.md`).
 - [x] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics, plus owner-requested gifts: add / deduct Coins and XP, free cosmetics, hand-awarded achievements, profile edits.
 

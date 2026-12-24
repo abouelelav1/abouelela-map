@@ -17,7 +17,7 @@
 | تطبيق الموبايل (أندرويد) | `apps/mobile` | Expo SDK 58، React Native 0.88، Expo Router، TanStack Query، expo-sqlite |
 | لوحة الأدمن | `apps/admin` | Next.js 16 (App Router + Server Actions)، Tailwind |
 | الكود المشترك + الداتا | `packages/shared` | أنواع TypeScript، Zod، الـ seed (`seed/mlbb-seed.json`، dataVersion 6) |
-| قاعدة البيانات | `supabase` | PostgreSQL migrations 001–034، RLS على كل جدول، اختبارات PGlite |
+| قاعدة البيانات | `supabase` | PostgreSQL migrations 001–037، RLS على كل جدول، اختبارات PGlite |
 
 ---
 
@@ -90,7 +90,7 @@
   - الحكام، والتوثيق، والدعم، والإشعارات، والداتا الرسمية، وسجل التعديلات.
 
 ### حالة القاعدة الحية
-- كل الـ migrations من **001 لحد 035** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
+- كل الـ migrations من **001 لحد 037** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
 - مهام pg_cron الشغالة:
 
 | المهمة | التوقيت |
@@ -98,6 +98,7 @@
 | official-sync-enqueue | `7 */3 * * *` |
 | official-sync-ingest | كل 5 دقايق |
 | process-no-shows | كل 5 دقايق |
+| daily-snapshot | `10 2 * * *` (UTC) |
 | analytics-purge | — |
 | tournament-reminders | — |
 | deliver-pushes | — |
@@ -157,7 +158,11 @@ npm run test:db
 - **المرحلة 1:**
   - 1.2 الإشعارات + اختبار OTA.
   - 1.3 Sentry.
-  - 1.6 الباك أب (في الآخر).
+  - 1.6 الباك أب: النسخة اليومية جوه القاعدة شغالة (037). ناقص نسخة مشفرة بره Supabase + تنبيهات الأعطال.
+    - النسخ الموجودة: `select * from backup.list;`
+    - نسخة يدوي قبل أي تغيير كبير: `select backup.take_snapshot('before X');`
+    - رجوع الصفوف الممسوحة: `select backup.restore_rows(<id>, 'public.<table>');` (الجدول الأب قبل الابن)
+    - رجوع التعديلات الغلط كمان: `select backup.restore_rows(<id>, 'public.<table>', 'overwrite');`
 - **المراحل 4–6:**
   - خط داتا اللعبة.
   - تطوير الدرافت + AI.
