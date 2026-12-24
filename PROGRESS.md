@@ -375,4 +375,4 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - App: match history on each match card, tournament history in the schedule tab, screenshot viewer, and the captain's own group matches with report / confirm / dispute (the group stage had no way to report a result).
 - Admin: change history (last 60) on the tournaments page.
 - `get_tournament_history` was added to the reviewed list of functions guests may call.
-- **Apply 034 and 035 to the live database before merging.**
+- 034 and 035 were applied to the live database by the owner on 2026-12-24 and checked there: both recorded, 3 history triggers and 3 referee policies present, players cannot write history.
