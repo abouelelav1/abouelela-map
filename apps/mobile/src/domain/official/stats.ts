@@ -141,7 +141,7 @@ export const SKIN_TIERS: Record<string, { rank: number; color: string; ar: strin
   Grand: { rank: 6, color: '#FBBF24', ar: 'جراند' },
   Exquisite: { rank: 5, color: '#C084FC', ar: 'إكسكويزيت' },
   Deluxe: { rank: 4, color: '#60A5FA', ar: 'ديلوكس' },
-  Exceptional: { rank: 3, color: '#34D399', ar: 'إكسبشنال' },
+  Exceptional: { rank: 3, color: '#34D399', ar: 'إكسيبشنال' },
   Common: { rank: 2, color: '#94A3B8', ar: 'عادي' },
   Default: { rank: 1, color: '#64748B', ar: 'الافتراضي' },
 };
@@ -153,6 +153,35 @@ export function skinTier(tier: string) {
 /** Default first, then by the catalogue order. */
 export function sortSkins(skins: readonly HeroSkin[]): HeroSkin[] {
   return [...skins].sort((a, b) => (a.tier === 'Default' ? -1 : b.tier === 'Default' ? 1 : a.sortOrder - b.sortOrder));
+}
+
+/**
+ * Recolours (the game's "painted" skins) have the id `6<base id><n>`. Many share the picture of the
+ * skin they recolour, so listing them as separate skins looks like the same skin repeated.
+ */
+export interface SkinGroup {
+  skin: HeroSkin;
+  recolours: HeroSkin[];
+}
+
+export function groupSkins(skins: readonly HeroSkin[]): SkinGroup[] {
+  const ids = new Set(skins.map((s) => s.id));
+  const baseOf = (s: HeroSkin): number | null => {
+    const m = /^6(\d{4,})\d$/.exec(String(s.id));
+    const base = m ? Number(m[1]) : null;
+    return base !== null && ids.has(base) ? base : null;
+  };
+  const recolours = new Map<number, HeroSkin[]>();
+  const groups: SkinGroup[] = [];
+  for (const skin of sortSkins(skins)) {
+    const base = baseOf(skin);
+    if (base === null) {
+      groups.push({ skin, recolours: [] });
+    } else {
+      recolours.set(base, [...(recolours.get(base) ?? []), skin]);
+    }
+  }
+  return groups.map((g) => ({ ...g, recolours: recolours.get(g.skin.id) ?? [] }));
 }
 
 /** Public Storage URL for a bucket path. */

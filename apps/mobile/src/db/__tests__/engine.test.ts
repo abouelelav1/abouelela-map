@@ -111,8 +111,10 @@ describe('repository', () => {
     assert.deepEqual(await ids('ليلي'), ['layla', 'lylia']);
     assert.deepEqual(await ids('ليلى'), ['layla', 'lylia']);
     // Hamza forms of alef are interchangeable.
-    assert.deepEqual(await ids('إستس'), ['estes']);
-    assert.deepEqual(await ids('استس'), ['estes']);
+    assert.deepEqual(await ids('إستيس'), ['estes']);
+    assert.deepEqual(await ids('استيس'), ['estes']);
+    // ڤ is not on most Arabic keyboards.
+    assert.deepEqual(await ids('فيل'), ['vale']);
   });
 
   it('returns counters strongest first and the reverse relation', async () => {
