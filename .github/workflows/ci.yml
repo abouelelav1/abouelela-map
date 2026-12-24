@@ -37,8 +37,9 @@ jobs:
           npm --workspace @abouelela/mobile run typecheck
           npm --workspace @abouelela/admin run typecheck
 
-      - name: Run mobile & admin unit tests
+      - name: Run shared, mobile & admin unit tests
         run: |
+          npm --workspace @abouelela/shared run test
           npm --workspace @abouelela/mobile run test
           npm --workspace @abouelela/admin run test
 

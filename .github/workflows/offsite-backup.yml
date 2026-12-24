@@ -1,0 +1,60 @@
+name: Off-site backup
+
+# Daily encrypted database copy to the owner's Google Drive (ROADMAP 1.6b). Does nothing until the
+# three secrets exist; setup steps are in RELEASE_CHECKLIST.md. GitHub e-mails the owner on failure.
+on:
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offsite-backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DB_URL: ${{ secrets.BACKUP_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      RCLONE_CONF: ${{ secrets.BACKUP_RCLONE_CONF }}
+    steps:
+      - name: Check the secrets
+        id: gate
+        run: |
+          if [ -n "$DB_URL" ] && [ -n "$BACKUP_PASSPHRASE" ] && [ -n "$RCLONE_CONF" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Off-site backup is not set up yet, nothing was copied.'
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+
+      - name: Install PostgreSQL 17 client and rclone
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          sudo apt-get install -y -qq postgresql-common rclone > /dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+
+      - name: Dump, encrypt, verify and upload
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          file="$RUNNER_TEMP/mobapro-$(date -u +%Y%m%d-%H%M).dump.gpg"
+          export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
+          (umask 077 && printf '%s' "$RCLONE_CONF" > "$RCLONE_CONFIG")
+          scripts/backup/offsite.sh dump "$file"
+          scripts/backup/offsite.sh verify "$file"
+          rclone copy "$file" drive:mobapro-backups --immutable
+          rclone check "$RUNNER_TEMP" drive:mobapro-backups --include "$(basename "$file")" --one-way
+          # The privacy policy promises 7 days. Only our own files, and only after a good new copy.
+          rclone delete drive:mobapro-backups --include 'mobapro-*.dump.gpg' --min-age 7d --drive-use-trash=false
+
+      - name: Remove local files
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/mobapro-*.dump.gpg "$RUNNER_TEMP/rclone.conf"

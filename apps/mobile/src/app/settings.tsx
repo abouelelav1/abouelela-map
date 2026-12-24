@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { LegalLinks } from '@/components/LegalLinks';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { OfflineDataCard } from '@/components/OfflineDataCard';
 import { Text } from '@/components/ui/AppText';
@@ -75,6 +76,7 @@ export default function SettingsScreen() {
             </View>
             <Text style={styles.muted}>{t('profile.dataNotice')}</Text>
             <Text style={styles.muted}>{t('common.disclaimer')}</Text>
+            <LegalLinks />
           </GradientCard>
 
           {userId ? (

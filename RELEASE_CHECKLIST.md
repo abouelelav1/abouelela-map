@@ -49,8 +49,10 @@ npx eas build --platform android --profile production
 - [ ] Upload the `.aab` to Google Play Console → **Internal Testing** track first, then promote to Closed/Production.
 - [ ] Store listing includes:
   - Clear **independent & unofficial** disclaimer (not affiliated with Moonton).
-  - Privacy Policy URL (covering optional account email, display name, country, and self-reported MLBB ID).
-  - Data Safety form completed accurately (guest mode collects no personal data; account deletion flow documented).
+  - Privacy Policy URL: `https://abouelela-map.vercel.app/legal/privacy`. Account deletion URL: `https://abouelela-map.vercel.app/legal/delete-account`.
+  - Set `LEGAL_CONTACT_EMAIL` on Vercel first: Google Play expects a contact in the policy. Have someone qualified review both texts.
+  - Data Safety form filled from the policy. Guests are **not** "no data": usage events are sent with a random install id.
+  - When a feature changes what is collected or kept, update `apps/admin/src/features/legal/content.ts` and raise `LEGAL_VERSION`.
   - Content rating questionnaire completed.
   - Arabic (`ar`) and English (`en-US`) store descriptions, feature graphic, and phone screenshots (AR + EN).
 - [ ] **IP / Artwork Review**: Confirm owner decision on game-pack icons vs. original artwork in `ASSETS_NEEDED.md` before public Play Store launch.
@@ -66,6 +68,15 @@ npx eas build --platform android --profile production
 1. Build a new APK after any native library change: `eas build --profile preview --platform android` (OTA cannot add native code). Also bump `expo.version` in `app.json` in the same change, so OTA updates with the new native code never reach older APKs (runtime policy `appVersion`).
 2. Push: sign in on a real phone and allow notifications; a row appears in `push_tokens`. Send a test from the admin Notifications page; tapping it opens its route.
 3. Sentry (optional until launch): create a React Native project on sentry.io, then `eas env:create --environment preview --name EXPO_PUBLIC_SENTRY_DSN --value "<dsn>" --visibility plaintext` (and `production`). Without it, crash reporting stays off.
+
+## Off-site backup (Google Drive)
+`.github/workflows/offsite-backup.yml` runs daily and does nothing until these repository secrets exist (GitHub → Settings → Secrets and variables → Actions). Enter them on GitHub only, never in a chat or a file in the repository.
+1. `BACKUP_DB_URL`: Supabase → Connect → **Session pooler** connection string, with the database password.
+2. `BACKUP_PASSPHRASE`: 20+ random characters. Keep a copy somewhere safe outside GitHub: without it no backup can be opened.
+3. `BACKUP_RCLONE_CONF`: install rclone on your computer, run `rclone config`, create a remote named `drive` (Google Drive, scope `drive.file`) with a separate Google account, then paste the text of the config file (`rclone config file` shows where it is).
+4. Actions → Off-site backup → Run workflow, and check that a file appears in the `mobapro-backups` folder.
+- Copies older than 7 days are deleted, as the privacy policy says. Uploaded images are not covered.
+- Restore into an empty database: `BACKUP_PASSPHRASE=… scripts/backup/offsite.sh restore <file> <database url>`. Try it on a new Supabase project before launch: `auth` already has tables there, so the accounts need a data-only restore.
 
 ## Android versionCode (installing over an older APK)
 Android refuses to install an APK whose `versionCode` is lower than the installed one ("App not installed"). Older preview APKs reached versionCode 4, so `app.json` now starts at 5. Raise `expo.android.versionCode` by 1 with every new build you will install over the previous one.

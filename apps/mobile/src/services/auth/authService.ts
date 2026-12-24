@@ -1,4 +1,4 @@
-import type { Locale } from '@abouelela/shared';
+import { LEGAL_VERSION, type Locale } from '@abouelela/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 
@@ -46,7 +46,7 @@ class SupabaseAuthService implements AuthService {
   async signUp({ email, password, displayName, locale }: { email: string; password: string; displayName: string; locale: Locale }) {
     // display_name + preferred_locale are read by the handle_new_user() trigger to create the profile.
     const { data, error } = await this.client.auth
-      .signUp({ email: normalizeEmail(email), password, options: { data: { display_name: displayName.trim(), preferred_locale: locale } } })
+      .signUp({ email: normalizeEmail(email), password, options: { data: { display_name: displayName.trim(), preferred_locale: locale, terms_version: LEGAL_VERSION } } })
       .catch((e: unknown) => ({ data: { session: null, user: null }, error: e }));
     if (error) throw toAuthFailure(error);
     // Supabase returns a user with no identities when the e-mail is already registered.

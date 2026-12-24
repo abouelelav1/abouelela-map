@@ -1506,5 +1506,39 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('039: deleting an account removes reports about it', (await db.query(`select 1 from public.content_reports where reported_user_id = '${BAD}'`)).rows.length === 0);
 }
 
+// 040: account deletion removes files
+{
+  const ME = '00000000-0000-4000-8040-0000000000b1';
+  const CUP = '00000000-0000-4000-8040-0000000000c1';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${ME}', '{"display_name":"Leaver"}');
+    insert into storage.objects (bucket_id, name, owner) values ('avatars', '${ME}/a.jpg', '${ME}'), ('match-evidence', '${ME}/m.jpg', '${ME}'), ('match-evidence', '${ADMIN}/keep.jpg', '${ADMIN}');`);
+  const mine = async () => (await db.query(`select name from storage.objects where name like '${ME}/%'`)).rows.length;
+  const wipe = (bucket) => as('authenticated', ME, `delete from storage.objects where bucket_id = '${bucket}' returning id`);
+  check('040: evidence cannot be removed normally', (await wipe('match-evidence')).rows.length === 0 && (await mine()) === 2);
+  await expectError('040: deletion refuses while files are left', () => as('authenticated', ME, `select public.delete_my_account('DELETE')`));
+  await expectError('040: begin needs the typed confirmation', () => as('authenticated', ME, `select public.begin_account_deletion('yes')`));
+  await expectError('040: guests cannot begin', () => as('anon', null, `select public.begin_account_deletion('DELETE')`));
+  await expectError('040: the check is not callable', () => as('authenticated', ME, `select public._account_deletion_check('${ME}', 'DELETE')`));
+  await expectError('040: the window cannot be opened by hand', () => as('authenticated', ME, `insert into public.account_deletions (user_id) values ('${ME}')`));
+
+  await db.exec(`alter table public.tournaments disable trigger user; alter table public.tournament_registrations disable trigger user;
+    insert into public.tournaments (id, slug, title, team_size, max_participants, best_of, status, registration_opens_at, registration_closes_at, starts_at)
+      values ('${CUP}', 'leaver-cup', '{"ar":"كأس","en":"Cup"}', 1, 8, 3, 'in_progress', now() - interval '3 days', now() - interval '2 days', now() - interval '1 day');
+    insert into public.tournament_registrations (tournament_id, user_id, roster, status) values ('${CUP}', '${ME}', array['${ME}']::uuid[], 'registered');
+    alter table public.tournaments enable trigger user; alter table public.tournament_registrations enable trigger user;`);
+  await expectError('040: evidence stays during a running tournament', () => as('authenticated', ME, `select public.begin_account_deletion('DELETE')`));
+  await db.exec(`alter table public.tournaments disable trigger user; update public.tournaments set status = 'completed' where id = '${CUP}'; alter table public.tournaments enable trigger user;`);
+
+  await as('authenticated', ME, `select public.begin_account_deletion('DELETE')`);
+  await db.exec(`update public.account_deletions set started_at = now() - interval '16 minutes' where user_id = '${ME}'`);
+  check('040: the window closes after 15 minutes', (await wipe('match-evidence')).rows.length === 0);
+  await as('authenticated', ME, `select public.begin_account_deletion('DELETE')`);
+  await wipe('match-evidence');
+  await wipe('avatars');
+  check('040: only own files are removed', (await mine()) === 0 && (await db.query(`select 1 from storage.objects where name = '${ADMIN}/keep.jpg'`)).rows.length === 1);
+  await as('authenticated', ME, `select public.delete_my_account('DELETE')`);
+  check('040: then the account goes', (await db.query(`select 1 from auth.users where id = '${ME}'`)).rows.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

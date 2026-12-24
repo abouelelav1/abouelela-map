@@ -10,15 +10,18 @@ export const ROUTES = {
   noAccess: '/no-access',
   notConfigured: '/not-configured',
   signOut: '/auth/signout',
+  /** Privacy policy, terms and web account deletion: open to everyone (Google Play links to them). */
+  legal: ['/legal/privacy', '/legal/terms', '/legal/delete-account'],
 } as const;
 
-export type RouteKind = 'login' | 'no-access' | 'not-configured' | 'signout' | 'protected';
+export type RouteKind = 'login' | 'no-access' | 'not-configured' | 'signout' | 'public' | 'protected';
 
 export function classifyPath(pathname: string): RouteKind {
   if (pathname === ROUTES.login) return 'login';
   if (pathname === ROUTES.noAccess) return 'no-access';
   if (pathname === ROUTES.notConfigured) return 'not-configured';
   if (pathname === ROUTES.signOut) return 'signout';
+  if ((ROUTES.legal as readonly string[]).includes(pathname)) return 'public';
   return 'protected';
 }
 
@@ -57,6 +60,7 @@ const redirect = (to: string): AccessDecision => ({ action: 'redirect', to });
 export function decideAccess({ pathname, search = '', configured, signedIn, role }: AccessInput): AccessDecision {
   const kind = classifyPath(pathname);
 
+  if (kind === 'public') return next();
   if (!configured) return kind === 'not-configured' ? next() : redirect(ROUTES.notConfigured);
   if (kind === 'not-configured') return redirect(ROUTES.home);
   if (kind === 'signout') return next();
