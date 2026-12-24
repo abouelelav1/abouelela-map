@@ -55,7 +55,9 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
     supabase.rpc('mission_period_key', { p_cadence: 'season' }),
   ]);
 
-  if (missionsRes.error) throw new MissionActionFailure(mapMissionError(missionsRes.error));
+  // A failed period or progress read must not look like zero progress.
+  const failed = [missionsRes, dailyKeyRes, weeklyKeyRes, seasonKeyRes].find((r) => r.error)?.error;
+  if (failed) throw new MissionActionFailure(mapMissionError(failed));
 
   const periodByCadence: Record<MissionCadence, string> = {
     daily: String(dailyKeyRes.data ?? ''),
@@ -72,6 +74,7 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
         .select('mission_id,period_key,progress,completed_at,claimed_at')
         .eq('user_id', userId)
         .in('period_key', keys);
+      if (pRes.error) throw new MissionActionFailure(mapMissionError(pRes.error));
 
       for (const row of (pRes.data ?? []) as Record<string, unknown>[]) {
         const key = `${String(row.mission_id)}::${String(row.period_key)}`;

@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -80,6 +81,7 @@ export default function MissionsScreen() {
     });
   }, [userId, qc]);
 
+  const loadFailed = query.isError && !query.data;
   const allMissions = useMemo(() => query.data ?? [], [query.data]);
   const summary = useMemo(() => summarizeMissionXp(allMissions), [allMissions]);
   const visibleMissions = useMemo(
@@ -144,17 +146,17 @@ export default function MissionsScreen() {
             <View style={styles.kpiRow}>
               <View style={styles.kpiBox}>
                 <Star size={14} color={colors.goldHighlight} />
-                <Text numeric style={styles.kpiVal}>+{summary.claimedXp}</Text>
+                <Text numeric style={styles.kpiVal}>{loadFailed ? '—' : `+${summary.claimedXp}`}</Text>
                 <Text style={styles.kpiLbl}>XP</Text>
               </View>
               <View style={styles.kpiBox}>
                 <Gift size={14} color={colors.success} />
-                <Text numeric style={styles.kpiVal}>{summary.claimableCount}</Text>
+                <Text numeric style={styles.kpiVal}>{loadFailed ? '—' : summary.claimableCount}</Text>
                 <Text style={styles.kpiLbl}>{isAr ? 'جاهز للاستلام' : 'Claimable'}</Text>
               </View>
               <View style={styles.kpiBox}>
                 <Flame size={14} color={colors.primaryHover} />
-                <Text numeric style={styles.kpiVal}>{summary.completedCount}/{allMissions.length}</Text>
+                <Text numeric style={styles.kpiVal}>{loadFailed ? '—' : `${summary.completedCount}/${allMissions.length}`}</Text>
                 <Text style={styles.kpiLbl}>{isAr ? 'مكتمل' : 'Done'}</Text>
               </View>
             </View>
@@ -198,6 +200,8 @@ export default function MissionsScreen() {
             <View style={styles.centerBox}>
               <ActivityIndicator size="large" color={colors.goldHighlight} />
             </View>
+          ) : loadFailed ? (
+            <ErrorState onRetry={() => void query.refetch()} />
           ) : visibleMissions.length === 0 ? (
             <GradientCard contentStyle={styles.centerBox}>
               <Target size={30} color={colors.textSecondary} />

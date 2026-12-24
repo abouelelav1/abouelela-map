@@ -107,6 +107,7 @@ export async function fetchSupportTicketThread(ticketId: string): Promise<Suppor
 
   if (ticketRes.error) throw new SupportActionFailure(mapSupportError(ticketRes.error));
   if (!ticketRes.data) return null;
+  if (msgsRes.error) throw new SupportActionFailure(mapSupportError(msgsRes.error));
 
   const messages: SupportMessageItem[] = ((msgsRes.data ?? []) as Record<string, unknown>[]).map((m) => ({
     id: String(m.id),

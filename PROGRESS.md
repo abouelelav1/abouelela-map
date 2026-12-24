@@ -382,3 +382,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Migration 037: private `backup` schema with a consistent daily copy of all public tables plus accounts (58 tables), 7-day retention, and `restore_rows` (missing / overwrite). Skipped: official stats (fetched again) and raw analytics.
 - Applied and checked on the live database: first copy taken, all 58 tables restored exactly inside a transaction that was rolled back, API roles cannot reach the copies.
 - Limits: it lives in the same project, so a copy outside Supabase (1.6b) is still needed. Storage files are not included. A deleted account stays in the copies for up to 7 days; the privacy policy must say so.
+
+## 2026-12-24 — Honest error states, part 2
+- Missions, notifications, support list, support chat, group standings, hero lore and hero skins now show an error with "try again" when loading fails. Before, they said "no missions", "no notifications", "ticket not found" and so on.
+- Services no longer hide failures: notifications returned an empty list, missions ignored failed progress reads (shown as zero), and support chat ignored failed message reads.
+- Profile: unknown values show "—" instead of "not verified", level 1 and 0 XP, with one retry for everything. `useMyPlayerCard` exposes `failed` and `retry`.
+- Removed the InstaPay example from the support form (not a payment method in the app).
+- Checked in a browser with the server down and after recovery (AR). Not tested on a phone.

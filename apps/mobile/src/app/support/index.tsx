@@ -21,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -192,6 +193,8 @@ export default function SupportTicketsScreen() {
               <View style={styles.centerBox}>
                 <ActivityIndicator size="large" color={colors.goldHighlight} />
               </View>
+            ) : ticketsQuery.isError && !ticketsQuery.data ? (
+              <ErrorState onRetry={() => void ticketsQuery.refetch()} />
             ) : tickets.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <MessageSquarePlus size={30} color={colors.textSecondary} />
@@ -314,7 +317,7 @@ export default function SupportTicketsScreen() {
                     value={subject}
                     onChangeText={setSubject}
                     maxLength={SUPPORT_LIMITS.subjectMax}
-                    placeholder={isAr ? 'مثال: تأخر مراجعة إيصال InstaPay' : 'e.g. Verification screenshot question'}
+                    placeholder={isAr ? 'مثال: سؤال عن صورة التوثيق' : 'e.g. Verification screenshot question'}
                     placeholderTextColor={colors.textMuted}
                     style={styles.input}
                   />

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { groupStageMatches, standingsByGroup, type TournamentMatchItem, type TournamentParticipant } from '@/domain/tournaments/rules';
 import { fetchGroupStandings } from '@/services/tournaments/tournamentService';
 import { colors, fontSize, radius, spacing, tactical } from '@/theme';
@@ -22,6 +23,7 @@ export function GroupStage({ tournamentId, matches, participants, advance, isAr,
   const gm = groupStageMatches(matches);
 
   if (standings.isPending) return <Text style={styles.muted}>{isAr ? 'بنحمّل الترتيب…' : 'Loading standings…'}</Text>;
+  if (standings.isError && !standings.data) return <ErrorState onRetry={() => void standings.refetch()} />;
   if (!groups.length) return <Text style={styles.muted}>{isAr ? 'المجموعات هتظهر بعد ما الأدمن يقفل التسجيل ويعمل القرعة.' : 'Groups appear once the admin closes registration and draws them.'}</Text>;
 
   return (

@@ -27,6 +27,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -131,7 +132,9 @@ export default function NotificationsInboxScreen() {
             subtitle={
               unread > 0
                 ? isAr ? `لديك ${unread} إشعار غير مقروء` : `${unread} unread notification(s)`
-                : isAr ? 'كل التحديثات مقروءة' : 'You are all caught up'
+                : query.data
+                  ? isAr ? 'كل التحديثات مقروءة' : 'You are all caught up'
+                  : undefined
             }
             accessory={
               unread > 0 ? (
@@ -171,6 +174,8 @@ export default function NotificationsInboxScreen() {
               <View style={styles.centerBox}>
                 <ActivityIndicator size="large" color={colors.goldHighlight} />
               </View>
+            ) : query.isError && !query.data ? (
+              <ErrorState onRetry={() => void query.refetch()} />
             ) : items.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <Bell size={30} color={colors.textSecondary} />

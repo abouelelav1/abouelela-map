@@ -41,7 +41,15 @@ export function useMyPlayerCard() {
     queryFn: () => getPlayerCard(number.data as number),
     enabled: typeof number.data === 'number',
   });
-  return { playerNumber: number.data ?? null, card };
+  const missingNumber = number.isError && number.data === undefined;
+  return {
+    playerNumber: number.data ?? null,
+    card,
+    /** Could not be loaded (different from "guest" or "no card yet"). */
+    failed: missingNumber || (card.isError && !card.data),
+    // The card needs the number first, so a failed number is retried before it.
+    retry: () => void (missingNumber ? number.refetch() : card.refetch()),
+  };
 }
 
 export function useXpLeaderboard() {
