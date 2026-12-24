@@ -67,6 +67,17 @@ export async function fetchOfficialStatsBoard(bigrank: number, windowDays: numbe
   return (data ?? []).map((r) => parseStatsRow(r as Record<string, unknown>));
 }
 
+/** Every hero's official matchups and best teammates for one rank/window (draft assistant). */
+export async function fetchOfficialMatchupBoard(bigrank: number, windowDays: number): Promise<OfficialHeroStats[]> {
+  const { data, error } = await db()
+    .from('official_hero_stats')
+    .select('slug, bigrank, window_days, counters_top, counters_bottom, teammates_top, synced_at')
+    .eq('bigrank', bigrank)
+    .eq('window_days', windowDays);
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((r) => parseStatsRow(r as Record<string, unknown>));
+}
+
 export async function fetchLatestPatch(): Promise<{ version: string; publishedAt: string | null; changes: PatchChange[] } | null> {
   const { data, error } = await db().from('official_patches').select('version, published_at, hero_changes').order('published_at', { ascending: false, nullsFirst: false }).limit(1).maybeSingle();
   if (error) throw new Error(error.message);

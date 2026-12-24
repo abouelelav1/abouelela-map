@@ -1,19 +1,22 @@
 import type { Hero, HeroCounter, HeroRole, Lane } from '@abouelela/shared';
 
 /**
- * Draft Assistant — a transparent, rule-based engine (no ML, no live stats). It uses only the
- * editorial `hero_counters` table, hero roles/lanes/ratings and the editorial tier, and every
- * suggestion carries the structured reasons that produced its score so the UI can explain it.
+ * Draft Assistant — team analysis and the rule-based suggestions, from the `hero_counters` table, hero
+ * roles/lanes/ratings and the tier. `brain.ts` builds on it with the official statistics; these rules
+ * remain the description of a team's balance. Every suggestion carries the structured reasons behind it.
  */
 
 export const TEAM_SIZE = 5;
-export const MAX_BANS = 10;
+/** Bans of one team. */
+export const MAX_BANS = 5;
 export const DRAFT_LANES: readonly Lane[] = ['exp', 'jungle', 'mid', 'gold', 'roam'];
 
 export interface DraftState {
   allies: string[];
   enemies: string[];
+  /** Our bans. */
   bans: string[];
+  enemyBans: string[];
 }
 
 export type DamageType = 'physical' | 'magic' | 'none';
@@ -35,12 +38,23 @@ export type PickReason =
   | { kind: 'fills_lane'; lane: Lane }
   | { kind: 'fixes'; weakness: Weakness }
   | { kind: 'lane_taken' }
-  | { kind: 'meta'; tier: NonNullable<Hero['tier']> };
+  | { kind: 'meta'; tier: NonNullable<Hero['tier']> }
+  // From the official statistics (brain.ts); points = win-rate points, rate = 0…1.
+  | { kind: 'strong_against'; heroId: string; points: number }
+  | { kind: 'weak_against'; heroId: string; points: number }
+  | { kind: 'synergy'; heroId: string; points: number }
+  | { kind: 'win_rate'; rate: number }
+  | { kind: 'rare'; rate: number }
+  | { kind: 'contested'; rate: number };
 
 export type BanReason =
   | { kind: 'threatens'; heroId: string; effectiveness: number }
   | { kind: 'meta'; tier: NonNullable<Hero['tier']> }
-  | { kind: 'enemy_needs_lane'; lane: Lane };
+  | { kind: 'enemy_needs_lane'; lane: Lane }
+  | { kind: 'hurts'; heroId: string; points: number }
+  | { kind: 'combo'; heroId: string; points: number }
+  | { kind: 'win_rate'; rate: number }
+  | { kind: 'contested'; rate: number };
 
 export interface Suggestion<R> {
   heroId: string;
@@ -91,7 +105,8 @@ export function damageType(hero: Pick<Hero, 'roles'>): DamageType {
 export const isFrontline = (h: Pick<Hero, 'roles' | 'ratings'>) =>
   (h.roles.includes('tank') || h.roles.includes('fighter')) && (h.ratings.durability ?? 0) >= 65;
 export const hasHardCc = (h: Pick<Hero, 'ratings'>) => (h.ratings.control ?? 0) >= 70;
-export const isSustain = (h: Pick<Hero, 'ratings'>) => (h.ratings.support ?? 0) >= 70;
+/** Most heroes have no support rating; there the Support class stands in for it. */
+export const isSustain = (h: Pick<Hero, 'roles' | 'ratings'>) => (h.ratings.support ?? (h.roles.includes('support') ? 100 : 0)) >= 70;
 
 // ---------------------------------------------------------------------------------------
 // Lane assignment: maximise the number of covered lanes (5×5 — exhaustive search is cheap)
@@ -161,7 +176,8 @@ export function analyzeTeam(team: readonly Hero[]): TeamAnalysis {
     if (team.length >= 3 && damage.physical === 0) weaknesses.push('no_physical_damage');
     if (team.length >= 4 && !sustain) weaknesses.push('no_sustain');
     if (team.length >= 3 && averages.durability < 40) weaknesses.push('fragile');
-    if (team.length >= 3 && averages.mobility < 35) weaknesses.push('low_mobility');
+    // Only judged when we know the mobility of at least three of them (most heroes have no rating).
+    if (team.filter((h) => h.ratings.mobility !== null).length >= 3 && averages.mobility < 35) weaknesses.push('low_mobility');
 
     if (frontline >= 2) strengths.push('strong_frontline');
     if (cc >= 3) strengths.push('heavy_cc');
@@ -189,7 +205,7 @@ export function indexCounters(counters: readonly HeroCounter[]): CounterIndex {
 const TIER_BONUS: Record<NonNullable<Hero['tier']>, number> = { S: 12, A: 7, B: 3, C: 0 };
 const BAN_TIER_BONUS: Record<NonNullable<Hero['tier']>, number> = { S: 30, A: 18, B: 6, C: 0 };
 
-const FIXES: Record<Weakness, (h: Hero) => boolean> = {
+export const FIXES: Record<Weakness, (h: Hero) => boolean> = {
   no_frontline: isFrontline,
   low_cc: hasHardCc,
   no_magic_damage: (h) => damageType(h) === 'magic',
@@ -216,7 +232,21 @@ export function sanitizeDraft(state: DraftState, known: ReadonlySet<string>): Dr
   const bans = take(state.bans, MAX_BANS);
   const allies = take(state.allies, TEAM_SIZE);
   const enemies = take(state.enemies, TEAM_SIZE);
-  return { allies, enemies, bans };
+  const enemyBans = take(state.enemyBans, MAX_BANS);
+  return { allies, enemies, bans, enemyBans };
+}
+
+/** Older versions kept both teams' bans (up to 10) in one list. */
+export function migrateDraft(saved: unknown): DraftState {
+  const s = (saved ?? {}) as Partial<Record<keyof DraftState, unknown>>;
+  const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  const bans = list(s.bans);
+  return {
+    allies: list(s.allies).slice(0, TEAM_SIZE),
+    enemies: list(s.enemies).slice(0, TEAM_SIZE),
+    bans: bans.slice(0, MAX_BANS),
+    enemyBans: [...list(s.enemyBans), ...bans.slice(MAX_BANS)].slice(0, MAX_BANS),
+  };
 }
 
 const normalise = <R>(list: Suggestion<R>[], limit: number): Suggestion<R>[] => {
@@ -249,7 +279,7 @@ export function analyzeDraft(heroes: readonly Hero[], counters: readonly HeroCou
   const total = matchups.reduce((s, m) => s + m.effectiveness, 0);
   const advantage = matchups.length ? Math.max(-100, Math.min(100, Math.round(total / Math.max(allies.length, enemies.length, 1)))) : 0;
 
-  const taken = new Set([...state.allies, ...state.enemies, ...state.bans]);
+  const taken = new Set([...state.allies, ...state.enemies, ...state.bans, ...state.enemyBans]);
   const available = heroes.filter((h) => !taken.has(h.id));
 
   // ---- picks ----
@@ -336,5 +366,5 @@ export function analyzeDraft(heroes: readonly Hero[], counters: readonly HeroCou
   };
 }
 
-const REASON_ORDER: Record<PickReason['kind'], number> = { counters: 0, fixes: 1, fills_lane: 2, meta: 3, countered_by: 4, lane_taken: 5 };
-const sortReasons = (r: PickReason[]) => r.sort((a, b) => REASON_ORDER[a.kind] - REASON_ORDER[b.kind]);
+const REASON_ORDER: Partial<Record<PickReason['kind'], number>> = { counters: 0, fixes: 1, fills_lane: 2, meta: 3, countered_by: 4, lane_taken: 5 };
+const sortReasons = (r: PickReason[]) => r.sort((a, b) => (REASON_ORDER[a.kind] ?? 9) - (REASON_ORDER[b.kind] ?? 9));

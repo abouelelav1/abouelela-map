@@ -98,6 +98,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 5.4 Save / share drafts and draft history.
 - [ ] 5.5 AI layer through an Edge Function (no keys in the app), timeout and fallback to the rules engine.
 - [ ] 5.6 Recommendation quality: helpful / not helpful feedback and acceptance rate.
+- [x] 5.x Draft brain (owner request 2026-12-24): official win / pick / ban rates, matchups and duos, 1,000 simulated drafts per question, both teams' bans, "why this ban?", replacements for a banned hero, bundled statistics for offline use.
+- [ ] 5.y Pro-match drafts: needs approved LiquipediaDB API access (their terms forbid reading the pages automatically). Owner applies at liquipedia.net/api.
 
 ### Phase 6 — Community & safety (safety first)
 - [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.

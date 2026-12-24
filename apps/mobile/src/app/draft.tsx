@@ -27,15 +27,18 @@ import {
   type Suggestion,
   type TeamAnalysis,
 } from '@/domain/draft/engine';
+import { SIMULATIONS, type SmartReport } from '@/domain/draft/brain';
+import { BanReadingCard } from '@/features/draft/BanReadings';
+import { useDraftBrain } from '@/features/draft/useDraftBrain';
 import { useLocalized } from '@/hooks/useLocalized';
 import { analytics } from '@/services/analytics';
 import { useDraftStore, type DraftSide } from '@/stores/draftStore';
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
-type Tab = 'picks' | 'bans' | 'analysis';
-const SIDE_COLORS: Record<DraftSide, string> = { allies: colors.primaryHover, enemies: colors.danger, bans: colors.textSecondary };
+type Tab = 'picks' | 'bans' | 'reads' | 'analysis';
+const SIDE_COLORS: Record<DraftSide, string> = { allies: colors.primaryHover, enemies: colors.danger, bans: colors.textSecondary, enemyBans: colors.goldHighlight };
 
-/** Draft Assistant: 5v5 + bans, explained pick/ban suggestions and team weakness analysis. */
+/** Draft Assistant: 5v5 + both teams' bans, explained suggestions from official stats, ban readings and team analysis. */
 export default function DraftScreen() {
   const { t } = useTranslation();
   const heroes = useHeroes();
@@ -47,13 +50,17 @@ export default function DraftScreen() {
 
   const heroById = useMemo(() => new Map((heroes.data ?? []).map((h) => [h.id, h])), [heroes.data]);
   const report = useMemo<DraftReport | null>(
-    () => (heroes.data && counters.data ? analyzeDraft(heroes.data, counters.data, { allies: draft.allies, enemies: draft.enemies, bans: draft.bans }, 6) : null),
-    [heroes.data, counters.data, draft.allies, draft.enemies, draft.bans],
+    () =>
+      heroes.data && counters.data
+        ? analyzeDraft(heroes.data, counters.data, { allies: draft.allies, enemies: draft.enemies, bans: draft.bans, enemyBans: draft.enemyBans }, 6)
+        : null,
+    [heroes.data, counters.data, draft.allies, draft.enemies, draft.bans, draft.enemyBans],
   );
-  const used = useMemo(() => new Set([...draft.allies, ...draft.enemies, ...draft.bans]), [draft.allies, draft.enemies, draft.bans]);
+  const brain = useDraftBrain(heroes.data, counters.data, draft);
+  const used = useMemo(() => new Set([...draft.allies, ...draft.enemies, ...draft.bans, ...draft.enemyBans]), [draft.allies, draft.enemies, draft.bans, draft.enemyBans]);
 
   const add = (side: DraftSide, heroId: string, fromSuggestion: boolean) => {
-    if (Platform.OS !== 'web') void Haptics.impactAsync(side === 'bans' ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium);
+    if (Platform.OS !== 'web') void Haptics.impactAsync(side === 'bans' || side === 'enemyBans' ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium);
     draft.add(side, heroId);
     analytics.track({ name: 'draft_hero_added', side, fromSuggestion });
   };
@@ -63,11 +70,15 @@ export default function DraftScreen() {
   };
 
   const empty = used.size === 0;
+  const smart = brain.report;
+  // While the first slice is thinking, drop heroes that were just taken instead of flashing a skeleton.
+  const picks = (smart?.picks ?? []).filter((s) => !used.has(s.heroId));
+  const bans = (smart?.bans ?? []).filter((s) => !used.has(s.heroId));
 
   let body: ReactNode;
   if (heroes.isPending || counters.isPending) {
     body = <SkeletonList count={3} variant="detail" accessibilityLabel={t('common.loading')} />;
-  } else if (heroes.isError || counters.isError || !report) {
+  } else if (heroes.isError || counters.isError || !report || !heroes.data?.length) {
     body = <ErrorState onRetry={() => [heroes, counters].forEach((q) => void q.refetch())} />;
   } else {
     body = (
@@ -75,44 +86,55 @@ export default function DraftScreen() {
         <TeamPanel side="allies" ids={draft.allies} size={TEAM_SIZE} heroById={heroById} onAdd={() => setPicker('allies')} onRemove={(id) => remove('allies', id)} />
         <TeamPanel side="enemies" ids={draft.enemies} size={TEAM_SIZE} heroById={heroById} onAdd={() => setPicker('enemies')} onRemove={(id) => remove('enemies', id)} />
         <TeamPanel side="bans" ids={draft.bans} size={MAX_BANS} heroById={heroById} onAdd={() => setPicker('bans')} onRemove={(id) => remove('bans', id)} compact />
+        <TeamPanel side="enemyBans" ids={draft.enemyBans} size={MAX_BANS} heroById={heroById} onAdd={() => setPicker('enemyBans')} onRemove={(id) => remove('enemyBans', id)} compact />
 
         <CategoryTabs<Tab>
           tabs={[
             { value: 'picks', label: t('draft.tabs.picks') },
             { value: 'bans', label: t('draft.tabs.bans') },
+            { value: 'reads', label: t('draft.tabs.reads') },
             { value: 'analysis', label: t('draft.tabs.analysis') },
           ]}
           value={tab}
           onChange={setTab}
         />
 
-        {tab === 'picks' ? (
-          empty ? (
-            <EmptyState icon="git-network-outline" title={t('draft.emptyTitle')} message={t('draft.emptyBody')} />
-          ) : report.picks.length === 0 ? (
+        {!smart ? (
+          <SkeletonList count={3} variant="detail" accessibilityLabel={t('common.loading')} />
+        ) : tab === 'picks' ? (
+          draft.allies.length >= TEAM_SIZE ? (
             <Notice text={t('draft.teamFull')} />
           ) : (
-            report.picks.map((s, i) => (
-              <Animated.View key={s.heroId} entering={FadeInDown.delay(i * 40).duration(240)} layout={LinearTransition}>
-                <SuggestionCard suggestion={s} hero={heroById.get(s.heroId)} heroById={heroById} kind="pick" onApply={() => add('allies', s.heroId, true)} />
-              </Animated.View>
-            ))
+            <>
+              <Text style={styles.hint}>{t(empty ? 'draft.openersHint' : 'draft.estimateHint', { count: Math.min(smart.simulations, SIMULATIONS) })}</Text>
+              {picks.map((s, i) => (
+                <Animated.View key={s.heroId} entering={FadeInDown.delay(i * 40).duration(240)} layout={LinearTransition}>
+                  <SuggestionCard suggestion={s} estimate={s.estimate} hero={heroById.get(s.heroId)} heroById={heroById} kind="pick" onApply={() => add('allies', s.heroId, true)} />
+                </Animated.View>
+              ))}
+            </>
           )
         ) : tab === 'bans' ? (
-          report.bans.length === 0 ? (
-            <Notice text={t('draft.noBans')} />
+          bans.length === 0 ? (
+            <Notice text={t(draft.bans.length >= MAX_BANS ? 'draft.bansFull' : 'draft.noBans')} />
           ) : (
-            report.bans.map((s, i) => (
+            bans.map((s, i) => (
               <Animated.View key={s.heroId} entering={FadeInDown.delay(i * 40).duration(240)} layout={LinearTransition}>
-                <SuggestionCard suggestion={s} hero={heroById.get(s.heroId)} heroById={heroById} kind="ban" onApply={() => add('bans', s.heroId, true)} />
+                <SuggestionCard suggestion={s} estimate={null} hero={heroById.get(s.heroId)} heroById={heroById} kind="ban" onApply={() => add('bans', s.heroId, true)} />
               </Animated.View>
             ))
           )
+        ) : tab === 'reads' ? (
+          smart.readings.length === 0 ? (
+            <EmptyState icon="help-circle-outline" title={t('draft.readsEmptyTitle')} message={t('draft.readsEmptyBody')} />
+          ) : (
+            smart.readings.map((r) => <BanReadingCard key={r.heroId} reading={r} heroById={heroById} onPick={(id) => add('allies', id, true)} />)
+          )
         ) : (
-          <Analysis report={report} heroById={heroById} allyCount={draft.allies.length} />
+          <Analysis report={report} smart={smart} heroById={heroById} allyCount={draft.allies.length} />
         )}
 
-        <Text style={styles.disclaimer}>{t('draft.disclaimer', { version: version.data?.id ?? '—' })}</Text>
+        <Text style={styles.disclaimer}>{t('draft.disclaimer', { version: version.data?.id ?? '—', date: brain.syncedAt.slice(0, 10) })}</Text>
       </>
     );
   }
@@ -177,6 +199,7 @@ function TeamPanel({
   const l = useLocalized();
   const color = SIDE_COLORS[side];
   const avatar = compact ? 38 : 52;
+  const isBan = side === 'bans' || side === 'enemyBans';
   return (
     <GradientCard contentStyle={styles.panel}>
       <View style={styles.panelHead}>
@@ -193,7 +216,7 @@ function TeamPanel({
             return (
               <Animated.View key={hero.id} entering={FadeIn.duration(200)} style={[styles.slot, compact && styles.slotCompact]}>
                 <Pressable onPress={() => onRemove(hero.id)} accessibilityRole="button" accessibilityLabel={t('draft.removeHero', { name: l(hero.name) })} style={styles.slotInner}>
-                  <View style={side === 'bans' ? styles.banned : undefined}>
+                  <View style={isBan ? styles.banned : undefined}>
                     <HeroAvatar hero={hero} size={avatar} ringColor={color} glow={!compact} />
                   </View>
                   <View style={[styles.removeBadge, { backgroundColor: side === 'allies' ? colors.primary : colors.danger }]}>
@@ -224,7 +247,7 @@ function TeamPanel({
                   pressed && styles.pressed,
                 ]}
               >
-                {isNext ? side === 'bans' ? <Ban size={compact ? 14 : 18} color={color} /> : <Plus size={18} color={color} /> : null}
+                {isNext ? isBan ? <Ban size={compact ? 14 : 18} color={color} /> : <Plus size={18} color={color} /> : null}
               </Pressable>
             </View>
           );
@@ -236,12 +259,15 @@ function TeamPanel({
 
 function SuggestionCard({
   suggestion,
+  estimate,
   hero,
   heroById,
   kind,
   onApply,
 }: {
   suggestion: Suggestion<PickReason | BanReason>;
+  /** Estimated chance with this pick (0–100); bans have none and show their rank score. */
+  estimate: number | null;
   hero: Hero | undefined;
   heroById: Map<string, Hero>;
   kind: 'pick' | 'ban';
@@ -269,7 +295,7 @@ function SuggestionCard({
           </View>
         </View>
         <Text numeric style={styles.score}>
-          {suggestion.score}
+          {estimate === null ? suggestion.score : `${estimate.toFixed(1)}%`}
         </Text>
         <Pressable
           onPress={onApply}
@@ -327,6 +353,23 @@ function ReasonLine({ reason, name }: { reason: PickReason | BanReason; name: (i
       text = t('draft.reasons.enemy_needs_lane', { lane: t(`lanes.${reason.lane}`) });
       tone = 'gold';
       break;
+    case 'strong_against':
+    case 'synergy':
+      text = t(`draft.reasons.${reason.kind}`, { hero: name(reason.heroId), points: reason.points.toFixed(1) });
+      tone = 'good';
+      break;
+    case 'weak_against':
+    case 'hurts':
+    case 'combo':
+      text = t(`draft.reasons.${reason.kind}`, { hero: name(reason.heroId), points: reason.points.toFixed(1) });
+      tone = 'bad';
+      break;
+    case 'win_rate':
+    case 'contested':
+    case 'rare':
+      text = t(`draft.reasons.${reason.kind}`, { rate: (reason.rate * 100).toFixed(reason.kind === 'contested' ? 0 : 1) });
+      tone = 'gold';
+      break;
   }
   const color = tone === 'good' ? colors.success : tone === 'bad' ? colors.danger : colors.goldHighlight;
   const Icon = tone === 'good' ? CircleCheck : tone === 'bad' ? TriangleAlert : Sparkles;
@@ -338,13 +381,14 @@ function ReasonLine({ reason, name }: { reason: PickReason | BanReason; name: (i
   );
 }
 
-function Analysis({ report, heroById, allyCount }: { report: DraftReport; heroById: Map<string, Hero>; allyCount: number }) {
+function Analysis({ report, smart, heroById, allyCount }: { report: DraftReport; smart: SmartReport; heroById: Map<string, Hero>; allyCount: number }) {
   const { t } = useTranslation();
   const l = useLocalized();
   const name = (id: string) => (heroById.get(id) ? l(heroById.get(id)!.name) : id);
-  const adv = report.advantage;
-  const advLabel = adv > 5 ? t('draft.favoured') : adv < -5 ? t('draft.behind') : t('draft.even');
-  const advColor = adv > 5 ? colors.success : adv < -5 ? colors.danger : colors.goldHighlight;
+  // Win-rate points above or below even.
+  const adv = smart.estimate - 50;
+  const advLabel = adv > 1 ? t('draft.favoured') : adv < -1 ? t('draft.behind') : t('draft.even');
+  const advColor = adv > 1 ? colors.success : adv < -1 ? colors.danger : colors.goldHighlight;
 
   return (
     <View style={styles.analysis}>
@@ -355,7 +399,7 @@ function Analysis({ report, heroById, allyCount }: { report: DraftReport; heroBy
           <View
             style={[
               styles.meterFill,
-              { backgroundColor: advColor, width: `${Math.abs(adv) / 2}%` },
+              { backgroundColor: advColor, width: `${Math.min(50, Math.abs(adv) * 2.5)}%` },
               adv >= 0 ? { start: '50%' } : { end: '50%' },
             ]}
           />
@@ -363,7 +407,7 @@ function Analysis({ report, heroById, allyCount }: { report: DraftReport; heroBy
         <View style={styles.rowBetween}>
           <Text style={[styles.advLabel, { color: advColor }]}>{advLabel}</Text>
           <Text numeric style={[styles.advValue, { color: advColor }]}>
-            {adv > 0 ? `+${adv}` : adv}
+            {`${smart.estimate}%`}
           </Text>
         </View>
         <Text style={styles.hint}>{t('draft.advantageHint')}</Text>
@@ -485,7 +529,7 @@ const styles = StyleSheet.create({
   heroName: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   scoreTrack: { height: 6, borderRadius: 3, backgroundColor: colors.chip, overflow: 'hidden' },
   scoreFill: { height: 6, borderRadius: 3 },
-  score: { color: colors.goldHighlight, fontSize: fontSize.lg, fontWeight: fontWeight.bold, minWidth: 30, textAlign: 'center' },
+  score: { color: colors.goldHighlight, fontSize: fontSize.lg, fontWeight: fontWeight.bold, minWidth: 34, textAlign: 'center' },
   apply: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 2, borderRadius: radius.pill, backgroundColor: colors.primary },
   applyBan: { backgroundColor: 'rgba(239,68,68,0.85)' },
   applyText: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },

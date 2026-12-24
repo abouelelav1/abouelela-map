@@ -431,3 +431,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Content corrected on the way: Turtle gives gold, EXP and a shield (it does not weaken turrets), emblem talents and roam blessings now match our game data, and an item that is not in the game was removed.
 - Not brought over: activation codes and the "pay us directly" contact on the Pro page (digital goods go through Google Play only), lesson comments. The ZIP had no pictures, so posters use the role icons.
 - Verified: typecheck, lint, unit tests, 589 DB checks, and a browser run (map, quiz, progress, a full trainer round).
+
+## Phase 5 — Draft brain (2026-12-25, owner request)
+- `domain/draft/meta.ts` turns the official statistics into win-rate edges: rates from Mythical Glory+ (7 days), matchups and duos from all ranks (30 days, because one pair rarely meets in the top rank). Live → saved copy → bundled copy (`snapshot.ts`, 2026-12-24).
+- `domain/draft/brain.ts` plays about 1,000 finished drafts per question in slices, then ranks the picks. It also explains each ban (protects a pick, breaks a duo, standard ban, high win rate, lane, or no statistical reason), says how to punish the protected hero, and offers replacements.
+- The draft now keeps both teams' bans (5 + 5); older saved drafts are migrated. Rules-engine fixes: "low mobility" and "no sustain" no longer fire for heroes that have no such rating.
+- Hero page: the official matchup rows are now labelled "strong against" / "weak against" (the old "best counters" label had the direction backwards).
+- `npx tsx scripts/draft-lab.ts`: 1,000 drafts each against popular picks and the old engine: better draft in 100% and 98%, judged by the brain's own scoring (not real wins). Official matchups agree in direction with our counter table in 469 of 473 pairs.
+- Limits: the percentage is an estimate; player skill is not counted; hole penalties are our judgement. No video or pro-match source is used.

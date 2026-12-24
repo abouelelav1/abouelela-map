@@ -181,8 +181,8 @@ export function OfficialMatchups({ hero, isAr, onOpenHero }: { hero: Hero; isAr:
           <Chip key={r.id} label={isAr ? r.ar : r.en} active={rank === r.id} onPress={() => setRank(r.id)} small />
         ))}
       </ScrollView>
-      <MatchupRow title={isAr ? 'أقوى الكاونترات' : 'Best counters'} list={s?.countersTop ?? []} onOpenHero={onOpenHero} />
-      <MatchupRow title={isAr ? 'بيتكونتر من' : 'Most countered by'} list={s?.countersBottom ?? []} onOpenHero={onOpenHero} />
+      <MatchupRow title={isAr ? 'بيكسب قدام' : 'Strong against'} list={s?.countersTop ?? []} onOpenHero={onOpenHero} />
+      <MatchupRow title={isAr ? 'بيخسر قدام' : 'Weak against'} list={s?.countersBottom ?? []} onOpenHero={onOpenHero} />
       <MatchupRow title={isAr ? 'أحسن زمايل' : 'Best teammates'} list={s?.teammatesTop ?? []} onOpenHero={onOpenHero} />
       <Text style={styles.source}>{isAr ? 'الرقم = فرق نسبة الفوز (آخر 7 أيام) من mobilelegends.com' : 'Number = win-rate delta (7 days), mobilelegends.com'}</Text>
     </View>
