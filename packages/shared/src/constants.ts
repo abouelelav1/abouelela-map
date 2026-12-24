@@ -48,7 +48,7 @@ export type SkillSlot = (typeof SKILL_SLOTS)[number];
  */
 export const DATA_SOURCES = ['editorial', 'community', 'reference'] as const;
 
-/** `full` = our complete editorial guide; `facts` = game facts only, guide not written yet. */
+/** `full` = our complete editorial guide; `facts` = imported facts with our own overview, tips and combo; some ratings unknown. */
 export const EDITORIAL_STATUSES = ['full', 'facts'] as const;
 export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number];
 

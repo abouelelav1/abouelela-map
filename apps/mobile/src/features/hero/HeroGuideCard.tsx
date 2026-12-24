@@ -12,7 +12,8 @@ import { Text } from '@/components/ui/AppText';
 const PHASE_ICONS = { early: 'sunny-outline', mid: 'partly-sunny-outline', late: 'moon-outline' } as const;
 const PHASE_COLORS = { early: colors.success, mid: colors.goldHighlight, late: colors.primaryHover } as const;
 
-export function OverviewTab({ hero }: { hero: Hero }) {
+/** Our guide: what the hero does, where he plays, and tips for each phase of the match. */
+export function HeroGuideCard({ hero }: { hero: Hero }) {
   const { t } = useTranslation();
   const l = useLocalized();
 

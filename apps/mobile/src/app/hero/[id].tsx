@@ -19,6 +19,7 @@ import { patchMetaBadge, displayTier } from '@/domain/heroes/radar';
 import { useMyProfile, useToggleFavoriteHero } from '@/features/account/hooks';
 import { BuildsTab } from '@/features/hero/BuildsTab';
 import { CountersTab } from '@/features/hero/CountersTab';
+import { HeroGuideCard } from '@/features/hero/HeroGuideCard';
 import { LoreTab, OfficialMatchups, OfficialStatsCard, PanelTitle, PatchChangeCard, SkinsStrip, SkinsTab } from '@/features/hero/OfficialPanels';
 import { useHeroSkins, useOfficialHero } from '@/features/hero/officialHooks';
 import { heroGuideScore } from '@/features/hero/score';
@@ -106,7 +107,12 @@ export default function HeroDetailScreen() {
         <HeroBanner hero={h} topInset={insets.top} isAr={isAr} />
         <TabBar tab={tab} onChange={changeTab} isAr={isAr} />
         <Animated.View key={tab} entering={FadeInDown.duration(240)} style={styles.body}>
-          {tab === 'overview' ? <OverviewPanel hero={h} isAr={isAr} onTab={changeTab} onOpenHero={openHero} /> : null}
+          {tab === 'overview' ? (
+            <View style={styles.stack}>
+              <OverviewPanel hero={h} isAr={isAr} onTab={changeTab} onOpenHero={openHero} />
+              <HeroGuideCard hero={h} />
+            </View>
+          ) : null}
           {tab === 'lore' ? <LoreTab hero={h} isAr={isAr} onOpenHero={openHero} /> : null}
           {tab === 'skills' ? <SkillsTab hero={h} /> : null}
           {tab === 'skins' ? <SkinsTab hero={h} isAr={isAr} /> : null}

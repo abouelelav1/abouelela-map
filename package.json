@@ -17,6 +17,7 @@
     "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs",
     "game-assets": "tsx scripts/process-game-assets.ts",
     "import-facts": "tsx scripts/import-game-facts.ts",
+    "hero-guides": "tsx scripts/apply-hero-guides.ts",
     "validate-seed": "tsx scripts/validate-seed.ts"
   },
   "engines": {
