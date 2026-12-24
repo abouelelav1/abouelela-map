@@ -1340,5 +1340,68 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
     && (await as('authenticated', OUT, `select id from public.match_disputes where match_id = '${m1}'`)).rows.length === 0);
 }
 
+// 036: the public views can be read but never written
+{
+  const views = (await db.query(`select table_name as v from information_schema.views where table_schema = 'public'`)).rows.map((r) => r.v);
+  const writable = [];
+  for (const v of views) for (const role of ['anon', 'authenticated']) for (const priv of ['insert', 'update', 'delete', 'truncate'])
+    if ((await db.query(`select has_table_privilege('${role}', 'public.${v}', '${priv}') as w`)).rows[0].w) writable.push(`${role}:${v}:${priv}`);
+  check('036: no public view is writable ' + JSON.stringify(writable), views.length >= 2 && writable.length === 0);
+  await expectError('036: guests cannot rename players through public_profiles', () => as('anon', null, `update public.public_profiles set display_name = 'hacked'`));
+  await expectError('036: guests cannot delete players through public_profiles', () => as('anon', null, `delete from public.public_profiles`));
+  check('036: guests can still read it', Array.isArray((await as('anon', null, `select id from public.public_profiles`)).rows));
+}
+
+// 037: snapshots — consistent copy, restore, retention, no API access
+{
+  await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+  const one = async (q) => (await db.query(q)).rows[0];
+  const id = (await one(`select backup.take_snapshot('daily') as id`)).id;
+  const live = (await one(`select count(*)::int as n from public.tournament_matches`)).n;
+  check('037: a snapshot holds every row', live > 5 && (await one(`select row_count as n from backup.snapshot_tables where snapshot_id = ${id} and table_name = 'public.tournament_matches'`)).n === live);
+  const missing = (await db.query(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'
+    and relname not in ('official_hero_stats', 'official_heroes', 'official_sync_requests', 'analytics_events')
+    and not exists (select 1 from backup.snapshot_tables where snapshot_id = ${id} and table_name = 'public.' || relname)`)).rows;
+  check('037: every other public table is included, plus accounts ' + JSON.stringify(missing), missing.length === 0
+    && (await one(`select row_count as n from backup.snapshot_tables where snapshot_id = ${id} and table_name = 'auth.users'`)).n > 0);
+
+  // Every table goes back in unchanged (types, identity and generated columns)
+  const bad = [];
+  for (const { table_name: t } of (await db.query(`select table_name from backup.snapshot_tables where snapshot_id = ${id}`)).rows) {
+    try { await db.query(`select backup.restore_rows(${id}, '${t}', 'overwrite')`); } catch (e) { bad.push(t + ': ' + e.message); }
+    const d = await one(`select (select count(*) from ${t})::int as now, (select row_count from backup.snapshot_tables where snapshot_id = ${id} and table_name = '${t}') as then,
+      (select count(*)::int from (select to_jsonb(x) from ${t} x except select jsonb_array_elements(rows) from backup.snapshot_tables where snapshot_id = ${id} and table_name = '${t}') q) as changed`);
+    if (d.now !== d.then || d.changed) bad.push(`${t}: ${JSON.stringify(d)}`);
+  }
+  check('037: restoring every table is exact ' + JSON.stringify(bad), bad.length === 0);
+
+  // A wrong delete and a wrong edit
+  const before = (await one(`select count(*)::int as n from public.notifications`)).n;
+  const ev = (await one(`select count(*)::int as n from public.tournament_events`)).n;
+  await db.exec(`delete from public.notifications; update public.profiles set display_name = 'oops' where id = '${USER}'`);
+  const back = (await one(`select backup.restore_rows(${id}, 'public.notifications') as n`)).n;
+  await db.query(`select backup.restore_rows(${id}, 'public.profiles', 'overwrite')`);
+  check('037: deleted rows and wrong edits come back', before > 0 && back === before && (await one(`select display_name as d from public.profiles where id = '${USER}'`)).d !== 'oops');
+  check('037: restoring fires no triggers and turns them back on', (await one(`select count(*)::int as n from public.tournament_events`)).n === ev
+    && (await one(`select count(*)::int as n from pg_trigger where tgenabled = 'D'`)).n === 0);
+  check('037: "missing" leaves newer edits alone', await (async () => {
+    await db.exec(`update public.profiles set display_name = 'Newer' where id = '${USER}'`);
+    await db.query(`select backup.restore_rows(${id}, 'public.profiles')`);
+    return (await one(`select display_name as d from public.profiles where id = '${USER}'`)).d === 'Newer';
+  })());
+
+  // Retention
+  await db.exec(`update backup.snapshots set taken_at = now() - interval '9 days' where id = ${id}`);
+  const keep = (await one(`select backup.take_snapshot('before launch') as id`)).id;
+  await db.exec(`update backup.snapshots set taken_at = now() - interval '90 days' where id = ${keep}`);
+  const last = (await one(`select backup.take_snapshot() as id`)).id;
+  check('037: old daily copies go, named and new ones stay', JSON.stringify((await db.query(`select id from backup.snapshots order by id`)).rows.map((r) => r.id)) === JSON.stringify([keep, last]));
+
+  for (const role of ['anon', 'authenticated']) {
+    await expectError(`037: ${role} cannot read snapshots`, () => as(role, USER, `select * from backup.snapshot_tables`));
+    await expectError(`037: ${role} cannot take or restore`, () => as(role, USER, `select backup.take_snapshot()`));
+  }
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

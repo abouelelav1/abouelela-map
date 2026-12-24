@@ -376,3 +376,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: change history (last 60) on the tournaments page.
 - `get_tournament_history` was added to the reviewed list of functions guests may call.
 - 034 and 035 were applied to the live database by the owner on 2026-12-24 and checked there: both recorded, 3 history triggers and 3 referee policies present, players cannot write history.
+
+## 2026-12-24 — 1.6a Daily database snapshots + public views locked
+- Migration 036 (security): `public_profiles` is an auto-updatable view that skips RLS, and Supabase's default grants let guests write to it. Reproduced locally: a guest could rename or delete the profile of any player with a public build. No player had one on the live database, so nobody was exposed. Both public views are now read-only.
+- Migration 037: private `backup` schema with a consistent daily copy of all public tables plus accounts (58 tables), 7-day retention, and `restore_rows` (missing / overwrite). Skipped: official stats (fetched again) and raw analytics.
+- Applied and checked on the live database: first copy taken, all 58 tables restored exactly inside a transaction that was rolled back, API roles cannot reach the copies.
+- Limits: it lives in the same project, so a copy outside Supabase (1.6b) is still needed. Storage files are not included. A deleted account stays in the copies for up to 7 days; the privacy policy must say so.
