@@ -33,12 +33,15 @@ describe('academy content', () => {
     assert.equal(new Set(LESSONS.map((l) => l.slug)).size, LESSONS.length);
     for (const l of LESSONS) {
       assert.match(l.slug, /^[a-z][a-z0-9-]{1,40}$/);
-      assert.equal(l.quiz.length, 3, l.slug);
+      // Pro text must never ship inside the app.
+      assert.equal(l.quiz.length, l.pro ? 0 : 3, l.slug);
+      assert.equal(l.blocks.length === 0, l.pro, l.slug);
       for (const q of l.quiz) {
         assert.ok(q.options[q.answer], q.q);
         assert.equal(new Set(q.options).size, q.options.length);
       }
     }
+    assert.ok(ROLES.every((r) => !('plan' in r)));
     assert.equal(ROLES.length, 5);
     assert.equal(new Set(TERMS.map((t) => t.en)).size, TERMS.length);
   });

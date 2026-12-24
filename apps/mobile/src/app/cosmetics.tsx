@@ -19,16 +19,19 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonList } from '@/components/ui/Skeleton';
-import { canBuy, cosmeticName } from '@/domain/cosmetics/catalog';
+import { adOffer, canBuy, cosmeticName } from '@/domain/cosmetics/catalog';
 import { CosmeticTile } from '@/features/cosmetics/CosmeticTile';
 import {
+  useAdViews,
   useCosmeticsCatalogue,
   useEquipCosmetic,
   useLoadout,
   useOwnedCosmetics,
   useWallet,
   usePurchaseCosmetic,
+  useWatchAd,
 } from '@/features/cosmetics/hooks';
+import { getAdsService } from '@/services/ads';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { isRTL } from '@/lib/rtl';
@@ -53,6 +56,8 @@ export default function CosmeticsShopScreen() {
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
   const purchase = usePurchaseCosmetic();
   const equip = useEquipCosmetic();
+  const adViews = useAdViews();
+  const watchAd = useWatchAd();
   const [type, setType] = useState<CosmeticType>('avatar_border');
   const [picked, setSelected] = useState<CosmeticItem | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -105,11 +110,24 @@ export default function CosmeticsShopScreen() {
       onError: fail,
     });
 
+  const onWatch = (item: CosmeticItem) =>
+    watchAd.mutate(item, {
+      onSuccess: (result) => {
+        if (result === 'dismissed') return;
+        setFeedback({ tone: result === 'watched' ? 'success' : 'info', text: t(result === 'watched' ? 'cosmetics.adCounted' : 'cosmetics.adUnavailable') });
+      },
+      onError: fail,
+    });
+
   const onEquip = (item: CosmeticItem) => equip.mutate(item, { onError: fail });
 
   const BackIcon = isRTL() ? ArrowRight : ArrowLeft;
   const coins = wallet.data?.coinsBalance ?? null;
   const check = selected ? canBuy(selected, { signedIn: Boolean(userId), coins: coins ?? 0, owned: owned.data ?? [] }) : null;
+
+  const offer = selected
+    ? adOffer(selected, { signedIn: Boolean(userId), adsAvailable: getAdsService().isAvailable(), owned: owned.data ?? [], views: adViews.data ?? {} })
+    : null;
 
   const actionBar = selected ? (
     <View style={[styles.actionBar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
@@ -123,6 +141,9 @@ export default function CosmeticsShopScreen() {
           </Text>
         ) : null}
       </View>
+      {offer ? (
+        <GradientButton label={t('cosmetics.watchAd', { watched: offer.watched, needed: offer.needed })} variant="ghost" onPress={() => onWatch(selected)} disabled={watchAd.isPending} />
+      ) : null}
       {isOwned(selected) ? (
         isEquipped(selected) ? (
           <View style={styles.equippedPill}>

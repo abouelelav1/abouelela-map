@@ -80,3 +80,17 @@ npx eas build --platform android --profile production
 
 ## Android versionCode (installing over an older APK)
 Android refuses to install an APK whose `versionCode` is lower than the installed one ("App not installed"). Older preview APKs reached versionCode 4, so `app.json` now starts at 5. Raise `expo.android.versionCode` by 1 with every new build you will install over the previous one.
+
+## Protection against copying and modified apps
+- [ ] Owner: make the GitHub repository private (Settings → General → Danger Zone → Change visibility). While it is public, anyone can read the code, the guides and the Pro text, also in the history.
+- [ ] Next Android build (versionCode 6): R8 code shrinking, no cleartext traffic, no device backup of app data, login session in the Android Keystore. Test it on a real phone first: R8 can break a native library in ways the web test cannot show.
+- [ ] After the Google Play account exists: Play Integrity check on the server for purchases and tournament rewards; Play App Signing.
+- [ ] Supabase → Authentication → enable leaked-password protection (may need a paid plan).
+- What cannot be prevented: anything a phone displays can be copied. The rule is that nothing of value is decided or unlocked on the phone.
+
+## Ads (AdMob)
+- [ ] Owner: AdMob account, Android app, one rewarded ad unit.
+- [ ] AdMob → Blocking controls: block gambling, alcohol, dating, adult / sexual, loans, astrology, politics and religion categories; ad content rating G. Review the ad review centre weekly: filters are not perfect.
+- [ ] Deploy `admob-ssv` with JWT verification off; secret `ADMOB_REWARDED_UNITS`; paste its URL in the ad unit's server-side verification and press "Verify URL".
+- [ ] Add the AdMob adapter (`setAdsService`) and the consent screen, then a new build. Update the privacy policy and the Play "Contains ads" and Data safety answers.
+- [ ] Admin → Shop: set "how many ads" on the chosen items.

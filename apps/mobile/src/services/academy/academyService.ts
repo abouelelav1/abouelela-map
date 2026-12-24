@@ -51,6 +51,14 @@ export async function fetchPro(userId: string): Promise<{ pro: boolean; until: s
   return { pro: active || admin.data === true, until: active ? until : null };
 }
 
+/** Pro text is kept in memory only: never saved on the phone. The database sends it to Pro players alone. */
+export async function fetchPremium(kind: 'lesson' | 'role_plan', slug: string): Promise<Record<string, unknown>> {
+  const { data, error } = await client().from('premium_content').select('body').eq('kind', kind).eq('slug', slug).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error('not available');
+  return data.body as Record<string, unknown>;
+}
+
 export async function startRun(): Promise<{ id: string; seed: number }> {
   const { data, error } = await client().rpc('start_training_run');
   const row = (Array.isArray(data) ? data[0] : data) as { id?: string; seed?: number } | null;

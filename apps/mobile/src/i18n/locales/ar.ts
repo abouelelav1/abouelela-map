@@ -613,6 +613,9 @@ const ar: TranslationShape = {
     },
   },
   cosmetics: {
+    watchAd: 'شوف إعلان ({{watched}}/{{needed}})',
+    adCounted: 'تمام! الإعلان هيتحسب خلال ثواني.',
+    adUnavailable: 'مفيش إعلان متاح دلوقتي. جرّب كمان شوية.',
     title: 'متجر الستايل',
     bannerEyebrow: 'Profile Flex Store',
     subtitle: 'فرفر بروفايلك: إطارات وثيمات وبانرات وألقاب وشارات.',

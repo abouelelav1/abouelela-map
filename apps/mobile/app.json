@@ -15,8 +15,9 @@
         "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#09090F"
       },
-      "versionCode": 5,
-      "permissions": []
+      "versionCode": 6,
+      "permissions": [],
+      "allowBackup": false
     },
     "web": {
       "favicon": "./assets/images/app-icon.jpg"
@@ -57,6 +58,22 @@
         {
           "color": "#7C3AED",
           "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "usesCleartextTraffic": false
+          }
         }
       ]
     ],

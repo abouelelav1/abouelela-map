@@ -1,8 +1,9 @@
 import 'react-native-url-polyfill/auto';
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
+
+import { sessionStorage } from './sessionStorage';
 
 /**
  * Public Supabase client. Only the URL and the anon key (both safe to ship, protected by RLS)
@@ -28,7 +29,7 @@ export function getSupabaseClient(): SupabaseClient | null {
   if (!client) {
     client = createClient(url, anonKey, {
       auth: {
-        storage: Platform.OS === 'web' ? undefined : AsyncStorage,
+        storage: Platform.OS === 'web' ? undefined : sessionStorage,
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,

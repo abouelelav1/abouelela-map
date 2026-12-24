@@ -26,6 +26,7 @@ function parse(fd: FormData) {
     rarity: text('rarity'),
     priceKind: text('price_kind'),
     price: number('price'),
+    adViews: number('ad_views'),
     sortOrder: number('sort_order'),
     stops: fd.getAll('stops').map(String),
     glow: text('glow'),

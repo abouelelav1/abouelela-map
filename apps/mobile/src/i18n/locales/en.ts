@@ -612,6 +612,9 @@ const en = {
     },
   },
   cosmetics: {
+    watchAd: 'Watch an ad ({{watched}}/{{needed}})',
+    adCounted: 'Done! The ad will count in a few seconds.',
+    adUnavailable: 'No ad available right now. Try again later.',
     title: 'Cosmetics Shop',
     bannerEyebrow: 'Profile Flex Store',
     subtitle: 'Flex your profile: frames, themes, banners, titles and badges.',

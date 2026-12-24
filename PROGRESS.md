@@ -444,3 +444,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - 122 new guides (overview, early / mid / late tips, one combo) in Egyptian Arabic and English, written from the skill descriptions in the seed, without invented numbers. Source: `packages/shared/seed/guides/*.txt`; `npm run hero-guides` checks them and loads them into the seed (v8).
 - The overview and phase tips had disappeared from the hero page in an earlier redesign, also for the 12 full guides; they are back at the end of the Overview tab.
 - These are first drafts by Claude: an experienced player should read them before the public release. The heroes stay `reference` / `facts`, as their stats are imported.
+
+## Phase 4C.1 — Protection and income (2026-12-25, owner request)
+- Checked the live database as a guest and as a normal player: 60 attempts to read others' data, analytics or admin functions, or to change Coins, Pro, items and roles. None succeeded, except that anyone could list the avatar files.
+- Found: Pro lessons and plans were inside the app and only hidden. They move to `premium_content`; the Android bundle no longer contains them.
+- Rewarded ads: `price_ads`, `ad_views`, `record_ad_view`, `admob-ssv` (signature check tested with our own keys). The shop shows the option only when an ad network is connected.
+- Phone: login session in the Android Keystore from the next build, no local analytics buffer in release builds, R8, no backup.
+- Offline data stays: it is public game information, and the server would hand the same data to anyone.
+- Verified: typecheck, lint, unit tests, 617 DB and signature checks. NOT applied to the live database yet, `admob-ssv` not deployed, hardened build not made.

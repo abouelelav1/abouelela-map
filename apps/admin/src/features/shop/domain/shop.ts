@@ -8,6 +8,7 @@ export type PriceKind = (typeof PRICE_KINDS)[number];
 export const ORNAMENTS = ['none', 'crown', 'circuit', 'flame', 'void', 'laurel'] as const;
 export const COINS_MAX = 1_000_000;
 export const EGP_MAX = 10_000;
+export const ADS_MAX = 50;
 
 export interface ShopItemInput {
   slug: string;
@@ -17,6 +18,8 @@ export interface ShopItemInput {
   rarity: string;
   priceKind: string;
   price: number;
+  /** Rewarded ads that also unlock the item; 0 = not offered. */
+  adViews: number;
   sortOrder: number;
   /** Up to four colours; empty entries are ignored. */
   stops: string[];
@@ -35,11 +38,12 @@ export interface ValidShopItem {
   rarity: CosmeticRarity;
   priceCoins: number | null;
   priceEgp: number | null;
+  priceAds: number | null;
   sortOrder: number;
   preview: CosmeticPreviewConfig;
 }
 
-export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order';
+export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_ads' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -57,6 +61,7 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   if (!has(PRICE_KINDS, input.priceKind)) return bad('bad_price');
   if (input.priceKind === 'coins' && !(Number.isInteger(input.price) && input.price > 0 && input.price <= COINS_MAX)) return bad('bad_price');
   if (input.priceKind === 'egp' && !(input.price > 0 && input.price <= EGP_MAX && Math.round(input.price * 100) === input.price * 100)) return bad('bad_price');
+  if (!Number.isInteger(input.adViews) || input.adViews < 0 || input.adViews > ADS_MAX) return bad('bad_ads');
   if (!Number.isInteger(input.sortOrder) || input.sortOrder < 0 || input.sortOrder > 10000) return bad('bad_sort_order');
 
   const stops = input.stops.map((c) => c.trim()).filter(Boolean);
@@ -86,6 +91,7 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
       rarity: input.rarity as CosmeticRarity,
       priceCoins: input.priceKind === 'coins' ? input.price : null,
       priceEgp: input.priceKind === 'egp' ? input.price : null,
+      priceAds: input.adViews || null,
       sortOrder: input.sortOrder,
       preview,
     },

@@ -82,6 +82,21 @@ export function canBuy(
   return { ok: true, via: 'google_play' };
 }
 
+export interface AdOffer {
+  watched: number;
+  needed: number;
+}
+
+/** Progress of the "watch ads" option, or null when it is not offered to this player. */
+export function adOffer(
+  item: Pick<CosmeticItem, 'id' | 'slug' | 'priceAds'>,
+  context: { signedIn: boolean; adsAvailable: boolean; owned: readonly OwnedCosmetic[]; views: Readonly<Record<string, number>> },
+): AdOffer | null {
+  if (item.priceAds === null || !context.signedIn || !context.adsAvailable) return null;
+  if (context.owned.some((o) => o.cosmeticId === item.id || o.cosmeticId === item.slug)) return null;
+  return { watched: Math.min(item.priceAds, context.views[item.id] ?? 0), needed: item.priceAds };
+}
+
 /** Player level from XP: 500 XP per level, capped at 100, with progress inside the level. */
 export function levelFromXp(xp: number): { level: number; progress: number; nextAt: number } {
   const per = 500;

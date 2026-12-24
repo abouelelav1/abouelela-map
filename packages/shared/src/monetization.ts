@@ -123,6 +123,8 @@ export const cosmeticItemSchema = z.object({
   priceCoins: z.number().int().positive().nullable(),
   /** Google Play price in EGP; null = not sold on Google Play. An item has at most one price (none = reward only). */
   priceEgp: z.number().positive().nullable(),
+  /** Rewarded ads that unlock the item, next to its price; null = not offered. */
+  priceAds: z.number().int().min(1).max(50).nullable().default(null),
   previewConfig: cosmeticPreviewConfigSchema,
   sortOrder: z.number().int(),
 });

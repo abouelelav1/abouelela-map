@@ -90,6 +90,13 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 4B.1 Map, 12 lessons with quizzes, last-hit trainer with a server-scored leaderboard, 5 roles, glossary, Pro (migration 042).
 - [ ] 4B.2 Role and lesson artwork (missing from the owner's ZIP), English text, Pro sold through Google Play.
 
+### Phase 4C — Protection and income (owner request 2026-12-25)
+- [ ] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043: written and tested, waiting for the owner's approval to apply it).
+- [ ] 4C.2 Private repository; hardened Android build tested on a phone.
+- [ ] 4C.3 AdMob adapter, consent, first ad-unlockable items.
+- [ ] 4C.4 Pro subscription through Google Play Billing, with server verification.
+- [ ] 4C.5 Play Integrity for purchases and rewards.
+
 ### Phase 5 — Draft
 - [ ] 5.0 Split the Draft screen (516 lines).
 - [ ] 5.1 Composition analysis (damage, CC, durability, mobility, teamfight) with a radar chart; no full re-render per pick.
