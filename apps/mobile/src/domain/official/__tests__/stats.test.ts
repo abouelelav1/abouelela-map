@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { formatDelta, formatRate, parsePatchChanges, parseStatsRow, patchChangeFor, skinTier, sortSkins, storagePublicUrl } from '../stats';
+import { formatDelta, formatRate, groupSkins, parsePatchChanges, parseStatsRow, patchChangeFor, skinTier, sortSkins, storagePublicUrl } from '../stats';
 
 describe('official data', () => {
   it('parses a stats row', () => {
@@ -25,6 +25,25 @@ describe('official data', () => {
     assert.equal(patchChangeFor(c, 'masha')?.direction, 'nerf');
     assert.equal(patchChangeFor(c, 'zilong'), null);
   });
+  it('groups recolours under the skin they recolour', () => {
+    const skin = (id: number, name: string, sortOrder: number, tier = 'Common') => ({ id, heroSlug: 'gusion', name, tier, price: null, cardPath: null, hdPath: null, sortOrder });
+    const groups = groupSkins([
+      skin(1563, 'Hairstylist', 2),
+      skin(615631, 'Gothic Hairstylist', 3),
+      skin(1561, 'Holy Blade', 0, 'Default'),
+      skin(105613, 'Desert Spider', 13),
+      skin(61056131, 'Royal Spider', 14),
+      skin(61056132, 'Emerald Spider', 15),
+      skin(699991, 'No base here', 16),
+    ]);
+    assert.deepEqual(groups.map((g) => [g.skin.name, g.recolours.map((r) => r.name)]), [
+      ['Holy Blade', []],
+      ['Hairstylist', ['Gothic Hairstylist']],
+      ['Desert Spider', ['Royal Spider', 'Emerald Spider']],
+      ['No base here', []],
+    ]);
+  });
+
   it('skins', () => {
     const list = sortSkins([
       { id: 2, heroSlug: 'a', name: 'B', tier: 'Epic', price: null, cardPath: null, hdPath: null, sortOrder: 2 },

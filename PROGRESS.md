@@ -402,3 +402,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: `/reports`. Taking down closes a post, clears a bio and photo, or gives a team a neutral name. Renaming or suspending a player stays on the player file.
 - Not covered: a blocked player still appears in shared tournaments, teams and the leaderboard. A cleared photo's file stays in storage.
 - Verified: typecheck, lint, unit tests, 542 DB checks, and a browser run of report, limit, block, unblock and an admin decision against a fake server. Not applied to the live database, not run on a phone.
+
+## Fix — Repeated skins and Arabic names (2026-12-24, owner report)
+- 153 of the 1,213 skins are recolours of another skin, and 68 of them use exactly the same card picture, so they looked repeated. The app now shows 1,060 skins with their recolours listed under them. No row was deleted.
+- Arabic names corrected in the seed (`dataVersion` 7): Bane, Vale, Sun, Harith, Estes, Cici, Knife, Windtalker and a few titles. Ten heroes were spelled differently in the list and in their own skills; each has one spelling now.
+- No official Arabic hero list was found, so spelling follows pronunciation. Search treats ڤ as ف.

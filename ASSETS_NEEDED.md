@@ -67,7 +67,7 @@
 | 🎮 من حزمة اللعبة | `heroes/layla.jpg` | ليلى · Layla | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/miya.jpg` | ميا · Miya | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/rafaela.jpg` | رافاييلا · Rafaela | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/estes.jpg` | إستس · Estes | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/estes.jpg` | إستيس · Estes | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/aamon.jpg` | آمون · Aamon | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/akai.jpg` | أكاي · Akai | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/aldous.jpg` | ألدوس · Aldous | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -81,7 +81,7 @@
 | 🎮 من حزمة اللعبة | `heroes/aulus.jpg` | أولوس · Aulus | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/aurora.jpg` | أورورا · Aurora | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/badang.jpg` | بادانج · Badang | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/bane.jpg` | بين · Bane | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/bane.jpg` | باين · Bane | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/barats.jpg` | باراتس · Barats | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/baxia.jpg` | باكسيا · Baxia | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/beatrix.jpg` | بياتريكس · Beatrix | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -93,7 +93,7 @@
 | 🎮 من حزمة اللعبة | `heroes/cecilion.jpg` | سيسيليون · Cecilion | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/change.jpg` | تشانج إي · Chang'e | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/chip.jpg` | تشيب · Chip | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/cici.jpg` | سيسي · Cici | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/cici.jpg` | سي سي · Cici | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/claude.jpg` | كلود · Claude | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/clint.jpg` | كلينت · Clint | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/cyclops.jpg` | سايكلوبس · Cyclops | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -115,7 +115,7 @@
 | 🎮 من حزمة اللعبة | `heroes/gusion.jpg` | جوسيون · Gusion | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/hanabi.jpg` | هانابي · Hanabi | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/hanzo.jpg` | هانزو · Hanzo | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/harith.jpg` | هاريث · Harith | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/harith.jpg` | حارث · Harith | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/harley.jpg` | هارلي · Harley | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/hayabusa.jpg` | هايابوسا · Hayabusa | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/helcurt.jpg` | هيلكرت · Helcurt | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -139,11 +139,11 @@
 | 🎮 من حزمة اللعبة | `heroes/lancelot.jpg` | لانسلوت · Lancelot | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/lapu-lapu.jpg` | لابو لابو · Lapu-Lapu | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/leomord.jpg` | ليومورد · Leomord | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/lesley.jpg` | ليزلي · Lesley | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/lesley.jpg` | ليسلي · Lesley | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/lolita.jpg` | لوليتا · Lolita | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/lukas.jpg` | لوكاس · Lukas | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/lunox.jpg` | لونوكس · Lunox | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/luo-yi.jpg` | لوو يي · Luo Yi | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/luo-yi.jpg` | لو يي · Luo Yi | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/lylia.jpg` | ليليا · Lylia | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/marcel.jpg` | مارسيل · Marcel | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/martis.jpg` | مارتيس · Martis | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -169,16 +169,16 @@
 | 🎮 من حزمة اللعبة | `heroes/selena.jpg` | سيلينا · Selena | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/silvanna.jpg` | سيلفانا · Silvanna | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/sora.jpg` | سورا · Sora | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/sun.jpg` | سن · Sun | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/sun.jpg` | صن · Sun | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/suyou.jpg` | سويو · Suyou | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/terizla.jpg` | تيريزلا · Terizla | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/thamuz.jpg` | ثاموز · Thamuz | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/uranus.jpg` | أورانوس · Uranus | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/vale.jpg` | فيل · Vale | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/vale.jpg` | ڤيل · Vale | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/valentina.jpg` | فالنتينا · Valentina | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/valir.jpg` | فالير · Valir | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/vexana.jpg` | فيكسانا · Vexana | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `heroes/wanwan.jpg` | وان وان · Wanwan | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `heroes/wanwan.jpg` | وانوان · Wanwan | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/x-borg.jpg` | إكس بورج · X.Borg | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/xavier.jpg` | زافيير · Xavier | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `heroes/yi-sun-shin.jpg` | يي سون شين · Yi Sun-shin | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -212,7 +212,7 @@
 | ⬜ ناقصة | `heroes/layla-banner.jpg` | ليلى · Layla |  |
 | ⬜ ناقصة | `heroes/miya-banner.jpg` | ميا · Miya |  |
 | ⬜ ناقصة | `heroes/rafaela-banner.jpg` | رافاييلا · Rafaela |  |
-| ⬜ ناقصة | `heroes/estes-banner.jpg` | إستس · Estes |  |
+| ⬜ ناقصة | `heroes/estes-banner.jpg` | إستيس · Estes |  |
 | ⬜ ناقصة | `heroes/aamon-banner.jpg` | آمون · Aamon |  |
 | ⬜ ناقصة | `heroes/akai-banner.jpg` | أكاي · Akai |  |
 | ⬜ ناقصة | `heroes/aldous-banner.jpg` | ألدوس · Aldous |  |
@@ -226,7 +226,7 @@
 | ⬜ ناقصة | `heroes/aulus-banner.jpg` | أولوس · Aulus |  |
 | ⬜ ناقصة | `heroes/aurora-banner.jpg` | أورورا · Aurora |  |
 | ⬜ ناقصة | `heroes/badang-banner.jpg` | بادانج · Badang |  |
-| ⬜ ناقصة | `heroes/bane-banner.jpg` | بين · Bane |  |
+| ⬜ ناقصة | `heroes/bane-banner.jpg` | باين · Bane |  |
 | ⬜ ناقصة | `heroes/barats-banner.jpg` | باراتس · Barats |  |
 | ⬜ ناقصة | `heroes/baxia-banner.jpg` | باكسيا · Baxia |  |
 | ⬜ ناقصة | `heroes/beatrix-banner.jpg` | بياتريكس · Beatrix |  |
@@ -238,7 +238,7 @@
 | ⬜ ناقصة | `heroes/cecilion-banner.jpg` | سيسيليون · Cecilion |  |
 | ⬜ ناقصة | `heroes/change-banner.jpg` | تشانج إي · Chang'e |  |
 | ⬜ ناقصة | `heroes/chip-banner.jpg` | تشيب · Chip |  |
-| ⬜ ناقصة | `heroes/cici-banner.jpg` | سيسي · Cici |  |
+| ⬜ ناقصة | `heroes/cici-banner.jpg` | سي سي · Cici |  |
 | ⬜ ناقصة | `heroes/claude-banner.jpg` | كلود · Claude |  |
 | ⬜ ناقصة | `heroes/clint-banner.jpg` | كلينت · Clint |  |
 | ⬜ ناقصة | `heroes/cyclops-banner.jpg` | سايكلوبس · Cyclops |  |
@@ -260,7 +260,7 @@
 | ⬜ ناقصة | `heroes/gusion-banner.jpg` | جوسيون · Gusion |  |
 | ⬜ ناقصة | `heroes/hanabi-banner.jpg` | هانابي · Hanabi |  |
 | ⬜ ناقصة | `heroes/hanzo-banner.jpg` | هانزو · Hanzo |  |
-| ⬜ ناقصة | `heroes/harith-banner.jpg` | هاريث · Harith |  |
+| ⬜ ناقصة | `heroes/harith-banner.jpg` | حارث · Harith |  |
 | ⬜ ناقصة | `heroes/harley-banner.jpg` | هارلي · Harley |  |
 | ⬜ ناقصة | `heroes/hayabusa-banner.jpg` | هايابوسا · Hayabusa |  |
 | ⬜ ناقصة | `heroes/helcurt-banner.jpg` | هيلكرت · Helcurt |  |
@@ -284,11 +284,11 @@
 | ⬜ ناقصة | `heroes/lancelot-banner.jpg` | لانسلوت · Lancelot |  |
 | ⬜ ناقصة | `heroes/lapu-lapu-banner.jpg` | لابو لابو · Lapu-Lapu |  |
 | ⬜ ناقصة | `heroes/leomord-banner.jpg` | ليومورد · Leomord |  |
-| ⬜ ناقصة | `heroes/lesley-banner.jpg` | ليزلي · Lesley |  |
+| ⬜ ناقصة | `heroes/lesley-banner.jpg` | ليسلي · Lesley |  |
 | ⬜ ناقصة | `heroes/lolita-banner.jpg` | لوليتا · Lolita |  |
 | ⬜ ناقصة | `heroes/lukas-banner.jpg` | لوكاس · Lukas |  |
 | ⬜ ناقصة | `heroes/lunox-banner.jpg` | لونوكس · Lunox |  |
-| ⬜ ناقصة | `heroes/luo-yi-banner.jpg` | لوو يي · Luo Yi |  |
+| ⬜ ناقصة | `heroes/luo-yi-banner.jpg` | لو يي · Luo Yi |  |
 | ⬜ ناقصة | `heroes/lylia-banner.jpg` | ليليا · Lylia |  |
 | ⬜ ناقصة | `heroes/marcel-banner.jpg` | مارسيل · Marcel |  |
 | ⬜ ناقصة | `heroes/martis-banner.jpg` | مارتيس · Martis |  |
@@ -314,16 +314,16 @@
 | ⬜ ناقصة | `heroes/selena-banner.jpg` | سيلينا · Selena |  |
 | ⬜ ناقصة | `heroes/silvanna-banner.jpg` | سيلفانا · Silvanna |  |
 | ⬜ ناقصة | `heroes/sora-banner.jpg` | سورا · Sora |  |
-| ⬜ ناقصة | `heroes/sun-banner.jpg` | سن · Sun |  |
+| ⬜ ناقصة | `heroes/sun-banner.jpg` | صن · Sun |  |
 | ⬜ ناقصة | `heroes/suyou-banner.jpg` | سويو · Suyou |  |
 | ⬜ ناقصة | `heroes/terizla-banner.jpg` | تيريزلا · Terizla |  |
 | ⬜ ناقصة | `heroes/thamuz-banner.jpg` | ثاموز · Thamuz |  |
 | ⬜ ناقصة | `heroes/uranus-banner.jpg` | أورانوس · Uranus |  |
-| ⬜ ناقصة | `heroes/vale-banner.jpg` | فيل · Vale |  |
+| ⬜ ناقصة | `heroes/vale-banner.jpg` | ڤيل · Vale |  |
 | ⬜ ناقصة | `heroes/valentina-banner.jpg` | فالنتينا · Valentina |  |
 | ⬜ ناقصة | `heroes/valir-banner.jpg` | فالير · Valir |  |
 | ⬜ ناقصة | `heroes/vexana-banner.jpg` | فيكسانا · Vexana |  |
-| ⬜ ناقصة | `heroes/wanwan-banner.jpg` | وان وان · Wanwan |  |
+| ⬜ ناقصة | `heroes/wanwan-banner.jpg` | وانوان · Wanwan |  |
 | ⬜ ناقصة | `heroes/x-borg-banner.jpg` | إكس بورج · X.Borg |  |
 | ⬜ ناقصة | `heroes/xavier-banner.jpg` | زافيير · Xavier |  |
 | ⬜ ناقصة | `heroes/yi-sun-shin-banner.jpg` | يي سون شين · Yi Sun-shin |  |
@@ -356,7 +356,7 @@
 | 🎮 من حزمة اللعبة | `items/boots.png` | الحذاء · Boots | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/blade-of-despair.png` | Blade of Despair — نصل اليأس | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/berserkers-fury.png` | Berserker's Fury — غضب المحارب | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `items/windtalker.png` | Windtalker — محدّث الرياح | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/windtalker.png` | Windtalker — متحدث الرياح | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/sea-halberd.png` | Sea Halberd — رمح البحر | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/endless-battle.png` | Endless Battle — المعركة اللانهائية | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/malefic-roar.png` | Malefic Roar — الزئير الخبيث | تقدر تستبدلها بصورة منك في نفس المسار |
@@ -417,7 +417,7 @@
 | 🎮 من حزمة اللعبة | `items/ice-queen-wand.png` | Ice Queen Wand — عصا ملكة الجليد | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/iron-hunting-bow.png` | Iron Hunting Bow — قوس الصيد الحديدي | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/javelin.png` | Javelin — الرمح الخفيف | تقدر تستبدلها بصورة منك في نفس المسار |
-| 🎮 من حزمة اللعبة | `items/knife.png` | Knife — السكينة | تقدر تستبدلها بصورة منك في نفس المسار |
+| 🎮 من حزمة اللعبة | `items/knife.png` | Knife — السكين | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/lantern-of-hope.png` | Lantern of Hope — فانوس الأمل | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/magic-blade.png` | Magic Blade — النصل السحري | تقدر تستبدلها بصورة منك في نفس المسار |
 | 🎮 من حزمة اللعبة | `items/magic-necklace.png` | Magic Necklace — القلادة السحرية | تقدر تستبدلها بصورة منك في نفس المسار |

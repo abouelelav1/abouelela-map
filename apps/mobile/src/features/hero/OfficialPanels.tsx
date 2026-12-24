@@ -13,8 +13,9 @@ import {
   formatRate,
   patchChangeFor,
   skinTier,
-  sortSkins,
+  groupSkins,
   type HeroSkin,
+  type SkinGroup,
   type MatchupEntry,
 } from '@/domain/official/stats';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -24,7 +25,7 @@ import { fontFamilyFor } from '@/theme/typography';
 
 import { useHeroSkins, useLatestPatch, useOfficialHero, useOfficialIdMap, useOfficialStats } from './officialHooks';
 
-/** Bilingual section title: "السكنات المتاحة • AVAILABLE SKINS (4)". */
+/** Bilingual section title: "الاسكنز المتاحة • AVAILABLE SKINS (4)". */
 export function PanelTitle({ ar, en, trailing, onPress, isAr }: { ar: string; en: string; trailing?: string; onPress?: () => void; isAr: boolean }) {
   return (
     <View style={styles.titleRow}>
@@ -121,21 +122,21 @@ export function PatchChangeCard({ hero, isAr }: { hero: Hero; isAr: boolean }) {
 /** Horizontal skin cards (Default first). */
 export function SkinsStrip({ hero, isAr, onAll }: { hero: Hero; isAr: boolean; onAll: () => void }) {
   const skins = useHeroSkins(hero.id);
-  const list = sortSkins(skins.data ?? []);
+  const list = groupSkins(skins.data ?? []);
   if (!skins.isPending && list.length === 0) return null;
   return (
     <View style={styles.block}>
-      <PanelTitle ar="السكنات المتاحة" en="Available skins" trailing={`(${list.length})`} onPress={onAll} isAr={isAr} />
+      <PanelTitle ar="الاسكنز المتاحة" en="Available skins" trailing={`(${list.length})`} onPress={onAll} isAr={isAr} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.skinRow}>
-        {list.slice(0, 10).map((s) => (
-          <SkinCard key={s.id} skin={s} isAr={isAr} />
+        {list.slice(0, 10).map((g) => (
+          <SkinCard key={g.skin.id} skin={g.skin} recolours={g.recolours.length} isAr={isAr} />
         ))}
       </ScrollView>
     </View>
   );
 }
 
-export function SkinCard({ skin, isAr, wide, onPress }: { skin: HeroSkin; isAr: boolean; wide?: boolean; onPress?: () => void }) {
+export function SkinCard({ skin, recolours = 0, isAr, wide, onPress }: { skin: HeroSkin; recolours?: number; isAr: boolean; wide?: boolean; onPress?: () => void }) {
   const t = skinTier(skin.tier);
   const uri = skinImageUrl(skin.cardPath ?? skin.hdPath);
   return (
@@ -154,6 +155,11 @@ export function SkinCard({ skin, isAr, wide, onPress }: { skin: HeroSkin; isAr: 
         {skin.price ? (
           <Text numeric style={styles.skinPrice} numberOfLines={1}>
             {skin.price}
+          </Text>
+        ) : null}
+        {recolours > 0 ? (
+          <Text style={styles.skinPrice} numberOfLines={1}>
+            {isAr ? `ألوان تانية: ${recolours}` : `+${recolours} recolour${recolours > 1 ? 's' : ''}`}
           </Text>
         ) : null}
       </View>
@@ -260,25 +266,31 @@ function RelationHeroes({ ids, onOpenHero }: { ids: string[]; onOpenHero: (id: s
 /** Full skin gallery. */
 export function SkinsTab({ hero, isAr }: { hero: Hero; isAr: boolean }) {
   const skins = useHeroSkins(hero.id);
-  const [open, setOpen] = useState<HeroSkin | null>(null);
-  const list = sortSkins(skins.data ?? []);
+  const [open, setOpen] = useState<SkinGroup | null>(null);
+  const list = groupSkins(skins.data ?? []);
   if (skins.isPending) return <Text style={styles.source}>{isAr ? 'بنحمّل…' : 'Loading…'}</Text>;
   if (skins.isError && !skins.data) return <ErrorState onRetry={() => void skins.refetch()} />;
-  if (!list.length) return <Text style={styles.source}>{isAr ? 'السكنات لسه بتترفع.' : 'Skins are still being uploaded.'}</Text>;
+  if (!list.length) return <Text style={styles.source}>{isAr ? 'الاسكنز لسه بتترفع.' : 'Skins are still being uploaded.'}</Text>;
   return (
     <View style={styles.stack}>
       {open ? (
         <Pressable onPress={() => setOpen(null)} style={styles.preview} accessibilityRole="button">
-          <Image source={{ uri: skinImageUrl(open.hdPath ?? open.cardPath) ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+          <Image source={{ uri: skinImageUrl(open.skin.hdPath ?? open.skin.cardPath) ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
           <View style={styles.previewInfo}>
-            <Text style={styles.previewName}>{open.name}</Text>
-            <Text style={[styles.previewTier, { color: skinTier(open.tier).color }]}>{isAr ? skinTier(open.tier).ar : open.tier}</Text>
+            <Text style={styles.previewName}>{open.skin.name}</Text>
+            <Text style={[styles.previewTier, { color: skinTier(open.skin.tier).color }]}>{isAr ? skinTier(open.skin.tier).ar : open.skin.tier}</Text>
+            {open.recolours.length ? (
+              <Text style={[styles.previewTier, { color: colors.textSecondary }]}>
+                {isAr ? 'بألوان تانية: ' : 'Recolours: '}
+                {open.recolours.map((r) => r.name).join(isAr ? '، ' : ', ')}
+              </Text>
+            ) : null}
           </View>
         </Pressable>
       ) : null}
       <View style={styles.grid}>
-        {list.map((s) => (
-          <SkinCard key={s.id} skin={s} isAr={isAr} wide onPress={() => setOpen(s)} />
+        {list.map((g) => (
+          <SkinCard key={g.skin.id} skin={g.skin} recolours={g.recolours.length} isAr={isAr} wide onPress={() => setOpen(g)} />
         ))}
       </View>
       <Text style={styles.source}>{isAr ? 'الصور ملك Moonton — التطبيق مستقل وغير رسمي.' : 'Artwork © Moonton — independent, unofficial app.'}</Text>

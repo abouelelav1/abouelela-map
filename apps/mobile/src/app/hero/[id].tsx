@@ -36,7 +36,7 @@ const TABS = [
   { key: 'overview', ar: 'نظرة عامة', en: 'Overview' },
   { key: 'lore', ar: 'القصة', en: 'Lore' },
   { key: 'skills', ar: 'المهارات', en: 'Skills' },
-  { key: 'skins', ar: 'السكنات', en: 'Skins' },
+  { key: 'skins', ar: 'الاسكنز', en: 'Skins' },
   { key: 'builds', ar: 'البيلد', en: 'Builds' },
   { key: 'counters', ar: 'المضادات', en: 'Counters' },
 ] as const;
