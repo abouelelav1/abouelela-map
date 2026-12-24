@@ -17,7 +17,7 @@
 | تطبيق الموبايل (أندرويد) | `apps/mobile` | Expo SDK 58، React Native 0.88، Expo Router، TanStack Query، expo-sqlite |
 | لوحة الأدمن | `apps/admin` | Next.js 16 (App Router + Server Actions)، Tailwind |
 | الكود المشترك + الداتا | `packages/shared` | أنواع TypeScript، Zod، الـ seed (`seed/mlbb-seed.json`، dataVersion 6) |
-| قاعدة البيانات | `supabase` | PostgreSQL migrations 001–038، RLS على كل جدول، اختبارات PGlite |
+| قاعدة البيانات | `supabase` | PostgreSQL migrations 001–039، RLS على كل جدول، اختبارات PGlite |
 
 ---
 
@@ -90,7 +90,8 @@
   - الحكام، والتوثيق، والدعم، والإشعارات، والداتا الرسمية، وسجل التعديلات.
 
 ### حالة القاعدة الحية
-- كل الـ migrations من **001 لحد 038** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
+- الـ migrations من **001 لحد 037** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
+- **038 (المتجر) و039 (الأسماء والحظر والبلاغات) لسه مش متطبقين**: مستنيين موافقة المالك. ممنوع دمج الكود اللي بيعتمد عليهم قبل ما يتطبقوا.
 - مهام pg_cron الشغالة:
 
 | المهمة | التوقيت |

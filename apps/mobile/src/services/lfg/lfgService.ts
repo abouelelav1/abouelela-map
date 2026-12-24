@@ -10,6 +10,7 @@ import {
   type LfgRank,
 } from '@/domain/lfg/rules';
 import { getSupabaseClient } from '@/lib/supabase';
+import { fetchPlayerNames } from '@/services/players/playerNames';
 
 export class LfgActionFailure extends Error {
   constructor(readonly code: LfgActionError) {
@@ -44,21 +45,13 @@ export async function fetchLfgPosts(): Promise<LfgPostItem[]> {
   const userIds = [...new Set(rows.map((r) => String(r.user_id)))];
   const teamIds = [...new Set(rows.map((r) => (r.team_id ? String(r.team_id) : '')).filter(Boolean))];
 
-  const [profilesRes, teamsRes] = await Promise.all([
-    userIds.length
-      ? supabase.from('profiles').select('id,display_name').in('id', userIds)
-      : Promise.resolve({ data: [] }),
+  const [names, teamsRes] = await Promise.all([
+    fetchPlayerNames(userIds),
     teamIds.length
       ? supabase.from('teams').select('id,name,tag').in('id', teamIds)
       : Promise.resolve({ data: [] }),
   ]);
 
-  const names = new Map(
-    ((profilesRes.data ?? []) as { id: string; display_name: string | null }[]).map((p) => [
-      p.id,
-      p.display_name?.trim() || 'Player',
-    ]),
-  );
   const teams = new Map(
     ((teamsRes.data ?? []) as { id: string; name: string; tag: string }[]).map((t) => [t.id, t]),
   );
@@ -70,7 +63,8 @@ export async function fetchLfgPosts(): Promise<LfgPostItem[]> {
     return {
       id: String(r.id),
       userId: uid,
-      authorName: names.get(uid) ?? 'Player',
+      authorName: names.get(uid)?.displayName ?? 'Player',
+      authorNumber: names.get(uid)?.playerNumber ?? null,
       kind: String(r.kind) as LfgKind,
       teamId: tid,
       teamName: team?.name ?? null,

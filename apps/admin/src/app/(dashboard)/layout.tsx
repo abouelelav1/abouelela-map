@@ -28,6 +28,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     { key: 'achievements' as const, href: '/achievements', label: t.nav.achievements },
     { key: 'shop' as const, href: '/shop', label: t.nav.shop },
     { key: 'analytics' as const, href: '/analytics', label: t.nav.analytics },
+    { key: 'reports' as const, href: '/reports', label: t.nav.reports },
     { key: 'support' as const, href: '/support', label: t.nav.support },
     { key: 'notifications' as const, href: '/notifications', label: t.nav.notifications },
     { key: 'payments' as const, href: '/payments', label: t.nav.payments },

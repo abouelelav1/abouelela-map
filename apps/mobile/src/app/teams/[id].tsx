@@ -9,6 +9,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { colors } from '@/theme';
+import { ReportButton } from '@/features/moderation/ReportButton';
 import { TeamReadinessCard } from '@/features/teams/TeamReadinessCard';
 import { TeamRoster } from '@/features/teams/TeamRoster';
 import { detailStyles as styles } from '@/features/teams/styles';
@@ -64,7 +65,9 @@ export default function TeamDetailScreen() {
                   <LogOut size={16} color={colors.danger} />
                   <Text style={styles.dangerActionText}>{isAr ? 'مغادرة الفريق' : 'Leave Team'}</Text>
                 </Pressable>
-              ) : null}
+              ) : (
+                <ReportButton target={{ type: 'team', id: team.id }} title={team.name} />
+              )}
             </>
           )}
         </ScrollView>

@@ -60,6 +60,8 @@ export interface LfgPostItem {
   id: string;
   userId: string;
   authorName: string;
+  /** Opens the author's card; null when the card is private. */
+  authorNumber: number | null;
   kind: LfgKind;
   teamId: string | null;
   teamName: string | null;

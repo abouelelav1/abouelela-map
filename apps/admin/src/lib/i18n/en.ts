@@ -102,6 +102,7 @@ export const en = {
     achievements: 'Achievements',
     shop: 'Shop',
     analytics: 'Analytics',
+    reports: 'Reports',
     support: 'Support',
     notifications: 'Notifications',
     payments: 'Payments',

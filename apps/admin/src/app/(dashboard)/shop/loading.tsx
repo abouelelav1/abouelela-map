@@ -1,4 +1,4 @@
-export default function AchievementsLoading() {
+export default function ShopLoading() {
   return (
     <div className="space-y-4 animate-pulse">
       <div className="card-plain h-20 w-full" />

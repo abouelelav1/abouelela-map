@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Text } from '@/components/ui/AppText';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { LFG_RANK_LABELS, LFG_ROLE_LABELS, type LfgPostItem } from '@/domain/lfg/rules';
+import { ReportButton } from '@/features/moderation/ReportButton';
 import { colors, roleColors } from '@/theme';
 import { styles } from './styles';
 import type { LfgController } from './useLfg';
@@ -37,7 +38,9 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
             <Pressable onPress={() => handleClosePost(post.id)} disabled={busy} hitSlop={8}>
               <Trash2 size={16} color={colors.danger} />
             </Pressable>
-          ) : null}
+          ) : (
+            <ReportButton target={{ type: 'lfg_post', id: post.id }} title={isAr ? 'الإعلان' : 'this post'} />
+          )}
         </View>
 
         <View style={styles.titleRow}>
@@ -90,6 +93,11 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
             style={styles.viewTeamBtn}
           >
             <Text style={styles.viewTeamText}>{isAr ? 'عرض صفحة الفريق' : 'View Squad Profile'}</Text>
+          </Pressable>
+        ) : null}
+        {!isMine && post.authorNumber !== null ? (
+          <Pressable onPress={() => router.push(`/player/${post.authorNumber}` as Href)} accessibilityRole="button" style={styles.viewTeamBtn}>
+            <Text style={styles.viewTeamText}>{isAr ? `كارت ${post.authorName}` : `${post.authorName}'s card`}</Text>
           </Pressable>
         ) : null}
       </GradientCard>

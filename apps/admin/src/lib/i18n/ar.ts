@@ -103,6 +103,7 @@ export const ar: Dictionary = {
     users: 'المستخدمين',
     achievements: 'الإنجازات',
     shop: 'المتجر',
+    reports: 'البلاغات',
     analytics: 'الإحصائيات',
     support: 'الدعم الفني',
     notifications: 'الإشعارات',
