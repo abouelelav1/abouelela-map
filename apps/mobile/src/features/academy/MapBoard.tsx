@@ -108,7 +108,7 @@ export function MapBoard({ active = null, onPick, animate = false, label, childr
   return (
     <View accessible={!onPick} accessibilityLabel={label} style={{ width: '100%', aspectRatio: 1 }}>
       {PHOTO ? <Image source={PHOTO} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
-      <Svg width="100%" height="100%" viewBox="0 0 400 400">
+      <Svg width="100%" height="100%" viewBox="0 0 400 400" style={StyleSheet.absoluteFill}>
         {PHOTO ? null : <Rect width={400} height={400} rx={14} fill={ac.ink} />}
         <Rect x={14} y={14} width={372} height={372} rx={8} fill={on('jungle') ? ac.mossLight : ac.moss} fillOpacity={PHOTO ? (on('jungle') ? 0.35 : 0) : 1} {...pick('jungle')} />
         {PHOTO ? null : [...TREES, ...TREES.map(([x, y, r]): [number, number, number] => [400 - x, 400 - y, r])].map(([x, y, r]) => (
