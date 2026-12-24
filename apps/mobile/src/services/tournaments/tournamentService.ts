@@ -14,6 +14,7 @@ import {
   type TournamentSummary,
   type UserTeamOption,
 } from '@/domain/tournaments/rules';
+import { parseRewards, parseSponsor } from '@/domain/tournaments/rewards';
 import { parseHistory, type HistoryEvent } from '@/domain/tournaments/history';
 import { getSupabaseClient } from '@/lib/supabase';
 import { fetchPlayerNames } from '@/services/players/playerNames';
@@ -67,6 +68,8 @@ function toSummary(row: Record<string, unknown>, registeredCount: number): Tourn
     format: row.format === 'groups_playoffs' ? 'groups_playoffs' : 'single_elimination',
     groupCount: Number(row.group_count ?? 2),
     advancePerGroup: Number(row.advance_per_group ?? 2),
+    sponsor: parseSponsor(row),
+    rewardsPaidAt: row.rewards_paid_at ? String(row.rewards_paid_at) : null,
   };
 }
 
@@ -77,7 +80,7 @@ export async function fetchTournaments(): Promise<TournamentSummary[]> {
   const [tRes, rRes] = await Promise.all([
     supabase
       .from('tournaments')
-      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group')
+      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group,sponsor_name,sponsor_logo_url,sponsor_url,rewards_paid_at')
       .is('deleted_at', null)
       .neq('status', 'draft')
       .order('starts_at', { ascending: false })
@@ -107,10 +110,10 @@ export async function fetchTournamentDetail(
   const supabase = getSupabaseClient();
   if (!supabase) return null;
 
-  const [tRes, regRes, matchRes] = await Promise.all([
+  const [tRes, regRes, matchRes, rewardRes] = await Promise.all([
     supabase
       .from('tournaments')
-      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group')
+      .select('id,slug,title,description,rules,prize_pool,team_size,max_participants,best_of,entry_fee_egp,registration_opens_at,registration_closes_at,starts_at,status,winner_registration_id,format,group_count,advance_per_group,sponsor_name,sponsor_logo_url,sponsor_url,rewards_paid_at')
       .eq('id', tournamentId)
       .is('deleted_at', null)
       .maybeSingle(),
@@ -127,6 +130,7 @@ export async function fetchTournamentDetail(
       .eq('tournament_id', tournamentId)
       .order('round', { ascending: true })
       .order('position', { ascending: true }),
+    supabase.from('tournament_rewards').select('place,coins,xp').eq('tournament_id', tournamentId),
   ]);
 
   if (tRes.error) throw new TournamentActionFailure(mapTournamentError(tRes.error));
@@ -134,6 +138,7 @@ export async function fetchTournamentDetail(
   // An incomplete answer must not look like "nobody registered" or "no matches yet".
   if (regRes.error) throw new TournamentActionFailure(mapTournamentError(regRes.error));
   if (matchRes.error) throw new TournamentActionFailure(mapTournamentError(matchRes.error));
+  if (rewardRes.error) throw new TournamentActionFailure(mapTournamentError(rewardRes.error));
 
   const regRows = (regRes.data ?? []) as {
     id: string;
@@ -204,6 +209,7 @@ export async function fetchTournamentDetail(
     matches,
     myRegistration,
     myCaptainedTeams,
+    rewards: parseRewards(rewardRes.data),
   };
 }
 

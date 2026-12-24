@@ -27,6 +27,21 @@ export interface TournamentSummary {
   format?: 'single_elimination' | 'groups_playoffs';
   groupCount?: number;
   advancePerGroup?: number;
+  sponsor?: TournamentSponsor | null;
+  rewardsPaidAt?: string | null;
+}
+
+export interface TournamentSponsor {
+  name: string;
+  logoUrl: string | null;
+  url: string | null;
+}
+
+/** Coins / XP for each player who finishes in this place (3 = lost a semi-final). */
+export interface TournamentReward {
+  place: 1 | 2 | 3;
+  coins: number;
+  xp: number;
 }
 
 export interface TournamentParticipant {
@@ -71,6 +86,7 @@ export interface TournamentDetail {
   matches: TournamentMatchItem[];
   myRegistration: TournamentParticipant | null;
   myCaptainedTeams: UserTeamOption[];
+  rewards: TournamentReward[];
 }
 
 export type TournamentActionError =

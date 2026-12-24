@@ -12,10 +12,13 @@ import {
   validateTournamentInput,
   type TournamentStatus,
 } from './domain/tournaments';
+import { parseRewards, parseSponsor } from './domain/rewards';
 import { notifyPlayers } from '@/features/notifications/dispatcher';
-import { matchResolvedPayload, tournamentBracketReadyPayload } from '@/features/notifications/domain/notifications';
+import { matchResolvedPayload, tournamentBracketReadyPayload, tournamentRewardPayload } from '@/features/notifications/domain/notifications';
 import {
+  payRewards,
   rpcVoid,
+  setSponsor,
   addReferee,
   createTournament,
   removeReferee,
@@ -214,4 +217,54 @@ export async function setMatchTimeAction(fd: FormData): Promise<void> {
   if (!res.ok) go({ error: res.error });
   revalidatePath('/tournaments');
   go({ notice: 'match_scheduled' });
+}
+
+export async function saveRewardsAction(fd: FormData): Promise<void> {
+  const { role } = await requireAdmin();
+  if (role !== 'super_admin') go({ error: 'forbidden' });
+  const id = String(fd.get('id') ?? '');
+  if (!UUID.test(id)) go({ error: 'invalid_request' });
+  const parsed = parseRewards((name) => String(fd.get(name) ?? ''));
+  if (!parsed.ok) go({ error: parsed.error });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await rpcVoid(db, 'admin_set_tournament_rewards', { p_tournament_id: id, p_rewards: parsed.data });
+  if (!res.ok) go({ error: res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'rewards_saved' });
+}
+
+export async function saveSponsorAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const id = String(fd.get('id') ?? '');
+  if (!UUID.test(id)) go({ error: 'invalid_request' });
+  const parsed = parseSponsor({ name: String(fd.get('sponsor_name') ?? ''), logoUrl: String(fd.get('sponsor_logo_url') ?? ''), url: String(fd.get('sponsor_url') ?? '') });
+  if (!parsed.ok) go({ error: parsed.error });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await setSponsor(db, id, parsed.data);
+  if (!res.ok) go({ error: res.error });
+  revalidatePath('/tournaments');
+  go({ notice: 'sponsor_saved' });
+}
+
+export async function payRewardsAction(fd: FormData): Promise<void> {
+  const { role } = await requireAdmin();
+  if (role !== 'super_admin') go({ error: 'forbidden' });
+  const id = String(fd.get('id') ?? '');
+  if (!UUID.test(id)) go({ error: 'invalid_request' });
+  if (fd.get('confirm') !== 'on') go({ error: 'confirm_needed' });
+  const db = await createSupabaseServerClient();
+  if (!db) redirect('/not-configured');
+  const res = await payRewards(db, id);
+  if (!res.ok) go({ error: res.error });
+  const { data } = await db.from('tournaments').select('title').eq('id', id).maybeSingle();
+  const title = (data?.title ?? {}) as { ar?: string; en?: string };
+  for (const place of new Set(res.data.map((p) => p.place))) {
+    const winners = res.data.filter((p) => p.place === place);
+    const first = winners[0];
+    if (first) await notifyPlayers(db, winners.map((p) => p.user_id), tournamentRewardPayload(id, title.ar ?? 'البطولة', title.en ?? 'Tournament', first));
+  }
+  revalidatePath('/tournaments');
+  go({ notice: 'rewards_paid' });
 }

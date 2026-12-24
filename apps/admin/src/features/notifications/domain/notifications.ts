@@ -179,6 +179,19 @@ export function matchResolvedPayload(tournamentId: string, scoreA: number, score
   };
 }
 
+export function tournamentRewardPayload(tournamentId: string, titleAr: string, titleEn: string, r: { place: number; coins: number; xp: number }): NotificationPayload {
+  const parts = (coins: string) => [r.coins ? `${r.coins} ${coins}` : '', r.xp ? `${r.xp} XP` : ''].filter(Boolean).join(' + ');
+  return {
+    kind: 'gift',
+    title: { ar: 'جايزة البطولة وصلت!', en: 'Tournament reward received!' },
+    body: {
+      ar: `مبروك المركز ${r.place} في ${titleAr}. اتضاف لحسابك: ${parts('كوينز')}.`,
+      en: `Congrats on place ${r.place} in ${titleEn}. Added to your account: ${parts('Coins')}.`,
+    },
+    route: `/tournaments/${tournamentId}`,
+  };
+}
+
 export function supportReplyPayload(ticketId: string, subject: string): NotificationPayload {
   return {
     kind: 'support_reply',
