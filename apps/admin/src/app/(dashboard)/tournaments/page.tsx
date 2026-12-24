@@ -13,6 +13,7 @@ import {
   resolveMatchAction,
   updateTournamentStatusAction,
 } from '@/features/tournaments/actions';
+import { eventDetails, eventKindLabel, eventRoleLabel } from '@/features/tournaments/domain/history';
 import { loadTournamentsDashboard, participantLabels, type TournamentsDashboardData } from '@/features/tournaments/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
@@ -43,7 +44,8 @@ export default async function TournamentsPage({
   }
 
   const dashboard: TournamentsDashboardData = loaded.data;
-  const { tournaments, refereesByTournament, registrationCounts, matches, disputesByMatch, evidenceUrls } = dashboard;
+  const { tournaments, refereesByTournament, registrationCounts, matches, disputesByMatch, evidenceUrls, events } = dashboard;
+  const formatEventTime = (iso: string) => new Date(iso).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'short', timeStyle: 'short' });
   const tournamentById = new Map(tournaments.map((t) => [t.id, t]));
   const labels = await participantLabels(db, [...new Set(matches.flatMap((m) => [m.participant_a, m.participant_b]).filter((x): x is string => Boolean(x)))]);
   const openRegCount = tournaments.filter((t) => t.status === 'registration').length;
@@ -515,6 +517,50 @@ export default async function TournamentsPage({
                 </div>
               );
             })}
+          </div>
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-display text-lg font-bold text-ink">{isAr ? 'سجل التعديلات (آخر 60)' : 'Change history (last 60)'}</h2>
+        {events === null ? (
+          <div className="card-plain p-6 text-sm text-muted">
+            {isAr ? 'السجل مش متاح. اتأكد إن migration 035 متطبقة.' : 'The history is unavailable. Check that migration 035 is applied.'}
+          </div>
+        ) : events.length === 0 ? (
+          <div className="card-plain p-6 text-sm text-muted">{isAr ? 'لسه مفيش أحداث.' : 'Nothing recorded yet.'}</div>
+        ) : (
+          <div className="card-plain overflow-x-auto p-2">
+            <table className="w-full text-start text-xs text-ink">
+              <thead className="text-muted">
+                <tr>
+                  {(isAr ? ['الوقت', 'البطولة', 'مين', 'إيه اللي حصل', 'التفاصيل'] : ['Time', 'Tournament', 'Who', 'What', 'Details']).map((h) => (
+                    <th key={h} className="p-2 text-start font-bold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {events.map((e) => {
+                  const tour = tournamentById.get(e.tournament_id);
+                  return (
+                    <tr key={e.id} className="border-t border-line align-top">
+                      <td className="whitespace-nowrap p-2 text-muted">{formatEventTime(e.created_at)}</td>
+                      <td className="p-2">{tour ? (isAr ? tour.title.ar : tour.title.en) : '—'}</td>
+                      <td className="p-2">{eventRoleLabel(e.actor_role, isAr)}</td>
+                      <td className="p-2">
+                        {eventKindLabel(e.kind, isAr)}
+                        {e.backfilled ? <span className="text-muted"> {isAr ? '(بيانات قديمة)' : '(older data)'}</span> : null}
+                      </td>
+                      <td className="p-2">
+                        <bdi>{eventDetails(e, formatEventTime)}</bdi>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </section>

@@ -13,6 +13,7 @@ import { tournamentStatusLabel } from '@/domain/tournaments/rules';
 import { BracketTab } from '@/features/tournaments/detail/BracketTab';
 import { DetailTabs } from '@/features/tournaments/detail/DetailTabs';
 import { MatchResultModal } from '@/features/tournaments/detail/MatchResultModal';
+import { MyGroupMatches } from '@/features/tournaments/detail/MyGroupMatches';
 import { OverviewTab } from '@/features/tournaments/detail/OverviewTab';
 import { PlayersTab } from '@/features/tournaments/detail/PlayersTab';
 import { ScheduleTab } from '@/features/tournaments/detail/ScheduleTab';
@@ -60,14 +61,17 @@ export default function TournamentDetailScreen() {
               <DetailTabs c={c} detail={detail} />
               {tab === 'overview' ? <OverviewTab c={c} detail={detail} /> : null}
               {tab === 'groups' ? (
-                <GroupStage
-                  tournamentId={tournamentId}
-                  matches={detail.matches}
-                  participants={detail.participants}
-                  advance={detail.tournament.advancePerGroup ?? 2}
-                  isAr={isAr}
-                  myRegId={myRegId}
-                />
+                <>
+                  <MyGroupMatches c={c} />
+                  <GroupStage
+                    tournamentId={tournamentId}
+                    matches={detail.matches}
+                    participants={detail.participants}
+                    advance={detail.tournament.advancePerGroup ?? 2}
+                    isAr={isAr}
+                    myRegId={myRegId}
+                  />
+                </>
               ) : null}
               {tab === 'bracket' ? <BracketTab c={c} /> : null}
               {tab === 'schedule' ? <ScheduleTab c={c} detail={detail} /> : null}
