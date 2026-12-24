@@ -402,3 +402,14 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: `/reports`. Taking down closes a post, clears a bio and photo, or gives a team a neutral name. Renaming or suspending a player stays on the player file.
 - Not covered: a blocked player still appears in shared tournaments, teams and the leaderboard. A cleared photo's file stays in storage.
 - Verified: typecheck, lint, unit tests, 542 DB checks, and a browser run of report, limit, block, unblock and an admin decision against a fake server. Not applied to the live database, not run on a phone.
+
+## Phase 7.6a — Legal pages and full account deletion (2026-12-24)
+- **Gap found:** deleting an account left the player's photo, verification screenshots and match evidence in storage. Migration 040 adds `begin_account_deletion()` (same checks, 15-minute window to remove own files) and makes `delete_my_account()` refuse while files are left. Live check: no files of deleted accounts exist today.
+- `deleteAccount()` in `packages/shared` is used by the app and by the new web page, so both delete the same things.
+- Public AR + EN pages on the admin site: privacy, terms, account deletion (the password stays in the page, nothing is stored).
+- Sign-up says the player agrees to both texts, links to them, and stores `terms_version`. Settings links to them too.
+- CI now runs the shared package tests.
+
+## Phase 1.6b (prepared) — Off-site backup (2026-12-24)
+- Daily GitHub workflow: dump, encrypt (AES-256), verify, copy to Google Drive, delete copies older than 7 days. Inactive until the owner adds three secrets.
+- Tested on a local sample database: dump, verify, restore, wrong passphrase, unreachable database. Not run against Supabase or Google Drive.

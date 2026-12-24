@@ -1,3 +1,5 @@
+import { deleteAccount } from '@abouelela/shared';
+
 import { parsePrivacy, privacyRow, type PrivacySettings } from '@/domain/account/privacy';
 import { DEFAULT_PREFS, parsePrefs, prefsRow, type NotificationPrefs } from '@/domain/notifications/preferences';
 import { getSupabaseClient } from '@/lib/supabase';
@@ -25,10 +27,9 @@ export async function updatePrivacy(userId: string, settings: PrivacySettings): 
   if (error) throw error;
 }
 
-/** Permanently deletes the signed-in account on the server. The caller signs out locally afterwards. */
-export async function deleteMyAccount(): Promise<void> {
-  const { error } = await client().rpc('delete_my_account', { p_confirm: 'DELETE' });
-  if (error) throw error;
+/** Permanently deletes the signed-in account and its uploaded files. The caller signs out locally afterwards. */
+export async function deleteMyAccount(userId: string): Promise<void> {
+  await deleteAccount(client(), userId);
 }
 
 /** Sends a confirmation to the new address; the change applies once the player confirms it. */

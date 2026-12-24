@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { LegalLinks } from '@/components/LegalLinks';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { FormField } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
@@ -73,6 +74,7 @@ export default function RegisterScreen() {
                 ) : null}
                 <GradientButton label={busy ? t('common.loading') : t('account.createAccount')} onPress={() => void submit()} disabled={busy || !auth.available} />
                 <Text style={local.terms}>{t('account.terms')}</Text>
+                <LegalLinks />
               </GradientCard>
             )}
             <View style={styles.switch}>

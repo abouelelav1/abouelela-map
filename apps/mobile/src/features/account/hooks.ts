@@ -127,10 +127,12 @@ export function useRequestEmailChange() {
 
 /** Deletes the account on the server, then clears this phone (session, push token, cached data). */
 export function useDeleteAccount() {
+  const { userId } = useAuthSession();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      await deleteMyAccount();
+      if (!userId) throw new Error('sign in required');
+      await deleteMyAccount(userId);
       await getAuthService().signOut();
     },
     onSuccess: () => {

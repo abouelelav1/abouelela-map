@@ -464,7 +464,7 @@ const en = {
     otpChangeEmail: 'Change e-mail',
     otpSpamHint: 'Not there? Check Spam or Promotions.',
     otpEnterCode: 'Confirm with a code instead',
-    terms: 'By creating an account you agree to use MOBA PRO fairly. We never ask for your MLBB password.',
+    terms: 'By creating an account you agree to the terms of use and the privacy policy. We never ask for your MLBB password.',
     errors: {
       email_invalid: 'Enter a valid e-mail address.',
       password_short: 'Password must be at least 8 characters.',

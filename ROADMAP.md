@@ -23,14 +23,14 @@
 - Accounts: sign up / in, guest mode, profile, forgot / reset password, 90-day seasonal verification with screenshot upload.
 - Competitive: tournaments list + details + single-elimination bracket, registration, match report / confirm / dispute; teams with invite codes; LFG; XP missions; support tickets; in-app notifications inbox.
 - Admin: heroes / skills / items / counters / builds CRUD, snapshots, audit log, verification queue, tournaments, missions, support desk, notifications, read-only Google Play orders.
-- Database: migrations 001–039 (038 and 039 wait for the owner's approval to go live) with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
+- Database: migrations 001–040 (038 to 040 wait for the owner's approval to go live) with RLS on every table and server-only writes for anything of value; CI runs everything on each push / PR.
 
 **Known gaps**
 - Google Play Billing is not wired yet: the app uses `UnavailableBillingService` and the `verify-google-play-receipt` Edge Function returns 501 (fail-closed) until Android Publisher verification is implemented.
 - Push: registration is wired (`expo-notifications` + `PushBridge`/`pushRegistration`, `upsert_push_token`, admin dispatcher), but it has not been verified end-to-end on a physical device build and no RTDN/push test exists yet (task 1.2).
 - Live Supabase project `uerqdkomfleopohkzceb` has every migration applied (checked 2026-12-24); 7 `pg_cron` jobs run. Expo project: `laden1/moba-pro`.
 - Editorial depth: guides for 12 / 134 heroes, item notes for 28 / 104, editorial counter reasons for 33.
-- DB tests cover 001–039, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
+- DB tests cover 001–040, including the tournament admin flows and the 014 match-update guard / payment fulfilment RPCs; migration 015 (remote hero-banner seed) still has no dedicated DB test.
 
 ## Development plan (master plan of 2026-12-19, mapped onto the existing code)
 
@@ -50,7 +50,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 1.5 Supabase production: storage buckets (4 present), `pg_cron` jobs (analytics-purge, migration 023), first `super_admin` (owner account #10001).
 - [ ] 1.6 Monitoring & backups (**owner 2026-12-19: Google Drive backup moved to the very end of the plan**): error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
   - [x] 1.6a Daily snapshot inside the database (migration 037, 7 days, restore tested live). Covers mistakes, **not** the loss of the Supabase project.
-  - [ ] 1.6b Encrypted daily copy outside Supabase (Google Drive); needs the owner to enter the secrets on GitHub. Storage files are not covered yet either.
+  - [ ] 1.6b Encrypted daily copy outside Supabase (Google Drive); workflow and restore script are ready and tested on a sample database; needs the owner to enter the secrets on GitHub. Storage files are not covered yet either.
   - [ ] 1.6c Error / latency alerts.
 - [x] 1.7 RLS / permissions / security review of every table plus common attack tests (see `SECURITY_REVIEW.md`).
 - [x] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics, plus owner-requested gifts: add / deduct Coins and XP, free cosmetics, hand-awarded achievements, profile edits.
@@ -113,6 +113,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 7.4 Restore purchases and manage subscriptions in the app.
 - [ ] 7.5 Payment and refund tests (RTDN).
 - [ ] 7.6 Privacy policy, terms of use, Data Safety.
+  - [x] 7.6a Public pages `/legal/privacy`, `/legal/terms`, `/legal/delete-account` (AR + EN), linked from sign-up and Settings; account deletion removes uploaded files (migration 040).
+  - [ ] 7.6b Owner: contact e-mail (`LEGAL_CONTACT_EMAIL` on Vercel), legal review, Data Safety form in Play Console.
 - [ ] 7.7 Launch and success metrics (installs, retention, subscriptions, crashes).
 
 ### Admin & operations (grows every phase)

@@ -465,7 +465,7 @@ const ar: TranslationShape = {
     otpChangeEmail: 'غيّر الإيميل',
     otpSpamHint: 'مش لاقيه؟ بص في Spam أو Promotions.',
     otpEnterCode: 'أكّد بكود بدل اللينك',
-    terms: 'بإنشاء حساب إنت موافق تستخدم MOBA PRO بشكل عادل. إحنا عمرنا ما هنطلب باسورد حساب MLBB بتاعك.',
+    terms: 'بإنشاء حساب إنت موافق على شروط الاستخدام وسياسة الخصوصية. إحنا عمرنا ما هنطلب باسورد حساب MLBB بتاعك.',
     errors: {
       email_invalid: 'اكتب إيميل صحيح.',
       password_short: 'الباسورد لازم يكون 8 حروف على الأقل.',

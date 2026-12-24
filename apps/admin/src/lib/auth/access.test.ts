@@ -12,7 +12,12 @@ describe('classifyPath', () => {
     assert.equal(classifyPath('/no-access'), 'no-access');
     assert.equal(classifyPath('/not-configured'), 'not-configured');
     assert.equal(classifyPath('/auth/signout'), 'signout');
-    for (const p of ['/', '/heroes', '/login/extra', '/LOGIN', '/audit']) assert.equal(classifyPath(p), 'protected');
+    for (const p of ['/legal/privacy', '/legal/terms', '/legal/delete-account']) {
+      assert.equal(classifyPath(p), 'public');
+      assert.deepEqual(decide({ pathname: p }), { action: 'next' });
+      assert.deepEqual(decide({ pathname: p, configured: false }), { action: 'next' });
+    }
+    for (const p of ['/legal', '/legal/other', '/', '/heroes', '/login/extra', '/LOGIN', '/audit']) assert.equal(classifyPath(p), 'protected');
   });
 });
 
