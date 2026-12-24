@@ -1,14 +1,14 @@
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { BadgeCheck, MapPin, Pencil, ShieldQuestion, UserRound } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { Screen } from '@/components/layout/Screen';
-import { HeroAvatar, RoleBadge } from '@/components/ui';
+import { ErrorState, HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -50,10 +50,31 @@ export default function ProfileScreen() {
   const displayName = profile.data?.displayName ?? t('profile.player');
   const initials = initialsOf(displayName);
   const [verification, setVerification] = useState<VerificationSummary | null>(null);
+  const [verificationFailed, setVerificationFailed] = useState(false);
 
-  useEffect(() => {
-    void fetchPlayerVerification(userId).then(setVerification, () => setVerification(null));
+  const loadVerification = useCallback(() => {
+    void fetchPlayerVerification(userId).then(
+      (summary) => {
+        setVerification(summary);
+        setVerificationFailed(false);
+      },
+      () => {
+        setVerification(null);
+        setVerificationFailed(true);
+      },
+    );
   }, [userId]);
+  useEffect(loadVerification, [loadVerification]);
+
+  // Unknown values are shown as unknown, never as "unverified" or zero XP.
+  const walletFailed = wallet.isError && !wallet.data;
+  const loadFailed = verificationFailed || walletFailed || (profile.isError && !profile.data) || myCard.failed;
+  const retryLoad = () => {
+    loadVerification();
+    void wallet.refetch();
+    void profile.refetch();
+    if (myCard.failed) myCard.retry();
+  };
 
   const avatar = useAvatar();
   const avatarError = (e: unknown) => {
@@ -82,8 +103,9 @@ export default function ProfileScreen() {
   };
 
   const verifyStatus = verification?.effectiveStatus ?? 'unverified';
-  const verifyValue =
-    verifyStatus === 'approved'
+  const verifyValue = verificationFailed
+    ? '—'
+    : verifyStatus === 'approved'
       ? isAr
         ? `${verification?.daysRemaining ?? 90} يوم`
         : `${verification?.daysRemaining ?? 90}d`
@@ -132,10 +154,11 @@ export default function ProfileScreen() {
       {signedIn ? (
         <>
           <SuspensionBanner />
-          <XpProgressCard xp={xp} isAr={isAr} />
+          {loadFailed ? <ErrorState onRetry={retryLoad} /> : null}
+          {walletFailed ? null : <XpProgressCard xp={xp} isAr={isAr} />}
           <View style={styles.gems}>
-            <StatGem kind="level" value={String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} />
-            <StatGem kind="xp" value={(xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} />
+            <StatGem kind="level" value={walletFailed ? '—' : String(levelFromXp(xp ?? 0).level)} label={t('profile.kpiLevel')} />
+            <StatGem kind="xp" value={walletFailed ? '—' : (xp ?? 0).toLocaleString('en-US')} label={t('profile.kpiXp')} />
             <StatGem kind="id" value={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : '—'} label={isAr ? 'رقم اللاعب' : 'Player ID'} />
           </View>
           <View style={styles.grid}>
@@ -153,7 +176,7 @@ export default function ProfileScreen() {
               />
             </Pressable>
             <View style={styles.kpi}>
-              <ArtStat art={kineticArt.streak} value={String(card?.currentStreak ?? 0)} label={isAr ? 'أيام ورا بعض' : 'Day streak'} accent={colors.goldHighlight} />
+              <ArtStat art={kineticArt.streak} value={myCard.failed ? '—' : String(card?.currentStreak ?? 0)} label={isAr ? 'أيام ورا بعض' : 'Day streak'} accent={colors.goldHighlight} />
             </View>
           </View>
           {profile.data ? <AccountCard /> : null}
@@ -188,8 +211,8 @@ export default function ProfileScreen() {
           art={kineticArt.playerCard}
           color={colors.goldHighlight}
           title={isAr ? 'كارت اللاعب بتاعي' : 'My player card'}
-          subtitle={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : isAr ? 'سجّل الأول' : 'Sign in first'}
-          onPress={() => router.push((myCard.playerNumber ? `/player/${myCard.playerNumber}` : '/auth/login') as Href)}
+          subtitle={myCard.playerNumber ? formatPlayerNumber(myCard.playerNumber) : signedIn ? '—' : isAr ? 'سجّل الأول' : 'Sign in first'}
+          onPress={() => router.push((myCard.playerNumber ? `/player/${myCard.playerNumber}` : signedIn ? '/account/profile-details' : '/auth/login') as Href)}
         />
         <Shortcut
           art={competeArt.trophyArena}

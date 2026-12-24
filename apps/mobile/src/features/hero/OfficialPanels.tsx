@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { HeroAvatar } from '@/components/ui';
+import { ErrorState, HeroAvatar } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { useHeroesByIds } from '@/db';
 import {
@@ -68,7 +68,7 @@ export function OfficialStatsCard({ hero, isAr }: { hero: Hero; isAr: boolean })
       <Text style={styles.source}>
         {isAr ? 'المصدر: mobilelegends.com (رسمي)' : 'Source: mobilelegends.com (official)'}
         {s?.syncedAt ? ` • ${new Date(s.syncedAt).toLocaleDateString(isAr ? 'ar-EG' : 'en-GB')}` : ''}
-        {!stats.isPending && !s ? (isAr ? ' • لسه مفيش داتا' : ' • no data yet') : ''}
+        {stats.isError && !s ? (isAr ? ' • معرفناش نحمّل الأرقام' : ' • could not load') : !stats.isPending && !s ? (isAr ? ' • لسه مفيش داتا' : ' • no data yet') : ''}
       </Text>
     </View>
   );
@@ -215,6 +215,7 @@ export function LoreTab({ hero, isAr, onOpenHero }: { hero: Hero; isAr: boolean;
   const l = useLocalized();
   const o = official.data;
   if (official.isPending) return <Text style={styles.source}>{isAr ? 'بنحمّل…' : 'Loading…'}</Text>;
+  if (official.isError && !o) return <ErrorState onRetry={() => void official.refetch()} />;
   if (!o) return <Text style={styles.source}>{isAr ? 'القصة لسه مش متاحة للبطل ده.' : 'Lore is not available yet.'}</Text>;
   const rel: { key: 'strong' | 'weak' | 'assist'; ar: string; en: string; color: string }[] = [
     { key: 'strong', ar: 'قوي ضد', en: 'Strong against', color: colors.success },
@@ -262,6 +263,7 @@ export function SkinsTab({ hero, isAr }: { hero: Hero; isAr: boolean }) {
   const [open, setOpen] = useState<HeroSkin | null>(null);
   const list = sortSkins(skins.data ?? []);
   if (skins.isPending) return <Text style={styles.source}>{isAr ? 'بنحمّل…' : 'Loading…'}</Text>;
+  if (skins.isError && !skins.data) return <ErrorState onRetry={() => void skins.refetch()} />;
   if (!list.length) return <Text style={styles.source}>{isAr ? 'السكنات لسه بتترفع.' : 'Skins are still being uploaded.'}</Text>;
   return (
     <View style={styles.stack}>

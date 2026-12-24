@@ -44,7 +44,8 @@ export async function fetchMyNotifications(userId: string | null): Promise<InApp
     .order('created_at', { ascending: false })
     .limit(50);
 
-  if (error) return [];
+  // Let the inbox show an error: an empty list would claim there are no notifications.
+  if (error) throw new Error(error.message);
   return ((data ?? []) as Record<string, unknown>[]).map(toNotificationItem);
 }
 
