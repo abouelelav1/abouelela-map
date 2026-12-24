@@ -8,6 +8,7 @@ import {
   adjustWalletAction,
   awardAchievementAction,
   grantCosmeticAction,
+  grantProAction,
   revokeCosmeticAction,
   setSuspensionAction,
   updateProfileAction,
@@ -32,6 +33,8 @@ const NOTICES: Record<string, { ar: string; en: string }> = {
   already_earned: { ar: 'اللاعب واخد الإنجاز ده قبل كده، متدفعش تاني.', en: 'Already earned; not paid again.' },
   profile_updated: { ar: 'اتعدلت بيانات اللاعب.', en: 'Profile updated.' },
   suspended: { ar: 'الحساب اتوقف.', en: 'Account suspended.' },
+  pro_granted: { ar: 'اتفتح البرو للاعب.', en: 'Pro granted.' },
+  pro_removed: { ar: 'اتشال البرو الممنوح.', en: 'Granted Pro removed.' },
   unsuspended: { ar: 'اتشال الإيقاف.', en: 'Suspension lifted.' },
 };
 
@@ -41,6 +44,7 @@ const ERRORS: Record<string, { ar: string; en: string }> = {
   bad_name: { ar: 'الاسم من 2 لـ 32 حرف.', en: 'Name must be 2–32 characters.' },
   bad_country: { ar: 'كود الدولة حرفين إنجليزي (EG، SA…).', en: 'Country is a 2-letter code (EG, SA…).' },
   bad_days: { ar: `عدد الأيام من 1 لـ ${SUSPENSION_MAX_DAYS} (أو فاضي = لحد ما تشيله).`, en: `Days 1–${SUSPENSION_MAX_DAYS} (or empty = until lifted).` },
+  bad_pro_days: { ar: 'أيام البرو من 0 لـ 366 (0 = شيل الممنوح).', en: 'Pro days: 0–366 (0 removes the grant).' },
   bad_item: { ar: 'اختار عنصر من القايمة.', en: 'Pick an item from the list.' },
   admin_target: { ar: 'مينفعش توقف حساب أدمن.', en: 'Admin accounts cannot be suspended.' },
   paid_item: { ar: 'ده متشتري بجوجل بلاي؛ بيتسحب بس بـ Refund من جوجل.', en: 'Bought through Google Play; only a Play refund reverses it.' },
@@ -351,6 +355,22 @@ export default async function UserFilePage({ params, searchParams }: Props) {
                 </div>
               </form>
             )}
+          </section>
+
+          <section className="card p-6">
+            <h2 className="font-display text-lg font-bold text-ink">{isAr ? 'برو الأكاديمية' : 'Academy Pro'}</h2>
+            <p className="mt-1 text-sm text-muted">{isAr ? 'بيفتح الدروس المتقدمة وخطط الأدوار. الأيام بتتضاف على اللي عنده، و0 بيشيل الممنوح.' : 'Opens the advanced lessons and role plans. Days add up; 0 removes the grant.'}</p>
+            <form action={grantProAction} className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+              <input type="hidden" name="user_id" value={p.id} />
+              <div>
+                <label className={LABEL}>{isAr ? 'عدد الأيام' : 'Days'}</label>
+                <input name="days" type="number" min={0} max={366} required className={INPUT} />
+              </div>
+              <Reason isAr={isAr} />
+              <div className="flex items-end">
+                <button type="submit" className="btn-esports">{isAr ? 'احفظ البرو' : 'Save Pro'}</button>
+              </div>
+            </form>
           </section>
         </div>
       )}

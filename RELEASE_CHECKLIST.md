@@ -50,7 +50,7 @@ npx eas build --platform android --profile production
 - [ ] Store listing includes:
   - Clear **independent & unofficial** disclaimer (not affiliated with Moonton).
   - Privacy Policy URL: `https://abouelela-map.vercel.app/legal/privacy`. Account deletion URL: `https://abouelela-map.vercel.app/legal/delete-account`.
-  - Set `LEGAL_CONTACT_EMAIL` on Vercel first: Google Play expects a contact in the policy. Have someone qualified review both texts.
+  - The contact address is `CONTACT_EMAIL` in `apps/admin/src/features/legal/content.ts`. Have someone qualified review both texts.
   - Data Safety form filled from the policy. Guests are **not** "no data": usage events are sent with a random install id.
   - When a feature changes what is collected or kept, update `apps/admin/src/features/legal/content.ts` and raise `LEGAL_VERSION`.
   - Content rating questionnaire completed.
