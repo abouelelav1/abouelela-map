@@ -444,3 +444,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - 122 new guides (overview, early / mid / late tips, one combo) in Egyptian Arabic and English, written from the skill descriptions in the seed, without invented numbers. Source: `packages/shared/seed/guides/*.txt`; `npm run hero-guides` checks them and loads them into the seed (v8).
 - The overview and phase tips had disappeared from the hero page in an earlier redesign, also for the 12 full guides; they are back at the end of the Overview tab.
 - These are first drafts by Claude: an experienced player should read them before the public release. The heroes stay `reference` / `facts`, as their stats are imported.
+
+## Phase 4B.3 — Retribution trainer and animated plays (2026-12-25, owner request)
+- Training now has two games. New: steal Turtle and Lord with Retribution in 10 levels (enemy jungler, burst damage, skill + Retribution combo, hidden line, hidden numbers), three rounds each, stars saved on the phone. The last-hit game and its leaderboard are unchanged.
+- Numbers from patch 2.2.38: Retribution 1,000 + 200 per full minute (official patch notes); Turtle and Lord health per minute from mlbbhub.com (reference). Team damage, skill damage and enemy speed are ours, and the screen says so.
+- Simulated 300 rounds per level: a 200 ms player wins at least 65% on every level; slow presses and playing without the skill fail the late levels.
+- Animated plays: opening, gank, Turtle, bushes, Lord. A real map picture can replace the drawn ground: `apps/mobile/assets/images/academy/map.webp`, square, our base bottom left.
