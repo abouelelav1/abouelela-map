@@ -424,3 +424,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Paying is a button for super admins, not automatic. It refuses an unfinished tournament or an open dispute, skips disqualified and suspended players, and cannot pay twice.
 - Admin: "Rewards & sponsor" on each tournament. Winners get a notification. App: champion, rewards, sponsor and "Share the result" on the overview.
 - Verified: typecheck, lint, unit tests, 568 DB checks, both screens in a browser against a fake server. Paying itself was tested in the database tests only.
+
+## Phase 4B.1 — Academy (2026-12-25, owner request)
+- The owner's separate "learn MOBA" project is now a section of the app (Explore → Academy) with its own design: interactive map with marching minions, 12 lessons with diagrams and quizzes, last-hit trainer, 5 roles, glossary with search, Pro page.
+- Migration 042: lesson progress, trainer rounds, Pro entitlements. The server gives the seed and replays the taps, so scores cannot be sent by the app (40 random rounds match the app exactly in the tests). Super admins can grant Pro days from the player file.
+- Content corrected on the way: Turtle gives gold, EXP and a shield (it does not weaken turrets), emblem talents and roam blessings now match our game data, and an item that is not in the game was removed.
+- Not brought over: activation codes and the "pay us directly" contact on the Pro page (digital goods go through Google Play only), lesson comments. The ZIP had no pictures, so posters use the role icons.
+- Verified: typecheck, lint, unit tests, 589 DB checks, and a browser run (map, quiz, progress, a full trainer round).

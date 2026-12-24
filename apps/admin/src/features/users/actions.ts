@@ -19,7 +19,7 @@ import {
   validateWalletAdjust,
   walletGiftPayload,
 } from './domain/users';
-import { adjustWallet, awardAchievement, grantCosmetic, revokeCosmetic, setSuspension, updateProfile } from './repository';
+import { adjustWallet, awardAchievement, grantCosmetic, revokeCosmetic, grantPro, setSuspension, updateProfile } from './repository';
 
 function go(userId: string, params: Record<string, string>): never {
   redirect(`/users/${userId}?${new URLSearchParams(params).toString()}`);
@@ -126,6 +126,17 @@ export async function updateProfileAction(fd: FormData): Promise<void> {
   const res = await updateProfile(db, userId, parsed.data);
   if (!res.ok) go(userId, { error: res.error });
   done(userId, 'profile_updated');
+}
+
+export async function grantProAction(fd: FormData): Promise<void> {
+  const { userId, db } = await begin(fd);
+  const days = Number(String(fd.get('days') ?? '').trim() || Number.NaN);
+  const reason = String(fd.get('reason') ?? '').trim();
+  if (!Number.isInteger(days) || days < 0 || days > 366) go(userId, { error: 'bad_pro_days' });
+  if (reason.length < 3 || reason.length > 200) go(userId, { error: 'bad_reason' });
+  const res = await grantPro(db, userId, days, reason);
+  if (!res.ok) go(userId, { error: res.error });
+  done(userId, days === 0 ? 'pro_removed' : 'pro_granted');
 }
 
 export async function setSuspensionAction(fd: FormData): Promise<void> {

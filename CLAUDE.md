@@ -23,6 +23,8 @@
 - Every screen MUST have proper Loading (Skeleton), Empty State, and Error State.
 - Support Arabic (RTL) and English (LTR) cleanly. Keep English game terms (EXP Lane, Gold Lane, KDA, Buff/Nerf) legible inside Arabic text.
 
+- **Owner decision (2026-12-24):** the Academy (`app/academy`, `features/academy`) keeps the green and gold design of the owner's original project, with its own fonts and colours in `features/academy/theme.ts`. The rest of the app keeps the palette above.
+
 ## Security & Data Rules (Non-Negotiable)
 - NEVER expose `SUPABASE_SERVICE_ROLE_KEY` in mobile or client code.
 - Enable RLS on every table.
