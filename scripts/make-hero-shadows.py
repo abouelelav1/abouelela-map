@@ -13,6 +13,8 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent / 'apps/mobile'
 SRC, OUT = ROOT / 'assets/game/heroes', ROOT / 'assets/game/shadows'
 INDEX = ROOT / 'src/assets/heroShadows.generated.ts'
+# Sheets, not single files: an over-the-air update may hold at most 1000 files.
+GRID, CELL = 6, 192
 DARK, GLOW, HOT = np.array([9, 6, 18.0]), np.array([124, 58, 237.0]), np.array([255, 224, 150.0])
 
 
@@ -36,11 +38,29 @@ def shadow(path: Path) -> Image.Image:
     return out
 
 
-if __name__ == '__main__':
+def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in sorted(SRC.glob('*.webp')):
-        shadow(f).save(OUT / f.name, quality=62, method=6)
-    ids = sorted(f.stem for f in OUT.glob('*.webp'))
-    lines = ''.join(f"  '{i}': require('../../assets/game/shadows/{i}.webp'),\n" for i in ids)
-    INDEX.write_text('/** Written by scripts/make-hero-shadows.py. Do not edit. */\nexport const HERO_SHADOWS: Record<string, number> = {\n' + lines + '};\n')
-    print(len(list(OUT.glob('*.webp'))), 'shadows')
+    for old in OUT.glob('*.webp'):
+        old.unlink()
+    files = sorted(SRC.glob('*.webp'))
+    per = GRID * GRID
+    sheets = [files[i:i + per] for i in range(0, len(files), per)]
+    places = ''
+    for n, group in enumerate(sheets):
+        sheet = Image.new('RGBA', (GRID * CELL, GRID * CELL))
+        for k, f in enumerate(group):
+            sheet.paste(shadow(f).resize((CELL, CELL), Image.LANCZOS), ((k % GRID) * CELL, (k // GRID) * CELL))
+            places += f"  '{f.stem}': [{n}, {k % GRID}, {k // GRID}],\n"
+        sheet.save(OUT / f'sheet-{n}.webp', quality=62, method=6)
+    requires = ''.join(f"  require('../../assets/game/shadows/sheet-{n}.webp'),\n" for n in range(len(sheets)))
+    INDEX.write_text(
+        '/** Written by scripts/make-hero-shadows.py. Do not edit. */\n'
+        f'export const SHADOW_GRID = {GRID};\n'
+        f'export const SHADOW_SHEETS: readonly number[] = [\n{requires}];\n'
+        '/** Hero id to [sheet, column, row]. */\n'
+        f'export const HERO_SHADOWS: Record<string, readonly [number, number, number]> = {{\n{places}}};\n')
+    print(len(files), 'shadows in', len(sheets), 'sheets')
+
+
+if __name__ == '__main__':
+    main()

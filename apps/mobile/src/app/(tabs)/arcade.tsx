@@ -7,7 +7,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { gameAsset } from '@/assets';
-import { HERO_SHADOWS } from '@/assets/heroShadows.generated';
 import { ErrorState } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
@@ -15,6 +14,7 @@ import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GAME_INFO, type ArcadeGame, type ArcadeStatus } from '@/domain/arcade/rules';
 import { ArenaIcon, type ArenaArt } from '@/features/arcade/art';
+import { HeroShadow } from '@/features/arcade/HeroShadow';
 import { useArcadeStatus } from '@/features/arcade/hooks';
 import { RewardsHeader } from '@/features/arcade/RewardsHeader';
 import { useAuthSession } from '@/hooks/useAuthSession';
@@ -66,7 +66,7 @@ export default function ArcadeScreen() {
           <Section icon="gamepad" title={isAr ? 'ألعاب موبايل ليجند' : 'Mobile Legends games'} sub={isAr ? 'تحديات أبطال، مهارة وذكاء' : 'Hero challenges of skill and wit'} />
           <View style={styles.grid}>
             <GameTile title={GAME_INFO.shadow[locale]} sub={isAr ? '10 ظلال في الجولة' : '10 shadows a round'} prize={prize('shadow')} onPress={() => openGame('shadow')}>
-              <Image source={HERO_SHADOWS['atlas']} style={styles.shadow} contentFit="contain" accessible={false} />
+              <HeroShadow id="atlas" size={92} />
               <Text style={[styles.mark, styles.markStart]}>؟</Text><Text style={[styles.mark, styles.markEnd]}>؟</Text>
             </GameTile>
             <GameTile title={GAME_INFO.counter[locale]} sub={isAr ? 'اختار البطل المضاد' : 'Pick the counter'} prize={prize('counter')} onPress={() => openGame('counter')}>
@@ -159,7 +159,6 @@ const styles = StyleSheet.create({
   soon: { opacity: 0.7 },
   tileBox: { padding: spacing.md, gap: 3 },
   art: { height: 92, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
-  shadow: { width: 92, height: 92 },
   mark: { position: 'absolute', color: colors.goldHighlight, fontSize: 28, lineHeight: 40, fontWeight: fontWeight.black },
   markStart: { left: 8, top: 2, color: '#A855F7' },
   markEnd: { right: 8, bottom: 6 },

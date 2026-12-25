@@ -6,7 +6,6 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { gameAsset } from '@/assets';
-import { HERO_SHADOWS } from '@/assets/heroShadows.generated';
 import { HeroAvatar } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
@@ -17,6 +16,7 @@ import { useLocalized } from '@/hooks/useLocalized';
 import type { RoundAnswers } from '@/services/arcade/arcadeService';
 import { colors, fontSize, fontWeight, spacing, tactical } from '@/theme';
 
+import { HeroShadow } from './HeroShadow';
 import type { ArcadeData, Round } from './hooks';
 
 const REVEAL_MS = 1300;
@@ -96,7 +96,7 @@ export function QuizGame({ game, round, data, onDone }: { game: 'shadow' | 'coun
       <ChamferBox corners={tactical.goldEdge} cut={16} style={styles.stage}>
         {game === 'shadow' ? (
           <Animated.View key={`${at}-${answered}`} entering={FadeIn.duration(answered ? 350 : 200)}>
-            <Image source={answered ? gameAsset('heroes', q.hero) : HERO_SHADOWS[q.hero]} style={styles.shadow} contentFit="contain" accessibilityLabel={answered ? name(q.hero) : isAr ? 'ظل بطل' : 'Hero shadow'} />
+            {answered ? <Image source={gameAsset('heroes', q.hero)} style={styles.shadow} contentFit="contain" accessibilityLabel={name(q.hero)} /> : <HeroShadow id={q.hero} size={190} label={isAr ? 'ظل بطل' : 'Hero shadow'} />}
           </Animated.View>
         ) : (
           <Animated.View key={at} entering={FadeInDown.duration(220)} style={styles.enemy}>

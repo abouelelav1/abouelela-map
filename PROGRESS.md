@@ -501,6 +501,6 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Counter answers come from the official matchups (7 days, all ranks); practice uses the bundled counters.
 - Known limit: the phone must know which picture to show, so a modified app could answer for the player. The daily limit bounds it.
 - App: `/arcade` (Home stays lit), `/arcade/[game]`, a card on Home. Guests and offline players get practice rounds without prizes. No new native package.
-- `scripts/make-hero-shadows.py` makes the 133 shadow pictures from the bundled portraits (560 KB). Icons are drawn in `features/arcade/art.tsx`.
+- `scripts/make-hero-shadows.py` puts the 133 shadows on 4 sheets made from the bundled portraits: an over-the-air update may hold at most 1000 files, and `updateLimit.test.ts` now checks it. Icons are drawn in `features/arcade/art.tsx`.
 - Admin `/arcade`: daily limits, wheel chances, last 7 days, and how fast a player can buy the whole Coins shop.
 - Played through in the web preview (AR + EN) against a mock server. Not tested on a real phone.
