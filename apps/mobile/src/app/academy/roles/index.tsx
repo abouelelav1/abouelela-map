@@ -28,7 +28,7 @@ export default function RolesScreen() {
 
 const styles = StyleSheet.create({
   block: { gap: 10 },
-  table: { borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.surface },
+  table: { borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.panel },
   row: { padding: 14 },
   line: { borderTopWidth: 1, borderTopColor: ac.line },
 });

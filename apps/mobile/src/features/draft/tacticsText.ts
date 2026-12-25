@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next';
 
 import type { Clause, Need, Risk, SynergyKind, WinPlan } from '@/domain/draft/tactics';
+import type { FitTag } from '@/domain/draft/fit';
 import type { Job } from '@/domain/draft/traits';
 
 type Pair = { ar: string; en: string };
@@ -78,6 +79,23 @@ export const pointsOf = (clauses: readonly Clause[], locale: Locale, name: (id: 
   const better = clauses.filter((c) => c.kind !== 'lane' && c.kind !== 'synergy');
   const first = clauses.filter((c) => c.kind !== 'lane').slice(0, 2);
   return better.filter((c) => !first.includes(c)).slice(0, 2).map((c) => { const s = clause(c, locale, name, t); return s.charAt(0).toUpperCase() + s.slice(1); });
+};
+
+export const TAG_NAMES: Record<FitTag, Pair> = {
+  engage: { ar: 'بداية فايت', en: 'Engage' },
+  cc: { ar: 'تحكم CC', en: 'CC' },
+  peel: { ar: 'حماية الرامي', en: 'Protects the carry' },
+  front: { ar: 'فرونت لاين', en: 'Frontline' },
+  heal: { ar: 'هيل ودروع', en: 'Heals and shields' },
+  burst: { ar: 'ضرر مفاجئ', en: 'Burst' },
+  dps: { ar: 'ضرر مستمر', en: 'Steady damage' },
+  dive: { ar: 'دخول على الخلفي', en: 'Dives the back line' },
+  poke: { ar: 'ضرر من بعيد', en: 'Damage from range' },
+  push: { ar: 'ضغط لاينات', en: 'Lane pressure' },
+  shred: { ar: 'بيكسر التانكات', en: 'Melts tanks' },
+  mobile: { ar: 'حركة سريعة', en: 'Mobile' },
+  magic: { ar: 'ضرر ماجيك', en: 'Magic damage' },
+  late: { ar: 'قوي آخر الجيم', en: 'Late game' },
 };
 
 export const SYNERGY_NAMES: Record<SynergyKind, Pair> = {

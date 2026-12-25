@@ -67,7 +67,7 @@ export default function NewPostScreen() {
 
   return (
     <GradientBackground>
-      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <KeyboardAvoidingView behavior="padding" style={styles.flex}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <BackHeader title={isAr ? 'كوميكس جديد' : 'New comic'} subtitle={isAr ? 'بينزل بعد مراجعة الفريق' : 'Published after our review'} />

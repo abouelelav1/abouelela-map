@@ -34,7 +34,7 @@ function Unit({ id, at, down, size }: { id: UnitId; at: Spot; down: boolean; siz
   const u = UNITS[id];
   return (
     <Animated.View style={[styles.token, { backgroundColor: u.enemy ? ac.red : ac.blue }, style]}>
-      <RoleIcon role={u.role} size={16} color={ac.surface} />
+      <RoleIcon role={u.role} size={16} color={ac.text} />
     </Animated.View>
   );
 }
@@ -98,16 +98,16 @@ export function PlayMap({ play }: { play: Play }) {
           </Pressable>
         ))}
       </View>
-      <AcText face="semibold" size={18} color={ac.surface} style={styles.text} live>{`${step + 1}. ${current.text}`}</AcText>
+      <AcText face="semibold" size={18} color={ac.text} style={styles.text} live>{`${step + 1}. ${current.text}`}</AcText>
       <View style={styles.controls}>
         <Pressable onPress={() => go(step - 1)} disabled={step === 0} accessibilityRole="button" accessibilityLabel="الخطوة اللي قبلها" style={[styles.control, step === 0 && styles.off]}>
-          <Back size={24} color={ac.surface} />
+          <Back size={24} color={ac.text} />
         </Pressable>
         <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={ended ? 'شغّل من الأول' : playing ? 'وقّف' : 'شغّل'} style={[styles.control, styles.main]}>
-          <PlayButton size={24} color={ac.ink} />
+          <PlayButton size={24} color={ac.bg} />
         </Pressable>
         <Pressable onPress={() => go(step + 1)} disabled={ended} accessibilityRole="button" accessibilityLabel="الخطوة اللي بعدها" style={[styles.control, ended && styles.off]}>
-          <Next size={24} color={ac.surface} />
+          <Next size={24} color={ac.text} />
         </Pressable>
       </View>
     </View>
@@ -115,17 +115,17 @@ export function PlayMap({ play }: { play: Play }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { backgroundColor: ac.forest, borderRadius: acRadius, padding: 12, gap: 10 },
+  panel: { backgroundColor: ac.panel, borderRadius: acRadius, padding: 12, gap: 10 },
   // Map coordinates start at the left in both languages.
   map: { direction: 'ltr', width: '100%', aspectRatio: 1 },
-  token: { position: 'absolute', left: 0, top: 0, width: TOKEN, height: TOKEN, borderRadius: TOKEN / 2, borderWidth: 2, borderColor: ac.surface, alignItems: 'center', justifyContent: 'center' },
+  token: { position: 'absolute', left: 0, top: 0, width: TOKEN, height: TOKEN, borderRadius: TOKEN / 2, borderWidth: 2, borderColor: ac.text, alignItems: 'center', justifyContent: 'center' },
   focus: { position: 'absolute', width: 56, height: 56, borderRadius: 28, borderWidth: 4, borderColor: ac.gold },
   dots: { flexDirection: 'row', gap: 6 },
   dotHit: { flex: 1, height: 24, justifyContent: 'center' },
-  dot: { height: 6, borderRadius: 3, backgroundColor: ac.forest2 },
+  dot: { height: 6, borderRadius: 3, backgroundColor: ac.panel2 },
   text: { minHeight: 96 },
   controls: { flexDirection: 'row', justifyContent: 'center', gap: 12 },
-  control: { width: 52, height: 48, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.forest2 },
+  control: { width: 52, height: 48, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.panel2 },
   main: { width: 84, backgroundColor: ac.gold },
   off: { opacity: 0.4 },
 });

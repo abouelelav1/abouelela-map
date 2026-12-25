@@ -115,6 +115,7 @@ export default function DraftScreen() {
                   {tactics.ours.needs.slice(0, 4).map((n) => <Tag key={n} label={NEED_NAMES[n][locale]} color={colors.goldHighlight} />)}
                 </View>
               ) : null}
+              <Text style={styles.fitNote}>{locale === 'ar' ? 'نسبة التوافق تقديرنا لمدى فايدة البطل لتشكيلتك دلوقتي، مش نسبة فوز.' : 'Fit is our estimate of how much a hero helps your lineup now. It is not a win rate.'}</Text>
               {tactics.picks.map((p, i) => (
                 <Animated.View key={p.heroId} entering={FadeInDown.delay(i * 40).duration(240)} layout={LinearTransition}>
                   <TacticalPickCard pick={p} hero={heroById.get(p.heroId)} heroById={heroById} kind="pick" onApply={() => add('allies', p.heroId, true)} />
@@ -308,6 +309,7 @@ const Notice = ({ text }: { text: string }) => (
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  fitNote: { color: colors.textSecondary, fontSize: 12, textAlign: 'left' },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   pressed: { opacity: 0.8 },
   reset: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border },

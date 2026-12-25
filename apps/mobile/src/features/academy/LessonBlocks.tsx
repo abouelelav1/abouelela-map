@@ -25,7 +25,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
           case 'rule':
             return (
               <View key={i} style={styles.rule}>
-                <AcText face="bold" size={18}>{b.x}</AcText>
+                <AcText face="bold" size={18} color={ac.bg}>{b.x}</AcText>
               </View>
             );
           case 'list':
@@ -33,7 +33,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
               <View key={i} style={styles.list}>
                 {b.items.map((item, n) => (
                   <View key={item} style={styles.item}>
-                    <AcText face="bold" size={17} color={ac.moss} style={styles.marker}>{b.ordered ? `${n + 1}.` : '•'}</AcText>
+                    <AcText face="bold" size={17} color={ac.purpleLight} style={styles.marker}>{b.ordered ? `${n + 1}.` : '•'}</AcText>
                     <AcText size={17} style={styles.flex}>{item}</AcText>
                   </View>
                 ))}
@@ -54,7 +54,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
                     <AcText face="bold" size={17}>{row[0]}</AcText>
                     {row.slice(1).map((cell, c) => (
                       <AcText key={c} size={15}>
-                        <AcText face="semibold" size={15} color={ac.moss}>{`${b.head[c + 1]}: `}</AcText>
+                        <AcText face="semibold" size={15} color={ac.purpleLight}>{`${b.head[c + 1]}: `}</AcText>
                         {cell}
                       </AcText>
                     ))}
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   item: { flexDirection: 'row', gap: 8 },
   marker: { width: 22 },
   flex: { flex: 1 },
-  table: { borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.surface },
+  table: { borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.panel },
   tableRow: { padding: 14, gap: 2 },
   line: { borderTopWidth: 1, borderTopColor: ac.line },
 });

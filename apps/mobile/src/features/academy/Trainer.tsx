@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, Share, StyleSheet, View } from 'react-native';
@@ -45,19 +46,19 @@ const EMPTY: Board = { slots: Array.from({ length: SLOTS }, () => null), left: D
 function CreepArt({ siege }: { siege: boolean }) {
   return siege ? (
     <Svg width={100} height={80} viewBox="0 0 80 64">
-      <G stroke={ac.ink} strokeWidth={3.5} strokeLinejoin="round">
+      <G stroke={ac.outline} strokeWidth={3.5} strokeLinejoin="round">
         <Path d="M14 40H62L56 24H30Z" fill={ac.red} />
-        <Path d="M34 26L6 12L4 22L28 36Z" fill={ac.mint} />
+        <Path d="M34 26L6 12L4 22L28 36Z" fill={ac.soft} />
         <Circle cx={26} cy={48} r={11} fill={ac.gold} />
         <Circle cx={54} cy={48} r={11} fill={ac.gold} />
       </G>
     </Svg>
   ) : (
     <Svg width={80} height={80} viewBox="0 0 64 64">
-      <G stroke={ac.ink} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round">
+      <G stroke={ac.outline} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round">
         <Path d="M18 60V40Q18 32 32 32Q46 32 46 40V60Z" fill={ac.red} />
-        <Path d="M16 30Q16 10 32 10Q48 10 48 30Z" fill={ac.mint} />
-        <Path d="M20 30H44V38H20Z" fill={ac.ink} />
+        <Path d="M16 30Q16 10 32 10Q48 10 48 30Z" fill={ac.soft} />
+        <Path d="M20 30H44V38H20Z" fill={ac.bg} />
         <Path d="M32 10V3" />
         <Path d="M54 58V22" />
         <Path d="M54 22L49 14L54 6L59 14Z" fill={ac.gold} />
@@ -81,14 +82,14 @@ function Slot({ index, view, effect, disabled, onHit }: { index: number; view: S
     >
       {effect ? (
         <Animated.View key={effect.key} exiting={FadeOutUp.duration(500)} style={styles.effect} pointerEvents="none">
-          <AcText face="display" size={28} color={effect.gold ? ac.gold : ac.surface}>{effect.text}</AcText>
+          <AcText face="display" size={28} color={effect.gold ? ac.gold : ac.text}>{effect.text}</AcText>
         </Animated.View>
       ) : null}
       {view ? (
         <>
           <CreepArt siege={view.siege} />
           <View style={styles.bar}>
-            <View style={[styles.hp, { width: `${Math.max(0, (view.hp / view.maxHp) * 100)}%`, backgroundColor: ready ? ac.gold : ac.red }]} />
+            <LinearGradient colors={ready ? ['#FFE29A', '#F59E0B'] : ['#FF8A7A', '#DC2626']} style={[styles.hp, { width: `${Math.max(0, (view.hp / view.maxHp) * 100)}%` }]} />
             <View style={[styles.mark, { left: `${(DAMAGE / view.maxHp) * 100}%` }]} />
           </View>
         </>
@@ -209,8 +210,8 @@ export function Trainer() {
       <View style={styles.stats}>
         {stats.map(([label, value], i) => (
           <View key={label} style={styles.flex}>
-            <AcText size={14} color={ac.mint}>{label}</AcText>
-            <AcText face="display" size={28} color={i === 1 ? ac.gold : ac.surface}>{String(value)}</AcText>
+            <AcText size={14} color={ac.soft}>{label}</AcText>
+            <AcText face="display" size={28} color={i === 1 ? ac.gold : ac.text}>{String(value)}</AcText>
           </View>
         ))}
       </View>
@@ -224,22 +225,22 @@ export function Trainer() {
           <View style={styles.cover}>
             {phase === 'countdown' ? <AcText face="display" size={90} color={ac.gold}>{String(count)}</AcText> : null}
             {phase === 'loading' || phase === 'saving' ? (
-              <AcText face="semibold" size={18} color={ac.surface}>{phase === 'loading' ? 'بنجهّز الجولة…' : 'بنسجّل النتيجة…'}</AcText>
+              <AcText face="semibold" size={18} color={ac.text}>{phase === 'loading' ? 'بنجهّز الجولة…' : 'بنسجّل النتيجة…'}</AcText>
             ) : null}
             {phase === 'idle' ? (
               <>
-                <AcText size={17} color={ac.surface} style={styles.center}>
+                <AcText size={17} color={ac.text} style={styles.center}>
                   استنى شريط الدم يعدّي الخط الأبيض ويقلب أصفر، وبعدين المس الجندي. الجولة 40 ثانية.
                 </AcText>
                 <AcButton label="ابدأ الجولة" onPress={() => void begin()} />
-                {typeof best.data === 'number' ? <AcText color={ac.mint}>{`أحسن نتيجة ليك: ${best.data}`}</AcText> : null}
+                {typeof best.data === 'number' ? <AcText color={ac.soft}>{`أحسن نتيجة ليك: ${best.data}`}</AcText> : null}
                 {error ? <AcText face="semibold" color={ac.gold} style={styles.center} live>{error}</AcText> : null}
               </>
             ) : null}
             {phase === 'done' && result ? (
               <>
                 <AcText face="display" size={56} color={ac.gold} live>{String(result.gold)}</AcText>
-                <AcText size={17} color={ac.surface} style={styles.center}>{`ذهب، من ${result.lastHits} ضربة أخيرة من أصل ${result.total}`}</AcText>
+                <AcText size={17} color={ac.text} style={styles.center}>{`ذهب، من ${result.lastHits} ضربة أخيرة من أصل ${result.total}`}</AcText>
                 {result.record ? <AcText face="bold" color={ac.gold}>دي أحسن نتيجة ليك!</AcText> : null}
                 {result.note ? <AcText color={ac.gold} style={styles.center}>{result.note}</AcText> : null}
                 <View style={styles.actions}>
@@ -247,13 +248,13 @@ export function Trainer() {
                   <AcButton
                     label="تحدّى صاحبك"
                     tone="line"
-                    color={ac.surface}
+                    color={ac.text}
                     onPress={() => void Share.share({ message: `جمعت ${result.gold} ذهب في تدريب الضربة الأخيرة على MOBA PRO. تقدر تعدّيني؟` }).catch(() => undefined)}
                   />
                 </View>
                 {userId ? null : (
                   <Pressable onPress={() => router.push('/auth/register')} accessibilityRole="link" style={styles.link}>
-                    <AcText face="bold" color={ac.surface} style={styles.underline}>اعمل حساب عشان نتيجتك تدخل الترتيب</AcText>
+                    <AcText face="bold" color={ac.text} style={styles.underline}>اعمل حساب عشان نتيجتك تدخل الترتيب</AcText>
                   </Pressable>
                 )}
               </>
@@ -266,18 +267,18 @@ export function Trainer() {
 }
 
 const styles = StyleSheet.create({
-  panel: { backgroundColor: ac.forest, borderRadius: acRadius, padding: 12, gap: 10 },
+  panel: { backgroundColor: ac.panel, borderRadius: acRadius, padding: 12, gap: 10 },
   stats: { flexDirection: 'row', gap: 8 },
   flex: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  slot: { width: '48%', flexGrow: 1, height: 164, alignItems: 'center', justifyContent: 'flex-end', gap: 8, padding: 12, borderRadius: acRadius, borderWidth: 2, borderColor: ac.forest2, backgroundColor: '#1C4937' },
-  slotReady: { borderColor: ac.gold, backgroundColor: ac.forest2 },
+  slot: { width: '48%', flexGrow: 1, height: 164, alignItems: 'center', justifyContent: 'flex-end', gap: 8, padding: 12, borderRadius: acRadius, borderWidth: 2, borderColor: ac.panel2, backgroundColor: ac.arena },
+  slotReady: { borderColor: ac.goldLight, backgroundColor: ac.goldSoft, boxShadow: '0 0 18px rgba(245,158,11,0.55)' },
   effect: { position: 'absolute', top: 8, zIndex: 2 },
   // Health empties the same way in both languages.
-  bar: { direction: 'ltr', width: '100%', maxWidth: 160, height: 16, borderRadius: 3, backgroundColor: ac.ink, padding: 2, justifyContent: 'center' },
-  hp: { height: 12, borderRadius: 2 },
-  mark: { position: 'absolute', top: -4, bottom: -4, width: 3, backgroundColor: ac.surface },
-  cover: { ...StyleSheet.absoluteFill, borderRadius: acRadius, backgroundColor: 'rgba(14,33,28,0.93)', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 },
+  bar: { direction: 'ltr', width: '100%', maxWidth: 160, height: 20, borderRadius: 5, borderWidth: 1.5, borderColor: ac.purpleLight, backgroundColor: ac.bg, padding: 2, justifyContent: 'center' },
+  hp: { height: 13, borderRadius: 3 },
+  mark: { position: 'absolute', top: -4, bottom: -4, width: 3, borderRadius: 2, backgroundColor: ac.text },
+  cover: { ...StyleSheet.absoluteFill, borderRadius: acRadius, backgroundColor: 'rgba(9,9,15,0.92)', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 },
   center: { textAlign: 'center' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
   link: { minHeight: 44, justifyContent: 'center' },

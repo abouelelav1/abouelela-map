@@ -8,7 +8,7 @@ import { getRole, ROLES, type Role, type RolePlan } from '@/domain/academy/roles
 import { usePremium, usePro } from '@/features/academy/hooks';
 import { PremiumState } from '@/features/academy/PremiumState';
 import { ProLock } from '@/features/academy/ProLock';
-import { roleText } from '@/features/academy/RolePosters';
+import { roleColor } from '@/features/academy/RolePosters';
 import { ac, acRadius } from '@/features/academy/theme';
 import { AcButton, AcScreen, AcText } from '@/features/academy/ui';
 import { useLocale } from '@/hooks/useLocale';
@@ -32,7 +32,7 @@ function Points({ title, items, good }: { title: string; items: string[]; good: 
       <AcText face="display" size={26} header>{title}</AcText>
       {items.map((x) => (
         <View key={x} style={styles.point}>
-          {good ? <Check size={22} color={ac.moss} /> : <X size={22} color={ac.redDeep} />}
+          {good ? <Check size={22} color={ac.gold} /> : <X size={22} color={ac.redDeep} />}
           <AcText style={styles.flex}>{x}</AcText>
         </View>
       ))}
@@ -43,7 +43,7 @@ function Points({ title, items, good }: { title: string; items: string[]; good: 
 function Steps({ items }: { items: string[] }) {
   return items.map((x, i) => (
     <View key={x} style={styles.point}>
-      <AcText face="bold" color={ac.moss}>{`${i + 1}.`}</AcText>
+      <AcText face="bold" color={ac.purpleLight}>{`${i + 1}.`}</AcText>
       <AcText style={styles.flex}>{x}</AcText>
     </View>
   ));
@@ -54,7 +54,7 @@ function Plan({ slug }: { slug: string }) {
   if (!plan.data) return <PremiumState failed={plan.isError} onRetry={() => void plan.refetch()} />;
   return plan.data.plan.map((p) => (
     <View key={p.phase} style={styles.block}>
-      <AcText face="display" size={22} color={ac.moss}>{p.phase}</AcText>
+      <AcText face="display" size={22} color={ac.purpleLight}>{p.phase}</AcText>
       <Steps items={p.steps} />
     </View>
   ));
@@ -64,19 +64,19 @@ function RoleDetail({ role }: { role: Role }) {
   const { locale } = useLocale();
   const { pro } = usePro();
   const heroes = useHeroes({ roles: [role.slug] });
-  const color = roleText(role);
+  const color = roleColor(role);
   return (
     <AcScreen
       title={role.name}
       hero={
-        <View style={[styles.poster, { backgroundColor: role.ink }]}>
+        <View style={[styles.poster, { borderColor: color }]}>
           <View style={styles.art}>
             <RoleIcon role={role.slug} size={130} color={color} />
           </View>
           <AcText face="display" size={24} color={color}>{role.line}</AcText>
-          <AcText color={color}>{role.job}</AcText>
-          <AcText face="semibold" color={color}>{`بيكسب على: ${role.beats}`}</AcText>
-          <AcText face="semibold" color={color}>{`بيخسر من: ${role.losesTo}`}</AcText>
+          <AcText>{role.job}</AcText>
+          <AcText face="semibold" color={ac.soft}>{`بيكسب على: ${role.beats}`}</AcText>
+          <AcText face="semibold" color={ac.soft}>{`بيخسر من: ${role.losesTo}`}</AcText>
         </View>
       }
     >
@@ -117,8 +117,8 @@ function RoleDetail({ role }: { role: Role }) {
       </View>
       <View style={styles.wrap}>
         {ROLES.filter((r) => r.slug !== role.slug).map((r) => (
-          <Pressable key={r.slug} onPress={() => router.replace(`/academy/roles/${r.slug}` as Href)} accessibilityRole="button" style={[styles.hero, { backgroundColor: r.ink, borderColor: r.ink }]}>
-            <AcText face="bold" color={roleText(r)}>{r.name}</AcText>
+          <Pressable key={r.slug} onPress={() => router.replace(`/academy/roles/${r.slug}` as Href)} accessibilityRole="button" style={[styles.hero, { borderColor: roleColor(r) }]}>
+            <AcText face="bold" color={roleColor(r)}>{r.name}</AcText>
           </Pressable>
         ))}
       </View>
@@ -127,12 +127,12 @@ function RoleDetail({ role }: { role: Role }) {
 }
 
 const styles = StyleSheet.create({
-  poster: { borderRadius: acRadius, padding: 16, gap: 4 },
+  poster: { borderWidth: 1.5, backgroundColor: ac.arena, borderRadius: acRadius, padding: 16, gap: 4 },
   art: { alignItems: 'center', paddingVertical: 10 },
   block: { gap: 10 },
   point: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   flex: { flex: 1 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  hero: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.surface },
+  hero: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.panel },
   name: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: ac.line, paddingVertical: 6 },
 });

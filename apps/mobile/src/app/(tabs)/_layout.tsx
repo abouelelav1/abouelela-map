@@ -175,7 +175,8 @@ export default function TabsLayout() {
         headerShown: false,
         sceneStyle: {
           backgroundColor: colors.background,
-          paddingBottom: BAR_HEIGHT + Math.max(insets.bottom, 8) + 12,
+          // Clear of the bar and of the Draft hexagon that rises above it.
+          paddingBottom: BAR_HEIGHT + Math.max(insets.bottom, 8) + 10 + 24,
         },
       }}
     >

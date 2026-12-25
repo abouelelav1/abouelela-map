@@ -26,7 +26,7 @@ export default function LearnScreen() {
                 <Pressable key={lesson.slug} onPress={() => router.push(`/academy/learn/${lesson.slug}` as Href)} accessibilityRole="button" style={styles.row}>
                   <View style={styles.rail}>
                     <View style={[styles.tower, passed && styles.passed, !passed && locked && styles.locked]}>
-                      {passed ? <Check size={24} color={ac.surface} /> : locked ? <Lock size={20} color={ac.muted} /> : <AcText face="display" size={22} color={ac.gold}>{String(n)}</AcText>}
+                      {passed ? <Check size={24} color={ac.text} /> : locked ? <Lock size={20} color={ac.muted} /> : <AcText face="display" size={22} color={ac.gold}>{String(n)}</AcText>}
                     </View>
                     {i < list.length - 1 ? <View style={styles.lane} /> : null}
                   </View>
@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
   level: { gap: 4 },
   row: { flexDirection: 'row', gap: 14 },
   rail: { alignItems: 'center' },
-  tower: { width: 48, height: 48, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.ink },
-  passed: { backgroundColor: ac.moss },
+  tower: { width: 48, height: 48, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.bg },
+  passed: { backgroundColor: ac.purple },
   locked: { backgroundColor: ac.line },
   lane: { flex: 1, width: 6, backgroundColor: ac.line },
   text: { flex: 1, paddingBottom: 18 },

@@ -46,14 +46,14 @@ export default function AcademyHome() {
                 accessibilityState={{ selected: r.id === active }}
                 style={[styles.chip, r.id === active && styles.chipOn]}
               >
-                <AcText face="semibold" color={r.id === active ? ac.ink : ac.surface}>{r.name}</AcText>
+                <AcText face="semibold" color={r.id === active ? ac.bg : ac.text}>{r.name}</AcText>
               </Pressable>
             ))}
           </View>
           {region ? (
             <View style={styles.region}>
-              <AcText face="display" size={24} color={ac.surface} live>{region.name}</AcText>
-              <AcText color={ac.mint}>{region.what}</AcText>
+              <AcText face="display" size={24} color={ac.text} live>{region.name}</AcText>
+              <AcText color={ac.soft}>{region.what}</AcText>
               <AcText face="semibold" color={ac.gold}>{region.tip}</AcText>
             </View>
           ) : null}
@@ -102,10 +102,10 @@ export default function AcademyHome() {
 
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, justifyContent: 'center', borderRadius: acRadius, paddingHorizontal: 14, backgroundColor: ac.forest2 },
+  chip: { minHeight: 44, justifyContent: 'center', borderRadius: acRadius, paddingHorizontal: 14, backgroundColor: ac.panel2 },
   chipOn: { backgroundColor: ac.gold },
   region: { minHeight: 150 },
-  section: { flexGrow: 1, minWidth: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.surface, paddingHorizontal: 12 },
-  pressed: { borderColor: ac.moss, opacity: 0.9 },
+  section: { flexGrow: 1, minWidth: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.panel, paddingHorizontal: 12 },
+  pressed: { borderColor: ac.purpleLight, opacity: 0.9 },
   block: { gap: 10 },
 });

@@ -24,8 +24,8 @@ export default function ProScreen() {
         <AcText>أول الجيم ونصه وآخره للأدوار الخمسة.</AcText>
       </View>
       <View style={styles.status}>
-        <AcText face="display" size={24} color={ac.surface}>{pro ? 'البرو مفتوح عندك' : 'الاشتراك لسه متفتحش'}</AcText>
-        <AcText color={ac.mint}>
+        <AcText face="display" size={24} color={ac.text}>{pro ? 'البرو مفتوح عندك' : 'الاشتراك لسه متفتحش'}</AcText>
+        <AcText color={ac.soft}>
           {pro
             ? until ? `شغال لحد ${new Date(until).toLocaleDateString('ar-EG-u-nu-latn')}.` : 'كل المحتوى مفتوح ليك.'
             : 'هيبقى من خلال Google Play لما التطبيق ينزل على المتجر.'}
@@ -39,5 +39,5 @@ const styles = StyleSheet.create({
   block: { gap: 8 },
   link: { minHeight: 44, justifyContent: 'center' },
   underline: { textDecorationLine: 'underline', textDecorationColor: ac.gold },
-  status: { backgroundColor: ac.forest, borderRadius: acRadius, padding: 20, gap: 6 },
+  status: { backgroundColor: ac.panel, borderRadius: acRadius, padding: 20, gap: 6 },
 });
