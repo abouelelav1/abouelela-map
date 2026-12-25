@@ -14,6 +14,7 @@ import { gameAsset, skillAsset } from '@/assets';
 import { QuickViewSheet, type QuickViewTarget } from '@/components/QuickViewSheet';
 import { EmptyState, ErrorState, HeroArtwork, HeroAvatar, RatingRing, SkeletonBlock, SkeletonCard } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
+import { useTabInSight } from '@/components/ui/useTabInSight';
 import { useCountersFor, useHero, useHeroBuilds, useHeroSkills } from '@/db';
 import { patchMetaBadge, displayTier } from '@/domain/heroes/radar';
 import { useMyProfile, useToggleFavoriteHero } from '@/features/account/hooks';
@@ -263,13 +264,14 @@ function HeroBanner({ hero, topInset, isAr }: { hero: Hero; topInset: number; is
 
 /** Bilingual tabs with a gold underline. */
 function TabBar({ tab, onChange, isAr }: { tab: Tab; onChange: (t: Tab) => void; isAr: boolean }) {
+  const { strip, place } = useTabInSight<Tab>(tab);
   return (
     <View style={styles.tabsWrap}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
+      <ScrollView {...strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
         {TABS.map((t) => {
           const on = t.key === tab;
           return (
-            <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.tab}>
+            <Pressable key={t.key} onLayout={place(t.key)} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.tab}>
               <Text style={[styles.tabAr, on && styles.tabOn]}>{isAr ? t.ar : t.en}</Text>
               <Text numeric style={[styles.tabEn, on && styles.tabOn]}>
                 {isAr ? t.en : t.ar}

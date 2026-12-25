@@ -136,7 +136,7 @@ export function SkinsStrip({ hero, isAr, onAll }: { hero: Hero; isAr: boolean; o
   if (!skins.isPending && list.length === 0) return null;
   return (
     <View style={styles.block}>
-      <PanelTitle ar="الاسكنز المتاحة" en="Available skins" trailing={`(${list.length})`} onPress={onAll} isAr={isAr} />
+      <PanelTitle ar="الاسكنز المتاحة" en="Available skins" trailing={skins.isPending ? undefined : `(${list.length})`} onPress={onAll} isAr={isAr} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.skinRow}>
         {list.slice(0, 10).map((g) => (
           <SkinCard key={g.skin.id} skin={g.skin} recolours={g.recolours.length} isAr={isAr} />

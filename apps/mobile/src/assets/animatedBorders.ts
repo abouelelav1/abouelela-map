@@ -4,6 +4,10 @@ export const animatedBorders: Readonly<Record<string, { animated: number; still:
     animated: require('../../assets/cosmetics/animated/border_queen_of_ice_animated.webp') as number,
     still: require('../../assets/cosmetics/animated/border_queen_of_ice_static.png') as number,
   },
+  border_haneen: {
+    animated: require('../../assets/cosmetics/animated/border_haneen_animated.webp') as number,
+    still: require('../../assets/cosmetics/animated/border_haneen_static.png') as number,
+  },
   border_admin: {
     animated: require('../../assets/cosmetics/animated/border_admin_animated.webp') as number,
     still: require('../../assets/cosmetics/animated/border_admin_static.png') as number,

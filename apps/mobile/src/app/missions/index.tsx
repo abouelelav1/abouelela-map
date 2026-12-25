@@ -5,7 +5,6 @@ import { router, type Href } from 'expo-router';
 import { CheckCircle2, Flame, Gift, Sparkles, Star, Target } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
     Platform,
   Pressable,
   RefreshControl,
@@ -23,6 +22,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { SkeletonList } from '@/components/ui/SkeletonCard';
 import {
   getMissionProgressPercent,
   getMissionState,
@@ -258,17 +258,15 @@ export default function MissionsScreen() {
           </View>
 
           {query.isPending ? (
-            <View style={styles.centerBox}>
-              <ActivityIndicator size="large" color={colors.goldHighlight} />
-            </View>
+            <SkeletonList count={4} accessibilityLabel={isAr ? 'بنحمّل المهام' : 'Loading missions'} />
           ) : loadFailed ? (
             <ErrorState onRetry={() => void query.refetch()} />
           ) : visibleMissions.length === 0 ? (
             <GradientCard contentStyle={styles.centerBox}>
               <Target size={30} color={colors.textSecondary} />
-              <Text style={styles.emptyTitle}>{isAr ? 'لا توجد مهام في هذا القسم حالياً' : 'No missions in this tab yet'}</Text>
+              <Text style={styles.emptyTitle}>{isAr ? 'مفيش مهام هنا دلوقتي' : 'No missions in this tab yet'}</Text>
               <Text style={styles.muted}>
-                {isAr ? 'سيتم تفعيل مهام جديدة من إدارة MOBA PRO قريباً.' : 'New missions will appear here once published.'}
+                {isAr ? 'هننزل مهام جديدة قريب.' : 'New missions will appear here once published.'}
               </Text>
             </GradientCard>
           ) : (
@@ -324,7 +322,7 @@ export default function MissionsScreen() {
                     ) : state === 'claimed' ? (
                       <View style={styles.claimedBadge}>
                         <CheckCircle2 size={15} color={colors.success} />
-                        <Text style={styles.claimedText}>{isAr ? 'تم استلام المكافأة ✓' : 'Reward Claimed ✓'}</Text>
+                        <Text style={styles.claimedText}>{isAr ? 'المكافأة اتستلمت' : 'Reward claimed'}</Text>
                       </View>
                     ) : (
                       <>

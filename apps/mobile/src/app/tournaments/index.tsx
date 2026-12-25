@@ -195,12 +195,12 @@ export default function TournamentsListScreen() {
                     ? 'مفيش بطولات بالفلتر ده'
                     : 'No tournaments match these filters'
                   : isAr
-                    ? 'لا توجد بطولات حالياً'
+                    ? 'مفيش بطولات دلوقتي'
                     : 'No tournaments yet'}
               </Text>
               <Text style={styles.muted}>
                 {isAr
-                  ? 'سيتم الإعلان عن البطولات القادمة قريباً من إدارة MOBA PRO.'
+                  ? 'هنعلن عن البطولات الجاية قريب.'
                   : 'Upcoming tournaments will appear here as soon as they are published.'}
               </Text>
             </GradientCard>

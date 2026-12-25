@@ -19,7 +19,7 @@ const ERROR_MESSAGES: Record<TournamentActionError, { ar: string; en: string }> 
   signed_out: { ar: 'سجل دخولك أولاً للمشاركة في البطولات.', en: 'Please sign in first.' },
   verification_required: { ar: 'لازم توثّق حسابك قبل التسجيل.', en: 'Verify your account before you register.' },
   roster_unverified: { ar: 'فيه لاعيبة في الفريق مش موثّقين. لازم التشكيلة الأساسية كلها تكون موثّقة.', en: 'All main team roster players must be verified.' },
-  registration_closed: { ar: 'التسجيل في هذه البطولة مغلق حالياً.', en: 'Registration is currently closed.' },
+  registration_closed: { ar: 'التسجيل في البطولة دي مقفول دلوقتي.', en: 'Registration is currently closed.' },
   tournament_full: { ar: 'اكتمل العدد الأقصى للمشاركين في البطولة.', en: 'This tournament is full.' },
   already_registered: { ar: 'أنت (أو أحد لاعبي الفريق) مسجل بالفعل في البطولة.', en: 'Already registered in this tournament.' },
   team_incomplete: { ar: 'الفريق يحتاج 5 لاعبين أساسيين على الأقل للتسجيل.', en: 'Your team needs at least 5 main players.' },

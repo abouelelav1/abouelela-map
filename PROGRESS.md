@@ -675,3 +675,12 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Gifts:** the player's page has a list of pictures with search and types. `admin_grant_cosmetics` gives all the chosen items or none, and the player gets one notification.
 - **Migration 059** before the merge. JavaScript and pictures only (927 of 930), so OTA to 1.2.0 is enough.
 - **Checked:** all five checks; both frames in the web build (AR, EN, reduced motion); the gift list in a local dashboard with made-up data. Not tested on a phone.
+
+## Moving borders, gear that shows, and fixes from the owner's 8-minute video (2026-12-25)
+- **Crash fixed** (Sentry ABOUELELA-MAP-4, 4 times): leaving the guide. An effect without braces returned the store's answer, and React ran it as a clean-up. Four such effects fixed; ESLint now refuses new ones.
+- **Every border moves:** `BorderLife` adds a soft band of light, twinkling stones and each border's own particles over the existing picture, on the UI thread and with no new files. In lists only the light runs; it stops on hidden screens and for "less motion". A test fails if a new border has no motion.
+- **Haneen frame** (`border-haneen`, migration 060): a personal gift (`giftOnly`), seen in the shop only by who has it; given from the admin gift list. Migration 060 goes live **after** the OTA, because older bundles do not know `giftOnly`.
+- **Gear shows on the character:** trying a piece on lifts the skin or stage; putting it on or buying it takes the skin off and says so.
+- **Sizes:** stage wings and swords are kept inside the character's box (no longer cut by the slots or the shop's edge); mecha, void and valkyrie match the other bodies; bigger wings and weapon on the gear warrior.
+- Shop: all borders are in the borders tab. Hero page: the chosen tab scrolls into view. Counter page: back button and hero name stay on a solid bar. No "(0)" skins while loading; missions load with skeletons. Formal Arabic changed to Egyptian on 12 screens.
+- JavaScript and pictures only (930 of 930 update pictures: **no free slot left**), so OTA to 1.2.0 is enough. Checked on the web build in Arabic and English, not on a phone.

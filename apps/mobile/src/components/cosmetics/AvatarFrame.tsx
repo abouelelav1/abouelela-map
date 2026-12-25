@@ -11,6 +11,7 @@ import { FRAME_BOX, fitFrame, fitOrnate, isOrnate, type FrameFit } from '@/domai
 import { colors } from '@/theme';
 
 import { AnimatedAvatarBorder, type BorderIntensity } from './AnimatedAvatarBorder';
+import { BorderLife } from './BorderLife';
 
 const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
 
@@ -38,11 +39,11 @@ export function AvatarFrame(props: AvatarFrameProps) {
 }
 
 /** Square forged frame from the gear sheet or a pack, with the picture in the middle of its opening. */
-function SquareFrame({ size, children, config, rarity = 'common' }: AvatarFrameProps & { config: CosmeticPreviewConfig }) {
+function SquareFrame({ size, children, config, rarity = 'common', intensity }: AvatarFrameProps & { config: CosmeticPreviewConfig }) {
   const outer = size * FRAME_BOX;
   const fit = fitFrame(config.layerAssetUrl ? null : (config.art ?? `frame-${rarity}`), outer);
   return (
-    <FittedFrame outer={outer} fit={fit} corner={fit.photo * 0.08} glow={config.glow} art={<GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={fit.art} />}>
+    <FittedFrame outer={outer} fit={fit} corner={fit.photo * 0.08} glow={config.glow} art={<BorderLife art={config.art ?? `frame-${rarity}`} size={fit.art} intensity={intensity} draw={(tint) => <GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={fit.art} tint={tint} />} />}>
       {children}
     </FittedFrame>
   );
@@ -52,21 +53,21 @@ function SquareFrame({ size, children, config, rarity = 'common' }: AvatarFrameP
 function MovingFrame({ size, children, art, intensity }: AvatarFrameProps & { art: string }) {
   const fit = fitOrnate(art, size * FRAME_BOX);
   return (
-    <View style={{ width: fit.art, height: fit.art, direction: 'ltr' }}>
+    <View style={{ width: fit.art, height: fit.tall, direction: 'ltr' }}>
       <View style={[styles.avatar, { width: fit.photo, height: fit.photo, borderRadius: fit.photo / 2, top: fit.top, left: fit.left }]}>{children}</View>
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <AnimatedAvatarBorder art={art} size={fit.art} intensity={intensity} />
+        <AnimatedAvatarBorder art={art} size={fit.art} tall={fit.tall} intensity={intensity} />
       </View>
     </View>
   );
 }
 
 /** Bundled round artwork: avatar in the middle of its opening, transparent PNG frame on top. */
-function ImageFrame({ size, children, image, slug }: AvatarFrameProps & { image: AssetSource }) {
+function ImageFrame({ size, children, image, slug, intensity }: AvatarFrameProps & { image: AssetSource }) {
   const outer = size * FRAME_BOX;
   const fit = fitFrame(slug, outer);
   return (
-    <FittedFrame outer={outer} fit={fit} corner={fit.photo / 2} art={<Image source={image} style={{ width: fit.art, height: fit.art }} contentFit="contain" accessible={false} />}>
+    <FittedFrame outer={outer} fit={fit} corner={fit.photo / 2} art={<BorderLife art={slug ?? ''} size={fit.art} intensity={intensity} draw={(tint) => <Image source={image} style={{ width: fit.art, height: fit.art }} contentFit="contain" tintColor={tint} accessible={false} />} />}>
       {children}
     </FittedFrame>
   );

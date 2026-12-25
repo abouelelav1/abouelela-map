@@ -38,6 +38,8 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+      // An effect written without braces returns whatever it calls; React then runs that as the clean-up and the screen crashes.
+      'no-restricted-syntax': ['error', { selector: "CallExpression[callee.name=/^use(Layout|Insertion|Focus)?Effect$/] > ArrowFunctionExpression.arguments:first-child[body.type!=/^(BlockStatement|ArrowFunctionExpression)$/]", message: 'Put the body of an effect in braces.' }],
     },
   },
   {

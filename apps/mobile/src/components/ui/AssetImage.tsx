@@ -46,7 +46,9 @@ export function AssetImage({
   const resolved = resolveAsset(slot, id, uri);
   const [failed, setFailed] = useState(false);
   // A new source gets a fresh chance to load.
-  useEffect(() => setFailed(false), [slot, id, uri]);
+  useEffect(() => {
+    setFailed(false);
+  }, [slot, id, uri]);
 
   const showImage = resolved !== null && !failed;
   if (!showImage && hideWhenMissing) return null;

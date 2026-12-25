@@ -12,7 +12,9 @@ import { colors, fontSize, fontWeight, spacing } from '@/theme';
  */
 export function CrashScreen({ error, retry }: ErrorBoundaryProps) {
   const isAr = useSettingsStore((s) => s.locale) !== 'en';
-  useEffect(() => reportError(error, 'screen'), [error]);
+  useEffect(() => {
+    reportError(error, 'screen');
+  }, [error]);
   return (
     <View style={styles.root} accessibilityRole="alert">
       <Text style={styles.title}>{isAr ? 'حصل عطل في الشاشة دي' : 'This screen stopped working'}</Text>

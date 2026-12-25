@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { RARITY_ORDER, itemState, resolveLoadout, sortCatalogue, wear, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
+import { isGear } from '@/domain/cosmetics/look';
 import { purchaseOutcome, type CosmeticPurchaseOutcome } from '@/domain/cosmetics/purchase';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { CosmeticsError, getCosmeticsRepository } from '@/repositories';
@@ -11,6 +12,7 @@ import { getAdsService, type RewardedResult } from '@/services/ads';
 import { cosmeticProductId, getBillingService } from '@/services/billing';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 import { useLiveSkinTrialStore } from '@/stores/liveSkinTrialStore';
+import { usePlayerLookStore } from '@/stores/playerLookStore';
 
 export const cosmeticKeys = {
   catalogue: ['cosmetics', 'catalogue'] as const,
@@ -77,6 +79,7 @@ export function usePurchaseCosmetic() {
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
   const endTrial = useLiveSkinTrialStore((s) => s.setSource);
   const { userId } = useAuthSession();
+  const showGear = useShowGear();
   return useMutation({
     mutationFn: async (item: CosmeticItem): Promise<CosmeticPurchaseOutcome> => {
       if (!userId) throw new CosmeticsError('sign_in_required');
@@ -87,6 +90,7 @@ export function usePurchaseCosmetic() {
         try {
           await getCosmeticsRepository().equip(item);
           analytics.track({ name: 'cosmetic_equipped', slug: item.slug });
+          await showGear(item);
           return 'worn';
         } catch {
           // Paid and owned all the same: the shop then offers the button.
@@ -156,24 +160,49 @@ export function useWatchAd() {
   });
 }
 
+const withoutSkin = (owned: OwnedCosmetic[]) => owned.map((o) => (o.type === 'skin' && o.isEquipped ? { ...o, isEquipped: false } : o));
+
+/** A skin covers the whole character, so gear that is put on over it would never be seen: the skin comes off. */
+function useShowGear() {
+  const queryClient = useQueryClient();
+  const { userId } = useAuthSession();
+  return async (item: CosmeticItem) => {
+    if (!isGear(item.type)) return;
+    // A stage hides it as well.
+    const { looks, save } = usePlayerLookStore.getState();
+    const saved = looks[userId ?? 'guest'];
+    if (saved?.mix) save(userId ?? 'guest', { ...saved, mix: null });
+    const owned = queryClient.getQueryData<OwnedCosmetic[]>(cosmeticKeys.owned(userId)) ?? [];
+    const catalogue = queryClient.getQueryData<CosmeticItem[]>(cosmeticKeys.catalogue) ?? [];
+    const skins = new Set(owned.filter((o) => o.type === 'skin').map((o) => o.cosmeticId));
+    const fresh = await getCosmeticsRepository().listOwned(userId).catch(() => owned);
+    const worn = fresh.find((o) => o.isEquipped && skins.has(o.cosmeticId));
+    const skin = catalogue.find((i) => i.id === worn?.cosmeticId);
+    // The gear is on already; if this fails the player can take the skin off himself.
+    if (skin) await getCosmeticsRepository().unequip(skin).catch(() => undefined);
+  };
+}
+
 /** Puts an item on (or takes it off) on the screen at once; the server's answer then confirms or undoes it. */
 function useWear(on: boolean) {
   const queryClient = useQueryClient();
   const { userId } = useAuthSession();
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
   const key = cosmeticKeys.owned(userId);
+  const showGear = useShowGear();
   return useMutation({
     mutationFn: async (item: CosmeticItem) => {
       if (on) {
         await getCosmeticsRepository().equip(item);
         analytics.track({ name: 'cosmetic_equipped', slug: item.slug });
+        await showGear(item);
       } else await getCosmeticsRepository().unequip(item);
       return item;
     },
     onMutate: async (item) => {
       await queryClient.cancelQueries({ queryKey: key });
       const before = queryClient.getQueryData<OwnedCosmetic[]>(key);
-      if (before) queryClient.setQueryData<OwnedCosmetic[]>(key, wear(before, item, on));
+      if (before) queryClient.setQueryData<OwnedCosmetic[]>(key, wear(on && isGear(item.type) ? withoutSkin(before) : before, item, on));
       clearPreview(item.type);
       return { before };
     },

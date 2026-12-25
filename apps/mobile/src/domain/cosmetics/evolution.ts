@@ -217,6 +217,10 @@ export function figureLayers(parts: EvolutionMix['parts']): FigureLayer[] {
   });
 }
 
+/** How far the pieces reach from the middle of the canvas, so wide wings and swords can be kept inside the character's box. */
+export const layersReach = (layers: readonly FigureLayer[]): number =>
+  layers.reduce((far, { cell }) => Math.max(far, LAYER_CANVAS.width / 2 - cell.left, cell.left + cell.width - LAYER_CANVAS.width / 2), 0);
+
 export interface LayerWindow {
   left: number;
   top: number;

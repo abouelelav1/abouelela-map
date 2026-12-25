@@ -28,7 +28,7 @@ const ACTION_ERRORS: Record<TeamActionError, { ar: string; en: string }> = {
   name_or_tag_taken: { ar: 'اسم الفريق أو التاج مستخدم بالفعل. اختر اسماً آخر.', en: 'Team name or tag is already taken.' },
   invalid_invite: { ar: 'كود الدعوة غير صحيح أو منتهي.', en: 'Invalid invite code.' },
   already_member: { ar: 'أنت عضو في هذا الفريق بالفعل.', en: 'You are already a member of this team.' },
-  team_full: { ar: 'الفريق مكتمل العدد حالياً.', en: 'This team is full.' },
+  team_full: { ar: 'الفريق كامل دلوقتي.', en: 'This team is full.' },
   roster_locked: { ar: 'قائمة الفريق مقفلة بسبب مشاركته في بطولة جارية.', en: 'Roster is locked by an active tournament.' },
   captain_must_transfer: { ar: 'انقل القيادة لعضو آخر قبل مغادرة الفريق.', en: 'Transfer captaincy before leaving.' },
   not_allowed: { ar: 'هذا الإجراء متاح لكابتن الفريق فقط.', en: 'Captain permission required.' },

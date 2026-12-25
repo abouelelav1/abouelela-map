@@ -19,7 +19,10 @@ import { useHero } from '@/db';
 import { CounterDetailCard } from '@/features/counters/CounterDetailCard';
 import { useCounterDetails } from '@/features/counters/hooks';
 import { useLocalized } from '@/hooks/useLocalized';
-import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, spacing, tactical } from '@/theme';
+
+/** The big name starts to slide under the bar here. */
+const NAMED_AT = 120;
 
 /** Counter Heroes screen (ref 03): target hero header + ranked, expandable counters. */
 export default function HeroCountersScreen() {
@@ -30,6 +33,7 @@ export default function HeroCountersScreen() {
   const { heroId } = useLocalSearchParams<{ heroId: string }>();
   const hero = useHero(heroId);
   const counters = useCounterDetails(heroId);
+  const [named, setNamed] = useState(false);
   const [quickView, setQuickView] = useState<QuickViewTarget | null>(null);
   useMissionPing('view_counter', hero.data?.id);
   const openHero = (id: string) => router.push({ pathname: '/hero/[id]', params: { id } });
@@ -64,27 +68,18 @@ export default function HeroCountersScreen() {
 
   return (
     <GradientBackground>
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxxl }} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: spacing.xxxl }}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        onScroll={(e) => setNamed(e.nativeEvent.contentOffset.y >= NAMED_AT)}
+      >
         {/* Ref 03 header: artwork, gold HERO COUNTER tag, big name, top counters row */}
         <View style={[styles.banner, { paddingTop: insets.top + spacing.md }]}>
           <View style={StyleSheet.absoluteFill}>
             <HeroArtwork hero={target} shape="banner" monogram={false} width={width} height={380 + insets.top} />
           </View>
           <LinearGradient colors={['rgba(9,9,15,0.45)', 'rgba(9,9,15,0.2)', '#09090F']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
-          <View style={[styles.bannerPad, { top: insets.top + spacing.sm }]}>
-            <BackHeader
-              accessory={
-                <Pressable
-                  onPress={() => router.push({ pathname: '/compare', params: { a: target.id } })}
-                  accessibilityRole="button"
-                  style={styles.compare}
-                >
-                  <GitCompare size={16} color={colors.text} />
-                  <Text style={styles.compareText}>{t('counters.compareWith')}</Text>
-                </Pressable>
-              }
-            />
-          </View>
           <Animated.View entering={FadeInUp.duration(380)} style={styles.titleBlock}>
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{t('counters.badge')}</Text>
@@ -160,6 +155,18 @@ export default function HeroCountersScreen() {
           ) : null}
         </View>
       </ScrollView>
+      {/* Stays while the page scrolls; it turns solid and carries the name once the big name is gone. */}
+      <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }, named && styles.barSolid]} pointerEvents="box-none">
+        <BackHeader
+          title={named ? l(target.name) : undefined}
+          accessory={
+            <Pressable onPress={() => router.push({ pathname: '/compare', params: { a: target.id } })} accessibilityRole="button" style={styles.compare}>
+              <GitCompare size={16} color={colors.text} />
+              <Text style={styles.compareText}>{t('counters.compareWith')}</Text>
+            </Pressable>
+          }
+        />
+      </View>
       <QuickViewSheet target={quickView} onClose={() => setQuickView(null)} />
     </GradientBackground>
   );
@@ -176,7 +183,8 @@ function Shell({ children }: { children: React.ReactNode }) {
 const styles = StyleSheet.create({
   shell: { flex: 1, padding: spacing.lg, gap: spacing.lg },
   banner: { minHeight: 360, justifyContent: 'flex-end', paddingBottom: spacing.lg, overflow: 'hidden' },
-  bannerPad: { position: 'absolute', start: 0, end: 0, paddingHorizontal: spacing.lg },
+  bar: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  barSolid: { backgroundColor: 'rgba(9,9,15,0.97)', borderBottomWidth: 1, borderBottomColor: tactical.steel },
   compare: {
     flexDirection: 'row',
     alignItems: 'center',
