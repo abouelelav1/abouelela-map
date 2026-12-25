@@ -141,7 +141,7 @@ export function WarriorStudio() {
     equip.mutate(item, {
       onSuccess: () => {
         buzz(true);
-        setNotice({ text: t(coveredBySkin(item) ? 'cosmetics.studio.wornUnderSkin' : 'cosmetics.studio.worn', { name: cosmeticName(item, locale) }), bad: false });
+        setNotice({ text: t(coveredBySkin(item) ? 'cosmetics.studio.wornSkinOff' : 'cosmetics.studio.worn', { name: cosmeticName(item, locale) }), bad: false });
       },
       onError,
     });

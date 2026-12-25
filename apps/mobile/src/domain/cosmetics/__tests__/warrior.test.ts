@@ -61,7 +61,7 @@ describe('shadow warrior', () => {
     const worn = resolveLoadout(catalogue, ['aura-epic', 'wings-rare', 'armor-sssr', 'helmet-common', 'weapon-epic'].map((s) => own(s, true)));
     assert.deepEqual(stageLayers(worn, 'behind').map((l) => l.type), ['aura', 'wings']);
     assert.deepEqual(stageLayers(worn, 'front').map((l) => l.type), ['armor', 'helmet', 'weapon']);
-    for (const l of [...stageLayers(worn, 'behind'), ...stageLayers(worn, 'front')]) assert.ok(l.box.x >= 0 && l.box.x + l.box.width <= FIGURE.width, l.type);
+    for (const l of [...stageLayers(worn, 'behind'), ...stageLayers(worn, 'front')]) assert.ok(l.box.x >= -FIGURE.width * 0.05 && l.box.x + l.box.width <= FIGURE.width, l.type);
     const custom = { ...get('weapon-epic'), previewConfig: { layerAssetUrl: 'https://x.y/a.webp', layerBox: { x: 1, y: 2, width: 3 } } };
     assert.deepEqual(stageLayers({ weapon: custom }, 'front')[0]!.box, { x: 1, y: 2, width: 3 });
   });

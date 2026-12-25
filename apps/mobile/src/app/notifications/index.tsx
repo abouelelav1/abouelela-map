@@ -155,7 +155,7 @@ export default function NotificationsInboxScreen() {
                 <Text style={styles.heroTitle}>{isAr ? 'تنبيهات MOBA PRO المباشرة' : 'MOBA PRO Live Alerts'}</Text>
                 <Text style={styles.heroSub}>
                   {isAr
-                    ? 'تصلك هنا لحظياً نتيجة التوثيق، جداول البطولات، وردود فريق الدعم الفني.'
+                    ? 'هنا هتوصلك نتيجة التوثيق، ومواعيد البطولات، وردود الدعم.'
                     : 'Instant updates for verification, tournament brackets, matches & support replies.'}
                 </Text>
               </View>
@@ -179,7 +179,7 @@ export default function NotificationsInboxScreen() {
             ) : items.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <Bell size={30} color={colors.textSecondary} />
-                <Text style={styles.emptyTitle}>{isAr ? 'لا توجد إشعارات بعد' : 'No notifications yet'}</Text>
+                <Text style={styles.emptyTitle}>{isAr ? 'لسه مفيش إشعارات' : 'No notifications yet'}</Text>
                 <Text style={styles.muted}>
                   {isAr
                     ? 'عندما يقبل الأدمن توثيقك أو تبدأ بطولتك أو يصلك رد من الدعم، سيظهر هنا فوراً.'

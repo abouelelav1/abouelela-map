@@ -130,6 +130,8 @@ export const cosmeticPreviewConfigSchema = z.object({
   animated: z.boolean().optional(),
   /** For the team only: players do not see it in the shop, and the database refuses it to them. */
   staffOnly: z.boolean().optional(),
+  /** A personal gift (such as a frame with a name on it): only who has it sees it in the shop. */
+  giftOnly: z.boolean().optional(),
   /** Title text colour / badge icon name. */
   textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   icon: z.string().optional(),

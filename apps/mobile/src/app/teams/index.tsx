@@ -49,10 +49,10 @@ export default function TeamsListScreen() {
             ) : teams.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <Users size={32} color={colors.textSecondary} />
-                <Text style={styles.emptyTitle}>{isAr ? 'لست منضماً لأي فريق بعد' : 'No teams yet'}</Text>
+                <Text style={styles.emptyTitle}>{isAr ? 'لسه مش في أي فريق' : 'No teams yet'}</Text>
                 <Text style={styles.muted}>
                   {isAr
-                    ? 'أنشئ فريقك الخاص وشارك كود الدعوة مع أصدقائك، أو انضم لفريق موجود.'
+                    ? 'اعمل فريقك وابعت كود الدعوة لصحابك، أو ادخل فريق موجود.'
                     : 'Create your own squad and share the invite code, or join an existing team.'}
                 </Text>
               </GradientCard>

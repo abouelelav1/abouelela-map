@@ -43,11 +43,11 @@ export function LfgHeroCard({ c }: { c: LfgController }) {
           <View style={styles.rowGap}>
             <ShieldAlert size={16} color={colors.goldHighlight} />
             <Text style={styles.gateText}>
-              {isAr ? 'يمكنك التصفح الآن، ولازم توثّق حسابك عشان تنزل إعلان.' : 'You can browse now; verify your account to publish a post.'}
+              {isAr ? 'اتفرج براحتك، ووثّق حسابك عشان تنزل إعلان.' : 'You can browse now; verify your account to publish a post.'}
             </Text>
           </View>
           <GradientButton
-            label={isAr ? 'توثيق الحساب الآن' : 'Verify Account'}
+            label={isAr ? 'وثّق حسابك' : 'Verify Account'}
             variant="gold"
             onPress={() => router.push('/account/verify' as Href)}
           />

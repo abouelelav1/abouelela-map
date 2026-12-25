@@ -54,7 +54,7 @@ const FORM_ERRORS: Record<SupportFormError, { ar: string; en: string }> = {
 
 const ACTION_ERRORS: Record<SupportActionError, { ar: string; en: string }> = {
   offline: { ar: 'محتاج اتصال بالإنترنت للتواصل مع الدعم.', en: 'Internet connection is required.' },
-  signed_out: { ar: 'سجل الدخول أولاً لفتح تذكرة دعم.', en: 'Sign in first to open a ticket.' },
+  signed_out: { ar: 'سجّل دخول الأول عشان تفتح تذكرة.', en: 'Sign in first to open a ticket.' },
   open_limit_reached: { ar: 'لديك 5 تذاكر مفتوحة بالفعل. أغلق تذكرة قديمة أولاً.', en: 'Open ticket limit reached (5).' },
   ticket_closed: { ar: 'هذه التذكرة مغلقة.', en: 'This ticket is closed.' },
   payment_not_found: { ar: 'طلب الدفع المرتبط غير موجود.', en: 'Linked payment order not found.' },
@@ -156,7 +156,7 @@ export default function SupportTicketsScreen() {
         >
           <BackHeader
             title={isAr ? 'مركز الدعم الفني' : 'Support Center'}
-            subtitle={isAr ? 'تواصل مباشر مع إدارة MOBA PRO لحل مشاكل الحساب والبطولات والدفع' : 'Direct help desk for account, verification, payment & tournament issues'}
+            subtitle={isAr ? 'كلّم إدارة MOBA PRO في مشاكل الحساب والبطولات والدفع' : 'Direct help desk for account, verification, payment & tournament issues'}
           />
 
           <GradientCard variant="highlight" contentStyle={styles.heroCard}>
@@ -168,7 +168,7 @@ export default function SupportTicketsScreen() {
                 <Text style={styles.heroTitle}>{isAr ? 'تذاكر الدعم المباشر' : 'Direct Support Tickets'}</Text>
                 <Text style={styles.heroSub}>
                   {isAr
-                    ? 'افتح تذكرة وسيرد عليك فريقنا داخل التطبيق مع إمكانية ربطها بطلب الدفع أو البطولة.'
+                    ? 'افتح تذكرة، والرد هيوصلك هنا في التطبيق.'
                     : 'Open a ticket and track staff replies right inside the app.'}
                 </Text>
               </View>
@@ -181,7 +181,7 @@ export default function SupportTicketsScreen() {
               />
             ) : (
               <GradientButton
-                label={isAr ? '+ فتح تذكرة دعم جديدة' : '+ Open New Support Ticket'}
+                label={isAr ? '+ افتح تذكرة جديدة' : '+ Open New Support Ticket'}
                 variant="gold"
                 onPress={() => setModalOpen(true)}
               />
@@ -198,9 +198,9 @@ export default function SupportTicketsScreen() {
             ) : tickets.length === 0 ? (
               <GradientCard contentStyle={styles.centerBox}>
                 <MessageSquarePlus size={30} color={colors.textSecondary} />
-                <Text style={styles.emptyTitle}>{isAr ? 'لا توجد تذاكر دعم حالياً' : 'No support tickets yet'}</Text>
+                <Text style={styles.emptyTitle}>{isAr ? 'مفيش تذاكر دلوقتي' : 'No support tickets yet'}</Text>
                 <Text style={styles.muted}>
-                  {isAr ? 'لو واجهت أي مشكلة في التوثيق أو الدفع أو البطولات، افتح تذكرة وسنساعدك فوراً.' : 'Need help with verification, payments or matches? Open a ticket anytime.'}
+                  {isAr ? 'لو عندك مشكلة في التوثيق أو الدفع أو البطولات، افتح تذكرة وهنساعدك.' : 'Need help with verification, payments or matches? Open a ticket anytime.'}
                 </Text>
               </GradientCard>
             ) : (
@@ -245,7 +245,7 @@ export default function SupportTicketsScreen() {
             <ScrollView contentContainerStyle={styles.modalScroll} keyboardShouldPersistTaps="handled">
               <View style={styles.modalSheet}>
                 <View style={styles.modalHead}>
-                  <Text style={styles.modalTitle}>{isAr ? 'فتح تذكرة دعم جديدة' : 'New Support Ticket'}</Text>
+                  <Text style={styles.modalTitle}>{isAr ? 'تذكرة دعم جديدة' : 'New Support Ticket'}</Text>
                   <Pressable onPress={() => setModalOpen(false)} hitSlop={8}>
                     <X size={20} color={colors.textSecondary} />
                   </Pressable>
@@ -330,7 +330,7 @@ export default function SupportTicketsScreen() {
                     onChangeText={setBody}
                     multiline
                     maxLength={SUPPORT_LIMITS.bodyMax}
-                    placeholder={isAr ? 'اشرح مشكلتك بالتفصيل لنتمكن من مساعدتك بأسرع وقت...' : 'Describe your issue clearly...'}
+                    placeholder={isAr ? 'اشرح المشكلة بالتفصيل عشان نحلها أسرع...' : 'Describe your issue clearly...'}
                     placeholderTextColor={colors.textMuted}
                     style={[styles.input, styles.textArea]}
                   />

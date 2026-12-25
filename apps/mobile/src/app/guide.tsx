@@ -20,7 +20,10 @@ export default function GuideScreen() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const markSeen = useSettingsStore((s) => s.markGuideSeen);
-  useEffect(() => markSeen(), [markSeen]);
+  // In braces: what the store answers is not a clean-up function, and React would call it on leaving.
+  useEffect(() => {
+    markSeen();
+  }, [markSeen]);
   const Arrow = isRTL() ? ChevronLeft : ChevronRight;
   return (
     <Screen back title={isAr ? 'إزاي تستخدم التطبيق' : 'How to use the app'} subtitle={isAr ? 'دوس على أي حاجة تفتحها على طول' : 'Tap anything to open it'}>

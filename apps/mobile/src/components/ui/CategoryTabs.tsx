@@ -1,11 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-
-import { isRTL } from '@/lib/rtl';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/theme';
 import { Text } from './AppText';
+import { useTabInSight } from './useTabInSight';
 
 export interface CategoryTab<T extends string> {
   value: T;
@@ -21,34 +19,15 @@ interface CategoryTabsProps<T extends string> {
 
 /** Segmented top tab strip with a gradient-highlighted active tab (items/hero-details layout). */
 export function CategoryTabs<T extends string>({ tabs, value, onChange, accessibilityLabel }: CategoryTabsProps<T>) {
-  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const places = useRef(new Map<T, { x: number; width: number }>());
-  const size = useRef({ view: 0, content: 0 });
-  // A tab chosen from elsewhere (a slot on the character, a link) must be in sight too.
-  const show = useCallback((tab: T) => {
-    const at = places.current.get(tab);
-    const { view, content } = size.current;
-    if (!at || view === 0 || content <= view) return;
-    const x = Math.min(content - view, Math.max(0, at.x - (view - at.width) / 2));
-    // Browsers count a right-to-left scroll from the right, below zero.
-    scroller.current?.scrollTo({ x: Platform.OS === 'web' && isRTL() ? x - (content - view) : x, animated: true });
-  }, []);
-  useEffect(() => show(value), [show, value]);
+  const { strip, place } = useTabInSight(value);
 
   return (
     <View style={styles.track} accessibilityRole="tablist" accessibilityLabel={accessibilityLabel}>
       <ScrollView
-        ref={scroller}
+        {...strip}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.row}
-        onLayout={(e) => {
-          size.current.view = e.nativeEvent.layout.width;
-        }}
-        onContentSizeChange={(width) => {
-          size.current.content = width;
-          show(value);
-        }}
       >
         {tabs.map((tab) => {
           const active = tab.value === value;
@@ -56,10 +35,7 @@ export function CategoryTabs<T extends string>({ tabs, value, onChange, accessib
             <Pressable
               key={tab.value}
               onPress={() => onChange(tab.value)}
-              onLayout={(e) => {
-                const { x, width } = e.nativeEvent.layout;
-                places.current.set(tab.value, { x, width });
-              }}
+              onLayout={place(tab.value)}
               accessibilityRole="tab"
               accessibilityState={{ selected: active }}
               style={({ pressed }) => [styles.tab, pressed && !active && styles.pressed]}

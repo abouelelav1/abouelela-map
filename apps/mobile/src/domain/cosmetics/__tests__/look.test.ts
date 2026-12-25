@@ -6,7 +6,7 @@ import type { CosmeticItem } from '@abouelela/shared';
 
 import { isForSale, itemState, profileItems, wear } from '../catalog';
 import { fullStage, withLevel } from '../evolution';
-import { NO_LOOK, SHOP_TABS, parseLook, playerLook, shopItems, shopStep, shopTabOf } from '../look';
+import { NO_LOOK, SHOP_TABS, parseLook, playerLook, shopItems, shopStep, shopTabOf, triesGear } from '../look';
 import { packArt, skinIcon } from '../pack';
 
 const raw = JSON.parse(readFileSync(new URL('../../../../../../packages/shared/seed/cosmetics.json', import.meta.url), 'utf8')) as { items: Omit<CosmeticItem, 'id'>[] };
@@ -45,14 +45,25 @@ describe('the player look', () => {
 
 describe('the style shop', () => {
   it('has ten of each collection, and boys and girls together make all skins', () => {
-    for (const tab of ['skin', 'avatar_border', 'nameplate', 'badge'] as const) assert.equal(shopItems(catalogue, tab).length, tab === 'avatar_border' ? 11 : 10, tab);
+    for (const tab of ['skin', 'avatar_border', 'nameplate', 'badge'] as const) assert.equal(shopItems(catalogue, tab).length, tab === 'avatar_border' ? 16 : 10, tab);
     assert.equal(shopItems(catalogue, 'skin', 'male').length, 5);
     assert.equal(shopItems(catalogue, 'skin', 'female').length, 5);
   });
 
   it('hides nothing that can be bought', () => {
     const shown = new Set(SHOP_TABS.flatMap((tab) => shopItems(catalogue, tab)).map((i) => i.slug));
-    for (const i of catalogue.filter((c) => c.unlock === null && !c.previewConfig.staffOnly)) assert.ok(shown.has(i.slug), i.slug);
+    for (const i of catalogue.filter((c) => c.unlock === null && !c.previewConfig.staffOnly && !c.previewConfig.giftOnly)) assert.ok(shown.has(i.slug), i.slug);
+  });
+
+  it('shows a personal gift only to who has it', () => {
+    const slugs = (owned?: Set<string>) => shopItems(catalogue, 'avatar_border', 'all', owned).map((i) => i.slug);
+    assert.ok(!slugs().includes('border-haneen'));
+    assert.ok(slugs(new Set(['border-haneen'])).includes('border-haneen'));
+  });
+
+  it('lifts what hides the gear only while a piece of gear is tried on', () => {
+    assert.equal(triesGear({ wings: 'wings-epic' }), true);
+    assert.equal(triesGear({ wings: null, avatar_border: 'border-void' }), false);
   });
 
   it('shows the ADMIN frame only to a team member who has it', () => {

@@ -36,10 +36,12 @@ const ROUND: Readonly<Record<string, Opening>> = {
 /**
  * Moving frames with tall ornaments, by art name: the photo's diameter and centre as shares of the picture,
  * and the picture's side as a share of a usual frame's box. The picture gets that whole room, so it covers no text.
+ * `wide` is width over height, for a picture that is not a square.
  */
-const ORNATE: Readonly<Record<string, { photo: number; x: number; y: number; side: number }>> = {
+const ORNATE: Readonly<Record<string, { photo: number; x: number; y: number; side: number; wide?: number }>> = {
   border_queen_of_ice: { photo: 0.56, x: 0.5, y: 0.48, side: 1.1 },
   border_admin: { photo: 0.43, x: 0.5, y: 0.48, side: 1.16 },
+  border_haneen: { photo: 0.33, x: 0.5, y: 0.51, side: 1.5, wide: 1179 / 687 },
 };
 /** A picture an admin uploaded: nothing is known about it. */
 const UNKNOWN: Opening = [0.15, 0.15, 0.85, 0.85];
@@ -56,6 +58,8 @@ export interface FrameFit {
   photo: number;
   /** Side and offset of the border's picture, which puts its opening in the middle of the box. */
   art: number;
+  /** Height of a moving frame's picture; the others are squares. */
+  tall?: number;
   left: number;
   top: number;
 }
@@ -76,5 +80,6 @@ export function fitOrnate(art: string, outer: number): FrameFit {
   const o = ORNATE[art]!;
   const side = outer * o.side;
   const photo = side * o.photo;
-  return { photo, art: side, left: o.x * side - photo / 2, top: o.y * side - photo / 2 };
+  const tall = side / (o.wide ?? 1);
+  return { photo, art: side, tall, left: o.x * side - photo / 2, top: o.y * tall - photo / 2 };
 }

@@ -16,10 +16,10 @@ export interface LayerBox {
 
 const BOXES: Record<GearType, LayerBox> = {
   aura: { x: 20, y: 125, width: 300 },
-  wings: { x: 53, y: -20, width: 230 },
+  wings: { x: 44, y: -29, width: 248 },
   armor: { x: 100.5, y: 63, width: 135 },
   helmet: { x: 133, y: 17, width: 79 },
-  weapon: { x: 14, y: 98, width: 120 },
+  weapon: { x: -11, y: 72, width: 147 },
 };
 /** Back to front; the body stands between `behind` and `front`. */
 export const LAYER_ORDER = { behind: ['aura', 'wings'], front: ['armor', 'helmet', 'weapon'] } as const satisfies Record<string, readonly GearType[]>;

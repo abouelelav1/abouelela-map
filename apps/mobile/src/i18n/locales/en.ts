@@ -596,7 +596,7 @@ const en = {
       moreInShop: '{{count}} in the shop',
       nothingYet: 'Nothing here yet. Play to earn some.',
       worn: '{{name}} is on.',
-      wornUnderSkin: '{{name}} is on. Your skin covers it; take the skin off to see it.',
+      wornSkinOff: '{{name}} is on. Your skin came off so it shows.',
       upgradePreview: 'Preview: upgrade looks from +1 to +10 (this phone only)',
       skinPreview: 'Preview: try the skins (they come off when you leave)',
       noSkin: 'No skin',

@@ -76,7 +76,7 @@ export function CreateLfgModal({ c }: { c: LfgController }) {
                   style={styles.warnBox}
                 >
                   <Text style={styles.warnText}>
-                    {isAr ? 'لا تقود أي فريق حالياً. اضغط هنا لإنشاء فريق 5v5 أولاً.' : 'You do not captain a team yet. Tap here to create one first.'}
+                    {isAr ? 'إنت مش كابتن أي فريق. دوس هنا واعمل فريق 5v5 الأول.' : 'You do not captain a team yet. Tap here to create one first.'}
                   </Text>
                 </Pressable>
               )

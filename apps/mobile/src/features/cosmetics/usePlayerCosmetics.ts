@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 
 import type { EvolutionMix } from '@/domain/cosmetics/evolution';
 import { playableLive } from '@/domain/cosmetics/live';
-import { NO_LOOK, playerLook } from '@/domain/cosmetics/look';
+import { NO_LOOK, playerLook, triesGear } from '@/domain/cosmetics/look';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { usePreviewTools } from '@/lib/previewTools';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
@@ -25,7 +25,8 @@ export function usePlayerCosmetics() {
   // A stage cannot be earned yet, so it shows only with the owner's preview tools on.
   const tools = usePreviewTools();
   const saved = tools && stored ? stored : NO_LOOK;
-  const look = useMemo(() => playerLook(loadout, saved), [loadout, saved]);
+  const gear = useCosmeticPreviewStore((s) => triesGear(s.preview));
+  const look = useMemo(() => (gear ? playerLook({ ...loadout, skin: undefined }, { ...saved, mix: null }) : playerLook(loadout, saved)), [gear, loadout, saved]);
 
   const setMix = useCallback(
     (mix: EvolutionMix | null) => {
@@ -40,7 +41,7 @@ export function usePlayerCosmetics() {
   const picked = useLiveSkinTrialStore((s) => s.source);
   const trial = tools ? picked : null;
   // The moving skin to play: the owner's trial first, then the worn or tried skin's own loop.
-  const live = trial ?? (look.kind === 'skin' ? playableLive(look.figure.skin?.previewConfig.liveVideoUrl) : null);
+  const live = gear ? null : trial ?? (look.kind === 'skin' ? playableLive(look.figure.skin?.previewConfig.liveVideoUrl) : null);
 
   return {
     ...look,

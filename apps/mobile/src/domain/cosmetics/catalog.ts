@@ -166,7 +166,7 @@ export function profileItems(items: readonly CosmeticItem[], stateOf: (i: Cosmet
   return items
     .filter((i) => type === undefined || i.type === type)
     .map((item) => ({ item, state: stateOf(item) }))
-    .filter((x) => !isForSale(x.state) && (!x.item.previewConfig.staffOnly || x.state.kind === 'owned' || x.state.kind === 'equipped'))
+    .filter((x) => !isForSale(x.state) && (!(x.item.previewConfig.staffOnly || x.item.previewConfig.giftOnly) || x.state.kind === 'owned' || x.state.kind === 'equipped'))
     .sort((a, b) => ROW_ORDER[a.state.kind] - ROW_ORDER[b.state.kind] || share(b.state) - share(a.state) || RARITY_ORDER[b.item.rarity] - RARITY_ORDER[a.item.rarity])
     .map((x) => x.item);
 }

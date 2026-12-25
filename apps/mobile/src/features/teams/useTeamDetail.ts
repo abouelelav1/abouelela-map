@@ -156,7 +156,7 @@ export function useTeamDetail(teamId: string) {
     if (!team) return;
     showDialog(
       tx({ ar: 'حل الفريق نهائياً', en: 'Disband team' }),
-      tx({ ar: 'سيتم حذف الفريق وإلغاء كود الدعوة. هل تريد المتابعة؟', en: 'This will disband the team permanently. Continue?' }),
+      tx({ ar: 'الفريق هيتمسح وكود الدعوة هيقف. تكمّل؟', en: 'This will disband the team permanently. Continue?' }),
       [
         { text: tx({ ar: 'إلغاء', en: 'Cancel' }), style: 'cancel' },
         {

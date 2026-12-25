@@ -47,7 +47,7 @@ export function TeamsHeroCard({ c }: { c: MyTeamsController }) {
             </Text>
           </View>
           <GradientButton
-            label={isAr ? 'توثيق الحساب الآن' : 'Verify Account Now'}
+            label={isAr ? 'وثّق حسابك' : 'Verify Account Now'}
             variant="gold"
             onPress={() => router.push('/account/verify' as Href)}
           />
