@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, Flag, Clapperboard, ShoppingBag, RefreshCw, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
+import { Award, Flag, Clapperboard, Gamepad2, ShoppingBag, RefreshCw, Users, BadgeCheck, ChartColumn, Bell, MessageSquare, Target, Trophy, CreditCard, Crosshair, Database, History, Layers, LayoutDashboard, Shield, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -23,6 +23,7 @@ const ICONS = {
   analytics: ChartColumn,
   reports: Flag,
   community: Clapperboard,
+  arcade: Gamepad2,
   support: MessageSquare,
   notifications: Bell,
   payments: CreditCard,

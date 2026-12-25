@@ -172,6 +172,7 @@ const ar: TranslationShape = {
     compete: 'المنافسة',
     explore: 'استكشف',
     community: 'المجتمع',
+    arcade: 'ساحة الألعاب',
     profile: 'حسابي',
   },
   compete: {

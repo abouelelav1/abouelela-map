@@ -934,7 +934,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1881,6 +1881,95 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('046: hidden guides stay hidden', (await as('anon', null, `select 1 from public.youtube_guides`)).rows.length === 1);
   await expectError('046: a video id has 11 characters', () => as('authenticated', ADMIN, `insert into public.youtube_guides (video_id, title, channel_name) values ('javascript:', 'Guide', 'Channel')`));
   await expectError('046: players cannot add guides', () => as('authenticated', B, `insert into public.youtube_guides (video_id, title, channel_name) values ('abcdefghijm', 'Guide', 'Channel')`));
+}
+
+// 047: games arena --------------------------------------------------------------------------------
+{
+  const P = '00000000-0000-0000-0000-000000004701';
+  const Q = '00000000-0000-0000-0000-000000004702';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Gamer"}'), ('${Q}', '{"display_name":"Rival"}')`);
+  const slugs = Array.from({ length: 16 }, (_, i) => `hero-${String.fromCharCode(97 + i)}`);
+  await db.exec(`delete from public.official_hero_stats; delete from public.official_heroes;
+    insert into public.official_heroes (official_id, slug, name, roles) values ${slugs.map((s, i) => `(${9000 + i}, '${s}', '${s}', '{${i % 2 ? 'mage' : 'tank'}}')`).join(',')}`);
+  const m = (i, d) => ({ slug: slugs[i % 16], delta: d, winRate: 0.5, officialId: 9000 + (i % 16) });
+  for (let i = 0; i < 16; i++)
+    await db.query(`insert into public.official_hero_stats (slug, bigrank, window_days, win_rate, pick_rate, ban_rate, counters_top, counters_bottom) values ($1, 101, 7, 0.5, 0.01, 0.01, $2, $3)`,
+      [slugs[i], JSON.stringify([m(i + 1, 0.03), m(i + 2, 0.02), m(i + 3, 0.01)]), JSON.stringify([m(i + 4, -0.03), m(i + 5, -0.02)])]);
+  const start = async (g, u = P) => (await as('authenticated', u, `select public.start_arcade_round('${g}') as r`)).rows[0].r;
+  const finish = async (id, res, u = P) => (await as('authenticated', u, `select public.finish_arcade_round('${id}', '${JSON.stringify(res)}') as r`)).rows[0].r;
+  const age = (id, s) => db.exec(`update public.arcade_rounds set started_at = now() - interval '${s} seconds' where id = '${id}'`);
+  const status = async (u = P) => (await as(u ? 'authenticated' : 'anon', u, `select public.arcade_status() as s`)).rows[0].s;
+  const wallet = async (u = P) => (await db.query(`select coins_balance as c, xp_balance as x from public.wallets where user_id = '${u}'`)).rows[0];
+  const w0 = await wallet();
+
+  await expectError('047: guests cannot start a paid round', () => as('anon', null, `select public.start_arcade_round('shadow')`));
+  check('047: guests see the games', (await status(null)).games.length === 4 && (await status(null)).rounds === 0);
+  const s1 = await start('shadow');
+  const qs = s1.payload.questions;
+  check('047: shadow questions have four different options with the answer', qs.length === 13 && qs.every((q) => new Set(q.options).size === 4 && q.options.includes(q.answer)));
+  const right = (r, n = 10) => ({ answers: r.payload.questions.slice(0, 10).map((q, i) => ({ i, a: i < n ? q.answer : null })) });
+  await expectError('047: an instant round is refused', () => finish(s1.id, right(s1)));
+  await age(s1.id, 60);
+  await expectError('047: nobody finishes another player round', () => finish(s1.id, right(s1), Q));
+  const r1 = await finish(s1.id, right(s1, 6));
+  check('047: six of ten pays 60%', r1.score === 60 && r1.coins === 30 && r1.xp === 24);
+  await expectError('047: a round pays once', () => finish(s1.id, right(s1)));
+  const s2 = await start('shadow'); await age(s2.id, 60);
+  const r2 = await finish(s2.id, { answers: [...right(s2).answers.slice(0, 5), ...right(s2).answers.slice(0, 5)] });
+  check('047: repeating an answer does not count twice, and the day has a limit', r2.score === 50 && r2.coins === 20 && r2.xp === 16);
+  const c1 = await start('counter');
+  check('047: counter answers come from official numbers', c1.payload.questions.every((q) => q.options.length === 3 && [4, 5].includes((slugs.indexOf(q.answer) - slugs.indexOf(q.hero) + 16) % 16) && Number(q.delta) > 0));
+  await age(c1.id, 700);
+  await expectError('047: an old round expires', () => finish(c1.id, right(c1)));
+  const w1 = await wallet();
+  check('047: the wallet has exactly the prizes', w1.c - w0.c === 50 && w1.x - w0.x === 40);
+
+  const re = await start('reaction');
+  await expectError('047: taps cannot beat the waits', () => finish(re.id, { times: [250, 250, 250, 250, 250] }));
+  await age(re.id, 40);
+  await expectError('047: inhuman taps are refused', () => finish(re.id, { times: [101, 101, 101, 101, 101] }));
+  await expectError('047: malformed taps are refused', () => finish(re.id, { times: ['x', 1, 2, 3, 4] }));
+  const rr = await finish(re.id, { times: [240, 250, 260, 250, 250] });
+  check('047: a fast hand gets the full prize', rr.time_ms === 250 && rr.coins === 80);
+  const me = await start('memory');
+  await expectError('047: memory needs time', () => finish(me.id, { moves: 8 }));
+  await age(me.id, 50);
+  check('047: memory uses the server clock', (await finish(me.id, { moves: 14 })).score === 80);
+  const board = (await as('anon', null, `select * from public.get_arcade_leaderboard('reaction')`)).rows;
+  check('047: the board shows the best time', board.length === 1 && board[0].time_ms === 250);
+
+  await expectError('047: four rounds do not open the chest', () => as('authenticated', P, `select public.open_daily_chest()`));
+  const s3 = await start('shadow'); await age(s3.id, 60);
+  await expectError('047: garbage answers', () => finish(s3.id, { answers: 'x' }));
+  check('047: practice after the limit pays nothing', (await finish(s3.id, right(s3))).coins === 0);
+  const beforeChest = await wallet();
+  const chest = (await as('authenticated', P, `select public.open_daily_chest() as p`)).rows[0].p;
+  check('047: the chest pays what it says', chest.kind === 'piece' ? Boolean(chest.slug) : (await wallet()).c - beforeChest.c === chest.amount && chest.amount >= 40 && chest.amount <= 80);
+  await expectError('047: one chest a day', () => as('authenticated', P, `select public.open_daily_chest()`));
+
+  await db.exec(`insert into public.user_streaks (user_id, current_streak, longest_streak, last_check_in) values ('${Q}', 7, 7, current_date)`);
+  check('047: seven days give 20% more XP', (await status(Q)).xp_bonus === 20);
+  const b = await start('shadow', Q); await age(b.id, 60);
+  check('047: the bonus is paid on top', (await finish(b.id, right(b), Q)).bonus_xp === 8);
+  await db.exec(`update public.arcade_wheel set weight = 1; update public.arcade_wheel set weight = 1000 where slot = 5`);
+  let spin, day = 0;
+  do {
+    await db.exec(`update public.arcade_daily set day = day - 1 where user_id = '${Q}'`);
+    spin = (await as('authenticated', Q, `select public.spin_daily_wheel() as r`)).rows[0].r;
+  } while (spin.slot !== 5 && day++ < 5);
+  check('047: a piece from the wheel is a Coins item and is owned', spin.prize.kind === 'piece' && (await db.query(`select 1 from public.user_cosmetics u join public.cosmetic_items c on c.id = u.cosmetic_id where u.user_id = '${Q}' and c.slug = '${spin.prize.slug}' and c.price_coins is not null and u.source = 'reward'`)).rows.length === 1);
+  await expectError('047: one spin a day', () => as('authenticated', Q, `select public.spin_daily_wheel()`));
+  await db.exec(`update public.arcade_daily set day = day - 7 where user_id = '${Q}'; insert into public.user_cosmetics (user_id, cosmetic_id, source) select '${Q}', id, 'grant' from public.cosmetic_items on conflict do nothing; update public.arcade_wheel set weight = 1000`);
+  check('047: owning everything turns a piece into Coins', (await db.query(`select public._arcade_pay_daily('${Q}', 'chest', '{"kind":"piece","amount":0}') as p`)).rows[0].p.amount === 150);
+
+  await expectError('047: players cannot write rounds', () => as('authenticated', P, `insert into public.arcade_rounds (user_id, game, payload) values ('${P}', 'shadow', '{}')`));
+  await expectError('047: players cannot grant themselves a piece', () => as('authenticated', P, `select public._arcade_piece('${P}')`));
+  await as('authenticated', P, `update public.arcade_games set coins_per_day = 1000`);
+  check('047: players cannot raise the prizes', (await db.query(`select max(coins_per_day) as m from public.arcade_games`)).rows[0].m === 80);
+  await expectError('047: arena numbers are for admins', () => as('authenticated', P, `select public.admin_arcade_stats()`));
+  await as('authenticated', ADMIN, `update public.arcade_games set is_active = false where slug = 'memory'`);
+  await expectError('047: a closed game does not start', () => start('memory'));
+  check('047: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_arcade_stats() as s`)).rows[0].s.games.shadow.rounds === 4);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

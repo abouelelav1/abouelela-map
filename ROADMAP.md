@@ -119,6 +119,11 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] 4B.3 Retribution trainer (10 levels with a skill) and animated map plays (5). Next: a leaderboard scored by the server.
 - [ ] 4B.2 Role and lesson artwork (missing from the owner's ZIP), English text, Pro sold through Google Play.
 
+### Phase 4D — Games arena (owner request 2026-12-25)
+- [x] 4D.1 Arena with shadow, speed counter, reaction, memory, daily wheel and chest; prizes decided by the server (migration 047); admin page. Phone check still needed.
+- [ ] 4D.2 Skill quiz (pictures and data are in the app).
+- [ ] 4D.3 Guess the voice: needs our own recordings; Moonton's voice lines are not ours to use.
+
 ### Phase 4C — Protection and income (owner request 2026-12-25)
 - [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
 - [ ] 4C.2 Private repository; hardened Android build tested on a phone.
