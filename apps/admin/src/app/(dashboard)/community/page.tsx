@@ -16,12 +16,12 @@ const LABEL = 'mb-1 block text-xs font-semibold text-muted';
 
 type Pair = readonly [ar: string, en: string];
 type Tr = (pair: Pair) => string;
-const SECTION: Record<Section, Pair> = { posts: ['الكوميكس والميمز', 'Comics & memes'], streams: ['اللايفات', 'Live streams'], guides: ['شروحات يوتيوب', 'YouTube guides'] };
+const SECTION: Record<Section, Pair> = { posts: ['المنشورات', 'Posts'], streams: ['اللايفات', 'Live streams'], guides: ['شروحات يوتيوب', 'YouTube guides'] };
 const STATUS: Record<PostStatus, Pair> = { pending: ['مستني المراجعة', 'Waiting'], approved: ['منشور', 'Published'], rejected: ['مرفوض', 'Rejected'], removed: ['اتشال', 'Taken down'] };
 const NOTICES: Record<string, Pair> = {
-  approved: ['الكوميكس نزل، وصاحبه وصله إشعار.', 'Published. The author was notified.'],
-  rejected: ['اترفض واتمسحت صورته، وصاحبه وصله السبب.', 'Rejected and the picture deleted. The author got the reason.'],
-  removed: ['المنشور اتشال واتمسحت صورته، وصاحبه وصله السبب.', 'Taken down and the picture deleted. The author got the reason.'],
+  approved: ['المنشور نزل، وصاحبه وصله إشعار.', 'Published. The author was notified.'],
+  rejected: ['اترفض، وصاحبه وصله السبب.', 'Rejected. The author got the reason.'],
+  removed: ['المنشور اتشال، وصاحبه وصله السبب.', 'Taken down. The author got the reason.'],
   file_deleted: ['الصورة اتمسحت.', 'Picture deleted.'],
   role: ['شارة اللاعب اتغيرت.', 'Badge changed.'],
   saved: ['اتحفظ، وظاهر في التطبيق خلال دقايق.', 'Saved. The app shows it within minutes.'],
@@ -68,7 +68,7 @@ export default async function CommunityAdminPage({ searchParams }: { searchParam
       <div className="card-highlight p-6">
         <h1 className="font-display text-2xl font-bold text-white">{tr(['المجتمع', 'Community'])}</h1>
         <p className="mt-1 text-sm text-purple-100/90">
-          {tr(['مفيش كوميكس بيظهر للاعيبة قبل ما توافق عليه. اللايف بيختفي لوحده لما مدته تخلص.', 'No comic is public before you approve it. A stream disappears by itself when its time ends.'])}
+          {tr(['مفيش منشور بيظهر للاعيبة قبل ما توافق عليه. اللايف بيختفي لوحده لما مدته تخلص.', 'No post is public before you approve it. A stream disappears by itself when its time ends.'])}
         </p>
       </div>
       {notice ? <div role="status" className="rounded-xl border border-success/40 bg-success/15 px-4 py-3 text-sm font-semibold text-success">{tr(notice)}</div> : null}
@@ -110,11 +110,11 @@ async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: Pos
           return (
             <section key={p.id} className="card space-y-4 p-5">
               <div className="flex flex-wrap items-center gap-3">
-                <StatusPill tone="purple">{p.kind === 'comic' ? tr(['كوميكس', 'Comic']) : tr(['ميم', 'Meme'])}</StatusPill>
+                <StatusPill tone="purple">{p.imageUrl ? tr(['منشور بصورة', 'Post with picture']) : tr(['منشور كلام', 'Text post'])}</StatusPill>
                 <Link href={`/users/${p.user_id}`} className="font-bold text-violet-300">{p.authorName}</Link>
                 <time dateTime={p.created_at} className="text-xs text-muted">{when(p.created_at, isAr)}</time>
               </div>
-              {showPicture ? <a href={p.imageUrl} target="_blank" rel="noreferrer"><img src={p.imageUrl} alt={p.body || tr(['صورة المنشور', 'Post picture'])} className="max-h-96 w-full rounded-xl bg-black object-contain" /></a> : null}
+              {showPicture && p.imageUrl ? <a href={p.imageUrl} target="_blank" rel="noreferrer"><img src={p.imageUrl} alt={p.body || tr(['صورة المنشور', 'Post picture'])} className="max-h-96 w-full rounded-xl bg-black object-contain" /></a> : null}
               {p.body ? <p dir="auto" className="whitespace-pre-wrap break-words text-sm text-ink">{p.body}</p> : null}
               {p.review_note ? <p dir="auto" className="text-sm text-muted">{tr(['السبب: ', 'Reason: '])}{p.review_note}</p> : null}
               {p.status === 'pending' || p.status === 'approved' ? (
@@ -127,9 +127,9 @@ async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: Pos
                     {p.status === 'pending' ? (
                       <>
                         <button type="submit" name="decision" value="approved" className="btn-gold text-xs">{tr(['انشر', 'Publish'])}</button>
-                        <button type="submit" name="decision" value="rejected" className="btn-esports text-xs">{tr(['ارفض وامسح الصورة', 'Reject and delete picture'])}</button>
+                        <button type="submit" name="decision" value="rejected" className="btn-esports text-xs">{tr(['ارفض', 'Reject'])}</button>
                       </>
-                    ) : <button type="submit" name="decision" value="removed" className="btn-esports text-xs">{tr(['شيل المنشور وامسح الصورة', 'Take down and delete picture'])}</button>}
+                    ) : <button type="submit" name="decision" value="removed" className="btn-esports text-xs">{tr(['شيل المنشور', 'Take down'])}</button>}
                   </div>
                 </form>
               ) : p.fileStored ? (

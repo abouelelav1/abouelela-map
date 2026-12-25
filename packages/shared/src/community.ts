@@ -3,10 +3,11 @@ import { z } from 'zod';
 import { gameVersionIdSchema, slugSchema } from './schemas';
 
 /**
- * Community hub: comics and memes, live streams and YouTube guides. The limits match migration 046,
+ * Community hub: players' posts, live streams and YouTube guides. The limits match migrations 046 and 056,
  * and the app, the admin dashboard and the sample data all use these schemas.
  */
-export const POST_KINDS = ['comic', 'meme'] as const;
+/** Players send 'post'. Comics and memes are from before posts were general; they stay readable. */
+export const POST_KINDS = ['post', 'comic', 'meme'] as const;
 export type PostKind = (typeof POST_KINDS)[number];
 
 export const COMMUNITY_ROLES = ['player', 'creator', 'pro', 'coach', 'staff'] as const;
@@ -30,7 +31,9 @@ const PLATFORM_HOSTS: Record<StreamPlatform, readonly string[]> = {
   kick: ['kick.com'],
 };
 
-export const POST_BODY_MAX = 300;
+export const POST_BODY_MAX = 1000;
+/** A post without a picture needs at least this many characters. */
+export const POST_BODY_MIN = 3;
 export const COMMENT_MAX = 300;
 export const COMMUNITY_MEDIA_BUCKET = 'community-media';
 export const COMMUNITY_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
@@ -64,9 +67,9 @@ export const communityPostSchema = z.object({
   kind: z.enum(POST_KINDS),
   body: z.string().max(POST_BODY_MAX),
   /** Storage path in `community-media`; samples use a key of the bundled pictures. */
-  imagePath: z.string().min(1),
-  imageWidth: z.number().int().min(50).max(12000),
-  imageHeight: z.number().int().min(50).max(12000),
+  imagePath: z.string().min(1).nullable(),
+  imageWidth: z.number().int().min(50).max(12000).nullable(),
+  imageHeight: z.number().int().min(50).max(12000).nullable(),
   publishedAt: isoDate,
   author: z.object({
     name: z.string().min(1),
@@ -81,7 +84,9 @@ export const communityPostSchema = z.object({
   comments: count,
   shares: count,
   views: count,
-});
+})
+  // A picture without its size cannot be laid out.
+  .refine((p) => (p.imagePath === null) === (p.imageWidth === null) && (p.imagePath === null) === (p.imageHeight === null), 'a picture needs its size');
 export type CommunityPost = z.infer<typeof communityPostSchema>;
 
 export const liveStreamSchema = z.object({

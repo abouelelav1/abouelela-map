@@ -14,11 +14,12 @@ export interface PostRow {
   user_id: string;
   kind: string;
   body: string;
-  image_path: string;
+  image_path: string | null;
   status: PostStatus;
   review_note: string | null;
   created_at: string;
-  imageUrl: string;
+  /** Null for a post of words only. */
+  imageUrl: string | null;
   authorName: string;
   role: CommunityRole;
   fileStored: boolean;
@@ -47,10 +48,10 @@ export async function loadPosts(db: SupabaseClient, status: PostStatus): Promise
   }
   const rows = base.map((p) => ({
     ...(p as Omit<PostRow, 'imageUrl' | 'authorName' | 'role' | 'fileStored'>),
-    imageUrl: files.getPublicUrl(p.image_path).data.publicUrl,
+    imageUrl: p.image_path ? files.getPublicUrl(p.image_path).data.publicUrl : null,
     authorName: nameOf.get(p.user_id) ?? p.user_id,
     role: roleOf.get(p.user_id) ?? 'player',
-    fileStored: stored.has(p.image_path),
+    fileStored: p.image_path !== null && stored.has(p.image_path),
   }));
   return ok({ rows, total: count ?? rows.length });
 }
@@ -66,7 +67,7 @@ async function removeFile(db: SupabaseClient, path: string): Promise<boolean> {
 }
 const pathOf = async (db: SupabaseClient, postId: string) => {
   const { data } = await db.from('community_posts').select('image_path,status').eq('id', postId).maybeSingle();
-  return data as { image_path: string; status: PostStatus } | null;
+  return data as { image_path: string | null; status: PostStatus } | null;
 };
 
 /** `fileLeft`: the decision is saved but the picture could not be deleted. */
@@ -75,13 +76,13 @@ export async function reviewPost(db: SupabaseClient, id: string, review: Review)
   if (error) return fail(mapDbError(error) ?? 'unknown');
   if (review.status === 'approved') return ok({ fileLeft: false });
   const post = await pathOf(db, id);
-  return ok({ fileLeft: !post || !(await removeFile(db, post.image_path)) });
+  return ok({ fileLeft: !post || (post.image_path !== null && !(await removeFile(db, post.image_path))) });
 }
 
 /** Only for posts already refused or taken down. */
 export async function deletePicture(db: SupabaseClient, id: string): Promise<boolean> {
   const post = await pathOf(db, id);
-  return post !== null && (post.status === 'rejected' || post.status === 'removed') && (await removeFile(db, post.image_path));
+  return post !== null && (post.status === 'rejected' || post.status === 'removed') && (post.image_path === null || (await removeFile(db, post.image_path)));
 }
 
 /** After a report took a post down. True when there is nothing left to delete. */

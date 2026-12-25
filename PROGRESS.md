@@ -616,3 +616,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Verification (055, not applied yet):** once per account instead of every 90 days, with three screenshots: profile and total matches, highest rank, main heroes. An approval ends on 2099-12-31, so teams, LFG, tournaments and account deletion read it as before; players verified today stay verified. Older app versions can still send one picture. The admin sees the three side by side and which are missing. The season mission hides for a player who is already verified.
 - **Consequence to know:** match counts in LFG are the ones from the day of the verification.
 - **Checked:** all five checks (new database tests for the three pictures), and the web build with the real patch notes and a mocked server, including sending three pictures. Not tested on a phone.
+
+## Posts instead of comics (2026-12-25, owner decision)
+- The community takes any post: words, a picture, or both, up to 1000 characters (056, not applied yet). The "comic / meme" choice is gone; old ones stay and show as posts. Review before publishing and three posts a day are unchanged.
+- App versions from before this skip the new posts instead of breaking. Sending from the new version needs 056 on the server first.
+- The author's notification now says "taken down" when a published post is removed.
+- Checked: all five checks, with new database tests for posts without a picture. Not tested on a phone.

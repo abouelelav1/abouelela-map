@@ -2,7 +2,7 @@ import type { YouTubeGuide } from '@abouelela/shared';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { buildPostPath, freshViewers, guidesPerHero, imageExtension, mapCommunityError, parsePosts, sortGuides, splitHashtags, timeAgo } from '../rules';
+import { buildPostPath, canSendPost, freshViewers, guidesPerHero, imageExtension, mapCommunityError, parseMyPosts, parsePosts, sortGuides, splitHashtags, timeAgo } from '../rules';
 
 const row = { id: 'p1', kind: 'comic', body: 'x', image_path: 'u/post-a.jpg', image_width: 800, image_height: 600, published_at: '2026-12-25T00:00:00Z', author_name: 'A', author_number: null, author_avatar: null, author_role: 'player', mine: false, liked: false, likes: 1, comments: 0, shares: 0, views: 3 };
 const guide = (id: string, patch: string | null, heroId: string | null = 'argus'): YouTubeGuide => ({ id, videoId: 'k5mY3ypwybQ', title: 'abc', channelName: 'ab', heroId, patch, durationSeconds: null });
@@ -45,5 +45,18 @@ describe('community rules', () => {
     assert.equal(mapCommunityError('daily posting limit'), 'limit');
     assert.equal(mapCommunityError('posting muted'), 'muted');
     assert.equal(mapCommunityError('weird'), 'unknown');
+  });
+});
+
+describe('general posts', () => {
+  it('reads a post with no picture, and still reads old comics', () => {
+    const [text] = parsePosts([{ ...row, kind: 'post', image_path: null, image_width: null, image_height: null }]);
+    assert.deepEqual([text?.kind, text?.imagePath], ['post', null]);
+    assert.equal(parsePosts([row])[0]?.kind, 'comic');
+    assert.equal(parseMyPosts([{ id: 'a', body: 'x', image_path: null, status: 'pending', created_at: '2026-12-25T00:00:00Z' }])[0]?.imagePath, null);
+  });
+
+  it('sends words, a picture, or both, but not nothing', () => {
+    assert.deepEqual([canSendPost('  ', false), canSendPost('أه', false), canSendPost('رأيكم؟', false), canSendPost('', true)], [false, false, true, true]);
   });
 });
