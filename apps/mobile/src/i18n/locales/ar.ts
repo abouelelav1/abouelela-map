@@ -633,6 +633,8 @@ const ar: TranslationShape = {
       weapon: 'أسلحة',
       wings: 'أجنحة',
       aura: 'هالات',
+      skin: 'السكنات',
+      nameplate: 'شرايط الاسم',
       name_style: 'الأسماء',
       avatar_border: 'إطارات',
       profile_theme: 'ثيمات',

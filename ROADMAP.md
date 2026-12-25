@@ -146,7 +146,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 4G.8 Owner decides how a player reaches a stage (level, gear or missions); then it is stored and checked on the server.
 - [x] 4G.7 Free mix (owner wish 2026-12-25): any stage's helmet, armor, weapon and wings on one body, each with its own upgrade look. `LayeredCharacterAvatar` draws transparent layers cut from the owner's cards. Preview only.
 - [ ] 4G.9 Store each piece's upgrade level (+1 to +10) on the server; the owner decides its price or condition.
-- [ ] 4G.10 Character skins: a skin selector tied to the style shop (Coins or tournament prizes). Needs a `skin` cosmetic type, best added to migration 049 before it is applied, and the skins' art.
+- [x] 4G.10 Character skins, wave 1: five skins, five frames, five nameplates and five badges in the style shop (049 types, migration 052).
 - [ ] 4G.4 Check smoothness and battery on a real phone.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)

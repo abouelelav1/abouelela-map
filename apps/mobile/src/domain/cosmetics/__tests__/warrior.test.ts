@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { highlights, itemState, nextReward, resolveLoadout, warriorPower, warriorTier, type UnlockProgress } from '../catalog';
+import { PACK_ART_NAMES, PACK_SHEETS, packArt } from '../pack';
 import { FIGURE, makeParticles, particleAt, sheetCell, stageLayers } from '../stage';
 
 const raw = JSON.parse(readFileSync(new URL('../../../../../../packages/shared/seed/cosmetics.json', import.meta.url), 'utf8')) as { items: Omit<CosmeticItem, 'id'>[] };
@@ -66,7 +67,16 @@ describe('shadow warrior', () => {
   });
 
   it('finds a picture for every worn item, and for one the owner adds later', () => {
-    for (const c of catalogue.filter((i) => i.previewConfig.art)) assert.ok(sheetCell(c.type, c.rarity, c.previewConfig.art), c.slug);
+    for (const c of catalogue.filter((i) => i.previewConfig.art)) assert.ok(packArt(c.previewConfig.art) ?? sheetCell(c.type, c.rarity, c.previewConfig.art), c.slug);
+    // A skin or a plate has no usual picture to fall back on.
+    for (const c of catalogue.filter((i) => i.type === 'skin' || i.type === 'nameplate')) assert.ok(packArt(c.previewConfig.art), c.slug);
+    for (const name of PACK_ART_NAMES) {
+      const a = packArt(name)!;
+      const sheet = PACK_SHEETS[a.sheet]!;
+      assert.ok(a.x + a.width <= sheet.width && a.y + a.height <= sheet.height, name);
+      assert.ok(catalogue.some((c) => c.previewConfig.art === name), `${name} is in no item`);
+    }
+    assert.equal(packArt('toString'), null);
     assert.deepEqual(sheetCell('wings', 'epic'), { row: 3, column: 2 });
     assert.deepEqual(sheetCell('avatar_border', 'sssr', 'nothing-here'), { row: 5, column: 5 });
     assert.equal(sheetCell('title', 'epic'), null);

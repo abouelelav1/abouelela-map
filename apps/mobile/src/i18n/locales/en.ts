@@ -632,6 +632,8 @@ const en = {
       weapon: 'Weapons',
       wings: 'Wings',
       aura: 'Auras',
+      skin: 'Skins',
+      nameplate: 'Nameplates',
       name_style: 'Names',
       avatar_border: 'Frames',
       profile_theme: 'Themes',

@@ -545,3 +545,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Pictures:** Home's sections share one frame and one icon size; arena tiles no longer spill out of their frame.
 - **Digits:** dates use 0-9 in Arabic too. An empty partner list says the first stores are coming instead of "no matching offers".
 - **Checked:** tests and the web build in Arabic and English. The Android line height is checked by calculation, not on a phone yet.
+
+## Wave 1: skins, frames, nameplates and badges (2026-12-25)
+- **Art:** the pack's skins had holes and leftover background, so all twenty pieces were cut again from its reference sheets. `scripts/make-cosmetics-sheets.py` packs them into two WebP sheets (about 835 KB).
+- **Data:** new types `skin` and `nameplate` (added to 049, which is not applied yet) and migration 052 with the owner's prices in Coins. The pack's "+" rarities map to the plain ones.
+- **App:** a skin stands in for the warrior and his gear on the profile and the public card; the name sits on its plate; badges and frames use the existing slots. Try-on works for all of them. Later skins can come from an https `layerAssetUrl` without an app update.
+- **Checked:** unit and database tests, web build as a guest. Not checked on a phone.

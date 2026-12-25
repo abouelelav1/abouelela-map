@@ -32,7 +32,7 @@ export const CLICK_SOURCES = [
 ] as const;
 /** Worn by the shadow warrior on the profile stage. The frame slot is `avatar_border`. */
 export const GEAR_TYPES = ['helmet', 'armor', 'weapon', 'wings', 'aura'] as const;
-export const COSMETIC_TYPES = ['avatar_border', 'profile_theme', 'banner', 'title', 'badge', ...GEAR_TYPES, 'name_style'] as const;
+export const COSMETIC_TYPES = ['avatar_border', 'profile_theme', 'banner', 'title', 'badge', ...GEAR_TYPES, 'name_style', 'skin', 'nameplate'] as const;
 /** The six slots around the warrior. */
 export const EQUIPMENT_SLOTS = [...GEAR_TYPES, 'avatar_border'] as const;
 export const COSMETIC_RARITIES = ['common', 'rare', 'epic', 'legendary', 'mythic', 'sssr'] as const;
@@ -131,7 +131,7 @@ export const cosmeticPreviewConfigSchema = z.object({
   /** Title text colour / badge icon name. */
   textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   icon: z.string().optional(),
-  /** Picture on the app's gear sheet, `<slot>-<rarity>`. */
+  /** Picture bundled with the app: `<slot>-<rarity>` on the gear sheet, or a name in assets/cosmetics/index.json. */
   art: z.string().optional(),
   shape: z.enum(['round', 'square']).optional(),
   /** Moving particles of a cover. */

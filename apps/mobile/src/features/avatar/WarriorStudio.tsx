@@ -37,7 +37,7 @@ import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
 
 const FEATURED = 'featured';
 type Tab = CosmeticType | typeof FEATURED;
-const TABS = [FEATURED, ...EQUIPMENT_SLOTS, 'name_style', 'banner'] as const satisfies readonly Tab[];
+const TABS = [FEATURED, 'skin', ...EQUIPMENT_SLOTS, 'name_style', 'nameplate', 'badge', 'banner'] as const satisfies readonly Tab[];
 const STUDIO_TYPES: readonly string[] = TABS;
 const LEFT: readonly EquipmentSlot[] = ['helmet', 'armor', 'weapon'];
 const RIGHT: readonly EquipmentSlot[] = ['wings', 'aura', 'avatar_border'];
@@ -393,7 +393,7 @@ const GearBox = memo(function GearBox({ item, size, active = false, dim = false,
 
 /** Shop thumbnails have their own sizes; scale them to the box. */
 function Fit({ item, size, type }: { item: CosmeticItem; size: number; type: CosmeticType }) {
-  const natural = isEquipmentSlot(type) ? 88 : type === 'name_style' ? 96 : 124;
+  const natural = isEquipmentSlot(type) || type === 'skin' ? 88 : type === 'name_style' ? 96 : type === 'badge' ? 62 : 124;
   return (
     <View style={{ transform: [{ scale: size / natural }] }}>
       <CosmeticThumb item={item} />

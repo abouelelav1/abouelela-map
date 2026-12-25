@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Camera, UserRound } from 'lucide-react-native';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { Nameplate } from '@/components/avatar/Nameplate';
 import { StyledName } from '@/components/avatar/StyledName';
 import { Text } from '@/components/ui/AppText';
 import type { CosmeticRarity } from '@abouelela/shared';
@@ -79,7 +80,9 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
         </Pressable>
         <View style={styles.identity}>
           <View style={styles.nameRow}>
-            <StyledName name={displayName} item={loadout.name_style} />
+            <Nameplate item={loadout.nameplate}>
+              <StyledName name={displayName} item={loadout.name_style} style={loadout.nameplate ? styles.plated : undefined} />
+            </Nameplate>
             {tier ? <RarityTag rarity={tier} /> : null}
             {badge ? <CosmeticBadge item={badge} size={28} /> : null}
           </View>
@@ -110,7 +113,8 @@ const styles = StyleSheet.create({
   body: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, marginTop: -48 },
   avatarWrap: { marginStart: -12 },
   identity: { flex: 1, gap: spacing.xs, paddingBottom: spacing.sm },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  plated: { fontSize: fontSize.md, textAlign: 'center' },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   power: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   initials: { color: colors.text, fontSize: 30, fontWeight: fontWeight.bold },

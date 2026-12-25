@@ -25,6 +25,8 @@ const TYPES: Record<string, Pair> = {
   wings: ['أجنحة', 'Wings'],
   aura: ['هالة', 'Aura'],
   name_style: ['ستايل الاسم', 'Name style'],
+  skin: ['سكن الشخصية', 'Character skin'],
+  nameplate: ['شريط الاسم', 'Nameplate'],
 };
 const UNLOCKS: Record<string, Pair> = {
   level: ['المستوى', 'Level'],

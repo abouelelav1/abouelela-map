@@ -2071,6 +2071,12 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('050: free or priced, never both', () => db.exec(`update public.cosmetic_items set price_coins = 5 where slug = 'helmet-common'`));
   await expectError('050: the requirement must be valid', () => db.exec(`update public.cosmetic_items set unlock = '{"kind":"luck","value":1}' where slug = 'helmet-common'`));
   await expectError('050: players do not write ownership', () => as('authenticated', P, `insert into public.user_cosmetics (user_id, cosmetic_id, cosmetic_type, source) select '${P}', id, type, 'reward' from public.cosmetic_items where slug = 'aura-sssr'`));
+  await expectError('052: a skin needs enough Coins', async () => as('authenticated', P, `select public.purchase_cosmetic_with_coins('${await id('skin-neon')}', 'skin-try-0001')`));
+  await db.exec(`update public.wallets set coins_balance = 5000 where user_id = '${P}'`);
+  await as('authenticated', P, `select public.purchase_cosmetic_with_coins('${await id('skin-neon')}', 'skin-buy-0001')`);
+  check('052: a skin is bought with earned Coins at the server price', (await db.query(`select coins_balance as c from public.wallets where user_id = '${P}'`)).rows[0].c === 3200
+    && (await db.query(`select count(*)::int as n from public.user_cosmetics where user_id = '${P}' and cosmetic_type = 'skin'`)).rows[0].n === 1);
+  check('052: all twenty pieces are in the shop', (await db.query(`select count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave1)-'`)).rows[0].n === 20);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

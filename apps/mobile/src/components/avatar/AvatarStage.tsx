@@ -11,6 +11,7 @@ import { FIGURE, stageLayers, type StageLayer } from '@/domain/cosmetics/stage';
 import { GearSprite } from './GearSprite';
 import { useLoop, useMotionAllowed } from './motion';
 import { Particles } from './Particles';
+import { SkinFigure } from './SkinFigure';
 
 const WARRIOR = require('../../../assets/avatar/shadow-warrior.webp') as number;
 const HEIGHT = FIGURE.height + 26;
@@ -20,6 +21,12 @@ export const AvatarStage = memo(function AvatarStage({ loadout, width, label }: 
   const scale = width / FIGURE.width;
   const height = HEIGHT * scale;
   const tier = warriorTier(loadout);
+  if (loadout.skin)
+    return (
+      <View style={styles.root} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">
+        <SkinFigure item={loadout.skin} width={width} height={height} />
+      </View>
+    );
   const glow = loadout.aura?.previewConfig.glow ?? (tier === 'common' ? '#A855F7' : RARITY_COLORS[tier].stops[0]);
   return (
     <View style={[styles.root, { width, height }]} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">

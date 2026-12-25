@@ -3,7 +3,10 @@ import { Image } from 'expo-image';
 import { memo } from 'react';
 import { View } from 'react-native';
 
+import { packArt } from '@/domain/cosmetics/pack';
 import { SHEET_COLUMNS, SHEET_ROWS, sheetCell } from '@/domain/cosmetics/stage';
+
+import { PackSprite } from './PackSprite';
 
 const SHEET = require('../../../assets/avatar/gear.webp') as number;
 
@@ -11,6 +14,7 @@ const SHEET = require('../../../assets/avatar/gear.webp') as number;
 export const GearSprite = memo(function GearSprite({ item, size, tint }: { item: Pick<CosmeticItem, 'type' | 'rarity' | 'previewConfig'>; size: number; tint?: string }) {
   const { layerAssetUrl, art } = item.previewConfig;
   if (layerAssetUrl) return <Image source={{ uri: layerAssetUrl }} style={{ width: size, height: size }} contentFit="contain" tintColor={tint} accessible={false} />;
+  if (packArt(art)) return <PackSprite art={art!} width={size} height={size} tint={tint} />;
   const cell = sheetCell(item.type, item.rarity, art);
   if (!cell) return null;
   return (

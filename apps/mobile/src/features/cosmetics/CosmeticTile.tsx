@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { GearSprite } from '@/components/avatar/GearSprite';
+import { Nameplate } from '@/components/avatar/Nameplate';
 import { StyledName } from '@/components/avatar/StyledName';
 import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
 import { BannerArt, CosmeticBadge, RarityTag, ThemeBackdrop, TitlePlate } from '@/components/cosmetics/CosmeticVisuals';
@@ -46,6 +47,12 @@ export function CosmeticThumb({ item }: { item: CosmeticItem }) {
       return <CosmeticBadge item={item} size={56} />;
     case 'name_style':
       return <StyledName name={t('cosmetics.nameSample')} item={item} />;
+    case 'nameplate':
+      return (
+        <Nameplate item={item} width={124}>
+          <Text style={styles.sample}>{t('cosmetics.nameSample')}</Text>
+        </Nameplate>
+      );
     default:
       return <GearSprite item={item} size={80} />;
   }
@@ -122,6 +129,7 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   thumb: { height: 92, alignItems: 'center', justifyContent: 'center' },
   center: { alignItems: 'center' },
+  sample: { color: colors.text, fontSize: 11, fontWeight: fontWeight.bold },
   swatch: { width: 96, height: 72, borderRadius: radius.md, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   bannerSwatch: { width: 120, height: 52 },
   name: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'center' },
