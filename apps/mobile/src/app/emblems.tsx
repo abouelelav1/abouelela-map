@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   label: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   section: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   tier: { gap: spacing.xs, borderStartWidth: 2, borderStartColor: colors.glowBorder, paddingStart: spacing.md },
-  tierLabel: { color: colors.primaryHover, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
+  tierLabel: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
   talent: { backgroundColor: colors.chip, borderRadius: radius.md, padding: spacing.sm, gap: 2 },
   talentHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   talentIcon: { width: 28, height: 28 },

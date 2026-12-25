@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.primaryMuted },
+  chipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
   chipText: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   chipTextActive: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   heroChip: {
@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
     paddingEnd: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.goldMuted,
     borderWidth: 1,
     borderColor: colors.goldHighlight,
   },

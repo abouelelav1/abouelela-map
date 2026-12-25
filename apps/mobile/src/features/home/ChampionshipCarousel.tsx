@@ -1,13 +1,13 @@
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import { Clock3, Play, Timer } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 import { competeArt } from '@/assets/uiArt';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
+import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { Text } from '@/components/ui/AppText';
 import { countdownText, homeShowcaseTournaments, type TournamentSummary } from '@/domain/tournaments/rules';
 import { useLocale } from '@/hooks/useLocale';
@@ -41,14 +41,7 @@ function Slide({ t, width, isAr, now }: { t: TournamentSummary; width: number; i
   const target = live ? null : Date.parse(t.registrationClosesAt);
   const format = t.teamSize === 5 ? '5v5' : '1v1';
   return (
-    <Pressable
-      onPress={() => router.push(`/tournaments/${t.id}` as Href)}
-      accessibilityRole="link"
-      accessibilityLabel={title}
-      style={({ pressed }) => [styles.card, { width }, pressed && { opacity: 0.92 }]}
-    >
-      <LinearGradient colors={['#3B1C6E', '#1A1033', '#0D0A18']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      <View style={styles.glow} />
+    <TacticalFrame onPress={() => router.push(`/tournaments/${t.id}` as Href)} accessibilityLabel={title} style={[styles.card, { width }]} contentStyle={styles.frame}>
       <Image source={competeArt.trophyArena} style={styles.trophy} contentFit="contain" />
       <View style={[styles.content, { direction: isAr ? 'rtl' : 'ltr' }]}>
         <View style={styles.badgeRow}>
@@ -71,7 +64,7 @@ function Slide({ t, width, isAr, now }: { t: TournamentSummary; width: number; i
           GRAND CHAMPIONSHIP
         </Text>
         {prize ? (
-          <Text style={styles.prize} numberOfLines={1}>
+          <Text style={[styles.prize, isAr && styles.prizeAr]} numberOfLines={1}>
             {prize}
             <Text style={styles.prizeLabel}>{isAr ? '  جوايز' : '  Prize pool'}</Text>
           </Text>
@@ -100,7 +93,7 @@ function Slide({ t, width, isAr, now }: { t: TournamentSummary; width: number; i
           </View>
         </View>
       </View>
-    </Pressable>
+    </TacticalFrame>
   );
 }
 
@@ -145,8 +138,8 @@ export function ChampionshipCarousel() {
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm },
   ltr: { direction: 'ltr' },
-  card: { height: 190, borderRadius: radius.xl, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(251,191,36,0.45)' },
-  glow: { position: 'absolute', right: -40, top: -40, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(147,51,234,0.35)' },
+  card: { height: 196 },
+  frame: { flex: 1, padding: 0 },
   trophy: { position: 'absolute', right: 6, bottom: 8, width: 150, height: 150 },
   content: { flex: 1, padding: spacing.md, paddingRight: 150, gap: 3 },
   badgeRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -157,13 +150,14 @@ const styles = StyleSheet.create({
   openText: { color: colors.success, fontSize: 10, fontFamily: fontFamilyFor('cairo', '800') },
   format: { color: colors.textSecondary, fontSize: 11 },
   title: { color: colors.text, fontSize: fontSize.lg, lineHeight: 26, fontFamily: fontFamilyFor('cairo', '800'), textAlign: 'left' },
-  subtitle: { color: '#C4B5FD', fontSize: 11, letterSpacing: 1, textAlign: 'left' },
-  prize: { color: tactical.goldBright, fontSize: 22, fontFamily: fontFamilyFor('rajdhani', '700'), textAlign: 'left' },
+  subtitle: { color: tactical.rivet, fontSize: 11, letterSpacing: 1, textAlign: 'left' },
+  prize: { color: tactical.goldBright, fontSize: 20, fontFamily: fontFamilyFor('rajdhani', '700'), textAlign: 'left' },
+  prizeAr: { fontSize: 17, lineHeight: 28, fontFamily: fontFamilyFor('cairo', '800') },
   prizeLabel: { color: colors.textSecondary, fontSize: 12, fontFamily: fontFamilyFor('cairo', '600') },
   footer: { marginTop: 'auto', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: 'rgba(9,9,15,0.55)' },
   metaText: { color: colors.text, fontSize: 12 },
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: tactical.goldBright },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 4, backgroundColor: tactical.goldBright },
   ctaText: { color: '#1A1205', fontSize: 12, fontFamily: fontFamilyFor('cairo', '800') },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },

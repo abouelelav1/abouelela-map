@@ -65,7 +65,7 @@ export const CosmeticTile = memo(function CosmeticTile({ item, owned, equipped, 
       accessibilityLabel={`${cosmeticName(item, locale)}, ${t(`cosmetics.rarity.${item.rarity}`)}${status ? `, ${status}` : ''}`}
       style={({ pressed }) => [styles.tile, { borderColor: previewing ? colors.goldHighlight : `${rarity.stops[0]}66` }, pressed && styles.pressed]}
     >
-      <LinearGradient colors={[`${rarity.stops[1]}88`, '#12101E', '#09090F']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={[`${rarity.stops[1]}88`, '#14151A', '#0C0D11']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
       <View style={styles.topRow}>
         <RarityTag rarity={item.rarity} />
         {previewing ? (

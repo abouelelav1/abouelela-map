@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   clear: { alignSelf: 'flex-start' },
-  clearText: { color: colors.primaryHover, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
+  clearText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   listHeader: { marginBottom: spacing.md },
   // flex:1 shares the row; maxWidth keeps a short last row from stretching.
   cell: { flex: 1, paddingHorizontal: spacing.xs / 2 + 1, paddingBottom: spacing.sm },

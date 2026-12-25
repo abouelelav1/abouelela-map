@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
   spareEmpty: { width: 52, height: 52, borderColor: 'rgba(245,158,11,0.5)', backgroundColor: 'rgba(245,158,11,0.06)' },
   sub: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left', marginTop: spacing.xs },
   tierRow: { gap: spacing.xs },
-  tierLabel: { color: colors.primaryHover, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
+  tierLabel: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 6 },
   chipText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },

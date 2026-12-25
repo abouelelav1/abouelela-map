@@ -129,5 +129,5 @@ const styles = StyleSheet.create({
   lane: { backgroundColor: colors.chip, borderColor: colors.border, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 },
   laneText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.semibold },
   tip: { backgroundColor: 'rgba(124,58,237,0.1)', borderRadius: radius.md, padding: spacing.sm, gap: 2 },
-  tipTitle: { color: colors.primaryHover, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
+  tipTitle: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left' },
 });

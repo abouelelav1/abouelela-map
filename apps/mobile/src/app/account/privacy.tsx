@@ -92,7 +92,7 @@ function ToggleRow({ label, hint, value, onChange }: { label: string; hint: stri
         value={value}
         onValueChange={onChange}
         accessibilityLabel={label}
-        trackColor={{ true: colors.primary, false: colors.border }}
+        trackColor={{ true: colors.gold, false: colors.border }}
         thumbColor={colors.text}
       />
     </View>
@@ -300,9 +300,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     minHeight: 44,
   },
-  optionSelected: { borderColor: colors.primary, backgroundColor: colors.primaryMuted },
+  optionSelected: { borderColor: colors.gold, backgroundColor: colors.goldMuted },
   radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.textSecondary },
-  radioOn: { borderColor: colors.primary, backgroundColor: colors.primary },
+  radioOn: { borderColor: colors.gold, backgroundColor: colors.gold },
   danger: { borderColor: colors.danger, borderWidth: 1 },
   dangerText: { color: colors.danger },
 });

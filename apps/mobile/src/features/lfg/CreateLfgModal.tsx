@@ -96,7 +96,7 @@ export function CreateLfgModal({ c }: { c: LfgController }) {
                       onPress={() => toggleRole(r)}
                       style={[
                         styles.chip,
-                        active && { borderColor: roleColors[r], backgroundColor: colors.primaryMuted },
+                        active && { borderColor: roleColors[r], backgroundColor: colors.goldMuted },
                       ]}
                     >
                       <View style={[styles.roleDot, { backgroundColor: roleColors[r] }]} />

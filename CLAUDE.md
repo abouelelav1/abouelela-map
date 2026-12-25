@@ -23,6 +23,7 @@
 - Every screen MUST have proper Loading (Skeleton), Empty State, and Error State.
 - Support Arabic (RTL) and English (LTR) cleanly. Keep English game terms (EXP Lane, Gold Lane, KDA, Buff/Nerf) legible inside Arabic text.
 
+- **Owner decision (2026-12-25):** every screen follows the Compete style: cut-corner frames (`ChamferBox`, `TacticalFrame`), cards gunmetal `#14151A` / `#1E2027` with steel borders `#30333B`, forged gold for actions and selection, small radii. Purple stays for the Draft button, rarity and role accents. Where the list above or "Production UI Stack" differs, this line wins.
 - **Owner decision (2026-12-24):** the Academy (`app/academy`, `features/academy`) keeps the green and gold design of the owner's original project, with its own fonts and colours in `features/academy/theme.ts`. The rest of the app keeps the palette above.
 
 ## Security & Data Rules (Non-Negotiable)

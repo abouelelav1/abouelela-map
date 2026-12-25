@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'rea
 import { useTranslation } from 'react-i18next';
 
 import { isRTL } from '@/lib/rtl';
-import { colors, fontSize, radius, spacing } from '@/theme';
+import { colors, fontSize, spacing, tactical } from '@/theme';
 import { bodyFont } from '@/theme/typography';
 import { Text } from './AppText';
 
@@ -73,14 +73,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.lg,
+    backgroundColor: tactical.gunmetalDeep,
+    borderColor: tactical.steel,
+    borderWidth: 1.5,
+    borderRadius: 4,
     paddingHorizontal: spacing.md,
     minHeight: 46,
   },
-  pressed: { backgroundColor: colors.surfaceAlt },
+  pressed: { backgroundColor: tactical.gunmetal },
   input: { flex: 1, color: colors.text, fontSize: fontSize.md, paddingVertical: spacing.sm },
   fakePlaceholder: { flex: 1, color: colors.textMuted, fontSize: fontSize.md, textAlign: 'left' },
 });

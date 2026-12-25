@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   rowBody: { flex: 1, gap: spacing.xs },
   nameLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   badges: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.xs },
-  selected: { borderColor: colors.primary, backgroundColor: colors.primaryMuted },
+  selected: { borderColor: colors.gold, backgroundColor: colors.goldMuted },
   pressed: { backgroundColor: colors.surfaceAlt },
   name: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left', flexShrink: 1 },
   center: { textAlign: 'center' },

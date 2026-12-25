@@ -67,7 +67,7 @@ function statusColor(status: SupportStatus): { fg: string; bg: string } {
     case 'open':
       return { fg: colors.danger, bg: colors.dangerMuted };
     case 'in_progress':
-      return { fg: colors.primaryHover, bg: colors.primaryMuted };
+      return { fg: colors.primaryHover, bg: colors.goldMuted };
     case 'awaiting_user':
       return { fg: colors.goldHighlight, bg: colors.goldMuted };
     case 'resolved':
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
   catPill: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
-    borderRadius: radius.pill,
+    borderRadius: radius.md,
     backgroundColor: colors.chip,
     borderWidth: 1,
     borderColor: colors.border,
@@ -399,12 +399,12 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: spacing.md,
     paddingVertical: 7,
-    borderRadius: radius.pill,
+    borderRadius: radius.md,
     backgroundColor: colors.chip,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipActive: { backgroundColor: colors.primaryMuted, borderColor: colors.goldHighlight },
+  chipActive: { backgroundColor: colors.goldMuted, borderColor: colors.goldHighlight },
   chipText: { color: colors.textSecondary, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   chipTextActive: { color: colors.goldHighlight },
   input: {

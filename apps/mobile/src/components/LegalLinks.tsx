@@ -24,5 +24,5 @@ export function LegalLinks() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.lg },
   link: { minHeight: 44, justifyContent: 'center' },
-  text: { color: colors.primaryHover, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  text: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
 });

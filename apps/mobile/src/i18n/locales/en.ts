@@ -60,7 +60,7 @@ const en = {
     quickBuildsDesc: 'Save and share builds',
     quickCompare: 'Compare',
     quickCompareDesc: 'Hero vs hero',
-    quickMissions: 'Missions',
+    notifications: 'Notifications',
     quickMissionsDesc: 'Daily XP and Coins',
     quickLfg: 'Find a team',
     quickLfgDesc: 'Players looking for a squad',

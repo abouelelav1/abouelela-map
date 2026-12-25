@@ -12,6 +12,7 @@ import { ErrorState, HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
@@ -30,7 +31,7 @@ import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
 import { getAuthService } from '@/services/auth/authService';
 import { fetchPlayerVerification, type VerificationSummary } from '@/services/verification/verificationService';
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
@@ -202,7 +203,7 @@ export default function ProfileScreen() {
       <View style={styles.shortcuts}>
         <Shortcut
           art={kineticArt.builds}
-          color={colors.primaryHover}
+          color={tactical.goldEdge}
           title={isAr ? 'بيلداتي' : 'My builds'}
           subtitle={t('account.savedBuildsDesc', { count: myBuilds.data?.length ?? 0 })}
           onPress={() => router.push({ pathname: '/builds', params: { tab: 'mine' } })}
@@ -221,7 +222,7 @@ export default function ProfileScreen() {
           subtitle={isAr ? 'بتدي كوينز و XP' : 'Pay Coins and XP'}
           onPress={() => router.push('/achievements' as Href)}
         />
-        <View style={styles.storeTile}>
+        <TacticalFrame cut={12} hazard={false} style={styles.shortcut} contentStyle={styles.shortcutBody}>
           <View style={styles.storeHead}>
             <Text style={styles.label}>{isAr ? 'المتجر' : 'Store'}</Text>
           </View>
@@ -233,7 +234,7 @@ export default function ProfileScreen() {
             <Image source={kineticArt.partners} style={styles.storeArt} contentFit="contain" />
             <Text style={styles.storeBtnText}>{t('profile.stores')}</Text>
           </Pressable>
-        </View>
+        </TacticalFrame>
       </View>
     </Screen>
   );
@@ -241,7 +242,7 @@ export default function ProfileScreen() {
 
 function Shortcut({ art, color, title, subtitle, onPress }: { art: number; color: string; title: string; subtitle: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={title} style={({ pressed }) => [styles.shortcut, { borderColor: `${color}55` }, pressed && styles.pressed]}>
+    <TacticalFrame cut={12} hazard={false} accent={color} onPress={onPress} accessibilityLabel={title} style={styles.shortcut} contentStyle={styles.shortcutBody}>
       <Image source={art} style={styles.shortcutArt} contentFit="contain" />
       <Text style={styles.label} numberOfLines={1}>
         {title}
@@ -249,7 +250,7 @@ function Shortcut({ art, color, title, subtitle, onPress }: { art: number; color
       <Text style={styles.muted} numberOfLines={1}>
         {subtitle}
       </Text>
-    </Pressable>
+    </TacticalFrame>
   );
 }
 
@@ -383,28 +384,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  shortcut: {
-    flexBasis: '48%',
-    flexGrow: 1,
-    minHeight: 120,
-    padding: spacing.md,
-    gap: spacing.xs,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  storeTile: {
-    flexBasis: '48%',
-    flexGrow: 1,
-    minHeight: 120,
-    padding: spacing.md,
-    gap: spacing.xs,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.glowBorder,
-    backgroundColor: colors.surface,
-  },
+  shortcut: { flexBasis: '48%', flexGrow: 1 },
+  shortcutBody: { minHeight: 124, padding: spacing.md, gap: spacing.xs },
   storeHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   storeBtn: {
     flexDirection: 'row',

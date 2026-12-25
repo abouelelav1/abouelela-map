@@ -61,7 +61,7 @@ export function LfgFilters({ c }: { c: LfgController }) {
             <Pressable
               key={r}
               onPress={() => setRoleFilter(r)}
-              style={[styles.chip, active && { borderColor: accent, backgroundColor: colors.primaryMuted }]}
+              style={[styles.chip, active && { borderColor: accent, backgroundColor: colors.goldMuted }]}
             >
               <View style={[styles.roleDot, { backgroundColor: accent }]} />
               <Text style={[styles.chipText, active && { color: colors.text }]}>

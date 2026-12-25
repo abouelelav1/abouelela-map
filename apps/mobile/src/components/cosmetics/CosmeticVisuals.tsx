@@ -20,7 +20,7 @@ const BADGE_ICONS: Record<string, LucideIcon> = { chart: BarChart3, shield: Shie
  * (under a light obsidian scrim so text stays legible); otherwise gradient stops + soft glow orbs.
  */
 export function ThemeBackdrop({ config, style, slug }: { config?: CosmeticPreviewConfig | null; style?: StyleProp<ViewStyle>; slug?: string | null }) {
-  const stops = (config?.stops ?? ['#16102B', '#12101E', '#09090F']) as [string, string, ...string[]];
+  const stops = (config?.stops ?? ['#16102B', '#14151A', '#0C0D11']) as [string, string, ...string[]];
   const glow = config?.glow ?? colors.primary;
   const image = localAsset('theme', slug);
   if (image !== null) {

@@ -64,7 +64,7 @@ export function XpProgressCard({ xp, isAr }: { xp: number | null; isAr: boolean 
 
   return (
     <View style={styles.xpCard} accessible accessibilityLabel={isAr ? `المستوى ${level}، ${into} من 500 XP` : `Level ${level}, ${into} of 500 XP`}>
-      <LinearGradient colors={['#1A1530', '#0E0C18']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#1E2027', '#0C0D11']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <LevelHex level={level} />
       <View style={styles.xpBody}>
         <View style={styles.xpHead}>
@@ -137,7 +137,7 @@ export function StatGem({ kind, value, label }: { kind: GemKind; value: string; 
   const accent = kind === 'level' ? colors.goldHighlight : kind === 'xp' ? '#C084FC' : '#67E8F9';
   return (
     <View style={[styles.gem, { borderColor: `${accent}55` }]} accessible accessibilityLabel={`${label} ${value}`}>
-      <LinearGradient colors={['#17142A', '#0C0B14']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#1E2027', '#0C0D11']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       <View style={[styles.gemGlow, { backgroundColor: accent }]} />
       <GemIcon kind={kind} />
       <Text numeric style={[styles.gemValue, { color: accent }]} numberOfLines={1} adjustsFontSizeToFit>

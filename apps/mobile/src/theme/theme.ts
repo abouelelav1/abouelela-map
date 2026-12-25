@@ -6,13 +6,13 @@ import type { HeroRole } from '@abouelela/shared';
 
 export const colors = {
   background: '#09090F', // Obsidian Black
-  surface: '#141222', // Deep Dark Violet (cards / elevated)
-  surfaceAlt: '#1C1930', // pressed / nested surface
-  border: '#2A2444',
-  /** Thin glowing border for featured cards. */
-  glowBorder: 'rgba(124, 58, 237, 0.45)',
+  surface: '#14151A', // Gunmetal (cards / elevated)
+  surfaceAlt: '#1E2027', // pressed / nested surface
+  border: '#30333B',
+  /** Thin gold border for featured cards. */
+  glowBorder: 'rgba(201, 154, 46, 0.5)',
   /** Dark chip / badge surface with readable text. */
-  chip: '#1E1B2E',
+  chip: '#1A1C22',
   primary: '#7C3AED', // Electric Purple
   primaryHover: '#9333EA',
   primaryMuted: 'rgba(124, 58, 237, 0.16)',
@@ -28,8 +28,8 @@ export const colors = {
   successMuted: 'rgba(16, 185, 129, 0.14)',
   dangerMuted: 'rgba(239, 68, 68, 0.14)',
   overlay: 'rgba(9, 9, 15, 0.82)',
-  skeleton: '#1F1B33',
-  skeletonHighlight: '#2A2444',
+  skeleton: '#1E2027',
+  skeletonHighlight: '#30333B',
   transparent: 'transparent',
 } as const;
 
@@ -82,7 +82,7 @@ export const gradients = {
   /** Full-screen background: deep violet top fading into obsidian. */
   screen: ['#16102B', '#09090F'] as Stops,
   /** Highlight / featured card. */
-  highlight: ['#12101E', '#09090F'] as Stops,
+  highlight: ['#1E2027', '#0C0D11'] as Stops,
   /** Purple accent gradient — buttons and badges only, never large surfaces. */
   accent: ['#7C3AED', '#4C1D95'] as Stops,
   /** Active tab / primary button. */
@@ -90,7 +90,7 @@ export const gradients = {
   /** Gold accents (price pills, tier S, milestones). */
   gold: ['#FBBF24', '#F59E0B', '#B45309'] as Stops,
   /** Subtle card sheen over #141222. */
-  card: ['#12101E', '#09090F'] as Stops,
+  card: ['#1E2027', '#0C0D11'] as Stops,
   /** Fades any banner into the obsidian background. */
   fadeToBackground: ['rgba(9,9,15,0)', 'rgba(9,9,15,0.65)', '#09090F'] as Stops,
   /** Brushed gunmetal fill for tactical frames. */
@@ -116,11 +116,12 @@ export const spacing = {
   xxxl: 32,
 } as const;
 
+/** Nearly square: the app's shape is the cut corner, so rounded boxes stay subtle. */
 export const radius = {
-  sm: 6,
-  md: 10,
-  lg: 14,
-  xl: 20,
+  sm: 3,
+  md: 4,
+  lg: 5,
+  xl: 6,
   pill: 999,
 } as const;
 

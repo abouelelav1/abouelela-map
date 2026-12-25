@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   danger: { borderStartWidth: 3, borderStartColor: colors.danger },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   sectionTitle: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
-  passiveName: { color: colors.primaryHover, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
+  passiveName: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   body: { color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },
   muted: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   path: { gap: spacing.sm },
