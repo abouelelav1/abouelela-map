@@ -1,23 +1,24 @@
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, Tabs, router } from 'expo-router';
 import { useEffect, useState, type ComponentProps } from 'react';
-import { I18nManager, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
+  FadeIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import { BlurView } from 'expo-blur';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient as SvgGradient, Polygon, Polyline, Stop } from 'react-native-svg';
 
 import { competeArt, kineticArt } from '@/assets/uiArt';
 import { Text } from '@/components/ui/AppText';
+import { chamferPoints } from '@/components/ui/TacticalFrame';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, shadow, tactical } from '@/theme';
@@ -84,23 +85,27 @@ function TabIcon({ art, focused }: { art: number; focused: boolean }) {
   );
 }
 
-/** Airy glass bar: blurred, translucent violet-black with a soft rim and a thin gold highlight. */
-function TacticalBarBackground() {
+/** Cut-corner steel bar with a gold rim, the same frame as the cards. */
+function TacticalBarBackground({ width }: { width: number }) {
+  if (width <= 0) return null;
+  const c = 16;
+  const h = BAR_HEIGHT;
   return (
-    <View style={[StyleSheet.absoluteFill, styles.barClip]} pointerEvents="none">
-      <BlurView tint="dark" intensity={Platform.OS === 'android' ? 30 : 45} experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
-      <LinearGradient colors={['rgba(40,30,72,0.62)', 'rgba(14,11,26,0.78)']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-      <LinearGradient
-        colors={[colors.transparent, 'rgba(251,191,36,0.55)', colors.transparent]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.topGlowLine}
-      />
-    </View>
+    <Svg width={width} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Defs>
+        <SvgGradient id="tabBarFill" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor={tactical.gunmetalLight} />
+          <Stop offset="1" stopColor={tactical.gunmetalDeep} />
+        </SvgGradient>
+      </Defs>
+      <Polygon points={chamferPoints(width, h, c, 0.75)} fill="url(#tabBarFill)" stroke={tactical.steel} strokeWidth={1.5} />
+      <Polyline points={`1.5,${c + 14} 1.5,${c} ${c},1.5 ${c + 14},1.5`} fill="none" stroke={tactical.goldEdge} strokeWidth={2} />
+      <Polyline points={`${width - 1.5},${c + 14} ${width - 1.5},${c} ${width - c},1.5 ${width - c - 14},1.5`} fill="none" stroke={tactical.goldEdge} strokeWidth={2} />
+    </Svg>
   );
 }
 
-/** Floating tactical tab bar with a gold indicator that slides to the active tab. */
+/** Floating tactical tab bar. The gold marker lives inside the active tab, so it is right in RTL and LTR. */
 /** Same press contract as expo-router's own BottomTabBar: emit tabPress, then navigateToTab unless prevented. */
 function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarProps) {
   const insets = useSafeAreaInsets();
@@ -108,30 +113,13 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
   const [width, setWidth] = useState(0);
   const routes = VISIBLE_TABS.map((name) => state.routes.find((r) => r.name === name)).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const focusedName = state.routes[state.index]?.name;
-  const activeIndex = routes.findIndex((r) => r.name === focusedName);
-  const tabW = width / Math.max(1, routes.length);
-
-  const x = useSharedValue(0);
-  useEffect(() => {
-    if (activeIndex < 0 || tabW <= 0) return;
-    // Row order mirrors in RTL; `left` itself is swapped to `right` when RN swaps sides in RTL.
-    const slot = I18nManager.isRTL ? routes.length - 1 - activeIndex : activeIndex;
-    const desiredLeft = slot * tabW + tabW / 2 - INDICATOR_W / 2;
-    const anchorLeft = I18nManager.isRTL && I18nManager.doLeftAndRightSwapInRTL ? width - INDICATOR_W : 0;
-    const target = desiredLeft - anchorLeft;
-    x.value = reduceMotion ? target : withTiming(target, { duration: 260, easing: Easing.out(Easing.cubic) });
-  }, [activeIndex, tabW, width, routes.length, reduceMotion, x]);
-  const indicatorStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
     <View
       style={[styles.bar, { bottom: Math.max(insets.bottom, 8) + 10 }]}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
     >
-      <TacticalBarBackground />
-      {width > 0 && activeIndex >= 0 && routes[activeIndex]?.name !== CENTER_TAB ? (
-        <Animated.View style={[styles.indicator, indicatorStyle]} pointerEvents="none" />
-      ) : null}
+      <TacticalBarBackground width={width} />
       <View style={styles.row}>
         {routes.map((route) => {
           const options = descriptors[route.key]?.options;
@@ -156,6 +144,7 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
               accessibilityLabel={options?.tabBarAccessibilityLabel ?? label}
               style={styles.tab}
             >
+              {focused && route.name !== CENTER_TAB ? <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(200)} style={styles.indicator} /> : null}
               {route.name === CENTER_TAB ? <HexCenterButton /> : <TabIcon art={art} focused={focused} />}
               <Text style={[styles.label, focused && styles.labelActive]} numberOfLines={1}>
                 {label}
@@ -215,24 +204,13 @@ const styles = StyleSheet.create({
     left: BAR_INSET,
     right: BAR_INSET,
     height: BAR_HEIGHT,
-    borderRadius: 34,
-    borderWidth: 1,
-    borderColor: 'rgba(196,181,253,0.18)',
-    backgroundColor: 'transparent',
-    shadowColor: '#7C3AED',
-    shadowOpacity: 0.35,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 14,
   },
-  barClip: { borderRadius: 34, overflow: 'hidden' },
-  topGlowLine: { position: 'absolute', top: 0, left: 40, right: 40, height: 1, opacity: 0.8 },
   row: { flex: 1, flexDirection: 'row' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 4, minHeight: 48 },
   indicator: {
     position: 'absolute',
-    top: 3,
-    left: 0,
+    top: 0,
+    alignSelf: 'center',
     width: INDICATOR_W,
     height: 3,
     borderRadius: 2,
@@ -265,7 +243,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     elevation: 6,
   },
-  centerWrap: { marginTop: -34, width: 66, height: 66, alignItems: 'center', justifyContent: 'center' },
+  centerWrap: { marginTop: -34, width: 66, height: 66, borderRadius: 33, alignItems: 'center', justifyContent: 'center' },
   hexGlow: {
     position: 'absolute',
     width: 60,

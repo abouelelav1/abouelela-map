@@ -466,3 +466,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - App: `useLiveTournaments`, crash screen instead of closing (`features/system/CrashScreen`), unexpected request failures reported to Sentry without row values (`domain/system/errorReports`).
 - Admin: pause posting on the player page, problems box on the overview.
 - Not tested on a real phone yet.
+
+## 2026-12-25 — Home and tab bar in the Compete style (waiting for the owner's OK)
+- Home: cut-corner frames, search and inbox buttons on top, Academy and the Retribution game with the player's progress, tools without duplicates; the wrong patch badge and the counts row are gone. Counters and compare moved from Compete to Home.
+- Tab bar: same frame; the gold marker now sits inside the active tab (it pointed at the wrong tab in Arabic on the web preview).

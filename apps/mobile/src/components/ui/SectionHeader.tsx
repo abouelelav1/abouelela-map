@@ -28,7 +28,7 @@ export function SectionHeader({ title, subtitle, actionLabel, onAction, accent =
       {actionLabel && onAction ? (
         <Pressable onPress={onAction} accessibilityRole="button" hitSlop={8} style={styles.action}>
           <Text style={styles.actionText}>{actionLabel}</Text>
-          <Ionicons name={forwardChevron()} size={14} color={colors.primaryHover} />
+          <Ionicons name={forwardChevron()} size={14} color={colors.goldHighlight} />
         </Pressable>
       ) : null}
     </View>
@@ -42,5 +42,5 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.bold, textAlign: 'left' },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   action: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  actionText: { color: colors.primaryHover, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
+  actionText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
 });

@@ -18,8 +18,9 @@ import { useTranslation } from 'react-i18next';
 import { competeArt, rankBadgeArt } from '@/assets/uiArt';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/AppText';
+import { HudIconButton } from '@/components/ui/HudIconButton';
 import { ChamferButton, chamferPoints, TacticalFrame } from '@/components/ui/TacticalFrame';
-import { useCurrentGameVersion, useHeroes } from '@/db';
+import { useHeroes } from '@/db';
 import { RANK_LABELS, rankBadgeKey } from '@/domain/progression/profileExtras';
 import { levelFromXp } from '@/domain/progression/rules';
 import { pickFeaturedTournament } from '@/domain/tournaments/rules';
@@ -30,16 +31,6 @@ import { colors, fontSize, radius, spacing, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
 const XP_PER_LEVEL = 500;
-
-/** Small round tactical button (search / notifications) with an optional red dot. */
-function HudIconButton({ icon, label, dot, onPress }: { icon: number; label: string; dot?: boolean; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={4} style={({ pressed }) => [styles.hudBtn, pressed && styles.pressed]}>
-      <Image source={icon} style={styles.hudBtnIcon} contentFit="contain" />
-      {dot ? <View style={styles.redDot} /> : null}
-    </Pressable>
-  );
-}
 
 /** Player's own rank (from the profile) — real data only; prompts to set it when missing. */
 function RankBadge({ isAr }: { isAr: boolean }) {
@@ -192,7 +183,6 @@ export default function CompeteScreen() {
   const reduceMotion = useReducedMotion();
   const heroes = useHeroes({});
   const heroCount = heroes.data?.length ?? 133;
-  const version = useCurrentGameVersion();
   const unread = useUnreadNotificationCount();
   const { card } = useMyPlayerCard();
   const xp = card.data?.xp ?? null;
@@ -270,11 +260,6 @@ export default function CompeteScreen() {
                     {heroCount} {isAr ? 'بطل متاح' : 'heroes'}
                   </Text>
                 </View>
-                {version.data?.id ? (
-                  <View style={[styles.pill, styles.pillGold]}>
-                    <Text style={[styles.pillText, styles.pillGoldText]}>PATCH {version.data.id}</Text>
-                  </View>
-                ) : null}
               </View>
             </View>
           </View>
@@ -299,12 +284,7 @@ export default function CompeteScreen() {
         </HudPod>
       </Animated.View>
 
-      {/* Compact bars */}
-      <Animated.View entering={enter(220)} style={styles.compactRow}>
-        <CompactBar icon={competeArt.iconCounters} title={t('compete.counters')} subtitle={isAr ? 'مين بيكسر مين' : 'Who beats whom'} onPress={() => router.push('/counters')} />
-        <CompactBar icon={competeArt.iconCompare} title={t('compete.compare')} subtitle={isAr ? 'بطلين جنب بعض' : 'Side by side'} onPress={() => router.push('/compare')} />
-      </Animated.View>
-      <Animated.View entering={enter(250)} style={styles.compactLast}>
+      <Animated.View entering={enter(220)} style={styles.compactLast}>
         <CompactBar icon={competeArt.iconSupport} title={isAr ? 'الدعم الفني' : 'Support'} subtitle={isAr ? 'تذاكر ورد سريع من الفريق' : 'Tickets and quick replies'} onPress={() => router.push('/support' as Href)} />
       </Animated.View>
     </Screen>
@@ -317,28 +297,6 @@ const styles = StyleSheet.create({
   header: { gap: spacing.sm, marginBottom: spacing.lg },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   headerActions: { flexDirection: 'row', gap: spacing.sm },
-  hudBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1.5,
-    borderColor: tactical.steel,
-    backgroundColor: tactical.gunmetal,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  hudBtnIcon: { width: 28, height: 28 },
-  redDot: {
-    position: 'absolute',
-    top: 6,
-    right: 7,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: tactical.live,
-    borderWidth: 1.5,
-    borderColor: tactical.gunmetal,
-  },
   rankBadge: { height: 44, minWidth: 150, maxWidth: 220, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm },
   rankImg: { width: 34, height: 34 },
   rankText: { color: tactical.goldBright, fontSize: fontSize.xs, fontFamily: fontFamilyFor('rajdhani', '700'), flexShrink: 1, letterSpacing: 0.5 },
@@ -367,8 +325,6 @@ const styles = StyleSheet.create({
   pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
   pill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1, borderColor: tactical.steel, backgroundColor: tactical.gunmetalDeep },
   pillText: { color: colors.text, fontSize: fontSize.xs, fontFamily: fontFamilyFor('rajdhani', '700') },
-  pillGold: { borderColor: tactical.goldEdge },
-  pillGoldText: { color: tactical.goldBright },
   metalPill: { paddingHorizontal: spacing.sm, paddingVertical: 3, borderWidth: 1, borderColor: tactical.steelLight, backgroundColor: tactical.gunmetalLight },
   metalPillText: { color: colors.textSecondary, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700'), letterSpacing: 0.6 },
   bracketWrap: { height: 150, justifyContent: 'center', alignItems: 'center' },
@@ -385,7 +341,6 @@ const styles = StyleSheet.create({
   xpTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: tactical.gunmetalDeep, borderWidth: 1, borderColor: tactical.steel, overflow: 'hidden' },
   xpFill: { height: '100%', borderRadius: 3 },
   xpText: { color: tactical.goldBright, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700') },
-  compactRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
   compactLast: { marginTop: spacing.md, marginBottom: spacing.lg },
   compact: { flex: 1 },
   compactContent: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, minHeight: 64 },

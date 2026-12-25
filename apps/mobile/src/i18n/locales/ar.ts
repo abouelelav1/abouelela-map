@@ -61,7 +61,7 @@ const ar: TranslationShape = {
     quickBuildsDesc: 'احفظ وشارك بيلداتك',
     quickCompare: 'مقارنة',
     quickCompareDesc: 'بطل قصاد بطل',
-    quickMissions: 'المهام',
+    notifications: 'الإشعارات',
     quickMissionsDesc: 'XP وكوينز كل يوم',
     quickLfg: 'دور على تيم',
     quickLfgDesc: 'لاعيبة بتدور على فريق',

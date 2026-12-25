@@ -1,33 +1,29 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
-import { Bell, ChevronLeft, ChevronRight, Flame, Sparkles, UserRound } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Flame, Sparkles, UserRound } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
 import { GlowRing } from '@/components/ui/GlowRing';
-import { GradientButton } from '@/components/ui/GradientButton';
-import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
+import { ChamferButton, TacticalFrame } from '@/components/ui/TacticalFrame';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useWallet } from '@/features/cosmetics/hooks';
 import { useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, spacing, tactical } from '@/theme';
 
-import { useUnreadNotificationCount } from './hooks';
-
-/** Home header card: who you are (name, Player ID, level, XP, Coins, streak) + inbox bell. Guests get a sign-in prompt. */
+/** Home header card: who you are (name, Player ID, level, XP, Coins, streak). Guests get a sign-in prompt. */
 export function PlayerSummaryCard() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const { userId, ready } = useAuthSession();
   const me = useMyPlayerCard();
   const wallet = useWallet();
-  const unread = useUnreadNotificationCount();
   const Chevron = isAr ? ChevronLeft : ChevronRight;
 
   if (!ready) return <SkeletonBlock height={140} rounded={radius.xl} />;
@@ -36,7 +32,7 @@ export function PlayerSummaryCard() {
     if (!isSupabaseConfigured()) return null;
     return (
       <Animated.View entering={FadeInDown.duration(240)}>
-        <GradientCard variant="highlight" glow contentStyle={styles.guest}>
+        <TacticalFrame contentStyle={styles.guest}>
           <View style={styles.row}>
             <GlowRing size={50} color={colors.goldHighlight}>
               <LinearGradient colors={gradients.accent} style={styles.avatar}>
@@ -51,19 +47,20 @@ export function PlayerSummaryCard() {
             </View>
           </View>
           <View style={styles.row}>
-            <GradientButton label={isAr ? 'إنشاء حساب' : 'Sign up'} variant="gold" onPress={() => router.push('/auth/register')} style={styles.flex} />
-            <GradientButton label={isAr ? 'دخول' : 'Log in'} variant="ghost" onPress={() => router.push('/auth/login')} style={styles.flex} />
+            <ChamferButton label={isAr ? 'إنشاء حساب' : 'Sign up'} chevrons={false} onPress={() => router.push('/auth/register')} style={styles.signUp} />
+            <Pressable accessibilityRole="button" onPress={() => router.push('/auth/login')} style={({ pressed }) => [styles.login, pressed && styles.pressed]}>
+              <Text style={styles.loginText}>{isAr ? 'دخول' : 'Log in'}</Text>
+            </Pressable>
           </View>
-        </GradientCard>
+        </TacticalFrame>
       </Animated.View>
     );
   }
 
   const card = me.card.data;
-  const unreadCount = unread.data ?? 0;
   return (
     <Animated.View entering={FadeInDown.duration(240)}>
-      <GradientCard variant="highlight" glow contentStyle={styles.card}>
+      <TacticalFrame contentStyle={styles.card}>
         <View style={styles.row}>
           <Pressable
             onPress={() => (me.playerNumber ? router.push(`/player/${me.playerNumber}` as Href) : router.push('/profile'))}
@@ -100,23 +97,6 @@ export function PlayerSummaryCard() {
             </View>
             <Chevron size={18} color={colors.textSecondary} />
           </Pressable>
-
-          <Pressable
-            onPress={() => router.push('/notifications')}
-            accessibilityRole="button"
-            accessibilityLabel={isAr ? `الإشعارات، ${unreadCount} جديد` : `Notifications, ${unreadCount} new`}
-            hitSlop={8}
-            style={({ pressed }) => [styles.bell, unreadCount > 0 && styles.bellActive, pressed && styles.pressed]}
-          >
-            <Bell size={19} color={unreadCount > 0 ? colors.goldHighlight : colors.text} />
-            {unreadCount > 0 ? (
-              <View style={styles.badge}>
-                <Text numeric style={styles.badgeText}>
-                  {unreadCount > 9 ? '9+' : unreadCount}
-                </Text>
-              </View>
-            ) : null}
-          </Pressable>
         </View>
 
         <XpBar xp={wallet.data?.xpBalance ?? card?.xp ?? 0} />
@@ -141,7 +121,7 @@ export function PlayerSummaryCard() {
             <Text style={styles.link}>{isAr ? 'المهام اليومية' : 'Daily missions'}</Text>
           </Pressable>
         </View>
-      </GradientCard>
+      </TacticalFrame>
     </Animated.View>
   );
 }
@@ -168,31 +148,9 @@ const styles = StyleSheet.create({
   levelText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black },
   id: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold, textAlign: 'left', marginTop: 1 },
   muted: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
-  bell: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.chip,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...shadow.card,
-  },
-  bellActive: { borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
-  badge: {
-    position: 'absolute',
-    top: -4,
-    end: -4,
-    minWidth: 18,
-    height: 18,
-    paddingHorizontal: 4,
-    borderRadius: 9,
-    backgroundColor: colors.danger,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badgeText: { color: colors.text, fontSize: 10, fontWeight: fontWeight.black },
+  signUp: { flex: 1.4 },
+  login: { flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: tactical.steelLight, backgroundColor: tactical.gunmetalDeep },
+  loginText: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold },
   streak: {
     flexDirection: 'row',
     alignItems: 'center',

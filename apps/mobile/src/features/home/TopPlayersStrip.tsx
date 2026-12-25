@@ -10,6 +10,7 @@ import Svg, { Polygon } from 'react-native-svg';
 import { Text } from '@/components/ui/AppText';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
+import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { initialsOf } from '@/domain/account/avatar';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useXpLeaderboard } from '@/features/progression/hooks';
@@ -96,8 +97,7 @@ export function TopPlayersStrip() {
       {board.isPending ? (
         <SkeletonBlock height={260} rounded={radius.xl} />
       ) : (
-        <View style={styles.board}>
-          <LinearGradient colors={['rgba(124,58,237,0.18)', 'rgba(9,9,15,0)']} style={StyleSheet.absoluteFill} />
+        <TacticalFrame contentStyle={styles.board}>
           <View style={styles.podium}>
             {second ? <PodiumSpot p={second} place={2} /> : <View style={styles.spot} />}
             {first ? <PodiumSpot p={first} place={1} /> : null}
@@ -120,7 +120,7 @@ export function TopPlayersStrip() {
                 <Text style={styles.rowName} numberOfLines={1}>
                   {p.displayName}
                 </Text>
-                <Text numeric style={styles.podiumId}>
+                <Text numeric style={[styles.podiumId, styles.start]}>
                   {formatPlayerNumber(p.playerNumber)} · LV {p.level}
                 </Text>
               </View>
@@ -134,7 +134,7 @@ export function TopPlayersStrip() {
             <Text style={styles.moreText}>{isAr ? 'شوف الترتيب كامل' : 'See the full ranking'}</Text>
             <Chevron size={16} color={colors.goldHighlight} />
           </Pressable>
-        </View>
+        </TacticalFrame>
       )}
     </Animated.View>
   );
@@ -142,7 +142,7 @@ export function TopPlayersStrip() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.md },
-  board: { borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, padding: spacing.md, gap: spacing.sm, overflow: 'hidden', backgroundColor: colors.surface },
+  board: { padding: spacing.md, gap: spacing.sm },
   podium: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 4 },
   spot: { flex: 1, alignItems: 'center' },
   spotInner: { alignItems: 'center', gap: 2 },
@@ -154,11 +154,12 @@ const styles = StyleSheet.create({
   podiumId: { color: colors.textSecondary, fontSize: 11 },
   podiumXp: { fontSize: fontSize.sm, fontWeight: fontWeight.black },
   pedestalNum: { position: 'absolute', top: 12, left: 0, right: 0, textAlign: 'center', fontSize: 28, fontWeight: fontWeight.black, opacity: 0.9 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.lg, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, backgroundColor: tactical.gunmetalDeep, borderWidth: 1, borderColor: tactical.steel },
   rowRank: { width: 22, textAlign: 'center', color: colors.textSecondary, fontSize: fontSize.lg, fontWeight: fontWeight.black },
   flex: { flex: 1 },
+  start: { alignSelf: 'flex-start' },
   rowName: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
-  rowXp: { color: colors.primaryHover, fontSize: fontSize.sm, fontWeight: fontWeight.black },
+  rowXp: { color: tactical.goldBright, fontSize: fontSize.sm, fontWeight: fontWeight.black },
   more: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: spacing.sm },
   moreText: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
 });
