@@ -2244,5 +2244,47 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('059: it goes with the role', !(await has(E)).includes(team));
 }
 
+// =====================================================================================
+// MOBA PRO 061: match videos, read by AI and reviewed by the team
+// =====================================================================================
+{
+  const A = '00000000-0000-4000-8061-000000000001';
+  await db.exec(`insert into auth.users (id) values ('${A}')`);
+  const add = (who, v = 'abcdefghijk', from = 60, game = 480, end = 1900, src = 'null') =>
+    as('authenticated', who, `select public.admin_add_match_analysis('${v}', 'Final game 7', ${from}, ${game}, ${end}, ${src}) as id`);
+  const id = (await add(ADMIN)).rows[0].id;
+  const state = async () => (await db.query(`select * from public.match_analyses where id = '${id}'`)).rows[0];
+  check('061: an admin adds a game, and it waits', (await state()).status === 'queued' && (await state()).created_by === ADMIN);
+  await expectError('061: players do not add games', () => add(A, 'bbbbbbbbbbb'));
+  await expectError('061: the same game is not read twice', () => add(ADMIN));
+  await expectError('061: a game longer than an hour is refused', () => add(ADMIN, 'ccccccccccc', 0, 60, 4000));
+  await expectError('061: times go forward', () => add(ADMIN, 'ccccccccccc', 500, 400, 900));
+  await expectError('061: only a video id is accepted', () => add(ADMIN, 'https://a.b'));
+  await expectError('061: the source is a web address', () => add(ADMIN, 'ccccccccccc', 60, 480, 1900, `'javascript:1'`));
+  check('061: players see nothing', (await as('authenticated', A, 'select id from public.match_analyses')).rows.length === 0);
+  await expectError('061: guests see nothing', () => as('anon', null, 'select id from public.match_analyses'));
+  check('061: an admin reads it', (await as('authenticated', ADMIN, 'select id, status from public.match_analyses')).rows.length === 1);
+  await expectError('061: the secret is not readable', () => as('authenticated', ADMIN, 'select token from public.match_analyses'));
+  await expectError('061: an admin does not write past the review', () => as('authenticated', ADMIN, `update public.match_analyses set status = 'approved'`));
+  await expectError('061: nobody calls the worker', () => as('authenticated', ADMIN, 'select public.match_analysis_tick()'));
+  const review = (who, ok, draft = 'null') => as('authenticated', who, `select public.admin_review_match_analysis('${id}', ${ok}, 'Checked', ${draft})`);
+  await expectError('061: an unread game is not approved', () => review(ADMIN, true));
+  await db.exec(`update public.match_analyses set status = 'review', draft = '{"a":1}' where id = '${id}'`);
+  await expectError('061: players do not review', () => review(A, true));
+  await review(ADMIN, true, `'{"fixed":true}'`);
+  check('061: the approval keeps the corrected draft', (await state()).status === 'approved' && (await state()).draft.fixed === true && (await state()).reviewed_by === ADMIN);
+  await expectError('061: an approved game is not read again by mistake', () => as('authenticated', ADMIN, `select public.admin_retry_match_analysis('${id}')`));
+  await review(ADMIN, false);
+  await as('authenticated', ADMIN, `select public.admin_retry_match_analysis('${id}')`);
+  check('061: a refused game can be read again', (await state()).status === 'queued' && (await state()).draft === null);
+  await db.exec(`update public.match_analyses set called_at = now() - interval '4 hours', updated_at = now() - interval '4 hours'`);
+  await db.exec('select public.match_analysis_tick()');
+  check('061: a stuck game fails', (await state()).status === 'failed');
+  for (let i = 0; i < 6; i += 1) await add(ADMIN, `ddddddddd0${i}`, 0, 100, 3700);
+  await expectError('061: the daily quota is kept', () => add(ADMIN, 'eeeeeeeeeee', 0, 100, 3700));
+  await as('authenticated', ADMIN, `select public.admin_delete_match_analysis('${id}')`);
+  check('061: a deleted game can be added again', Boolean((await add(ADMIN, 'abcdefghijk', 60, 480, 700)).rows[0].id));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

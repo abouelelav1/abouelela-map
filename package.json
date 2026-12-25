@@ -13,7 +13,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint . --max-warnings=0",
     "test": "npm test --workspaces --if-present",
-    "test:db": "node supabase/tests/rls.test.mjs && tsx supabase/tests/admob-ssv.test.mjs",
+    "test:db": "node supabase/tests/rls.test.mjs && tsx supabase/tests/admob-ssv.test.mjs && tsx supabase/tests/match-analysis.test.mjs",
     "seed:cosmetics": "node scripts/gen-cosmetics-sql.mjs",
     "game-assets": "tsx scripts/process-game-assets.ts",
     "import-facts": "tsx scripts/import-game-facts.ts",

@@ -684,3 +684,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Sizes:** stage wings and swords are kept inside the character's box (no longer cut by the slots or the shop's edge); mecha, void and valkyrie match the other bodies; bigger wings and weapon on the gear warrior.
 - Shop: all borders are in the borders tab. Hero page: the chosen tab scrolls into view. Counter page: back button and hero name stay on a solid bar. No "(0)" skins while loading; missions load with skeletons. Formal Arabic changed to Egyptian on 12 screens.
 - JavaScript and pictures only (930 of 930 update pictures: **no free slot left**), so OTA to 1.2.0 is enough. Checked on the web build in Arabic and English, not on a phone.
+
+## Match videos read by Gemini (2026-12-26)
+- Dashboard page **Match analysis** (`/matches`): an admin adds a public YouTube link with the times of one game (draft start, game start, game end). Gemini reads the draft first (short, in detail), then the game, and gives the moments that decided it with a reason and a lesson in Egyptian Arabic.
+- Nothing reaches players: a reading waits for review, the reviewer corrects the draft in the form, and a draft with a missing or doubled hero cannot be approved. Approved games are stored for the AI coach, which comes later.
+- **How it runs:** `match_analyses` (migration 061, admins only) → pg_cron once a minute → Edge Function `match-analysis` → Gemini Interactions API in the background. The function accepts only the waiting row's own secret. The key is the Supabase secret `GEMINI_API_KEY`; busy models give way to the next in `GEMINI_MODEL`. One game at a time, up to 7 hours of video a day (the free tier reads 8).
+- The video is never downloaded: Gemini opens the public link itself.

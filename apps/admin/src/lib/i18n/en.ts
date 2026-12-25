@@ -105,6 +105,7 @@ export const en = {
     reports: 'Reports',
     community: 'Community',
     arcade: 'Games arena',
+    matches: 'Match analysis',
     support: 'Support',
     notifications: 'Notifications',
     payments: 'Payments',

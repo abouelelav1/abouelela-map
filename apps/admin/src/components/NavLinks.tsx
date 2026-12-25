@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, BadgeCheck, Bell, ChartColumn, CreditCard, Crosshair, Database, Flag, Gamepad2, Headphones, History, Layers, LayoutDashboard, Menu, RefreshCw, Shield, ShoppingCart, Swords, Target, Trophy, UserCog, Users, X } from 'lucide-react';
+import { Award, BadgeCheck, Bell, ChartColumn, Clapperboard, CreditCard, Crosshair, Database, Flag, Gamepad2, Headphones, History, Layers, LayoutDashboard, Menu, RefreshCw, Shield, ShoppingCart, Swords, Target, Trophy, UserCog, Users, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -16,6 +16,7 @@ const ICONS = {
   items: Shield,
   counters: Crosshair,
   builds: Layers,
+  matches: Clapperboard,
   snapshots: Database,
   verifications: BadgeCheck,
   tournaments: Trophy,
