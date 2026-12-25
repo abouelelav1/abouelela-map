@@ -2114,8 +2114,6 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
 }
 
 // =====================================================================================
-// MOBA PRO 058: two accounts per phone
-// =====================================================================================
 {
   const u = (n) => `00000000-0000-4000-8058-00000000000${n}`;
   const [A, B, C] = [1, 2, 3].map(u);
@@ -2134,7 +2132,93 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('058: players do not see phones', (await as('authenticated', A, 'select * from public.device_accounts')).rows.length === 0);
   await db.exec(`select set_config('mobapro.account_deletion', 'on', false); delete from auth.users where id = '${B}'; select set_config('mobapro.account_deletion', '', false)`);
   check('058: a deleted account frees its place', (await room()) && (await claim(C)) === 'ok');
+=======
+// MOBA PRO 057: applying to a team and inviting a player from a post
+// =====================================================================================
+{
+  const u = (n) => `00000000-0000-4000-8057-0000000000${String(n).padStart(2, '0')}`;
+  const [CAP, A, B, C, NEW, CAP2] = [1, 2, 3, 4, 5, 6].map(u);
+  for (const [i, id] of [CAP, A, B, C, NEW, CAP2].entries()) {
+    await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${id}', '{"display_name":"Squad ${i}"}')`);
+    if (id !== NEW) await db.exec(`alter table public.player_verifications disable trigger user;
+      insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url, status, reviewed_by, reviewed_at, verified_at, expires_at)
+        values ('${id}', '5700${10 + i}', '57${10 + i}', ${1000 * (i + 1)}, '${id}/a.jpg', 'approved', '${ADMIN}', now(), now(), now() + interval '90 days');
+      alter table public.player_verifications enable trigger user;`);
+  }
+  const one = async (who, sql) => (await as('authenticated', who, sql)).rows[0];
+  const team = (await one(CAP, `select * from public.create_team('Squad Five', 'SQ5')`)).id;
+  const team2 = (await one(CAP2, `select * from public.create_team('Squad Six', 'SQ6')`)).id;
+  const post = async (who, t = null, min = 0) => (await one(who, `insert into public.lfg_posts (user_id, kind, team_id, roles, rank, server_id, total_matches, min_total_matches)
+    values ('${who}', '${t ? 'team_looking_for_player' : 'player_looking_for_team'}', ${t ? `'${t}'` : 'null'}, '{tank}', 'epic', '1', 1, ${min}) returning id`)).id;
+  const send = (who, p, t = null, m = null) => one(who, `select public.send_lfg_request('${p}', ${t ? `'${t}'` : 'null'}, ${m ? `'${m}'` : 'null'}) as id`).then((r) => r.id);
+  const answer = (who, id, yes) => as('authenticated', who, `select public.answer_lfg_request('${id}', ${yes})`);
+  const mine = async (who) => (await as('authenticated', who, `select * from public.my_lfg_requests()`)).rows;
+  const notes = async (who) => (await db.query(`select title->>'en' as t from public.notifications where user_id = '${who}' order by created_at`)).rows.map((r) => r.t);
+  const inTeam = async (t, who) => (await db.query(`select 1 from public.team_members where team_id = '${t}' and user_id = '${who}'`)).rows.length === 1;
+
+  const p1 = await post(CAP, team, 1500);
+  check('057: a post lives two days', (await db.query(`select expires_at between now() + interval '47 hours' and now() + interval '49 hours' as ok from public.lfg_posts where id = '${p1}'`)).rows[0].ok);
+  await as('authenticated', CAP, `update public.lfg_posts set expires_at = now() + interval '30 days' where id = '${p1}'`);
+  check('057: and cannot be stretched by hand', (await db.query(`select expires_at < now() + interval '49 hours' as ok from public.lfg_posts where id = '${p1}'`)).rows[0].ok);
+  await expectError('057: guests cannot apply', () => as('anon', null, `select public.send_lfg_request('${p1}')`));
+  await expectError('057: unverified players cannot apply', () => send(NEW, p1));
+  await expectError('057: the captain cannot apply to his own post', () => send(CAP, p1));
+  await expectError('057: requests are not written directly', () => as('authenticated', A, `insert into public.lfg_requests (post_id, team_id, player_id, from_user, to_user) values ('${p1}', '${team}', '${A}', '${A}', '${CAP}')`));
+  const ra = await send(A, p1, null, 'online at 9');
+  const rb = await send(B, p1);
+  await expectError('057: one request per post', () => send(A, p1));
+  check('057: the captain is told', (await notes(CAP)).filter((t) => t === 'A player wants to join your team').length === 2);
+  const row = (await mine(CAP)).find((r) => r.id === ra);
+  check('057: he sees who it is, without the game ID yet', row.incoming && !row.joins_me && row.other_name === 'Squad 1' && row.other_matches === 2000 && row.message === 'online at 9' && row.other_game_id === null);
+  check('057: others see no requests', (await mine(C)).length === 0 && (await as('authenticated', C, `select id from public.lfg_requests`)).rows.length === 0);
+  await expectError('057: a player cannot accept himself', () => answer(A, ra, true));
+  await expectError('057: a stranger cannot answer', () => answer(C, ra, true));
+  await answer(CAP, ra, true);
+  check('057: accepting puts the player in the team', await inTeam(team, A) && !(await inTeam(team, B)));
+  check('057: both now see the game ID and server', (await mine(CAP)).find((r) => r.id === ra).other_game_id === '570011' && (await mine(A))[0].other_server_id === '5710');
+  check('057: the post closes and the other player is told', (await mine(B))[0].status === 'closed' && (await notes(B)).includes('The post is closed')
+    && (await as('authenticated', C, `select id from public.lfg_posts where id = '${p1}'`)).rows.length === 0);
+  await expectError('057: a closed request cannot be accepted', () => answer(CAP, rb, true));
+
+  const strict = await post(CAP, team, 100000);
+  await expectError('057: the minimum of matches is checked on the server', () => send(B, strict));
+  await as('authenticated', CAP, `update public.lfg_posts set deleted_at = now() where id = '${strict}'`);
+
+  const p2 = await post(C);
+  await expectError('057: only a captain invites', () => send(B, p2, team));
+  await expectError('057: an invite needs a team', () => send(CAP, p2));
+  const inv = await send(CAP, p2, team);
+  const inv2 = await send(CAP2, p2, team2);
+  check('057: the player is invited', (await notes(C)).includes('You are invited to a team') && (await mine(C)).every((r) => r.incoming && r.joins_me));
+  await answer(C, inv2, false);
+  await expectError('057: a declined invite is not sent again', () => send(CAP2, p2, team2));
+  await db.exec(`update public.lfg_posts set expires_at = now() - interval '1 hour' where id = '${p2}'`);
+  await expectError('057: an ended post takes no yes', () => answer(C, inv, true));
+  await expectError('057: only the owner renews', () => as('authenticated', B, `select public.renew_lfg_post('${p2}')`));
+  await as('authenticated', C, `select public.renew_lfg_post('${p2}')`);
+  await db.exec(`update public.teams set max_members = 5 where id = '${team}'; insert into public.team_members (team_id, user_id) select '${team}', id from auth.users where id in ('${NEW}', '${ADMIN}', '${USER}')`);
+  await expectError('057: a full team takes nobody', () => answer(C, inv, true));
+  await db.exec(`delete from public.team_members where team_id = '${team}' and user_id in ('${NEW}', '${ADMIN}', '${USER}')`);
+  await answer(C, inv, true);
+  check('057: an accepted invite puts the player in the captain\'s team', await inTeam(team, C) && !(await inTeam(team2, C)));
+
+  const p3 = await post(CAP2, team2);
+  const w = await send(B, p3);
+  await as('authenticated', B, `select public.withdraw_lfg_request('${w}')`);
+  check('057: a withdrawn request leaves both lists', (await mine(B)).every((r) => r.id !== w) && (await mine(CAP2)).every((r) => r.id !== w));
+  const again = await send(B, p3);
+  const num = (await db.query(`select player_number as n from public.profiles where id = '${B}'`)).rows[0].n;
+  await as('authenticated', CAP2, `select public.set_block(${num}, true)`);
+  check('057: a block ends the open request', (await db.query(`select status from public.lfg_requests where id = '${again}'`)).rows[0].status === 'closed');
+  await expectError('057: and a blocked player cannot apply', () => send(B, p3));
+  await db.exec(`delete from public.user_blocks where blocker_id = '${CAP2}'`);
+  await db.exec(`alter table public.profiles disable trigger user; update public.profiles set suspended_at = now() where id = '${A}'; alter table public.profiles enable trigger user;`);
+  await expectError('057: a suspended player cannot apply', () => send(A, p3));
 }
+
+// =====================================================================================
+// MOBA PRO 058: two accounts per phone
+// ==============================================================================}
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

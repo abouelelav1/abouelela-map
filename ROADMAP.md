@@ -176,6 +176,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 ### Phase 6 — Community & safety (safety first)
 - [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.
   - [x] 6.1a Block (both ways), reports on players / LFG posts / teams with the text kept, admin reports page, real player names (migration 039).
+  - [x] 6.1d Apply to a team, invite a player, answer in the app, two-day posts (migration 057, waits for the owner's yes).
   - [x] 6.1b Posting mute and daily posting limits (migration 044).
   - [ ] 6.1c Image checks (today: reports and admin review only).
 - [ ] 6.2 Friends (mutual follows) and follow.
@@ -183,7 +184,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 6.4 Posts, comments, reactions, pagination, realtime.
   - [x] 6.4a Community hub: comics and memes with review before publishing, likes, comments, shares, views counted per player (migration 046). Phone check still needed.
 - [ ] 6.5 Reputation computed from real behaviour (match attendance, upheld reports, sportsmanship), never open voting.
-- [ ] 6.6 Direct messages between friends only, who-can-message-me, report a message, stricter rules for under-18 players.
+- [ ] 6.6 Direct messages between mutual followers or teammates, one message request from anyone else (owner decision 2026-12-25), who-can-message-me, report a message, stricter rules for under-18 players.
 - [ ] 6.7 Creator pages, stream schedule, videos.
   - [x] 6.7a Live strip and YouTube guides by hero and patch, managed from the admin page; videos tab on the hero page.
   - [ ] 6.7b Live status and viewer numbers read automatically (needs a YouTube Data API key; today an admin enters them).

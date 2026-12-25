@@ -26,7 +26,7 @@ const privacyAr: LegalDocument = {
       'بيانات الحساب: الإيميل، والباسورد (بيتخزن مشفّر ومحدش يقدر يقراه)، واسم العرض، والدولة، واللغة.',
       'البروفايل، لو حبيت تكمله: الصورة، النبذة، الرتبة، الرولات، الأبطال، وأوقات اللعب.',
       'حساب اللعبة: رقم اللاعب والسيرفر، ولقطة شاشة للتوثيق. إحنا مش بنطلب باسورد حساب اللعبة أبدًا.',
-      'اللي بتعمله جوه التطبيق: البيلدات، الفرق، إعلانات LFG، البطولات والنتائج وصور الإثبات، الكوينز والـ XP، المتابعات، الحظر، البلاغات، ورسائل الدعم، ونتايج الدروس وجولات التدريب.',
+      'اللي بتعمله جوه التطبيق: البيلدات، الفرق، إعلانات LFG وطلبات الانضمام، البطولات والنتائج وصور الإثبات، الكوينز والـ XP، المتابعات، الحظر، البلاغات، ورسائل الدعم، ونتايج الدروس وجولات التدريب.',
       'لو فعّلت الإشعارات: رمز الإشعارات بتاع جهازك.',
       'بصمة مشفّرة لرقم جهازك (مش الرقم نفسه)، عشان كل موبايل ليه أكونتين بس. بتتمسح مع الحساب.',
       'وانت مسجّل دخول، إحصائيات الاستخدام والضغط على عروض الشركاء بيترتبطوا بحسابك.',
@@ -38,6 +38,7 @@ const privacyAr: LegalDocument = {
     { title: 'مين يشوف إيه', body: [
       'كارت اللاعب (الاسم والصورة والمستوى والإحصائيات والنبذة) ظاهر للناس، وتقدر تخليه للمتابعين بس أو تخفيه من "الحساب والخصوصية".',
       'اسمك بيظهر للناس في البطولات والفرق وإعلانات LFG اللي انت مشترك فيها، حتى لو الكارت مخفي.',
+      'لما تقدّم على تيم أو تدعي لاعب، الطرف التاني بس بيشوف اسمك وصورتك ورانكك وعدد مبارياتك الموثّق وأبطالك ورسالتك، حتى لو الكارت مخفي. رقمك في اللعبة والسيرفر بيظهروا له بعد القبول بس.',
       'المنشورات بعد الموافقة عليها والتعليقات بتظهر لكل الناس باسمك وصورتك، حتى لو الكارت مخفي. إحنا بنسجل إعجاباتك ومشاهداتك ومشاركاتك عشان العدادات، واللاعيبة بتشوف الأعداد بس.',
       'لقطات التوثيق وصور الإثبات خاصة: انت والمشرفين، وأطراف الماتش وحكامه لصور الماتش.',
       'المشرفين يقدروا يشوفوا بيانات الحساب عشان الدعم ومراجعة البلاغات.',
@@ -49,6 +50,7 @@ const privacyAr: LegalDocument = {
     ] },
     { title: 'بنحتفظ بيها قد إيه', body: [
       'بيانات الحساب والملفات: طول ما الحساب موجود. لما تمسح الحساب بتتمسح هي والملفات اللي رفعتها.',
+      'طلبات الانضمام للتيمات: 60 يوم.',
       'إحصائيات الاستخدام: 180 يوم. بعد مسح الحساب بتفضل من غير أي ربط بيك لحد ما المدة تخلص.',
       'الضغطات على عروض الشركاء بتفضل كأعداد، ومن غير ربط بحسابك بعد ما تمسحه.',
       'النسخ الاحتياطية اليومية: ممكن بياناتك تفضل فيها لحد 7 أيام بعد المسح.',
@@ -75,7 +77,7 @@ const privacyEn: LegalDocument = {
       'Account: e-mail, password (stored hashed, nobody can read it), display name, country and language.',
       'Profile, if you fill it in: photo, bio, rank, roles, heroes and play times.',
       'Game account: player ID, server and a screenshot for verification. We never ask for your game password.',
-      'What you do in the app: builds, teams, LFG posts, tournaments, results and proof images, Coins and XP, follows, blocks, reports, support messages, lesson results and training rounds.',
+      'What you do in the app: builds, teams, LFG posts and join requests, tournaments, results and proof images, Coins and XP, follows, blocks, reports, support messages, lesson results and training rounds.',
       'If you turn notifications on: your device\'s notification token.',
       'A one-way code made from your phone\'s id (not the id itself), because each phone can have two accounts. It is deleted with the account.',
       'While you are signed in, usage statistics and clicks on partner offers are linked to your account.',
@@ -87,6 +89,7 @@ const privacyEn: LegalDocument = {
     { title: 'Who sees what', body: [
       'Your player card (name, photo, level, statistics, bio) is public. You can limit it to followers or hide it in "Account & privacy".',
       'Your name is shown in the tournaments, teams and LFG posts you take part in, even when your card is hidden.',
+      'When you apply to a team or invite a player, only the other side sees your name, photo, rank, verified matches, heroes and message, even when your card is hidden. Your in-game ID and server are shown to that player only after "accepted".',
       'Approved posts, and comments, are shown to everyone with your name and photo, even when your card is hidden. We record your likes, views and shares for the counters; players see only the totals.',
       'Verification screenshots and proof images are private: you and moderators, plus the players and referees of the match for match images.',
       'Moderators can see account data to give support and review reports.',
@@ -98,6 +101,7 @@ const privacyEn: LegalDocument = {
     ] },
     { title: 'How long we keep it', body: [
       'Account data and files: while the account exists. Deleting the account deletes them, including the files you uploaded.',
+      'Team join requests: 60 days.',
       'Usage statistics: 180 days. After you delete your account they stay, without any link to you, until that period ends.',
       'Clicks on partner offers are kept as counts, with no link to your account once you delete it.',
       'Daily backups: your data may remain in them for up to 7 days after deletion.',

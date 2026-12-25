@@ -35,6 +35,7 @@ export const APP_SECTIONS = [
   s('compete', 'tournaments', '/tournaments', 'البطولات', 'Tournaments'),
   s('compete', 'teams', '/teams', 'الفرق', 'Teams'),
   s('compete', 'lfg', '/lfg', 'دوّر على تيم', 'Find a team'),
+  s('compete', 'lfg-requests', '/lfg/requests', 'طلبات التيمات', 'Team requests'),
   s('compete', 'leaderboard', '/leaderboard', 'ترتيب اللاعيبة', 'Leaderboard'),
   s('compete', 'missions', '/missions', 'المهام', 'Missions'),
   s('compete', 'achievements', '/achievements', 'الإنجازات', 'Achievements'),
