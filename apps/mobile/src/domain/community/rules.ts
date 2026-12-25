@@ -2,6 +2,7 @@ import { communityPostSchema, liveStreamSchema, youtubeGuideSchema, type Communi
 
 export const COMMUNITY_TABS = [
   { key: 'all', ar: 'الكل', en: 'All' },
+  { key: 'patch', ar: 'الباتش', en: 'Patch' },
   { key: 'comics', ar: 'كوميكس وميمز', en: 'Comics & memes' },
   { key: 'videos', ar: 'شروحات يوتيوب', en: 'YouTube guides' },
   { key: 'live', ar: 'لايفات', en: 'Live' },

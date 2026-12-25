@@ -87,7 +87,14 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
     }
   }
 
-  return ((missionsRes.data ?? []) as Record<string, unknown>[]).map((row) => {
+  // An account is verified once, so a new season must not ask a verified player for it again.
+  let verified = false;
+  if (userId) {
+    const { data } = await supabase.rpc('has_active_verification', { p_user_id: userId });
+    verified = data === true;
+  }
+
+  const missions = ((missionsRes.data ?? []) as Record<string, unknown>[]).map((row) => {
     const id = String(row.id);
     const cadence = String(row.cadence ?? 'daily') as MissionCadence;
     const periodKey = periodByCadence[cadence];
@@ -107,6 +114,7 @@ export async function fetchMissionsWithProgress(userId: string | null): Promise<
       claimedAt: prog?.claimedAt ?? null,
     };
   });
+  return missions.filter((m) => !(verified && m.eventKey === 'verify_profile' && !m.completedAt));
 }
 
 export async function claimMissionReward(missionId: string): Promise<number> {

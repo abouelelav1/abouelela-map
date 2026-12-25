@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
+import { BookOpen, ListOrdered, Newspaper, UserRoundCog, type LucideIcon } from 'lucide-react-native';
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -41,11 +42,16 @@ const ROUND: Partial<Record<SectionKey, () => AssetSource | null>> = {
   spells: () => gameAsset('spells', 'flicker'),
   retri: () => gameAsset('spells', 'retribution'),
 };
+const Drawn = ({ icon: Icon, size }: { icon: LucideIcon; size: number }) => <Icon size={size * 0.78} color={colors.goldHighlight} strokeWidth={1.8} />;
 const DRAWN: Partial<Record<SectionKey, (size: number) => ReactNode>> = {
   coach: (size) => <CoachAvatar size={size} />,
   arcade: (size) => <ArenaIcon name="gamepad" size={size} />,
   academy: (size) => <ForgedIcon name="academy" size={size} />,
   meta: (size) => <ArenaIcon name="reaction" size={size} />,
+  tiers: (size) => <Drawn icon={ListOrdered} size={size} />,
+  patch: (size) => <Drawn icon={Newspaper} size={size} />,
+  setup: (size) => <Drawn icon={UserRoundCog} size={size} />,
+  guide: (size) => <Drawn icon={BookOpen} size={size} />,
   lanes: (size) => <ForgedIcon name="lanes" size={size} />,
   leaderboard: (size) => <ForgedIcon name="leaderboard" size={size} />,
   achievements: (size) => <ForgedIcon name="achievements" size={size} />,

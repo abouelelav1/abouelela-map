@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { LayoutGrid } from 'lucide-react-native';
+import { BookOpen, LayoutGrid } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { MyHeroes } from '@/features/home/lobby/MyHeroes';
 import { ToolPills } from '@/features/home/lobby/ToolPills';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { useLocale } from '@/hooks/useLocale';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
 
 /** A game lobby: the player's character on his stage, the modes, the quick tools and this week's meta. */
@@ -20,6 +21,7 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const isAr = useLocale().locale === 'ar';
   const { top } = useSafeAreaInsets();
+  const guideSeen = useSettingsStore((s) => s.guideSeen);
   return (
     <View style={styles.root}>
     <ScrollView style={styles.root} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -33,6 +35,10 @@ export default function HomeScreen() {
         <Pressable onPress={() => router.push('/explore')} accessibilityRole="link" style={({ pressed }) => [styles.all, pressed && styles.pressed]}>
           <LayoutGrid size={16} color={colors.goldHighlight} />
           <Text style={styles.allText}>{isAr ? 'كل الأقسام' : 'All sections'}</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push('/guide')} accessibilityRole="link" style={({ pressed }) => [styles.all, !guideSeen && styles.guide, pressed && styles.pressed]}>
+          <BookOpen size={16} color={colors.goldHighlight} />
+          <Text style={styles.allText}>{isAr ? 'إزاي تستخدم التطبيق' : 'How to use the app'}</Text>
         </Pressable>
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </View>
@@ -50,6 +56,7 @@ const styles = StyleSheet.create({
   content: { gap: spacing.md, paddingBottom: spacing.xxxl },
   foot: { paddingHorizontal: spacing.md, gap: spacing.md },
   all: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  guide: { borderWidth: 1, borderColor: colors.goldHighlight, borderRadius: 8, backgroundColor: colors.goldMuted },
   allText: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.bold },
   pressed: { opacity: 0.8 },
   disclaimer: { color: colors.textMuted, fontSize: fontSize.xs, textAlign: 'center' },

@@ -1,4 +1,4 @@
-import { BadgeCheck, CircleAlert, ExternalLink, ShieldX } from 'lucide-react';
+import { BadgeCheck, CircleAlert, ShieldX } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -18,6 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.verifications.title };
 }
+
+const SHOT_LABELS = {
+  profile: { ar: 'البروفايل وعدد الجيمات', en: 'Profile and total matches' },
+  rank: { ar: 'أعلى رانك', en: 'Highest rank' },
+  heroes: { ar: 'الأبطال الماينز', en: 'Main heroes' },
+} as const;
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -100,25 +106,28 @@ export default async function VerificationsPage({ searchParams }: { searchParams
         <>
           <ul className="flex flex-col gap-4">
             {result.data.items.map((item) => {
-              const shot = result.data.screenshots.get(item.screenshotPath);
               const legacy = !isStoragePath(item.screenshotPath, item.userId) && /^https:\/\//.test(item.screenshotPath);
               const clash = result.data.clashes.has(item.id);
               return (
                 <li key={item.id} className="card-plain grid gap-5 p-5 lg:grid-cols-[minmax(0,320px)_1fr]">
-                  <div className="flex flex-col gap-2">
-                    {shot ? (
-                      <a href={shot} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line bg-obsidian">
-                        <img src={shot} alt={`${v.player} ${item.playerId}`} className="max-h-[420px] w-full object-contain transition group-hover:opacity-90" />
-                      </a>
-                    ) : (
-                      <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-line text-sm text-muted">{v.noScreenshot}</div>
-                    )}
-                    {shot ? (
-                      <a href={shot} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-300 hover:underline">
-                        <ExternalLink aria-hidden className="size-3.5" />
-                        {v.openFull}
-                      </a>
-                    ) : legacy ? (
+                  <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+                    {item.shots.map(({ kind, path }) => {
+                      const url = path ? result.data.screenshots.get(path) : undefined;
+                      const label = SHOT_LABELS[kind][locale === 'ar' ? 'ar' : 'en'];
+                      return (
+                        <figure key={kind} className="flex flex-col gap-1">
+                          <figcaption className="text-xs font-bold text-muted">{label}</figcaption>
+                          {url ? (
+                            <a href={url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line bg-obsidian">
+                              <img src={url} alt={`${label} ${item.playerId}`} className="max-h-[260px] w-full object-contain transition group-hover:opacity-90" />
+                            </a>
+                          ) : (
+                            <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-line px-2 text-center text-xs text-muted">{v.noScreenshot}</div>
+                          )}
+                        </figure>
+                      );
+                    })}
+                    {legacy ? (
                       <a href={item.screenshotPath} target="_blank" rel="noopener noreferrer nofollow" className="text-xs text-amber-200 hover:underline">
                         {v.legacyLink}
                       </a>
@@ -156,7 +165,7 @@ export default async function VerificationsPage({ searchParams }: { searchParams
                       />
                       <Field label={v.submitted} value={date.format(new Date(item.createdAt))} />
                       {item.reviewedAt ? <Field label={v.reviewed} value={date.format(new Date(item.reviewedAt))} /> : null}
-                      {item.expiresAt ? <Field label={v.expires} value={date.format(new Date(item.expiresAt))} /> : null}
+                      {item.expiresAt && item.daysLeft !== null ? <Field label={v.expires} value={date.format(new Date(item.expiresAt))} /> : null}
                     </dl>
 
                     {item.reviewerNotes ? (

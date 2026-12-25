@@ -119,15 +119,15 @@ export default function ProfileScreen() {
     ? '—'
     : verifyStatus === 'approved'
       ? isAr
-        ? `${verification?.daysRemaining ?? 90} يوم`
-        : `${verification?.daysRemaining ?? 90}d`
+        ? 'موثّق'
+        : 'Verified'
       : verifyStatus === 'pending'
         ? isAr
           ? 'قيد المراجعة'
           : 'Pending'
         : verifyStatus === 'expired'
           ? isAr
-            ? 'جدد الآن'
+            ? 'وثّق تاني'
             : 'Expired'
           : isAr
             ? 'غير موثق'
@@ -166,6 +166,15 @@ export default function ProfileScreen() {
         />
       )}
       {signedIn ? <FactStrip title={loadout.title ? cosmeticName(loadout.title, locale) : t('cosmetics.studio.noTitle')} /> : null}
+      {signedIn && verification && verifyStatus !== 'approved' && verifyStatus !== 'pending' ? (
+        <TacticalFrame cut={12} hazard={false} accent={colors.goldHighlight} onPress={() => router.push('/account/verify')} accessibilityLabel={isAr ? 'وثّق حسابك مرة واحدة' : 'Verify your account once'} contentStyle={styles.verifyCard}>
+          <BadgeCheck size={28} color={colors.goldHighlight} />
+          <View style={styles.flex}>
+            <Text style={styles.label}>{isAr ? 'وثّق حسابك مرة واحدة' : 'Verify your account once'}</Text>
+            <Text style={styles.muted}>{verifyStatus === 'rejected' ? (isAr ? 'طلبك اترفض. شوف السبب وابعت تاني.' : 'Your request was rejected. See why and send it again.') : isAr ? '3 صور من اللعبة وتدخل البطولات والفرق.' : 'Three screenshots, then tournaments and teams open.'}</Text>
+          </View>
+        </TacticalFrame>
+      ) : null}
       <WarriorStudio />
 
       {signedIn ? (
@@ -188,7 +197,7 @@ export default function ProfileScreen() {
               <ArtStat
                 art={kineticArt.verified}
                 value={verifyValue}
-                label={isAr ? 'توثيق الموسم' : 'Season verify'}
+                label={isAr ? 'توثيق الحساب' : 'Verification'}
                 accent={verifyStatus === 'approved' ? colors.success : colors.gold}
               />
             </Pressable>
@@ -371,6 +380,7 @@ function AccountCard() {
 }
 
 const styles = StyleSheet.create({
+  verifyCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
   flex: { flex: 1 },
   facts: { flexDirection: 'row', paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   fact: { flex: 1, alignItems: 'center' },

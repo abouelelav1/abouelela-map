@@ -155,8 +155,8 @@ export default function NotificationsInboxScreen() {
                 <Text style={styles.heroTitle}>{isAr ? 'تنبيهات MOBA PRO المباشرة' : 'MOBA PRO Live Alerts'}</Text>
                 <Text style={styles.heroSub}>
                   {isAr
-                    ? 'تصلك هنا لحظياً نتائج التوثيق الموسمي، جداول البطولات، وردود فريق الدعم الفني.'
-                    : 'Instant updates for seasonal verification, tournament brackets, matches & support replies.'}
+                    ? 'تصلك هنا لحظياً نتيجة التوثيق، جداول البطولات، وردود فريق الدعم الفني.'
+                    : 'Instant updates for verification, tournament brackets, matches & support replies.'}
                 </Text>
               </View>
             </View>

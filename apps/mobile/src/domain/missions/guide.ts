@@ -17,7 +17,7 @@ export const MISSION_GUIDES: Record<MissionEventKey, MissionGuide> = {
   share_build: { href: '/builds', action: { ar: 'روح للبيلدات', en: 'Go to builds' }, steps: { ar: 'افتح أي بيلد ودوس مشاركة.', en: 'Open any build and tap share.' } },
   complete_draft: { href: '/draft', action: { ar: 'ابدأ درافت', en: 'Start a draft' }, steps: { ar: 'كمّل الـ 10 أبطال: 5 لتيمك و5 للعدو. البانات مش شرط.', en: 'Fill all 10 picks: 5 for your team and 5 for the enemy. Bans are optional.' } },
   tournament_match_played: { href: '/tournaments', action: { ar: 'روح للبطولات', en: 'Go to tournaments' }, steps: { ar: 'سجّل في بطولة مفتوحة والعب مبارياتك.', en: 'Join an open tournament and play your matches.' } },
-  verify_profile: { href: '/account/verify', action: { ar: 'وثّق حسابك', en: 'Verify your account' }, steps: { ar: 'ابعت بيانات حسابك في اللعبة، وبتتحسب بعد موافقة الإدارة.', en: 'Send your game account details; it counts once the team approves.' } },
+  verify_profile: { href: '/account/verify', action: { ar: 'وثّق حسابك', en: 'Verify your account' }, steps: { ar: 'ابعت 3 صور من حسابك في اللعبة، وبتتحسب بعد موافقة الإدارة.', en: 'Send three screenshots of your game account; it counts once the team approves.' } },
 };
 
 /** Null for a kind of mission this version does not know yet, so a new one never breaks the page. */

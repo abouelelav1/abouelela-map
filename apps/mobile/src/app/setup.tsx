@@ -31,7 +31,9 @@ export default function SetupScreen() {
   const heroes = useHeroes({ query });
   // The player's own roles first; the rest stay reachable below and by search.
   const list = useMemo(() => [...(heroes.data ?? [])].sort((a, b) => Number(b.roles.some((r) => choice.roles.includes(r))) - Number(a.roles.some((r) => choice.roles.includes(r)))), [choice.roles, heroes.data]);
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const guideSeen = useSettingsStore((s) => s.guideSeen);
+  // The first time, the guide comes next; later this is only a settings page.
+  const leave = () => (saved === null && !guideSeen ? router.replace('/guide') : router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
     <GradientBackground>

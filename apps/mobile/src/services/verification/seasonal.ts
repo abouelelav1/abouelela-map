@@ -1,8 +1,9 @@
 /**
- * Pure seasonal-verification rules (no storage, no network) so they run in unit tests and on any
- * screen. The server decides with player_verifications.expires_at; this mirrors it for the UI.
+ * Pure verification rules (no storage, no network) so they run in unit tests and on any screen. An account
+ * is verified once (migration 055): the server then sets `expires_at` to 2099. A request approved before
+ * that, on a server without the migration, still has its 90 days.
  */
-export const SEASON_VERIFICATION_DAYS = 90;
+const FOR_GOOD_YEAR = 2090;
 export type VerificationStatus = 'unverified' | 'pending' | 'approved' | 'rejected' | 'expired';
 
 export interface PlayerVerificationRecord {
@@ -25,15 +26,17 @@ export interface VerificationSummary {
   effectiveStatus: VerificationStatus;
   daysRemaining: number;
   needsSeasonalRenewal: boolean;
+  /** Verified for good: nothing left to do. */
+  permanent: boolean;
 }
 
-/** Computes effective status and remaining days against the 90-day seasonal expiry rule. */
+/** What the player's verification is worth now. */
 export function evaluateSeasonalVerification(
   record: PlayerVerificationRecord | null,
   nowMs: number = Date.now(),
 ): VerificationSummary {
   if (!record) {
-    return { record: null, effectiveStatus: 'unverified', daysRemaining: 0, needsSeasonalRenewal: false };
+    return { record: null, effectiveStatus: 'unverified', daysRemaining: 0, needsSeasonalRenewal: false, permanent: false };
   }
   if (record.status !== 'approved' || !record.expiresAt) {
     return {
@@ -41,6 +44,7 @@ export function evaluateSeasonalVerification(
       effectiveStatus: record.status,
       daysRemaining: 0,
       needsSeasonalRenewal: record.status === 'expired',
+      permanent: false,
     };
   }
   const expiresMs = new Date(record.expiresAt).getTime();
@@ -51,6 +55,7 @@ export function evaluateSeasonalVerification(
       effectiveStatus: 'expired',
       daysRemaining: 0,
       needsSeasonalRenewal: true,
+      permanent: false,
     };
   }
   return {
@@ -58,5 +63,6 @@ export function evaluateSeasonalVerification(
     effectiveStatus: 'approved',
     daysRemaining: diffDays,
     needsSeasonalRenewal: diffDays <= 10,
+    permanent: new Date(record.expiresAt).getUTCFullYear() >= FOR_GOOD_YEAR,
   };
 }

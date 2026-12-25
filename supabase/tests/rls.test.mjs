@@ -380,24 +380,24 @@ const verifyPlayer = async (uid, mlbb, matches) => approve((await submitVerifica
   await expectError('011: only one pending request at a time', () => submitVerification(v1, '55500012'));
   await expectError('011: screenshot must be an own upload, not a URL', () => as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${v2}', '55500013', '2001', 10, 'https://evil.example/x.jpg')`));
   await expectError("011: screenshot cannot point at another player's folder", () => as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${v2}', '55500013', '2001', 10, '${v1}/shot.jpg')`));
+  await expectError('055: the rank screenshot must be an own upload too', () => as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url, screenshot_rank_url, screenshot_heroes_url) values ('${v2}', '55500013', '2001', 10, '${v2}/a.jpg', '${v1}/b.jpg', '${v2}/c.jpg')`));
   check('011: other players cannot read a verification', (await as('authenticated', v2, `select id from public.player_verifications where user_id = '${v1}'`)).rows.length === 0);
   check('011: admins read the review queue', (await as('authenticated', ADMIN, `select id from public.player_verifications where status = 'pending'`)).rows.length >= 1);
 
   const approved = (await approve(reqId)).rows[0];
-  const days = (new Date(approved.expires_at) - new Date(approved.verified_at)) / 86400000;
-  check('011: admin approval lasts exactly 90 days and records the admin', approved.status === 'approved' && Math.round(days) === 90 && approved.reviewed_by === ADMIN);
+  check('055: an approval does not run out and records the admin', approved.status === 'approved' && new Date(approved.expires_at).getUTCFullYear() === 2099 && approved.reviewed_by === ADMIN);
   check('011: approval is audited with the admin as actor', (await db.query(`select actor_id from public.audit_logs where table_name = 'player_verifications' and record_id = '${reqId}' and action = 'update' order by id desc limit 1`)).rows[0]?.actor_id === ADMIN);
   check('010: has_active_verification is true after approval', (await as('authenticated', v1, `select public.has_active_verification('${v1}') as ok`)).rows[0].ok === true);
   await expectError('011: approving twice is refused', () => approve(reqId));
 
-  const clash = (await submitVerification(v2, '55500011')).rows[0].id;
+  const clash = (await as('authenticated', v2, `insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url, screenshot_rank_url, screenshot_heroes_url) values ('${v2}', '55500011', '2001', 10, '${v2}/a.jpg', '${v2}/b.jpg', '${v2}/c.jpg') returning id`)).rows[0].id;
   await expectError('011: one MLBB account cannot verify two profiles', () => approve(clash));
   await expectError('011: rejection needs a reason', () => as('authenticated', ADMIN, `select public.reject_player_verification('${clash}', '')`));
   const rejected = (await as('authenticated', ADMIN, `select * from public.reject_player_verification('${clash}', 'Account already verified')`)).rows[0];
   check('011: admin rejection stores the reason', rejected.status === 'rejected' && rejected.reviewer_notes === 'Account already verified');
 
   await db.exec(`update public.player_verifications set expires_at = now() - interval '1 minute' where id = '${reqId}'`);
-  check('010: verification stops counting after 90 days', (await as('authenticated', v1, `select public.has_active_verification('${v1}') as ok`)).rows[0].ok === false);
+  check('010: a verification that was ended stops counting', (await as('authenticated', v1, `select public.has_active_verification('${v1}') as ok`)).rows[0].ok === false);
   check('011: expiry job flips it to expired', (await as('authenticated', ADMIN, `select public.expire_player_verifications() as n`)).rows[0].n >= 1
     && (await db.query(`select status from public.player_verifications where id = '${reqId}'`)).rows[0].status === 'expired');
   await expectError('011: players cannot run the expiry job', () => as('authenticated', v2, `select public.expire_player_verifications()`));

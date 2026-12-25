@@ -553,8 +553,8 @@ export const ar: Dictionary = {
   },
   verifications: {
     title: 'توثيق اللاعبين',
-    subtitle: 'توثيق موسمي لمدة 90 يوم. قارن السكرين شوت بالبيانات، وبعدين وافق أو ارفض مع كتابة السبب.',
-    tabs: { pending: 'مستني المراجعة', expiring: 'بيخلص خلال 7 أيام', approved: 'ساري', rejected: 'مرفوض', expired: 'منتهي' },
+    subtitle: 'كل حساب بيتوثّق مرة واحدة بتلات صور: البروفايل وعدد الجيمات، أعلى رانك، الأبطال الماينز. قارنهم بالبيانات، وبعدين وافق أو ارفض مع كتابة السبب.',
+    tabs: { pending: 'مستني المراجعة', approved: 'موثّق', rejected: 'مرفوض', expired: 'منتهي' },
     search: 'Player ID أو السيرفر',
     searchButton: 'دوّر',
     clear: 'امسح',
@@ -571,7 +571,7 @@ export const ar: Dictionary = {
     notes: 'ملاحظة للاعب (اختياري)',
     reason: 'سبب الرفض (اللاعب هيشوفه)',
     reasonPlaceholder: 'مثلاً: إجمالي المباريات مش باين في الصورة',
-    approve: 'وافق لمدة 90 يوم',
+    approve: 'وافق',
     reject: 'ارفض',
     openFull: 'افتح الصورة كاملة',
     legacyLink: 'لينك قديم (مش رفع خاص)',
@@ -581,7 +581,7 @@ export const ar: Dictionary = {
     emptyTitle: 'مفيش حاجة هنا',
     emptyPending: 'مفيش طلبات مستنية مراجعة.',
     loadError: 'مقدرناش نحمّل طلبات التوثيق.',
-    notices: { approved: 'اتوافق عليه لمدة 90 يوم.', rejected: 'اترفض — اللاعب هيشوف السبب.' },
+    notices: { approved: 'اتوافق عليه.', rejected: 'اترفض — اللاعب هيشوف السبب.' },
     errors: {
       not_pending: 'الطلب ده مبقاش مستني (ممكن حد راجعه قبلك).',
       account_taken: 'حساب MLBB ده موثّق بالفعل على بروفايل تاني.',

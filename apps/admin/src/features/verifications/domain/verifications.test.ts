@@ -36,7 +36,7 @@ const row = (over: Partial<VerificationRow> = {}): VerificationRow => ({
 describe('verification review', () => {
   it('parses filters safely', () => {
     assert.deepEqual(parseVerificationFilters({}), { tab: 'pending', page: 1, q: '' });
-    assert.deepEqual(parseVerificationFilters({ tab: 'expiring', page: '3', q: ' 1234-56 ' }), { tab: 'expiring', page: 3, q: '123456' });
+    assert.deepEqual(parseVerificationFilters({ tab: 'approved', page: '3', q: ' 1234-56 ' }), { tab: 'approved', page: 3, q: '123456' });
     assert.deepEqual(parseVerificationFilters({ tab: 'hacked', page: '-2', q: "1' or 1=1" }), { tab: 'pending', page: 1, q: '111' });
   });
 
@@ -48,6 +48,9 @@ describe('verification review', () => {
     assert.equal(over.effectiveStatus, 'expired');
     assert.equal(over.daysLeft, null);
     assert.equal(toVerificationItem(row(), now).daysLeft, null);
+    const once = toVerificationItem(row({ status: 'approved', expires_at: '2099-12-31T00:00:00Z' }), now);
+    assert.deepEqual([once.effectiveStatus, once.daysLeft], ['approved', null]);
+    assert.deepEqual(toVerificationItem(row({ screenshot_rank_url: `${uid}/r.jpg` }), now).shots.map((s) => s.path !== null), [true, true, false]);
   });
 
   it('accepts only own bucket paths as screenshots', () => {

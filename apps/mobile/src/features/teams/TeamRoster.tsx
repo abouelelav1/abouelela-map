@@ -32,7 +32,7 @@ export function TeamRoster({ c, team }: { c: TeamDetailController; team: LoadedT
               </View>
               <Text style={m.isVerified ? styles.verifiedTag : styles.unverifiedTag}>
                 {m.isVerified
-                  ? isAr ? 'موثق موسمياً ✓' : 'Seasonally Verified ✓'
+                  ? isAr ? 'موثّق ✓' : 'Verified ✓'
                   : isAr ? 'غير موثق' : 'Unverified'}
               </Text>
             </View>

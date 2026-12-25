@@ -22,6 +22,9 @@ interface SettingsState {
   interests: Interests | null;
   /** Less decoration round the character, for weak phones. */
   liteEffects: boolean;
+  /** The guide page was opened once, so Home stops offering it in a big card. */
+  guideSeen: boolean;
+  markGuideSeen: () => void;
   setInterests: (interests: Interests) => void;
   setLiteEffects: (on: boolean) => void;
   completeOnboarding: () => void;
@@ -39,6 +42,8 @@ export const useSettingsStore = create<SettingsState>()(
       onboardingDone: false,
       interests: null,
       liteEffects: false,
+      guideSeen: false,
+      markGuideSeen: () => set({ guideSeen: true }),
       setInterests: (interests) => set({ interests }),
       setLiteEffects: (liteEffects) => set({ liteEffects }),
       completeOnboarding: () => set({ onboardingDone: true }),
@@ -49,7 +54,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'abouelela.settings.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects }),
+      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

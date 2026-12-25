@@ -551,8 +551,8 @@ export const en = {
   },
   verifications: {
     title: 'Player verifications',
-    subtitle: 'Seasonal 90-day verification. Check the screenshot against the details, then approve or reject with a reason.',
-    tabs: { pending: 'Pending', expiring: 'Expiring in 7 days', approved: 'Active', rejected: 'Rejected', expired: 'Expired' },
+    subtitle: 'Each account is verified once, with three screenshots: profile and total matches, highest rank, main heroes. Check them against the details, then approve or reject with a reason.',
+    tabs: { pending: 'Pending', approved: 'Verified', rejected: 'Rejected', expired: 'Expired' },
     search: 'Player or server ID',
     searchButton: 'Search',
     clear: 'Clear',
@@ -569,7 +569,7 @@ export const en = {
     notes: 'Note to the player (optional)',
     reason: 'Rejection reason (the player sees it)',
     reasonPlaceholder: 'e.g. Total matches are not visible in the screenshot',
-    approve: 'Approve for 90 days',
+    approve: 'Approve',
     reject: 'Reject',
     openFull: 'Open full size',
     legacyLink: 'Legacy link (not a private upload)',
@@ -579,7 +579,7 @@ export const en = {
     emptyTitle: 'Nothing here',
     emptyPending: 'No requests are waiting for review.',
     loadError: 'Could not load verifications.',
-    notices: { approved: 'Approved for 90 days.', rejected: 'Rejected — the player will see the reason.' },
+    notices: { approved: 'Approved.', rejected: 'Rejected — the player will see the reason.' },
     errors: {
       not_pending: 'This request is no longer pending (someone may have reviewed it already).',
       account_taken: 'This MLBB account is already verified on another profile.',

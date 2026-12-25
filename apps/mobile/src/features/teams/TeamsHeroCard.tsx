@@ -25,8 +25,8 @@ export function TeamsHeroCard({ c }: { c: MyTeamsController }) {
           <Text style={styles.heroTitle}>{isAr ? 'إدارة تشكيلتك 5v5' : 'Manage Your 5v5 Squad'}</Text>
           <Text style={styles.heroSub}>
             {isAr
-              ? 'بطولات 5v5 تتطلب 5 لاعبين أساسيين بحسابات موثّقة موسمياً (90 يوم).'
-              : '5v5 tournaments require 5 main players with active seasonal verification.'}
+              ? 'بطولات 5v5 تتطلب 5 لاعبين أساسيين بحسابات موثّقة.'
+              : '5v5 tournaments require 5 main players with verified accounts.'}
           </Text>
         </View>
       </View>
@@ -43,7 +43,7 @@ export function TeamsHeroCard({ c }: { c: MyTeamsController }) {
           <View style={styles.rowGap}>
             <ShieldAlert size={16} color={colors.goldHighlight} />
             <Text style={styles.gateText}>
-              {isAr ? 'وثّق حسابك الموسمي أولاً لتتمكن من إنشاء فريق أو الانضمام.' : 'Verify your account seasonally first to create or join a team.'}
+              {isAr ? 'وثّق حسابك مرة واحدة عشان تعمل فريق أو تنضم لفريق.' : 'Verify your account once to create or join a team.'}
             </Text>
           </View>
           <GradientButton

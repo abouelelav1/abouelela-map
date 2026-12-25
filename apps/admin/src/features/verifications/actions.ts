@@ -23,7 +23,7 @@ function backTo(fd: FormData, extra: Record<string, string>): string {
   return `/verifications?${params.toString()}`;
 }
 
-/** Approve for 90 days. The RPC re-checks is_admin(), pending status and account clashes. */
+/** Approve for good (an account is verified once). The RPC re-checks is_admin(), pending status and account clashes. */
 export async function approveVerificationAction(fd: FormData): Promise<void> {
   await requireAdmin();
   const id = String(fd.get('id') ?? '');

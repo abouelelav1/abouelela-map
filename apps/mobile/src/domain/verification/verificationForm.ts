@@ -1,8 +1,8 @@
 import { toAsciiDigits } from '@/domain/account/validation';
 
 /**
- * Seasonal verification form rules. They mirror the database guard in
- * supabase/migrations/011_verification_payments_hardening.sql, so the app rejects bad input
+ * Verification form rules: once per account, with three screenshots. They mirror the database guard in
+ * supabase/migrations/055_verify_once_three_shots.sql, so the app rejects bad input
  * before the upload and the server rejects anything that slips through.
  */
 export const VERIFICATION_LIMITS = {
@@ -24,7 +24,21 @@ export type VerificationFieldError =
   | 'too_many_heroes'
   | 'screenshot_required'
   | 'screenshot_type'
-  | 'screenshot_too_large';
+  | 'screenshot_too_large'
+  | 'screenshot_repeated';
+
+/** The three pictures, in the order the player sends them. */
+export const SHOT_KEYS = ['profile', 'rank', 'heroes'] as const;
+export type ShotKey = (typeof SHOT_KEYS)[number];
+export interface PickedShot {
+  uri: string;
+  mimeType: string | null | undefined;
+  fileSize: number | null | undefined;
+}
+export interface ShotInput {
+  uri: string;
+  mimeType: ScreenshotMime;
+}
 
 export interface VerificationFormValues {
   mlbbPlayerId: string;
@@ -32,7 +46,7 @@ export interface VerificationFormValues {
   totalMatches: string;
   roles: readonly string[];
   heroIds: readonly string[];
-  screenshot: { uri: string; mimeType: string | null | undefined; fileSize: number | null | undefined } | null;
+  shots: Record<ShotKey, PickedShot | null>;
 }
 
 export interface VerificationInput {
@@ -41,10 +55,10 @@ export interface VerificationInput {
   totalMatches: number;
   roles: string[];
   heroIds: string[];
-  screenshot: { uri: string; mimeType: ScreenshotMime; fileSize: number | null };
+  shots: Record<ShotKey, ShotInput>;
 }
 
-export type VerificationFormErrors = Partial<Record<keyof VerificationFormValues, VerificationFieldError>>;
+export type VerificationFormErrors = Partial<Record<Exclude<keyof VerificationFormValues, 'shots'> | ShotKey, VerificationFieldError>>;
 
 /** Player / server ids as digits only (Arabic-Indic digits and spaces accepted on input). */
 const digits = (value: string) => toAsciiDigits(value).replace(/[\s-]/g, '');
@@ -84,15 +98,20 @@ export function validateVerificationForm(
   const heroIds = [...new Set(values.heroIds)];
   if (heroIds.length > VERIFICATION_LIMITS.maxHeroes) errors.heroIds = 'too_many_heroes';
 
-  let mime: ScreenshotMime | null = null;
-  if (!values.screenshot) errors.screenshot = 'screenshot_required';
-  else {
-    mime = screenshotMimeOf(values.screenshot.mimeType, values.screenshot.uri);
-    if (!mime) errors.screenshot = 'screenshot_type';
-    else if ((values.screenshot.fileSize ?? 0) > VERIFICATION_LIMITS.maxScreenshotBytes) errors.screenshot = 'screenshot_too_large';
+  const shots: Partial<Record<ShotKey, ShotInput>> = {};
+  for (const key of SHOT_KEYS) {
+    const shot = values.shots[key];
+    const mime = shot ? screenshotMimeOf(shot.mimeType, shot.uri) : null;
+    if (!shot) errors[key] = 'screenshot_required';
+    else if (!mime) errors[key] = 'screenshot_type';
+    else if ((shot.fileSize ?? 0) > VERIFICATION_LIMITS.maxScreenshotBytes) errors[key] = 'screenshot_too_large';
+    // The same picture twice would leave the reviewer without one of the three.
+    else if (SHOT_KEYS.some((other) => other !== key && shots[other]?.uri === shot.uri)) errors[key] = 'screenshot_repeated';
+    else shots[key] = { uri: shot.uri, mimeType: mime };
   }
 
-  if (Object.keys(errors).length > 0 || !values.screenshot || !mime) return { ok: false, errors };
+  const { profile, rank, heroes } = shots;
+  if (Object.keys(errors).length > 0 || !profile || !rank || !heroes) return { ok: false, errors };
   return {
     ok: true,
     value: {
@@ -101,7 +120,7 @@ export function validateVerificationForm(
       totalMatches: matches,
       roles,
       heroIds,
-      screenshot: { uri: values.screenshot.uri, mimeType: mime, fileSize: values.screenshot.fileSize ?? null },
+      shots: { profile, rank, heroes },
     },
   };
 }
