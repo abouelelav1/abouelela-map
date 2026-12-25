@@ -638,3 +638,12 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Limits:** if the check cannot reach the server it lets the player in, and a modified app could get around it.
 - **No new APK:** `expo-application` is already inside 1.2.0, so OTA is enough.
 - **Checked:** all five checks; guest, refused sign-up, full phone, sign-out and signed-in in the web build with a stand-in device id. Not tested on a phone, where the real Android ID is read.
+## QA pack: eight fixes (2026-12-25, owner request)
+- **Links:** an empty or unknown address opens Home at once, and a gift notification always leads to the profile.
+- **Profile:** a skeleton until the session and the account are loaded. "Guest" appears only when nobody is signed in.
+- **Counter page header and patch card:** already fixed in PR 72 and 73; checked again, also at 320 dp.
+- **One patch number:** `hooks/useCurrentPatch.ts` (official notes, then the last one seen, then `CURRENT_PATCH_VERSION`). Data collected on an earlier patch carries an "older data" mark; a tap names its patch, so nothing old is passed off as new.
+- **Borders:** `AvatarWithBorder` everywhere. Each border's real opening was measured (`domain/cosmetics/frameFit.ts`), because they differ in size and are not in the middle; a test fails when a shop border has no measurement.
+- **Shop:** a Coins purchase puts the item on at once, on the profile and Home.
+- **Preview tools:** off by default, behind "Developer mode" in Settings (preview channel only). A chosen stage or trial video shows only while it is on.
+- **Checked:** all five checks and the web build with a mocked server. JavaScript only. Not tested on a phone.

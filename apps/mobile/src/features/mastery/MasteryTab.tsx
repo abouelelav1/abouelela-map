@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { gameAsset, skillAsset } from '@/assets';
 import { ErrorState, HeroAvatar, SkeletonCard } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
+import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { useBattleSpells, useCountersFor, useHeroesByIds, useHeroSkills } from '@/db';
 import { Card } from '@/features/hero/Card';
@@ -153,8 +154,9 @@ function Plan({ hero, plan }: { hero: Hero; plan: HeroMastery }) {
         })}
       </Card>
 
+      <DataSourceBadge source="editorial" gameVersionId={plan.gameVersionId} />
       <Text style={styles.source}>
-        {isAr ? `تحرير MOBA PRO على داتا باتش ${plan.gameVersionId}` : `MOBA PRO editorial, on patch ${plan.gameVersionId} data`}
+        {isAr ? 'الخطة دي من تحرير MOBA PRO' : 'This plan is by MOBA PRO'}
         {plan.expertReviewed ? '' : isAr ? '. لسه ماتراجعتش من لاعب محترف.' : '. Not yet reviewed by a pro player.'}
       </Text>
     </View>

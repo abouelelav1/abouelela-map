@@ -20,7 +20,7 @@ import { RARITY_COLORS, cosmeticName, highlights, isForSale, nextReward, profile
 import { useClaimCosmetic, useEquipCosmetic, usePurchaseCosmetic, useUnequipCosmetic, useWardrobe } from '@/features/cosmetics/hooks';
 import { EVOLUTION_STAGES, PART_SLOTS, evolutionStage, fullStage, isPartSlot, mixLevel, withLevel, withPart, type EvolutionMix, type EvolutionStage, type MixTarget } from '@/domain/cosmetics/evolution';
 import { MAX_UPGRADE } from '@/domain/cosmetics/upgrade';
-import { previewToolsAllowed } from '@/lib/previewTools';
+import { usePreviewTools } from '@/lib/previewTools';
 import { shopTabOf, type PlayerLook } from '@/domain/cosmetics/look';
 import { skinIcon } from '@/domain/cosmetics/pack';
 import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
@@ -53,6 +53,7 @@ const CARD_WIDTH = 66;
 
 /** The warrior, his six slots, and everything the player can wear, try or claim. */
 export function WarriorStudio() {
+  const previewTools = usePreviewTools();
   const { t } = useTranslation();
   const { locale } = useLocale();
   const wardrobe = useWardrobe();
@@ -242,7 +243,7 @@ export function WarriorStudio() {
           </>
         )}
       </ChamferBox>
-      {previewToolsAllowed ? (
+      {previewTools ? (
         <PreviewBox
           skins={<SkinPreview items={items} worn={look.loadout.skin?.id ?? null} onPick={trySkin} />}
           stages={<EvolutionPreview

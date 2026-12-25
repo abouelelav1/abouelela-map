@@ -7,6 +7,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, RadialGradient, St
 
 import { localAsset, type AssetSource } from '@/assets';
 import { GearSprite } from '@/components/avatar/GearSprite';
+import { FRAME_BOX, fitFrame, type FrameFit } from '@/domain/cosmetics/frameFit';
 import { colors } from '@/theme';
 
 const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
@@ -31,31 +32,37 @@ export function AvatarFrame(props: AvatarFrameProps) {
   return image !== null ? <ImageFrame {...props} image={image} /> : <DrawnFrame {...props} />;
 }
 
-/** Square forged frame from the gear sheet, with the picture inside it. */
+/** Square forged frame from the gear sheet or a pack, with the picture in the middle of its opening. */
 function SquareFrame({ size, children, config, rarity = 'common' }: AvatarFrameProps & { config: CosmeticPreviewConfig }) {
-  const outer = size * 1.36;
-  const inner = outer * 0.74;
-  const edge = (outer - inner) / 2;
+  const outer = size * FRAME_BOX;
+  const fit = fitFrame(config.layerAssetUrl ? null : (config.art ?? `frame-${rarity}`), outer);
   return (
-    <View style={{ width: outer, height: outer }}>
-      <View style={[styles.avatar, { width: inner, height: inner, borderRadius: 6, top: edge, start: edge, boxShadow: config.glow ? `0px 0px 16px ${config.glow}` : undefined }]}>{children}</View>
-      <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={outer} />
-      </View>
-    </View>
+    <FittedFrame outer={outer} fit={fit} corner={fit.photo * 0.08} glow={config.glow} art={<GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={fit.art} />}>
+      {children}
+    </FittedFrame>
   );
 }
 
-/** Bundled border artwork: avatar in the middle, transparent PNG frame on top. */
-function ImageFrame({ size, children, image }: AvatarFrameProps & { image: AssetSource }) {
-  const outer = size * 1.36;
-  const inner = outer * 0.7;
+/** Bundled round artwork: avatar in the middle of its opening, transparent PNG frame on top. */
+function ImageFrame({ size, children, image, slug }: AvatarFrameProps & { image: AssetSource }) {
+  const outer = size * FRAME_BOX;
+  const fit = fitFrame(slug, outer);
   return (
-    <View style={{ width: outer, height: outer }}>
-      <View style={[styles.avatar, { width: inner, height: inner, borderRadius: inner / 2, top: (outer - inner) / 2, start: (outer - inner) / 2 }]}>
-        {children}
+    <FittedFrame outer={outer} fit={fit} corner={fit.photo / 2} art={<Image source={image} style={{ width: fit.art, height: fit.art }} contentFit="contain" accessible={false} />}>
+      {children}
+    </FittedFrame>
+  );
+}
+
+function FittedFrame({ outer, fit, corner, glow, art, children }: { outer: number; fit: FrameFit; corner: number; glow?: string; art: ReactNode; children: ReactNode }) {
+  const edge = (outer - fit.photo) / 2;
+  return (
+    // The artwork is not mirrored in Arabic, so its offsets are not either.
+    <View style={{ width: outer, height: outer, direction: 'ltr' }}>
+      <View style={[styles.avatar, { width: fit.photo, height: fit.photo, borderRadius: corner, top: edge, left: edge, boxShadow: glow ? `0px 0px 16px ${glow}` : undefined }]}>{children}</View>
+      <View style={{ position: 'absolute', left: fit.left, top: fit.top, width: fit.art, height: fit.art }} pointerEvents="none">
+        {art}
       </View>
-      <Image source={image} style={StyleSheet.absoluteFill} contentFit="contain" pointerEvents="none" accessible={false} />
     </View>
   );
 }

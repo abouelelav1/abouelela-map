@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { appRoute } from '../appRoute';
+import { appRoute, nativeLink } from '../appRoute';
 
 describe('app links', () => {
   it('opens a real screen for every address the server sends', () => {
@@ -11,6 +11,9 @@ describe('app links', () => {
   });
 
   it('reads deep links and group names', () => {
+    for (const empty of ['', ' ', '/', 'mobapro:', 'mobapro://', 'mobapro:///', null, undefined]) assert.equal(nativeLink(empty), '/', String(empty));
+    assert.equal(nativeLink('mobapro:///account'), '/profile');
+    assert.equal(nativeLink('https://example.com/x'), 'https://example.com/x');
     assert.equal(appRoute('mobapro:///'), '/');
     assert.equal(appRoute('mobapro://hero/miya'), '/hero/miya');
     assert.equal(appRoute('/(tabs)/profile/'), '/profile');

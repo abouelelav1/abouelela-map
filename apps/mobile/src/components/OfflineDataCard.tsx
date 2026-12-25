@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useDataInfo, useGameDataSync, type SyncResult } from '@/db';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 import { Text } from '@/components/ui/AppText';
+import { useCurrentPatch } from '@/hooks/useCurrentPatch';
 
 function syncMessageKey(result: SyncResult) {
   switch (result.status) {
@@ -25,11 +26,12 @@ export function OfflineDataCard() {
   const { t } = useTranslation();
   const info = useDataInfo();
   const sync = useGameDataSync();
+  const current = useCurrentPatch();
 
   const rows: [string, string][] = info.data
     ? [
         [t('data.dataVersion'), `v${info.data.dataVersion}`],
-        [t('data.patch'), info.data.gameVersionId],
+        [t('data.patch'), current],
         [t('data.origin'), info.data.origin === 'remote' ? t('data.originRemote') : t('data.originBundled')],
       ]
     : [];

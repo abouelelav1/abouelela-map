@@ -401,7 +401,7 @@ const en = {
     noBans: 'No ban suggestions right now.',
     lanes: 'Lane coverage',
     openLane: 'Open',
-    disclaimer: 'The tactical rating is MOBA PRO editorial, from hero jobs, synergy and our counter table (patch {{version}}). Win and ban rates come from mobilelegends.com up to {{date}}, for reference only.',
+    disclaimer: 'The tactical rating is MOBA PRO editorial, from hero jobs, synergy and our counter table. Current patch: {{version}}. Win and ban rates come from mobilelegends.com up to {{date}}, for reference only.',
   },
   account: {
     welcomeTitle: 'Win more MLBB games',
@@ -683,7 +683,8 @@ const en = {
     notEnoughCoins: 'Not enough coins',
     notForSale: 'Event reward',
     signInToBuy: 'Sign in to buy',
-    purchaseDone: 'It is yours! Tap Equip to show it on your profile and Home.',
+    purchaseDone: 'It is yours! It could not be put on by itself, so tap Equip.',
+    purchaseWorn: 'It is yours, and you are wearing it on your profile and Home now.',
     purchaseVerifying: 'Payment received. We are confirming it with Google Play — the item appears in a moment.',
     errors: {
       locked: 'You have not reached this item yet.',
@@ -820,6 +821,9 @@ const en = {
     hard: 'Hard',
   },
   dataSource: {
+    older: 'Older data',
+    olderTitle: 'When was this collected?',
+    olderBody: 'The game is on patch {{current}}. This was last checked on patch {{version}}, so a number may have changed since. The patch page has every new change.',
     editorial: 'Editorial',
     community: 'Community',
     reference: 'Game facts',

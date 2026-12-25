@@ -10,6 +10,7 @@ import { analytics } from '@/services/analytics';
 import { getAdsService, type RewardedResult } from '@/services/ads';
 import { cosmeticProductId, getBillingService } from '@/services/billing';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
+import { useLiveSkinTrialStore } from '@/stores/liveSkinTrialStore';
 
 export const cosmeticKeys = {
   catalogue: ['cosmetics', 'catalogue'] as const,
@@ -67,12 +68,14 @@ export function newIdempotencyKey(): string {
 
 /**
  * Buys a cosmetic with its single price:
- * - Coins → server RPC with an idempotency key (balance and price checked in the database);
+ * - Coins → server RPC with an idempotency key (balance and price checked in the database), then it is put on;
  * - Google Play → Play Billing, then the purchase token goes to the Edge Function, which
  *   verifies it with Google and grants the item.
  */
 export function usePurchaseCosmetic() {
   const queryClient = useQueryClient();
+  const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
+  const endTrial = useLiveSkinTrialStore((s) => s.setSource);
   const { userId } = useAuthSession();
   return useMutation({
     mutationFn: async (item: CosmeticItem): Promise<CosmeticPurchaseOutcome> => {
@@ -81,7 +84,14 @@ export function usePurchaseCosmetic() {
         analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'coins' });
         await getCosmeticsRepository().purchaseWithCoins(item, newIdempotencyKey());
         analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
-        return 'unlocked';
+        try {
+          await getCosmeticsRepository().equip(item);
+          analytics.track({ name: 'cosmetic_equipped', slug: item.slug });
+          return 'worn';
+        } catch {
+          // Paid and owned all the same: the shop then offers the button.
+          return 'unlocked';
+        }
       }
       const productId = cosmeticProductId(item.slug);
       analytics.track({ name: 'cosmetic_purchase_started', slug: item.slug, currency: 'egp' });
@@ -93,6 +103,13 @@ export function usePurchaseCosmetic() {
         analytics.track({ name: 'cosmetic_purchased', slug: item.slug });
       }
       return purchaseOutcome(result, registered);
+    },
+    onSuccess: async (outcome, item) => {
+      if (outcome !== 'worn') return;
+      // What is tried on stays until the new wardrobe is here, so the character never blinks back.
+      await queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
+      clearPreview(item.type);
+      if (item.type === 'skin') endTrial(null);
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });

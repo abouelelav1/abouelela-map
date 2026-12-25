@@ -27,6 +27,12 @@ interface SettingsState {
   /** The account signed in on this phone, until it signs out: lets a known player in without a connection. */
   knownAccount: string | null;
   setKnownAccount: (userId: string | null) => void;
+  /** The newest official patch seen, for the time without a connection. */
+  lastPatch: string | null;
+  /** The owner's preview tools on the profile (preview channel only). Off, so the profile looks as it will for players. */
+  devMode: boolean;
+  setLastPatch: (version: string) => void;
+  setDevMode: (on: boolean) => void;
   markGuideSeen: () => void;
   setInterests: (interests: Interests) => void;
   setLiteEffects: (on: boolean) => void;
@@ -48,6 +54,10 @@ export const useSettingsStore = create<SettingsState>()(
       guideSeen: false,
       knownAccount: null,
       setKnownAccount: (knownAccount) => set({ knownAccount }),
+      lastPatch: null,
+      devMode: false,
+      setLastPatch: (lastPatch) => set({ lastPatch }),
+      setDevMode: (devMode) => set({ devMode }),
       markGuideSeen: () => set({ guideSeen: true }),
       setInterests: (interests) => set({ interests }),
       setLiteEffects: (liteEffects) => set({ liteEffects }),
@@ -59,7 +69,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'abouelela.settings.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen, knownAccount: state.knownAccount }),
+      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen, knownAccount: state.knownAccount, lastPatch: state.lastPatch, devMode: state.devMode }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

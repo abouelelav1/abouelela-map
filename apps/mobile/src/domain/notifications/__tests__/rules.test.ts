@@ -40,6 +40,10 @@ describe('mobile notifications domain', () => {
     assert.equal(routeFromPushData({ route: '/achievements' }), '/achievements');
     assert.equal(routeFromPushData({ route: 'https://evil.example' }), null);
     assert.equal(routeFromPushData({ route: 42 }), null);
+    // A gift always leads somewhere, also when an older server sent an address that is not a screen.
+    assert.equal(routeFromPushData({ kind: 'gift', route: '/account' }), '/profile');
+    assert.equal(routeFromPushData({ kind: 'gift', route: '' }), '/profile');
+    assert.equal(routeFromPushData({ kind: 'announcement' }), null);
     assert.equal(routeFromPushData(null), null);
     assert.equal(shouldRegisterPush({ isDevice: true, userId: 'u1', registeredFor: null }), true);
     assert.equal(shouldRegisterPush({ isDevice: true, userId: 'u1', registeredFor: 'u1' }), false);

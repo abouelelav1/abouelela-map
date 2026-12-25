@@ -42,7 +42,7 @@ export function displayTier(hero: Pick<Hero, 'tier' | 'isMeta'>): string | null 
   return hero.isMeta && hero.tier === 'S' ? 'S+' : hero.tier;
 }
 
-/** Patch-stamped meta mark ("META 2.2.23"); null for heroes that are not meta in their patch. */
-export function patchMetaBadge(hero: Pick<Hero, 'isMeta' | 'gameVersionId'>): string | null {
-  return hero.isMeta ? `META ${hero.gameVersionId}` : null;
+/** The meta mark; null for heroes that are not meta. Its patch is told where the source is shown. */
+export function patchMetaBadge(hero: Pick<Hero, 'isMeta'>): string | null {
+  return hero.isMeta ? 'META' : null;
 }
