@@ -79,6 +79,32 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 3.7 Organizer dashboard: Organizer role granted by admins; organizers create and run tournaments (teams, player checks, schedule, results, prizes). Tournaments stay free; prizes only from sponsors.
 - [ ] 3.8 Closed beta with 30–50 players in Egypt (D1 / D7, crash rate < 1%).
 
+### Phase V — From the owner's phone recording (2026-12-25, 6:33)
+Found on a real phone; the web preview does not show most of them. Order = order of work.
+- [ ] V.1 Broken or wrong (before the beta)
+  - [ ] Hero page: tabs slide under the status bar and the title sits on top of the text while scrolling.
+  - [ ] Update banner covers the back button and title, cannot be closed; white flash while the update is applied.
+  - [ ] Mission progress reads "2 / 0" in Arabic instead of "0 / 2".
+  - [ ] Home win rate is a fixed "—% soon" though live official rates are in the database; "Meta heroes" shows B-tier heroes from a fixed list; "TIER B" / "META S+" is cut off.
+  - [ ] Compare says "no matchup data" and shows 0 for ratings we do not have; official matchups exist.
+  - [ ] Achievements never unlock by themselves, "First steps" included; award the old ones too.
+  - [ ] Player photo missing on the leaderboard and the player card (Home shows it).
+  - [ ] Shop preview shows "Player" with no photo instead of the signed-in player; "wearing now" on an item that is only being tried; the buy button looks active before Google Play purchases open.
+  - [ ] Block question is cut off; replace the 38 system alerts with our own dialog.
+- [ ] V.2 Look and language
+  - [ ] Real spell and skill pictures in the hero's build tab.
+  - [ ] Small grey text: raise the 11 px size and the contrast.
+  - [ ] English mode still shows Arabic titles; Arabic mode shows lore, "strong against" and patch notes in English.
+  - [ ] One digit style and one patch number (now 1.9.62, 2.2.23 and 2.2.38).
+  - [ ] Blank second when opening Heroes and hero tabs; skeletons.
+  - [ ] Bottom bar covers the end of some screens.
+- [ ] V.3 Additions
+  - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
+  - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.
+  - [ ] Live tier list from official statistics with date and rank filter.
+  - [ ] Retribution game: real art, sound and vibration, whole board on one screen, weekly leaderboard checked by the server.
+  - [ ] Useful empty screens (tournaments, partner stores, teams).
+
 ### Phase 4 — Heroes, meta & game data
 - [ ] 4.1 Game Data Pipeline: per-patch import of heroes / items / emblems, review and approval before publish, rollback, source + date on every number.
 - [ ] 4.2 Data completeness for every hero and item, with an automatic gaps report.
