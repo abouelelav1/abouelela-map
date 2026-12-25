@@ -187,7 +187,7 @@ export default function CosmeticsShopScreen() {
   const header = (
     <View style={styles.header}>
       <View style={styles.titleRow}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
           <BackIcon size={20} color={colors.text} />
         </Pressable>
         <View style={styles.flex} />

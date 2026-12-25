@@ -44,3 +44,21 @@ export function fontFamilyFor(face: FontFace, weight: unknown): string {
 /** Style helper for places that cannot use `<Text numeric>` (e.g. SVG text, TextInput). */
 export const numericFont = (weight: unknown = '700') => ({ fontFamily: fontFamilyFor('rajdhani', weight) });
 export const bodyFont = (weight: unknown = '400') => ({ fontFamily: fontFamilyFor('cairo', weight) });
+
+const ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFC]/;
+/** True when the text, or any piece of it, holds Arabic letters. Nested elements style themselves. */
+export function hasArabic(content: unknown): boolean {
+  return Array.isArray(content) ? content.some(hasArabic) : typeof content === 'string' && ARABIC.test(content);
+}
+
+/**
+ * Android puts the missing height half above and half below the letters, and Cairo's own box is 1.87 of
+ * the size. Under 1.62 the dots of a final "ي" (0.44 below the line) are cut off.
+ */
+export const CAIRO_MIN_LINE = 1.65;
+
+/** The line height to use: the asked one, but never too short for Cairo. */
+export function lineHeightFor(fontFamily: string, fontSize: number | undefined, asked: number | undefined): number | undefined {
+  if (!fontFamily.startsWith('Cairo') || typeof fontSize !== 'number') return asked;
+  return Math.max(asked ?? 0, Math.ceil(fontSize * CAIRO_MIN_LINE));
+}

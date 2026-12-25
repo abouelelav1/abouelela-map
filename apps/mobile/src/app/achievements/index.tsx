@@ -27,7 +27,7 @@ export default function AchievementsScreen() {
   const list = useMemo(() => sortAchievements(query.data ?? []), [query.data]);
   const progress = achievementProgress(list);
   const pct = Math.round(progress.ratio * 100);
-  const dateFmt = new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en-GB', { dateStyle: 'medium' });
+  const dateFmt = new Intl.DateTimeFormat(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { dateStyle: 'medium' });
 
   return (
     <GradientBackground>

@@ -131,7 +131,7 @@ export default function PlayerCardScreen() {
                   {since && !Number.isNaN(since.getTime()) ? (
                     <Text style={styles.since}>
                       {isAr ? 'عضو من ' : 'Member since '}
-                      {since.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric' })}
+                      {since.toLocaleDateString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { month: 'long', year: 'numeric' })}
                     </Text>
                   ) : null}
 

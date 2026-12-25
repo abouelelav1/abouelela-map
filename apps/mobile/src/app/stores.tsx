@@ -67,12 +67,13 @@ export default function PartnerStoresScreen() {
       query: query.length > 0,
     });
 
+  const hasOffers = (data?.offers.length ?? 0) > 0;
   const BackIcon = isRTL() ? ArrowRight : ArrowLeft;
 
   const header = (
     <View style={styles.headerStack}>
       <View style={styles.titleRow}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
           <BackIcon size={20} color={colors.text} />
         </Pressable>
         <View style={styles.flex}>
@@ -164,7 +165,7 @@ export default function PartnerStoresScreen() {
             )}
             ListHeaderComponent={header}
             ListHeaderComponentStyle={styles.listHeader}
-            ListEmptyComponent={<EmptyState icon="pricetags-outline" title={t('stores.emptyTitle')} message={t('stores.emptyBody')} />}
+            ListEmptyComponent={<EmptyState icon="pricetags-outline" title={t(hasOffers ? 'stores.emptyTitle' : 'stores.soonTitle')} message={t(hasOffers ? 'stores.emptyBody' : 'stores.soonBody')} actionLabel={hasOffers ? undefined : t('profile.shop')} onAction={hasOffers ? undefined : () => router.push('/cosmetics')} />}
             ListFooterComponent={<Text style={styles.disclaimer}>{t('stores.detail.disclaimer')}</Text>}
             contentContainerStyle={styles.list}
             onRefresh={() => void refetch()}

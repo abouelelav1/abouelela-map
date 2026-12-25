@@ -186,7 +186,7 @@ export default function SupportTicketThreadScreen() {
                         </Text>
                       </View>
                       <Text style={styles.msgTime}>
-                        {new Date(m.createdAt).toLocaleTimeString(isAr ? 'ar-EG' : 'en-GB', {
+                        {new Date(m.createdAt).toLocaleTimeString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', {
                           hour: '2-digit',
                           minute: '2-digit',
                         })}

@@ -322,7 +322,7 @@ function AccountCard() {
   const favorites = useHeroesByIds(p?.favoriteHeroIds ?? []);
   if (!p) return null;
   const country = isCountryCode(p.countryCode) ? COUNTRY_NAMES[p.countryCode] : null;
-  const since = new Date(p.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long' });
+  const since = new Date(p.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'long' });
   return (
     <GradientCard contentStyle={styles.card}>
       <View style={styles.between}>

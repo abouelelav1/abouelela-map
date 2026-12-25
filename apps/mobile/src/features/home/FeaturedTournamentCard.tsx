@@ -70,7 +70,7 @@ export function FeaturedTournamentCard() {
   const when = new Date(live ? featured.startsAt : featured.registrationClosesAt);
   const whenText = Number.isNaN(when.getTime())
     ? ''
-    : when.toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    : when.toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
   return (
     <Animated.View entering={FadeInDown.delay(60).duration(240)} style={styles.section}>

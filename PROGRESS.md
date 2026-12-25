@@ -537,3 +537,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **App:** the ten stages are in `packages/shared/src/evolution.ts`; rules and the free mix in `domain/cosmetics/evolution.ts`; drawing in `components/avatar/{LayeredCharacterAvatar,EvolutionSprite}.tsx`. The switcher changes the whole character or one piece, and each piece has its own upgrade look; the character's own effect follows his weakest piece. The player's power and title stay his own. Moving lights are capped at 26 (the pack asks for up to 60).
 - **Not shown:** the pack's `base_cp` "combat power"; the app counts its own.
 - **Checked:** unit tests and the web build in Arabic and English as a guest. Not checked on a real phone.
+
+## Fixes from the owner's second recording (2026-12-25, 4:27)
+- **Mission rewards:** only the first player each day could claim a mission; everybody else got "could not claim". The wallet reference lacked the player's id. Fixed in migration 051, with a test of two players.
+- **Arabic text:** the dots of a final "ي" were cut on Android because lines were shorter than Cairo needs, and Arabic inside `numeric` text fell back to the phone's own font. Both are fixed in `AppText` for the whole app.
+- **Navigation:** `domain/navigation/sections.ts` lists every section. Home shows the daily four, eight game tools and both stores; "All sections" shows the rest. Tests fail if a screen is missing from the list or has no back button. Community and All sections now have one.
+- **Pictures:** Home's sections share one frame and one icon size; arena tiles no longer spill out of their frame.
+- **Digits:** dates use 0-9 in Arabic too. An empty partner list says the first stores are coming instead of "no matching offers".
+- **Checked:** tests and the web build in Arabic and English. The Android line height is checked by calculation, not on a phone yet.

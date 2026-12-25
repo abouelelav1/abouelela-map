@@ -228,7 +228,7 @@ export default function SupportTicketsScreen() {
                           <ChevronRight size={18} color={colors.textSecondary} />
                         </View>
                         <Text style={styles.dateText}>
-                          {new Date(ticket.updatedAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB')}
+                          {new Date(ticket.updatedAt).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB')}
                         </Text>
                       </GradientCard>
                     </Pressable>

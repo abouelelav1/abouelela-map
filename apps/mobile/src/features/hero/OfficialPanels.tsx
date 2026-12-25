@@ -68,7 +68,7 @@ export function OfficialStatsCard({ hero, isAr }: { hero: Hero; isAr: boolean })
       </View>
       <Text style={styles.source}>
         {isAr ? 'المصدر: mobilelegends.com (رسمي)' : 'Source: mobilelegends.com (official)'}
-        {s?.syncedAt ? ` • ${new Date(s.syncedAt).toLocaleDateString(isAr ? 'ar-EG' : 'en-GB')}` : ''}
+        {s?.syncedAt ? ` • ${new Date(s.syncedAt).toLocaleDateString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB')}` : ''}
         {stats.isError && !s ? (isAr ? ' • معرفناش نحمّل الأرقام' : ' • could not load') : !stats.isPending && !s ? (isAr ? ' • لسه مفيش داتا' : ' • no data yet') : ''}
       </Text>
     </View>

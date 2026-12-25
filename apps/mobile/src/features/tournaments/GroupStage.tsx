@@ -67,7 +67,7 @@ export function GroupStage({ tournamentId, matches, participants, advance, isAr,
               return (
                 <View key={m.id} style={styles.match}>
                   <Text style={[styles.mTeam, done && m.winnerId === m.participantA && styles.win]} numberOfLines={1}>{a}</Text>
-                  <Text numeric style={styles.mScore}>{done ? `${m.scoreA ?? 0} - ${m.scoreB ?? 0}` : m.scheduledAt ? new Date(m.scheduledAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'VS'}</Text>
+                  <Text numeric style={styles.mScore}>{done ? `${m.scoreA ?? 0} - ${m.scoreB ?? 0}` : m.scheduledAt ? new Date(m.scheduledAt).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'VS'}</Text>
                   <Text style={[styles.mTeam, styles.right, done && m.winnerId === m.participantB && styles.win]} numberOfLines={1}>{b}</Text>
                 </View>
               );

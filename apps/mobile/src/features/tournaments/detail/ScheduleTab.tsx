@@ -23,7 +23,7 @@ export function ScheduleTab({ c, detail }: { c: TournamentDetailController; deta
               {{ opens: isAr ? 'فتح التسجيل' : 'Registration opens', closes: isAr ? 'قفل التسجيل' : 'Registration closes', starts: isAr ? 'بداية البطولة' : 'Tournament starts' }[step.key]}
             </Text>
             <Text numeric style={styles.timelineDate}>
-              {new Date(step.at).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+              {new Date(step.at).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
             </Text>
           </View>
         ))}
@@ -43,7 +43,7 @@ export function ScheduleTab({ c, detail }: { c: TournamentDetailController; deta
                 </Text>
                 <Text numeric style={styles.scheduleTime}>
                   {m.scheduledAt
-                    ? new Date(m.scheduledAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+                    ? new Date(m.scheduledAt).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
                     : m.status === 'completed'
                       ? `${m.scoreA ?? 0}-${m.scoreB ?? 0}`
                       : isAr
