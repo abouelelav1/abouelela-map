@@ -17,9 +17,11 @@ import { ChamferBox } from '@/components/ui/ChamferBox';
 import { ForgedIcon } from '@/components/ui/ForgedIcon';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
-import { RARITY_COLORS, cosmeticName, highlights, isEquipmentSlot, nextReward, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
+import { RARITY_COLORS, cosmeticName, highlights, isEquipmentSlot, nextReward, warriorTier, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
 import { CosmeticThumb } from '@/features/cosmetics/CosmeticTile';
 import { useClaimCosmetic, useEquipCosmetic, usePurchaseCosmetic, useUnequipCosmetic, useWardrobe } from '@/features/cosmetics/hooks';
+import { MAX_UPGRADE } from '@/domain/cosmetics/upgrade';
+import { samplesAllowed } from '@/services/community/samples';
 import { useLocale } from '@/hooks/useLocale';
 import { CosmeticsError } from '@/repositories';
 import { analytics } from '@/services/analytics';
@@ -27,6 +29,7 @@ import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/theme';
 
 import { AvatarStage } from '@/components/avatar/AvatarStage';
+import { ItemUpgradeVFX } from '@/components/avatar/ItemUpgradeVFX';
 import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
 
 const FEATURED = 'featured';
@@ -51,6 +54,8 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
   const setPreview = useCosmeticPreviewStore((s) => s.setPreview);
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
   const [tab, setTab] = useState<Tab>(FEATURED);
+  // Look only: nothing is upgraded or saved. Hidden in the public release.
+  const [upgrade, setUpgrade] = useState(0);
   const [pickedId, setPicked] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; bad: boolean } | null>(null);
 
@@ -137,7 +142,8 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
   const panel = picked ? { item: picked, state: stateOf(picked) } : next;
   return (
     <View style={styles.col}>
-      <Stage loadout={loadout} active={tab} onSlot={(slot) => setTab(slot)} />
+      <Stage loadout={loadout} upgrade={upgrade} active={tab} onSlot={(slot) => setTab(slot)} />
+      {samplesAllowed ? <UpgradePreview level={upgrade} onChange={setUpgrade} /> : null}
 
       <ChamferBox style={styles.dev} corners={tactical.goldEdge}>
         <View style={styles.head}>
@@ -178,8 +184,27 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
   );
 }
 
+/** Temporary review strip for the owner: the look of +0 to +10. */
+function UpgradePreview({ level, onChange }: { level: number; onChange: (n: number) => void }) {
+  const { t } = useTranslation();
+  return (
+    <ChamferBox cut={8} style={styles.preview}>
+      <Text style={styles.small}>{t('cosmetics.studio.upgradePreview')}</Text>
+      <View style={styles.previewRow}>
+        {Array.from({ length: MAX_UPGRADE + 1 }, (_, n) => (
+          <Pressable key={n} onPress={() => onChange(n)} hitSlop={{ top: 6, bottom: 6 }} accessibilityRole="button" accessibilityState={{ selected: n === level }} accessibilityLabel={`+${n}`} style={[styles.step, n === level && styles.stepOn]}>
+            <Text numeric style={[styles.stepText, n === level && styles.stepTextOn]}>
+              {n === 0 ? '0' : `+${n}`}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    </ChamferBox>
+  );
+}
+
 /** Stage with three slots on each side, joined to the figure by thin lines. */
-function Stage({ loadout, active, onSlot }: { loadout: Loadout; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
+function Stage({ loadout, upgrade, active, onSlot }: { loadout: Loadout; upgrade: number; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
   const { t } = useTranslation();
   const [w, setW] = useState(0);
   const figure = Math.min(250, w * 0.68);
@@ -200,7 +225,7 @@ function Stage({ loadout, active, onSlot }: { loadout: Loadout; active: Tab; onS
   const column = (slots: readonly EquipmentSlot[], side: { left: number } | { right: number }) => (
     <View style={[styles.slots, side]}>
       {slots.map((slot) => (
-        <SlotButton key={slot} slot={slot} item={loadout[slot]} active={active === slot} label={t(`cosmetics.slots.${slot}`)} onPress={onSlot} />
+        <SlotButton key={slot} slot={slot} item={loadout[slot]} upgrade={upgrade} active={active === slot} label={t(`cosmetics.slots.${slot}`)} onPress={onSlot} />
       ))}
     </View>
   );
@@ -211,7 +236,9 @@ function Stage({ loadout, active, onSlot }: { loadout: Loadout; active: Tab; onS
         {w > 0 ? (
           <>
             <View style={[styles.figure, { left: (w - figure) / 2 }]}>
-              <AvatarStage loadout={loadout} width={figure} label={t('cosmetics.studio.stage')} />
+              <ItemUpgradeVFX level={upgrade} color={RARITY_COLORS[warriorTier(loadout)].stops[0]} width={figure} height={figure * 1.26} variant="figure">
+                <AvatarStage loadout={loadout} width={figure} label={t('cosmetics.studio.stage')} />
+              </ItemUpgradeVFX>
             </View>
             <View style={StyleSheet.absoluteFill} pointerEvents="none">
               {LEFT.map((s, i) => line(s, i, false))}
@@ -226,13 +253,15 @@ function Stage({ loadout, active, onSlot }: { loadout: Loadout; active: Tab; onS
   );
 }
 
-function SlotButton({ slot, item, active, label, onPress }: { slot: EquipmentSlot; item?: CosmeticItem; active: boolean; label: string; onPress: (s: EquipmentSlot) => void }) {
+function SlotButton({ slot, item, upgrade, active, label, onPress }: { slot: EquipmentSlot; item?: CosmeticItem; upgrade: number; active: boolean; label: string; onPress: (s: EquipmentSlot) => void }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const worn = item ? `${cosmeticName(item, locale)}, ${t(`cosmetics.rarity.${item.rarity}`)}` : t('cosmetics.studio.empty');
   return (
     <Pressable onPress={() => onPress(slot)} accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={`${label}: ${worn}`} style={({ pressed }) => [styles.slot, pressed && styles.pressed]}>
-      <GearBox item={item} size={SLOT} active={active} />
+      <ItemUpgradeVFX level={item ? upgrade : 0} color={item ? RARITY_COLORS[item.rarity].stops[0] : tactical.steel} width={SLOT} height={SLOT}>
+        <GearBox item={item} size={SLOT} active={active} />
+      </ItemUpgradeVFX>
       <Text style={styles.slotLabel} numberOfLines={1}>
         {label}
       </Text>
@@ -385,6 +414,12 @@ const styles = StyleSheet.create({
   slotEmpty: { color: colors.textSecondary, fontSize: 10, lineHeight: 16 },
   box: { borderWidth: 1.5, borderRadius: 4, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0C0D11' },
   dim: { opacity: 0.72 },
+  preview: { padding: spacing.md, gap: spacing.sm },
+  previewRow: { flexDirection: 'row', gap: 3, direction: 'ltr' },
+  step: { flex: 1, height: 34, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: tactical.steel, borderRadius: 3 },
+  stepOn: { backgroundColor: colors.goldHighlight, borderColor: colors.goldHighlight },
+  stepText: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  stepTextOn: { color: colors.background },
   dev: { padding: spacing.md, gap: spacing.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   heading: { flex: 1, color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black, textAlign: 'left' },

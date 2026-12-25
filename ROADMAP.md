@@ -140,6 +140,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] 4G.1 Shadow warrior on a living rune circle with six slots (helmet, armor, weapon, wings, aura, frame), six rarities from common to SSSR, layers ready for animated pictures (`layerAssetUrl`, `animationConfig`).
 - [x] 4G.2 48 items unlocked by level, missions, streak and achievements, or bought with earned Coins; claimed through `claim_cosmetic` (migrations 049, 050), shown on the public player card.
 - [x] 4G.3 Moving covers and name styles with instant try-on; admin can set the unlock requirement and a layer picture.
+- [x] 4G.5 `ItemUpgradeVFX`: looks for +1 to +10, with a review strip hidden in the public release. Look only; no upgrade is stored.
+- [ ] 4G.6 Ten evolution stages from the owner's `moba_pro_profile_evolution` pack: assets, registry, stage effects, cover and name by stage, stage switcher (waiting for the pack).
 - [ ] 4G.4 Check smoothness and battery on a real phone.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)

@@ -583,6 +583,7 @@ const en = {
     unlock: { level: 'Level', missions: 'Missions claimed', streak: 'Day streak', achievements: 'Achievements' },
     slots: { helmet: 'Helmet', armor: 'Armor', weapon: 'Weapon', wings: 'Wings', aura: 'Aura', avatar_border: 'Frame' },
     studio: {
+      upgradePreview: 'Temporary preview of upgrade looks (not saved)',
       title: 'Character and gear',
       stage: 'Your character: the shadow warrior',
       power: 'Character power: {{value}}',

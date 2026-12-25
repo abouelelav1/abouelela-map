@@ -584,6 +584,7 @@ const ar: TranslationShape = {
     unlock: { level: 'المستوى', missions: 'مهام مستلمة', streak: 'أيام ورا بعض', achievements: 'إنجازات' },
     slots: { helmet: 'الخوذة', armor: 'الدرع', weapon: 'السلاح', wings: 'الأجنحة', aura: 'الهالة', avatar_border: 'الإطار' },
     studio: {
+      upgradePreview: 'معاينة مؤقتة لشكل الترقية (مش بتتحفظ)',
       title: 'تطوير الشخصية والقطع',
       stage: 'شخصيتك: محارب الظل',
       power: 'قوة الشخصية: {{value}}',
