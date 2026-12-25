@@ -57,9 +57,10 @@ Deno.serve(async (req) => {
   };
 
   const stage: Stage = row.status === 'play' ? 'play' : 'draft';
-  const heroRows = await db.from('heroes').select('id,name').limit(500);
-  if (heroRows.error) return reply(500, 'database');
-  const heroes: Hero[] = (heroRows.data as { id: string; name: { en: string } }[]).map((h) => ({ slug: h.id, name: h.name.en }));
+  const heroRows = await db.from('official_heroes').select('slug,name').limit(500);
+  const heroes = ((heroRows.data ?? []) as Hero[]).filter((h) => h.slug && h.name);
+  // Without the names no answer can be checked, so nothing is asked.
+  if (heroRows.error || !heroes.length) return reply(500, 'no_hero_names');
 
   if (!row.interaction_id) {
     const asked = await call('', { method: 'POST', body: JSON.stringify(requestBody(stage, row, heroes, model)) });
