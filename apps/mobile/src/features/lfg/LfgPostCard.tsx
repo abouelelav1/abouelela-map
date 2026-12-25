@@ -1,18 +1,21 @@
 import { router, type Href } from 'expo-router';
-import { BadgeCheck, Globe, Shield, Swords, Trash2 } from 'lucide-react-native';
+import { BadgeCheck, Clock, Globe, Shield, Swords, Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { Text } from '@/components/ui/AppText';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { timeLeftLabel } from '@/domain/lfg/requests';
 import { LFG_RANK_LABELS, LFG_ROLE_LABELS, type LfgPostItem } from '@/domain/lfg/rules';
 import { ReportButton } from '@/features/moderation/ReportButton';
 import { colors, roleColors } from '@/theme';
+import { PostActionBar } from './PostActionBar';
 import { styles } from './styles';
 import type { LfgController } from './useLfg';
+import type { LfgRequestsController } from './useLfgRequests';
 
 /** One recruiting post. */
-export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPostItem; index: number }) {
+export function LfgPostCard({ c, r, post, index, onOpen }: { c: LfgController; r: LfgRequestsController; post: LfgPostItem; index: number; onOpen: () => void }) {
   const { isAr, tx, userId, busy, handleClosePost } = c;
   const isTeamPost = post.kind === 'team_looking_for_player';
   const isMine = post.userId === userId;
@@ -29,13 +32,13 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
             )}
             <Text style={[styles.kindText, { color: isTeamPost ? colors.goldHighlight : colors.text }]}>
               {isTeamPost
-                ? isAr ? 'فريق يبحث عن لاعب' : 'Team Recruiting'
-                : isAr ? 'لاعب يبحث عن فريق' : 'Player LFT'}
+                ? isAr ? 'تيم عايز لاعب' : 'Team Recruiting'
+                : isAr ? 'لاعب عايز تيم' : 'Player LFT'}
             </Text>
           </View>
 
           {isMine ? (
-            <Pressable onPress={() => handleClosePost(post.id)} disabled={busy} hitSlop={8}>
+            <Pressable onPress={() => handleClosePost(post.id)} disabled={busy} hitSlop={8} accessibilityRole="button" accessibilityLabel={isAr ? 'اقفل الإعلان' : 'Close the post'}>
               <Trash2 size={16} color={colors.danger} />
             </Pressable>
           ) : (
@@ -66,13 +69,17 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
             <Globe size={11} color={colors.textSecondary} />
             <Text style={styles.statLabel}>{post.languages.join('/').toUpperCase()}</Text>
           </View>
+          <View style={styles.statBadge}>
+            <Clock size={11} color={colors.textSecondary} />
+            <Text style={styles.statLabel}>{timeLeftLabel(post.expiresAt, isAr)}</Text>
+          </View>
         </View>
 
         <View style={styles.rolesWrap}>
-          {post.roles.map((r) => (
-            <View key={r} style={[styles.rolePill, { borderColor: roleColors[r] }]}>
-              <View style={[styles.roleDot, { backgroundColor: roleColors[r] }]} />
-              <Text style={styles.rolePillText}>{tx(LFG_ROLE_LABELS[r])}</Text>
+          {post.roles.map((role) => (
+            <View key={role} style={[styles.rolePill, { borderColor: roleColors[role] }]}>
+              <View style={[styles.roleDot, { backgroundColor: roleColors[role] }]} />
+              <Text style={styles.rolePillText}>{tx(LFG_ROLE_LABELS[role])}</Text>
             </View>
           ))}
         </View>
@@ -87,12 +94,14 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
 
         {post.note ? <Text style={styles.noteText}>{post.note}</Text> : null}
 
+        <PostActionBar c={c} r={r} post={post} onOpen={onOpen} />
+
         {isTeamPost && post.teamId ? (
           <Pressable
             onPress={() => router.push(`/teams/${post.teamId}` as Href)}
             style={styles.viewTeamBtn}
           >
-            <Text style={styles.viewTeamText}>{isAr ? 'عرض صفحة الفريق' : 'View Squad Profile'}</Text>
+            <Text style={styles.viewTeamText}>{isAr ? 'صفحة التيم' : 'View Squad Profile'}</Text>
           </Pressable>
         ) : null}
         {!isMine && post.authorNumber !== null ? (

@@ -176,6 +176,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
 ### Phase 6 — Community & safety (safety first)
 - [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.
   - [x] 6.1a Block (both ways), reports on players / LFG posts / teams with the text kept, admin reports page, real player names (migration 039).
+  - [x] 6.1c Apply to a team, invite a player, answer in the app, two-day posts (migration 057, waits for the owner's yes).
+  - [ ] 6.1d Chat: messages between players who follow each other or share a team, one message request from others, reports and blocks.
   - [x] 6.1b Posting mute and daily posting limits (migration 044).
   - [ ] 6.1c Image checks (today: reports and admin review only).
 - [ ] 6.2 Friends (mutual follows) and follow.

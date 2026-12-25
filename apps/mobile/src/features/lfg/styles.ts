@@ -79,6 +79,18 @@ export const styles = StyleSheet.create({
   rolePillText: { color: colors.text, fontSize: 11, fontWeight: fontWeight.bold },
   minMatchesText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.semibold, textAlign: 'left' },
   noteText: { color: colors.textSecondary, fontSize: fontSize.sm, lineHeight: 20, textAlign: 'left' },
+  actionRow: { flexDirection: 'row', gap: spacing.sm },
+  idBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.goldMuted,
+    borderWidth: 1,
+    borderColor: colors.gold,
+  },
+  idText: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black, textAlign: 'left' },
   viewTeamBtn: {
     alignSelf: 'flex-start',
     marginTop: 2,

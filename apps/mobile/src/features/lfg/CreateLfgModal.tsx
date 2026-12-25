@@ -180,7 +180,7 @@ export function CreateLfgModal({ c }: { c: LfgController }) {
             </View>
 
             <GradientButton
-              label={busy ? (isAr ? 'جاري النشر...' : 'Publishing...') : isAr ? 'نشر الإعلان (لمدة 7 أيام)' : 'Publish Post (7 Days)'}
+              label={busy ? (isAr ? 'جاري النشر...' : 'Publishing...') : isAr ? 'انشر الإعلان (يومين وتقدر تجدده)' : 'Publish (2 days, renewable)'}
               variant="gold"
               disabled={busy}
               onPress={() => void handlePublish()}
