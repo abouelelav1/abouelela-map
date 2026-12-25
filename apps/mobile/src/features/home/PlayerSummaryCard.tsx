@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, Flame, Sparkles, UserRound } from 'lucide-re
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
+import { useMyProfile } from '@/features/account/hooks';
+import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
 import { GlowRing } from '@/components/ui/GlowRing';
@@ -24,6 +26,7 @@ export function PlayerSummaryCard() {
   const { userId, ready } = useAuthSession();
   const me = useMyPlayerCard();
   const wallet = useWallet();
+  const profile = useMyProfile();
   const Chevron = isAr ? ChevronLeft : ChevronRight;
 
   if (!ready) return <SkeletonBlock height={140} rounded={radius.xl} />;
@@ -67,11 +70,7 @@ export function PlayerSummaryCard() {
             accessibilityRole="link"
             style={({ pressed }) => [styles.identity, pressed && styles.pressed]}
           >
-            <GlowRing size={52} color={colors.goldHighlight}>
-              <LinearGradient colors={gradients.primary} style={styles.avatar}>
-                <Text style={styles.avatarText}>{(card?.displayName ?? '?').trim().slice(0, 2).toUpperCase()}</Text>
-              </LinearGradient>
-            </GlowRing>
+            <PlayerAvatar name={card?.displayName ?? ''} path={profile.data?.avatarPath} size={56} ring={[tactical.goldBright, colors.gold, '#B45309']} />
             <View style={styles.flex}>
               {card ? (
                 <>
@@ -141,7 +140,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   title: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black, textAlign: 'left', flexShrink: 1 },
   levelBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.pill },

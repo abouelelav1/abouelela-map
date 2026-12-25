@@ -7,6 +7,9 @@ import { parseStoredJson } from './storedJson';
 const RELOAD_GUARD_KEY = 'abouelela.rtl-reload-guard';
 const RELOAD_GUARD_WINDOW_MS = 15_000;
 
+/** Dark screen while the JS bundle restarts; without it Android shows a white flash. */
+export const RELOAD_SCREEN = { backgroundColor: '#09090F', fade: true, spinner: { enabled: true, color: '#FBBF24', size: 'large' } } as const;
+
 /** Whether the native layout direction already matches the requested one. */
 export function directionMatches(wantRTL: boolean): boolean {
   return I18nManager.isRTL === wantRTL;
@@ -14,7 +17,7 @@ export function directionMatches(wantRTL: boolean): boolean {
 
 async function reloadApp(): Promise<void> {
   try {
-    await Updates.reloadAsync();
+    await Updates.reloadAsync({ reloadScreenOptions: RELOAD_SCREEN });
   } catch {
     // expo-updates is unavailable in some dev clients — fall back to a JS reload.
     DevSettings.reload();

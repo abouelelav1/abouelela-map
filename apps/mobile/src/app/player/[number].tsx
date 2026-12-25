@@ -6,24 +6,24 @@ import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { GlowRing } from '@/components/ui/GlowRing';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { StatTile } from '@/components/ui/StatTile';
 import { formatPlayerNumber, parsePlayerNumber, playerShareMessage } from '@/domain/progression/rules';
-import { useFollow, useMyPlayerCard, usePlayerCard } from '@/features/progression/hooks';
+import { useFollow, useMyPlayerCard, usePlayerCard, usePlayerProfile } from '@/features/progression/hooks';
 import { PlayerSafetyRow } from '@/features/moderation/PlayerSafetyRow';
 import { PlayerProfileExtras } from '@/features/progression/PlayerProfileExtras';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
 import { ProgressionError } from '@/services/progression/progressionService';
-import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing, tactical } from '@/theme';
 
 /** Public player card: `mobapro://player/<number>`. Guests can view; signed-in players can follow. */
 export default function PlayerCardScreen() {
@@ -32,6 +32,7 @@ export default function PlayerCardScreen() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const card = usePlayerCard(playerNumber);
+  const extras = usePlayerProfile(playerNumber);
   const me = useMyPlayerCard();
   const isMe = playerNumber !== null && me.playerNumber === playerNumber;
   const follow = useFollow(isMe ? null : playerNumber);
@@ -93,11 +94,7 @@ export default function PlayerCardScreen() {
               <Animated.View entering={FadeInDown.duration(260)}>
                 <GradientCard variant="highlight" glow contentStyle={styles.hero}>
                   <View style={styles.avatarWrap}>
-                    <GlowRing size={88} color={colors.goldHighlight}>
-                      <LinearGradient colors={gradients.primary} style={styles.avatar}>
-                        <Text style={styles.avatarText}>{c.displayName.trim().slice(0, 2).toUpperCase() || '?'}</Text>
-                      </LinearGradient>
-                    </GlowRing>
+                    <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} ring={[tactical.goldBright, colors.gold, '#B45309']} />
                     <LinearGradient colors={gradients.gold} style={[styles.levelPill, shadow.card]}>
                       <Text numeric style={styles.levelText}>
                         LV {c.level}

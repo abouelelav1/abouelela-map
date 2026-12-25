@@ -1,8 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -94,14 +95,14 @@ export function MyMatchPanel({ tournamentId, userId, isAr, tx, opponentName }: {
       await fn();
       analytics.track({ name: 'match_action', action });
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      if (success) Alert.alert(tx(success));
+      if (success) showDialog(tx(success));
       await Promise.all([
         qc.invalidateQueries({ queryKey: ['tournaments', 'my-match', tournamentId] }),
         qc.invalidateQueries({ queryKey: ['tournaments', 'detail', tournamentId] }),
       ]);
     } catch (e) {
       const code: MatchOpsError = e instanceof MatchOpsFailure ? e.code : 'unknown';
-      Alert.alert(tx({ ar: 'تعذّر التنفيذ', en: 'Could not complete' }), tx(ERRORS[code]));
+      showDialog(tx({ ar: 'تعذّر التنفيذ', en: 'Could not complete' }), tx(ERRORS[code]));
     } finally {
       setBusy(false);
       setPicking(false);
@@ -112,7 +113,7 @@ export function MyMatchPanel({ tournamentId, userId, isAr, tx, opponentName }: {
     iso ? new Date(iso).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 
   const confirmWithdraw = () =>
-    Alert.alert(
+    showDialog(
       tx({ ar: 'الانسحاب من البطولة؟', en: 'Withdraw from the tournament?' }),
       tx({ ar: 'الماتش الحالي هيتحسب للخصم، ومش هتقدر ترجع.', en: 'Your current match is forfeited to your opponent and you cannot rejoin.' }),
       [

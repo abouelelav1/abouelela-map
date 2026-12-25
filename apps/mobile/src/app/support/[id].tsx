@@ -5,8 +5,7 @@ import { CheckCircle2, Lock, Send, ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
+    KeyboardAvoidingView,
   Platform,
   Pressable,
   RefreshControl,
@@ -17,6 +16,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { showDialog } from '@/lib/dialog';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -80,14 +80,14 @@ export default function SupportTicketThreadScreen() {
 
   const showError = (e: unknown) => {
     const code: SupportActionError = e instanceof SupportActionFailure ? e.code : 'unknown';
-    Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
+    showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
   };
 
   const handleSend = async () => {
     if (!userId || !ticket) return;
     const checked = validateTicketReply(reply);
     if (!checked.ok) {
-      Alert.alert(tx({ ar: 'اكتب رسالتك', en: 'Message required' }), tx({ ar: 'الرد لا يمكن أن يكون فارغاً.', en: 'Reply cannot be empty.' }));
+      showDialog(tx({ ar: 'اكتب رسالتك', en: 'Message required' }), tx({ ar: 'الرد لا يمكن أن يكون فارغاً.', en: 'Reply cannot be empty.' }));
       return;
     }
     setBusy(true);
@@ -105,7 +105,7 @@ export default function SupportTicketThreadScreen() {
 
   const handleClose = () => {
     if (!ticket) return;
-    Alert.alert(
+    showDialog(
       tx({ ar: 'إغلاق التذكرة', en: 'Close ticket' }),
       tx({ ar: 'هل تم حل مشكلتك وتريد إغلاق هذه التذكرة نهائياً؟', en: 'Mark this ticket as closed?' }),
       [

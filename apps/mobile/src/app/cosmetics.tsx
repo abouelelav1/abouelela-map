@@ -8,7 +8,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
 
+import { getBillingService } from '@/services/billing';
+import { avatarUrlFor } from '@/services/account/avatarService';
+import { useMyProfile } from '@/features/account/hooks';
+import { initialsOf } from '@/domain/account/avatar';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { CoinsPill, XpBar } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
@@ -50,6 +55,8 @@ export default function CosmeticsShopScreen() {
   const catalogue = useCosmeticsCatalogue();
   const owned = useOwnedCosmetics();
   const wallet = useWallet();
+  const profile = useMyProfile();
+  const store = useQuery({ queryKey: ['billing', 'available'], queryFn: () => getBillingService().isAvailable(), staleTime: Infinity });
   const { loadout, hasPreview } = useLoadout();
   const preview = useCosmeticPreviewStore((s) => s.preview);
   const setPreview = useCosmeticPreviewStore((s) => s.setPreview);
@@ -152,6 +159,8 @@ export default function CosmeticsShopScreen() {
         ) : (
           <GradientButton label={t('cosmetics.equip')} onPress={() => onEquip(selected)} disabled={equip.isPending} />
         )
+      ) : check?.ok && check.via !== 'coins' && store.data !== true ? (
+        <GradientButton label={t('cosmetics.storeSoonShort')} variant="ghost" disabled />
       ) : check?.ok ? (
         <GradientButton
           label={
@@ -205,7 +214,9 @@ export default function CosmeticsShopScreen() {
         ) : null}
       </View>
       <PlayerCard
-        displayName={userId ? t('profile.player') : t('profile.guest')}
+        displayName={userId ? (profile.data?.displayName ?? t('profile.player')) : t('profile.guest')}
+        initials={userId && profile.data ? initialsOf(profile.data.displayName) : undefined}
+        avatarUri={userId ? avatarUrlFor(profile.data?.avatarPath) : null}
         subtitle={userId ? undefined : t('cosmetics.guestWallet')}
         loadout={loadout}
         previewLabel={hasPreview ? t('cosmetics.previewing') : null}

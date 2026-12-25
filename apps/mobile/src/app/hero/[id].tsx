@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Share2 } from 'lucide-react-native';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -52,6 +52,9 @@ const RATING_KEYS: { key: keyof HeroRatings; ar: string; en: string; color: stri
 ];
 const ROLE_EN: Record<string, string> = { tank: 'TANK', fighter: 'FIGHTER', assassin: 'ASSASSIN', mage: 'MAGE', marksman: 'MARKSMAN', support: 'SUPPORT' };
 const BANNER_H = 330;
+/** Height of the solid top bar's button row; the tabs dock right under it. */
+const BAR_H = 50;
+const STUCK_AT = BANNER_H - BAR_H;
 
 export default function HeroDetailScreen() {
   const { t } = useTranslation();
@@ -63,10 +66,15 @@ export default function HeroDetailScreen() {
   const id = typeof params.id === 'string' ? params.id : undefined;
   const hero = useHero(id);
   const [tab, setTab] = useState<Tab>(isTab(params.section) ? params.section : 'overview');
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Once the art has scrolled away, the top bar turns solid and carries the hero's name and the tabs.
+  const [stuck, setStuck] = useState(false);
   const [quickView, setQuickView] = useState<QuickViewTarget | null>(null);
 
   useEffect(() => {
     setTab(isTab(params.section) ? params.section : 'overview');
+    setStuck(false);
+    scroller.current?.scrollTo({ y: 0, animated: false });
   }, [id, params.section]);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/heroes'));
@@ -74,6 +82,7 @@ export default function HeroDetailScreen() {
   const changeTab = (next: Tab) => {
     if (Platform.OS !== 'web') void Haptics.selectionAsync();
     setTab(next);
+    if (stuck) scroller.current?.scrollTo({ y: STUCK_AT, animated: false });
   };
 
   if (hero.isPending) {
@@ -103,7 +112,13 @@ export default function HeroDetailScreen() {
   const h = hero.data;
   return (
     <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} stickyHeaderIndices={[1]}>
+      <ScrollView
+        ref={scroller}
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        onScroll={(e) => setStuck(e.nativeEvent.contentOffset.y >= STUCK_AT)}
+      >
         <HeroBanner hero={h} topInset={insets.top} isAr={isAr} />
         <TabBar tab={tab} onChange={changeTab} isAr={isAr} />
         <Animated.View key={tab} entering={FadeInDown.duration(240)} style={styles.body}>
@@ -125,14 +140,16 @@ export default function HeroDetailScreen() {
           ) : null}
         </Animated.View>
       </ScrollView>
-      <TopBar hero={h} topInset={insets.top} isAr={isAr} onBack={goBack} />
+      <TopBar hero={h} topInset={insets.top} isAr={isAr} onBack={goBack} stuck={stuck}>
+        {stuck ? <TabBar tab={tab} onChange={changeTab} isAr={isAr} /> : null}
+      </TopBar>
       <QuickViewSheet target={quickView} onClose={() => setQuickView(null)} />
     </View>
   );
 }
 
-/** Back · "تفاصيل البطل / HERO DETAILS" · share + bookmark. */
-function TopBar({ hero, topInset, isAr, onBack }: { hero: Hero; topInset: number; isAr: boolean; onBack: () => void }) {
+/** Back · title · share + bookmark. Over the art it is clear; `stuck` makes it solid, with the tabs as children. */
+function TopBar({ hero, topInset, isAr, onBack, stuck, children }: { hero: Hero; topInset: number; isAr: boolean; onBack: () => void; stuck: boolean; children?: ReactNode }) {
   const l = useLocalized();
   const { userId } = useAuthSession();
   const profile = useMyProfile();
@@ -147,13 +164,14 @@ function TopBar({ hero, topInset, isAr, onBack }: { hero: Hero; topInset: number
         : `${l(hero.name)} — ${l(hero.title)} on MOBA PRO 🎮\nmobapro://hero/${hero.id}`,
     });
   return (
-    <View style={[styles.topBar, { paddingTop: topInset + 6 }]} pointerEvents="box-none">
+    <View style={[styles.topWrap, stuck && styles.topSolid]} pointerEvents="box-none">
+      <View style={[styles.topBar, { paddingTop: topInset + 6, height: topInset + BAR_H }]} pointerEvents="box-none">
       <IconBtn onPress={onBack} label={isAr ? 'رجوع' : 'Back'}>
         <Back size={18} color={colors.text} />
       </IconBtn>
-      <View style={styles.topTitle} pointerEvents="none">
-        <Text style={styles.topTitleAr}>{isAr ? 'تفاصيل البطل' : 'Hero details'}</Text>
-        <Text style={styles.topTitleEn}>HERO DETAILS</Text>
+      <View style={[styles.topTitle, !isAr && styles.topTitleOne]} pointerEvents="none">
+        <Text style={styles.topTitleAr}>{stuck ? l(hero.name) : isAr ? 'تفاصيل البطل' : 'Hero details'}</Text>
+        {isAr ? <Text style={styles.topTitleEn}>{stuck ? hero.name.en.toUpperCase() : 'HERO DETAILS'}</Text> : null}
       </View>
       <View style={styles.topActions}>
         <IconBtn onPress={share} label={isAr ? 'مشاركة' : 'Share'}>
@@ -165,6 +183,8 @@ function TopBar({ hero, topInset, isAr, onBack }: { hero: Hero; topInset: number
           </IconBtn>
         ) : null}
       </View>
+      </View>
+      {children}
     </View>
   );
 }
@@ -282,7 +302,7 @@ function CombatStats({ hero, isAr }: { hero: Hero; isAr: boolean }) {
       <View style={styles.combatRow}>
         <RatingRing score={heroGuideScore(hero)} label={isAr ? 'التقييم' : 'Rating'} size={70} />
         <View style={styles.bars}>
-          {RATING_KEYS.map((k) => {
+          {RATING_KEYS.filter((r) => hero.ratings[r.key] !== null).map((k) => {
             const v = hero.ratings[k.key];
             return (
               <View key={k.key} style={styles.barRow}>
@@ -364,8 +384,11 @@ const styles = StyleSheet.create({
   scroll: { paddingBottom: spacing.xxxl * 2 },
   body: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   stack: { gap: spacing.md },
-  topBar: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.md },
+  topWrap: { position: 'absolute', top: 0, left: 0, right: 0 },
+  topSolid: { backgroundColor: colors.background },
+  topBar: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: spacing.md },
   topTitle: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
+  topTitleOne: { bottom: 12 },
   topTitleAr: { color: colors.text, fontSize: fontSize.md, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 22 },
   topTitleEn: { color: colors.textSecondary, fontSize: 10, fontFamily: fontFamilyFor('rajdhani', '700'), letterSpacing: 1 },
   topActions: { flexDirection: 'row', gap: spacing.sm },

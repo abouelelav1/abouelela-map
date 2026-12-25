@@ -7,6 +7,7 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { useMissionPing } from '@/hooks/useMissionPing';
 import { QuickViewSheet, type QuickViewTarget } from '@/components/QuickViewSheet';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { EmptyState, ErrorState, HeroCard, SectionHeader, SkeletonList } from '@/components/ui';
@@ -30,6 +31,7 @@ export default function HeroCountersScreen() {
   const hero = useHero(heroId);
   const counters = useCounterDetails(heroId);
   const [quickView, setQuickView] = useState<QuickViewTarget | null>(null);
+  useMissionPing('view_counter', hero.data?.id);
   const openHero = (id: string) => router.push({ pathname: '/hero/[id]', params: { id } });
 
   if (hero.isPending || counters.isPending) {

@@ -88,6 +88,7 @@ export interface ActivityEvent {
 
 export interface PlayerProfileExtras {
   bio: string | null;
+  avatarPath: string | null;
   inGameRank: InGameRank | null;
   roles: HeroRole[];
   mainHeroes: string[];
@@ -156,6 +157,7 @@ export function parsePlayerProfile(raw: unknown): PlayerProfileExtras | null {
     : null;
   return {
     bio: typeof o.bio === 'string' && o.bio.trim() ? o.bio : null,
+    avatarPath: typeof o.avatar_path === 'string' && o.avatar_path ? o.avatar_path : null,
     inGameRank: oneOf(IN_GAME_RANKS, o.in_game_rank),
     roles: strs(o.roles) as HeroRole[],
     mainHeroes: strs(o.main_heroes),

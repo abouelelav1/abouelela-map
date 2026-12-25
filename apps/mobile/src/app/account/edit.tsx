@@ -2,11 +2,12 @@ import { HERO_ROLES, type HeroRole } from '@abouelela/shared';
 import { router, type Href } from 'expo-router';
 import { BadgeCheck, Camera, ChevronLeft, ChevronRight, Gamepad2, Globe, Info, LockKeyhole, Plus, ShieldQuestion, Sparkles, Swords, X, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { showDialog } from '@/lib/dialog';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { EmptyState, ErrorState, FormField, HeroAvatar, HexIcon, SkeletonList } from '@/components/ui';
@@ -147,7 +148,7 @@ function Editor({
   const changePhoto = () =>
     avatar.change.mutate(avatarPath, {
       onError: (e) =>
-        Alert.alert(
+        showDialog(
           isAr ? 'صورة البروفايل' : 'Profile photo',
           e instanceof AvatarFailure && e.code === 'too_large'
             ? isAr ? 'الصورة كبيرة. اختار صورة أصغر من 2 ميجا.' : 'That photo is too large (max 2 MB).'

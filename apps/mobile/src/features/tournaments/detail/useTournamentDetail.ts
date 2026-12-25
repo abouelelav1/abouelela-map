@@ -3,8 +3,9 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { DETAIL_TABS, scoresForWinner, groupMatchesByRound, isGroupsFormat, playoffMatches, MAX_DISPUTE_REASON, MIN_DISPUTE_REASON, requiredWinsForBestOf, validateBestOfScore, type DetailTab, type TournamentActionError, type TournamentMatchItem } from '@/domain/tournaments/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLiveTournaments } from '@/features/tournaments/useLiveTournaments';
@@ -89,7 +90,7 @@ export function useTournamentDetail(tournamentId: string) {
 
   const showError = (err: unknown) => {
     const code: TournamentActionError = err instanceof TournamentActionFailure ? err.code : 'unknown';
-    Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERROR_MESSAGES[code]));
+    showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERROR_MESSAGES[code]));
   };
 
   const handleRegister = async () => {
@@ -104,7 +105,7 @@ export function useTournamentDetail(tournamentId: string) {
     }
     const teamId = detail.tournament.teamSize === 5 ? selectedTeamId ?? detail.myCaptainedTeams[0]?.id ?? null : null;
     if (detail.tournament.teamSize === 5 && !teamId) {
-      Alert.alert(
+      showDialog(
         tx({ ar: 'مطلوب فريق', en: 'Team required' }),
         tx({ ar: 'هذه البطولة لفرق 5v5. يجب أن تكون كابتن فريق لتسجيله.', en: 'This is a 5v5 tournament. You need to captain a team to register.' }),
       );
@@ -117,7 +118,7 @@ export function useTournamentDetail(tournamentId: string) {
       analytics.track({ name: 'tournament_registered', teamSize: detail.tournament.teamSize });
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       await refreshAll();
-      Alert.alert(
+      showDialog(
         tx({ ar: 'تم التسجيل بنجاح!', en: 'Registered!' }),
         tx({ ar: 'تم تسجيلك في البطولة. تابع شاشة الجدول لمعرفة خصمك وموعد المباراة.', en: 'You are registered. Check the bracket once it goes live.' }),
       );
@@ -167,7 +168,7 @@ export function useTournamentDetail(tournamentId: string) {
   const pickEvidence = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert(tx({ ar: 'إذن الصور مطلوب', en: 'Photo access required' }), tx({ ar: 'اسمح للتطبيق باختيار لقطة النتيجة من المعرض.', en: 'Allow photo access to upload match evidence.' }));
+      showDialog(tx({ ar: 'إذن الصور مطلوب', en: 'Photo access required' }), tx({ ar: 'اسمح للتطبيق باختيار لقطة النتيجة من المعرض.', en: 'Allow photo access to upload match evidence.' }));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -188,11 +189,11 @@ export function useTournamentDetail(tournamentId: string) {
       const a = Number(scoreA);
       const b = Number(scoreB);
       if (!validateBestOfScore(detail.tournament.bestOf, winnerSide, a, b)) {
-        Alert.alert(tx({ ar: 'نتيجة غير صحيحة', en: 'Invalid score' }), tx(ERROR_MESSAGES.invalid_score));
+        showDialog(tx({ ar: 'نتيجة غير صحيحة', en: 'Invalid score' }), tx(ERROR_MESSAGES.invalid_score));
         return;
       }
       if (!evidence) {
-        Alert.alert(tx({ ar: 'صورة النتيجة مطلوبة', en: 'Screenshot required' }), tx({ ar: 'ارفع لقطة شاشة نهاية المباراة لتأكيد النتيجة.', en: 'Upload the end-of-match screenshot.' }));
+        showDialog(tx({ ar: 'صورة النتيجة مطلوبة', en: 'Screenshot required' }), tx({ ar: 'ارفع لقطة شاشة نهاية المباراة لتأكيد النتيجة.', en: 'Upload the end-of-match screenshot.' }));
         return;
       }
       const winnerId = winnerSide === 'a' ? modal.match.participantA : modal.match.participantB;
@@ -210,7 +211,7 @@ export function useTournamentDetail(tournamentId: string) {
         });
         setModal(null);
         await refreshAll();
-        Alert.alert(tx({ ar: 'تم إرسال النتيجة', en: 'Result submitted' }), tx({ ar: 'في انتظار تأكيد الخصم أو اعتماد طاقم التحكيم.', en: 'Awaiting opponent confirmation.' }));
+        showDialog(tx({ ar: 'تم إرسال النتيجة', en: 'Result submitted' }), tx({ ar: 'في انتظار تأكيد الخصم أو اعتماد طاقم التحكيم.', en: 'Awaiting opponent confirmation.' }));
       } catch (e) {
         showError(e);
       } finally {
@@ -221,7 +222,7 @@ export function useTournamentDetail(tournamentId: string) {
 
     // Dispute flow
     if (disputeReason.trim().length < MIN_DISPUTE_REASON) {
-      Alert.alert(
+      showDialog(
         tx({ ar: 'وضح سبب الاعتراض', en: 'Describe the issue' }),
         tx({ ar: `اكتب سبب الاعتراض (${MIN_DISPUTE_REASON} أحرف على الأقل).`, en: `Enter at least ${MIN_DISPUTE_REASON} characters.` }),
       );
@@ -238,7 +239,7 @@ export function useTournamentDetail(tournamentId: string) {
       });
       setModal(null);
       await refreshAll();
-      Alert.alert(
+      showDialog(
         tx({ ar: 'تم فتح النزاع', en: 'Dispute opened' }),
         tx({ ar: 'تم تحويل المباراة إلى طاقم تحكيم MOBA PRO للفصل فيها.', en: 'The match has been escalated to MOBA PRO referees.' }),
       );

@@ -20,6 +20,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { GameDataProvider } from '@/db';
+import { DialogHost } from '@/components/ui/DialogHost';
 import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
 import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
 import { CrashScreen } from '@/features/system/CrashScreen';
@@ -131,6 +132,7 @@ function RootLayout() {
                 </Stack>
               </GameDataProvider>
               <OtaUpdateBanner />
+              <DialogHost />
             </BottomSheetModalProvider>
           </ThemeProvider>
         </QueryClientProvider>

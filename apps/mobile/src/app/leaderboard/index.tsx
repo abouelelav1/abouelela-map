@@ -5,11 +5,11 @@ import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-nat
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { GlowRing } from '@/components/ui/GlowRing';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonList } from '@/components/ui/Skeleton';
@@ -55,6 +55,7 @@ export default function LeaderboardScreen() {
                 </Text>
               )}
             </View>
+            <PlayerAvatar name={item.displayName} path={item.avatarPath} size={40} />
             <View style={styles.flex}>
               <Text style={styles.name} numberOfLines={1}>
                 {item.displayName}
@@ -113,7 +114,6 @@ export default function LeaderboardScreen() {
                       {podium.map((entry) => {
                         const isFirst = entry.rank === 1;
                         const accent = PODIUM_COLORS[entry.rank - 1] ?? colors.goldHighlight;
-                        const initials = entry.displayName.trim().slice(0, 2).toUpperCase() || '?';
                         return (
                           <Pressable
                             key={entry.playerNumber}
@@ -122,14 +122,7 @@ export default function LeaderboardScreen() {
                             style={({ pressed }) => [styles.podiumCol, isFirst && styles.podiumFirst, pressed && styles.pressed]}
                           >
                             {isFirst ? <Crown size={20} color={colors.goldHighlight} style={styles.crown} /> : null}
-                            <GlowRing size={isFirst ? 66 : 54} color={accent}>
-                              <LinearGradient
-                                colors={isFirst ? gradients.gold : gradients.accent}
-                                style={[styles.podiumAvatar, isFirst && styles.podiumAvatarFirst]}
-                              >
-                                <Text style={[styles.podiumInitials, isFirst && styles.podiumInitialsFirst]}>{initials}</Text>
-                              </LinearGradient>
-                            </GlowRing>
+                            <PlayerAvatar name={entry.displayName} path={entry.avatarPath} size={isFirst ? 72 : 58} ring={[accent, `${accent}66`]} />
                             <View style={[styles.podiumRankBadge, { backgroundColor: accent }]}>
                               <Text numeric style={styles.podiumRankText}>
                                 #{entry.rank}
