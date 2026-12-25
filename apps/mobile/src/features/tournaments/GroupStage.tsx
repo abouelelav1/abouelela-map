@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   head: { backgroundColor: colors.surfaceAlt },
   hText: { color: colors.textMuted, fontSize: 11 },
   qualRow: { borderStartWidth: 3, borderStartColor: tactical.goldBright },
-  mineRow: { backgroundColor: colors.primaryMuted },
+  mineRow: { backgroundColor: colors.goldMuted },
   cRank: { width: 24, color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'center' },
   cTeam: { flex: 1, color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },
   cNum: { width: 44, color: colors.text, fontSize: fontSize.sm, textAlign: 'center' },

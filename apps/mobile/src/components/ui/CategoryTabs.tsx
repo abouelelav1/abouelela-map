@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/theme';
 import { Text } from './AppText';
 
 export interface CategoryTab<T extends string> {
@@ -32,7 +32,7 @@ export function CategoryTabs<T extends string>({ tabs, value, onChange, accessib
               style={({ pressed }) => [styles.tab, pressed && !active && styles.pressed]}
             >
               {active ? (
-                <LinearGradient colors={gradients.primary} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={gradients.forgedGold} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
               ) : null}
               <Text style={[styles.label, active && styles.labelActive]} numberOfLines={1}>
                 {tab.label}
@@ -47,24 +47,22 @@ export function CategoryTabs<T extends string>({ tabs, value, onChange, accessib
 
 const styles = StyleSheet.create({
   track: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.md,
+    backgroundColor: tactical.gunmetalDeep,
+    borderColor: tactical.steel,
+    borderWidth: 1.5,
     padding: 3,
   },
   row: { gap: 3, flexGrow: 1 },
   tab: {
     flexGrow: 1,
     minWidth: 76,
-    borderRadius: radius.sm,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  pressed: { backgroundColor: colors.surfaceAlt },
+  pressed: { backgroundColor: tactical.gunmetalLight },
   label: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
-  labelActive: { color: colors.text, fontWeight: fontWeight.bold },
+  labelActive: { color: tactical.gunmetalDeep, fontWeight: fontWeight.bold },
 });

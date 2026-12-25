@@ -287,7 +287,7 @@ function SuggestionCard({
           <Text style={styles.heroName}>{l(hero.name)}</Text>
           <View style={styles.scoreTrack}>
             <LinearGradient
-              colors={kind === 'ban' ? ['#EF4444', '#F59E0B'] : gradients.primary}
+              colors={kind === 'ban' ? ['#EF4444', '#F59E0B'] : gradients.gold}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={[styles.scoreFill, { width: `${Math.max(6, suggestion.score)}%` }]}
@@ -303,8 +303,8 @@ function SuggestionCard({
           accessibilityLabel={`${kind === 'ban' ? t('draft.ban') : t('draft.pick')} ${l(hero.name)}`}
           style={({ pressed }) => [styles.apply, kind === 'ban' && styles.applyBan, pressed && styles.pressed]}
         >
-          {kind === 'ban' ? <Ban size={14} color={colors.text} /> : <Swords size={14} color={colors.text} />}
-          <Text style={styles.applyText}>{kind === 'ban' ? t('draft.ban') : t('draft.pick')}</Text>
+          {kind === 'ban' ? <Ban size={14} color={colors.text} /> : <Swords size={14} color={colors.background} />}
+          <Text style={[styles.applyText, kind === 'ban' && { color: colors.text }]}>{kind === 'ban' ? t('draft.ban') : t('draft.pick')}</Text>
         </Pressable>
       </View>
       <View style={styles.reasons}>
@@ -530,9 +530,9 @@ const styles = StyleSheet.create({
   scoreTrack: { height: 6, borderRadius: 3, backgroundColor: colors.chip, overflow: 'hidden' },
   scoreFill: { height: 6, borderRadius: 3 },
   score: { color: colors.goldHighlight, fontSize: fontSize.lg, fontWeight: fontWeight.bold, minWidth: 34, textAlign: 'center' },
-  apply: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 2, borderRadius: radius.pill, backgroundColor: colors.primary },
+  apply: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 2, minHeight: 36, borderRadius: radius.md, backgroundColor: colors.goldHighlight },
   applyBan: { backgroundColor: 'rgba(239,68,68,0.85)' },
-  applyText: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  applyText: { color: colors.background, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   reasons: { gap: 4 },
   reason: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   reasonText: { flex: 1, color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },

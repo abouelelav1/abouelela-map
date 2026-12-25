@@ -17,7 +17,7 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({ icon = 'file-tray-outline', title, message, actionLabel, onAction, tone = 'neutral' }: EmptyStateProps) {
-  const accent = tone === 'danger' ? colors.danger : colors.primary;
+  const accent = tone === 'danger' ? colors.danger : colors.gold;
   return (
     <View style={styles.wrap} accessibilityRole={tone === 'danger' ? 'alert' : undefined}>
       <View style={[styles.iconWrap, { backgroundColor: `${accent}1F`, borderColor: `${accent}55` }]}>
@@ -31,7 +31,7 @@ export function EmptyState({ icon = 'file-tray-outline', title, message, actionL
           accessibilityRole="button"
           style={({ pressed }) => [styles.button, { backgroundColor: accent }, pressed && styles.pressed]}
         >
-          <Text style={styles.buttonText}>{actionLabel}</Text>
+          <Text style={[styles.buttonText, tone !== 'danger' && { color: colors.background }]}>{actionLabel}</Text>
         </Pressable>
       ) : null}
     </View>

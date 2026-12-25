@@ -33,7 +33,7 @@ export function FeaturedDealCard({ placement, partner, offer, onPress, compact }
       accessibilityLabel={`${t('stores.sponsored')}: ${headline}`}
       style={({ pressed }) => [styles.card, shadow.glow, pressed && styles.pressed]}
     >
-      <LinearGradient colors={['#2E1065', '#12101E', '#09090F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#2E1065', '#14151A', '#0C0D11']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={styles.goldSheen} />
       <View style={styles.body}>
         <View style={styles.tags}>

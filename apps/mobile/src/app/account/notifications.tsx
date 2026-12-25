@@ -69,7 +69,7 @@ export default function NotificationSettingsScreen() {
                   value={p[c]}
                   onValueChange={(v) => set({ [c]: v } as Partial<NotificationPrefs>)}
                   accessibilityLabel={label}
-                  trackColor={{ true: colors.primary, false: colors.border }}
+                  trackColor={{ true: colors.gold, false: colors.border }}
                   thumbColor={colors.text}
                 />
               </View>
@@ -87,7 +87,7 @@ export default function NotificationSettingsScreen() {
               value={quiet}
               onValueChange={(v) => set(v ? { quietStart: 23, quietEnd: 8 } : { quietStart: null, quietEnd: null })}
               accessibilityLabel={isAr ? 'ساعات الهدوء' : 'Quiet hours'}
-              trackColor={{ true: colors.primary, false: colors.border }}
+              trackColor={{ true: colors.gold, false: colors.border }}
               thumbColor={colors.text}
             />
           </View>

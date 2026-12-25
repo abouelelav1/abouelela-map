@@ -470,3 +470,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## 2026-12-25 — Home and tab bar in the Compete style (waiting for the owner's OK)
 - Home: cut-corner frames, search and inbox buttons on top, Academy and the Retribution game with the player's progress, tools without duplicates; the wrong patch badge and the counts row are gone. Counters and compare moved from Compete to Home.
 - Tab bar: same frame; the gold marker now sits inside the active tab (it pointed at the wrong tab in Arabic on the web preview).
+
+## 2026-12-25 — One look for every screen (waiting for the owner's OK)
+- `ChamferBox` draws the cut-corner steel frame; `GradientCard`, `GradientButton`, `CategoryTabs`, `FilterChips`, `StatTile` and `SearchBar` use it or its colours, so all 50+ screens follow the Compete style.
+- Tokens: cards gunmetal instead of violet, gold for actions and selection, small radii. Purple stays for the Draft button, rarity and role accents. The Academy keeps its own look.
+- If approved: update the palette in `CLAUDE.md` and `GEMINI.md` to match.

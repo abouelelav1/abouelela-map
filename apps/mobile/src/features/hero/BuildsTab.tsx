@@ -130,7 +130,7 @@ export function GuideCard({
 
   return (
     <View style={styles.guide}>
-      <LinearGradient colors={['#221A3D', '#141222', '#0F0D1A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.guideInner}>
+      <LinearGradient colors={['#1E2027', '#14151A', '#0C0D11']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.guideInner}>
         <View style={styles.guideHead}>
           <View style={styles.flex}>
             <Text style={styles.buildTitle}>{l(build.title)}</Text>

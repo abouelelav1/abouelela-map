@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     minHeight: 44,
   },
-  optionSelected: { borderColor: colors.primary, backgroundColor: colors.primaryMuted },
+  optionSelected: { borderColor: colors.gold, backgroundColor: colors.goldMuted },
   radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.textSecondary },
-  radioOn: { borderColor: colors.primary, backgroundColor: colors.primary },
+  radioOn: { borderColor: colors.gold, backgroundColor: colors.gold },
 });

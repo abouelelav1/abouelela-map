@@ -53,9 +53,9 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   option: { flex: 1, paddingVertical: spacing.sm, borderRadius: radius.sm, alignItems: 'center' },
-  optionSelected: { backgroundColor: colors.primary },
+  optionSelected: { backgroundColor: colors.goldHighlight },
   optionText: { color: colors.textSecondary, fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  optionTextSelected: { color: colors.text },
+  optionTextSelected: { color: colors.background },
   status: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   hint: { color: colors.textMuted, fontSize: fontSize.xs, textAlign: 'left' },
 });

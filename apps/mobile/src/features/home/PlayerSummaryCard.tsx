@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 5,
     borderRadius: radius.pill,
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.goldMuted,
     borderWidth: 1,
     borderColor: colors.glowBorder,
   },

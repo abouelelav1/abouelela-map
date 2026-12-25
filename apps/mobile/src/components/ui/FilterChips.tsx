@@ -1,13 +1,13 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
+import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 import { Text } from './AppText';
 
 export interface FilterOption<T extends string> {
   value: T;
   label: string;
-  /** Accent used when selected (defaults to the primary purple). */
+  /** Accent used when selected (defaults to gold). */
   color?: string;
 }
 
@@ -58,7 +58,7 @@ export function FilterChips<T extends string>({
   );
 }
 
-function Chip({ label, selected, color = colors.primary, onPress }: { label: string; selected: boolean; color?: string; onPress: () => void }) {
+function Chip({ label, selected, color = tactical.goldEdge, onPress }: { label: string; selected: boolean; color?: string; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
@@ -89,9 +89,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.sm, paddingVertical: spacing.xxs },
   chip: {
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    borderRadius: radius.pill,
+    borderColor: tactical.steel,
+    backgroundColor: tactical.gunmetal,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm - 2,
     overflow: 'hidden',

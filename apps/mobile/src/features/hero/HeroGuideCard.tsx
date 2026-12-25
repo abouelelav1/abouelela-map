@@ -60,7 +60,7 @@ export function HeroGuideCard({ hero }: { hero: Hero }) {
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
   flex: { flex: 1, gap: 2 },
-  specialty: { backgroundColor: colors.primaryMuted, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 3 },
+  specialty: { backgroundColor: colors.goldMuted, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 3 },
   specialtyText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.semibold },
   lanes: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs },
   lane: { borderColor: colors.border, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 },

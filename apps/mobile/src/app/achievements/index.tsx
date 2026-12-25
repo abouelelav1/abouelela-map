@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     borderRadius: radius.pill,
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.goldMuted,
   },
   xpText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   date: { color: colors.textMuted, fontSize: fontSize.xs, marginStart: spacing.xs },

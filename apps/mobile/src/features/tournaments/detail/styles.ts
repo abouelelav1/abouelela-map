@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
   },
-  teamChipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.primaryMuted },
+  teamChipActive: { borderColor: colors.goldHighlight, backgroundColor: colors.goldMuted },
   teamChipText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   tabsRow: { flexDirection: 'row', gap: spacing.xs },
   tabBtn: { minHeight: 40, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip },

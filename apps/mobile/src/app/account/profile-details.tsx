@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipOn: { borderColor: colors.primary, backgroundColor: colors.primaryMuted },
+  chipOn: { borderColor: colors.gold, backgroundColor: colors.goldMuted },
   chipRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   chipImg: { width: 28, height: 28 },
   chipText: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },

@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
   },
   flex: { flex: 1 },
-  cancel: { color: colors.primaryHover, fontSize: fontSize.md, fontWeight: fontWeight.semibold },
+  cancel: { color: colors.goldHighlight, fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl * 2 },
   section: { gap: spacing.lg },
   group: { gap: spacing.sm },

@@ -40,7 +40,7 @@ export const listStyles = StyleSheet.create({
     height: 44,
     paddingHorizontal: 8,
     borderRadius: radius.md,
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.goldMuted,
     borderWidth: 1,
     borderColor: colors.glowBorder,
     alignItems: 'center',

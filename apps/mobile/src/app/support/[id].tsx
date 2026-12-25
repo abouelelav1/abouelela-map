@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   userBubble: {
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.goldMuted,
     borderColor: colors.glowBorder,
   },
   staffBubble: {
