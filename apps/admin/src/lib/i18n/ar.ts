@@ -106,6 +106,7 @@ export const ar: Dictionary = {
     reports: 'البلاغات',
     community: 'المجتمع',
     arcade: 'ساحة الألعاب',
+    matches: 'تحليل الماتشات',
     analytics: 'الإحصائيات',
     support: 'الدعم الفني',
     notifications: 'الإشعارات',
