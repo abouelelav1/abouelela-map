@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reani
 import Svg, { Circle, Defs, Ellipse, Polyline, RadialGradient, Stop } from 'react-native-svg';
 
 import { Text } from '@/components/ui/AppText';
+import { shimmerMs } from '@/domain/cosmetics/evolution';
 import { boltFlash, boltPoints, upgradeEffects } from '@/domain/cosmetics/upgrade';
 import { colors, fontWeight, gradients } from '@/theme';
 
@@ -33,7 +34,7 @@ export const ItemUpgradeVFX = memo(function ItemUpgradeVFX({ level, color, width
       {fx.max && !isItem ? <Halo width={width} height={height} boxed={false} /> : null}
       {children}
       <View style={[StyleSheet.absoluteFill, isItem && styles.clip]} pointerEvents="none">
-        {isItem && fx.shimmer > 0 ? <Shimmer strength={fx.shimmer} width={width} height={height} /> : null}
+        {isItem && fx.shimmer > 0 ? <Shimmer strength={fx.shimmer} durationMs={shimmerMs(level)} width={width} height={height} /> : null}
         {fx.sparks > 0 ? <Particles kind="sparks" color={color} width={width} height={height} count={isItem ? fx.sparks : fx.sparks * 2} /> : null}
         {fx.bolts > 0 ? <Bolts count={fx.bolts} color={color} width={width} height={height} /> : null}
       </View>
@@ -43,8 +44,8 @@ export const ItemUpgradeVFX = memo(function ItemUpgradeVFX({ level, color, width
   );
 });
 
-function Shimmer({ strength, width, height }: { strength: number; width: number; height: number }) {
-  const loop = useLoop(2600, useMotionAllowed());
+function Shimmer({ strength, durationMs, width, height }: { strength: number; durationMs: number; width: number; height: number }) {
+  const loop = useLoop(durationMs, useMotionAllowed());
   // The light crosses in the first half of the loop, then rests.
   const sweep = useAnimatedStyle(() => ({ transform: [{ translateX: -width + Math.min(1, loop.value * 2) * width * 2.2 }, { rotate: '20deg' }] }));
   return (
@@ -74,7 +75,7 @@ function Glow({ color, strength, boxed, width, height }: { color: string; streng
   );
 }
 
-function Bolts({ count, color, width, height }: { count: number; color: string; width: number; height: number }) {
+export function Bolts({ count, color, width, height }: { count: number; color: string; width: number; height: number }) {
   const loop = useLoop(1700, useMotionAllowed());
   return (
     <>

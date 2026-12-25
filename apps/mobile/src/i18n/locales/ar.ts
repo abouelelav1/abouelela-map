@@ -581,6 +581,7 @@ const ar: TranslationShape = {
   cosmetics: {
     nameSample: 'اسمك',
     openInProfile: 'افتحها من حسابي',
+    evolution: { preview: 'معاينة مؤقتة لمراحل التطور العشرة (مش بتتحفظ)', mine: 'شخصيتي', stage: 'المرحلة {{n}}' },
     unlock: { level: 'المستوى', missions: 'مهام مستلمة', streak: 'أيام ورا بعض', achievements: 'إنجازات' },
     slots: { helmet: 'الخوذة', armor: 'الدرع', weapon: 'السلاح', wings: 'الأجنحة', aura: 'الهالة', avatar_border: 'الإطار' },
     studio: {

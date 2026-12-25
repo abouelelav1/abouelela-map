@@ -20,6 +20,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
 import { cosmeticName, levelFromXp, warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
+import { evolutionStage, withStageLook } from '@/domain/cosmetics/evolution';
 import { useAvatar, useMyProfile } from '@/features/account/hooks';
 import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
 import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
@@ -33,6 +34,7 @@ import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { MyHeroLevels } from '@/features/coach/HeroLevels';
 import { useLocale } from '@/hooks/useLocale';
+import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 import { useLocalized } from '@/hooks/useLocalized';
 import { getAuthService } from '@/services/auth/authService';
 import { fetchPlayerVerification, type VerificationSummary } from '@/services/verification/verificationService';
@@ -44,6 +46,8 @@ export default function ProfileScreen() {
   const isAr = locale === 'ar';
   const { userId } = useAuthSession();
   const { loadout, isPending } = useLoadout();
+  // Look only: the power and the title below stay the player's own.
+  const stage = evolutionStage(useCosmeticPreviewStore((s) => s.evolutionStage));
   const wallet = useWallet();
   const xp = wallet.data?.xpBalance ?? null;
   useDailyCheckIn();
@@ -150,12 +154,13 @@ export default function ProfileScreen() {
           displayName={signedIn ? displayName : t('profile.guest')}
           subtitle={signedIn ? (walletFailed ? undefined : t('cosmetics.level', { level })) : t('profile.guestBody')}
           initials={signedIn ? initials : undefined}
-          loadout={loadout}
+          loadout={withStageLook(loadout, stage)}
+          previewLabel={stage ? t('cosmetics.evolution.stage', { n: stage.stage }) : null}
           avatarUri={signedIn ? avatarUrlFor(profile.data?.avatarPath) : null}
           onAvatarPress={signedIn && profile.data ? onAvatarPress : undefined}
           avatarBusy={avatar.change.isPending || avatar.remove.isPending}
           avatarA11yLabel={isAr ? 'تغيير صورة البروفايل' : 'Change profile photo'}
-          tier={warriorTier(loadout)}
+          tier={stage?.rarity ?? warriorTier(loadout)}
           power={walletFailed ? undefined : t('cosmetics.studio.power', { value: warriorPower(loadout, level).toLocaleString('en-US') })}
         />
       )}

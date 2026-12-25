@@ -529,3 +529,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Honest numbers:** "Character power" is our own number (level × 50 + worn gear). The win rate and match count of the mock-up are not shown, because the app has no source for them; title, items and claimed missions take their place.
 - **Old apps:** a catalogue row that a version cannot read is now skipped instead of replacing the whole shop.
 - **Checked:** unit and database tests, and the web build in Arabic and English with mock data. Not checked on a real phone.
+
+## Ten evolution stages (2026-12-25)
+- **Stages and rarities:** a stage (1–10) is the whole character, a rarity is one item. Stages map onto the six rarities as 1–2 common, 3–4 rare, 5–6 epic, 7 legendary, 8–9 mythic, 10 SSSR, so migrations 049 and 050 stay as they are (proposal, waiting for the owner).
+- **Art:** `scripts/make-evolution-sheets.py <pack folder>` turns the pack's 56 pictures into three WebP sheets (about 550 KB) and copies `manifest.json`. The pack has no transparency, so characters get soft edges; its chest and weapon crops were off, so both are cut again from `card_full`.
+- **App:** rules in `domain/cosmetics/evolution.ts`, pictures in `assets/profileEvolution.ts`, drawing in `components/avatar/{EvolutionFigure,EvolutionSprite}.tsx`. The switcher changes the figure, slots, cover, frame and name; the player's power and title stay his own. Moving lights are capped at 26 (the pack asks for up to 60).
+- **Not shown:** the pack's `base_cp` "combat power"; the app counts its own.
+- **Checked:** unit tests and the web build in Arabic and English as a guest. Not checked on a real phone.

@@ -141,8 +141,9 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] 4G.2 48 items unlocked by level, missions, streak and achievements, or bought with earned Coins; claimed through `claim_cosmetic` (migrations 049, 050), shown on the public player card.
 - [x] 4G.3 Moving covers and name styles with instant try-on; admin can set the unlock requirement and a layer picture.
 - [x] 4G.5 `ItemUpgradeVFX`: looks for +1 to +10, with a review strip hidden in the public release. Look only; no upgrade is stored.
-- [ ] 4G.6 Ten evolution stages from the owner's `moba_pro_profile_evolution` pack: assets, registry, stage effects, cover and name by stage, stage switcher (waiting for the pack).
-- [ ] 4G.7 Later (owner wish 2026-12-25): free mix, e.g. a stage 3 weapon with stage 9 wings and stage 6 armor on one body. So gear stays one layer per slot over a bare body, never tied to one stage; whole-character pictures are only for showing a full stage.
+- [x] 4G.6 Ten evolution stages from the owner's `moba_pro_profile_evolution` pack: assets on three sheets, registry, stage effects, cover, frame and name by stage, stage switcher hidden in the public release. Look only; no stage is stored.
+- [ ] 4G.8 Owner decides how a player reaches a stage (level, gear or missions); then it is stored and checked on the server.
+- [ ] 4G.7 Later (owner wish 2026-12-25): free mix, e.g. a stage 3 weapon with stage 9 wings and stage 6 armor on one body. So gear stays one layer per slot over a bare body, never tied to one stage; whole-character pictures are only for showing a full stage. Needs new art: the pack's pictures have no transparency.
 - [ ] 4G.4 Check smoothness and battery on a real phone.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)

@@ -68,7 +68,7 @@ function Layer({ layer, scale }: { layer: StageLayer; scale: number }) {
   );
 }
 
-function Backlight({ color, width, height }: { color: string; width: number; height: number }) {
+export function Backlight({ color, width, height }: { color: string; width: number; height: number }) {
   const id = `bl${useId().replace(/:/g, '')}`;
   const swing = useLoop(2600, useMotionAllowed(), true);
   const breathing = useAnimatedStyle(() => ({ opacity: 0.75 + swing.value * 0.25 }));
@@ -89,7 +89,7 @@ function Backlight({ color, width, height }: { color: string; width: number; hei
 }
 
 /** A turning rune circle, laid flat under the feet. */
-function MagicCircle({ color, width, bottom }: { color: string; width: number; bottom: number }) {
+export function MagicCircle({ color, width, bottom }: { color: string; width: number; bottom: number }) {
   const turn = useLoop(24000, useMotionAllowed());
   const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
   const c = 100;
