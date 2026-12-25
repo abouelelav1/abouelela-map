@@ -570,3 +570,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Home:** one mosaic (`features/home/HomeBento.tsx`) instead of long cards: tall tiles for the coach and the week's top hero, one frame for eight tools, thin strips for tournaments and top players. The animated hero showcase moved to its own page, `/meta`, so Home no longer runs its loops or a one-second clock.
 - **Samples:** installed versions no longer show "sample" posts, streams or videos. Community opens with the latest official patch (who went up and down). Real comics, streams, videos and store offers still have to come from the owner and players.
 - **Checked:** all five checks, web build in Arabic and English as a guest. Not tested on a phone.
+
+## Home as a game lobby (2026-12-25, owner reference)
+- Replaces the mosaic of the same day. `features/home/lobby/`: `LobbyStage` (arena, the equipped character or skin breathing and floating, name plate, Coins, notifications, settings, two glass buttons), `ModeCarousel` (coach, arena, community), `ToolPills` (academy, counters, builds, items), `MetaBanner` (three meta heroes with official win rates). Geometry is pure and tested in `domain/home/lobby.ts`.
+- Pictures: `assets/home_lobby/` (4 files). The app now has exactly 930 pictures, the limit of `updateLimit.test.ts`: the next picture must go on a sheet or replace one.
+- The "live" badge shows only while a stream is live; "+50" is the most one arena game pays a day, read from the server. The evolution stage is not shown on Home, because no player owns a stage yet (open owner decision).
+- Off Home, still in "All sections" or Compete: search, style shop, stores, emblems, spells, lanes, compare, tournaments strip, leaders strip.
+- `edges()` in `lib/rtl.ts`: the web build reads `start`/`end` of absolute views as left/right, so they are resolved there.
+- Only packages already in the app. Checked on the web in AR and EN, guest and signed in with mocked data, 320 to 768 px. Not tested on a phone.

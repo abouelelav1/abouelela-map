@@ -15,23 +15,26 @@ import { SkinFigure } from './SkinFigure';
 
 const WARRIOR = require('../../../assets/avatar/shadow-warrior.webp') as number;
 const HEIGHT = FIGURE.height + 26;
+/** Height of the stage for a width of 1, and where the feet stand, as a share of it from the bottom. */
+export const STAGE_RATIO = HEIGHT / FIGURE.width;
+export const STAGE_FEET = { warrior: 0.15, skin: 0.075 } as const;
 
-/** The shadow warrior on his glowing circle, wearing the loadout layer by layer. */
-export const AvatarStage = memo(function AvatarStage({ loadout, width, label }: { loadout: Loadout; width: number; label?: string }) {
+/** The shadow warrior wearing the loadout layer by layer, on his glowing circle unless the scene has its own floor. */
+export const AvatarStage = memo(function AvatarStage({ loadout, width, label, circle = true }: { loadout: Loadout; width: number; label?: string; circle?: boolean }) {
   const scale = width / FIGURE.width;
   const height = HEIGHT * scale;
   const tier = warriorTier(loadout);
   if (loadout.skin)
     return (
       <View style={styles.root} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">
-        <SkinFigure item={loadout.skin} width={width} height={height} />
+        <SkinFigure item={loadout.skin} width={width} height={height} circle={circle} />
       </View>
     );
   const glow = loadout.aura?.previewConfig.glow ?? (tier === 'common' ? '#A855F7' : RARITY_COLORS[tier].stops[0]);
   return (
     <View style={[styles.root, { width, height }]} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">
       <Backlight color={glow} width={width} height={height} />
-      <MagicCircle color={glow} width={width * 0.86} bottom={height * 0.075} />
+      {circle ? <MagicCircle color={glow} width={width * 0.86} bottom={height * 0.075} /> : null}
       {stageLayers(loadout, 'behind').map((l) => (
         <Layer key={l.item.slug} layer={l} scale={scale} />
       ))}

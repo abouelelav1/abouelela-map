@@ -53,3 +53,13 @@ export const startAlignedText: TextStyle = { textAlign: 'left', writingDirection
 
 /** A row that follows the reading direction (RN already flips `row` in RTL). */
 export const row: ViewStyle = { flexDirection: 'row', alignItems: 'center' };
+
+/**
+ * Distances from the start and end sides of an absolutely placed view. Native follows `start` / `end`
+ * by itself; the web build always reads them as left / right, so they are resolved here.
+ */
+export function edges({ start, end }: { start?: number; end?: number }): ViewStyle {
+  if (Platform.OS !== 'web') return { ...(start === undefined ? null : { start }), ...(end === undefined ? null : { end }) };
+  const [left, right] = isRTL() ? [end, start] : [start, end];
+  return { ...(left === undefined ? null : { left }), ...(right === undefined ? null : { right }) };
+}

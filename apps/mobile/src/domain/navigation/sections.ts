@@ -56,7 +56,7 @@ export const SECTION_GROUPS: readonly { key: SectionGroup; ar: string; en: strin
   { key: 'account', ar: 'حسابك', en: 'Your account' },
 ];
 
-/** In Home's tools frame. */
-export const HOME_TOOLS = ['items', 'builds', 'counters', 'compare', 'emblems', 'spells', 'lanes', 'stores'] as const;
+/** The four quick buttons on Home. */
+export const HOME_TOOLS = ['academy', 'counters', 'builds', 'items'] as const;
 
 export const sectionOf = (key: string): AppSection | undefined => APP_SECTIONS.find((x) => x.key === key);

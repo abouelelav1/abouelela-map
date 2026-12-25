@@ -54,6 +54,18 @@ export const tactical = {
   live: '#EF4444',
 } as const;
 
+/** Neon violet glass of the Home lobby (owner reference, 2026-12-25). */
+export const lobby = {
+  edge: '#7C5CC4',
+  neon: '#C084FC',
+  glow: 'rgba(168, 85, 247, 0.32)',
+  goldGlow: 'rgba(251, 191, 36, 0.3)',
+  sky: '#0E0B22',
+  glassTop: 'rgba(46, 36, 84, 0.86)',
+  glassBottom: 'rgba(16, 13, 34, 0.9)',
+  ink: '#1A1205',
+} as const;
+
 /** Glow colour per hero tier (S gold, A purple, B blue, C steel, unrated muted steel). */
 export const tierGlow = {
   S: '#FBBF24',
