@@ -31,8 +31,8 @@ export async function loadMatches(db: SupabaseClient): Promise<Result<MatchRow[]
 }
 
 export async function loadHeroes(db: SupabaseClient): Promise<Hero[]> {
-  const { data } = await db.from('heroes').select('id,name').limit(500);
-  return ((data ?? []) as { id: string; name: { en: string } }[]).map((h) => ({ slug: h.id, name: h.name.en })).sort((a, b) => a.name.localeCompare(b.name));
+  const { data } = await db.from('official_heroes').select('slug,name').order('name').limit(500);
+  return ((data ?? []) as Hero[]).filter((h) => h.slug && h.name);
 }
 
 type Outcome = { ok: true } | { ok: false; error: string };
