@@ -2,11 +2,13 @@
 export const REPORT_REASONS = ['harassment', 'hate', 'sexual', 'spam', 'cheating', 'impersonation', 'other'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
-/** What can be reported: a player by number, an LFG post or a team by id. */
+/** What can be reported: a player by number, an LFG post, a team, or a community post or comment by id. */
 export type ReportTarget =
   | { type: 'player'; playerNumber: number }
   | { type: 'lfg_post'; id: string }
-  | { type: 'team'; id: string };
+  | { type: 'team'; id: string }
+  | { type: 'community_post'; id: string }
+  | { type: 'community_comment'; id: string };
 
 export const REPORT_DETAILS_MAX = 500;
 

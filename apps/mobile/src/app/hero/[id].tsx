@@ -17,6 +17,7 @@ import { Text } from '@/components/ui/AppText';
 import { useCountersFor, useHero, useHeroBuilds, useHeroSkills } from '@/db';
 import { patchMetaBadge, displayTier } from '@/domain/heroes/radar';
 import { useMyProfile, useToggleFavoriteHero } from '@/features/account/hooks';
+import { HeroVideosTab } from '@/features/community/GuideCard';
 import { BuildsTab } from '@/features/hero/BuildsTab';
 import { CountersTab } from '@/features/hero/CountersTab';
 import { HeroGuideCard } from '@/features/hero/HeroGuideCard';
@@ -40,6 +41,7 @@ const TABS = [
   { key: 'skins', ar: 'الاسكنز', en: 'Skins' },
   { key: 'builds', ar: 'البيلد', en: 'Builds' },
   { key: 'counters', ar: 'المضادات', en: 'Counters' },
+  { key: 'videos', ar: 'شروحات', en: 'Videos' },
 ] as const;
 type Tab = (typeof TABS)[number]['key'];
 const isTab = (v: unknown): v is Tab => typeof v === 'string' && TABS.some((t) => t.key === v);
@@ -132,6 +134,7 @@ export default function HeroDetailScreen() {
           {tab === 'skills' ? <SkillsTab hero={h} /> : null}
           {tab === 'skins' ? <SkinsTab hero={h} isAr={isAr} /> : null}
           {tab === 'builds' ? <BuildsTab hero={h} onQuickView={setQuickView} onOpenHero={openHero} /> : null}
+          {tab === 'videos' ? <HeroVideosTab hero={h} /> : null}
           {tab === 'counters' ? (
             <View style={styles.stack}>
               <OfficialMatchups hero={h} isAr={isAr} onOpenHero={openHero} />
@@ -245,7 +248,7 @@ function HeroBanner({ hero, topInset, isAr }: { hero: Hero; topInset: number; is
   );
 }
 
-/** Six bilingual tabs with a gold underline. */
+/** Bilingual tabs with a gold underline. */
 function TabBar({ tab, onChange, isAr }: { tab: Tab; onChange: (t: Tab) => void; isAr: boolean }) {
   return (
     <View style={styles.tabsWrap}>

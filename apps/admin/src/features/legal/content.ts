@@ -37,6 +37,7 @@ const privacyAr: LegalDocument = {
     { title: 'مين يشوف إيه', body: [
       'كارت اللاعب (الاسم والصورة والمستوى والإحصائيات والنبذة) ظاهر للناس، وتقدر تخليه للمتابعين بس أو تخفيه من "الحساب والخصوصية".',
       'اسمك بيظهر للناس في البطولات والفرق وإعلانات LFG اللي انت مشترك فيها، حتى لو الكارت مخفي.',
+      'الكوميكس والميمز بعد الموافقة عليها والتعليقات بتظهر لكل الناس باسمك وصورتك، حتى لو الكارت مخفي. إحنا بنسجل إعجاباتك ومشاهداتك ومشاركاتك عشان العدادات، واللاعيبة بتشوف الأعداد بس.',
       'لقطات التوثيق وصور الإثبات خاصة: انت والمشرفين، وأطراف الماتش وحكامه لصور الماتش.',
       'المشرفين يقدروا يشوفوا بيانات الحساب عشان الدعم ومراجعة البلاغات.',
     ] },
@@ -84,6 +85,7 @@ const privacyEn: LegalDocument = {
     { title: 'Who sees what', body: [
       'Your player card (name, photo, level, statistics, bio) is public. You can limit it to followers or hide it in "Account & privacy".',
       'Your name is shown in the tournaments, teams and LFG posts you take part in, even when your card is hidden.',
+      'Approved comics and memes, and comments, are shown to everyone with your name and photo, even when your card is hidden. We record your likes, views and shares for the counters; players see only the totals.',
       'Verification screenshots and proof images are private: you and moderators, plus the players and referees of the match for match images.',
       'Moderators can see account data to give support and review reports.',
     ] },

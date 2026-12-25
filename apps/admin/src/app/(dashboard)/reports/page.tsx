@@ -1,3 +1,4 @@
+import { COMMUNITY_MEDIA_BUCKET } from '@abouelela/shared';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
@@ -15,7 +16,7 @@ const STATUS: Record<ReportStatus, Pair> = {
   actioned: ['اتاخد فيها إجراء', 'Actioned'],
   dismissed: ['مرفوضة', 'Dismissed'],
 };
-const TARGETS: Record<string, Pair> = { player: ['لاعب', 'Player'], lfg_post: ['إعلان LFG', 'LFG post'], team: ['فريق', 'Team'] };
+const TARGETS: Record<string, Pair> = { player: ['لاعب', 'Player'], lfg_post: ['إعلان LFG', 'LFG post'], team: ['فريق', 'Team'], community_post: ['منشور في المجتمع', 'Community post'], community_comment: ['تعليق في المجتمع', 'Community comment'] };
 const REASONS: Record<string, Pair> = {
   harassment: ['إساءة أو مضايقة', 'Harassment'],
   hate: ['كراهية أو عنصرية', 'Hate'],
@@ -28,6 +29,8 @@ const REASONS: Record<string, Pair> = {
 const REMOVE: Record<string, Pair> = {
   player: ['امسح النبذة والصورة', 'Clear bio and photo'],
   lfg_post: ['اقفل الإعلان', 'Take the post down'],
+  community_post: ['شيل المنشور وصورته', 'Take the post and its picture down'],
+  community_comment: ['امسح التعليق', 'Delete the comment'],
   team: ['غيّر اسم الفريق لاسم محايد', 'Reset the team name'],
 };
 const ERRORS: Record<string, Pair> = {
@@ -36,6 +39,7 @@ const ERRORS: Record<string, Pair> = {
   forbidden: ['مش مسموحلك تاخد القرار ده.', 'You are not allowed to do this.'],
   invalid: ['البلاغ ده اتاخد فيه قرار قبل كده.', 'This report was already decided.'],
   not_found: ['البلاغ مش موجود.', 'Report not found.'],
+  file_left: ['المنشور اتشال، بس ملف الصورة ماتمسحش. امسحه من صفحة المجتمع.', 'The post is down, but its picture file is still stored. Delete it from the Community page.'],
 };
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -112,6 +116,9 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
             {snapshotText(first.snapshot).map((line, i) => (
               <p key={i} dir="auto" className="whitespace-pre-wrap break-words text-sm text-ink">{line}</p>
             ))}
+            {first.target_type === 'community_post' && first.status === 'open' && typeof first.snapshot.image === 'string' ? (
+              <img src={db.storage.from(COMMUNITY_MEDIA_BUCKET).getPublicUrl(first.snapshot.image).data.publicUrl} alt={tr(['الصورة المبلّغ عنها', 'Reported picture'])} className="mt-2 max-h-80 rounded-xl" />
+            ) : null}
           </div>
 
           <ul className="space-y-1 text-sm">

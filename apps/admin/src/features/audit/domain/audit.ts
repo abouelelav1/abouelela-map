@@ -25,6 +25,8 @@ export const AUDITED_TABLES = [
   'partner_offers',
   'sponsored_placements',
   'cosmetic_items',
+  'live_streams',
+  'youtube_guides',
   'player_verifications',
   'payment_orders',
   'tournaments',

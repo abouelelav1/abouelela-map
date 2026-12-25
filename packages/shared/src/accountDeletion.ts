@@ -2,7 +2,7 @@
  * Permanent account deletion (migration 040), shared by the app and the web page so both remove
  * the same things: checks, then uploaded files, then the account. Works on any signed-in client.
  */
-export const PLAYER_FILE_BUCKETS = ['avatars', 'verification-screenshots', 'payment-receipts', 'match-evidence'] as const;
+export const PLAYER_FILE_BUCKETS = ['avatars', 'verification-screenshots', 'payment-receipts', 'match-evidence', 'community-media'] as const;
 
 type Failure = { message: string } | null;
 export interface DeletionClient {
@@ -37,4 +37,4 @@ export async function deleteAccount(client: DeletionClient, userId: string): Pro
 }
 
 /** Version of the terms and privacy policy shown at sign-up; raise it when either changes. */
-export const LEGAL_VERSION = '2026-12-24';
+export const LEGAL_VERSION = '2026-12-25';

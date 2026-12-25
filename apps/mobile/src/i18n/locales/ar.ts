@@ -171,6 +171,7 @@ const ar: TranslationShape = {
     draft: 'الدرافت',
     compete: 'المنافسة',
     explore: 'استكشف',
+    community: 'المجتمع',
     profile: 'حسابي',
   },
   compete: {

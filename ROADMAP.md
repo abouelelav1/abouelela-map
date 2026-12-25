@@ -145,9 +145,12 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 6.2 Friends (mutual follows) and follow.
 - [ ] 6.3 Find players by rank / role / main hero / language / play times; squads and friend invites.
 - [ ] 6.4 Posts, comments, reactions, pagination, realtime.
+  - [x] 6.4a Community hub: comics and memes with review before publishing, likes, comments, shares, views counted per player (migration 046). Phone check still needed.
 - [ ] 6.5 Reputation computed from real behaviour (match attendance, upheld reports, sportsmanship), never open voting.
 - [ ] 6.6 Direct messages between friends only, who-can-message-me, report a message, stricter rules for under-18 players.
 - [ ] 6.7 Creator pages, stream schedule, videos.
+  - [x] 6.7a Live strip and YouTube guides by hero and patch, managed from the admin page; videos tab on the hero page.
+  - [ ] 6.7b Live status and viewer numbers read automatically (needs a YouTube Data API key; today an admin enters them).
 
 ### Phase 7 — Monetization & launch
 - [ ] 7.0 Google Play Console account and service account (owner).

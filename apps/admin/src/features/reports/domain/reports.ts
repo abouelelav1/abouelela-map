@@ -21,7 +21,7 @@ export function parseDecision(decision: string, note: string): { ok: true; data:
 export interface ReportRow {
   id: string;
   reported_user_id: string;
-  target_type: 'player' | 'lfg_post' | 'team';
+  target_type: 'player' | 'lfg_post' | 'team' | 'community_post' | 'community_comment';
   target_id: string;
   reason: string;
   details: string | null;

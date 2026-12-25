@@ -19,6 +19,7 @@
     ".": "./src/index.ts",
     "./seed/mlbb-seed.json": "./seed/mlbb-seed.json",
     "./seed/cosmetics.json": "./seed/cosmetics.json",
+    "./seed/sample-community.json": "./seed/sample-community.json",
     "./seed/sample-partners.json": "./seed/sample-partners.json",
     "./package.json": "./package.json"
   }
