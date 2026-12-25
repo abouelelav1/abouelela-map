@@ -25,3 +25,6 @@ Owner decision (2026-12-19): **Gemini owns the visual identity** of MOBA PRO. **
 5. Arabic (RTL) and English (LTR) must both look right; keep English game terms (EXP Lane, KDA, Buff/Nerf) readable inside Arabic text.
 6. Accessibility: touch targets ≥ 44 px, text contrast ≥ 4.5:1, `accessibilityLabel` on icon-only buttons, and respect Reduce Motion (stop loops and long animations when it is on).
 7. No Moonton / MLBB artwork redrawn or traced; hero art comes only from the owner's asset pack through `assetRegistry` / remote banners, with the existing disclaimer.
+
+## Owner decision (2026-12-25)
+Every screen follows the Compete style: cut-corner steel frames, gunmetal cards, forged gold for actions and selection, small radii. Purple only for the Draft button, rarity and role accents. The Academy keeps its own look.
