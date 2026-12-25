@@ -22,6 +22,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { GameDataProvider } from '@/db';
 import { DialogHost } from '@/components/ui/DialogHost';
 import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
+import { AccountGate } from '@/features/account/AccountGate';
 import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
 import { CrashScreen } from '@/features/system/CrashScreen';
 import { MissionGuideBar } from '@/features/missions/MissionGuideBar';
@@ -143,6 +144,7 @@ function RootLayout() {
               <AnalyticsBridge />
               <GameDataProvider>
                 <RootStack />
+                <AccountGate />
               </GameDataProvider>
               <MissionGuideBar />
               <OtaUpdateBanner />

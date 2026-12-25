@@ -630,3 +630,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Also in this APK for the first time:** the hardening set up earlier (R8, no cleartext traffic, no device backup, login session in the Keystore). R8 can break a native library, so the APK needs a full try on a phone.
 - **Checked:** all five checks; a real mp4 on the profile and Home in the web build. Not tested on a phone.
 - **Trial build:** the GitHub build ran once from the branch and succeeded in 22 minutes, 156 MB for all processor types, signed with the key kept by Expo. It was before the last small video fix. The file was not opened or installed.
+
+## Account needed, two per phone (2026-12-25, owner decision for closed testing)
+- **`AccountGate`:** the app opens only for a signed-in player. Welcome, sign-in, sign-up and password reset stay open; every other screen and link goes to Welcome. A signed-in player who loses the network stays in. One switch turns it off later: `ACCOUNT_REQUIRED` in `domain/account/gate.ts`.
+- **Two accounts per phone (migration 058):** `claim_device` keeps the first two accounts on a phone and answers `full` to a third; sign-up asks `device_has_room` before it sends an e-mail. Deleting an account frees its place; admins are not counted. The phone is a one-way hash of its Android ID, and the privacy page says so.
+- **Not by IP, on purpose:** mobile networks put many people behind one IP, and a phone's IP changes.
+- **Limits:** if the check cannot reach the server it lets the player in, and a modified app could get around it.
+- **No new APK:** `expo-application` is already inside 1.2.0, so OTA is enough.
+- **Checked:** all five checks; guest, refused sign-up, full phone, sign-out and signed-in in the web build with a stand-in device id. Not tested on a phone, where the real Android ID is read.

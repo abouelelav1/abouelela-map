@@ -11,12 +11,13 @@ import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { ACCOUNT_REQUIRED } from '@/domain/account/gate';
 import { brandImages } from '@/lib/brandImages';
 import { getAuthService } from '@/services/auth/authService';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
-/** First-launch screen: create account, log in, or continue as a guest (Game Intelligence works without login). */
+/** First-launch screen: create account or log in; as a guest too when accounts are not required. */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const complete = useSettingsStore((s) => s.completeOnboarding);
@@ -66,9 +67,11 @@ export default function WelcomeScreen() {
               <>
                 <GradientButton label={t('account.createAccount')} onPress={() => router.push('/auth/register')} />
                 <GradientButton label={t('account.login')} variant="ghost" onPress={() => router.push('/auth/login')} />
-                <Pressable onPress={continueAsGuest} accessibilityRole="button" style={({ pressed }) => [styles.guest, pressed && styles.pressed]}>
-                  <Text style={styles.guestText}>{t('account.continueGuest')}</Text>
-                </Pressable>
+                {ACCOUNT_REQUIRED ? null : (
+                  <Pressable onPress={continueAsGuest} accessibilityRole="button" style={({ pressed }) => [styles.guest, pressed && styles.pressed]}>
+                    <Text style={styles.guestText}>{t('account.continueGuest')}</Text>
+                  </Pressable>
+                )}
               </>
             ) : (
               <>
@@ -76,7 +79,7 @@ export default function WelcomeScreen() {
                 <GradientButton label={t('account.continueGuest')} onPress={continueAsGuest} />
               </>
             )}
-            <Text style={styles.note}>{t('account.guestNote')}</Text>
+            <Text style={styles.note}>{t(ACCOUNT_REQUIRED ? 'account.requiredNote' : 'account.guestNote')}</Text>
           </View>
           <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
         </ScrollView>

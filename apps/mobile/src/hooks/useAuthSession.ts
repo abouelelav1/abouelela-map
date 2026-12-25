@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 
 import { getSupabaseClient } from '@/lib/supabase';
+import { useSettingsStore } from '@/stores/settingsStore';
 
 interface AuthState {
   session: Session | null;
@@ -37,7 +38,12 @@ function start() {
       if (__DEV__) console.warn('[auth] could not restore the session', error);
       set(null, true);
     });
-  client.auth.onAuthStateChange((_event, next) => set(next, state.ready || next !== null));
+  client.auth.onAuthStateChange((event, next) => {
+    // Losing the connection does not send SIGNED_OUT, so a known player stays known.
+    if (event === 'SIGNED_OUT') useSettingsStore.getState().setKnownAccount(null);
+    else if (next) useSettingsStore.getState().setKnownAccount(next.user.id);
+    set(next, state.ready || next !== null);
+  });
 }
 
 function subscribe(notify: () => void) {

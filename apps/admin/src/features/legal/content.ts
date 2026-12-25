@@ -28,6 +28,7 @@ const privacyAr: LegalDocument = {
       'حساب اللعبة: رقم اللاعب والسيرفر، ولقطة شاشة للتوثيق. إحنا مش بنطلب باسورد حساب اللعبة أبدًا.',
       'اللي بتعمله جوه التطبيق: البيلدات، الفرق، إعلانات LFG، البطولات والنتائج وصور الإثبات، الكوينز والـ XP، المتابعات، الحظر، البلاغات، ورسائل الدعم، ونتايج الدروس وجولات التدريب.',
       'لو فعّلت الإشعارات: رمز الإشعارات بتاع جهازك.',
+      'بصمة مشفّرة لرقم جهازك (مش الرقم نفسه)، عشان كل موبايل ليه أكونتين بس. بتتمسح مع الحساب.',
       'وانت مسجّل دخول، إحصائيات الاستخدام والضغط على عروض الشركاء بيترتبطوا بحسابك.',
     ] },
     { title: 'بنستخدمها في إيه', body: [
@@ -76,6 +77,7 @@ const privacyEn: LegalDocument = {
       'Game account: player ID, server and a screenshot for verification. We never ask for your game password.',
       'What you do in the app: builds, teams, LFG posts, tournaments, results and proof images, Coins and XP, follows, blocks, reports, support messages, lesson results and training rounds.',
       'If you turn notifications on: your device\'s notification token.',
+      'A one-way code made from your phone\'s id (not the id itself), because each phone can have two accounts. It is deleted with the account.',
       'While you are signed in, usage statistics and clicks on partner offers are linked to your account.',
     ] },
     { title: 'What we use it for', body: [

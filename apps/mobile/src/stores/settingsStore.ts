@@ -24,6 +24,9 @@ interface SettingsState {
   liteEffects: boolean;
   /** The guide page was opened once, so Home stops offering it in a big card. */
   guideSeen: boolean;
+  /** The account signed in on this phone, until it signs out: lets a known player in without a connection. */
+  knownAccount: string | null;
+  setKnownAccount: (userId: string | null) => void;
   markGuideSeen: () => void;
   setInterests: (interests: Interests) => void;
   setLiteEffects: (on: boolean) => void;
@@ -43,6 +46,8 @@ export const useSettingsStore = create<SettingsState>()(
       interests: null,
       liteEffects: false,
       guideSeen: false,
+      knownAccount: null,
+      setKnownAccount: (knownAccount) => set({ knownAccount }),
       markGuideSeen: () => set({ guideSeen: true }),
       setInterests: (interests) => set({ interests }),
       setLiteEffects: (liteEffects) => set({ liteEffects }),
@@ -54,7 +59,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'abouelela.settings.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen }),
+      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen, knownAccount: state.knownAccount }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

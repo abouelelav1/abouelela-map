@@ -90,3 +90,7 @@ We work as a full product team building a flagship commercial product: Egypt fir
 
 ## Community (owner decision 2026-12-25)
 - The community is for general posts (words, pictures, or both), not only comics. Every post is reviewed before it is public.
+
+## Closed testing (owner decision 2026-12-25)
+- The app needs an account while testing is closed. Guest browsing (see Identity & Scope) is off through `ACCOUNT_REQUIRED` in `apps/mobile/src/domain/account/gate.ts`; the rule comes back when that is `false`.
+- Each phone takes two accounts (migration 058). It is counted by a hash of the Android ID, not by IP: mobile networks put many people behind one IP. Admins are not counted.

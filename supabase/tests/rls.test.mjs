@@ -936,7 +936,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2111,6 +2111,29 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const wave2 = (await db.query(`select type::text as type, count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave[12])-' group by type`)).rows;
   check('054: ten skins, frames, nameplates and badges', wave2.length === 4 && wave2.every((r) => r.n === 10));
   check('054: every skin says whose it is', (await db.query(`select count(*)::int as n from public.cosmetic_items where type = 'skin' and preview_config_json->>'gender' in ('male', 'female')`)).rows[0].n === 10);
+}
+
+// =====================================================================================
+// MOBA PRO 058: two accounts per phone
+// =====================================================================================
+{
+  const u = (n) => `00000000-0000-4000-8058-00000000000${n}`;
+  const [A, B, C] = [1, 2, 3].map(u);
+  for (const id of [A, B, C]) await db.exec(`insert into auth.users (id) values ('${id}')`);
+  const phone = 'a'.repeat(64);
+  const other = 'b'.repeat(64);
+  const claim = async (who, d = phone) => (await as('authenticated', who, `select public.claim_device('${d}') as r`)).rows[0].r;
+  const room = async (d = phone) => (await as('anon', null, `select public.device_has_room('${d}') as r`)).rows[0].r;
+  check('058: the first two accounts keep the phone', (await claim(A)) === 'ok' && (await room()) && (await claim(B)) === 'ok' && !(await room()));
+  check('058: a third is refused there, and works elsewhere', (await claim(C)) === 'full' && (await claim(C, other)) === 'ok');
+  check('058: the first two always come back', (await claim(A)) === 'ok' && (await claim(B)) === 'ok');
+  check('058: admins are not counted', (await claim(ADMIN)) === 'ok' && (await db.query(`select 1 from public.device_accounts where user_id = '${ADMIN}'`)).rows.length === 0);
+  await expectError('058: guests cannot take a place', () => as('anon', null, `select public.claim_device('${phone}')`));
+  await expectError('058: only a hash is accepted', () => claim(C, 'my-phone'));
+  await expectError('058: players do not write places', () => as('authenticated', C, `insert into public.device_accounts (device_hash, user_id) values ('${phone}', '${C}')`));
+  check('058: players do not see phones', (await as('authenticated', A, 'select * from public.device_accounts')).rows.length === 0);
+  await db.exec(`select set_config('mobapro.account_deletion', 'on', false); delete from auth.users where id = '${B}'; select set_config('mobapro.account_deletion', '', false)`);
+  check('058: a deleted account frees its place', (await room()) && (await claim(C)) === 'ok');
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
