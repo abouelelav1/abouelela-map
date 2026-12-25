@@ -123,6 +123,7 @@ npm run mobile                # التطبيق (Expo)
 | `node scripts/upload-hero-banners.mjs` | يرفع بانرات الأبطال HD |
 | `npx tsx scripts/process-game-assets.ts` | يحوّل أيقونات اللعبة لـ WebP جوه التطبيق |
 | `npm run validate-seed` | يتأكد إن داتا الـ seed سليمة |
+| `npm run mastery:new -- <hero>` | يطبع خطة احتراف فاضية لبطل جديد تتملى في `hero-mastery.json` |
 
 الفحوصات اللي CI بيشغلها:
 ```bash

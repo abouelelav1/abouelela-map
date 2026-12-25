@@ -1,0 +1,3460 @@
+{
+  "schemaVersion": 1,
+  "plans": [
+    {
+      "heroId": "tigreal",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "tank",
+        "lane": "roam",
+        "playstyles": [
+          "engage",
+          "peel"
+        ],
+        "summary": {
+          "en": "You pull the enemy into one spot and let your team finish. Your value is the timing of your ultimate, not your kills.",
+          "ar": "بتجمع الخصم في نقطة واحدة وتسيب الباقي لفريقك. قيمتك في توقيت الألتميت، مش في عدد الكيلات."
+        },
+        "spikes": {
+          "early": {
+            "power": 3,
+            "note": {
+              "en": "Before level 4 you block and push with S2. There is no big fight without your ultimate.",
+              "ar": "قبل المستوى 4 شغلك تصد وتزق بالـ S2، ومفيش فايت كبير من غير الألتميت."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "Once your ultimate is ready, every Turtle fight in a tight space suits you.",
+              "ar": "من أول ما الألتميت يفتح، كل فايت على Turtle في مكان ضيق لصالحك."
+            }
+          },
+          "late": {
+            "power": 4,
+            "note": {
+              "en": "One ultimate on the marksman and mage wins the game, and one bad one loses it.",
+              "ar": "ألتميت واحد على الـ Marksman والميدج بيكسب الجيم، وواحد غلط بيخسره."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "Slow, and mobile heroes walk out of your ultimate's range.",
+            "ar": "بطيء، وأي حد بيتحرك كتير بيخرج من مدى الألتميت."
+          },
+          {
+            "en": "Without your team nearby, nobody follows up your ultimate.",
+            "ar": "من غير فريق قريب منك الألتميت مالوش ضرر يكمّل عليه."
+          },
+          {
+            "en": "Miya, Kagura and Estes make your catches harder.",
+            "ar": "ميا وكاجورا وإستيس بيصعّبوا عليك المسك."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Stand slightly ahead of your jungler or gold laner so skillshots hit you.",
+            "ar": "اقف قدام الجانجلر أو الـ Gold Lane شوية، بحيث المهارات تيجي فيك إنت."
+          },
+          "farm": {
+            "en": "Take nobody's farm. Being near the wave helps, but the last hit is not yours.",
+            "ar": "ماتاخدش فارم من حد. وجودك جنب الموجة بيساعد، بس الضربة الأخيرة مش ليك."
+          },
+          "rotation": {
+            "en": "After the first wave go mid, push an enemy toward your ally with S2, then set up vision around Turtle.",
+            "ar": "بعد أول موجة اطلع الميد، زق الخصم بالـ S2 ناحية حليفك، وبعدها حضّر الرؤية حوالين Turtle."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Be in the Turtle bush a little before it spawns and close the path the enemy will use.",
+            "ar": "ادخل حشيش Turtle قبل ما ينزل بشوية، واقفل الممر اللي الخصم هيدخل منه."
+          },
+          "teamfight": {
+            "en": "Wait for at least two enemies in range and look at your team first: if your damage is far, do not start.",
+            "ar": "استنى اتنين على الأقل في مداك، وبص على فريقك الأول: لو ضررك بعيد ماتفتحش."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Lord first, then the inner towers. Walk in front of your carry at all times.",
+            "ar": "Lord، وبعده الأبراج الداخلية. اقف قدام الكاري بتاعك في كل حركة."
+          },
+          "winCondition": {
+            "en": "Catch the marksman and mage in the same ultimate before they use their escapes.",
+            "ar": "تمسك الـ Marksman والميدج في نفس الألتميت قبل ما يستخدموا مهارات الهروب."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "hammer-implosion",
+          "level": "basic",
+          "name": {
+            "en": "Hammer into pull",
+            "ar": "المطرقة والسحب"
+          },
+          "steps": [
+            "s2",
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "when": {
+            "en": "When two enemies stand close: the dash and knock-up hold them, the pull gathers the rest.",
+            "ar": "لما تلاقي اتنين قريبين من بعض: الاندفاع والرفع بيثبتوهم، والسحب بيلم الباقي."
+          }
+        },
+        {
+          "id": "push-to-ally",
+          "level": "basic",
+          "name": {
+            "en": "Push to an ally",
+            "ar": "زقة للحليف"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "Early game: slow the target, then push it toward your tower or jungler.",
+            "ar": "في أول الجيم: بطّأ الهدف وزقه ناحية برجك أو ناحية الجانجلر."
+          }
+        },
+        {
+          "id": "flicker-implosion",
+          "level": "advanced",
+          "name": {
+            "en": "Flicker pull",
+            "ar": "فليكر وسحب"
+          },
+          "steps": [
+            "spell:flicker",
+            "ultimate",
+            "s2",
+            "s2",
+            "s1"
+          ],
+          "when": {
+            "en": "From a bush or fog onto the back line, before anyone sees you.",
+            "ar": "من حشيش أو ضباب على الصف الخلفي، قبل ما حد يشوفك."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "hammer-line",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Clean hammer",
+            "ar": "مطرقة مظبوطة"
+          },
+          "how": {
+            "en": "On the training target: S2, then the second press at once, changing your starting angle each time.",
+            "ar": "على هدف التدريب: S2 وبعدها الضغطة التانية فوراً، وبدّل زاوية البداية كل مرة."
+          },
+          "goal": {
+            "en": "10 in a row with the target knocked up.",
+            "ar": "10 مرات ورا بعض والهدف بيترفع."
+          }
+        },
+        {
+          "id": "pull-chain",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Full chain",
+            "ar": "السلسلة كاملة"
+          },
+          "how": {
+            "en": "Do the hammer into pull with no gap between presses.",
+            "ar": "نفّذ المطرقة والسحب من غير ما تسيب فراغ بين الضغطات."
+          },
+          "goal": {
+            "en": "8 of 10 without the target taking a step.",
+            "ar": "8 من 10 من غير ما الهدف يمشي خطوة."
+          },
+          "comboId": "hammer-implosion"
+        },
+        {
+          "id": "stand-ahead",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "positioning",
+          "title": {
+            "en": "Ahead of the carry",
+            "ar": "قدام الكاري"
+          },
+          "how": {
+            "en": "One full game as the closest member of your team to the enemy whenever you move together.",
+            "ar": "جيم كامل وإنت أقرب واحد للخصم في فريقك لما تتحركوا سوا."
+          },
+          "goal": {
+            "en": "Die fewer than 5 times while taking skills meant for the carry.",
+            "ar": "تموت أقل من 5 مرات وتاخد مهارات بدل الكاري."
+          }
+        },
+        {
+          "id": "turtle-early",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "map",
+          "title": {
+            "en": "Early at Turtle",
+            "ar": "وصول بدري لـ Turtle"
+          },
+          "how": {
+            "en": "Watch the Turtle timer and move about 20 seconds before it spawns.",
+            "ar": "بص على تايمر Turtle وتحرك ناحيته قبل ما ينزل بحوالي 20 ثانية."
+          },
+          "goal": {
+            "en": "Arrive before the enemy for every Turtle in 3 games.",
+            "ar": "توصل قبل الخصم في كل Turtle في 3 جيمات."
+          }
+        },
+        {
+          "id": "flicker-pull",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "timing",
+          "title": {
+            "en": "Flicker and pull as one",
+            "ar": "فليكر وسحب في نفس اللحظة"
+          },
+          "how": {
+            "en": "Stand out of range, Flicker onto the target and press the ultimate at once.",
+            "ar": "اقف برا المدى، فليكر على الهدف واضغط الألتميت على طول."
+          },
+          "goal": {
+            "en": "9 of 10 with no visible pause.",
+            "ar": "9 من 10 من غير وقفة ظاهرة."
+          },
+          "comboId": "flicker-implosion"
+        },
+        {
+          "id": "two-or-more",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Ultimates on two",
+            "ar": "ألتميت على اتنين"
+          },
+          "how": {
+            "en": "Never spend the ultimate on one player unless it is the carry.",
+            "ar": "ماتستخدمش الألتميت على لاعب واحد إلا لو هو الكاري."
+          },
+          "goal": {
+            "en": "Over 5 games, half of your ultimates catch two or more.",
+            "ar": "في 5 جيمات، نص الألتميتات تمسك اتنين أو أكتر."
+          }
+        },
+        {
+          "id": "fight-review",
+          "level": "master",
+          "mode": "replay",
+          "focus": "map",
+          "title": {
+            "en": "Review every fight",
+            "ar": "راجع كل فايت"
+          },
+          "how": {
+            "en": "Watch the replay and pause before each ultimate: who was in range and who on your team was ready?",
+            "ar": "اتفرج على الإعادة ووقّف قبل كل ألتميت: كان مين في المدى ومين من فريقك جاهز؟"
+          },
+          "goal": {
+            "en": "Write one reason for every wasted ultimate in 3 games.",
+            "ar": "تكتب سبب واحد لكل ألتميت ضاع في 3 جيمات."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Knock up with S2 without missing the second press.",
+              "ar": "ترفع بالـ S2 من غير ما تضيع الضغطة التانية."
+            },
+            {
+              "en": "Stay next to a teammate at all times.",
+              "ar": "تفضل جنب حد من فريقك طول الوقت."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Reach objectives before they spawn.",
+              "ar": "توصل للأهداف قبل ما تنزل."
+            },
+            {
+              "en": "Know when not to start a fight.",
+              "ar": "تعرف إمتى ماتفتحش الفايت."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Flicker and ultimate from fog.",
+              "ar": "فليكر وألتميت من الضباب."
+            },
+            {
+              "en": "Choose between engaging and protecting the carry.",
+              "ar": "تختار بين فتح الفايت وحماية الكاري."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Force escapes out before your ultimate.",
+              "ar": "تجبر الخصم يصرف مهارات الهروب قبل الألتميت."
+            },
+            {
+              "en": "Lead the team: people move when you move.",
+              "ar": "تقود فريقك: الناس بتتحرك على حركتك."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "franco",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "tank",
+        "lane": "roam",
+        "playstyles": [
+          "pick_off",
+          "engage"
+        ],
+        "summary": {
+          "en": "A hunter. One good hook gives your team a five-on-four before the fight begins.",
+          "ar": "صياد. خطاف واحد صح بيدي فريقك فايت 5 ضد 4 قبل ما يبدأ."
+        },
+        "spikes": {
+          "early": {
+            "power": 4,
+            "note": {
+              "en": "From level 1 the hook scares every lane, and enemies hide behind minions.",
+              "ar": "من المستوى 1 الخطاف بيخوّف أي لاين، والخصم بيلعب ورا المينيونز."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "Hook plus ultimate holds one player still until your team finishes them.",
+              "ar": "الخطاف ومعاه الألتميت = لاعب واقف مكانه لحد ما فريقك يخلصه."
+            }
+          },
+          "late": {
+            "power": 3,
+            "note": {
+              "en": "Teams move together, so catches are harder and a missed hook costs more.",
+              "ar": "الفرق بتمشي متجمعة، فالصيد أصعب وغلطة الخطاف أغلى."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "The hook stops on the first target, so minions block it.",
+            "ar": "الخطاف بيقف عند أول هدف، فالمينيونز بتحمي منه."
+          },
+          {
+            "en": "You stand still and exposed during your ultimate.",
+            "ar": "وإنت بتستخدم الألتميت بتبقى واقف ومكشوف."
+          },
+          {
+            "en": "Chou, Ling and Fanny are hard to catch and punish you.",
+            "ar": "تشو ولينج وفاني صعب تمسكهم وبيعاقبوك."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Play from the bush beside the lane. An enemy who cannot see you stands in the wrong place.",
+            "ar": "العب من الحشيش اللي على جنب اللاين. الخصم اللي مش شايفك بيغلط في مكانه."
+          },
+          "farm": {
+            "en": "Hit the wave with S2 only while your laner is back at base.",
+            "ar": "اضرب الموجة بالـ S2 لو حليفك راجع القاعدة بس."
+          },
+          "rotation": {
+            "en": "Threaten one lane with two hooks, then vanish and walk to the other lane unseen.",
+            "ar": "اعمل خطافين تهديد على لاين، وبعدها اختفي وروح اللاين التاني من غير ما تبان."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Before Turtle, look for a lone player in the jungle. After the catch the objective is free.",
+            "ar": "قبل Turtle دوّر على لاعب ماشي لوحده في الجانجل. الهدف بييجي بعد الصيدة ببلاش."
+          },
+          "teamfight": {
+            "en": "With the hook down, walk up, slow with S2 and protect. Save the ultimate for the one who escapes, not the tank.",
+            "ar": "لو معاكش خطاف، مشي وقرّب بالـ S2 واحمي. الألتميت على اللي بيهرب مش على التانك."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Hold vision around Lord from outside enemy range. Never enter a dark bush alone.",
+            "ar": "رؤية حوالين Lord من برا مدى الخصم. ماتدخلش حشيش ضلمة لوحدك."
+          },
+          "winCondition": {
+            "en": "One catch on a carry who steps away, then straight to Lord or the base.",
+            "ar": "صيدة واحدة على الكاري وهو خارج عن فريقه، وبعدها Lord أو القاعدة على طول."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "hook-hunt",
+          "level": "basic",
+          "name": {
+            "en": "Hook and hold",
+            "ar": "خطاف وتثبيت"
+          },
+          "steps": [
+            "s1",
+            "ultimate",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "The standard catch: pull, hold, and your team finishes.",
+            "ar": "الصيدة الأساسية: اسحبه، ثبته، وفريقك يخلص."
+          }
+        },
+        {
+          "id": "hook-shock",
+          "level": "basic",
+          "name": {
+            "en": "Light hook",
+            "ar": "خطاف خفيف"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "Before level 4, or when you want to save the ultimate for someone else.",
+            "ar": "قبل المستوى 4، أو لما تحب توفر الألتميت لحد تاني."
+          }
+        },
+        {
+          "id": "flicker-hunt",
+          "level": "advanced",
+          "name": {
+            "en": "Flicker hunt",
+            "ar": "فليكر وألتميت"
+          },
+          "steps": [
+            "spell:flicker",
+            "ultimate",
+            "s2",
+            "s1"
+          ],
+          "when": {
+            "en": "The target is behind minions or your hook missed: go straight in.",
+            "ar": "الهدف ورا المينيونز أو الخطاف خسران: ادخل عليه مباشرة."
+          }
+        },
+        {
+          "id": "slow-hook",
+          "level": "advanced",
+          "name": {
+            "en": "Slow, then hook",
+            "ar": "بطّئ وبعدين اسحب"
+          },
+          "steps": [
+            "s2",
+            "s1",
+            "ultimate",
+            "basic"
+          ],
+          "when": {
+            "en": "Up close against a fast hero: the slow makes the hook certain.",
+            "ar": "من قريب على بطل سريع: التبطيء بيخلي الخطاف مضمون."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "hook-straight",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Hook a still target",
+            "ar": "خطاف على هدف ثابت"
+          },
+          "how": {
+            "en": "Throw from maximum range and from different angles.",
+            "ar": "جرّب من أقصى المدى ومن زوايا مختلفة."
+          },
+          "goal": {
+            "en": "15 of 20.",
+            "ar": "15 من 20."
+          }
+        },
+        {
+          "id": "hook-hold",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Pull and hold",
+            "ar": "السحب والتثبيت"
+          },
+          "how": {
+            "en": "Start the ultimate as the target reaches you, not after.",
+            "ar": "الألتميت يبدأ أول ما الهدف يوصلك، مش بعدها."
+          },
+          "goal": {
+            "en": "10 in a row.",
+            "ar": "10 ورا بعض."
+          },
+          "comboId": "hook-hunt"
+        },
+        {
+          "id": "bush-only",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "positioning",
+          "title": {
+            "en": "Hooks from bushes only",
+            "ar": "خطاف من الحشيش بس"
+          },
+          "how": {
+            "en": "A full game without throwing a hook while visible.",
+            "ar": "جيم كامل من غير ما ترمي خطاف وإنت مكشوف."
+          },
+          "goal": {
+            "en": "3 good hooks before minute 5.",
+            "ar": "3 خطافات ناجحة قبل الدقيقة 5."
+          }
+        },
+        {
+          "id": "predict-walk",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "Lead the target",
+            "ar": "اسبق خطوة الخصم"
+          },
+          "how": {
+            "en": "Throw ahead of their path, at the moment they last-hit a minion.",
+            "ar": "ارمي قدام اتجاه مشيه، في اللحظة اللي بيضرب فيها مينيون."
+          },
+          "goal": {
+            "en": "Land 1 of every 3 hooks on moving players.",
+            "ar": "تمسك 1 من كل 3 خطافات على لاعيبة بيتحركوا."
+          }
+        },
+        {
+          "id": "two-lanes",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "map",
+          "title": {
+            "en": "Pressure two lanes",
+            "ar": "ضغط على لاينين"
+          },
+          "how": {
+            "en": "After each good hook, leave the map for 10 seconds and appear in another lane.",
+            "ar": "بعد كل خطاف ناجح اختفي من الخريطة 10 ثواني واظهر في لاين تاني."
+          },
+          "goal": {
+            "en": "Take part in kills in two different lanes before minute 6.",
+            "ar": "مشاركة في كيل في لاينين مختلفين قبل الدقيقة 6."
+          }
+        },
+        {
+          "id": "flicker-hold",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "timing",
+          "title": {
+            "en": "Flicker without the hook",
+            "ar": "فليكر من غير خطاف"
+          },
+          "how": {
+            "en": "Open with Flicker and ultimate; keep the hook in case the target escapes.",
+            "ar": "ابدأ بالفليكر والألتميت، وسيب الخطاف لو الهدف هرب."
+          },
+          "goal": {
+            "en": "8 of 10 without delay.",
+            "ar": "8 من 10 من غير تأخير."
+          },
+          "comboId": "flicker-hunt"
+        },
+        {
+          "id": "wall-hooks",
+          "level": "master",
+          "mode": "classic",
+          "focus": "map",
+          "title": {
+            "en": "Hooks over walls",
+            "ar": "خطاف من ورا الحيطان"
+          },
+          "how": {
+            "en": "Learn 5 spots around Turtle and Lord where you can pull over a wall.",
+            "ar": "احفظ 5 أماكن حوالين Turtle وLord تقدر تسحب منها من فوق الحيطة."
+          },
+          "goal": {
+            "en": "Use 3 of them in real games.",
+            "ar": "تستخدم 3 منهم في جيمات حقيقية."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Hook from where the enemy cannot see.",
+              "ar": "ترمي الخطاف من مكان الخصم مش شايفه."
+            },
+            {
+              "en": "Do not pull the tank into your team.",
+              "ar": "ماتسحبش التانك على فريقك."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Predict the target's step.",
+              "ar": "تتوقع خطوة الهدف بدل ما ترمي عليه."
+            },
+            {
+              "en": "Save the ultimate for the slippery target.",
+              "ar": "توفر الألتميت للي بيهرب."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Create pressure without throwing: your presence stops farming.",
+              "ar": "تصنع ضغط من غير ما ترمي: وجودك بيوقف الفارم."
+            },
+            {
+              "en": "Pick targets by who can die right now.",
+              "ar": "تختار الهدف حسب مين ممكن يموت دلوقتي."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Hooks over walls at objectives.",
+              "ar": "خطافات من فوق الحيطان في الأهداف."
+            },
+            {
+              "en": "Read the jungler's path and wait on it.",
+              "ar": "تقرا طريق الجانجلر وتستناه فيه."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "chou",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "fighter",
+        "lane": "exp",
+        "playstyles": [
+          "burst",
+          "pick_off"
+        ],
+        "summary": {
+          "en": "A skill fighter: go in, kick the carry to your team, and leave with S2.",
+          "ar": "مقاتل مهارة: تدخل، ترفس الكاري ناحية فريقك، وتخرج بالـ S2."
+        },
+        "spikes": {
+          "early": {
+            "power": 4,
+            "note": {
+              "en": "Strong one-on-one early if the third hit of S1 lands.",
+              "ar": "قوي في 1 ضد 1 من بدري لو خليت الضربة التالتة من S1 تصيب."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "Your ultimate removes one player from the fight. This is your best time.",
+              "ar": "الألتميت بيطلّع لاعب من الفايت خالص، وده أحسن وقت ليك."
+            }
+          },
+          "late": {
+            "power": 3,
+            "note": {
+              "en": "Your damage drops against tanks, so your job becomes isolating the carry.",
+              "ar": "ضررك بيقل قدام التانكات، فدورك بيبقى عزل الكاري."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "You need all three stages of S1. If they miss, you have nothing left.",
+            "ar": "محتاج تصيب بالمراحل التلاتة من S1، ولو ضاعت بتقف من غير أدوات."
+          },
+          {
+            "en": "Crowd control that arrives after S2 ends kills you.",
+            "ar": "التحكم اللي بييجي بعد ما S2 يخلص بيقتلك."
+          },
+          {
+            "en": "Nana, Phoveus and Esmeralda are hard lanes.",
+            "ar": "نانا وفوفيوس وإزميرالدا متعبين في اللاين."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Stand a step behind your wave. Use the first two stages of S1 to approach and the third to knock up.",
+            "ar": "اقف ورا موجتك بخطوة، واستخدم أول مرحلتين من S1 للقرب والتالتة للرفع."
+          },
+          "farm": {
+            "en": "Last-hit every minion, and keep the wave near your tower if the enemy is stronger.",
+            "ar": "اضرب آخر ضربة على كل مينيون، وخلي الموجة قريبة من برجك لو الخصم أقوى منك."
+          },
+          "rotation": {
+            "en": "Clear the wave first, then go to the river for Turtle. Walking without stopping turns on your speed.",
+            "ar": "خلّص الموجة الأول وبعدها انزل النهر لـ Turtle. مشيك من غير توقف بيشغّل السرعة."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "If Turtle is on your side, go early. If it is far, push your tower and make the enemy choose.",
+            "ar": "لو Turtle ناحيتك روحله بدري. لو بعيد، اضغط برجك وخلي الخصم يختار."
+          },
+          "teamfight": {
+            "en": "Come from the side, never the front. You have one target: the marksman or the mage.",
+            "ar": "لف من الجنب، ماتدخلش من قدام. هدفك حد واحد: الـ Marksman أو الميدج."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Wait in a bush beside the fight. Showing early wastes the surprise.",
+            "ar": "استنى في حشيش على جنب الفايت. ظهورك بدري بيضيع عنصر المفاجأة."
+          },
+          "winCondition": {
+            "en": "Kick the carry into your team and fight five against four.",
+            "ar": "ترفس الكاري لجوه فريقك، والباقي 4 ضد 5."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "three-kicks",
+          "level": "basic",
+          "name": {
+            "en": "Three stages",
+            "ar": "المراحل التلاتة"
+          },
+          "steps": [
+            "s1",
+            "s1",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "Lane trades: weave a basic attack between stages.",
+            "ar": "تبادل ضرب في اللاين: اضرب هجمة عادية بين كل مرحلة والتانية."
+          }
+        },
+        {
+          "id": "knock-kick",
+          "level": "basic",
+          "name": {
+            "en": "Knock-up into kick",
+            "ar": "رفع ورفسة"
+          },
+          "steps": [
+            "s1",
+            "s1",
+            "s1",
+            "ultimate",
+            "ultimate",
+            "basic"
+          ],
+          "when": {
+            "en": "A lone target at half health: the knock-up holds them until your ultimate starts.",
+            "ar": "هدف لوحده وناقص نص دمه: الرفع بيثبته لحد ما الألتميت يبدأ."
+          }
+        },
+        {
+          "id": "flicker-kick",
+          "level": "advanced",
+          "name": {
+            "en": "Kick to your team",
+            "ar": "رفسة لفريقك"
+          },
+          "steps": [
+            "s1",
+            "s1",
+            "spell:flicker",
+            "ultimate"
+          ],
+          "when": {
+            "en": "Flicker behind the carry and kick them toward your team. The key team-fight combo.",
+            "ar": "فليكر ورا الكاري وارفسه ناحية فريقك. أهم كومبو في الفايت."
+          }
+        },
+        {
+          "id": "immune-entry",
+          "level": "advanced",
+          "name": {
+            "en": "Immune entry",
+            "ar": "دخول محصّن"
+          },
+          "steps": [
+            "s2",
+            "ultimate",
+            "ultimate",
+            "s1",
+            "s1",
+            "s1"
+          ],
+          "when": {
+            "en": "When crowd control is waiting: let it land during S2, then go.",
+            "ar": "لما الخصم محضّر تحكم: خليه يضيع على الـ S2 وبعدها ادخل."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "stage-rhythm",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "S1 rhythm",
+            "ar": "إيقاع S1"
+          },
+          "how": {
+            "en": "One basic attack between stages, and the third must hit.",
+            "ar": "هجمة عادية بين كل مرحلة، والتالتة لازم تصيب."
+          },
+          "goal": {
+            "en": "10 in a row without losing a stage.",
+            "ar": "10 ورا بعض من غير ما تفوت مرحلة."
+          },
+          "comboId": "three-kicks"
+        },
+        {
+          "id": "shunpo-save",
+          "level": "beginner",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "S2 for defence only",
+            "ar": "S2 للدفاع بس"
+          },
+          "how": {
+            "en": "A full game using S2 only against incoming control or damage.",
+            "ar": "جيم كامل ماتستخدمش S2 غير لما تحكم أو ضرر جاي عليك."
+          },
+          "goal": {
+            "en": "Block 5 crowd-control skills.",
+            "ar": "تصد 5 مهارات تحكم."
+          }
+        },
+        {
+          "id": "wave-first",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "farm",
+          "title": {
+            "en": "Wave before you leave",
+            "ar": "الموجة قبل الروتيشن"
+          },
+          "how": {
+            "en": "Never leave the lane until your wave reaches the enemy tower.",
+            "ar": "ماتسيبش اللاين إلا والموجة وصلت برج الخصم."
+          },
+          "goal": {
+            "en": "More farm than your lane opponent at minute 8.",
+            "ar": "فارمك أعلى من خصم لاينك عند الدقيقة 8."
+          }
+        },
+        {
+          "id": "kick-direction",
+          "level": "intermediate",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Kick direction",
+            "ar": "اتجاه الرفسة"
+          },
+          "how": {
+            "en": "Circle the target and decide where they will land before you press.",
+            "ar": "لف حوالين الهدف وحدد هو هيروح فين قبل ما تضغط."
+          },
+          "goal": {
+            "en": "Send them to the same spot 8 of 10.",
+            "ar": "تبعته لنفس المكان 8 من 10."
+          },
+          "comboId": "knock-kick"
+        },
+        {
+          "id": "flicker-behind",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "timing",
+          "title": {
+            "en": "Flicker behind",
+            "ar": "فليكر ورا الهدف"
+          },
+          "how": {
+            "en": "Flicker, then the ultimate, so fast the target cannot turn.",
+            "ar": "فليكر وبعدها الألتميت بسرعة لدرجة إن الهدف مايلفش."
+          },
+          "goal": {
+            "en": "8 of 10 with the target flying your way.",
+            "ar": "8 من 10 والهدف جاي ناحيتك."
+          },
+          "comboId": "flicker-kick"
+        },
+        {
+          "id": "flank-only",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "positioning",
+          "title": {
+            "en": "Flank only",
+            "ar": "دخول من الجنب"
+          },
+          "how": {
+            "en": "In every fight wait two seconds and enter from a different angle than your team.",
+            "ar": "في كل فايت اتأخر ثانيتين وادخل من زاوية غير فريقك."
+          },
+          "goal": {
+            "en": "Reach the carry in 6 of 10 fights.",
+            "ar": "توصل للكاري في 6 من 10 فايتات."
+          }
+        },
+        {
+          "id": "freestyle",
+          "level": "master",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Change mid-combo",
+            "ar": "تبديل الكومبو في النص"
+          },
+          "how": {
+            "en": "Start S1 and decide after the second stage: continue, kick, or leave with S2.",
+            "ar": "ابدأ S1 وقرر بعد المرحلة التانية: تكمل، ترفس، ولا تهرب بالـ S2."
+          },
+          "goal": {
+            "en": "Do all three without a pause.",
+            "ar": "تنفذ التلاتة من غير وقفة."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Land all three stages of S1.",
+              "ar": "المراحل التلاتة من S1 تصيب."
+            },
+            {
+              "en": "Do not waste S2 on offence.",
+              "ar": "ماتضيعش S2 في الهجوم."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Control the kick's direction.",
+              "ar": "تتحكم في اتجاه الرفسة."
+            },
+            {
+              "en": "Clear the wave before you move.",
+              "ar": "تخلص الموجة قبل ما تتحرك."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Flicker-kick a carry in a real fight.",
+              "ar": "فليكر ورفسة على الكاري في فايت حقيقي."
+            },
+            {
+              "en": "Time S2 against crowd control.",
+              "ar": "تصد التحكم بالـ S2 في وقته."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Change the combo to the enemy's reaction.",
+              "ar": "تغير الكومبو حسب رد فعل الخصم."
+            },
+            {
+              "en": "Know whose removal ends the fight.",
+              "ar": "تعرف مين يتعزل عشان الفايت ينتهي."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "saber",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "assassin",
+        "lane": "jungle",
+        "playstyles": [
+          "burst",
+          "pick_off"
+        ],
+        "summary": {
+          "en": "A one-button killer: pick a soft target, lock it with the ultimate, and leave.",
+          "ar": "قاتل بضغطة واحدة: تختار هدف طري، الألتميت يثبته، وتخرج."
+        },
+        "spikes": {
+          "early": {
+            "power": 2,
+            "note": {
+              "en": "Your jungle clear is average, and fights before level 4 are not yours.",
+              "ar": "تنضيف الجانجل عندك عادي، والمواجهات قبل المستوى 4 مش ليك."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "Once the ultimate is ready, anyone below full health can die.",
+              "ar": "أول ما الألتميت يفتح، أي لاعب دمه مش كامل ينفع يموت."
+            }
+          },
+          "late": {
+            "power": 3,
+            "note": {
+              "en": "Carries buy defence and get protection, so you must find them alone.",
+              "ar": "الكاري بيشتري دفاع وفريقه بيحميه، فلازم تلاقيه لوحده."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "After your ultimate, S2 is your only way out.",
+            "ar": "بعد الألتميت مفيش عندك طريقة هروب قوية غير S2."
+          },
+          {
+            "en": "You hit one target, so long fights are not for you.",
+            "ar": "ضررك على هدف واحد، فالفايت الطويل مش ليك."
+          },
+          {
+            "en": "Diggie, Tigreal and Chou ruin your entry.",
+            "ar": "ديجي وتيجريال وتشو بيبوظوا الدخول."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Take your buffs first. If the enemy invades, back toward your team instead of fighting alone.",
+            "ar": "نضّف البفات الأول. لو الخصم داخل جانجلك ارجع ناحية فريقك بدل ما تحارب لوحدك."
+          },
+          "farm": {
+            "en": "Use S1 while walking to the camp, and keep Retribution for buffs or Turtle.",
+            "ar": "S1 على الكامب وإنت ماشي ناحيته، والريتري على البف أو Turtle بس."
+          },
+          "rotation": {
+            "en": "At level 4 go to the lane with the lowest health, not the closest one.",
+            "ar": "أول ما توصل المستوى 4 روح لأضعف لاين دم، مش أقرب لاين."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Kill someone before Turtle instead of brawling over it. Five against four makes Retribution easy.",
+            "ar": "اقتل لاعب قبل Turtle بدل ما تتخانق عليه. 5 ضد 4 بيخلي الريتري سهل."
+          },
+          "teamfight": {
+            "en": "Wait until the protective skills are used, then jump the mage or the marksman.",
+            "ar": "استنى لحد ما مهارات الحماية تتصرف، وبعدها ادخل على الميدج أو الـ Marksman."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Lord needs you alive with Retribution. Do not take a trade before it if you will die.",
+            "ar": "Lord محتاجك حي بالريتري. ماتاخدش صيدة قبله لو هتموت فيها."
+          },
+          "winCondition": {
+            "en": "The carry dies in the first 3 seconds of the fight.",
+            "ar": "الكاري يموت في أول 3 ثواني من الفايت."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "swords-sweep",
+          "level": "basic",
+          "name": {
+            "en": "Swords into sweep",
+            "ar": "السيوف والألتميت"
+          },
+          "steps": [
+            "s1",
+            "ultimate",
+            "basic",
+            "s2"
+          ],
+          "when": {
+            "en": "The standard combo: the swords cut armour before the three strikes.",
+            "ar": "الكومبو الأساسي: السيوف بتقلل دفاعه قبل الضربات التلاتة."
+          }
+        },
+        {
+          "id": "dash-clear",
+          "level": "basic",
+          "name": {
+            "en": "Fast clear",
+            "ar": "تنضيف سريع"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "basic",
+            "basic"
+          ],
+          "when": {
+            "en": "On camps and minions while moving between two targets.",
+            "ar": "على الكامبات والمينيونز وإنت بتتحرك بين هدفين."
+          }
+        },
+        {
+          "id": "charge-sweep",
+          "level": "advanced",
+          "name": {
+            "en": "Dash and lock",
+            "ar": "اندفاع وقفل"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "basic",
+            "ultimate",
+            "basic"
+          ],
+          "when": {
+            "en": "The target is slightly far: close in with S2 and keep the ultimate for when they are low.",
+            "ar": "الهدف بعيد شوية: قرّب بالـ S2 وسيب الألتميت للآخر لما دمه يقل."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "clear-route",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "farm",
+          "title": {
+            "en": "Fixed jungle route",
+            "ar": "مسار جانجل ثابت"
+          },
+          "how": {
+            "en": "Repeat the same route from buff to buff without stops.",
+            "ar": "كرر نفس المسار من البف للبف من غير وقفات."
+          },
+          "goal": {
+            "en": "Reach level 4 before the first Turtle spawns.",
+            "ar": "توصل المستوى 4 قبل ما أول Turtle ينزل."
+          }
+        },
+        {
+          "id": "lock-chain",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Swords before the lock",
+            "ar": "السيوف قبل القفل"
+          },
+          "how": {
+            "en": "S1 must be active before the ultimate every time.",
+            "ar": "S1 لازم يكون شغال قبل الألتميت كل مرة."
+          },
+          "goal": {
+            "en": "10 in a row.",
+            "ar": "10 ورا بعض."
+          },
+          "comboId": "swords-sweep"
+        },
+        {
+          "id": "low-target",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "map",
+          "title": {
+            "en": "Weakest target",
+            "ar": "الهدف الأضعف"
+          },
+          "how": {
+            "en": "Before each rotation read the health of all three lanes and pick the lowest.",
+            "ar": "قبل كل روتيشن بص على دم التلات لاينات واختار الأقل."
+          },
+          "goal": {
+            "en": "5 kill participations before minute 8.",
+            "ar": "5 مشاركات في كيل قبل الدقيقة 8."
+          }
+        },
+        {
+          "id": "smite-secure",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "Retribution on time",
+            "ar": "الريتري في وقته"
+          },
+          "how": {
+            "en": "Know how much Retribution deals and do not rush it.",
+            "ar": "احسب الدم اللي الريتري بيخلصه وماتستعجلش."
+          },
+          "goal": {
+            "en": "Lose no Turtle in 3 games while you are alive.",
+            "ar": "ماتخسرش ولا Turtle في 3 جيمات وإنت حي."
+          }
+        },
+        {
+          "id": "enter-late",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "positioning",
+          "title": {
+            "en": "Enter late",
+            "ar": "ادخل متأخر"
+          },
+          "how": {
+            "en": "Count the control skills already used before you go in.",
+            "ar": "عد مهارات التحكم اللي اتصرفت قبل ما تدخل."
+          },
+          "goal": {
+            "en": "Survive your entry in 6 of 10 fights.",
+            "ar": "تعيش بعد الدخول في 6 من 10 فايتات."
+          }
+        },
+        {
+          "id": "dash-lock",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Lock a moving target",
+            "ar": "اندفاع وقفل على متحرك"
+          },
+          "how": {
+            "en": "Close in with S2 on a moving target, then lock.",
+            "ar": "قرّب بالـ S2 على هدف بيتحرك وبعدها اقفل."
+          },
+          "goal": {
+            "en": "8 of 10.",
+            "ar": "8 من 10."
+          },
+          "comboId": "charge-sweep"
+        },
+        {
+          "id": "track-jungler",
+          "level": "master",
+          "mode": "ranked",
+          "focus": "map",
+          "title": {
+            "en": "Track the enemy jungler",
+            "ar": "توقع جانجلر الخصم"
+          },
+          "how": {
+            "en": "After each camp guess where they are, then check when they appear.",
+            "ar": "بعد كل كامب قول لنفسك هو فين دلوقتي، وراجع لما يظهر."
+          },
+          "goal": {
+            "en": "Be right 7 times of 10.",
+            "ar": "توقعك صح في 7 من 10."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "A jungle route without wasted time.",
+              "ar": "مسار جانجل من غير تضييع وقت."
+            },
+            {
+              "en": "Always S1 before the ultimate.",
+              "ar": "S1 قبل الألتميت دايماً."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Choose lanes by health, not distance.",
+              "ar": "تختار اللاين حسب الدم مش القرب."
+            },
+            {
+              "en": "Secure Turtle with Retribution.",
+              "ar": "تأمّن Turtle بالريتري."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Wait for control skills, then enter.",
+              "ar": "تستنى التحكم يتصرف وبعدها تدخل."
+            },
+            {
+              "en": "Get out alive after the kill.",
+              "ar": "تخرج حي بعد الكيل."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Predict the enemy jungler.",
+              "ar": "تتوقع مكان جانجلر الخصم."
+            },
+            {
+              "en": "Make the carry play scared all game.",
+              "ar": "تجبر الكاري يلعب خايف طول الجيم."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "gusion",
+      "gameVersionId": "2.2.23",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "assassin",
+        "lane": "jungle",
+        "playstyles": [
+          "burst"
+        ],
+        "summary": {
+          "en": "The fastest magic combo: 10 daggers in a second if your fingers are clean, nothing if they are not.",
+          "ar": "أسرع كومبو سحري: 10 خناجر في ثانية لو صوابعك مظبوطة، وصفر ضرر لو اتلخبطت."
+        },
+        "spikes": {
+          "early": {
+            "power": 3,
+            "note": {
+              "en": "The short combo hurts from level 2, but going in and out needs care.",
+              "ar": "الكومبو القصير بيوجع من المستوى 2، بس الدخول والخروج محتاجين حذر."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "With the ultimate you throw and recall twice: your highest damage.",
+              "ar": "مع الألتميت بترمي وتسحب الخناجر مرتين، وده أعلى ضرر ليك."
+            }
+          },
+          "late": {
+            "power": 3,
+            "note": {
+              "en": "Any control mid-combo ends you, and carries are surrounded.",
+              "ar": "أي تحكم عليك وسط الكومبو بينهيك، والكاري بيبقى متحاوط."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "Very weak once caught: Kaja, Khufra and Lolita are your worst matchups.",
+            "ar": "ضعيف جداً لو اتمسك: كاجا وخوفرا ولوليتا أسوأ ناس ليك."
+          },
+          {
+            "en": "If the daggers miss on the way out or back, half the damage is gone.",
+            "ar": "لو الخناجر ماصابتش في الذهاب والرجوع الضرر بيروح النص."
+          },
+          {
+            "en": "Needs more finger practice than any hero on this list.",
+            "ar": "محتاج تدريب صوابع أكتر من أي بطل في القايمة دي."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Stay in the jungle until your first full clear, and show in a lane only if the target is far forward.",
+            "ar": "خليك في الجانجل لحد ما تخلص أول دورة، واظهر في لاين بس لو الهدف متقدم."
+          },
+          "farm": {
+            "en": "Throw S2 so the daggers cross the whole camp, then recall them from the other side.",
+            "ar": "ارمي S2 بحيث الخناجر تعدي على الكامب كله، وبعدها اسحبها من الناحية التانية."
+          },
+          "rotation": {
+            "en": "After level 4 start with mid: a short lane and a soft target.",
+            "ar": "بعد المستوى 4 ابدأ بالميد: لاين قصير والهدف طري."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Show in a far lane just before Turtle and the enemy splits up.",
+            "ar": "اظهر في لاين بعيد قبل Turtle بشوية، والخصم هيقسم نفسه."
+          },
+          "teamfight": {
+            "en": "Let your tank start. Enter from behind onto the mage and keep the second press of your ultimate to leave.",
+            "ar": "استنى التانك بتاعك يبدأ. ادخل من ورا وعينك على الميدج، واحتفظ بالضغطة التانية من الألتميت للخروج."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Move only in fog. If they can see you, you are no threat.",
+            "ar": "امشي في الضلمة بس. لو الخصم شايفك يبقى مفيش خطر منك."
+          },
+          "winCondition": {
+            "en": "One kill from fog on the marksman before Lord.",
+            "ar": "كيل واحد من الضباب على الـ Marksman قبل Lord."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "blink-dagger",
+          "level": "basic",
+          "name": {
+            "en": "Mark and blink",
+            "ar": "علامة وانتقال"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "s1",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "Quick trade: mark, throw, blink behind, recall.",
+            "ar": "تبادل سريع في اللاين: علّم الهدف، ارمي، انتقل وراه، واسحب."
+          }
+        },
+        {
+          "id": "safe-throw",
+          "level": "basic",
+          "name": {
+            "en": "Safe damage",
+            "ar": "ضرر من بعيد"
+          },
+          "steps": [
+            "s2",
+            "s2",
+            "s1"
+          ],
+          "when": {
+            "en": "When going in is dangerous: throw and recall from where you stand.",
+            "ar": "لما الدخول خطر: ارمي واسحب من مكانك."
+          }
+        },
+        {
+          "id": "ten-daggers",
+          "level": "advanced",
+          "name": {
+            "en": "Ten daggers",
+            "ar": "العشر خناجر"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "s1",
+            "ultimate",
+            "s2",
+            "s2",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "The full combo on a soft target: the ultimate resets your skills and the last recall brings every dagger.",
+            "ar": "الكومبو الكامل على هدف طري: الألتميت بيرجّع المهارات، والسحبة الأخيرة بترجع كل الخناجر."
+          }
+        },
+        {
+          "id": "dash-out",
+          "level": "advanced",
+          "name": {
+            "en": "Kill and leave",
+            "ar": "كيل وخروج"
+          },
+          "steps": [
+            "s2",
+            "ultimate",
+            "s2",
+            "s2",
+            "s1",
+            "s1",
+            "ultimate"
+          ],
+          "when": {
+            "en": "Start from fog and keep the second ultimate press to escape.",
+            "ar": "ابدأ من الضباب واحتفظ بالضغطة التانية من الألتميت للهروب."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "short-chain",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Short combo",
+            "ar": "الكومبو القصير"
+          },
+          "how": {
+            "en": "Slowly at first; add speed once you stop making mistakes.",
+            "ar": "ببطء الأول، وزوّد السرعة لما تبطل تغلط."
+          },
+          "goal": {
+            "en": "15 in a row with no wrong press.",
+            "ar": "15 ورا بعض من غير ضغطة غلط."
+          },
+          "comboId": "blink-dagger"
+        },
+        {
+          "id": "recall-line",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "positioning",
+          "title": {
+            "en": "Recall line",
+            "ar": "خط الرجوع"
+          },
+          "how": {
+            "en": "After throwing, move so the target is between you and the daggers.",
+            "ar": "بعد الرمي اتحرك عشان الهدف يبقى بينك وبين الخناجر."
+          },
+          "goal": {
+            "en": "Daggers hit both ways 10 of 12.",
+            "ar": "الخناجر تصيب رايح جاي 10 من 12."
+          }
+        },
+        {
+          "id": "full-chain",
+          "level": "intermediate",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Full ten daggers",
+            "ar": "العشر خناجر كاملة"
+          },
+          "how": {
+            "en": "Record yourself and find which press is late.",
+            "ar": "سجّل نفسك وشوف أنهي ضغطة بتتأخر."
+          },
+          "goal": {
+            "en": "10 times in one session.",
+            "ar": "10 مرات في جلسة واحدة."
+          },
+          "comboId": "ten-daggers"
+        },
+        {
+          "id": "clear-angle",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "farm",
+          "title": {
+            "en": "Angled clear",
+            "ar": "جانجل بالزاوية"
+          },
+          "how": {
+            "en": "One recall per camp that crosses every monster.",
+            "ar": "كل كامب بسحبة واحدة تعدي على كل الوحوش."
+          },
+          "goal": {
+            "en": "More farm than the enemy jungler at minute 6.",
+            "ar": "فارم أعلى من جانجلر الخصم عند الدقيقة 6."
+          }
+        },
+        {
+          "id": "exit-saved",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Keep your exit",
+            "ar": "احتفظ بالخروج"
+          },
+          "how": {
+            "en": "Use the second ultimate press only to leave.",
+            "ar": "ماتستخدمش الضغطة التانية من الألتميت غير للخروج."
+          },
+          "goal": {
+            "en": "Die fewer than 4 times in 3 games in a row.",
+            "ar": "تموت أقل من 4 مرات في 3 جيمات متتالية."
+          },
+          "comboId": "dash-out"
+        },
+        {
+          "id": "fog-paths",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "map",
+          "title": {
+            "en": "Fog paths",
+            "ar": "طرق من الضباب"
+          },
+          "how": {
+            "en": "Before each entry ask: did they see me in the last 5 seconds?",
+            "ar": "قبل كل دخول اسأل نفسك: شافوني في آخر 5 ثواني؟"
+          },
+          "goal": {
+            "en": "7 of 10 entries unseen.",
+            "ar": "7 من 10 دخولات من غير ما تتشاف."
+          }
+        },
+        {
+          "id": "moving-target",
+          "level": "master",
+          "mode": "classic",
+          "focus": "combo",
+          "title": {
+            "en": "Combo on a moving target",
+            "ar": "كومبو على هدف بيتحرك"
+          },
+          "how": {
+            "en": "Play against fast heroes and finish the whole combo without stopping.",
+            "ar": "العب ضد أبطال سريعة ونفذ الكومبو كامل من غير وقفة."
+          },
+          "goal": {
+            "en": "3 kills with the full combo in one game.",
+            "ar": "3 كيلات كاملة بالكومبو الطويل في جيم واحد."
+          },
+          "comboId": "ten-daggers"
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "The short combo without thinking.",
+              "ar": "الكومبو القصير من غير تفكير."
+            },
+            {
+              "en": "Daggers hit on the way back.",
+              "ar": "الخناجر تصيب في الرجوع."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Ten daggers on a still target.",
+              "ar": "العشر خناجر على هدف ثابت."
+            },
+            {
+              "en": "Know whom never to jump.",
+              "ar": "تعرف الأهداف اللي ماتدخلش عليها."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Enter from fog and leave with the ultimate.",
+              "ar": "تدخل من الضباب وتخرج بالألتميت."
+            },
+            {
+              "en": "Wait for dangerous control skills.",
+              "ar": "تستنى مهارات التحكم الخطيرة تتصرف."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "The full combo on an escaping target.",
+              "ar": "الكومبو كامل على هدف بيهرب."
+            },
+            {
+              "en": "Decide mid-combo to finish or leave.",
+              "ar": "تقرر في نص الكومبو تكمل ولا تخرج."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "ling",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "assassin",
+        "lane": "jungle",
+        "playstyles": [
+          "burst",
+          "split_push"
+        ],
+        "summary": {
+          "en": "You live on walls: you choose the target, the time and the direction, and the enemy never knows where you land.",
+          "ar": "بتعيش على الحيطان: تختار الهدف والوقت والاتجاه، والخصم مايعرفش هتنزل منين."
+        },
+        "spikes": {
+          "early": {
+            "power": 2,
+            "note": {
+              "en": "You need energy and items, so the first four minutes are only farm.",
+              "ar": "محتاج طاقة ومعدات، فأول 4 دقايق فارم وبس."
+            }
+          },
+          "mid": {
+            "power": 4,
+            "note": {
+              "en": "With two items a soft target dies to one landing.",
+              "ar": "أول أيتمين بيخلوا الهدف الطري يموت من نزلة واحدة."
+            }
+          },
+          "late": {
+            "power": 5,
+            "note": {
+              "en": "Your crits let you kill a carry and take a tower in the same minute.",
+              "ar": "الكريتيكال بيخليك تخلص الكاري وتضغط برج في نفس الدقيقة."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "Your energy runs out if you leave the wall too often.",
+            "ar": "طاقتك بتخلص لو نزلت كتير من على الحيطة."
+          },
+          {
+            "en": "Targeted control like Saber and Franco ends you.",
+            "ar": "التحكم المباشر زي سيبر وفرانكو بينهيك."
+          },
+          {
+            "en": "Fall behind in farm and you stay weak for a long time.",
+            "ar": "لو اتأخرت في الفارم بتفضل ضعيف وقت طويل."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Move wall to wall between camps, and never wait on the ground.",
+            "ar": "انتقل من حيطة لحيطة بين الكامبات، وماتقفش على الأرض وإنت مستني."
+          },
+          "farm": {
+            "en": "Weave basic attacks between uses of S2 to save energy.",
+            "ar": "اضرب هجمات عادية بين كل S2 والتانية عشان توفر طاقة."
+          },
+          "rotation": {
+            "en": "Make your first rotation after the ultimate, to a lane with a wall nearby to escape on.",
+            "ar": "أول روتيشن بعد الألتميت، على لاين فيه حيطة قريبة تهرب عليها."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Take Turtle while the enemy is busy elsewhere. You are the fastest to arrive, not the strongest to fight.",
+            "ar": "خد Turtle والخصم مشغول بلاين تاني. إنت أسرع واحد يوصل، مش أقوى واحد يحارب."
+          },
+          "teamfight": {
+            "en": "Watch the first two seconds from the wall and drop when the mage has used their control.",
+            "ar": "اتفرج على أول ثانيتين من فوق الحيطة، وانزل لما الميدج يصرف التحكم."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "If your team can defend, push a far lane; if Lord is coming, return early.",
+            "ar": "لو فريقك بيدافع اضغط لاين بعيد، ولو Lord نازل ارجع بدري."
+          },
+          "winCondition": {
+            "en": "One clean drop on the marksman, then towers before they respawn.",
+            "ar": "نزلة نضيفة على الـ Marksman، وبعدها أبراج قبل ما يرجع."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "wall-strike",
+          "level": "basic",
+          "name": {
+            "en": "Drop and strike",
+            "ar": "نزلة وضربة"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "basic",
+            "basic"
+          ],
+          "when": {
+            "en": "The basic drop from a wall onto a lone target.",
+            "ar": "الكومبو الأساسي من الحيطة على هدف لوحده."
+          }
+        },
+        {
+          "id": "ground-weave",
+          "level": "basic",
+          "name": {
+            "en": "Ground weave",
+            "ar": "ضرب على الأرض"
+          },
+          "steps": [
+            "s2",
+            "basic",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "In the jungle, or on a low target when you want to save energy.",
+            "ar": "في الجانجل، أو لما الهدف خلصان ومحتاج توفر طاقة."
+          }
+        },
+        {
+          "id": "tempest-dive",
+          "level": "advanced",
+          "name": {
+            "en": "Tempest dive",
+            "ar": "العاصفة"
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "basic",
+            "ultimate",
+            "s2",
+            "s2",
+            "basic"
+          ],
+          "when": {
+            "en": "Full fight: the ultimate protects you from control. Collect the swords on the ground to refresh S2.",
+            "ar": "فايت كامل: الألتميت بيحصنك من التحكم، ولم السيوف اللي على الأرض عشان ترجّع الـ S2."
+          }
+        },
+        {
+          "id": "storm-escape",
+          "level": "advanced",
+          "name": {
+            "en": "Storm escape",
+            "ar": "عاصفة للهروب"
+          },
+          "steps": [
+            "ultimate",
+            "s2",
+            "s1"
+          ],
+          "when": {
+            "en": "You are trapped: the ultimate avoids the control, then reach the nearest wall.",
+            "ar": "اتحاصرت: الألتميت يصد التحكم وبعدها أقرب حيطة."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "wall-hop",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "map",
+          "title": {
+            "en": "Wall lap",
+            "ar": "لفة على الحيطان"
+          },
+          "how": {
+            "en": "Cross the whole jungle wall to wall without touching the ground.",
+            "ar": "لف الجانجل كله من حيطة لحيطة من غير ما تلمس الأرض."
+          },
+          "goal": {
+            "en": "3 full laps without running out of energy.",
+            "ar": "لفة كاملة 3 مرات من غير ما الطاقة تخلص."
+          }
+        },
+        {
+          "id": "drop-chain",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Clean drop",
+            "ar": "نزلة مظبوطة"
+          },
+          "how": {
+            "en": "Land so S2 passes through the target, not beside it.",
+            "ar": "انزل بحيث S2 يعدي من الهدف مش جنبه."
+          },
+          "goal": {
+            "en": "12 of 15.",
+            "ar": "12 من 15."
+          },
+          "comboId": "wall-strike"
+        },
+        {
+          "id": "energy-clear",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "farm",
+          "title": {
+            "en": "Clear without going empty",
+            "ar": "جانجل من غير ما تفضى طاقتك"
+          },
+          "how": {
+            "en": "Watch the energy bar and stop using S2 before it empties.",
+            "ar": "راقب شريط الطاقة ووقف S2 قبل ما يخلص."
+          },
+          "goal": {
+            "en": "Stay above a quarter of your energy for the first 4 minutes.",
+            "ar": "تفضل فوق ربع الطاقة أول 4 دقايق."
+          }
+        },
+        {
+          "id": "sword-pickup",
+          "level": "intermediate",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Collect the swords",
+            "ar": "لم السيوف"
+          },
+          "how": {
+            "en": "After the ultimate, plan your path over the swords before moving.",
+            "ar": "بعد الألتميت ارسم طريقك على السيوف قبل ما تتحرك."
+          },
+          "goal": {
+            "en": "Collect 3 or more swords 8 of 10.",
+            "ar": "تلم 3 سيوف أو أكتر 8 من 10."
+          },
+          "comboId": "tempest-dive"
+        },
+        {
+          "id": "patience",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Two seconds of patience",
+            "ar": "ثانيتين صبر"
+          },
+          "how": {
+            "en": "In every fight wait for at least one control skill to be used.",
+            "ar": "في كل فايت استنى مهارة تحكم واحدة على الأقل تتصرف."
+          },
+          "goal": {
+            "en": "Die in the first 5 seconds fewer than twice a game.",
+            "ar": "تموت في أول 5 ثواني أقل من مرتين في الجيم."
+          }
+        },
+        {
+          "id": "ult-dodge",
+          "level": "pro",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "Ultimate as a shield",
+            "ar": "الألتميت كدرع"
+          },
+          "how": {
+            "en": "Use it as the skill arrives, not before.",
+            "ar": "استخدمه في لحظة وصول المهارة مش قبلها."
+          },
+          "goal": {
+            "en": "Avoid 5 control skills in 3 games.",
+            "ar": "تتفادى 5 مهارات تحكم في 3 جيمات."
+          },
+          "comboId": "storm-escape"
+        },
+        {
+          "id": "split-clock",
+          "level": "master",
+          "mode": "ranked",
+          "focus": "map",
+          "title": {
+            "en": "Split clock",
+            "ar": "ساعة الضغط"
+          },
+          "how": {
+            "en": "Push a far lane and be back at Lord 15 seconds before it spawns.",
+            "ar": "اضغط لاين بعيد وارجع لـ Lord قبل ما ينزل بـ 15 ثانية."
+          },
+          "goal": {
+            "en": "One or more towers without missing an objective in 3 games.",
+            "ar": "برج أو أكتر من غير ما تفوت هدف في 3 جيمات."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Move across walls without dropping.",
+              "ar": "تتنقل على الحيطان من غير ما تقع."
+            },
+            {
+              "en": "Attack after every S2.",
+              "ar": "تضرب هجمة بعد كل S2."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Manage energy all game.",
+              "ar": "تدير الطاقة طول الجيم."
+            },
+            {
+              "en": "Collect the ultimate's swords.",
+              "ar": "تلم سيوف الألتميت."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Choose the moment to drop.",
+              "ar": "تختار لحظة النزول."
+            },
+            {
+              "en": "Dodge control with the ultimate.",
+              "ar": "تتفادى التحكم بالألتميت."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Split pressure and objectives together.",
+              "ar": "ضغط وأهداف في نفس الوقت."
+            },
+            {
+              "en": "Drop, kill, and back on the wall.",
+              "ar": "نزلة وكيل ورجوع على الحيطة."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "eudora",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "mage",
+        "lane": "mid",
+        "playstyles": [
+          "burst",
+          "pick_off"
+        ],
+        "summary": {
+          "en": "The simplest burst in the game: stun with S2 and detonate. The secret is the bush, not the fingers.",
+          "ar": "أسهل Burst في اللعبة: ثبّت بالـ S2 وفجّر. السر في الحشيش مش في الصوابع."
+        },
+        "spikes": {
+          "early": {
+            "power": 3,
+            "note": {
+              "en": "You win most trades if the ball lands first.",
+              "ar": "بتكسب أغلب التبادلات لو الكرة صابت الأول."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "The full combo removes soft targets before they move.",
+              "ar": "الكومبو كامل بيخلص الأهداف الطرية قبل ما تتحرك."
+            }
+          },
+          "late": {
+            "power": 3,
+            "note": {
+              "en": "Tanks survive, so save everything for one chosen target.",
+              "ar": "التانكات بتستحمل، فلازم تختار هدف واحد وتوفريله كل حاجة."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "No escape except Flicker.",
+            "ar": "مفيش عندها أي مهارة هروب غير Flicker."
+          },
+          {
+            "en": "Short range for a mage, so bad positioning kills you.",
+            "ar": "مداها قصير بالنسبة لميدج، فمكانك الغلط بيموتك."
+          },
+          {
+            "en": "Ling, Atlas and Aurora are dangerous for her.",
+            "ar": "لينج وأطلس وأورورا خطر عليها."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Play on the lane side near your bush, halfway to your tower.",
+            "ar": "العب على طرف اللاين القريب من حشيشك، وخليك في نص المسافة لبرجك."
+          },
+          "farm": {
+            "en": "S1 on the back minions first, then finish with basic attacks.",
+            "ar": "S1 على المينيونز اللي ورا الأول، وبعدها كمل بهجمات عادية."
+          },
+          "rotation": {
+            "en": "Clear the wave, enter the river bush and wait for whoever crosses.",
+            "ar": "بعد تنضيف الموجة ادخل حشيش النهر واستنى أي حد معدي."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Hold a bush beside Turtle. The first player in takes the combo.",
+            "ar": "اقف في حشيش جنب Turtle. أول لاعب يدخل ياخد الكومبو."
+          },
+          "teamfight": {
+            "en": "Combo only the carry or the jungler. Spend it on the tank and the fight happens without you.",
+            "ar": "الكومبو على الكاري أو الجانجلر بس. لو صرفته على التانك يبقى الفايت من غيرك."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Never walk ahead of your team. You are the surprise, not the scout.",
+            "ar": "ماتمشيش قدام فريقك أبداً. إنت مفاجأة، مش كشّاف."
+          },
+          "winCondition": {
+            "en": "One player gone in a second, right before Lord.",
+            "ar": "لاعب واحد يختفي في ثانية قبل Lord."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "stun-burst",
+          "level": "basic",
+          "name": {
+            "en": "Stun and burst",
+            "ar": "تثبيت وتفجير"
+          },
+          "steps": [
+            "s2",
+            "s1",
+            "ultimate",
+            "basic"
+          ],
+          "when": {
+            "en": "The standard order: the stun guarantees the rest, and the mark strengthens the ultimate.",
+            "ar": "الترتيب الأساسي: التثبيت بيضمن الباقي، والعلامة بتزود الألتميت."
+          }
+        },
+        {
+          "id": "wave-poke",
+          "level": "basic",
+          "name": {
+            "en": "Poke past the wave",
+            "ar": "ضربة من ورا الموجة"
+          },
+          "steps": [
+            "s1",
+            "basic",
+            "s2"
+          ],
+          "when": {
+            "en": "In lane while the ultimate is down and you want space.",
+            "ar": "في اللاين لما الألتميت مش جاهز وعايز تبعد الخصم."
+          }
+        },
+        {
+          "id": "flicker-shock",
+          "level": "advanced",
+          "name": {
+            "en": "Flicker shock",
+            "ar": "فليكر وصدمة"
+          },
+          "steps": [
+            "spell:flicker",
+            "s2",
+            "ultimate",
+            "s1"
+          ],
+          "when": {
+            "en": "The target is two steps out of range and not at full health.",
+            "ar": "الهدف برا المدى بخطوتين ودمه مش كامل."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "order-drill",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "The order by heart",
+            "ar": "الترتيب من غير تفكير"
+          },
+          "how": {
+            "en": "S2, then S1, then ultimate, without looking at the buttons.",
+            "ar": "S2 وبعدها S1 وبعدها الألتميت، من غير ما تبص على الزراير."
+          },
+          "goal": {
+            "en": "20 in a row.",
+            "ar": "20 ورا بعض."
+          },
+          "comboId": "stun-burst"
+        },
+        {
+          "id": "range-feel",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "positioning",
+          "title": {
+            "en": "Feel your range",
+            "ar": "احساس بالمدى"
+          },
+          "how": {
+            "en": "Stand at the last point S2 reaches, step away and return.",
+            "ar": "اقف على آخر نقطة S2 بيوصل منها، وابعد وارجع."
+          },
+          "goal": {
+            "en": "Find the right distance 9 of 10.",
+            "ar": "تقف على المدى الصح 9 من 10."
+          }
+        },
+        {
+          "id": "wave-two",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "farm",
+          "title": {
+            "en": "Two-skill wave",
+            "ar": "موجة بمهارتين"
+          },
+          "how": {
+            "en": "Clear with as few skills as you can and return to the bush.",
+            "ar": "نضف الموجة بأقل مهارات وارجع للحشيش."
+          },
+          "goal": {
+            "en": "Miss no more than two waves by minute 8.",
+            "ar": "ماتفوتكش أكتر من موجتين لحد الدقيقة 8."
+          }
+        },
+        {
+          "id": "bush-wait",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "map",
+          "title": {
+            "en": "Bush patience",
+            "ar": "صبر في الحشيش"
+          },
+          "how": {
+            "en": "Enter a bush unseen and wait 10 seconds before moving.",
+            "ar": "ادخل حشيش من غير ما حد يشوفك واستنى 10 ثواني قبل ما تتحرك."
+          },
+          "goal": {
+            "en": "3 kills from bushes in one game.",
+            "ar": "3 كيلات من الحشيش في جيم واحد."
+          }
+        },
+        {
+          "id": "flicker-range",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "timing",
+          "title": {
+            "en": "Flicker into ball",
+            "ar": "فليكر وكرة"
+          },
+          "how": {
+            "en": "Flicker and S2 as if they were one button.",
+            "ar": "فليكر وS2 كأنهم زرار واحد."
+          },
+          "goal": {
+            "en": "9 of 10.",
+            "ar": "9 من 10."
+          },
+          "comboId": "flicker-shock"
+        },
+        {
+          "id": "right-target",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "The right target",
+            "ar": "الهدف الصح"
+          },
+          "how": {
+            "en": "Name your target before each fight and change it only if they die.",
+            "ar": "قبل كل فايت قول اسم الهدف، وماتغيرهوش إلا لو مات."
+          },
+          "goal": {
+            "en": "70% of ultimates on the carry or jungler over 5 games.",
+            "ar": "70% من ألتميتاتك على الكاري أو الجانجلر في 5 جيمات."
+          }
+        },
+        {
+          "id": "never-first",
+          "level": "master",
+          "mode": "replay",
+          "focus": "positioning",
+          "title": {
+            "en": "Review your deaths",
+            "ar": "مراجعة الموتات"
+          },
+          "how": {
+            "en": "In the replay stop at each death: who from your team was ahead of you?",
+            "ar": "في الإعادة وقف عند كل موتة: مين كان قدامك من فريقك؟"
+          },
+          "goal": {
+            "en": "2 games without dying ahead of your team.",
+            "ar": "جيمين من غير موتة وإنت قدام فريقك."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "The combo order without mistakes.",
+              "ar": "ترتيب الكومبو من غير غلط."
+            },
+            {
+              "en": "Know your exact range.",
+              "ar": "تعرف مداك بالظبط."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Clear the wave and vanish.",
+              "ar": "تنضف الموجة وتختفي."
+            },
+            {
+              "en": "Hunt from bushes.",
+              "ar": "تصيد من الحشيش."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Flicker and combo in one moment.",
+              "ar": "فليكر وكومبو في لحظة."
+            },
+            {
+              "en": "Never spend the combo on a tank.",
+              "ar": "ماتصرفش الكومبو على تانك."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Being unseen closes half the map.",
+              "ar": "وجودك المخفي بيقفل نص الخريطة."
+            },
+            {
+              "en": "Predict who will pass and when.",
+              "ar": "تتوقع مين هيعدي وإمتى."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "angela",
+      "gameVersionId": "2.2.23",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "support",
+        "lane": "roam",
+        "playstyles": [
+          "peel",
+          "engage"
+        ],
+        "summary": {
+          "en": "You play through someone else's body: a shield from anywhere on the map, and control while attached.",
+          "ar": "بتلعب بجسم حد تاني: درع من أي مكان في الخريطة، وتثبيت وإنت راكب عليه."
+        },
+        "spikes": {
+          "early": {
+            "power": 3,
+            "note": {
+              "en": "The S2 string wins any lane if the enemy has no escape.",
+              "ar": "خيط S2 بيكسب أي لاين لو الخصم مالوش هروب."
+            }
+          },
+          "mid": {
+            "power": 5,
+            "note": {
+              "en": "Your ultimate turns a fight in a lane you are not in.",
+              "ar": "الألتميت بيقلب فايت في لاين إنت مش فيه."
+            }
+          },
+          "late": {
+            "power": 4,
+            "note": {
+              "en": "A carry diving with your shield and control is hard to stop.",
+              "ar": "كاري داخل بدرع وتثبيت منك صعب حد يوقفه."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "Very fragile when alone.",
+            "ar": "طرية جداً لما تكون لوحدك."
+          },
+          {
+            "en": "If your host dies, the attachment ends.",
+            "ar": "لو اللي راكب عليه مات الألتميت بينتهي."
+          },
+          {
+            "en": "Franco, Lolita and Estes reduce your impact.",
+            "ar": "فرانكو ولوليتا وإستيس بيقللوا تأثيرك."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Two steps behind your laner, throwing S1 constantly: it hurts enemies and heals allies.",
+            "ar": "ورا اللاينر بخطوتين، وارمي S1 باستمرار: بيوجع الخصم ويعالج حليفك."
+          },
+          "farm": {
+            "en": "Do not take last hits. Keep S1 charges for trades, not the wave.",
+            "ar": "ماتضربش آخر ضربة. احتفظ بشحنات S1 للتبادل مش للموجة."
+          },
+          "rotation": {
+            "en": "Walk with your jungler on the first gank and use S2 on whoever has no movement skill.",
+            "ar": "امشي مع الجانجلر في أول جانك، وS2 على اللي مالوش مهارة حركة."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Stay safe near Turtle and hold the ultimate for whoever goes in first.",
+            "ar": "اقف في مكان آمن قريب من Turtle، وجهز الألتميت للي هيدخل الأول."
+          },
+          "teamfight": {
+            "en": "Attach to the one who dives: a fighter or an assassin. From there: three or four S1, then S2.",
+            "ar": "اركب على اللي بيدخل: مقاتل أو قاتل. من فوقه: 3 أو 4 من S1 وبعدها S2."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Have the ultimate ready before any move on Lord, even if you must wait.",
+            "ar": "الألتميت متوفر قبل أي حركة على Lord، حتى لو هتستنوا شوية."
+          },
+          "winCondition": {
+            "en": "Turn your strongest teammate into someone who does not die for 20 seconds.",
+            "ar": "تحول أقوى لاعب في فريقك لحد مابيموتش 20 ثانية."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "stack-string",
+          "level": "basic",
+          "name": {
+            "en": "Marks and string",
+            "ar": "علامات وخيط"
+          },
+          "steps": [
+            "s1",
+            "s1",
+            "s1",
+            "s2"
+          ],
+          "when": {
+            "en": "Each mark adds damage and slow, so the target cannot break the string.",
+            "ar": "كل علامة بتزود ضرر الخيط وبتبطأ الهدف، فمايقدرش يقطعه."
+          }
+        },
+        {
+          "id": "string-heal",
+          "level": "basic",
+          "name": {
+            "en": "String and heal",
+            "ar": "خيط وعلاج"
+          },
+          "steps": [
+            "s2",
+            "s1",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "In lane: open with the string if the target is close, and pass S1 through your ally.",
+            "ar": "في اللاين: ابدأ بالخيط لو الهدف قريب، وS1 يعدي على حليفك."
+          }
+        },
+        {
+          "id": "guard-dive",
+          "level": "advanced",
+          "name": {
+            "en": "Attached dive",
+            "ar": "ركوب وهجوم"
+          },
+          "steps": [
+            "ultimate",
+            "s1",
+            "s1",
+            "s1",
+            "s2"
+          ],
+          "when": {
+            "en": "Your ally dives: the shield protects them while you hold their target.",
+            "ar": "حليفك داخل: الدرع بيحميه وإنت بتثبت هدفه."
+          }
+        },
+        {
+          "id": "flicker-save",
+          "level": "advanced",
+          "name": {
+            "en": "Save yourself",
+            "ar": "إنقاذ نفسك"
+          },
+          "steps": [
+            "s2",
+            "spell:flicker",
+            "ultimate"
+          ],
+          "when": {
+            "en": "An assassin is on you: string them, get away, and attach to a safe ally.",
+            "ar": "قاتل عليك: خيط، ابعد، واركب على أقرب حليف آمن."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "wave-aim",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "S1 aim",
+            "ar": "تصويب S1"
+          },
+          "how": {
+            "en": "Throw at a moving target from maximum range.",
+            "ar": "ارمي على هدف بيتحرك من أقصى المدى."
+          },
+          "goal": {
+            "en": "20 of 25.",
+            "ar": "20 من 25."
+          }
+        },
+        {
+          "id": "marks-first",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Marks before the string",
+            "ar": "علامات قبل الخيط"
+          },
+          "how": {
+            "en": "At least 3 marks before S2.",
+            "ar": "3 علامات على الأقل قبل ما ترمي S2."
+          },
+          "goal": {
+            "en": "The string completes and holds 8 of 10.",
+            "ar": "الخيط يكمل ويثبت 8 من 10."
+          },
+          "comboId": "stack-string"
+        },
+        {
+          "id": "map-glance",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "map",
+          "title": {
+            "en": "Eyes on the map",
+            "ar": "عين على الخريطة"
+          },
+          "how": {
+            "en": "Look at the map every 5 seconds once the ultimate is ready.",
+            "ar": "بص على الخريطة كل 5 ثواني من أول ما الألتميت يفتح."
+          },
+          "goal": {
+            "en": "One ultimate that saves a far lane in each of 3 games.",
+            "ar": "ألتميت واحد ينقذ لاين بعيد في كل جيم من 3."
+          }
+        },
+        {
+          "id": "host-choice",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "Who to attach to",
+            "ar": "مين تركب عليه"
+          },
+          "how": {
+            "en": "Before the fight decide who will dive, not who is low.",
+            "ar": "قبل الفايت حدد مين هيدخل، مش مين دمه قليل."
+          },
+          "goal": {
+            "en": "Stay attached for the full time in half of the fights.",
+            "ar": "تفضل راكب المدة كلها في نص الفايتات."
+          }
+        },
+        {
+          "id": "attached-rhythm",
+          "level": "pro",
+          "mode": "classic",
+          "focus": "combo",
+          "title": {
+            "en": "Attached rhythm",
+            "ar": "إيقاع وإنت راكب"
+          },
+          "how": {
+            "en": "S1 whenever it is ready, and S2 on your ally's target.",
+            "ar": "S1 أول ما يجهز، وS2 على نفس هدف حليفك."
+          },
+          "goal": {
+            "en": "A successful hold in 6 of 10 attachments.",
+            "ar": "تثبيت ناجح في 6 من 10 ركوبات."
+          },
+          "comboId": "guard-dive"
+        },
+        {
+          "id": "stay-alive",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "positioning",
+          "title": {
+            "en": "Never die first",
+            "ar": "ماتموتش الأول"
+          },
+          "how": {
+            "en": "Avoid unseen bushes and keep an ally between you and the enemy.",
+            "ar": "ابعد عن أي حشيش مش مكشوف وخلي حليف بينك وبين الخصم."
+          },
+          "goal": {
+            "en": "Not the first to die in 8 of 10 fights.",
+            "ar": "مش أول واحد يموت في 8 من 10 فايتات."
+          }
+        },
+        {
+          "id": "early-guard",
+          "level": "master",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Shield before the damage",
+            "ar": "درع قبل الضرر"
+          },
+          "how": {
+            "en": "Start the ultimate when your ally decides to dive, not when they are low.",
+            "ar": "ابدأ الألتميت لما حليفك يقرر يدخل، مش لما دمه يقل."
+          },
+          "goal": {
+            "en": "The shield arrives before the damage 7 of 10.",
+            "ar": "الدرع يوصل قبل الضرر في 7 من 10."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Land S1 from range.",
+              "ar": "S1 يصيب من بعيد."
+            },
+            {
+              "en": "Finish the string after marks.",
+              "ar": "تكمل الخيط بعد العلامات."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Watch the map for your ultimate.",
+              "ar": "تراقب الخريطة للألتميت."
+            },
+            {
+              "en": "Choose the right ally.",
+              "ar": "تختار الحليف الصح."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Constant damage and control while attached.",
+              "ar": "ضرر وتثبيت مستمر وإنت راكب."
+            },
+            {
+              "en": "Survive without protection.",
+              "ar": "تعيش من غير حماية."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "The shield lands before the hit.",
+              "ar": "الدرع يوصل قبل الضربة."
+            },
+            {
+              "en": "Your team attacks because you are ready.",
+              "ar": "تخلي فريقك يهاجم لأنك جاهز."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "miya",
+      "gameVersionId": "1.9.62",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "marksman",
+        "lane": "gold",
+        "playstyles": [
+          "scaling"
+        ],
+        "summary": {
+          "en": "Steady damage that grows with every item. Reach minute 12 with full farm and the fight is yours.",
+          "ar": "ضرر مستمر بيكبر مع كل أيتم. لو وصلت للدقيقة 12 بفارم كامل، الفايت بتاعك."
+        },
+        "spikes": {
+          "early": {
+            "power": 2,
+            "note": {
+              "en": "Safe farm for three minutes, and trades only while S1 is active.",
+              "ar": "أول 3 دقايق فارم آمن، والتبادل بس لما S1 يكون شغال."
+            }
+          },
+          "mid": {
+            "power": 3,
+            "note": {
+              "en": "Two attack-speed items let you take towers quickly.",
+              "ar": "أول أيتمين سرعة هجوم بيخلوك تاخد أبراج بسرعة."
+            }
+          },
+          "late": {
+            "power": 5,
+            "note": {
+              "en": "Split arrows hit the whole team if they let you stand.",
+              "ar": "الأسهم المتفرعة بتضرب الفريق كله لو سابوك واقف."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "No dash: the ultimate is your only escape.",
+            "ar": "مفيش اندفاع: الألتميت هو طريق الهروب الوحيد."
+          },
+          {
+            "en": "You need time to stack your passive.",
+            "ar": "محتاج وقت لحد ما البركة تتجمع."
+          },
+          {
+            "en": "Saber, Hayabusa and Franco hunt you.",
+            "ar": "سيبر وهايابوسا وفرانكو بيدوروا عليك."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Keep minions between you and the enemy, and stay near your tower if their roamer is missing.",
+            "ar": "بينك وبين الخصم دايماً مينيونز، وخليك قريب من برجك لو مش شايف الروم."
+          },
+          "farm": {
+            "en": "The last hit matters more than any trade. Use S1 on big waves when it is safe.",
+            "ar": "الضربة الأخيرة أهم من أي تبادل. S1 على الموجة الكبيرة لما تكون في أمان."
+          },
+          "rotation": {
+            "en": "Do not leave before the first tower, except for a Turtle on your side with the wave pushed.",
+            "ar": "ماتسيبش اللاين قبل أول برج، إلا لـ Turtle ناحيتك والموجة مزقوقة."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Take your first tower, then move to another one with your team.",
+            "ar": "خد برجك الأول وبعدها انقل لبرج تاني مع فريقك."
+          },
+          "teamfight": {
+            "en": "Hit the closest safe target, not the most important one. Use S2 on whoever approaches.",
+            "ar": "اضرب أقرب هدف آمن مش أهم هدف. S2 على اللي بيقرب منك."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Never walk without a tank. One death can cost Lord.",
+            "ar": "ماتمشيش من غير تانك. موتة واحدة ممكن تساوي Lord."
+          },
+          "winCondition": {
+            "en": "Stand and shoot for five full seconds in the last fight.",
+            "ar": "تفضل واقف وبتضرب 5 ثواني كاملة في الفايت الأخير."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "split-shot",
+          "level": "basic",
+          "name": {
+            "en": "Split shots",
+            "ar": "أسهم متفرعة"
+          },
+          "steps": [
+            "s1",
+            "basic",
+            "basic",
+            "basic"
+          ],
+          "when": {
+            "en": "Clearing waves or hitting several targets in a fight.",
+            "ar": "تنضيف الموجة أو ضرب أكتر من هدف في الفايت."
+          }
+        },
+        {
+          "id": "root-shot",
+          "level": "basic",
+          "name": {
+            "en": "Root and shoot",
+            "ar": "تثبيت وضرب"
+          },
+          "steps": [
+            "s2",
+            "s1",
+            "basic",
+            "basic"
+          ],
+          "when": {
+            "en": "Someone is close: throw so they stand in the centre of the circle.",
+            "ar": "حد قرّب منك: ارمي بحيث يبقى في نص الدايرة."
+          }
+        },
+        {
+          "id": "stealth-reset",
+          "level": "advanced",
+          "name": {
+            "en": "Vanish and reposition",
+            "ar": "اختفاء وتغيير مكان"
+          },
+          "steps": [
+            "s2",
+            "ultimate",
+            "basic",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "Mid-fight: vanish, change position, and keep shooting from another angle.",
+            "ar": "في نص الفايت: اختفي، غيّر مكانك، وكمل ضرب من زاوية تانية."
+          }
+        },
+        {
+          "id": "stealth-chase",
+          "level": "advanced",
+          "name": {
+            "en": "Chase",
+            "ar": "مطاردة"
+          },
+          "steps": [
+            "ultimate",
+            "basic",
+            "s1",
+            "basic",
+            "s2"
+          ],
+          "when": {
+            "en": "A target is running and nothing threatens you.",
+            "ar": "هدف بيهرب ومفيش خطر حواليك."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "last-hits",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "farm",
+          "title": {
+            "en": "Last hits",
+            "ar": "ضربات أخيرة"
+          },
+          "how": {
+            "en": "No skills, only basic attacks.",
+            "ar": "من غير مهارات، هجمات عادية بس."
+          },
+          "goal": {
+            "en": "30 minions of 35.",
+            "ar": "30 مينيون من 35."
+          }
+        },
+        {
+          "id": "move-shoot",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "positioning",
+          "title": {
+            "en": "Shoot and step",
+            "ar": "اضرب واتحرك"
+          },
+          "how": {
+            "en": "A small step after every attack without cancelling it.",
+            "ar": "خطوة صغيرة بعد كل هجمة من غير ما تلغيها."
+          },
+          "goal": {
+            "en": "One full minute without a cancelled attack.",
+            "ar": "دقيقة كاملة من غير هجمة ملغية."
+          }
+        },
+        {
+          "id": "safe-lane",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "positioning",
+          "title": {
+            "en": "Deathless lane",
+            "ar": "لاين من غير موت"
+          },
+          "how": {
+            "en": "Step back to the tower whenever their roamer leaves the map.",
+            "ar": "ارجع ناحية البرج كل ما الروم يختفي من الخريطة."
+          },
+          "goal": {
+            "en": "Do not die before minute 6 in 3 games.",
+            "ar": "ماتموتش قبل الدقيقة 6 في 3 جيمات."
+          }
+        },
+        {
+          "id": "root-centre",
+          "level": "intermediate",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Centre of the circle",
+            "ar": "نص الدايرة"
+          },
+          "how": {
+            "en": "Throw S2 ahead of a moving target.",
+            "ar": "ارمي S2 قدام هدف بيتحرك."
+          },
+          "goal": {
+            "en": "The root lands 8 of 12.",
+            "ar": "التثبيت يصيب 8 من 12."
+          },
+          "comboId": "root-shot"
+        },
+        {
+          "id": "front-to-back",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "positioning",
+          "title": {
+            "en": "Front to back",
+            "ar": "من الأقرب للأبعد"
+          },
+          "how": {
+            "en": "In fights hit the closest one who can reach you, and never walk into the enemy.",
+            "ar": "في الفايت اضرب أقرب واحد يقدر يوصلك، وماتدخلش لحد."
+          },
+          "goal": {
+            "en": "Top damage on your team in 3 of 5 games.",
+            "ar": "أعلى ضرر في فريقك في 3 من 5 جيمات."
+          }
+        },
+        {
+          "id": "saved-stealth",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Stealth to survive",
+            "ar": "الاختفاء للنجاة"
+          },
+          "how": {
+            "en": "Use the ultimate only when someone goes for you.",
+            "ar": "ماتستخدمش الألتميت غير لما حد يبدأ عليك."
+          },
+          "goal": {
+            "en": "Survive 5 attempts in 3 games.",
+            "ar": "تنجو من 5 محاولات في 3 جيمات."
+          },
+          "comboId": "stealth-reset"
+        },
+        {
+          "id": "five-seconds",
+          "level": "master",
+          "mode": "replay",
+          "focus": "positioning",
+          "title": {
+            "en": "The five seconds",
+            "ar": "الخمس ثواني"
+          },
+          "how": {
+            "en": "In the replay count how many seconds you were shooting in each big fight.",
+            "ar": "في الإعادة عد كام ثانية كنت بتضرب في كل فايت كبير."
+          },
+          "goal": {
+            "en": "5 seconds or more in most fights.",
+            "ar": "5 ثواني أو أكتر في أغلب الفايتات."
+          }
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "Last-hit without skills.",
+              "ar": "ضربات أخيرة من غير مهارات."
+            },
+            {
+              "en": "Attack while moving.",
+              "ar": "تضرب وإنت بتتحرك."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Survive the laning phase.",
+              "ar": "تعيش مرحلة اللاين."
+            },
+            {
+              "en": "Root whoever approaches.",
+              "ar": "تثبت الهدف اللي بيقرب."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Constant damage from behind your tank.",
+              "ar": "ضرر مستمر من ورا التانك."
+            },
+            {
+              "en": "Save stealth to survive.",
+              "ar": "توفر الاختفاء للنجاة."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Stand where the enemy must choose wrong.",
+              "ar": "تقف في مكان يخلي الخصم يغلط في اختياره."
+            },
+            {
+              "en": "Know when a fight is safe and step up.",
+              "ar": "تعرف إمتى الفايت بقى آمن وتتقدم."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heroId": "lesley",
+      "gameVersionId": "2.2.23",
+      "dataSource": "editorial",
+      "expertReviewed": false,
+      "tactical": {
+        "role": "marksman",
+        "lane": "gold",
+        "playstyles": [
+          "poke",
+          "scaling"
+        ],
+        "summary": {
+          "en": "A sniper: one heavy shot every few seconds instead of constant fire. Distance is your protection.",
+          "ar": "قناصة: طلقة قوية كل كام ثانية بدل ضرب مستمر. المسافة هي حمايتك."
+        },
+        "spikes": {
+          "early": {
+            "power": 3,
+            "note": {
+              "en": "Lethal Shot scares early, but you lose long trades.",
+              "ar": "الطلقة القاتلة بتخوّف من بدري، بس مش بتكسب تبادل طويل."
+            }
+          },
+          "mid": {
+            "power": 4,
+            "note": {
+              "en": "The ultimate finishes those who run from a nearby fight.",
+              "ar": "الألتميت بيخلص اللي بيهرب من فايت في لاين جنبك."
+            }
+          },
+          "late": {
+            "power": 5,
+            "note": {
+              "en": "With penetration items every shot takes a large part of a health bar.",
+              "ar": "مع معدات الاختراق كل طلقة بتاخد جزء كبير من الدم."
+            }
+          }
+        },
+        "weaknesses": [
+          {
+            "en": "Weak up close: there is a gap between heavy shots.",
+            "ar": "قريب منها بتبقى ضعيفة: مدتها بين الطلقات طويلة."
+          },
+          {
+            "en": "Any hero standing in the way blocks her ultimate.",
+            "ar": "أي بطل يقف قدام الهدف بيصد طلقات الألتميت."
+          },
+          {
+            "en": "Saber, Aldous and Leomord reach her.",
+            "ar": "سيبر وألدوس وليومورد بيوصلولها."
+          }
+        ]
+      },
+      "gameplan": {
+        "early": {
+          "positioning": {
+            "en": "Stand at the edge of your range, step in for the shot and step out.",
+            "ar": "اقف على آخر مداك، وادخل بخطوة للطلقة واطلع."
+          },
+          "farm": {
+            "en": "Any skill readies Lethal Shot, so use S1 to secure the siege minion.",
+            "ar": "أي مهارة بتجهز الطلقة القاتلة، فاستخدم S1 لضمان المينيون الكبير."
+          },
+          "rotation": {
+            "en": "Rotate rarely: if the next lane is fighting, your ultimate from where you stand is enough.",
+            "ar": "روتيشن قليل: لو لاين جنبك فيه فايت، الألتميت من مكانك يكفي."
+          }
+        },
+        "mid": {
+          "objectives": {
+            "en": "Hit whoever contests Turtle from far away, and never be first into the river.",
+            "ar": "من بعيد اضرب اللي بيتخانق على Turtle، وماتنزلش النهر الأول."
+          },
+          "teamfight": {
+            "en": "S1, shot, step away, repeat. S2 is for whoever reaches you, not for damage.",
+            "ar": "S1 وطلقة، وابعد، وكرر. S2 للي يوصلك مش للضرر."
+          }
+        },
+        "late": {
+          "priorities": {
+            "en": "Start every siege with ranged damage. An enemy at half health will not defend.",
+            "ar": "ابدأ أي حصار بضرر من بعيد. الخصم اللي نص دمه مش هيدافع."
+          },
+          "winCondition": {
+            "en": "Bring the carry low before the fight starts, and the result is already decided.",
+            "ar": "تنزّل دم الكاري قبل ما الفايت يبدأ، والفايت يبقى نتيجته معروفة."
+          }
+        }
+      },
+      "combos": [
+        {
+          "id": "camo-shot",
+          "level": "basic",
+          "name": {
+            "en": "Camouflage shot",
+            "ar": "تمويه وطلقة"
+          },
+          "steps": [
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "Your main damage: repeat it whenever S1 is ready.",
+            "ar": "الضرر الأساسي بتاعك: كرره كل ما S1 يجهز."
+          }
+        },
+        {
+          "id": "push-away",
+          "level": "basic",
+          "name": {
+            "en": "Get away",
+            "ar": "ابعد عني"
+          },
+          "steps": [
+            "s2",
+            "basic",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "An assassin reached you: knock back, shoot, vanish, shoot.",
+            "ar": "قاتل وصلك: زقه، طلقة، اختفي، طلقة."
+          }
+        },
+        {
+          "id": "snipe-cancel",
+          "level": "advanced",
+          "name": {
+            "en": "Snipe cancel",
+            "ar": "قنص وإلغاء"
+          },
+          "steps": [
+            "ultimate",
+            "s2",
+            "basic",
+            "s1",
+            "basic"
+          ],
+          "when": {
+            "en": "When someone approaches during the ultimate: S2 fires a bullet at once and pushes them.",
+            "ar": "لما حد يقرب وإنت بتقنص: S2 بيطلع طلقة فوراً ويزقه."
+          }
+        },
+        {
+          "id": "poke-snipe",
+          "level": "advanced",
+          "name": {
+            "en": "Poke and finish",
+            "ar": "ضرر وتخليص"
+          },
+          "steps": [
+            "s1",
+            "basic",
+            "s1",
+            "basic",
+            "ultimate"
+          ],
+          "when": {
+            "en": "Before an objective fight: two shots to weaken, then the ultimate.",
+            "ar": "قبل فايت الهدف: نزّل دمه بطلقتين وبعدها اقنص."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "one-step",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "positioning",
+          "title": {
+            "en": "Step, shot, step",
+            "ar": "خطوة، طلقة، خطوة"
+          },
+          "how": {
+            "en": "Enter range, shoot, and leave before standing a full second.",
+            "ar": "ادخل للمدى، طلقة، واطلع قبل ما تقف ثانية كاملة."
+          },
+          "goal": {
+            "en": "20 times without standing still.",
+            "ar": "20 مرة من غير ما تقف."
+          }
+        },
+        {
+          "id": "camo-weave",
+          "level": "beginner",
+          "mode": "practice",
+          "focus": "combo",
+          "title": {
+            "en": "Always S1 then shot",
+            "ar": "S1 وطلقة كل مرة"
+          },
+          "how": {
+            "en": "Never fire a plain shot while S1 is ready.",
+            "ar": "ماتضربش طلقة عادية لو S1 جاهز."
+          },
+          "goal": {
+            "en": "15 in a row.",
+            "ar": "15 ورا بعض."
+          },
+          "comboId": "camo-shot"
+        },
+        {
+          "id": "lane-poke",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "farm",
+          "title": {
+            "en": "Poke and farm",
+            "ar": "ضرر وفارم"
+          },
+          "how": {
+            "en": "One shot at the enemy between every two last hits.",
+            "ar": "بين كل ضربتين أخيرتين طلقة على الخصم."
+          },
+          "goal": {
+            "en": "The enemy goes back to base before you in 3 games.",
+            "ar": "الخصم يرجع القاعدة قبلك في 3 جيمات."
+          }
+        },
+        {
+          "id": "clear-line",
+          "level": "intermediate",
+          "mode": "classic",
+          "focus": "timing",
+          "title": {
+            "en": "Clear firing line",
+            "ar": "خط قنص فاضي"
+          },
+          "how": {
+            "en": "Do not start the ultimate with another hero between you and the target.",
+            "ar": "ماتبدأش الألتميت وفيه بطل بينك وبين الهدف."
+          },
+          "goal": {
+            "en": "3 of 4 bullets hit the target half of the time.",
+            "ar": "3 طلقات من 4 تصيب الهدف في نص المرات."
+          }
+        },
+        {
+          "id": "grenade-peel",
+          "level": "pro",
+          "mode": "practice",
+          "focus": "timing",
+          "title": {
+            "en": "Timed push",
+            "ar": "زقة في وقتها"
+          },
+          "how": {
+            "en": "Wait until the attacker finishes their dash, then S2.",
+            "ar": "استنى لحد ما المهاجم يخلص اندفاعه وبعدها S2."
+          },
+          "goal": {
+            "en": "Push away and hit 8 of 10.",
+            "ar": "تبعده وتضربه 8 من 10."
+          },
+          "comboId": "push-away"
+        },
+        {
+          "id": "pre-fight",
+          "level": "pro",
+          "mode": "ranked",
+          "focus": "map",
+          "title": {
+            "en": "Damage before objectives",
+            "ar": "ضرر قبل الهدف"
+          },
+          "how": {
+            "en": "Arrive 20 seconds before Lord and start hitting from range.",
+            "ar": "اوصل قبل Lord بـ 20 ثانية وابدأ ضرر من بعيد."
+          },
+          "goal": {
+            "en": "Bring two enemies under half before the fight in 3 games.",
+            "ar": "تنزّل دم اتنين تحت النص قبل الفايت في 3 جيمات."
+          },
+          "comboId": "poke-snipe"
+        },
+        {
+          "id": "cancel-choice",
+          "level": "master",
+          "mode": "ranked",
+          "focus": "timing",
+          "title": {
+            "en": "Finish or cancel",
+            "ar": "تكمل ولا تلغي"
+          },
+          "how": {
+            "en": "In every ultimate decide after the second bullet: is the target still open? Is someone coming?",
+            "ar": "في كل ألتميت قرر بعد الطلقة التانية: الهدف لسه مكشوف؟ حد جاي؟"
+          },
+          "goal": {
+            "en": "Do not die while sniping in 5 games.",
+            "ar": "ماتموتش وإنت بتقنص في 5 جيمات."
+          },
+          "comboId": "snipe-cancel"
+        }
+      ],
+      "roadmap": [
+        {
+          "level": "beginner",
+          "skills": [
+            {
+              "en": "S1 before every important shot.",
+              "ar": "S1 قبل كل طلقة مهمة."
+            },
+            {
+              "en": "Stay at the edge of your range.",
+              "ar": "تفضل على آخر مداك."
+            }
+          ]
+        },
+        {
+          "level": "intermediate",
+          "skills": [
+            {
+              "en": "Poke in lane without losing farm.",
+              "ar": "ضرر في اللاين من غير ما تخسر فارم."
+            },
+            {
+              "en": "Snipe when the line is clear.",
+              "ar": "تقنص لما الخط فاضي."
+            }
+          ]
+        },
+        {
+          "level": "pro",
+          "skills": [
+            {
+              "en": "Push the assassin away and keep shooting.",
+              "ar": "تبعد القاتل وتكمل ضرب."
+            },
+            {
+              "en": "Prepare fights with early damage.",
+              "ar": "تجهز الفايت بضرر بدري."
+            }
+          ]
+        },
+        {
+          "level": "master",
+          "skills": [
+            {
+              "en": "Decide to cancel in a split second.",
+              "ar": "تقرر الإلغاء في جزء من الثانية."
+            },
+            {
+              "en": "Your team starts fights on your damage.",
+              "ar": "فريقك بيبدأ الفايت على الضرر بتاعك."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
