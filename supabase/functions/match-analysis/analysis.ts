@@ -13,6 +13,7 @@ export interface MatchRow {
   draft: Draft | null;
   tokens: number;
   tries: number;
+  updated_at: string;
 }
 export type Stage = 'draft' | 'play';
 export interface Pick { hero: string; slug: string | null; player: string; lane: string }

@@ -15,6 +15,8 @@ const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Busy or out of quota: asked again each minute, this many times. */
 const MAX_TRIES = 45;
+/** An answer that takes longer than this is asked for again, from the next model. */
+const PATIENCE_MS = 20 * 60 * 1000;
 const reply = (status: number, result: string) => new Response(JSON.stringify({ result }), { status, headers: { 'Content-Type': 'application/json' } });
 
 Deno.serve(async (req) => {
@@ -24,7 +26,7 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const found = await db
     .from('match_analyses')
-    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,tokens,tries')
+    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,tokens,tries,updated_at')
     .eq('id', String(body.id)).eq('token', String(body.token)).is('deleted_at', null).in('status', ['queued', 'draft', 'play'])
     .maybeSingle();
   if (found.error) return reply(500, 'database');
@@ -69,7 +71,7 @@ Deno.serve(async (req) => {
   const got = await call(`/${encodeURIComponent(row.interaction_id)}`);
   if (!got.ok) return stumble(got.status, reasonOf(got.status, got.body));
   const status = String(got.body?.status);
-  if (status === 'in_progress') return reply(200, 'waiting');
+  if (status === 'in_progress' && Date.now() - Date.parse(row.updated_at) < PATIENCE_MS) return reply(200, 'waiting');
   const reason = reasonOf(got.status, got.body);
   if (status !== 'completed') {
     // A run that failed on a busy moment is asked again from the start of its step.
@@ -80,11 +82,17 @@ Deno.serve(async (req) => {
   const used = Number((got.body?.usage as { total_tokens?: unknown } | undefined)?.total_tokens) || 0;
   try {
     const answer = answerText(got.body);
-    if (stage === 'draft') await save({ status: 'play', interaction_id: null, draft: parseDraft(answer, heroes), tokens: row.tokens + used, tries: 0, error: null });
-    else await save({ status: 'review', interaction_id: null, play: parsePlay(answer), tokens: row.tokens + used, tries: 0, error: null });
+    if (stage === 'draft') {
+      const draft = parseDraft(answer, heroes);
+      // Wrong times: stop here, before the long part is paid for.
+      const seen = [...draft.blue.picks, ...draft.red.picks].some((p) => p.slug);
+      await save({ ...(seen ? { status: 'play', error: null } : { status: 'failed', error: 'no_draft' }), interaction_id: null, draft, tokens: row.tokens + used, tries: 0 });
+      return reply(200, seen ? 'draft_ready' : 'no_draft');
+    }
+    await save({ status: 'review', interaction_id: null, play: parsePlay(answer), tokens: row.tokens + used, tries: 0, error: null });
   } catch {
     await save(row.tries < 2 ? { interaction_id: null, tries: row.tries + 1, error: 'bad_answer' } : { status: 'failed', error: 'bad_answer' });
     return reply(200, 'bad_answer');
   }
-  return reply(200, stage === 'draft' ? 'draft_ready' : 'ready');
+  return reply(200, 'ready');
 });

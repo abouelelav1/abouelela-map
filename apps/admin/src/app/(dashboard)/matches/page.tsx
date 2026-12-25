@@ -52,6 +52,7 @@ const ERRORS: Record<string, Pair> = {
 /** What stopped a reading, in words. */
 function trouble(error: string): Pair {
   if (error === 'no_key') return ['مفتاح جيمناي مش موجود. ضيف GEMINI_API_KEY في Supabase Secrets.', 'The Gemini key is missing. Add GEMINI_API_KEY to Supabase Secrets.'];
+  if (error === 'no_draft') return ['مفيش درافت في الوقت اللي كتبته. امسح الجيم ده وضيفه بالتوقيت الصح.', 'There is no draft at the time you gave. Delete this game and add it with the right times.'];
   if (error === 'timeout') return ['جيمناي ماردش في 3 ساعات.', 'Gemini did not answer within 3 hours.'];
   if (error === 'bad_answer') return ['رد جيمناي مش مفهوم.', 'Gemini’s answer could not be read.'];
   if (/\b429\b|quota|exhausted/i.test(error)) return ['خلصت حصة جيمناي المجانية دلوقتي.', 'The free Gemini quota is used up for now.'];
@@ -116,7 +117,8 @@ function MatchCard({ row, heroes, tr, open }: { row: MatchRow; heroes: Hero[]; t
         {isWaiting(row.status) ? <p className="text-sm text-muted">{row.error ? tr(trouble(row.error)) + tr([' هنجرب تاني لوحدنا.', ' Trying again by itself.']) : tr(['شغال عليه. حدّث الصفحة بعد دقيقتين.', 'Working on it. Refresh in two minutes.'])}</p> : null}
         {row.status === 'failed' && row.error ? <p className="text-sm text-danger">{tr(trouble(row.error))} <bdi className="text-xs text-muted">{row.error}</bdi></p> : null}
 
-        {row.draft && !isWaiting(row.status) ? (
+        {row.status === 'failed' && row.draft ? <Doubts items={row.draft.unsure} tr={tr} /> : null}
+        {row.draft && row.status !== 'failed' && !isWaiting(row.status) ? (
           <form action={reviewMatchAction} className="space-y-4">
             <input type="hidden" name="id" value={row.id} />
             {row.draft.problems.map((p) => <p key={p} className="text-sm font-semibold text-danger">{tr(ERRORS[p] ?? [p, p])}</p>)}
