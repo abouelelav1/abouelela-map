@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import { useRecordMission } from '@/hooks/useMissionPing';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { CategoryTabs, EmptyState, ErrorState, HeroAvatar, SkeletonList } from '@/components/ui';
@@ -45,6 +46,7 @@ export default function DraftScreen() {
   const counters = useAllCounters();
   const version = useCurrentGameVersion();
   const draft = useDraftStore();
+  const recordMission = useRecordMission();
   const [picker, setPicker] = useState<DraftSide | null>(null);
   const [tab, setTab] = useState<Tab>('picks');
 
@@ -62,6 +64,8 @@ export default function DraftScreen() {
   const add = (side: DraftSide, heroId: string, fromSuggestion: boolean) => {
     if (Platform.OS !== 'web') void Haptics.impactAsync(side === 'bans' || side === 'enemyBans' ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium);
     draft.add(side, heroId);
+    // The tenth pick finishes the draft.
+    if ((side === 'allies' || side === 'enemies') && !used.has(heroId) && draft.allies.length + draft.enemies.length === TEAM_SIZE * 2 - 1) recordMission('complete_draft');
     analytics.track({ name: 'draft_hero_added', side, fromSuggestion });
   };
   const remove = (side: DraftSide, heroId: string) => {

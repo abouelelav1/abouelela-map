@@ -49,7 +49,6 @@ export const kineticArt = {
 } satisfies Record<string, number>;
 
 /** Owner-made transparent pop-out art for the Home hero showcase, in showcase order. */
-export const SHOWCASE_HERO_IDS = ['argus', 'aldous', 'aamon', 'selena', 'gusion', 'akai'] as const;
 export const heroPopArt: Record<string, number> = {
   argus: require('../../assets/ui/kinetic/hero-argus.webp'),
   aldous: require('../../assets/ui/kinetic/hero-aldous.webp'),

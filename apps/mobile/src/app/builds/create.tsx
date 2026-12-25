@@ -8,6 +8,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Swit
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { useRecordMission } from '@/hooks/useMissionPing';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { ErrorState, HeroAvatar, ItemTile, SkeletonList } from '@/components/ui';
@@ -130,6 +131,7 @@ function Editor({ draft, setDraft, isPublic, setIsPublic, isNew, title }: Editor
   const spells = useBattleSpells();
   const version = useCurrentGameVersion();
   const save = useSaveBuild();
+  const recordMission = useRecordMission();
   const [heroPicker, setHeroPicker] = useState(false);
   const [picker, setPicker] = useState<PickerTarget>(null);
   const [activeSlot, setActiveSlot] = useState<number | null>(null);
@@ -170,6 +172,7 @@ function Editor({ draft, setDraft, isPublic, setIsPublic, isNew, title }: Editor
     if (issues.length > 0 || !version.data) return;
     const build = draftToBuild(draft, version.data.id);
     const saved = await save.mutateAsync({ build, isPublic: Boolean(userId) && isPublic });
+    recordMission('save_build');
     analytics.track({ name: 'build_saved', heroId: build.heroId, isNew, synced: Boolean(saved.syncedAt) });
     if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     router.replace({ pathname: '/builds/[id]', params: { id: build.id, saved: saved.syncedAt ? 'synced' : 'local' } });

@@ -478,3 +478,12 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## 2026-12-25 — Icon check
 - Checked by eye and by a new test (`iconCoverage.test.ts`): 133 heroes, 541 skills, 104 items, 12 spells, 6 emblems and 17 talents each have their own, matching picture. Only Dori (released after the asset pack) and her 4 skills are waiting for pictures.
 - "All tools" uses the 3D artwork instead of flat icons; Academy, Roles & Lanes, Leaderboard and Achievements got drawn icons in the same metal and gold (`ForgedIcon`), so the trophy now means tournaments only.
+
+## 2026-12-25 — Phase V.1: what the phone recording showed
+- Migration 045 (live): achievements unlock from server events; players who already qualified were paid once (7 players got "First steps", 1 "Verified player"). 25 drafts are counted in `draft_days`, at most 5 a day.
+- Missions: only the daily login was ever reported. Opening a hero's counters, saving a build and finishing a draft now count (`useMissionPing`).
+- Home meta heroes and win rates come from the official board (all ranks, 7 days) through `domain/official/meta.ts`; offline there are no numbers. Compare shows official win, pick and ban rates and leaves out stats we do not have.
+- Hero page: solid bar with the hero's name and the tabs while scrolling. Update notice: small, at the bottom, can be closed; dark reload screen.
+- Player photos on the leaderboard, player card, Home card and shop preview (`PlayerAvatar`). Shop: "Soon on Google Play" until purchases open.
+- `showDialog` / `DialogHost` replace every system alert. Numbers in Arabic keep their order (`lib/bidi.ts`).
+- Checked in the web preview (AR + EN) with test data. Not tested on a real phone.

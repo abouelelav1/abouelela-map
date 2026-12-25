@@ -3,8 +3,9 @@ import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { countVerifiedMainPlayers, type TeamActionError } from '@/domain/teams/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -57,14 +58,14 @@ export function useTeamDetail(teamId: string) {
 
   const showError = (err: unknown) => {
     const code: TeamActionError = err instanceof TeamActionFailure ? err.code : 'unknown';
-    Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
+    showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
   };
 
   const copyCode = async () => {
     if (!team?.inviteCode) return;
     await Clipboard.setStringAsync(team.inviteCode);
     if (Platform.OS !== 'web') void Haptics.selectionAsync();
-    Alert.alert(
+    showDialog(
       tx({ ar: 'تم نسخ الكود', en: 'Invite code copied' }),
       tx({ ar: `شارك الكود ${team.inviteCode} مع زملائك للانضمام.`, en: `Share ${team.inviteCode} with your teammates.` }),
     );
@@ -85,7 +86,7 @@ export function useTeamDetail(teamId: string) {
 
   const handleRemove = (memberId: string, memberName: string) => {
     if (!team) return;
-    Alert.alert(
+    showDialog(
       tx({ ar: 'إزالة لاعب', en: 'Remove player' }),
       tx({ ar: `هل تريد إزالة ${memberName} من الفريق؟`, en: `Remove ${memberName} from the team?` }),
       [
@@ -107,7 +108,7 @@ export function useTeamDetail(teamId: string) {
 
   const handleTransfer = (memberId: string, memberName: string) => {
     if (!team) return;
-    Alert.alert(
+    showDialog(
       tx({ ar: 'نقل القيادة', en: 'Transfer captaincy' }),
       tx({ ar: `نقل قيادة الفريق إلى ${memberName}؟`, en: `Make ${memberName} the new team captain?` }),
       [
@@ -128,7 +129,7 @@ export function useTeamDetail(teamId: string) {
 
   const handleLeave = () => {
     if (!team) return;
-    Alert.alert(
+    showDialog(
       tx({ ar: 'مغادرة الفريق', en: 'Leave team' }),
       tx({ ar: 'هل أنت متأكد من مغادرة الفريق؟', en: 'Are you sure you want to leave this team?' }),
       [
@@ -153,7 +154,7 @@ export function useTeamDetail(teamId: string) {
 
   const handleDisband = () => {
     if (!team) return;
-    Alert.alert(
+    showDialog(
       tx({ ar: 'حل الفريق نهائياً', en: 'Disband team' }),
       tx({ ar: 'سيتم حذف الفريق وإلغاء كود الدعوة. هل تريد المتابعة؟', en: 'This will disband the team permanently. Continue?' }),
       [

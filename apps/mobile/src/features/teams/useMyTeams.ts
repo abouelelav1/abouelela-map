@@ -2,8 +2,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { normalizeInviteCode, validateCreateTeamInput, type TeamActionError, type TeamFormError } from '@/domain/teams/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -66,13 +67,13 @@ export function useMyTeams() {
 
   const handleActionError = (err: unknown) => {
     const code: TeamActionError = err instanceof TeamActionFailure ? err.code : 'unknown';
-    Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
+    showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
   };
 
   const handleCreate = async () => {
     const check = validateCreateTeamInput({ name, tag, description });
     if (!check.ok) {
-      Alert.alert(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[check.error]));
+      showDialog(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[check.error]));
       return;
     }
     setBusy(true);
@@ -95,7 +96,7 @@ export function useMyTeams() {
   const handleJoin = async () => {
     const check = normalizeInviteCode(inviteCode);
     if (!check.ok) {
-      Alert.alert(tx({ ar: 'كود غير صالح', en: 'Invalid code' }), tx(FORM_ERRORS[check.error]));
+      showDialog(tx({ ar: 'كود غير صالح', en: 'Invalid code' }), tx(FORM_ERRORS[check.error]));
       return;
     }
     setBusy(true);

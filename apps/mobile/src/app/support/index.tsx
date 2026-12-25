@@ -6,8 +6,7 @@ import { ChevronRight, Headphones, MessageSquarePlus, X } from 'lucide-react-nat
 import { useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
-  Modal,
+    Modal,
   Platform,
   Pressable,
   RefreshControl,
@@ -19,6 +18,7 @@ import {
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { showDialog } from '@/lib/dialog';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -117,7 +117,7 @@ export default function SupportTicketsScreen() {
       relatedTournamentId: tournamentId,
     });
     if (!checked.ok) {
-      Alert.alert(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[checked.error]));
+      showDialog(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[checked.error]));
       return;
     }
 
@@ -134,7 +134,7 @@ export default function SupportTicketsScreen() {
       router.push(`/support/${id}` as Href);
     } catch (e) {
       const code: SupportActionError = e instanceof SupportActionFailure ? e.code : 'unknown';
-      Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
+      showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
     } finally {
       setBusy(false);
     }

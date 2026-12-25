@@ -24,6 +24,7 @@ export type MatchupVerdict =
   | { kind: 'no_data' };
 
 export interface HeroComparison {
+  /** Only stats rated for both heroes. */
   ratings: RatingDiff[];
   headToHead: HeadToHead;
   sharedRoles: Hero['roles'];
@@ -45,13 +46,11 @@ export function findCounter(counters: readonly HeroCounter[], target: string, co
  * editorial head-to-head counter entries; without any, it reports `no_data` rather than guessing.
  */
 export function compareHeroes(a: Hero, b: Hero, counters: readonly HeroCounter[]): HeroComparison {
-  const ratings = RATING_KEYS.map((key) => {
+  // A stat that is not rated for both heroes is left out: showing it as 0 would be a false claim.
+  const ratings = RATING_KEYS.flatMap((key) => {
     const va = a.ratings[key];
     const vb = b.ratings[key];
-    const aVal = va ?? 0;
-    const bVal = vb ?? 0;
-    const delta = va !== null && vb !== null ? va - vb : 0;
-    return { key, a: aVal, b: bVal, delta };
+    return va === null || vb === null ? [] : [{ key, a: va, b: vb, delta: va - vb }];
   });
   const aCountersB = findCounter(counters, b.id, a.id);
   const bCountersA = findCounter(counters, a.id, b.id);

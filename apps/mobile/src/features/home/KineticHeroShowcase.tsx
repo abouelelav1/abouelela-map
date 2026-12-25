@@ -2,7 +2,7 @@ import type { Hero } from '@abouelela/shared';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Zap } from 'lucide-react-native';
+import { Ban } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PanResponder, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -32,19 +32,22 @@ import Svg, {
   RadialGradient,
   Stop,
   Text as SvgText,
-  TSpan,
 } from 'react-native-svg';
 
-import { heroPopArt, SHOWCASE_HERO_IDS } from '@/assets/uiArt';
+import { heroPopArt } from '@/assets/uiArt';
 import { ErrorState, SectionHeader } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { HeroArtwork } from '@/components/ui/HeroArtwork';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { chamferPoints } from '@/components/ui/TacticalFrame';
 import { useFeaturedHeroes, useHeroesByIds } from '@/db';
-import { displayTier, hasFullRadar, heroRadarValues, RADAR_AXES, RADAR_LABELS, radarPoint, showcaseWord } from '@/domain/heroes/radar';
+import { heroRadarValues, RADAR_AXES, RADAR_LABELS, radarPoint } from '@/domain/heroes/radar';
+import { metaPicks, percent, type MetaPick } from '@/domain/official/meta';
+import { useOfficialStatsBoard } from '@/features/hero/officialHooks';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
+import { formatDate } from '@/lib/formatDate';
+import { getCachedRemoteMedia } from '@/services/hybridMedia';
 import { colors, fontSize, spacing, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
@@ -53,20 +56,10 @@ const AUTO_ADVANCE_MS = 8000;
 const RADAR_BOX = 116;
 const RADAR_R = 34;
 
-const ROLE_NAMES: Record<string, { ar: string; en: string }> = {
-  tank: { ar: 'تانك', en: 'Tank' },
-  fighter: { ar: 'فايتر', en: 'Fighter' },
-  assassin: { ar: 'أساسن', en: 'Assassin' },
-  mage: { ar: 'ميدج', en: 'Mage' },
-  marksman: { ar: 'ماركسمان', en: 'Marksman' },
-  support: { ar: 'ساپورت', en: 'Support' },
-};
-
-/** Giant chrome "META S+" word with a layered glow, drawn in SVG so the metal gradient is real. */
-function BackdropWord({ lead, tier, width }: { lead: string; tier: string; width: number }) {
-  const text = tier ? `${lead} ${tier}` : lead;
+/** Giant chrome "META" word with a layered glow, drawn in SVG so the metal gradient is real. */
+function BackdropWord({ width }: { width: number }) {
   const h = 120;
-  const fs = Math.min(112, (width * 1.55) / Math.max(4, text.length));
+  const fs = Math.min(112, width * 0.34);
   const font = fontFamilyFor('rajdhani', '700');
   return (
     <Svg width={width} height={h}>
@@ -78,21 +71,15 @@ function BackdropWord({ lead, tier, width }: { lead: string; tier: string; width
           <Stop offset="0.62" stopColor="#E9E6FF" />
           <Stop offset="1" stopColor="#7B6FB0" />
         </SvgGradient>
-        <SvgGradient id="tierGold" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#FFF1B8" />
-          <Stop offset="0.5" stopColor={tactical.goldBright} />
-          <Stop offset="1" stopColor="#B45309" />
-        </SvgGradient>
       </Defs>
       {/* Soft violet glow: widening transparent strokes under the letters. */}
       {[18, 11, 6].map((w, i) => (
         <SvgText key={w} x={width / 2} y={h * 0.8} textAnchor="middle" fontSize={fs} fontFamily={font} fontStyle="italic" fill="none" stroke={colors.primaryHover} strokeOpacity={0.12 + i * 0.08} strokeWidth={w} strokeLinejoin="round">
-          {text}
+          META
         </SvgText>
       ))}
       <SvgText x={width / 2} y={h * 0.8} textAnchor="middle" fontSize={fs} fontFamily={font} fontStyle="italic" fill="url(#chrome)" stroke="#2A2444" strokeWidth={1.5}>
-        {lead}
-        {tier ? <TSpan fill="url(#tierGold)">{` ${tier}`}</TSpan> : null}
+        META
       </SvgText>
     </Svg>
   );
@@ -157,27 +144,23 @@ function Panel({ width, height, children }: { width: number; height: number; chi
   );
 }
 
-/** Win-rate panel. No live source yet, so the slot is ready but shows a dash and "soon". */
-function WinRatePanel({ hero, isAr }: { hero: Hero; isAr: boolean }) {
-  const roles = hero.roles.map((r) => (isAr ? ROLE_NAMES[r]?.ar : ROLE_NAMES[r]?.en) ?? r).join(' / ');
+/** Official win rate (all ranks, last 7 days) with a bar around the 50% line. */
+function WinRatePanel({ pick, isAr }: { pick: MetaPick; isAr: boolean }) {
+  // 45%–60% covers every hero, so differences stay visible.
+  const x = (rate: number) => 2 + Math.max(0, Math.min(1, (rate - 0.45) / 0.15)) * 108;
   return (
     <Panel width={132} height={92}>
-      <View style={styles.wrHead}>
-        <Text numeric style={styles.wrValue}>
-          —%
-        </Text>
-        <View style={styles.soon}>
-          <View style={styles.soonDot} />
-          <Text style={styles.soonText}>{isAr ? 'قريبًا' : 'Soon'}</Text>
-        </View>
-      </View>
+      <Text numeric style={styles.wrValue}>
+        {percent(pick.winRate)}
+      </Text>
       <Text style={styles.panelLabel}>{isAr ? 'نسبة الفوز' : 'Win rate'}</Text>
-      <Svg width={112} height={20}>
-        <Line x1={2} y1={16} x2={110} y2={16} stroke={tactical.steel} strokeDasharray="4 4" strokeWidth={1.2} />
-        <Circle cx={110} cy={16} r={2.5} fill={tactical.steel} />
+      <Svg width={112} height={14}>
+        <Line x1={2} y1={7} x2={110} y2={7} stroke={tactical.steel} strokeWidth={4} />
+        <Line x1={x(0.5)} y1={7} x2={x(pick.winRate)} y2={7} stroke={tactical.goldBright} strokeWidth={4} />
+        <Line x1={x(0.5)} y1={1} x2={x(0.5)} y2={13} stroke={colors.text} strokeWidth={1.2} />
       </Svg>
       <Text style={styles.panelFoot} numberOfLines={1}>
-        {isAr ? `الميتا الحالية • ${roles}` : `Current meta • ${roles}`}
+        {isAr ? 'آخر 7 أيام • كل الرانكات' : 'Past 7 days • all ranks'}
       </Text>
     </Panel>
   );
@@ -186,7 +169,9 @@ function WinRatePanel({ hero, isAr }: { hero: Hero; isAr: boolean }) {
 /** Radar panel; labels are native Text (SVG text breaks Arabic letter joining). */
 function RadarPanel({ values, isAr }: { values: (number | null)[]; isAr: boolean }) {
   const reduce = useReducedMotion();
-  const numeric = values.map((v) => v ?? 0);
+  // Only the axes this hero is rated on: a missing rating is not a zero.
+  const axes = RADAR_AXES.filter((_, i) => (values[i] ?? null) !== null);
+  const numeric = values.filter((v): v is number => v !== null);
   const from = useSharedValue(numeric);
   const to = useSharedValue(numeric);
   const t = useSharedValue(1);
@@ -213,21 +198,21 @@ function RadarPanel({ values, isAr }: { values: (number | null)[]; isAr: boolean
     }
     return { d: `${pts.join(' ')} Z` };
   });
-  const n = RADAR_AXES.length;
+  const n = axes.length;
   return (
     <Panel width={RADAR_BOX + 22} height={RADAR_BOX + 6}>
       <View style={{ width: RADAR_BOX, height: RADAR_BOX }}>
         <Svg width={RADAR_BOX} height={RADAR_BOX}>
           {[0.33, 0.66, 1].map((k) => (
-            <Polygon key={k} points={RADAR_AXES.map((_, i) => radarPoint(i, n, 100 * k, RADAR_R, c, c).join(',')).join(' ')} fill={k === 1 ? 'rgba(245,158,11,0.05)' : 'none'} stroke={tactical.goldEdge} strokeOpacity={0.45} strokeWidth={1} />
+            <Polygon key={k} points={axes.map((_, i) => radarPoint(i, n, 100 * k, RADAR_R, c, c).join(',')).join(' ')} fill={k === 1 ? 'rgba(245,158,11,0.05)' : 'none'} stroke={tactical.goldEdge} strokeOpacity={0.45} strokeWidth={1} />
           ))}
-          {RADAR_AXES.map((axis, i) => {
+          {axes.map((axis, i) => {
             const [x, y] = radarPoint(i, n, 100, RADAR_R, c, c);
             return <Line key={axis} x1={c} y1={c} x2={x} y2={y} stroke={tactical.goldEdge} strokeOpacity={0.3} strokeWidth={1} />;
           })}
           <AnimatedPath animatedProps={animatedProps} fill="rgba(251,191,36,0.28)" stroke={tactical.goldBright} strokeWidth={1.6} />
         </Svg>
-        {RADAR_AXES.map((axis, i) => {
+        {axes.map((axis, i) => {
           const [lx, ly] = radarPoint(i, n, 100, RADAR_R + 16, c, c);
           return (
             <Text key={axis} style={[styles.radarLabel, { left: lx - 30, top: ly - 8 }]} numberOfLines={1}>
@@ -241,14 +226,13 @@ function RadarPanel({ values, isAr }: { values: (number | null)[]; isAr: boolean
 }
 
 /** Small fanned card for the next heroes (tap to bring forward). */
-function MiniCard({ hero, rotate, onPress }: { hero: Hero; rotate: number; onPress: () => void }) {
+function MiniCard({ hero, pick, rotate, onPress }: { hero: Hero; pick: MetaPick | undefined; rotate: number; onPress: () => void }) {
   const l = useLocalized();
-  const tier = displayTier(hero);
-  const gold = tier === 'S+' || tier === 'S';
+  const gold = pick !== undefined && pick.rank <= 3;
   const w = 84;
   const h = 112;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={l(hero.name)} style={{ transform: [{ rotate: `${rotate}deg` }], marginHorizontal: -6 }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={l(hero.name)} style={{ transform: [{ rotate: `${rotate}deg` }], marginHorizontal: 1 }}>
       <View style={{ width: w, height: h }}>
         <Svg width={w} height={h} style={StyleSheet.absoluteFill}>
           <Polygon points={chamferPoints(w, h, 8, 1)} fill="#12101E" stroke={gold ? tactical.goldBright : '#67E8F9'} strokeWidth={1.6} />
@@ -257,7 +241,7 @@ function MiniCard({ hero, rotate, onPress }: { hero: Hero; rotate: number; onPre
           {heroPopArt[hero.id] ? (
             <Image source={heroPopArt[hero.id]} style={styles.fill} contentFit="cover" contentPosition="top" />
           ) : (
-            <HeroArtwork hero={hero} width={w - 6} height={h - 34} shape="banner" monogram={false} />
+            <ShowcaseArt hero={hero} width={w - 6} height={h - 34} />
           )}
           <LinearGradient colors={['rgba(18,16,30,0)', '#12101E']} style={styles.miniFade} />
         </View>
@@ -266,14 +250,14 @@ function MiniCard({ hero, rotate, onPress }: { hero: Hero; rotate: number; onPre
             {l(hero.name)}
           </Text>
           <View style={styles.miniRow}>
-            {tier ? (
-              <Text numeric style={[styles.miniTier, { color: gold ? tactical.goldBright : '#67E8F9' }]}>
-                {tier}
-              </Text>
+            {pick ? (
+              <>
+                <Text numeric style={[styles.miniTier, { color: gold ? tactical.goldBright : '#67E8F9' }]}>{`#${pick.rank}`}</Text>
+                <Text numeric style={styles.miniWr}>
+                  {percent(pick.winRate)}
+                </Text>
+              </>
             ) : null}
-            <Text numeric style={styles.miniWr}>
-              WR —
-            </Text>
           </View>
         </View>
       </View>
@@ -281,10 +265,23 @@ function MiniCard({ hero, rotate, onPress }: { hero: Hero; rotate: number; onPre
   );
 }
 
+/** The hosted banner of a hero without cut-out art; offline, the bundled portrait. */
+function ShowcaseArt({ hero, width, height }: { hero: Hero; width: number; height: number }) {
+  const uri = getCachedRemoteMedia(`hero_banner:${hero.id}`)?.cdnUrl;
+  const [failed, setFailed] = useState(false);
+  return uri && !failed ? (
+    <Image source={{ uri }} style={{ width, height }} contentFit="cover" contentPosition="top" transition={150} onError={() => setFailed(true)} accessible={false} />
+  ) : (
+    <HeroArtwork hero={hero} width={Math.min(width, height)} height={Math.min(width, height)} monogram={false} />
+  );
+}
+
+const SHOWCASE_COUNT = 6;
+
 /**
- * "META S+" broadcast showcase: chrome backdrop word with violet glow, floating hero art over a
- * forged card, win-rate and radar panels, and the next heroes as fanned mini cards. Swipe or tap
- * to change hero; it also advances on its own. Only real data is shown — empty slots say so.
+ * Meta heroes from the official numbers (all ranks, last 7 days): floating art over a forged card,
+ * win-rate and radar panels, and the next heroes as fanned mini cards. Swipe or tap to change hero;
+ * it also advances on its own. Offline it shows our stored meta heroes, without numbers.
  */
 export function KineticHeroShowcase() {
   const { locale } = useLocale();
@@ -293,15 +290,18 @@ export function KineticHeroShowcase() {
   const reduce = useReducedMotion();
   const { width } = useWindowDimensions();
   const stageW = width - spacing.lg * 2;
-  const featured = useFeaturedHeroes(8);
-  const showcase = useHeroesByIds(SHOWCASE_HERO_IDS);
+  const board = useOfficialStatsBoard(101, 7);
+  const picks = useMemo(() => metaPicks(board.data ?? [], SHOWCASE_COUNT), [board.data]);
+  const pickIds = useMemo(() => picks.map((p) => p.slug), [picks]);
+  const featured = useFeaturedHeroes(SHOWCASE_COUNT);
+  const showcase = useHeroesByIds(pickIds);
   const [active, setActive] = useState(0);
   const touched = useRef(0);
 
   const heroes = useMemo(() => {
-    const picked = SHOWCASE_HERO_IDS.map((id) => (showcase.data ?? []).find((h) => h.id === id)).filter((h): h is Hero => Boolean(h));
+    const picked = pickIds.map((id) => (showcase.data ?? []).find((h) => h.id === id)).filter((h): h is Hero => Boolean(h));
     return picked.length ? picked : (featured.data ?? []);
-  }, [showcase.data, featured.data]);
+  }, [pickIds, showcase.data, featured.data]);
   const count = heroes.length;
   const hero = heroes[count ? active % count : 0];
 
@@ -343,14 +343,15 @@ export function KineticHeroShowcase() {
     [isAr, count],
   );
 
-  if (featured.isPending && showcase.isPending) return <SkeletonBlock height={560} rounded={18} />;
-  if (featured.isError && showcase.isError) return <ErrorState onRetry={() => void featured.refetch()} />;
+  // `isLoading`, not `isPending`: offline the board never starts, and the stored heroes show at once.
+  if (featured.isPending || board.isLoading || (pickIds.length > 0 && showcase.isLoading)) return <SkeletonBlock height={560} rounded={18} />;
+  if (featured.isError && !heroes.length) return <ErrorState onRetry={() => void featured.refetch()} />;
   if (!hero) return null;
 
-  const word = showcaseWord(hero);
-  const tier = displayTier(hero);
+  const pickOf = (id: string) => picks.find((p) => p.slug === id);
+  const pick = pickOf(hero.id);
   const radar = heroRadarValues(hero);
-  const full = hasFullRadar(radar);
+  const rated = radar.filter((v) => v !== null).length;
   const cardW = Math.min(250, stageW * 0.68);
   const cardH = 300;
   const artSize = cardW * 1.22;
@@ -368,7 +369,7 @@ export function KineticHeroShowcase() {
       {/* Fixed LTR stage so panels sit where the design puts them in both languages. */}
       <View style={[styles.stage, { width: stageW }]} {...pan.panHandlers}>
         <Animated.View key={`word-${hero.id}`} entering={reduce ? undefined : FadeIn.duration(500)} style={[styles.word, wordStyle]} pointerEvents="none">
-          {word ? <BackdropWord lead={word.lead} tier={word.tier} width={stageW} /> : null}
+          <BackdropWord width={stageW} />
         </Animated.View>
 
         <View style={[styles.bloom, { left: (stageW - 340) / 2 }]} pointerEvents="none">
@@ -402,7 +403,7 @@ export function KineticHeroShowcase() {
               <Image source={heroPopArt[hero.id]} style={styles.fill} contentFit="contain" contentPosition="bottom" transition={150} />
             ) : (
               <View style={styles.artFallback}>
-                <HeroArtwork hero={hero} width={cardW - 24} height={cardW - 24} shape="banner" monogram={false} />
+                <ShowcaseArt hero={hero} width={cardW - 24} height={cardW - 24} />
               </View>
             )}
           </Animated.View>
@@ -425,20 +426,20 @@ export function KineticHeroShowcase() {
               </Text>
             </View>
             <View style={styles.badgeRow}>
-              {tier || hero.isMeta ? (
-                <View style={styles.tierBadge}>
-                  <LinearGradient colors={[tactical.goldBright, colors.gold, '#B45309']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-                  <Text numeric style={styles.tierBadgeText}>
-                    {[tier, hero.isMeta ? 'META' : null].filter(Boolean).join(' ')}
+              <View style={styles.tierBadge}>
+                <LinearGradient colors={[tactical.goldBright, colors.gold, '#B45309']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+                <Text numeric style={styles.tierBadgeText}>
+                  {pick ? `META #${pick.rank}` : 'META'}
+                </Text>
+              </View>
+              {pick ? (
+                <View style={styles.patchChip}>
+                  <Ban size={11} color={tactical.goldBright} />
+                  <Text numeric style={styles.patchText} accessibilityLabel={`${isAr ? 'نسبة البان' : 'Ban rate'} ${percent(pick.banRate)}`}>
+                    {percent(pick.banRate)}
                   </Text>
                 </View>
               ) : null}
-              <View style={styles.patchChip}>
-                <Zap size={11} color={tactical.goldBright} fill={tactical.goldBright} />
-                <Text numeric style={styles.patchText}>
-                  {hero.gameVersionId}
-                </Text>
-              </View>
               <View style={styles.hazard}>
                 {[0, 1, 2, 3].map((i) => (
                   <View key={i} style={styles.hazardBar} />
@@ -448,28 +449,29 @@ export function KineticHeroShowcase() {
           </Animated.View>
         </Pressable>
 
+        {pick ? (
         <Animated.View key={`wr-${hero.id}`} entering={reduce ? undefined : FadeInLeft.duration(450).delay(120)} style={styles.leftPanel}>
-          <WinRatePanel hero={hero} isAr={isAr} />
+          <WinRatePanel pick={pick} isAr={isAr} />
         </Animated.View>
+        ) : null}
+        {rated >= 3 ? (
         <Animated.View key={`rd-${hero.id}`} entering={reduce ? undefined : FadeInRight.duration(450).delay(120)} style={styles.rightPanel}>
           <RadarPanel values={radar} isAr={isAr} />
         </Animated.View>
+        ) : null}
       </View>
-
-      {!full ? <Text style={styles.note}>{isAr ? 'تقييم الرادار الكامل للبطل ده جاي قريب' : 'Full radar ratings for this hero are coming soon'}</Text> : null}
 
       {others.length ? (
         <View style={styles.fan}>
           {others.map((h, i) => (
-            <MiniCard key={h.id} hero={h} rotate={(i - (others.length - 1) / 2) * 7} onPress={() => go(1 + i)} />
+            <MiniCard key={h.id} hero={h} pick={pickOf(h.id)} rotate={(i - (others.length - 1) / 2) * 7} onPress={() => go(1 + i)} />
           ))}
         </View>
       ) : null}
 
       <View style={styles.footer}>
         <Text style={styles.source}>
-          {hero.dataSource === 'editorial' ? (isAr ? 'تحرير MOBA PRO' : 'MOBA PRO editorial') : isAr ? 'داتا مرجعية' : 'Reference data'}
-          {` • ${hero.gameVersionId}`}
+          {pick && board.data?.[0] ? `${isAr ? 'المصدر:' : 'Source:'} mobilelegends.com${isAr ? '\u200F' : ''} • ${formatDate(board.data[0].syncedAt, isAr)}` : isAr ? 'بدون نت: آخر داتا محفوظة' : 'Offline: saved data'}
         </Text>
         <View style={styles.dots}>
           {heroes.map((h, i) => (
@@ -516,15 +518,10 @@ const styles = StyleSheet.create({
   leftPanel: { position: 'absolute', left: 0, top: 210 },
   rightPanel: { position: 'absolute', right: 0, top: 96 },
   panelBody: { flex: 1, padding: 8, alignItems: 'center', justifyContent: 'center' },
-  wrHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   wrValue: { color: tactical.goldBright, fontSize: 22, fontFamily: fontFamilyFor('rajdhani', '700') },
-  soon: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  soonDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.textMuted },
-  soonText: { color: colors.textMuted, fontSize: 10 },
   panelLabel: { color: colors.text, fontSize: 11, fontFamily: fontFamilyFor('cairo', '700') },
   panelFoot: { color: colors.textSecondary, fontSize: 9, writingDirection: 'rtl' },
   radarLabel: { position: 'absolute', width: 60, textAlign: 'center', color: colors.text, fontSize: 9, lineHeight: 14, fontFamily: fontFamilyFor('cairo', '700') },
-  note: { color: colors.textMuted, fontSize: 10, textAlign: 'center' },
   fan: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', paddingVertical: spacing.sm, direction: 'ltr' },
   miniArt: { position: 'absolute', top: 3, left: 3, right: 3, bottom: 34, overflow: 'hidden' },
   miniFade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 24 },

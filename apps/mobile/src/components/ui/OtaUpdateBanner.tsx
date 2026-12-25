@@ -1,22 +1,24 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import * as Updates from 'expo-updates';
-import { RefreshCw, Sparkles } from 'lucide-react-native';
+import { Sparkles, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Platform, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
+import { ActivityIndicator, AppState, Platform, Pressable, StyleSheet } from 'react-native';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/AppText';
+import { ChamferBox } from '@/components/ui/ChamferBox';
 import { useLocale } from '@/hooks/useLocale';
-import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
+import { RELOAD_SCREEN } from '@/lib/direction';
+import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 
+/** Tells the player a downloaded update is ready. Closing it is fine: the update opens at the next launch. */
 export function OtaUpdateBanner() {
   const insets = useSafeAreaInsets();
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
-  const { isDownloading: nativeDownloading, isUpdatePending } = Updates.useUpdates();
-  const [manualDownloading, setManualDownloading] = useState(false);
+  const { isUpdatePending } = Updates.useUpdates();
+  const [dismissed, setDismissed] = useState(false);
   const [manualReady, setManualReady] = useState(false);
   const [reloading, setReloading] = useState(false);
   const checkingRef = useRef(false);
@@ -31,15 +33,11 @@ export function OtaUpdateBanner() {
       try {
         const res = await Updates.checkForUpdateAsync();
         if (res.isAvailable && active) {
-          setManualDownloading(true);
           await Updates.fetchUpdateAsync();
-          if (active) {
-            setManualDownloading(false);
-            setManualReady(true);
-          }
+          if (active) setManualReady(true);
         }
       } catch {
-        if (active) setManualDownloading(false);
+        // No connection: the next launch checks again.
       } finally {
         checkingRef.current = false;
       }
@@ -56,113 +54,47 @@ export function OtaUpdateBanner() {
     };
   }, []);
 
-  const downloading = nativeDownloading || manualDownloading;
   const ready = isUpdatePending || manualReady;
 
-  if (!downloading && !ready) return null;
+  if (!ready || (dismissed && !reloading)) return null;
 
   const applyUpdate = () => {
-    if (!ready || reloading) return;
+    if (reloading) return;
     setReloading(true);
-    void Updates.reloadAsync().catch(() => setReloading(false));
+    void Updates.reloadAsync({ reloadScreenOptions: RELOAD_SCREEN }).catch(() => setReloading(false));
   };
 
-  const label = reloading
-    ? isAr
-      ? 'جاري تطبيق التحديث...'
-      : 'Applying update...'
-    : ready
-      ? isAr
-        ? 'تحديث جديد جاهز — اضغط للتطبيق الآن'
-        : 'Update ready — tap to restart'
-      : isAr
-        ? 'جاري تحميل تحديث جديد...'
-        : 'Downloading new update...';
+  const label = reloading ? (isAr ? 'بنفتح النسخة الجديدة…' : 'Opening the new version…') : isAr ? 'نسخة جديدة جاهزة' : 'New version ready';
 
+  // At the bottom, above the tab bar: titles and back buttons stay free.
   return (
-    <Animated.View
-      entering={FadeInUp.duration(260)}
-      exiting={FadeOutUp.duration(200)}
-      style={[styles.wrap, { top: Math.max(insets.top + 8, 16) }]}
-      pointerEvents="box-none"
-    >
-      <Pressable
-        onPress={applyUpdate}
-        disabled={!ready || reloading}
-        accessibilityRole={ready ? 'button' : 'text'}
-        accessibilityLiveRegion="polite"
-        style={({ pressed }) => [styles.pressable, ready && shadow.glow, pressed && styles.pressed]}
-      >
-        <LinearGradient
-          colors={ready ? gradients.primary : gradients.highlight}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={[styles.banner, { borderColor: ready ? colors.goldHighlight : colors.glowBorder }]}
-        >
-          <View style={styles.left}>
-            {ready && !reloading ? (
-              <Sparkles size={18} color={colors.goldHighlight} />
-            ) : (
-              <ActivityIndicator size="small" color={colors.goldHighlight} />
-            )}
-            <Text style={styles.text} numberOfLines={1}>
-              {label}
-            </Text>
-          </View>
-          {ready ? (
-            <View style={styles.cta}>
-              <RefreshCw size={14} color={colors.background} />
-            </View>
-          ) : null}
-        </LinearGradient>
-      </Pressable>
+    <Animated.View entering={FadeInDown.duration(260)} exiting={FadeOutDown.duration(200)} style={[styles.wrap, { bottom: Math.max(insets.bottom, 8) + 108 }]} pointerEvents="box-none">
+      <ChamferBox corners={tactical.goldEdge} cut={10} style={styles.banner}>
+        {reloading ? <ActivityIndicator size="small" color={colors.goldHighlight} /> : <Sparkles size={18} color={colors.goldHighlight} />}
+        <Text style={styles.text} numberOfLines={1} accessibilityLiveRegion="polite">
+          {label}
+        </Text>
+        {reloading ? null : (
+          <>
+            <Pressable onPress={applyUpdate} accessibilityRole="button" style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
+              <Text style={styles.ctaText}>{isAr ? 'افتحها' : 'Open'}</Text>
+            </Pressable>
+            <Pressable onPress={() => setDismissed(true)} accessibilityRole="button" accessibilityLabel={isAr ? 'بعدين' : 'Later'} hitSlop={10} style={styles.close}>
+              <X size={18} color={colors.textSecondary} />
+            </Pressable>
+          </>
+        )}
+      </ChamferBox>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: {
-    position: 'absolute',
-    left: spacing.lg,
-    right: spacing.lg,
-    zIndex: 9999,
-    alignItems: 'center',
-  },
-  pressable: {
-    width: '100%',
-    borderRadius: radius.pill,
-    overflow: 'hidden',
-  },
-  pressed: { opacity: 0.88 },
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    gap: 10,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-  },
-  left: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    flex: 1,
-  },
-  text: {
-    color: colors.text,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.bold,
-    flexShrink: 1,
-    textAlign: 'left',
-  },
-  cta: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: colors.goldHighlight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  wrap: { position: 'absolute', left: spacing.lg, right: spacing.lg, zIndex: 9999 },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 52, paddingHorizontal: spacing.md },
+  text: { flex: 1, color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
+  cta: { minHeight: 36, justifyContent: 'center', paddingHorizontal: spacing.lg, borderRadius: radius.md, backgroundColor: colors.goldHighlight },
+  ctaText: { color: colors.background, fontSize: fontSize.sm, fontWeight: fontWeight.black },
+  close: { width: 32, height: 40, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.85 },
 });

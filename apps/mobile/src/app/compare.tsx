@@ -18,6 +18,10 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { HeroAvatar } from '@/components/ui/HeroAvatar';
 import { useAllCounters, useHero } from '@/db';
 import { compareHeroes, type HeroComparison } from '@/domain/counters/compare';
+import { officialEdge, percent } from '@/domain/official/meta';
+import type { OfficialHeroStats } from '@/domain/official/stats';
+import { useOfficialStats } from '@/features/hero/officialHooks';
+import { formatDate } from '@/lib/formatDate';
 import { useLocalized } from '@/hooks/useLocalized';
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
@@ -32,6 +36,9 @@ export default function CompareScreen() {
   const heroA = useHero(params.a);
   const heroB = useHero(params.b);
   const counters = useAllCounters();
+  const statsA = useOfficialStats(params.a || undefined, 101, 7);
+  const statsB = useOfficialStats(params.b || undefined, 101, 7);
+  const edge = officialEdge(statsA.data, statsB.data);
 
   const setHero = (slot: 'a' | 'b', id: string) => router.setParams({ [slot]: id });
   const swap = () => {
@@ -78,9 +85,10 @@ export default function CompareScreen() {
             <EmptyState icon="copy-outline" title={t('compare.sameHero')} />
           ) : comparison && heroA.data && heroB.data ? (
             <Animated.View entering={FadeIn.duration(300)} style={styles.stack}>
-              <Verdict comparison={comparison} a={heroA.data} b={heroB.data} />
-              <StatsCard comparison={comparison} />
-              <Matchup comparison={comparison} a={heroA.data} b={heroB.data} />
+              <Verdict comparison={comparison} a={heroA.data} b={heroB.data} edge={edge} />
+              <OfficialCard a={statsA.data ?? null} b={statsB.data ?? null} loading={statsA.isLoading || statsB.isLoading} />
+              {comparison.ratings.length ? <StatsCard comparison={comparison} /> : null}
+              <Matchup comparison={comparison} a={heroA.data} b={heroB.data} edge={edge} />
               <Shared comparison={comparison} />
             </Animated.View>
           ) : (
@@ -126,21 +134,54 @@ function Slot({ hero, color, label, onPress }: { hero: Hero | null; color: strin
   );
 }
 
-function Verdict({ comparison, a, b }: { comparison: HeroComparison; a: Hero; b: Hero }) {
+/** The written matchup decides; without one, the official win-rate difference; without both, it says so. */
+function Verdict({ comparison, a, b, edge }: { comparison: HeroComparison; a: Hero; b: Hero; edge: number | null }) {
   const { t } = useTranslation();
   const l = useLocalized();
   const v = comparison.verdict;
+  const official = v.kind === 'no_data' && edge !== null && edge !== 0 ? edge : null;
   const text =
-    v.kind === 'a_favoured'
+    official !== null
+      ? t('compare.verdict.official', { hero: l(official > 0 ? a.name : b.name), margin: percent(Math.abs(official)) })
+      : v.kind === 'a_favoured'
       ? t('compare.verdict.a_favoured', { hero: l(a.name), margin: v.margin })
       : v.kind === 'b_favoured'
         ? t('compare.verdict.b_favoured', { hero: l(b.name), margin: v.margin })
         : t(`compare.verdict.${v.kind}`);
-  const color = v.kind === 'a_favoured' ? COLOR_A : v.kind === 'b_favoured' ? COLOR_B : colors.textSecondary;
+  const color = official !== null ? (official > 0 ? COLOR_A : COLOR_B) : v.kind === 'a_favoured' ? COLOR_A : v.kind === 'b_favoured' ? COLOR_B : colors.textSecondary;
   return (
     <GradientCard variant="highlight" contentStyle={styles.verdict}>
       <Swords size={20} color={color} />
       <Text style={[styles.verdictText, { color }]}>{text}</Text>
+    </GradientCard>
+  );
+}
+
+/** Win, pick and ban rates of both heroes from the official site (all ranks, last 7 days). */
+function OfficialCard({ a, b, loading }: { a: OfficialHeroStats | null; b: OfficialHeroStats | null; loading: boolean }) {
+  const { t, i18n } = useTranslation();
+  if (loading) return <SkeletonList count={1} accessibilityLabel={t('common.loading')} />;
+  if (!a || !b) return null;
+  const rows = [
+    { key: 'win', a: a.winRate, b: b.winRate },
+    { key: 'pick', a: a.pickRate, b: b.pickRate },
+    { key: 'ban', a: a.banRate, b: b.banRate },
+  ] as const;
+  return (
+    <GradientCard contentStyle={styles.card}>
+      <Text style={styles.cardTitle}>{t('compare.official.title')}</Text>
+      {rows.map((r) => (
+        <View key={r.key} style={styles.officialRow} accessible accessibilityLabel={`${t(`compare.official.${r.key}`)}: ${percent(r.a)} / ${percent(r.b)}`}>
+          <Text numeric style={[styles.officialValue, (r.a ?? 0) > (r.b ?? 0) && { color: COLOR_A }]}>
+            {percent(r.a)}
+          </Text>
+          <Text style={styles.officialLabel}>{t(`compare.official.${r.key}`)}</Text>
+          <Text numeric style={[styles.officialValue, (r.b ?? 0) > (r.a ?? 0) && { color: COLOR_B }]}>
+            {percent(r.b)}
+          </Text>
+        </View>
+      ))}
+      <Text style={styles.source}>{t('compare.official.source', { date: formatDate(a.syncedAt, i18n.language === 'ar') })}</Text>
     </GradientCard>
   );
 }
@@ -192,7 +233,7 @@ function StatsCard({ comparison }: { comparison: HeroComparison }) {
   );
 }
 
-function Matchup({ comparison, a, b }: { comparison: HeroComparison; a: Hero; b: Hero }) {
+function Matchup({ comparison, a, b, edge }: { comparison: HeroComparison; a: Hero; b: Hero; edge: number | null }) {
   const { t } = useTranslation();
   const l = useLocalized();
   const rows = [
@@ -202,7 +243,8 @@ function Matchup({ comparison, a, b }: { comparison: HeroComparison; a: Hero; b:
   return (
     <GradientCard contentStyle={styles.card}>
       <Text style={styles.cardTitle}>{t('compare.matchupTitle')}</Text>
-      {rows.length === 0 ? (
+      {edge !== null ? <Text style={styles.body}>{t('compare.official.edge', { a: l((edge >= 0 ? a : b).name), b: l((edge >= 0 ? b : a).name), margin: percent(Math.abs(edge)) })}</Text> : null}
+      {rows.length === 0 && edge !== null ? null : rows.length === 0 ? (
         <Text style={styles.muted}>{t('compare.noMatchup')}</Text>
       ) : (
         rows.map(({ entry, winner, loser, color }) =>
@@ -272,6 +314,10 @@ const styles = StyleSheet.create({
   halfA: { transform: [{ scaleX: -1 }] },
   fill: { height: '100%', borderRadius: 5 },
   statLabel: { width: '100%', color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'center', marginTop: -2 },
+  officialRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  officialValue: { width: 84, color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.bold, textAlign: 'center' },
+  officialLabel: { flex: 1, color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'center' },
+  source: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   edges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   edge: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 3, backgroundColor: colors.chip },
   edgeText: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold },

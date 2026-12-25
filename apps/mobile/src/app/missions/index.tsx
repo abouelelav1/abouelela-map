@@ -6,8 +6,7 @@ import { CheckCircle2, Flame, Gift, Sparkles, Star, Target } from 'lucide-react-
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
-  Platform,
+    Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -17,6 +16,7 @@ import {
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { showDialog } from '@/lib/dialog';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -99,13 +99,13 @@ export default function MissionsScreen() {
       const gained = await claimMissionReward(missionId);
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       await qc.invalidateQueries({ queryKey: ['missions', 'list'] });
-      Alert.alert(
+      showDialog(
         tx({ ar: 'تم استلام المكافأة!', en: 'XP Claimed!' }),
         tx({ ar: `حصلت على +${gained} XP لحسابك في MOBA PRO.`, en: `You earned +${gained} XP on your MOBA PRO profile.` }),
       );
     } catch (e) {
       const code: MissionActionError = e instanceof MissionActionFailure ? e.code : 'unknown';
-      Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
+      showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[code]));
     } finally {
       setClaimingId(null);
     }

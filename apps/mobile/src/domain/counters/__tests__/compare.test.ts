@@ -53,12 +53,10 @@ describe('hero comparison', () => {
     const refHero = [...heroes.values()].find((h) => h.dataSource === 'reference' && h.ratings.mobility === null);
     assert.ok(refHero, 'expected at least one reference hero in expanded seed');
     const result = compareHeroes(refHero, hero('tigreal'), counters);
-    assert.equal(result.ratings.length, 5);
     for (const r of result.ratings) {
       assert.ok(Number.isFinite(r.a) && Number.isFinite(r.b) && Number.isFinite(r.delta));
     }
-    const mob = result.ratings.find((r) => r.key === 'mobility')!;
-    assert.equal(mob.delta, 0);
+    assert.ok(!result.ratings.some((r) => r.key === 'mobility'), 'an unrated stat must not be shown as 0');
     assert.ok(!result.edges.a.includes('mobility') && !result.edges.b.includes('mobility'));
   });
 });

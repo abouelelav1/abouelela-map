@@ -2,8 +2,9 @@ import type { HeroRole } from '@abouelela/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { filterLfgPosts, LFG_LIMITS, validateCreateLfgInput, type LfgActionError, type LfgFormError, type LfgKind, type LfgLanguage, type LfgRank } from '@/domain/lfg/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -87,7 +88,7 @@ export function useLfg() {
 
   const showError = (err: unknown) => {
     const code: LfgActionError = err instanceof LfgActionFailure ? err.code : 'unknown';
-    Alert.alert(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
+    showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ACTION_ERRORS[code]));
   };
 
   const toggleRole = (r: HeroRole) => {
@@ -118,7 +119,7 @@ export function useLfg() {
       note,
     });
     if (!parsed.ok) {
-      Alert.alert(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[parsed.error]));
+      showDialog(tx({ ar: 'راجع البيانات', en: 'Check details' }), tx(FORM_ERRORS[parsed.error]));
       return;
     }
 
@@ -137,7 +138,7 @@ export function useLfg() {
   };
 
   const handleClosePost = (postId: string) => {
-    Alert.alert(
+    showDialog(
       tx({ ar: 'إغلاق الإعلان', en: 'Close post' }),
       tx({ ar: 'هل تريد إزالة هذا الإعلان من القائمة؟', en: 'Remove this post from the LFG feed?' }),
       [

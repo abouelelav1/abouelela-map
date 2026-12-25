@@ -36,6 +36,9 @@ for (const file of files) {
   try { await db.exec(readFileSync(file, 'utf8')); } catch (e) { console.error('MIGRATION ERROR in', file, e.message, 'pos', e.position, e.where ?? ''); const s = readFileSync(file, 'utf8'); if (e.position) console.error(s.slice(Math.max(0, e.position - 200), Number(e.position) + 100)); process.exit(1); }
 }
 console.log('MIGRATION OK');
+// Automatic rewards would change the exact balances checked below; section 045 turns this back on.
+const UNLOCKS = [['profiles', 'profiles_unlock_achievement'], ['player_verifications', 'player_verifications_unlock'], ['user_streaks', 'user_streaks_unlock'], ['tournament_matches', 'tournament_matches_unlock'], ['tournaments', 'tournaments_unlock']];
+for (const [tbl, trg] of UNLOCKS) await db.exec(`alter table public.${tbl} disable trigger ${trg}`);
 
 const ADMIN = '00000000-0000-0000-0000-000000000001';
 const USER = '00000000-0000-0000-0000-000000000002';
@@ -1688,7 +1691,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('043: items without the option are refused', (await view('tx-000009', Q, other)) === 'not_offered');
   check('043: the last view unlocks the item', (await view('tx-000002')) === 'counted' && (await view('tx-000003')) === 'unlocked');
   check('043: the item is owned, no Coins given', (await db.query(`select source::text from public.user_cosmetics where user_id = '${Q}' and cosmetic_id = '${item}'`)).rows[0]?.source === 'ad_reward'
-    && !(await db.query(`select 1 from public.wallet_transactions where user_id = '${Q}'`)).rows.length);
+    && !(await db.query(`select 1 from public.wallet_transactions where user_id = '${Q}' and external_ref not like 'achievement:%'`)).rows.length);
   check('043: no more views after that', (await view('tx-000004')) === 'owned');
   check('043: views of others are private', (await as('authenticated', P, `select 1 from public.ad_views`)).rows.length === 0);
   await db.exec(`update public.cosmetic_items set price_ads = 50 where id = '${item}'`);
@@ -1745,6 +1748,46 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await db.query(`select public.ops_check()`);
   check('044: a solved problem is cleared', (await db.query(`select 1 from public.ops_alerts`)).rows.length === 0);
   await expectError('044: players cannot run the check', () => as('authenticated', P, `select public.ops_check()`));
+}
+
+// 045: achievements unlock by themselves ----------------------------------------------------
+{
+  for (const [tbl, trg] of UNLOCKS) await db.exec(`alter table public.${tbl} enable trigger ${trg}`);
+  const N = '00000000-0000-0000-0000-000000004501';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${N}', '{"display_name":"Newcomer"}')`);
+  const has = async (slug) => (await db.query(`select 1 from public.user_achievements u join public.achievements a on a.id = u.achievement_id where u.user_id = '${N}' and a.slug = '${slug}'`)).rows.length === 1;
+  const coins = async () => (await db.query(`select coins_balance as c from public.wallets where user_id = '${N}'`)).rows[0].c;
+  const reward = (await db.query(`select coins_reward as c from public.achievements where slug = 'first-steps'`)).rows[0].c;
+  check('045: signing up earns the first achievement', (await has('first-steps')) && (await coins()) === reward);
+  check('045: the player is told', (await as('authenticated', N, `select 1 from public.notifications where kind = 'gift'`)).rows.length === 1);
+  await db.exec(`insert into public.user_streaks (user_id, current_streak, longest_streak) values ('${N}', 6, 6)`);
+  check('045: six days are not enough', !(await has('streak-7')));
+  await db.exec(`update public.user_streaks set current_streak = 7, longest_streak = 7 where user_id = '${N}'`);
+  check('045: seven days in a row', await has('streak-7'));
+  const paid = await coins();
+  await db.exec(`update public.user_streaks set longest_streak = 8 where user_id = '${N}'`);
+  check('045: paid once', (await coins()) === paid);
+  for (let i = 0; i < 8; i++) await as('authenticated', N, `select public.record_mission_event('complete_draft')`);
+  check('045: at most five drafts a day count', (await db.query(`select sum(drafts)::int as n from public.draft_days where user_id = '${N}'`)).rows[0].n === 5);
+  check('045: not a draft master yet', !(await has('draft-master')));
+  await db.exec(`insert into public.draft_days (user_id, day, drafts) select '${N}', current_date - g, 5 from generate_series(10, 13) g`);
+  await as('authenticated', N, `select public.record_mission_event('complete_draft')`);
+  check('045: 25 drafts', await has('draft-master'));
+  // A real tournament row that finished: both rosters get the first, the winner gets the second.
+  const m = (await db.query(`select m.id, m.tournament_id as t, m.participant_a as a, m.participant_b as b from public.tournament_matches m where m.participant_a is not null and m.participant_b is not null and not m.is_bye limit 1`)).rows[0];
+  await db.exec(`set session_replication_role = replica; update public.tournament_registrations set roster = array['${N}']::uuid[] where id = '${m.a}'; update public.tournament_matches set status = 'ready', forfeit = true where id = '${m.id}'; update public.tournaments set status = 'in_progress' where id = '${m.t}'; set session_replication_role = origin;
+    alter table public.tournament_matches disable trigger tournament_matches_direct_update_guard_trg`);
+  await db.exec(`update public.tournament_matches set status = 'completed', winner_id = '${m.a}' where id = '${m.id}'`);
+  check('045: a forfeit is not a played match', !(await has('first-tournament')));
+  await db.exec(`update public.tournament_matches set status = 'ready' where id = '${m.id}'; update public.tournament_matches set status = 'completed', forfeit = false where id = '${m.id}'`);
+  check('045: a played match counts', await has('first-tournament'));
+  await db.exec(`update public.tournaments set status = 'completed', winner_registration_id = '${m.a}' where id = '${m.t}'`);
+  check('045: the winner is a champion', await has('tournament-winner'));
+  await db.exec(`alter table public.tournament_matches enable trigger tournament_matches_direct_update_guard_trg`);
+  await expectError('045: players cannot unlock for themselves', () => as('authenticated', N, `select public._unlock_achievement('${N}', 'tournament-winner', 'x', false)`));
+  await expectError('045: players cannot write draft counts', () => as('authenticated', N, `update public.draft_days set drafts = 5`));
+  const num = (await db.query(`select player_number as n from public.profiles where id = '${N}'`)).rows[0].n;
+  check('045: the public card carries the photo path', 'avatar_path' in (await as('anon', null, `select public.get_player_profile(${num}) as p`)).rows[0].p);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

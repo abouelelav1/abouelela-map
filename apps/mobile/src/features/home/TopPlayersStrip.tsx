@@ -1,6 +1,4 @@
 import type { LeaderboardEntry } from '@/domain/progression/rules';
-import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import { ChevronLeft, ChevronRight, Crown } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -8,15 +6,14 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import Svg, { Polygon } from 'react-native-svg';
 
 import { Text } from '@/components/ui/AppText';
+import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { TacticalFrame } from '@/components/ui/TacticalFrame';
-import { initialsOf } from '@/domain/account/avatar';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useXpLeaderboard } from '@/features/progression/hooks';
 import { useLocale } from '@/hooks/useLocale';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { avatarUrlFor } from '@/services/account/avatarService';
 import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 
 const PLACE = {
@@ -24,23 +21,6 @@ const PLACE = {
   2: { color: '#CBD5E1', ring: ['#F1F5F9', '#94A3B8', '#475569'] as const, pedestal: 64, avatar: 58 },
   3: { color: '#F59E0B', ring: ['#FDBA74', '#C2410C', '#7C2D12'] as const, pedestal: 48, avatar: 58 },
 } as const;
-
-function Avatar({ p, size, ring }: { p: LeaderboardEntry; size: number; ring: readonly [string, string, string] }) {
-  const uri = avatarUrlFor(p.avatarPath);
-  return (
-    <LinearGradient colors={ring} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: size, height: size, borderRadius: size / 2, padding: 3 }}>
-      <View style={[styles.avatarInner, { borderRadius: (size - 6) / 2 }]}>
-        {uri ? (
-          <Image source={{ uri }} style={styles.fill} contentFit="cover" />
-        ) : (
-          <Text numeric style={[styles.initials, { fontSize: size * 0.3 }]}>
-            {initialsOf(p.displayName) || '?'}
-          </Text>
-        )}
-      </View>
-    </LinearGradient>
-  );
-}
 
 function PodiumSpot({ p, place }: { p: LeaderboardEntry; place: 1 | 2 | 3 }) {
   const cfg = PLACE[place];
@@ -54,7 +34,7 @@ function PodiumSpot({ p, place }: { p: LeaderboardEntry; place: 1 | 2 | 3 }) {
         style={({ pressed }) => [styles.spotInner, pressed && styles.pressed]}
       >
         {place === 1 ? <Crown size={22} color={cfg.color} fill={cfg.color} /> : null}
-        <Avatar p={p} size={cfg.avatar} ring={cfg.ring} />
+        <PlayerAvatar name={p.displayName} path={p.avatarPath} size={cfg.avatar} ring={cfg.ring} />
         <Text style={styles.podiumName} numberOfLines={1}>
           {p.displayName}
         </Text>
@@ -115,7 +95,7 @@ export function TopPlayersStrip() {
               <Text numeric style={styles.rowRank}>
                 {p.rank}
               </Text>
-              <Avatar p={p} size={38} ring={['#7C3AED', '#4C1D95', '#2A2444']} />
+              <PlayerAvatar name={p.displayName} path={p.avatarPath} size={38} />
               <View style={styles.flex}>
                 <Text style={styles.rowName} numberOfLines={1}>
                   {p.displayName}
@@ -146,10 +126,7 @@ const styles = StyleSheet.create({
   podium: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 4 },
   spot: { flex: 1, alignItems: 'center' },
   spotInner: { alignItems: 'center', gap: 2 },
-  fill: { width: '100%', height: '100%' },
   pressed: { opacity: 0.85 },
-  avatarInner: { flex: 1, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: '#1C1930' },
-  initials: { color: colors.text, fontWeight: fontWeight.black },
   podiumName: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, maxWidth: 100, textAlign: 'center' },
   podiumId: { color: colors.textSecondary, fontSize: 11 },
   podiumXp: { fontSize: fontSize.sm, fontWeight: fontWeight.black },

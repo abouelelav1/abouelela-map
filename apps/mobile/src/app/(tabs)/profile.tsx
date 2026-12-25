@@ -2,9 +2,10 @@ import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { BadgeCheck, MapPin, Pencil, ShieldQuestion, UserRound } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { showDialog } from '@/lib/dialog';
 import { kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { Screen } from '@/components/layout/Screen';
@@ -88,7 +89,7 @@ export default function ProfileScreen() {
       upload_failed: ['معرفناش نرفع الصورة. جرّب تاني.', 'Could not upload the photo. Try again.'],
     };
     const [ar, en] = msg[code] ?? msg.upload_failed!;
-    Alert.alert(isAr ? 'صورة البروفايل' : 'Profile photo', isAr ? ar : en);
+    showDialog(isAr ? 'صورة البروفايل' : 'Profile photo', isAr ? ar : en);
   };
   const onAvatarPress = () => {
     const current = profile.data?.avatarPath ?? null;
@@ -97,7 +98,7 @@ export default function ProfileScreen() {
       pick();
       return;
     }
-    Alert.alert(isAr ? 'صورة البروفايل' : 'Profile photo', undefined, [
+    showDialog(isAr ? 'صورة البروفايل' : 'Profile photo', undefined, [
       { text: isAr ? 'اختار صورة جديدة' : 'Choose a new photo', onPress: pick },
       { text: isAr ? 'شيل الصورة' : 'Remove photo', style: 'destructive', onPress: () => avatar.remove.mutate(current, { onError: avatarError }) },
       { text: t('common.cancel'), style: 'cancel' },

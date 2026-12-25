@@ -81,16 +81,16 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 
 ### Phase V — From the owner's phone recording (2026-12-25, 6:33)
 Found on a real phone; the web preview does not show most of them. Order = order of work.
-- [ ] V.1 Broken or wrong (before the beta)
-  - [ ] Hero page: tabs slide under the status bar and the title sits on top of the text while scrolling.
-  - [ ] Update banner covers the back button and title, cannot be closed; white flash while the update is applied.
-  - [ ] Mission progress reads "2 / 0" in Arabic instead of "0 / 2".
-  - [ ] Home win rate is a fixed "—% soon" though live official rates are in the database; "Meta heroes" shows B-tier heroes from a fixed list; "TIER B" / "META S+" is cut off.
-  - [ ] Compare says "no matchup data" and shows 0 for ratings we do not have; official matchups exist.
-  - [ ] Achievements never unlock by themselves, "First steps" included; award the old ones too.
-  - [ ] Player photo missing on the leaderboard and the player card (Home shows it).
-  - [ ] Shop preview shows "Player" with no photo instead of the signed-in player; "wearing now" on an item that is only being tried; the buy button looks active before Google Play purchases open.
-  - [ ] Block question is cut off; replace the 38 system alerts with our own dialog.
+- [x] V.1 Broken or wrong (before the beta), migration 045 live. Phone check still needed
+  - [x] Hero page: tabs slide under the status bar and the title sits on top of the text while scrolling.
+  - [x] Update banner covers the back button and title, cannot be closed; white flash while the update is applied.
+  - [x] Mission progress reads "2 / 0" in Arabic instead of "0 / 2".
+  - [x] Home win rate is a fixed "—% soon" though live official rates are in the database; "Meta heroes" shows B-tier heroes from a fixed list; "TIER B" / "META S+" is cut off.
+  - [x] Compare says "no matchup data" and shows 0 for ratings we do not have; official matchups exist.
+  - [x] Achievements never unlock by themselves, "First steps" included; award the old ones too.
+  - [x] Player photo missing on the leaderboard and the player card (Home shows it).
+  - [x] Shop preview shows "Player" with no photo instead of the signed-in player; "wearing now" on an item that is only being tried; the buy button looks active before Google Play purchases open.
+  - [x] Block question is cut off; replace the 38 system alerts with our own dialog.
 - [ ] V.2 Look and language
   - [ ] Real spell and skill pictures in the hero's build tab.
   - [ ] Small grey text: raise the 11 px size and the contrast.

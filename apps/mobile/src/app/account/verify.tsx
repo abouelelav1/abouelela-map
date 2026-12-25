@@ -4,8 +4,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { BadgeCheck, CalendarClock, Camera, CheckCircle2, ImagePlus, Plus, ShieldAlert, ShieldCheck, ShieldX, X } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { showDialog } from '@/lib/dialog';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { Screen } from '@/components/layout/Screen';
 import { HeroAvatar } from '@/components/ui';
@@ -130,7 +131,7 @@ export default function PlayerVerificationScreen() {
   const pickScreenshot = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert(tx({ ar: 'محتاجين إذن الصور', en: 'Photo access needed' }), tx({ ar: 'اسمح للتطبيق يوصل للصور عشان تختار السكرين شوت.', en: 'Allow photo access to choose your screenshot.' }));
+      showDialog(tx({ ar: 'محتاجين إذن الصور', en: 'Photo access needed' }), tx({ ar: 'اسمح للتطبيق يوصل للصور عشان تختار السكرين شوت.', en: 'Allow photo access to choose your screenshot.' }));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85, allowsEditing: false, exif: false });
@@ -155,13 +156,13 @@ export default function PlayerVerificationScreen() {
       setSummary(next);
       setScreenshot(null);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      Alert.alert(
+      showDialog(
         tx({ ar: 'تم إرسال طلب التوثيق', en: 'Verification submitted' }),
         tx({ ar: 'طلبك قيد المراجعة. بمجرد الموافقة هيتفعّل توثيق الموسم لمدة 90 يوم.', en: 'Your request is under review. Once approved, your seasonal verification lasts 90 days.' }),
       );
     } catch (error) {
       const code: VerificationSubmitError = error instanceof VerificationSubmitFailure ? error.code : 'unknown';
-      Alert.alert(tx({ ar: 'مقدرناش نبعت الطلب', en: 'Could not submit' }), tx(SUBMIT_MESSAGES[code]));
+      showDialog(tx({ ar: 'مقدرناش نبعت الطلب', en: 'Could not submit' }), tx(SUBMIT_MESSAGES[code]));
     } finally {
       setSubmitting(false);
     }
