@@ -50,11 +50,11 @@ describe('progression rules', () => {
   });
 
   it('builds the share message and deep link', () => {
-    assert.equal(playerCardLink(10001), 'mobapro://player/10001');
+    assert.equal(playerCardLink(10001), 'https://abouelela-map.vercel.app/s/player/10001');
     const ar = playerShareMessage({ playerNumber: 10001, displayName: 'Abouelela', level: 3 }, 'ar');
     assert.match(ar, /#10001/);
     assert.match(ar, /مستوى 3/);
-    assert.match(ar, /mobapro:\/\/player\/10001/);
+    assert.match(ar, /\/s\/player\/10001/);
     assert.match(playerShareMessage({ playerNumber: 10002, displayName: 'X', level: 1 }, 'en'), /Level 1/);
   });
 

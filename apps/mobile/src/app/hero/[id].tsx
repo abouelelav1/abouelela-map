@@ -28,6 +28,7 @@ import { SkillsTab } from '@/features/hero/SkillsTab';
 import { MasteryTab } from '@/features/mastery/MasteryTab';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
+import { shareLink } from '@/domain/share/links';
 import { useMissionPing } from '@/hooks/useMissionPing';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
@@ -175,8 +176,8 @@ function TopBar({ hero, topInset, isAr, onBack, stuck, children }: { hero: Hero;
   const share = () =>
     void Share.share({
       message: isAr
-        ? `${l(hero.name)} — ${l(hero.title)} على MOBA PRO 🎮\nmobapro://hero/${hero.id}`
-        : `${l(hero.name)} — ${l(hero.title)} on MOBA PRO 🎮\nmobapro://hero/${hero.id}`,
+        ? `${l(hero.name)} — ${l(hero.title)} على MOBA PRO 🎮\n${shareLink('hero', hero.id)}`
+        : `${l(hero.name)} — ${l(hero.title)} on MOBA PRO 🎮\n${shareLink('hero', hero.id)}`,
     });
   return (
     <View style={[styles.topWrap, stuck && styles.topSolid]} pointerEvents="box-none">

@@ -14,6 +14,9 @@ export const ROUTES = {
   legal: ['/legal/privacy', '/legal/terms', '/legal/delete-account'],
 } as const;
 
+/** Pages of things shared from the app: open to everyone, read-only, and public data only. */
+const SHARED_PAGE = /^\/s\/(?:hero|player|post)\/[A-Za-z0-9-]{1,64}$/;
+
 export type RouteKind = 'login' | 'no-access' | 'not-configured' | 'signout' | 'public' | 'protected';
 
 export function classifyPath(pathname: string): RouteKind {
@@ -22,6 +25,7 @@ export function classifyPath(pathname: string): RouteKind {
   if (pathname === ROUTES.notConfigured) return 'not-configured';
   if (pathname === ROUTES.signOut) return 'signout';
   if ((ROUTES.legal as readonly string[]).includes(pathname)) return 'public';
+  if (SHARED_PAGE.test(pathname)) return 'public';
   return 'protected';
 }
 

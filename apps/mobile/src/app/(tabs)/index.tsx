@@ -9,6 +9,7 @@ import { Text } from '@/components/ui/AppText';
 import { LobbyStage } from '@/features/home/lobby/LobbyStage';
 import { MetaBanner } from '@/features/home/lobby/MetaBanner';
 import { ModeCarousel } from '@/features/home/lobby/ModeCarousel';
+import { MyHeroes } from '@/features/home/lobby/MyHeroes';
 import { ToolPills } from '@/features/home/lobby/ToolPills';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { useLocale } from '@/hooks/useLocale';
@@ -25,6 +26,7 @@ export default function HomeScreen() {
       <LobbyStage />
       <ModeCarousel />
       <ToolPills />
+      <MyHeroes />
       <MetaBanner />
       <View style={styles.foot}>
         <HomeSponsoredBanner />

@@ -1,10 +1,12 @@
 import { useCallback, useMemo } from 'react';
 
 import type { EvolutionMix } from '@/domain/cosmetics/evolution';
+import { playableLive } from '@/domain/cosmetics/live';
 import { NO_LOOK, playerLook } from '@/domain/cosmetics/look';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { previewToolsAllowed } from '@/lib/previewTools';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
+import { useLiveSkinTrialStore } from '@/stores/liveSkinTrialStore';
 import { usePlayerLookStore } from '@/stores/playerLookStore';
 
 import { useLoadout } from './hooks';
@@ -34,8 +36,13 @@ export function usePlayerCosmetics() {
   );
   const setUpgrade = useCallback((upgrade: number) => save(owner, { ...saved, upgrade }), [owner, save, saved]);
 
+  const trial = useLiveSkinTrialStore((s) => s.source);
+  // The moving skin to play: the owner's trial first, then the worn or tried skin's own loop.
+  const live = trial ?? (look.kind === 'skin' ? playableLive(look.figure.skin?.previewConfig.liveVideoUrl) : null);
+
   return {
     ...look,
+    live,
     loadout,
     saved,
     /** 1 to 10, or null for the player's own warrior. */

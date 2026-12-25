@@ -25,6 +25,7 @@ export default function WelcomeScreen() {
   const continueAsGuest = () => {
     complete();
     router.replace('/');
+    router.push('/setup');
   };
 
   const points = [

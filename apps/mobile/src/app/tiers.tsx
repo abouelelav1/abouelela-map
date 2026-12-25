@@ -14,6 +14,7 @@ import { useOfficialStatsBoard } from '@/features/hero/officialHooks';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isSupabaseConfigured } from '@/lib/supabase';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, spacing, tactical } from '@/theme';
 
 const ROLES: readonly HeroRole[] = ['tank', 'fighter', 'assassin', 'mage', 'marksman', 'support'];
@@ -25,7 +26,7 @@ const heroCount = (n: number) => (n === 1 ? 'بطل واحد' : n === 2 ? 'بط�
 export default function TiersScreen() {
   const { t } = useTranslation();
   const isAr = useLocale().locale === 'ar';
-  const [rank, setRank] = useState('101');
+  const [rank, setRank] = useState(() => String(useSettingsStore.getState().interests?.rank ?? 101));
   const [days, setDays] = useState('7');
   const [role, setRole] = useState<HeroRole[]>([]);
   const board = useOfficialStatsBoard(Number(rank), Number(days));

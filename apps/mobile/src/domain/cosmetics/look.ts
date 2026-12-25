@@ -6,7 +6,7 @@
 import type { CosmeticItem, CosmeticType } from '@abouelela/shared';
 
 import type { ItemState, Loadout } from './catalog';
-import { PART_SLOTS, STAGE_COUNT, evolutionStage, mixLevel, mixLoadout, withStageLook, type EvolutionMix } from './evolution';
+import { PART_SLOTS, STAGE_COUNT, evolutionStage, isPartSlot, mixLevel, mixLoadout, withStageLook, type EvolutionMix } from './evolution';
 import { packArt } from './pack';
 import { MAX_UPGRADE } from './upgrade';
 
@@ -57,15 +57,19 @@ export function playerLook(worn: Loadout, saved: SavedLook): PlayerLook {
 }
 
 // ---- the style shop ----
-export const SHOP_TABS = ['skin', 'avatar_border', 'nameplate', 'badge', 'more'] as const;
+export const SHOP_TABS = ['skin', 'gear', 'avatar_border', 'nameplate', 'badge', 'more'] as const;
 export type ShopTab = (typeof SHOP_TABS)[number];
 export type GenderFilter = 'all' | 'male' | 'female';
 
 const inPack = (i: CosmeticItem) => packArt(i.previewConfig.art) !== null || Boolean(i.previewConfig.layerAssetUrl);
 const isMain = (type: CosmeticType) => (SHOP_TABS as readonly string[]).includes(type);
-/** The four collections; everything else that has a price, or is an event prize, is under "more". */
+const isGear = (type: CosmeticType) => type === 'aura' || isPartSlot(type);
+/** Where the shop sells a type. */
+export const shopTabOf = (type: CosmeticType): ShopTab => (isGear(type) ? 'gear' : isMain(type) ? (type as ShopTab) : 'more');
+/** The four collections and the gear; everything else that has a price, or is an event prize, is under "more". */
 export function shopItems(items: readonly CosmeticItem[], tab: ShopTab, gender: GenderFilter = 'all'): CosmeticItem[] {
-  if (tab === 'more') return items.filter((i) => !(isMain(i.type) && inPack(i)) && i.unlock === null);
+  if (tab === 'gear') return items.filter((i) => isGear(i.type) && i.unlock === null);
+  if (tab === 'more') return items.filter((i) => !isGear(i.type) && !(isMain(i.type) && inPack(i)) && i.unlock === null);
   return items.filter((i) => i.type === tab && inPack(i) && (tab !== 'skin' || gender === 'all' || i.previewConfig.gender === gender));
 }
 

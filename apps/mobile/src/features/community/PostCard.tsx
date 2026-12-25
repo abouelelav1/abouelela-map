@@ -7,6 +7,7 @@ import { memo, useState } from 'react';
 import { Platform, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { communitySampleArt } from '@/assets/uiArt';
+import { shareLink } from '@/domain/share/links';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
@@ -56,7 +57,7 @@ export const PostCard = memo(function PostCard({ post, full = false, onDeleted }
     if (sample) return showSampleNote(isAr);
     try {
       const text = post.body ? `${post.body}\n` : '';
-      const res = await Share.share({ message: `${text}${isAr ? `${kind} من ${author.name} على MOBA PRO` : `${kind} by ${author.name} on MOBA PRO`}\nmobapro://community/${post.id}` });
+      const res = await Share.share({ message: `${text}${isAr ? `${kind} من ${author.name} على MOBA PRO` : `${kind} by ${author.name} on MOBA PRO`}\n${shareLink('post', post.id)}` });
       if (userId && res.action === Share.sharedAction) await trackPosts([post.id], 'share');
     } catch {
       // Closing the share sheet, or an uncounted share, needs no message.

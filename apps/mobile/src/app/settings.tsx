@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
-import { BellRing, LockKeyhole, LogOut } from 'lucide-react-native';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { BellRing, LockKeyhole, LogOut, Swords } from 'lucide-react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,6 +15,7 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { useSignOut } from '@/features/account/hooks';
 import { ProfileLinkCard } from '@/features/cosmetics/ProfileLinkCard';
 import { useAuthSession } from '@/hooks/useAuthSession';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { useLocale } from '@/hooks/useLocale';
 import { confirmAction } from '@/lib/confirm';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -26,6 +27,8 @@ export default function SettingsScreen() {
   const isAr = locale === 'ar';
   const { userId } = useAuthSession();
   const signOut = useSignOut();
+  const lite = useSettingsStore((s) => s.liteEffects);
+  const setLite = useSettingsStore((s) => s.setLiteEffects);
   const version = Constants.expoConfig?.version ?? '1.0.0';
 
   const onSignOut = async () => {
@@ -43,6 +46,25 @@ export default function SettingsScreen() {
           <GradientCard contentStyle={styles.card}>
             <Text style={styles.label}>{t('profile.language')}</Text>
             <LanguageSwitcher />
+          </GradientCard>
+
+          <View style={styles.links}>
+            <ProfileLinkCard
+              href={'/setup' as Href}
+              title={isAr ? 'رانكك وأبطالك' : 'Your rank and heroes'}
+              description={isAr ? 'التطبيق يبدأ من رانكك ودورك وأبطالك.' : 'The app starts from your rank, role and heroes.'}
+              icon={Swords}
+              stops={['#F59E0B', '#7C2D12']}
+            />
+          </View>
+          <GradientCard contentStyle={styles.card}>
+            <View style={styles.between}>
+              <View style={styles.grow}>
+                <Text style={styles.label}>{isAr ? 'تأثيرات خفيفة' : 'Light effects'}</Text>
+                <Text style={styles.muted}>{isAr ? 'لو الموبايل بيهنّج: يقلل الشرر والدواير حوالين الشخصية ويوفر البطارية.' : 'If the phone stutters: fewer sparks and rings round the character, and less battery.'}</Text>
+              </View>
+              <Switch value={lite} onValueChange={setLite} accessibilityLabel={isAr ? 'تأثيرات خفيفة' : 'Light effects'} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={colors.text} />
+            </View>
           </GradientCard>
 
           {userId ? (
@@ -99,7 +121,8 @@ const styles = StyleSheet.create({
   section: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.bold, letterSpacing: 1, textAlign: 'left' },
   label: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'left' },
   muted: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
-  between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  grow: { flex: 1, gap: 2 },
   pressed: { opacity: 0.8 },
   signOut: {
     flexDirection: 'row',

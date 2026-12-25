@@ -37,6 +37,7 @@ export const APP_SECTIONS = [
   s('compete', 'leaderboard', '/leaderboard', 'ترتيب اللاعيبة', 'Leaderboard'),
   s('compete', 'missions', '/missions', 'المهام', 'Missions'),
   s('compete', 'achievements', '/achievements', 'الإنجازات', 'Achievements'),
+  s('account', 'setup', '/setup', 'رانكك وأبطالك', 'Your rank and heroes'),
   s('store', 'cosmetics', '/cosmetics', 'متجر الستايل', 'Style shop'),
   s('store', 'stores', '/stores', 'المتاجر', 'Stores'),
   s('account', 'profile', '/profile', 'حسابي', 'My profile'),

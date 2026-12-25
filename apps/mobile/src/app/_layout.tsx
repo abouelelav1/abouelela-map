@@ -77,6 +77,7 @@ function RootStack() {
       <Stack.Screen name="notifications/index" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="setup" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="tiers" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="meta" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />

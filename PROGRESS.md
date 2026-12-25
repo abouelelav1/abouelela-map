@@ -599,3 +599,13 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Build tab:** real pictures for skills, spells, emblems and talents.
 - **Checked:** all five checks; web build in Arabic and English with a mocked server, including a mission from its button to its reward. Not tested on a phone. No database change.
 - **Open:** in the owner's video the card picture of Floryn's "Melody of Light" looks broken; the file is in Supabase Storage and was not opened.
+
+## Moving skins, items in a row, lighter effects (2026-12-25, owner request)
+- **OTA check:** neither `expo-video` nor `expo-av` is in runtime 1.1.0, and both need a new APK, so nothing was installed. `expo-image`, already in the app, plays animated WebP, GIF and AVIF: silent, looping, kept on disk.
+- **`LiveSkinStage`:** `videoUrl` plus `posterImage` (the still skin, shown while loading, offline, or when the file fails). Fades into `#09090F` on four sides, stops when the screen is hidden or with reduced motion. Used on the profile, the shop preview and Home. An mp4 link keeps the still skin in this version (`domain/cosmetics/live.ts`).
+- **Data:** `liveVideoUrl` in a skin's `preview_config_json`, optional, https only; admins set it on `/shop`. No migration. No skin has one yet.
+- **Tools:** `scripts/make-live-skin.sh in.mp4 out.webp` turns a video into the WebP; `scripts/make-live-sample.py` drew the bundled sample. The owner's preview box plays the sample or a file from the phone.
+- **Items:** right under the character, one row per type that scrolls sideways: take off, owned, ready, then what playing opens. One tap puts an owned piece on. What is sold moved to the shop's new "gear" tab, and the row ends with a card that leads there. Trying gear hides the chosen stage or skin, which used to cover it.
+- **Smoothness:** rows render only what is in sight, boxes in rows no longer pulse, turning and glowing layers are drawn once on Android, and settings have "light effects". The preview box shows frames per second on the phone itself.
+- **Leftovers:** first-run page `/setup`; share pages `/s/hero|player|post/<id>` on the admin site, open to everyone and with public data only.
+- **Checked:** all five checks; web build with a mocked server: change a weapon, claim, sample skin on three screens, setup. Smoothness, battery and the moving skin were not measured on a phone.

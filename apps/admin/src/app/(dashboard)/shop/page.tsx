@@ -57,6 +57,7 @@ const ERRORS: Record<string, Pair> = {
   bad_layer: ['رابط الصورة لازم يبدأ بـ https://', 'The picture link must start with https://'],
   bad_color: ['الألوان بصيغة ‎#RRGGBB‎.', 'Colours use #RRGGBB.'],
   bad_stops: ['محتاج من لونين لـ 4 ألوان. اللقب محتاج لون نص.', 'Use 2–4 colours. A title needs a text colour.'],
+  bad_live: ['رابط السكن المتحرك للسكنات بس، ويبدأ بـ https وينتهي بـ webp أو gif أو mp4.', 'The moving link is for skins only: https, ending in webp, gif or mp4.'],
   bad_icon: ['اسم الأيقونة حروف إنجليزي صغيرة.', 'Icon name: lowercase letters.'],
   bad_sort_order: ['الترتيب رقم صحيح من 0 لـ 10000.', 'Order is a whole number, 0–10000.'],
   duplicate: ['فيه منتج بنفس الـ slug.', 'An item with this slug exists.'],
@@ -179,6 +180,12 @@ function Fields({ isAr, item }: { isAr: boolean; item?: ShopItemRow }) {
         <label className={LABEL}>{tr(['رابط صورة القطعة على الشخصية (اختياري، WebP متحرك ينفع)', 'Picture on the character (optional, animated WebP works)'])}</label>
         <input name="layer_url" type="url" defaultValue={p.layerAssetUrl ?? ''} placeholder="https://" className={`ltr-term ${INPUT}`} />
       </div>
+      {!item || item.type === 'skin' ? (
+        <div className="md:col-span-2">
+          <label className={LABEL}>{tr(['رابط السكن المتحرك (اختياري، WebP متحرك)', 'Moving skin link (optional, animated WebP)'])}</label>
+          <input name="live_url" type="url" defaultValue={p.liveVideoUrl ?? ''} placeholder="https://" className={`ltr-term ${INPUT}`} />
+        </div>
+      ) : null}
       <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink">
         <input type="checkbox" name="animated" defaultChecked={p.animated ?? false} />
         {tr(['متحرك', 'Animated'])}

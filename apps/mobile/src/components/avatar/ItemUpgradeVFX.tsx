@@ -9,7 +9,7 @@ import { shimmerMs } from '@/domain/cosmetics/evolution';
 import { boltFlash, boltPoints, upgradeEffects } from '@/domain/cosmetics/upgrade';
 import { colors, fontWeight, gradients } from '@/theme';
 
-import { useLoop, useMotionAllowed } from './motion';
+import { useDecorAllowed, useLoop } from './motion';
 import { Particles } from './Particles';
 
 interface ItemUpgradeVFXProps {
@@ -45,7 +45,7 @@ export const ItemUpgradeVFX = memo(function ItemUpgradeVFX({ level, color, width
 });
 
 function Shimmer({ strength, durationMs, width, height }: { strength: number; durationMs: number; width: number; height: number }) {
-  const loop = useLoop(durationMs, useMotionAllowed());
+  const loop = useLoop(durationMs, useDecorAllowed());
   // The light crosses in the first half of the loop, then rests.
   const sweep = useAnimatedStyle(() => ({ transform: [{ translateX: -width + Math.min(1, loop.value * 2) * width * 2.2 }, { rotate: '20deg' }] }));
   return (
@@ -57,11 +57,11 @@ function Shimmer({ strength, durationMs, width, height }: { strength: number; du
 
 function Glow({ color, strength, boxed, width, height }: { color: string; strength: number; boxed: boolean; width: number; height: number }) {
   const id = `ug${useId().replace(/:/g, '')}`;
-  const swing = useLoop(1100, useMotionAllowed(), true);
+  const swing = useLoop(1100, useDecorAllowed(), true);
   const pulse = useAnimatedStyle(() => ({ opacity: strength * (0.45 + swing.value * 0.55) }));
   if (boxed) return <Animated.View style={[StyleSheet.absoluteFill, styles.box, { boxShadow: `0px 0px ${Math.round(8 + strength * 10)}px 2px ${color}` }, pulse]} pointerEvents="none" />;
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, pulse]} pointerEvents="none">
+    <Animated.View renderToHardwareTextureAndroid style={[StyleSheet.absoluteFill, pulse]} pointerEvents="none">
       <Svg width={width} height={height}>
         <Defs>
           <RadialGradient id={id} cx="50%" cy="50%" r="50%">
@@ -76,7 +76,7 @@ function Glow({ color, strength, boxed, width, height }: { color: string; streng
 }
 
 export function Bolts({ count, color, width, height }: { count: number; color: string; width: number; height: number }) {
-  const loop = useLoop(1700, useMotionAllowed());
+  const loop = useLoop(1700, useDecorAllowed());
   return (
     <>
       {Array.from({ length: count }, (_, i) => (
@@ -92,7 +92,7 @@ function Bolt({ index, count, color, width, height, loop }: { index: number; cou
   // The box is stretched to the size, so a big one needs a thinner line.
   const line = Math.min(1, 90 / width);
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, flash]}>
+    <Animated.View renderToHardwareTextureAndroid style={[StyleSheet.absoluteFill, flash]}>
       <Svg width={width} height={height} viewBox="0 0 100 100" preserveAspectRatio="none">
         <Polyline points={points} fill="none" stroke={color} strokeWidth={5 * line} strokeOpacity={0.45} strokeLinejoin="round" />
         <Polyline points={points} fill="none" stroke="#FFFFFF" strokeWidth={1.6 * line} strokeLinejoin="round" />
@@ -103,11 +103,11 @@ function Bolt({ index, count, color, width, height, loop }: { index: number; cou
 
 /** Steady gold ring for MAX: it turns, but never fades. */
 function Halo({ width, height, boxed }: { width: number; height: number; boxed: boolean }) {
-  const loop = useLoop(9000, useMotionAllowed());
+  const loop = useLoop(9000, useDecorAllowed());
   const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${loop.value * 360}deg` }] }));
   const size = boxed ? Math.max(width, height) * 1.34 : width;
   return (
-    <Animated.View style={[styles.halo, { width: size, height: size, left: (width - size) / 2, top: (height - size) / 2 }, spin]} pointerEvents="none">
+    <Animated.View renderToHardwareTextureAndroid style={[styles.halo, { width: size, height: size, left: (width - size) / 2, top: (height - size) / 2 }, spin]} pointerEvents="none">
       <Svg width={size} height={size} viewBox="0 0 100 100">
         <Circle cx={50} cy={50} r={48} fill="none" stroke={colors.goldHighlight} strokeOpacity={0.9} strokeWidth={boxed ? 1.6 : 0.8} strokeDasharray="22 6 4 6" />
         <Circle cx={50} cy={50} r={48} fill="none" stroke={colors.goldHighlight} strokeOpacity={0.22} strokeWidth={boxed ? 4 : 3} />

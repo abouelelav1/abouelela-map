@@ -140,6 +140,8 @@ export const cosmeticPreviewConfigSchema = z.object({
   particles: z.enum(['stars', 'snow', 'embers', 'sparks']).optional(),
   /** A picture (animated WebP too) drawn over the warrior instead of `art`; https only. */
   layerAssetUrl: z.string().url().startsWith('https://').optional(),
+  /** A skin's moving loop (animated WebP today; a video needs a newer app); https only. Without it the still skin shows. */
+  liveVideoUrl: z.string().url().startsWith('https://').optional(),
   /** Where that picture goes on the 340 × 404 figure; the slot's usual place when missing. */
   layerBox: layerBoxSchema.optional(),
   animationConfig: animationConfigSchema.optional(),

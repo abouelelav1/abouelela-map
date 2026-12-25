@@ -4,9 +4,9 @@ import { describe, it } from 'node:test';
 
 import type { CosmeticItem } from '@abouelela/shared';
 
-import { wear } from '../catalog';
+import { isForSale, itemState, profileItems, wear } from '../catalog';
 import { fullStage, withLevel } from '../evolution';
-import { NO_LOOK, SHOP_TABS, parseLook, playerLook, shopItems, shopStep } from '../look';
+import { NO_LOOK, SHOP_TABS, parseLook, playerLook, shopItems, shopStep, shopTabOf } from '../look';
 import { packArt, skinIcon } from '../pack';
 
 const raw = JSON.parse(readFileSync(new URL('../../../../../../packages/shared/seed/cosmetics.json', import.meta.url), 'utf8')) as { items: Omit<CosmeticItem, 'id'>[] };
@@ -77,5 +77,20 @@ describe('the style shop', () => {
     }
     assert.equal(skinIcon('skin-pirate', 'wings'), null);
     assert.equal(skinIcon(undefined, 'helmet'), null);
+  });
+});
+
+describe('the profile row', () => {
+  const own = (slug: string, isEquipped: boolean) => ({ cosmeticId: slug, type: get(slug).type, isEquipped, acquiredAt: '2026-12-25T00:00:00.000Z' });
+  const context = { owned: [own('weapon-rare', false), own('weapon-common', true)], progress: { level: 26, missions: 5, streak: 0, achievements: 0 }, coins: 9999 };
+  const stateOf = (i: CosmeticItem) => itemState(i, context);
+
+  it('starts with what is worn and owned, and leaves what is sold to the shop', () => {
+    const row = profileItems(catalogue, stateOf, 'weapon');
+    assert.deepEqual(row.slice(0, 3).map((i) => i.slug), ['weapon-common', 'weapon-rare', 'weapon-legendary']);
+    assert.ok(!row.some((i) => i.slug === 'weapon-mythic'));
+    const sold = catalogue.filter((i) => i.type === 'weapon' && isForSale(stateOf(i)));
+    assert.deepEqual(sold.map((i) => i.slug), ['weapon-mythic']);
+    for (const i of sold) assert.ok(shopItems(catalogue, shopTabOf(i.type)).includes(i));
   });
 });
