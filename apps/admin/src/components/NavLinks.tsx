@@ -36,7 +36,7 @@ export function NavLinks({ items, label }: { items: { key: NavKey; href: string;
   const pathname = usePathname();
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
   return (
-    <nav aria-label={label} className="px-3 pb-4">
+    <nav aria-label={label} className="px-3 pb-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
       <ul className="flex gap-1 overflow-x-auto lg:flex-col">
         {items.map(({ key, href, label: text }) => {
           const Icon = ICONS[key];

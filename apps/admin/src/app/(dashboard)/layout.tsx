@@ -39,7 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <aside className="border-line bg-surface-deep/70 backdrop-blur lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:shrink-0 lg:border-e">
+      <aside className="border-line bg-surface-deep/70 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-64 lg:flex-col lg:shrink-0 lg:border-e">
         <div className="flex items-center gap-3 px-5 py-5">
           <BrandMark size={40} />
           <div className="min-w-0">
