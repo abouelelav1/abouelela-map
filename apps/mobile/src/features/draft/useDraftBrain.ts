@@ -12,6 +12,7 @@ import {
   buildDraftMeta,
   mergeOfficialStats,
   parseSnapshot,
+  type DraftMeta,
   type DraftStats,
 } from '@/domain/draft/meta';
 import { withOfflineCache } from '@/lib/offlineCache';
@@ -32,7 +33,7 @@ async function fetchDraftStats(): Promise<DraftStats> {
 const bundled = parseSnapshot();
 
 /** The draft brain for the current draft: official statistics (live, then saved, then bundled) + simulations. */
-export function useDraftBrain(heroes: readonly Hero[] | undefined, counters: readonly HeroCounter[] | undefined, state: DraftState): { report: SmartReport | null; syncedAt: string } {
+export function useDraftBrain(heroes: readonly Hero[] | undefined, counters: readonly HeroCounter[] | undefined, state: DraftState): { report: SmartReport | null; meta: DraftMeta | null; syncedAt: string } {
   const live = useQuery({
     queryKey: ['official', 'draft-stats'],
     queryFn: () => withOfflineCache('draft-stats', fetchDraftStats),
@@ -63,5 +64,5 @@ export function useDraftBrain(heroes: readonly Hero[] | undefined, counters: rea
     return () => clearTimeout(timer);
   }, [meta, allies, enemies, bans, enemyBans]);
 
-  return { report, syncedAt: stats.syncedAt };
+  return { report, meta, syncedAt: stats.syncedAt };
 }

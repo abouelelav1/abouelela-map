@@ -19,6 +19,8 @@
     ".": "./src/index.ts",
     "./seed/mlbb-seed.json": "./seed/mlbb-seed.json",
     "./seed/cosmetics.json": "./seed/cosmetics.json",
+    "./seed/coach-questions.json": "./seed/coach-questions.json",
+    "./seed/coach-scenarios.json": "./seed/coach-scenarios.json",
     "./seed/hero-mastery.json": "./seed/hero-mastery.json",
     "./seed/sample-community.json": "./seed/sample-community.json",
     "./seed/sample-partners.json": "./seed/sample-partners.json",

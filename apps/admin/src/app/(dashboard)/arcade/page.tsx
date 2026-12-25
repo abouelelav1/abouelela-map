@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation';
 
 import { StatKpiCard } from '@/components/EsportsUi';
-import { saveGameAction, saveSliceAction } from '@/features/arcade/actions';
-import { coinsPerDay, PRIZE_MAX, type Game } from '@/features/arcade/domain/arcade';
+import { saveGameAction, saveRewardAction, saveSliceAction } from '@/features/arcade/actions';
+import { coinsPerDay, PRIZE_MAX, type CoachReward, type Game } from '@/features/arcade/domain/arcade';
 import { loadArcade } from '@/features/arcade/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
@@ -17,6 +17,11 @@ const NAMES: Record<Game, Pair> = {
   reaction: ['سرعة رد الفعل', 'Reaction tap'],
   memory: ['ذاكرة البطاقات', 'Memory match'],
 };
+const COACH: Record<CoachReward['kind'], Pair> = {
+  map: ['قرار صح على الخريطة (أول مرة لكل موقف)', 'Right decision on the map (first time per situation)'],
+  test: ['مستوى جديد في بطل (الـ XP لكل مستوى)', 'New level with a hero (XP is per level)'],
+};
+const FOCUS: Record<string, Pair> = { combo: ['الكومبو', 'Combos'], timing: ['التوقيت', 'Timing'], map: ['قراءة الخريطة', 'Map reading'], farm: ['الفارم', 'Farming'], positioning: ['التمركز', 'Positioning'] };
 const ERRORS: Record<string, Pair> = {
   bad_number: [`اكتب أرقام صحيحة لحد ${PRIZE_MAX}. وزن الجايزة من 1.`, `Use whole numbers up to ${PRIZE_MAX}. A weight starts at 1.`],
   forbidden: ['مش مسموحلك تعمل ده.', 'You are not allowed to do this.'],
@@ -32,7 +37,7 @@ export default async function ArcadeAdminPage({ searchParams }: { searchParams: 
   if (!db) redirect('/not-configured');
   const loaded = await loadArcade(db);
   if (!loaded.ok) return <div className="card p-6 text-sm text-danger">{tr(['مقدرناش نحمّل البيانات. حدّث الصفحة وجرّب تاني.', 'Could not load. Refresh and try again.'])}</div>;
-  const { games, wheel, stats, shopCoins } = loaded.data;
+  const { games, wheel, stats, shopCoins, rewards, coach } = loaded.data;
   const daily = coinsPerDay(games, wheel);
   const total = wheel.reduce((s, w) => s + w.weight, 0);
   const days = daily ? Math.ceil(shopCoins / daily) : 0;
@@ -98,6 +103,31 @@ export default async function ArcadeAdminPage({ searchParams }: { searchParams: 
             <label className={`${LABEL} w-28`}>{tr(['الوزن', 'Weight'])}<input name="weight" type="number" min={1} max={1000} required defaultValue={w.weight} className={INPUT} /></label>
             <span className="pb-2 text-sm font-bold text-gold-hi">{((w.weight / total) * 100).toFixed(1)}%</span>
             <button type="submit" className="btn-esports text-xs">{tr(['حفظ', 'Save'])}</button>
+          </form>
+        ))}
+      </section>
+
+      <h2 className="font-display text-lg font-bold text-ink">{tr(['المدرب الذكي', 'AI coach'])}</h2>
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatKpiCard title={tr(['لاعيبة (7 أيام)', 'Players (7 days)'])} value={coach.players} accent="purple" />
+        <StatKpiCard title={tr(['مواقف اتلعبت', 'Situations played'])} value={coach.situations} accent="gold" />
+        <StatKpiCard title={tr(['اختبارات أبطال', 'Hero tests'])} value={coach.tests} accent="green" />
+        <StatKpiCard title={tr(['كوينز اتدفعت', 'Coins paid'])} value={coach.coins} accent="gold" />
+      </section>
+      {Object.keys(coach.weak).length ? (
+        <p className="text-sm text-muted">{tr(['أكتر نقاط ضعف عند اللاعيبة: ', 'Most common weak points: '])}{Object.entries(coach.weak).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${tr(FOCUS[f] ?? [f, f])} (${n})`).join(isAr ? '، ' : ', ')}</p>
+      ) : null}
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {rewards.map((r) => (
+          <form key={r.kind} action={saveRewardAction} className="card space-y-3 p-5">
+            <input type="hidden" name="kind" value={r.kind} />
+            <h3 className="font-bold text-ink">{tr(COACH[r.kind])}</h3>
+            <div className="grid grid-cols-3 gap-3">
+              <label className={LABEL}>{tr(['كوينز', 'Coins'])}<input name="coins" type="number" min={0} max={200} required defaultValue={r.coins} className={INPUT} /></label>
+              <label className={LABEL}>XP<input name="xp" type="number" min={0} max={200} required defaultValue={r.xp} className={INPUT} /></label>
+              <label className={LABEL}>{tr(['مرات في اليوم', 'Times a day'])}<input name="per_day" type="number" min={0} max={50} required defaultValue={r.per_day} className={INPUT} /></label>
+            </div>
+            <button type="submit" className="btn-gold text-xs">{tr(['حفظ', 'Save'])}</button>
           </form>
         ))}
       </section>

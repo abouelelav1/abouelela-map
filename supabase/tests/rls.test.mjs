@@ -934,7 +934,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1970,6 +1970,72 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', ADMIN, `update public.arcade_games set is_active = false where slug = 'memory'`);
   await expectError('047: a closed game does not start', () => start('memory'));
   check('047: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_arcade_stats() as s`)).rows[0].s.games.shadow.rounds === 4);
+}
+
+// 048: the coach ----------------------------------------------------------------------------------
+{
+  const P = '00000000-0000-0000-0000-000000004801';
+  const Q = '00000000-0000-0000-0000-000000004802';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Student"}'), ('${Q}', '{"display_name":"Watcher"}');
+    insert into public.official_heroes (official_id, slug, name, roles) values (9801, 'chou', 'Chou', '{fighter}'), (9802, 'layla', 'Layla', '{marksman}') on conflict do nothing`);
+  const seed = (f) => JSON.parse(readFileSync(new URL(`../../packages/shared/seed/${f}`, import.meta.url), 'utf8'));
+  const maps = seed('coach-scenarios.json').scenarios;
+  const questions = seed('coach-questions.json').questions;
+  const rows = (await db.query(`select key, hero_slug, focus, grades from public.coach_items`)).rows;
+  const byKey = new Map(rows.map((r) => [r.key, r]));
+  const same = (key, x) => { const r = byKey.get(key); return r && r.focus === x.focus && r.hero_slug === (x.heroId ?? null) && x.options.every((o) => r.grades[o.key] === o.grade); };
+  // Fails after editing the JSON: add a migration with the output of `npm run coach:sql`.
+  check('048: the server grades match the app data', rows.length >= maps.length + questions.length && maps.every((m) => same(`map:${m.id}`, m)) && questions.every((q) => same(`q:${q.id}`, q)));
+
+  const pick = (x, grade) => x.options.find((o) => o.grade === grade).key;
+  const decide = async (id, c, u = P) => (await as('authenticated', u, `select public.submit_coach_decision('${id}', '${c}') as r`)).rows[0].r;
+  const test = async (hero, answers, u = P) => (await as('authenticated', u, `select public.submit_hero_test('${hero}', '${JSON.stringify(answers)}') as r`)).rows[0].r;
+  const wallet = async () => (await db.query(`select coins_balance as c, xp_balance as x from public.wallets where user_id = '${P}'`)).rows[0];
+  const w0 = await wallet();
+  await expectError('048: guests save nothing', () => as('anon', null, `select public.submit_coach_decision('lord-started', 'a')`));
+  await expectError('048: unknown situation', () => decide('nope', 'a'));
+  await expectError('048: unknown choice', () => decide(maps[0].id, 'z'));
+  const first = await decide(maps[0].id, pick(maps[0], 100));
+  check('048: the right decision pays once', first.coins === 5 && first.xp === 15 && (await decide(maps[0].id, pick(maps[0], 100))).coins === 0);
+  check('048: a mistake pays nothing', (await decide(maps[1].id, pick(maps[1], 0))).xp === 0);
+  const later = await decide(maps[1].id, pick(maps[1], 100));
+  check('048: finding it later pays half of the XP', later.coins === 0 && later.xp === 7);
+  for (const m of maps.slice(2, 5)) await decide(m.id, pick(m, 100));
+  const sixth = await decide(maps[5].id, pick(maps[5], 100));
+  check('048: five paid situations a day', sixth.grade === 100 && sixth.coins === 0 && sixth.xp === 0);
+  const w1 = await wallet();
+  check('048: the wallet has exactly the prizes', w1.c - w0.c === 20 && w1.x - w0.x === 67);
+
+  const own = questions.filter((q) => q.heroId === 'chou');
+  const role = questions.filter((q) => q.role === 'marksman');
+  const map = maps.find((m) => m.roles.includes('fighter'));
+  const sheet = (qs, m, wrong = 0) => Object.fromEntries([...qs.map((q, i) => [`q:${q.id}`, pick(q, i < wrong ? 0 : 100)]), [`map:${m.id}`, pick(m, 100)]]);
+  await expectError('048: a hero is tested on his own questions', () => test('chou', sheet(role, map)));
+  await expectError('048: another hero\'s questions do not count', () => test('layla', sheet(own, map)));
+  await expectError('048: a test has five answers', () => test('chou', sheet(own.slice(0, 3), map)));
+  await expectError('048: garbage answers', () => test('chou', 'x'));
+  const t1 = await test('chou', sheet(own, map, 2));
+  check('048: three of five is intermediate, and the weak points are named', t1.score === 60 && t1.level === 'intermediate' && t1.weak.length > 0 && t1.coins === 10 && t1.xp === 30);
+  await expectError('048: one counted test a day', () => test('chou', sheet(own, map)));
+  await db.exec(`update public.hero_assessments set taken_on = taken_on - 1, paid_on = paid_on - 1 where user_id = '${P}'`);
+  const t2 = await test('chou', sheet(own, map));
+  check('048: two levels up pay twice the XP', t2.level === 'master' && t2.xp === 60 && t2.weak.length === 0);
+  await db.exec(`update public.hero_assessments set taken_on = taken_on - 1 where user_id = '${P}'`);
+  check('048: a bad day keeps the best level', (await test('chou', sheet(own, map, 4))).level === 'beginner' && (await db.query(`select level from public.hero_assessments where user_id = '${P}'`)).rows[0].level === 'master');
+  check('048: a hero without his own questions is tested by role', (await test('layla', sheet(role, map))).level === 'master');
+
+  const number = (await db.query(`select player_number as n from public.profiles where id = '${P}'`)).rows[0].n;
+  const levels = async (u) => (await as(u ? 'authenticated' : 'anon', u, `select * from public.get_player_hero_levels(${number})`)).rows;
+  check('048: levels show on the public card', (await levels(null)).length === 2);
+  await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${P}'`);
+  check('048: a private profile hides them from others only', (await levels(Q)).length === 0 && (await levels(P)).length === 2);
+  check('048: players read only their own results', (await as('authenticated', Q, `select * from public.hero_assessments`)).rows.length === 0 && (await as('authenticated', Q, `select * from public.coach_progress`)).rows.length === 0);
+  check('048: players cannot read the grades', (await as('authenticated', P, `select * from public.coach_items`)).rows.length === 0);
+  await expectError('048: players cannot write a level', () => as('authenticated', P, `update public.hero_assessments set level = 'master'`));
+  await as('authenticated', P, `update public.coach_rewards set coins = 200`);
+  check('048: players cannot raise the prizes', (await db.query(`select max(coins) as m from public.coach_rewards`)).rows[0].m === 10);
+  await expectError('048: coach numbers are for admins', () => as('authenticated', P, `select public.admin_coach_stats()`));
+  check('048: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_coach_stats() as s`)).rows[0].s.tests === 2);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

@@ -29,6 +29,7 @@ import { SuspensionBanner } from '@/features/account/SuspensionBanner';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
+import { MyHeroLevels } from '@/features/coach/HeroLevels';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
 import { getAuthService } from '@/services/auth/authService';
@@ -202,6 +203,8 @@ export default function ProfileScreen() {
       )}
 
       {/* Four shortcuts only; settings live behind the gear, the leaderboard lives in Compete. */}
+      <MyHeroLevels />
+
       <View style={styles.shortcuts}>
         <Shortcut
           art={kineticArt.builds}

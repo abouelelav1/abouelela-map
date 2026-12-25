@@ -1,0 +1,4299 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "lord-started",
+      "roles": [
+        "assassin",
+        "fighter"
+      ],
+      "level": "pro",
+      "focus": "map",
+      "clock": "14:20",
+      "objective": "lord",
+      "hotspot": "pit_top",
+      "title": {
+        "ar": "الخصم بدأ اللورد",
+        "en": "They started Lord"
+      },
+      "status": {
+        "ar": "الخصم يهاجم اللورد • 5 ضد 3",
+        "en": "They are on Lord • 5 v 3"
+      },
+      "question": {
+        "ar": "الفريق الخصم بيبدأ اللورد وفريقك متأخر.. هتقف فين وهتعمل إيه؟",
+        "en": "They are starting Lord and your team is late. Where do you stand, and what do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "saber",
+          "at": [
+            31,
+            50
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            38,
+            60
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            30,
+            66
+          ]
+        },
+        "a4": {
+          "heroId": "miya",
+          "at": [
+            46,
+            86
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            14,
+            40
+          ]
+        },
+        "e1": {
+          "heroId": "atlas",
+          "at": [
+            40,
+            37
+          ]
+        },
+        "e2": {
+          "heroId": "lancelot",
+          "at": [
+            34,
+            22
+          ]
+        },
+        "e3": {
+          "heroId": "pharsa",
+          "at": [
+            46,
+            20
+          ]
+        },
+        "e4": {
+          "heroId": "bruno",
+          "at": [
+            42,
+            24
+          ]
+        },
+        "e5": {
+          "heroId": "terizla",
+          "at": [
+            30,
+            33
+          ]
+        }
+      },
+      "heading": {
+        "a2": "river_mid",
+        "a4": "mid_ours",
+        "a5": "river_top"
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "bush_top",
+          "label": {
+            "ar": "ادخل بوش النهر لوحدك وحاول تسرق اللورد",
+            "en": "Enter the river bush alone and try to steal Lord"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • سرقة اللورد",
+            "en": "High risk • Steal"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "دخلت البوش، بس التانك بتاعهم كان واقف يكشفه.",
+                "en": "You enter the bush, but their tank is standing there to check it."
+              },
+              "move": {
+                "a1": "bush_top",
+                "e1": [
+                  30,
+                  36
+                ],
+                "e5": [
+                  27,
+                  31
+                ]
+              },
+              "look": "bush_top"
+            },
+            {
+              "text": {
+                "ar": "اتمسكت قبل ما توصل للّورد، وفريقك لسه بعيد.",
+                "en": "You are caught before reaching Lord, and your team is still far."
+              },
+              "move": {
+                "e2": [
+                  30,
+                  30
+                ],
+                "a2": [
+                  41,
+                  52
+                ]
+              },
+              "down": [
+                "a1"
+              ]
+            },
+            {
+              "text": {
+                "ar": "بقوا 5 ضد 4 ومعاهم اللورد.",
+                "en": "Now it is five against four, and they have Lord."
+              },
+              "move": {
+                "e1": [
+                  38,
+                  35
+                ],
+                "e2": [
+                  36,
+                  28
+                ]
+              },
+              "look": "pit_top"
+            }
+          ],
+          "lesson": {
+            "ar": "السرقة لوحدك بتنجح لو عندك رؤية ودم اللورد قرب يخلص. هنا مفيش الاتنين.",
+            "en": "A solo steal works with vision and a nearly dead Lord. Here you have neither."
+          }
+        },
+        {
+          "key": "b",
+          "at": "mid_ours",
+          "label": {
+            "ar": "استنى فريقك عند النهر وهدد الدخول",
+            "en": "Wait at the river with your team and threaten to enter"
+          },
+          "tag": {
+            "ar": "خيار تكتيكي • فايت جماعي",
+            "en": "Tactical • Team fight"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "وقفت برا مداهم. وجودك بيخليهم يبصوا عليك ويبطأوا على اللورد.",
+                "en": "You stand out of range. Being seen makes them look at you and slow down on Lord."
+              },
+              "move": {
+                "a1": [
+                  43,
+                  50
+                ],
+                "a2": [
+                  46,
+                  46
+                ],
+                "a3": [
+                  40,
+                  56
+                ],
+                "e1": [
+                  42,
+                  38
+                ]
+              },
+              "look": [
+                43,
+                48
+              ]
+            },
+            {
+              "text": {
+                "ar": "الفريق اتجمع، والتانك فتح على اللي واقفين في الحفرة الضيقة.",
+                "en": "The team arrives, and your tank opens on them inside the narrow pit."
+              },
+              "move": {
+                "a2": [
+                  39,
+                  33
+                ],
+                "a3": [
+                  42,
+                  42
+                ],
+                "a4": [
+                  46,
+                  48
+                ],
+                "a5": [
+                  27,
+                  31
+                ]
+              },
+              "look": "pit_top"
+            },
+            {
+              "text": {
+                "ar": "دلوقتي دورك: الميدج والرامي بتوعهم من غير حماية.",
+                "en": "Now it is your turn: their mage and marksman have no protection."
+              },
+              "move": {
+                "a1": [
+                  44,
+                  24
+                ],
+                "a4": [
+                  43,
+                  40
+                ]
+              },
+              "down": [
+                "e3",
+                "e4"
+              ]
+            },
+            {
+              "text": {
+                "ar": "اللورد نصه خلصان وبقى بتاعكم.",
+                "en": "Lord is half dead, and now it is yours."
+              },
+              "move": {
+                "a1": [
+                  39,
+                  27
+                ],
+                "e2": [
+                  66,
+                  18
+                ],
+                "e5": [
+                  58,
+                  12
+                ]
+              },
+              "down": [
+                "e1"
+              ],
+              "look": "pit_top"
+            }
+          ],
+          "lesson": {
+            "ar": "دقيقة صبر أحسن من دخول لوحدك: اللي بيضرب اللورد دمه بينزل ومش شايف وراه.",
+            "en": "A moment of patience beats going in alone: a team hitting Lord is losing health and not looking behind."
+          }
+        },
+        {
+          "key": "c",
+          "at": "top_t1",
+          "label": {
+            "ar": "ارجع للبرج وادفع اللاين الجانبي",
+            "en": "Fall back to the tower and push the side lane"
+          },
+          "tag": {
+            "ar": "خيار آمن • حماية الأبراج",
+            "en": "Safe • Protect the towers"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "سيبت اللورد وزقيت الموجة الفوقانية.",
+                "en": "You give up Lord and push the top wave."
+              },
+              "move": {
+                "a1": "top_corner",
+                "a5": "top_t1"
+              },
+              "look": "top_corner"
+            },
+            {
+              "text": {
+                "ar": "خدوا اللورد من غير خسارة، بس الموجة بتاعتك كسبت وقت.",
+                "en": "They take Lord for free, but your wave buys some time."
+              },
+              "move": {
+                "e1": [
+                  46,
+                  30
+                ],
+                "e2": [
+                  44,
+                  34
+                ],
+                "e5": [
+                  36,
+                  22
+                ],
+                "a2": "mid_t1",
+                "a3": [
+                  35,
+                  62
+                ]
+              },
+              "look": "pit_top"
+            },
+            {
+              "text": {
+                "ar": "هتدافع بعدد كامل، ودي أحسن من فايت خسران.",
+                "en": "You will defend with a full team, which beats a lost fight."
+              },
+              "move": {
+                "a1": "mid_t2",
+                "a4": [
+                  40,
+                  66
+                ],
+                "a5": "top_t2"
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "مقبول لو فريقك ميت أو بعيد قوي. هنا كان على بعد ثواني، فخسرت لورد من غير ما تحاول.",
+            "en": "Fine when your team is dead or very far. Here they were seconds away, so you gave Lord up without trying."
+          }
+        }
+      ]
+    },
+    {
+      "id": "turtle-first-bush",
+      "roles": [
+        "tank",
+        "support"
+      ],
+      "level": "intermediate",
+      "focus": "positioning",
+      "clock": "1:55",
+      "objective": "turtle",
+      "hotspot": "pit_bottom",
+      "title": {
+        "ar": "قبل أول تيرتل",
+        "en": "Before the first Turtle"
+      },
+      "status": {
+        "ar": "التيرتل نازل بعد ثواني",
+        "en": "Turtle spawns in seconds"
+      },
+      "question": {
+        "ar": "التيرتل قرب ينزل والجانجلر بتاعك جاي. إنت الروم، هتقف فين؟",
+        "en": "Turtle is about to spawn and your jungler is coming. You are the roamer. Where do you stand?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "tigreal",
+          "at": [
+            51,
+            68
+          ]
+        },
+        "a2": {
+          "heroId": "ling",
+          "at": [
+            46,
+            76
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            46,
+            56
+          ]
+        },
+        "a4": {
+          "heroId": "miya",
+          "at": [
+            64,
+            88
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            10,
+            30
+          ]
+        },
+        "e1": {
+          "heroId": "franco",
+          "at": [
+            74,
+            58
+          ]
+        },
+        "e2": {
+          "heroId": "saber",
+          "at": [
+            80,
+            52
+          ]
+        },
+        "e3": {
+          "heroId": "kagura",
+          "at": [
+            57,
+            43
+          ]
+        },
+        "e4": {
+          "heroId": "bruno",
+          "at": [
+            88,
+            82
+          ]
+        },
+        "e5": {
+          "heroId": "yu-zhong",
+          "at": [
+            20,
+            10
+          ]
+        }
+      },
+      "heading": {
+        "a2": [
+          58,
+          74
+        ],
+        "e1": "bush_bottom",
+        "e2": [
+          72,
+          60
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "bush_bottom",
+          "label": {
+            "ar": "ادخل الحشيش اللي ناحية الخصم واكشفه",
+            "en": "Take the bush on their side and check it"
+          },
+          "tag": {
+            "ar": "قرار الروم الصح • رؤية",
+            "en": "The roamer's job • Vision"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "دخلت الحشيش قبلهم، والتانك بتاعهم اتكشف.",
+                "en": "You take the bush first and their roamer is revealed."
+              },
+              "move": {
+                "a1": [
+                  71,
+                  63
+                ],
+                "e1": [
+                  77,
+                  58
+                ]
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "الجانجلر بدأ التيرتل وهو مطمن. الميد نزل يقفل الناحية التانية.",
+                "en": "Your jungler starts Turtle safely. Your mage drops to close the other side."
+              },
+              "move": {
+                "a2": [
+                  65,
+                  71
+                ],
+                "a3": [
+                  58,
+                  62
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "حاولوا يدخلوا من الممر الضيق، ووقفتهم فيه.",
+                "en": "They try the narrow path, and you hold them in it."
+              },
+              "move": {
+                "e1": [
+                  74,
+                  62
+                ],
+                "e2": [
+                  78,
+                  58
+                ],
+                "a4": [
+                  68,
+                  84
+                ]
+              },
+              "down": [
+                "e1"
+              ],
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "التيرتل بتاعتكم.",
+                "en": "Turtle is yours."
+              },
+              "move": {
+                "a2": [
+                  66,
+                  69
+                ],
+                "e2": [
+                  84,
+                  46
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "الروم بيكسب التيرتل قبل ما ينزل: مين واقف في الحشيش الأول هو اللي بيختار الفايت.",
+            "en": "The roamer wins Turtle before it spawns: whoever holds the bush first chooses the fight."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            80,
+            89
+          ],
+          "label": {
+            "ar": "خليك مع الرامي تحت لحد ما الفايت يبدأ",
+            "en": "Stay with your marksman until the fight starts"
+          },
+          "tag": {
+            "ar": "خيار آمن • متأخر",
+            "en": "Safe • Late"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "حميت الرامي، بس الجانجلر بيبدأ لوحده.",
+                "en": "You protect the marksman, but your jungler starts alone."
+              },
+              "move": {
+                "a1": [
+                  77,
+                  86
+                ],
+                "a2": [
+                  64,
+                  73
+                ]
+              },
+              "look": "pit_bottom"
+            },
+            {
+              "text": {
+                "ar": "الخصم وصل الأول وأخد مكان الرؤية.",
+                "en": "They arrive first and take the vision spot."
+              },
+              "move": {
+                "e1": "bush_bottom",
+                "e2": [
+                  74,
+                  66
+                ],
+                "a3": [
+                  56,
+                  60
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "لحقتوا ترجعوا من غير موت، والتيرتل ليهم.",
+                "en": "You get out alive, but Turtle is theirs."
+              },
+              "move": {
+                "a2": [
+                  56,
+                  78
+                ],
+                "a1": [
+                  60,
+                  80
+                ],
+                "e2": [
+                  67,
+                  69
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "الرامي تحت برجه مش محتاجك في اللحظة دي. تايمر التيرتل أهم من موجة واحدة.",
+            "en": "A marksman under his tower does not need you right now. The Turtle timer beats one wave."
+          }
+        },
+        {
+          "key": "c",
+          "at": "bush_pit_bottom",
+          "label": {
+            "ar": "ادخل الحفرة واضرب التيرتل مع الجانجلر",
+            "en": "Go into the pit and hit Turtle with your jungler"
+          },
+          "tag": {
+            "ar": "غلطة شائعة • ضرر قليل",
+            "en": "Common mistake • Little damage"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "إنت والجانجلر في الحفرة، والحشيش اللي وراكم ضلمة.",
+                "en": "You and your jungler are in the pit, and the bush behind you is dark."
+              },
+              "move": {
+                "a1": [
+                  60,
+                  71
+                ],
+                "a2": [
+                  65,
+                  73
+                ],
+                "e1": "bush_bottom"
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "الخطاف جه من الحشيش على الجانجلر بتاعك.",
+                "en": "The hook comes from the bush onto your jungler."
+              },
+              "move": {
+                "a2": [
+                  71,
+                  64
+                ],
+                "e2": [
+                  74,
+                  66
+                ]
+              },
+              "down": [
+                "a2"
+              ]
+            },
+            {
+              "text": {
+                "ar": "التيرتل راح ومعاه الجانجلر.",
+                "en": "You lose Turtle and your jungler."
+              },
+              "move": {
+                "a1": [
+                  54,
+                  75
+                ],
+                "e2": [
+                  66,
+                  70
+                ],
+                "e1": [
+                  68,
+                  64
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "ضرر الروم على التيرتل مالوش قيمة. اللي بيفرق هو الحشيش اللي الخصم داخل منه.",
+            "en": "A roamer's damage on Turtle means nothing. What matters is the bush they enter from."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siege-without-wave",
+      "roles": [
+        "marksman"
+      ],
+      "level": "intermediate",
+      "focus": "timing",
+      "clock": "11:10",
+      "objective": null,
+      "hotspot": "their_mid_t1",
+      "title": {
+        "ar": "كسبتوا فايت والبرج قدامكم",
+        "en": "You won a fight and the tower is right there"
+      },
+      "status": {
+        "ar": "الخصم ناقص 2 • مفيش مينيونز",
+        "en": "They are 2 down • No minions"
+      },
+      "question": {
+        "ar": "كسبتوا فايت قدام برج الميد، بس موجتك لسه بعيدة. هتعمل إيه؟",
+        "en": "You won a fight by their mid tower, but your wave is still far away. What do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "bruno",
+          "at": [
+            50,
+            52
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            55,
+            46
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            47,
+            57
+          ]
+        },
+        "a4": {
+          "heroId": "lancelot",
+          "at": [
+            58,
+            54
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            44,
+            48
+          ]
+        },
+        "e1": {
+          "heroId": "atlas",
+          "at": [
+            67,
+            35
+          ]
+        },
+        "e2": {
+          "heroId": "pharsa",
+          "at": [
+            72,
+            32
+          ]
+        },
+        "e3": {
+          "heroId": "yu-zhong",
+          "at": [
+            88,
+            16
+          ]
+        }
+      },
+      "heading": {
+        "e1": "their_mid_t1"
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "mid_t2",
+          "label": {
+            "ar": "ارجع اشتري",
+            "en": "Go back and shop"
+          },
+          "tag": {
+            "ar": "خيار آمن • بيضيع الأفضلية",
+            "en": "Safe • Wastes the lead"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "رجعت القاعدة ومعاك ذهب لأيتم.",
+                "en": "You recall with gold for an item."
+              },
+              "move": {
+                "a1": "base"
+              },
+              "look": "base"
+            },
+            {
+              "text": {
+                "ar": "فريقك من غير رامي مش قادر ياخد البرج.",
+                "en": "Without a marksman, your team cannot take the tower."
+              },
+              "move": {
+                "a2": [
+                  50,
+                  51
+                ],
+                "a3": [
+                  44,
+                  58
+                ],
+                "a4": [
+                  47,
+                  62
+                ],
+                "e1": [
+                  62,
+                  41
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "رجعوا كلهم، والفايت اللي كسبته ماجابش حاجة.",
+                "en": "They are all back, and the fight you won gave nothing."
+              },
+              "move": {
+                "a1": "mid_t2",
+                "e2": [
+                  65,
+                  38
+                ],
+                "e3": [
+                  70,
+                  33
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "الرجوع صح بعد ما تاخد مقابل للفايت، مش قبله.",
+            "en": "Going back is right after the fight has paid you, not before."
+          }
+        },
+        {
+          "key": "b",
+          "at": "their_mid_t1",
+          "label": {
+            "ar": "اضرب البرج دلوقتي قبل ما يرجعوا",
+            "en": "Hit the tower now, before they respawn"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • البرج بيضربك",
+            "en": "High risk • The tower hits you"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "دخلت مدى البرج من غير مينيونز، فالبرج بيضربك إنت.",
+                "en": "You enter tower range without minions, so the tower shoots you."
+              },
+              "move": {
+                "a1": [
+                  56,
+                  46
+                ],
+                "a2": [
+                  58,
+                  43
+                ]
+              },
+              "look": "their_mid_t1"
+            },
+            {
+              "text": {
+                "ar": "تانك الخصم فتح عليك وإنت دمك نازل.",
+                "en": "Their tank opens on you while you are low."
+              },
+              "move": {
+                "e1": [
+                  57,
+                  43
+                ],
+                "e2": [
+                  66,
+                  37
+                ]
+              },
+              "down": [
+                "a1"
+              ]
+            },
+            {
+              "text": {
+                "ar": "كنتوا متقدمين باتنين، ودلوقتي الرامي راح.",
+                "en": "You were two ahead, and now the marksman is gone."
+              },
+              "move": {
+                "a2": [
+                  49,
+                  52
+                ],
+                "a3": [
+                  42,
+                  60
+                ],
+                "a4": [
+                  50,
+                  60
+                ],
+                "a5": [
+                  42,
+                  54
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "من غير موجة إنت المينيون. البرج مش هيمشي، والفرصة مش هتضيع في 10 ثواني.",
+            "en": "With no wave, you are the minion. The tower is not leaving, and ten seconds do not cost you the chance."
+          }
+        },
+        {
+          "key": "c",
+          "at": "mid_center",
+          "label": {
+            "ar": "استنى الموجة وخد وحوش الجانجل القريبة",
+            "en": "Wait for the wave and take their nearby jungle"
+          },
+          "tag": {
+            "ar": "خيار تكتيكي • حصار صح",
+            "en": "Tactical • A proper siege"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "التانك واقف يهدد، وإنت بتاخد وحش قريب في الوقت الضايع.",
+                "en": "Your tank threatens in front while you take a nearby camp in the spare time."
+              },
+              "move": {
+                "a1": [
+                  52,
+                  56
+                ],
+                "a4": [
+                  52,
+                  30
+                ],
+                "a2": [
+                  56,
+                  45
+                ]
+              },
+              "look": [
+                52,
+                30
+              ]
+            },
+            {
+              "text": {
+                "ar": "الموجة وصلت. دلوقتي البرج بيضرب المينيونز.",
+                "en": "The wave arrives. Now the tower shoots the minions."
+              },
+              "move": {
+                "a1": [
+                  55,
+                  48
+                ],
+                "a3": [
+                  52,
+                  52
+                ],
+                "a5": [
+                  58,
+                  40
+                ]
+              },
+              "look": "their_mid_t1"
+            },
+            {
+              "text": {
+                "ar": "البرج وقع من غير ما حد فيكم ياخد ضرر.",
+                "en": "The tower falls and none of you took damage."
+              },
+              "move": {
+                "a1": [
+                  58,
+                  46
+                ],
+                "e1": [
+                  75,
+                  28
+                ],
+                "e2": [
+                  80,
+                  24
+                ]
+              },
+              "look": "their_mid_t1"
+            }
+          ],
+          "lesson": {
+            "ar": "الحصار = موجة + تانك قدام + رامي ورا. لو واحد ناقص استنى أو خد حاجة ببلاش.",
+            "en": "A siege is a wave, a tank in front and a marksman behind. If one is missing, wait or take something free."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flank-the-carry",
+      "roles": [
+        "assassin",
+        "mage"
+      ],
+      "level": "pro",
+      "focus": "timing",
+      "clock": "12:30",
+      "objective": null,
+      "hotspot": "their_mid_ours",
+      "title": {
+        "ar": "الكاري واقف ورا التانك",
+        "en": "The carry stands behind the tank"
+      },
+      "status": {
+        "ar": "فايت ميد • 5 ضد 5",
+        "en": "Mid fight • 5 v 5"
+      },
+      "question": {
+        "ar": "الفايت هيبدأ في الميد، والرامي بتاعهم ورا تانكين. تدخل إمتى ومنين؟",
+        "en": "A mid fight is about to start, and their marksman stands behind two tanks. When and from where do you go in?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "gusion",
+          "at": [
+            42,
+            62
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            47,
+            54
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            40,
+            58
+          ]
+        },
+        "a4": {
+          "heroId": "miya",
+          "at": [
+            36,
+            64
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            44,
+            49
+          ]
+        },
+        "e1": {
+          "heroId": "atlas",
+          "at": [
+            53,
+            46
+          ]
+        },
+        "e2": {
+          "heroId": "terizla",
+          "at": [
+            56,
+            50
+          ]
+        },
+        "e3": {
+          "heroId": "kagura",
+          "at": [
+            60,
+            40
+          ]
+        },
+        "e4": {
+          "heroId": "claude",
+          "at": [
+            66,
+            37
+          ]
+        },
+        "e5": {
+          "heroId": "lancelot",
+          "at": [
+            58,
+            34
+          ]
+        }
+      },
+      "heading": {
+        "e1": [
+          50,
+          50
+        ],
+        "a2": [
+          50,
+          51
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            63,
+            56
+          ],
+          "label": {
+            "ar": "لف من النهر واستنى لما التحكم يتصرف",
+            "en": "Circle through the river and wait for their control"
+          },
+          "tag": {
+            "ar": "خيار تكتيكي • من الجنب",
+            "en": "Tactical • From the side"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "لفيت من الجنب وهما مشغولين باللي قدامهم.",
+                "en": "You circle while they watch the front."
+              },
+              "move": {
+                "a1": [
+                  62,
+                  57
+                ],
+                "a2": [
+                  50,
+                  51
+                ]
+              },
+              "look": [
+                62,
+                57
+              ]
+            },
+            {
+              "text": {
+                "ar": "التانك بتاعك فتح، وصرفوا عليه كل التحكم. دي إشارتك.",
+                "en": "Your tank opens and they spend all their control on him. That is your signal."
+              },
+              "move": {
+                "a2": [
+                  53,
+                  49
+                ],
+                "a5": [
+                  55,
+                  43
+                ],
+                "e1": [
+                  51,
+                  50
+                ],
+                "e2": [
+                  53,
+                  52
+                ]
+              },
+              "look": [
+                53,
+                49
+              ]
+            },
+            {
+              "text": {
+                "ar": "نزلت على الرامي من ورا. مفيش حد جنبه يحميه.",
+                "en": "You land on the marksman from behind. Nobody is beside him."
+              },
+              "move": {
+                "a1": [
+                  67,
+                  40
+                ],
+                "e3": [
+                  56,
+                  45
+                ]
+              },
+              "down": [
+                "e4"
+              ]
+            },
+            {
+              "text": {
+                "ar": "من غير ضرر مستمر، تانكاتهم مجرد وقت.",
+                "en": "Without steady damage, their tanks are only a matter of time."
+              },
+              "move": {
+                "a3": [
+                  47,
+                  54
+                ],
+                "a4": [
+                  43,
+                  58
+                ],
+                "a1": [
+                  72,
+                  45
+                ]
+              },
+              "down": [
+                "e1",
+                "e3"
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "عد مهارات التحكم اللي اتصرفت. لما تخلص، الطريق للكاري مفتوح.",
+            "en": "Count the control skills they use. When they are gone, the road to the carry is open."
+          }
+        },
+        {
+          "key": "b",
+          "at": "their_jungle_bottom",
+          "label": {
+            "ar": "سيب الفايت وخد البف بتاعهم",
+            "en": "Skip the fight and take their buff"
+          },
+          "tag": {
+            "ar": "خيار آمن • فريقك ناقص",
+            "en": "Safe • Your team is short"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "خدت البف من غير مقاومة.",
+                "en": "You take the buff unopposed."
+              },
+              "move": {
+                "a1": [
+                  56,
+                  24
+                ]
+              },
+              "look": [
+                56,
+                24
+              ]
+            },
+            {
+              "text": {
+                "ar": "فريقك بيتخانق 4 ضد 5 ورجع لورا.",
+                "en": "Your team fights four against five and backs off."
+              },
+              "move": {
+                "a2": [
+                  43,
+                  57
+                ],
+                "a3": [
+                  35,
+                  63
+                ],
+                "a5": [
+                  39,
+                  55
+                ],
+                "a4": [
+                  30,
+                  69
+                ],
+                "e1": [
+                  47,
+                  53
+                ],
+                "e2": [
+                  49,
+                  56
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "محدش مات، بس البرج بتاعك بقى مكشوف.",
+                "en": "Nobody dies, but your tower is exposed."
+              },
+              "move": {
+                "a1": [
+                  47,
+                  30
+                ],
+                "e4": [
+                  52,
+                  48
+                ]
+              },
+              "look": "mid_t1"
+            }
+          ],
+          "lesson": {
+            "ar": "تبادل مقبول لو فريقك عارف ومش هيتخانق. من غير اتفاق إنت سيبتهم ناقصين.",
+            "en": "A fair trade if your team knows and does not fight. Without a call, you left them short."
+          }
+        },
+        {
+          "key": "c",
+          "at": "mid_center",
+          "label": {
+            "ar": "ادخل من قدام مع التانك",
+            "en": "Go in from the front with your tank"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • قدام التحكم",
+            "en": "High risk • Into their control"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "دخلت أول واحد، وكل مهارات التحكم عندهم لسه موجودة.",
+                "en": "You go in first, while every control skill they have is still ready."
+              },
+              "move": {
+                "a1": [
+                  52,
+                  50
+                ],
+                "a2": [
+                  49,
+                  53
+                ]
+              },
+              "look": "mid_center"
+            },
+            {
+              "text": {
+                "ar": "التانك بتاعهم مسكك قبل ما تعدّي.",
+                "en": "Their tank grabs you before you get through."
+              },
+              "move": {
+                "e1": [
+                  53,
+                  49
+                ],
+                "e2": [
+                  54,
+                  52
+                ]
+              },
+              "down": [
+                "a1"
+              ]
+            },
+            {
+              "text": {
+                "ar": "والرامي بتاعهم بيضرب براحته من ورا.",
+                "en": "And their marksman shoots freely from behind."
+              },
+              "move": {
+                "e4": [
+                  60,
+                  42
+                ],
+                "a4": [
+                  32,
+                  68
+                ]
+              },
+              "down": [
+                "a2"
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "القاتل مش بيفتح فايت. أول مهارة تحكم لازم تيجي على التانك مش عليك.",
+            "en": "An assassin does not open fights. The first control skill must hit your tank, not you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold-lane-missing",
+      "roles": [
+        "marksman"
+      ],
+      "level": "beginner",
+      "focus": "map",
+      "clock": "3:40",
+      "objective": null,
+      "hotspot": "bottom_t1",
+      "title": {
+        "ar": "الروم والجانجلر مش ظاهرين",
+        "en": "Roamer and jungler are missing"
+      },
+      "status": {
+        "ar": "اتنين من الخصم مختفيين",
+        "en": "Two enemies are missing"
+      },
+      "question": {
+        "ar": "موجتك عند برج الخصم، وروم الخصم والجانجلر اختفوا من الخريطة. تعمل إيه؟",
+        "en": "Your wave is at their tower, and their roamer and jungler are off the map. What do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "miya",
+          "at": [
+            85,
+            86
+          ]
+        },
+        "a2": {
+          "heroId": "angela",
+          "at": [
+            47,
+            58
+          ]
+        },
+        "a3": {
+          "heroId": "kagura",
+          "at": [
+            49,
+            51
+          ]
+        },
+        "a4": {
+          "heroId": "ling",
+          "at": [
+            25,
+            45
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            11,
+            28
+          ]
+        },
+        "e1": {
+          "heroId": "franco",
+          "at": [
+            80,
+            62
+          ]
+        },
+        "e2": {
+          "heroId": "saber",
+          "at": [
+            74,
+            70
+          ]
+        },
+        "e3": {
+          "heroId": "brody",
+          "at": [
+            91,
+            77
+          ]
+        },
+        "e4": {
+          "heroId": "eudora",
+          "at": [
+            53,
+            46
+          ]
+        }
+      },
+      "heading": {
+        "e1": [
+          84,
+          74
+        ],
+        "e2": [
+          79,
+          82
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            90,
+            82
+          ],
+          "label": {
+            "ar": "كمل ضرب في البرج، فاضل شوية",
+            "en": "Keep hitting the tower, it is almost down"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • بعيد عن برجك",
+            "en": "High risk • Far from your tower"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "كملت على البرج وعينك عليه بس.",
+                "en": "You keep hitting, looking only at the tower."
+              },
+              "move": {
+                "a1": [
+                  89,
+                  83
+                ],
+                "e1": [
+                  86,
+                  72
+                ]
+              },
+              "look": "their_bottom_t3"
+            },
+            {
+              "text": {
+                "ar": "خطاف من ناحية النهر، والجانجلر قافل طريق الرجوع.",
+                "en": "A hook from the river side, and the jungler closes your way back."
+              },
+              "move": {
+                "a1": [
+                  85,
+                  76
+                ],
+                "e2": [
+                  79,
+                  83
+                ],
+                "e1": [
+                  83,
+                  73
+                ]
+              },
+              "down": [
+                "a1"
+              ]
+            },
+            {
+              "text": {
+                "ar": "البرج لسه واقف، والموجة الجاية هتضيع كمان.",
+                "en": "The tower still stands, and the next wave is lost too."
+              },
+              "move": {
+                "e2": [
+                  72,
+                  90
+                ],
+                "e3": [
+                  86,
+                  84
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "اتنين مختفيين معناها إنهم جايين عليك لحد ما يظهروا في مكان تاني.",
+            "en": "Two missing means they are coming for you until they show somewhere else."
+          }
+        },
+        {
+          "key": "b",
+          "at": "bottom_t1",
+          "label": {
+            "ar": "ارجع ناحية برجك واستنى الموجة الجاية",
+            "en": "Step back to your tower and wait for the next wave"
+          },
+          "tag": {
+            "ar": "قرار الرامي الصح • فارم آمن",
+            "en": "The right call • Safe farm"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "رجعت خطوتين قبل ما يوصلوا.",
+                "en": "You step back before they arrive."
+              },
+              "move": {
+                "a1": [
+                  68,
+                  89
+                ]
+              },
+              "look": "bottom_t1"
+            },
+            {
+              "text": {
+                "ar": "وصلوا على لاين فاضي وضيعوا وقت الجانجل.",
+                "en": "They reach an empty lane and waste jungle time."
+              },
+              "move": {
+                "e1": [
+                  84,
+                  80
+                ],
+                "e2": [
+                  79,
+                  84
+                ]
+              },
+              "look": [
+                82,
+                82
+              ]
+            },
+            {
+              "text": {
+                "ar": "الجانجلر بتاعك شافهم تحت، فأخد البف بتاعهم فوق.",
+                "en": "Your jungler sees them there and takes their buff on the other side."
+              },
+              "move": {
+                "a4": [
+                  52,
+                  24
+                ],
+                "e1": [
+                  78,
+                  66
+                ],
+                "e2": [
+                  76,
+                  60
+                ]
+              },
+              "look": [
+                52,
+                24
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "ماخدتش البرج، بس كلفتهم 20 ثانية وبف. الرامي الحي بياخد أبراج بعدين.",
+            "en": "You did not take the tower, but you cost them twenty seconds and a buff. A living marksman takes towers later."
+          }
+        },
+        {
+          "key": "c",
+          "at": [
+            56,
+            82
+          ],
+          "label": {
+            "ar": "سيب اللاين وادخل الجانجل",
+            "en": "Leave the lane and go into the jungle"
+          },
+          "tag": {
+            "ar": "خيار آمن • بيخسر فارم",
+            "en": "Safe • Loses farm"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "هربت من الجانك وسيبت اللاين.",
+                "en": "You avoid the gank and leave the lane."
+              },
+              "move": {
+                "a1": [
+                  55,
+                  83
+                ]
+              },
+              "look": [
+                55,
+                83
+              ]
+            },
+            {
+              "text": {
+                "ar": "الموجة الجاية اتضربت في برجك من غيرك.",
+                "en": "The next wave crashes into your tower without you."
+              },
+              "move": {
+                "e3": [
+                  72,
+                  90
+                ],
+                "e1": [
+                  76,
+                  72
+                ],
+                "e2": [
+                  70,
+                  76
+                ]
+              },
+              "look": "bottom_t1"
+            },
+            {
+              "text": {
+                "ar": "رجعت حي، بس ناقص موجة عن خصمك.",
+                "en": "You are alive but one wave behind."
+              },
+              "move": {
+                "a1": [
+                  63,
+                  89
+                ],
+                "e1": [
+                  72,
+                  64
+                ],
+                "e2": [
+                  70,
+                  62
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "النجاة أهم حاجة، بس برجك كان كفاية. ماتسيبش الموجة اللي بتيجي عليك.",
+            "en": "Survival comes first, but your tower was enough. Do not give up a wave that is coming to you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mid-first-rotation",
+      "roles": [
+        "mage"
+      ],
+      "level": "intermediate",
+      "focus": "map",
+      "clock": "2:30",
+      "objective": null,
+      "hotspot": "river_bottom",
+      "title": {
+        "ar": "خلصت موجتك الأول",
+        "en": "You cleared first"
+      },
+      "status": {
+        "ar": "فايت هيبدأ تحت",
+        "en": "A fight is brewing bottom"
+      },
+      "question": {
+        "ar": "نضفت الموجة، وميد الخصم اختفى، والفايت هيبدأ في اللاين التحتاني. تروح منين؟",
+        "en": "You cleared the wave, their mage vanished, and a fight is starting in the bottom lane. Which way do you go?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "eudora",
+          "at": [
+            47,
+            54
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            62,
+            80
+          ]
+        },
+        "a3": {
+          "heroId": "miya",
+          "at": [
+            68,
+            88
+          ]
+        },
+        "a4": {
+          "heroId": "ling",
+          "at": [
+            44,
+            74
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            10,
+            28
+          ]
+        },
+        "e1": {
+          "heroId": "khufra",
+          "at": [
+            80,
+            76
+          ]
+        },
+        "e2": {
+          "heroId": "brody",
+          "at": [
+            87,
+            84
+          ]
+        },
+        "e3": {
+          "heroId": "selena",
+          "at": [
+            64,
+            49
+          ]
+        },
+        "e4": {
+          "heroId": "saber",
+          "at": [
+            84,
+            42
+          ]
+        }
+      },
+      "heading": {
+        "a2": [
+          70,
+          82
+        ],
+        "e1": [
+          76,
+          80
+        ],
+        "e3": "bush_bottom"
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "mid_center",
+          "label": {
+            "ar": "خليك في الميد واضرب البرج",
+            "en": "Stay mid and hit the tower"
+          },
+          "tag": {
+            "ar": "خيار آمن • ضغط",
+            "en": "Safe • Pressure"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "بتاخد شوية من البرج لوحدك.",
+                "en": "You chip the tower alone."
+              },
+              "move": {
+                "a1": [
+                  54,
+                  48
+                ]
+              },
+              "look": "their_mid_t1"
+            },
+            {
+              "text": {
+                "ar": "الفايت تحت خلص 3 ضد 3 وخسرتوا لاعب.",
+                "en": "The bottom fight is even in numbers and you lose a player."
+              },
+              "move": {
+                "e3": [
+                  74,
+                  74
+                ],
+                "a2": [
+                  72,
+                  82
+                ],
+                "a4": [
+                  66,
+                  84
+                ]
+              },
+              "down": [
+                "a2"
+              ],
+              "look": [
+                74,
+                82
+              ]
+            },
+            {
+              "text": {
+                "ar": "البرج ناقص نصه، والتيرتل ليهم.",
+                "en": "The tower is half down, and Turtle is theirs."
+              },
+              "move": {
+                "e4": [
+                  68,
+                  64
+                ],
+                "e1": [
+                  70,
+                  72
+                ],
+                "a3": [
+                  62,
+                  90
+                ],
+                "a4": [
+                  56,
+                  82
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "بينفع لو الفايت هيخلص قبل ما توصل. هنا كنت أول واحد فاضي، وده كان وقتك.",
+            "en": "It works when the fight ends before you can arrive. Here you were free first, and that was your moment."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            66,
+            58
+          ],
+          "label": {
+            "ar": "الحق ميد الخصم من النهر الضلمة",
+            "en": "Chase their mage through the dark river"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • مش شايف",
+            "en": "High risk • No vision"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "مشيت وراها في مكان ضلمة.",
+                "en": "You follow her into the dark."
+              },
+              "move": {
+                "a1": [
+                  64,
+                  57
+                ],
+                "e3": "bush_bottom"
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "كانت مستنياك في الحشيش.",
+                "en": "She was waiting for you in the bush."
+              },
+              "move": {
+                "a1": [
+                  68,
+                  60
+                ],
+                "e3": [
+                  71,
+                  62
+                ]
+              },
+              "down": [
+                "a1"
+              ],
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "الفايت تحت بقى 2 ضد 3 عليكم.",
+                "en": "The bottom fight is now two against three."
+              },
+              "move": {
+                "e3": [
+                  76,
+                  72
+                ],
+                "a2": [
+                  62,
+                  84
+                ],
+                "a3": [
+                  60,
+                  90
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "لما الخصم يختفي قبلك، هو اللي مستني وإنت اللي ماشي. ماتمشيش وراه.",
+            "en": "When they vanish first, they wait and you walk. Do not follow."
+          }
+        },
+        {
+          "key": "c",
+          "at": [
+            54,
+            76
+          ],
+          "label": {
+            "ar": "انزل من جانجلك وادخل من ورا التانك",
+            "en": "Go down through your jungle and join behind your tank"
+          },
+          "tag": {
+            "ar": "خيار تكتيكي • أقصر طريق آمن",
+            "en": "Tactical • The short safe way"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "نزلت من ناحية الجانجل بتاعك، طريق إنت شايفه.",
+                "en": "You go down through your own jungle, a path you can see."
+              },
+              "move": {
+                "a1": [
+                  55,
+                  78
+                ],
+                "a4": [
+                  57,
+                  82
+                ]
+              },
+              "look": [
+                55,
+                78
+              ]
+            },
+            {
+              "text": {
+                "ar": "التانك فتح وإنت وصلت في نفس اللحظة.",
+                "en": "Your tank opens as you arrive."
+              },
+              "move": {
+                "a2": [
+                  76,
+                  82
+                ],
+                "a1": [
+                  67,
+                  83
+                ],
+                "a3": [
+                  71,
+                  89
+                ],
+                "e1": [
+                  79,
+                  82
+                ]
+              },
+              "look": [
+                78,
+                82
+              ]
+            },
+            {
+              "text": {
+                "ar": "ثبّت وفجّرت: كيلين قبل ما ميدهم يوصل.",
+                "en": "Stun and burst: two kills before their mage gets there."
+              },
+              "move": {
+                "e3": [
+                  78,
+                  66
+                ],
+                "a4": [
+                  76,
+                  88
+                ]
+              },
+              "down": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "text": {
+                "ar": "والتيرتل فاضي ليكم.",
+                "en": "And Turtle is free for you."
+              },
+              "move": {
+                "a4": [
+                  66,
+                  72
+                ],
+                "a2": [
+                  70,
+                  70
+                ],
+                "a1": [
+                  62,
+                  76
+                ],
+                "e3": [
+                  82,
+                  54
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "الأسرع في تنضيف الموجة بيوصل الأول، والطريق الآمن أسرع من طريق بتموت فيه.",
+            "en": "Whoever clears faster arrives first, and a safe path is faster than one you die on."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-wave-or-turtle",
+      "roles": [
+        "fighter"
+      ],
+      "level": "intermediate",
+      "focus": "farm",
+      "clock": "3:50",
+      "objective": "turtle",
+      "hotspot": "pit_bottom",
+      "title": {
+        "ar": "موجتك ولا التيرتل؟",
+        "en": "Your wave or Turtle?"
+      },
+      "status": {
+        "ar": "التيرتل ناحية تانية",
+        "en": "Turtle is on the far side"
+      },
+      "question": {
+        "ar": "إنت في الـ EXP Lane والتيرتل هينزل في الناحية التانية. موجتك وصلت للنص. تعمل إيه؟",
+        "en": "You are in the EXP lane and Turtle is about to spawn on the far side. Your wave is at the middle. What do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "chou",
+          "at": [
+            13,
+            16
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            56,
+            66
+          ]
+        },
+        "a3": {
+          "heroId": "kagura",
+          "at": [
+            50,
+            58
+          ]
+        },
+        "a4": {
+          "heroId": "ling",
+          "at": [
+            52,
+            76
+          ]
+        },
+        "a5": {
+          "heroId": "miya",
+          "at": [
+            66,
+            88
+          ]
+        },
+        "e1": {
+          "heroId": "terizla",
+          "at": [
+            28,
+            10
+          ]
+        },
+        "e2": {
+          "heroId": "franco",
+          "at": [
+            74,
+            56
+          ]
+        },
+        "e3": {
+          "heroId": "eudora",
+          "at": [
+            58,
+            46
+          ]
+        },
+        "e4": {
+          "heroId": "lancelot",
+          "at": [
+            78,
+            54
+          ]
+        },
+        "e5": {
+          "heroId": "bruno",
+          "at": [
+            89,
+            80
+          ]
+        }
+      },
+      "heading": {
+        "a4": [
+          62,
+          72
+        ],
+        "e4": [
+          72,
+          62
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            38,
+            9
+          ],
+          "label": {
+            "ar": "خلص الموجة بسرعة واضغط البرج",
+            "en": "Clear the wave fast and pressure the tower"
+          },
+          "tag": {
+            "ar": "قرار الفايتر الصح • ضغط",
+            "en": "The right call • Pressure"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "نضفت الموجة وخليتها توصل لبرجهم.",
+                "en": "You clear and let your wave reach their tower."
+              },
+              "move": {
+                "a1": [
+                  30,
+                  9
+                ],
+                "e1": [
+                  42,
+                  10
+                ]
+              },
+              "look": "their_top_t1"
+            },
+            {
+              "text": {
+                "ar": "الفايتر بتاعهم لازم يفضل يدافع، ومش هيقدر ينزل.",
+                "en": "Their fighter must stay and defend, so he cannot rotate."
+              },
+              "move": {
+                "a1": [
+                  35,
+                  9
+                ],
+                "e1": [
+                  45,
+                  12
+                ]
+              },
+              "look": [
+                40,
+                10
+              ]
+            },
+            {
+              "text": {
+                "ar": "الفايت تحت بقى 4 ضد 4 وإنت كمان واخد البرج.",
+                "en": "The far fight is four against four, and you are taking the tower."
+              },
+              "move": {
+                "a2": [
+                  72,
+                  64
+                ],
+                "a4": [
+                  66,
+                  70
+                ],
+                "a3": [
+                  62,
+                  64
+                ],
+                "e4": [
+                  80,
+                  52
+                ],
+                "e2": [
+                  78,
+                  58
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "لو بعيد، خلي حد منهم يفضل قصادك. كده ساعدت في التيرتل من غير ما تروح.",
+            "en": "When you are far, keep one of them busy. That helps at Turtle without going there."
+          }
+        },
+        {
+          "key": "b",
+          "at": "top_t1",
+          "label": {
+            "ar": "ارجع تحت برجك واستنى",
+            "en": "Go back under your tower and wait"
+          },
+          "tag": {
+            "ar": "خيار آمن • من غير ضغط",
+            "en": "Safe • No pressure"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "رجعت لبرجك وبتاخد الموجة في أمان.",
+                "en": "You step back and farm safely."
+              },
+              "move": {
+                "a1": [
+                  10,
+                  25
+                ]
+              },
+              "look": "top_t1"
+            },
+            {
+              "text": {
+                "ar": "الفايتر بتاعهم مالقاش حد يوقفه ونزل للنهر.",
+                "en": "With nobody stopping him, their fighter goes to the river."
+              },
+              "move": {
+                "e1": [
+                  40,
+                  36
+                ]
+              },
+              "look": [
+                40,
+                36
+              ]
+            },
+            {
+              "text": {
+                "ar": "بقوا 5 ضد 4 على التيرتل.",
+                "en": "They have five against four at Turtle."
+              },
+              "move": {
+                "e1": [
+                  60,
+                  60
+                ],
+                "a4": [
+                  54,
+                  78
+                ],
+                "a2": [
+                  52,
+                  70
+                ],
+                "a3": [
+                  44,
+                  62
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "آمن، بس الأمان هنا سمح لخصمك يمشي. اللاين المضغوط بيمسك صاحبه.",
+            "en": "Safe, but it lets your opponent leave. A pushed lane holds its owner in place."
+          }
+        },
+        {
+          "key": "c",
+          "at": "river_mid",
+          "label": {
+            "ar": "سيب الموجة واجري على التيرتل",
+            "en": "Leave the wave and run to Turtle"
+          },
+          "tag": {
+            "ar": "غلطة شائعة • بتخسر موجتين",
+            "en": "Common mistake • Costs two waves"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "سيبت الموجة قبل ما تخلص.",
+                "en": "You leave before the wave is done."
+              },
+              "move": {
+                "a1": [
+                  34,
+                  36
+                ],
+                "e1": [
+                  18,
+                  10
+                ]
+              },
+              "look": [
+                34,
+                36
+              ]
+            },
+            {
+              "text": {
+                "ar": "الفايتر بتاعهم زق الموجة على برجك.",
+                "en": "Their fighter pushes the wave into your tower."
+              },
+              "move": {
+                "a1": [
+                  52,
+                  56
+                ],
+                "e1": "top_t1"
+              },
+              "look": "top_t1"
+            },
+            {
+              "text": {
+                "ar": "وصلت والتيرتل خلص. خسرت برج وموجتين.",
+                "en": "You arrive after Turtle is over, down a tower and two waves."
+              },
+              "move": {
+                "a1": [
+                  59,
+                  66
+                ],
+                "a4": [
+                  66,
+                  70
+                ],
+                "e4": [
+                  84,
+                  46
+                ],
+                "e2": [
+                  82,
+                  50
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "المشوار بياخد وقت أطول من فايت التيرتل. المسافة لازم تدخل في حسابك.",
+            "en": "The walk takes longer than the Turtle fight. Distance has to be part of your decision."
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn-and-peel",
+      "roles": [
+        "tank",
+        "support"
+      ],
+      "level": "pro",
+      "focus": "positioning",
+      "clock": "13:05",
+      "objective": null,
+      "hotspot": [
+        34,
+        66
+      ],
+      "title": {
+        "ar": "القاتل على الرامي بتاعك",
+        "en": "The assassin is on your marksman"
+      },
+      "status": {
+        "ar": "لانسلوت دخل على الكاري",
+        "en": "Lancelot is on your carry"
+      },
+      "question": {
+        "ar": "فتحت الفايت كويس، بس قاتل الخصم نط على الرامي بتاعك ورا. تعمل إيه؟",
+        "en": "Your engage was good, but their assassin jumped on your marksman behind you. What do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "tigreal",
+          "at": [
+            52,
+            49
+          ]
+        },
+        "a2": {
+          "heroId": "miya",
+          "at": [
+            36,
+            65
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            43,
+            58
+          ]
+        },
+        "a4": {
+          "heroId": "chou",
+          "at": [
+            56,
+            44
+          ]
+        },
+        "a5": {
+          "heroId": "saber",
+          "at": [
+            49,
+            42
+          ]
+        },
+        "e1": {
+          "heroId": "lancelot",
+          "at": [
+            39,
+            62
+          ]
+        },
+        "e2": {
+          "heroId": "atlas",
+          "at": [
+            55,
+            52
+          ]
+        },
+        "e3": {
+          "heroId": "pharsa",
+          "at": [
+            66,
+            38
+          ]
+        },
+        "e4": {
+          "heroId": "bruno",
+          "at": [
+            69,
+            33
+          ]
+        },
+        "e5": {
+          "heroId": "terizla",
+          "at": [
+            58,
+            47
+          ]
+        }
+      },
+      "heading": {
+        "e1": [
+          36,
+          65
+        ],
+        "a5": [
+          60,
+          40
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            66,
+            38
+          ],
+          "label": {
+            "ar": "كمل على الميدج والرامي بتوعهم",
+            "en": "Keep going onto their mage and marksman"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • سباق",
+            "en": "High risk • A race"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "جريت على الصف الخلفي، وهو بعيد عنك.",
+                "en": "You run at their back line, which is far away."
+              },
+              "move": {
+                "a1": [
+                  61,
+                  42
+                ],
+                "e3": [
+                  73,
+                  33
+                ],
+                "e4": [
+                  77,
+                  27
+                ]
+              },
+              "look": [
+                66,
+                38
+              ]
+            },
+            {
+              "text": {
+                "ar": "الرامي بتاعك مات في ثانيتين.",
+                "en": "Your marksman dies in two seconds."
+              },
+              "move": {
+                "e1": [
+                  37,
+                  65
+                ]
+              },
+              "down": [
+                "a2"
+              ],
+              "look": [
+                36,
+                65
+              ]
+            },
+            {
+              "text": {
+                "ar": "مفيش ضرر يكمل وراك، والفايت اتقلب.",
+                "en": "There is no damage left to follow you, and the fight turns."
+              },
+              "move": {
+                "e1": [
+                  42,
+                  60
+                ],
+                "a3": [
+                  34,
+                  66
+                ],
+                "e4": [
+                  70,
+                  33
+                ]
+              },
+              "down": [
+                "a1"
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "التانك مش بيقتل الصف الخلفي. لو الكاري بتاعك مات، فتحتك مالهاش قيمة.",
+            "en": "A tank does not kill the back line. If your carry dies, your engage was worth nothing."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            38,
+            62
+          ],
+          "label": {
+            "ar": "ارجع وامسك القاتل",
+            "en": "Turn back and hold the assassin"
+          },
+          "tag": {
+            "ar": "قرار الحماية الصح • Peel",
+            "en": "The right call • Peel"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "سيبت اللي قدامك ورجعت خطوتين.",
+                "en": "You leave the front and step back."
+              },
+              "move": {
+                "a1": [
+                  41,
+                  60
+                ]
+              },
+              "look": [
+                38,
+                62
+              ]
+            },
+            {
+              "text": {
+                "ar": "مسكته وهو فوق الرامي، والميد كملت عليه.",
+                "en": "You hold him on top of your marksman, and your mage finishes him."
+              },
+              "move": {
+                "a3": [
+                  41,
+                  57
+                ],
+                "a2": [
+                  33,
+                  68
+                ]
+              },
+              "down": [
+                "e1"
+              ],
+              "look": [
+                38,
+                62
+              ]
+            },
+            {
+              "text": {
+                "ar": "الرامي بتاعك عايش وبيضرب، وهما ناقصين لاعب.",
+                "en": "Your marksman is alive and shooting, and they are one down."
+              },
+              "move": {
+                "a2": [
+                  40,
+                  60
+                ],
+                "a1": [
+                  47,
+                  54
+                ],
+                "e2": [
+                  54,
+                  50
+                ],
+                "e5": [
+                  56,
+                  48
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "5 ضد 4، ودي فايت مكسوبة.",
+                "en": "Five against four is a won fight."
+              },
+              "move": {
+                "a1": [
+                  54,
+                  49
+                ],
+                "a2": [
+                  46,
+                  55
+                ],
+                "e3": [
+                  76,
+                  30
+                ],
+                "e4": [
+                  80,
+                  25
+                ]
+              },
+              "down": [
+                "e2",
+                "e5"
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "قاتلهم لما ينزل على الكاري بيبقى هو كمان لوحده وسطكم. ارجع واقفل عليه.",
+            "en": "When their assassin lands on your carry, he is alone among you too. Turn and close on him."
+          }
+        },
+        {
+          "key": "c",
+          "at": [
+            50,
+            78
+          ],
+          "label": {
+            "ar": "ابعد عشان تعيش",
+            "en": "Back off to survive"
+          },
+          "tag": {
+            "ar": "خيار آمن • فريقك بيتخانق",
+            "en": "Safe • Your team is still fighting"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "انسحبت لوحدك من ناحية الجانجل.",
+                "en": "You leave alone through the jungle."
+              },
+              "move": {
+                "a1": [
+                  49,
+                  76
+                ]
+              },
+              "look": [
+                50,
+                78
+              ]
+            },
+            {
+              "text": {
+                "ar": "الرامي والميد من غير تانك.",
+                "en": "Your marksman and mage have no tank."
+              },
+              "move": {
+                "e1": [
+                  41,
+                  60
+                ],
+                "e2": [
+                  47,
+                  55
+                ]
+              },
+              "down": [
+                "a2",
+                "a3"
+              ]
+            },
+            {
+              "text": {
+                "ar": "عايش، بس الفايت خلص.",
+                "en": "You are alive, but the fight is over."
+              },
+              "move": {
+                "a1": [
+                  26,
+                  78
+                ],
+                "a4": [
+                  49,
+                  55
+                ],
+                "a5": [
+                  40,
+                  48
+                ],
+                "e5": [
+                  52,
+                  50
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "دمك كتانك موجود عشان يتصرف في اللحظة دي بالظبط.",
+            "en": "Your health as a tank exists to be spent at exactly this moment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-kills-lord",
+      "roles": [
+        "tank",
+        "fighter",
+        "marksman",
+        "assassin"
+      ],
+      "level": "intermediate",
+      "focus": "map",
+      "clock": "14:50",
+      "objective": "lord",
+      "hotspot": "pit_top",
+      "title": {
+        "ar": "كسبتوا الفايت، وبعدين؟",
+        "en": "You won the fight. Now what?"
+      },
+      "status": {
+        "ar": "3 من الخصم ماتوا",
+        "en": "3 enemies are dead"
+      },
+      "question": {
+        "ar": "قتلتوا 3 من الخصم في الدقيقة 14، واللورد موجود. تعملوا إيه؟",
+        "en": "You killed three of them at minute 14, and Lord is up. What now?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "saber",
+          "at": [
+            48,
+            42
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            51,
+            46
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            46,
+            48
+          ]
+        },
+        "a4": {
+          "heroId": "bruno",
+          "at": [
+            43,
+            46
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            55,
+            40
+          ]
+        },
+        "e1": {
+          "heroId": "pharsa",
+          "at": [
+            74,
+            30
+          ]
+        },
+        "e2": {
+          "heroId": "brody",
+          "at": [
+            82,
+            22
+          ]
+        }
+      },
+      "heading": {
+        "e1": "their_mid_t3",
+        "e2": "their_base"
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "their_jungle_top",
+          "label": {
+            "ar": "كل واحد يرجع ياخد فارم",
+            "en": "Everyone goes back to farming"
+          },
+          "tag": {
+            "ar": "خيار آمن • بيضيع الفرصة",
+            "en": "Safe • Wastes the chance"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "كل واحد راح على موجة أو كامب.",
+                "en": "Everyone takes a wave or a camp."
+              },
+              "move": {
+                "a1": [
+                  80,
+                  50
+                ],
+                "a3": [
+                  50,
+                  50
+                ],
+                "a4": [
+                  66,
+                  88
+                ],
+                "a5": [
+                  14,
+                  14
+                ],
+                "a2": [
+                  44,
+                  56
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "زاد معاكم ذهب، بس الخصم رجع كامل.",
+                "en": "You gain gold, but they are back to full."
+              },
+              "move": {
+                "e1": [
+                  66,
+                  37
+                ],
+                "e2": [
+                  70,
+                  33
+                ]
+              },
+              "look": "their_mid_t1"
+            },
+            {
+              "text": {
+                "ar": "اللورد دلوقتي محتاج فايت 5 ضد 5.",
+                "en": "Lord now needs a five-on-five fight."
+              },
+              "move": {
+                "a1": [
+                  62,
+                  56
+                ],
+                "a2": [
+                  46,
+                  53
+                ]
+              },
+              "look": "pit_top"
+            }
+          ],
+          "lesson": {
+            "ar": "الفارم موجود طول الجيم. تلاتة ميتين في وقت واحد لأ.",
+            "en": "Farm is there all game. Three dead at once is not."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            74,
+            30
+          ],
+          "label": {
+            "ar": "الحقوا الاتنين اللي فاضلين",
+            "en": "Chase the last two"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • جري ورا كيل",
+            "en": "High risk • Chasing kills"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "جريتوا وراهم لحد الأبراج الداخلية.",
+                "en": "You chase them to the inner towers."
+              },
+              "move": {
+                "a1": [
+                  69,
+                  34
+                ],
+                "a2": [
+                  67,
+                  37
+                ],
+                "a5": [
+                  72,
+                  30
+                ],
+                "e1": [
+                  82,
+                  22
+                ],
+                "e2": [
+                  88,
+                  14
+                ]
+              },
+              "look": "their_mid_t2"
+            },
+            {
+              "text": {
+                "ar": "البرج والقاعدة بيضربوكم وإنتوا متفرقين.",
+                "en": "The tower and base hit you while you are spread out."
+              },
+              "move": {
+                "a1": [
+                  78,
+                  27
+                ]
+              },
+              "down": [
+                "a5"
+              ],
+              "look": "their_mid_t3"
+            },
+            {
+              "text": {
+                "ar": "التلاتة رجعوا، واللورد لسه مكانه.",
+                "en": "The three are back, and Lord is still there."
+              },
+              "move": {
+                "a1": [
+                  64,
+                  40
+                ],
+                "a2": [
+                  60,
+                  44
+                ],
+                "e1": [
+                  76,
+                  28
+                ],
+                "e2": [
+                  79,
+                  25
+                ]
+              },
+              "look": "pit_top"
+            }
+          ],
+          "lesson": {
+            "ar": "الكيل الرابع بـ 200 ذهب. اللورد بياخد برجين.",
+            "en": "The fourth kill is a little gold. Lord takes towers."
+          }
+        },
+        {
+          "key": "c",
+          "at": "pit_top",
+          "label": {
+            "ar": "خدوا اللورد على طول",
+            "en": "Take Lord right away"
+          },
+          "tag": {
+            "ar": "قرار الفوز • الهدف الأول",
+            "en": "The winning call • Objective first"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "التانك والرامي على اللورد، والباقي يكشف.",
+                "en": "Tank and marksman on Lord, the others keep vision."
+              },
+              "move": {
+                "a1": [
+                  37,
+                  31
+                ],
+                "a4": [
+                  42,
+                  33
+                ],
+                "a2": [
+                  39,
+                  26
+                ],
+                "a5": [
+                  47,
+                  27
+                ],
+                "a3": [
+                  41,
+                  38
+                ]
+              },
+              "look": "pit_top"
+            },
+            {
+              "text": {
+                "ar": "مفيش حد عنده يوقفكم.",
+                "en": "Nobody is alive to stop you."
+              },
+              "move": {
+                "a5": [
+                  52,
+                  24
+                ],
+                "e1": [
+                  70,
+                  30
+                ]
+              },
+              "look": "pit_top"
+            },
+            {
+              "text": {
+                "ar": "ارجعوا اشتروا، واللورد يزق معاكم الميد.",
+                "en": "Shop, then push mid with Lord."
+              },
+              "move": {
+                "a1": "mid_t2",
+                "a2": "mid_t1",
+                "a3": [
+                  28,
+                  68
+                ],
+                "a4": [
+                  25,
+                  72
+                ],
+                "a5": [
+                  46,
+                  48
+                ]
+              },
+              "look": "mid_center"
+            }
+          ],
+          "lesson": {
+            "ar": "اتنين عايشين بس معناها هدف ببلاش. اسأل دايماً: الفايت ده جابلنا إيه؟",
+            "en": "Two alive means a free objective. Always ask: what did that fight give us?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defend-the-lord-push",
+      "roles": [
+        "mage",
+        "support",
+        "marksman"
+      ],
+      "level": "pro",
+      "focus": "positioning",
+      "clock": "16:10",
+      "objective": null,
+      "hotspot": "mid_t3",
+      "title": {
+        "ar": "اللورد جاي على قاعدتك",
+        "en": "Lord is marching on your base"
+      },
+      "status": {
+        "ar": "بتدافعوا • 5 ضد 5",
+        "en": "Defending • 5 v 5"
+      },
+      "question": {
+        "ar": "اللورد ماشي في الميد ووراه فريق الخصم كله، وآخر برج عندك لسه واقف. تقف فين؟",
+        "en": "Lord walks down mid with their whole team behind it, and your last tower still stands. Where do you stand?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "eudora",
+          "at": [
+            19,
+            79
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            25,
+            72
+          ]
+        },
+        "a3": {
+          "heroId": "miya",
+          "at": [
+            15,
+            82
+          ]
+        },
+        "a4": {
+          "heroId": "ling",
+          "at": [
+            14,
+            70
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            30,
+            80
+          ]
+        },
+        "e1": {
+          "heroId": "atlas",
+          "at": [
+            39,
+            59
+          ]
+        },
+        "e2": {
+          "heroId": "terizla",
+          "at": [
+            42,
+            63
+          ]
+        },
+        "e3": {
+          "heroId": "pharsa",
+          "at": [
+            50,
+            51
+          ]
+        },
+        "e4": {
+          "heroId": "bruno",
+          "at": [
+            47,
+            55
+          ]
+        },
+        "e5": {
+          "heroId": "lancelot",
+          "at": [
+            36,
+            54
+          ]
+        }
+      },
+      "heading": {
+        "e1": [
+          32,
+          65
+        ],
+        "e2": [
+          34,
+          70
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": "mid_t1",
+          "label": {
+            "ar": "اطلعوا اتخانقوا قدام البرج",
+            "en": "Go out and fight in front of the tower"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • على أرضهم",
+            "en": "High risk • On their terms"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "سيبتوا البرج وطلعتوا في المفتوح.",
+                "en": "You leave the tower and meet them in the open."
+              },
+              "move": {
+                "a1": [
+                  31,
+                  66
+                ],
+                "a2": [
+                  35,
+                  63
+                ],
+                "a3": [
+                  26,
+                  72
+                ]
+              },
+              "look": "mid_t2"
+            },
+            {
+              "text": {
+                "ar": "اللورد وفريقه عليكم، والبرج مش بيساعد.",
+                "en": "Lord and their team hit you, and your tower cannot help."
+              },
+              "move": {
+                "e1": [
+                  33,
+                  65
+                ],
+                "e3": [
+                  42,
+                  58
+                ],
+                "e4": [
+                  40,
+                  60
+                ]
+              },
+              "down": [
+                "a2",
+                "a1"
+              ]
+            },
+            {
+              "text": {
+                "ar": "القاعدة مفتوحة.",
+                "en": "The base is open."
+              },
+              "move": {
+                "a3": [
+                  10,
+                  88
+                ],
+                "a5": [
+                  14,
+                  84
+                ],
+                "e5": [
+                  24,
+                  74
+                ],
+                "e1": [
+                  26,
+                  71
+                ]
+              },
+              "look": "base"
+            }
+          ],
+          "lesson": {
+            "ar": "البرج لاعب سادس عندك. ماتسيبهوش وتطلع لوحدك.",
+            "en": "Your tower is a sixth player. Do not walk away from it."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            17,
+            81
+          ],
+          "label": {
+            "ar": "خليك ورا البرج ونضف الموجة الأول",
+            "en": "Stay behind the tower and clear the wave first"
+          },
+          "tag": {
+            "ar": "قرار الدفاع الصح • صبر",
+            "en": "The right call • Patience"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "واقفين ورا البرج، والمينيونز بتموت قبل ما توصل.",
+                "en": "You stay behind the tower, and the minions die before they arrive."
+              },
+              "move": {
+                "a1": [
+                  17,
+                  81
+                ],
+                "a2": [
+                  23,
+                  74
+                ],
+                "e1": [
+                  31,
+                  66
+                ],
+                "e2": [
+                  33,
+                  70
+                ]
+              },
+              "look": "mid_t3"
+            },
+            {
+              "text": {
+                "ar": "من غير مينيونز البرج بيضرب اللي يدخل.",
+                "en": "With no minions, the tower shoots whoever walks in."
+              },
+              "move": {
+                "e2": [
+                  26,
+                  72
+                ],
+                "a5": [
+                  26,
+                  78
+                ]
+              },
+              "look": "mid_t3"
+            },
+            {
+              "text": {
+                "ar": "التانك بتاعهم اتقدم لوحده، ودي غلطتهم.",
+                "en": "Their tank steps up alone, and that is their mistake."
+              },
+              "move": {
+                "a2": [
+                  27,
+                  72
+                ],
+                "a1": [
+                  20,
+                  78
+                ],
+                "a4": [
+                  24,
+                  66
+                ]
+              },
+              "down": [
+                "e2"
+              ]
+            },
+            {
+              "text": {
+                "ar": "اللورد مات والدفاع نجح. دلوقتي ترجعوا تتحركوا.",
+                "en": "Lord is dead and the defence held. Now you can move again."
+              },
+              "move": {
+                "e1": [
+                  46,
+                  55
+                ],
+                "e3": [
+                  58,
+                  45
+                ],
+                "e4": [
+                  56,
+                  47
+                ],
+                "e5": [
+                  50,
+                  48
+                ],
+                "a2": [
+                  33,
+                  64
+                ]
+              },
+              "look": "mid_t2"
+            }
+          ],
+          "lesson": {
+            "ar": "في الدفاع: الموجة الأول، وبعدها اللورد، والفايت لما حد يدخل البرج.",
+            "en": "When defending: the wave first, then Lord, and fight only when someone enters your tower."
+          }
+        },
+        {
+          "key": "c",
+          "at": "bottom_t2",
+          "label": {
+            "ar": "زق لاين تاني عشان يرجعوا",
+            "en": "Push another lane to force them back"
+          },
+          "tag": {
+            "ar": "مخاطرة • 4 يدافعوا",
+            "en": "Risk • Four defend"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "سيبت القاعدة ونزلت تحت.",
+                "en": "You leave the base and go bottom."
+              },
+              "move": {
+                "a1": [
+                  44,
+                  91
+                ]
+              },
+              "look": "bottom_t2"
+            },
+            {
+              "text": {
+                "ar": "هما أسرع منك: 5 ضد 4 على القاعدة.",
+                "en": "They are faster: five against four at your base."
+              },
+              "move": {
+                "e1": [
+                  25,
+                  71
+                ],
+                "e2": [
+                  24,
+                  75
+                ],
+                "e3": [
+                  34,
+                  66
+                ],
+                "e4": [
+                  31,
+                  68
+                ]
+              },
+              "down": [
+                "a2"
+              ],
+              "look": "mid_t3"
+            },
+            {
+              "text": {
+                "ar": "القاعدة وقعت وإنت لسه عند النهر.",
+                "en": "The base falls while you are still at the river."
+              },
+              "move": {
+                "a1": [
+                  64,
+                  90
+                ],
+                "e5": [
+                  14,
+                  80
+                ],
+                "e4": [
+                  20,
+                  78
+                ]
+              },
+              "look": "base"
+            }
+          ],
+          "lesson": {
+            "ar": "التبادل ده للي سريع وبيكسر أبراج لوحده، ولو القاعدة تستحمل. هنا مش الاتنين.",
+            "en": "That trade is for a fast hero who breaks towers alone, with a base that can hold. Here you have neither."
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy-jungler-seen",
+      "roles": [
+        "assassin",
+        "fighter"
+      ],
+      "level": "intermediate",
+      "focus": "farm",
+      "clock": "3:10",
+      "objective": null,
+      "hotspot": "their_jungle_top",
+      "title": {
+        "ar": "جانجلر الخصم ظهر بعيد",
+        "en": "Their jungler shows far away"
+      },
+      "status": {
+        "ar": "جانجلر الخصم فوق",
+        "en": "Their jungler is top"
+      },
+      "question": {
+        "ar": "جانجلر الخصم ظهر في اللاين الفوقاني، والبف بتاعه تحت جاهز. تعمل إيه؟",
+        "en": "Their jungler shows in the top lane, and his buff on the bottom side is up. What do you do?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "lancelot",
+          "at": [
+            50,
+            72
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            55,
+            64
+          ]
+        },
+        "a3": {
+          "heroId": "kagura",
+          "at": [
+            48,
+            53
+          ]
+        },
+        "a4": {
+          "heroId": "miya",
+          "at": [
+            67,
+            87
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            13,
+            20
+          ]
+        },
+        "e1": {
+          "heroId": "saber",
+          "at": [
+            20,
+            15
+          ]
+        },
+        "e2": {
+          "heroId": "franco",
+          "at": [
+            60,
+            42
+          ]
+        },
+        "e3": {
+          "heroId": "eudora",
+          "at": [
+            56,
+            45
+          ]
+        },
+        "e4": {
+          "heroId": "bruno",
+          "at": [
+            88,
+            80
+          ]
+        },
+        "e5": {
+          "heroId": "terizla",
+          "at": [
+            27,
+            10
+          ]
+        }
+      },
+      "heading": {
+        "e1": [
+          14,
+          17
+        ],
+        "a2": [
+          62,
+          62
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            13,
+            20
+          ],
+          "label": {
+            "ar": "اجري الحق الفايتر بتاعك فوق",
+            "en": "Run top to save your fighter"
+          },
+          "tag": {
+            "ar": "غلطة شائعة • هتوصل متأخر",
+            "en": "Common mistake • Too late"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "قطعت الخريطة كلها.",
+                "en": "You cross the whole map."
+              },
+              "move": {
+                "a1": [
+                  36,
+                  44
+                ],
+                "e1": [
+                  13,
+                  20
+                ]
+              },
+              "look": [
+                36,
+                44
+              ]
+            },
+            {
+              "text": {
+                "ar": "وصلت بعد ما خلص.",
+                "en": "You arrive when it is over."
+              },
+              "move": {
+                "a1": [
+                  20,
+                  28
+                ]
+              },
+              "down": [
+                "a5"
+              ],
+              "look": "top_corner"
+            },
+            {
+              "text": {
+                "ar": "خسرت لاعب وكامبين من وقتك.",
+                "en": "You lost a player and two camps of time."
+              },
+              "move": {
+                "a1": [
+                  24,
+                  46
+                ],
+                "e1": [
+                  25,
+                  12
+                ]
+              },
+              "look": "jungle_top"
+            }
+          ],
+          "lesson": {
+            "ar": "ماتجريش ورا غلطة خلاص حصلت. خد مقابلها.",
+            "en": "Do not run after a mistake that already happened. Take something in return."
+          }
+        },
+        {
+          "key": "b",
+          "at": "jungle_bottom",
+          "label": {
+            "ar": "كمل الجانجل بتاعك عادي",
+            "en": "Carry on with your own jungle"
+          },
+          "tag": {
+            "ar": "خيار آمن • من غير استغلال",
+            "en": "Safe • Nothing gained"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "كملت الكامبات بتاعتك.",
+                "en": "You continue your own camps."
+              },
+              "move": {
+                "a1": [
+                  42,
+                  78
+                ]
+              },
+              "look": "jungle_bottom"
+            },
+            {
+              "text": {
+                "ar": "متساويين في الفارم، وهو رجع لبفه.",
+                "en": "You are even in farm, and he returns to his buff."
+              },
+              "move": {
+                "e1": [
+                  60,
+                  32
+                ],
+                "a1": [
+                  36,
+                  84
+                ]
+              },
+              "look": "their_jungle_top"
+            },
+            {
+              "text": {
+                "ar": "ماخسرتش حاجة، بس الفرصة راحت.",
+                "en": "You lost nothing, but the chance is gone."
+              },
+              "move": {
+                "a1": [
+                  30,
+                  72
+                ],
+                "e1": [
+                  78,
+                  50
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "مش غلط، بس الجانجلر القوي بياخد معلومة ويحولها لذهب.",
+            "en": "Not wrong, but a strong jungler turns information into gold."
+          }
+        },
+        {
+          "key": "c",
+          "at": "their_jungle_top",
+          "label": {
+            "ar": "خد البف بتاعه مع الروم",
+            "en": "Take his buff with your roamer"
+          },
+          "tag": {
+            "ar": "خيار تكتيكي • سرقة بف",
+            "en": "Tactical • Steal the buff"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "مكانه معروف وبعيد، يعني البف من غير صاحب.",
+                "en": "His place is known and far, so the buff has no owner."
+              },
+              "move": {
+                "a1": [
+                  78,
+                  54
+                ],
+                "a2": [
+                  73,
+                  58
+                ]
+              },
+              "look": "their_jungle_top"
+            },
+            {
+              "text": {
+                "ar": "الميد بتاعك زق الموجة، فميدهم ماقدرتش تتحرك.",
+                "en": "Your mage pushes the wave, so theirs cannot leave."
+              },
+              "move": {
+                "a3": [
+                  52,
+                  49
+                ],
+                "a1": [
+                  80,
+                  51
+                ],
+                "e2": [
+                  66,
+                  42
+                ]
+              }
+            },
+            {
+              "text": {
+                "ar": "بف زيادة ليك وناقص عنده، ورجعت قبل ما يوصل.",
+                "en": "One more buff for you, one less for him, and you leave before he arrives."
+              },
+              "move": {
+                "a1": [
+                  62,
+                  72
+                ],
+                "a2": [
+                  60,
+                  68
+                ],
+                "e1": [
+                  52,
+                  28
+                ]
+              },
+              "look": "pit_bottom"
+            }
+          ],
+          "lesson": {
+            "ar": "كل ما جانجلر الخصم يظهر، اسأل: إيه اللي بقى فاضي في الناحية التانية؟",
+            "en": "Every time their jungler shows, ask what is now free on the other side."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark-river-late",
+      "roles": [
+        "marksman",
+        "mage",
+        "support"
+      ],
+      "level": "beginner",
+      "focus": "positioning",
+      "clock": "15:30",
+      "objective": null,
+      "hotspot": "bush_bottom",
+      "title": {
+        "ar": "موجة تحت والنهر ضلمة",
+        "en": "A bottom wave and a dark river"
+      },
+      "status": {
+        "ar": "مفيش رؤية على الخصم",
+        "en": "No vision of the enemy"
+      },
+      "question": {
+        "ar": "في الدقيقة 15 فيه موجة كبيرة تحت، والخصم كله مش ظاهر. تاخدها إزاي؟",
+        "en": "At minute 15 a big wave is waiting bottom, and none of them is visible. How do you take it?"
+      },
+      "me": "a1",
+      "units": {
+        "a1": {
+          "heroId": "miya",
+          "at": [
+            46,
+            80
+          ]
+        },
+        "a2": {
+          "heroId": "tigreal",
+          "at": [
+            40,
+            64
+          ]
+        },
+        "a3": {
+          "heroId": "eudora",
+          "at": [
+            36,
+            68
+          ]
+        },
+        "a4": {
+          "heroId": "ling",
+          "at": [
+            30,
+            58
+          ]
+        },
+        "a5": {
+          "heroId": "chou",
+          "at": [
+            44,
+            56
+          ]
+        },
+        "e1": {
+          "heroId": "franco",
+          "at": [
+            72,
+            64
+          ]
+        },
+        "e2": {
+          "heroId": "saber",
+          "at": [
+            70,
+            72
+          ]
+        },
+        "e3": {
+          "heroId": "pharsa",
+          "at": [
+            80,
+            60
+          ]
+        }
+      },
+      "heading": {
+        "a2": [
+          52,
+          62
+        ]
+      },
+      "options": [
+        {
+          "key": "a",
+          "at": [
+            58,
+            69
+          ],
+          "label": {
+            "ar": "ارمي مهارة في الحشيش وادخل",
+            "en": "Throw a skill in the bush, then go in"
+          },
+          "tag": {
+            "ar": "خيار متوسط • كشف ناقص",
+            "en": "Half right • Incomplete check"
+          },
+          "grade": 50,
+          "steps": [
+            {
+              "text": {
+                "ar": "كشفت حشيش واحد، وكان فاضي.",
+                "en": "You check one bush, and it is empty."
+              },
+              "move": {
+                "a1": [
+                  60,
+                  79
+                ],
+                "e1": [
+                  78,
+                  66
+                ],
+                "e2": [
+                  76,
+                  76
+                ]
+              },
+              "look": [
+                58,
+                69
+              ]
+            },
+            {
+              "text": {
+                "ar": "كانوا في الحشيش اللي بعده، وصرفت الاختفاء عشان تهرب.",
+                "en": "They were in the next one, and you spend your escape to get away."
+              },
+              "move": {
+                "a1": [
+                  54,
+                  86
+                ],
+                "e1": [
+                  72,
+                  76
+                ],
+                "e2": [
+                  70,
+                  80
+                ]
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "عشت، بس الموجة ضاعت ومهارة الهروب راحت.",
+                "en": "You live, but the wave is gone and so is your escape."
+              },
+              "move": {
+                "a1": [
+                  44,
+                  88
+                ],
+                "a2": [
+                  50,
+                  72
+                ]
+              }
+            }
+          ],
+          "lesson": {
+            "ar": "كشف الحشيش بمهارة عادة كويسة، بس محتاجة حد يقف قدامك لو طلع فيه حد.",
+            "en": "Checking a bush with a skill is a good habit, but someone must stand in front of you if they are there."
+          }
+        },
+        {
+          "key": "b",
+          "at": [
+            82,
+            87
+          ],
+          "label": {
+            "ar": "روح لوحدك بسرعة وارجع",
+            "en": "Go alone, quickly"
+          },
+          "tag": {
+            "ar": "مخاطرة عالية • لوحدك",
+            "en": "High risk • Alone"
+          },
+          "grade": 0,
+          "steps": [
+            {
+              "text": {
+                "ar": "عديت برجك من غير ما حد معاك.",
+                "en": "You walk past your tower with nobody."
+              },
+              "move": {
+                "a1": [
+                  80,
+                  87
+                ]
+              },
+              "look": [
+                82,
+                87
+              ]
+            },
+            {
+              "text": {
+                "ar": "خرجوا من الحشيش التلاتة.",
+                "en": "Three of them come out of the bush."
+              },
+              "move": {
+                "e1": [
+                  76,
+                  80
+                ],
+                "e2": [
+                  73,
+                  86
+                ],
+                "e3": [
+                  82,
+                  76
+                ]
+              },
+              "down": [
+                "a1"
+              ],
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "من غير رامي هياخدوا اللورد دلوقتي.",
+                "en": "Without a marksman, they take Lord now."
+              },
+              "move": {
+                "e1": [
+                  56,
+                  42
+                ],
+                "e2": [
+                  48,
+                  36
+                ],
+                "e3": [
+                  58,
+                  38
+                ]
+              },
+              "look": "pit_top"
+            }
+          ],
+          "lesson": {
+            "ar": "في آخر الجيم موتة الكاري بتساوي لورد. مفيش موجة تستاهل ده.",
+            "en": "Late in the game, a carry's death costs a Lord. No wave is worth that."
+          }
+        },
+        {
+          "key": "c",
+          "at": "bottom_t1",
+          "label": {
+            "ar": "استنى التانك يكشف الحشيش وامشي وراه",
+            "en": "Wait for your tank to check the bush, then follow"
+          },
+          "tag": {
+            "ar": "قرار آمن وصح • ورا التانك",
+            "en": "Safe and right • Behind your tank"
+          },
+          "grade": 100,
+          "steps": [
+            {
+              "text": {
+                "ar": "استنيت عند البرج، والتانك راح يكشف.",
+                "en": "You wait at the tower while your tank checks."
+              },
+              "move": {
+                "a1": [
+                  62,
+                  89
+                ],
+                "a2": [
+                  67,
+                  67
+                ]
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "اتكشفوا، وفريقك جاهز.",
+                "en": "They are revealed, and your team is ready."
+              },
+              "move": {
+                "a2": [
+                  68,
+                  69
+                ],
+                "a3": [
+                  60,
+                  74
+                ],
+                "a5": [
+                  63,
+                  64
+                ],
+                "a4": [
+                  58,
+                  58
+                ],
+                "e1": [
+                  76,
+                  62
+                ],
+                "e2": [
+                  78,
+                  68
+                ]
+              },
+              "look": "bush_bottom"
+            },
+            {
+              "text": {
+                "ar": "رجعوا لورا، والموجة بقت ليك في أمان.",
+                "en": "They back off, and the wave is yours in safety."
+              },
+              "move": {
+                "a1": [
+                  74,
+                  89
+                ],
+                "e1": [
+                  84,
+                  52
+                ],
+                "e2": [
+                  86,
+                  58
+                ],
+                "e3": [
+                  88,
+                  48
+                ]
+              },
+              "look": [
+                74,
+                89
+              ]
+            }
+          ],
+          "lesson": {
+            "ar": "الترتيب: تانك، رؤية، وبعدها إنت. لو الترتيب ده اتعكس بتموت.",
+            "en": "The order is tank, vision, then you. Reverse it and you die."
+          }
+        }
+      ]
+    }
+  ]
+}

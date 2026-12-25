@@ -18,7 +18,10 @@
     "game-assets": "tsx scripts/process-game-assets.ts",
     "import-facts": "tsx scripts/import-game-facts.ts",
     "hero-guides": "tsx scripts/apply-hero-guides.ts",
-    "validate-seed": "tsx scripts/validate-seed.ts && tsx scripts/validate-mastery.ts",
+    "validate-seed": "tsx scripts/validate-seed.ts && tsx scripts/validate-mastery.ts && tsx scripts/validate-coach.ts",
+    "coach:new-map": "tsx scripts/validate-coach.ts --new-map",
+    "coach:new-question": "tsx scripts/validate-coach.ts --new-question",
+    "coach:sql": "tsx scripts/validate-coach.ts --sql",
     "mastery:new": "tsx scripts/validate-mastery.ts --new"
   },
   "engines": {

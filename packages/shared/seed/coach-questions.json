@@ -1,0 +1,2501 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "tigreal-1",
+      "heroId": "tigreal",
+      "focus": "timing",
+      "situation": {
+        "ar": "الألتميت جاهز، وقدامك تانك الخصم بس، والكاري بتاعهم ورا بمسافة.",
+        "en": "Your ultimate is ready. Only their tank is in front of you, and their carry is further back."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى أو غير زاويتك لحد ما الكاري يدخل المدى",
+            "en": "Wait or change your angle until the carry is in range"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اسحب التانك فوراً عشان الفايت يبدأ",
+            "en": "Pull the tank right away to start the fight"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "امسك التانك لو فريقك كله جاهز يضربه",
+            "en": "Catch the tank if your whole team is ready to hit him"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "ألتميت تيجريال أغلى حاجة عند فريقك. التانك بيستحمل، فالمسكة عليه بتضيع أهم مهارة.",
+        "en": "Tigreal's ultimate is your team's most valuable tool. Their tank survives it, so it is wasted on him."
+      }
+    },
+    {
+      "id": "tigreal-2",
+      "heroId": "tigreal",
+      "focus": "combo",
+      "situation": {
+        "ar": "معاك فليكر والألتميت، والخصم متجمع قدام Lord ومش شايفك.",
+        "en": "You have Flicker and your ultimate. They are grouped at Lord and cannot see you."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارمي S1 من بعيد عشان تبطأهم الأول",
+            "en": "Throw S1 from range to slow them first"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "فليكر في نصهم وألتميت على طول، وبعدها S2",
+            "en": "Flicker into the middle, ultimate at once, then S2"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ادخل بالـ S2 الأول وبعدها الألتميت",
+            "en": "Go in with S2, then use the ultimate"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "الفليكر مابيدّيش وقت لرد الفعل. S2 بيبان وبيدّيهم ثانية يهربوا، وS1 بيكشف مكانك.",
+        "en": "Flicker leaves no time to react. S2 can be seen and gives them a second, and S1 reveals you."
+      }
+    },
+    {
+      "id": "tigreal-3",
+      "heroId": "tigreal",
+      "focus": "positioning",
+      "situation": {
+        "ar": "فريقك ماشي ناحية Lord والحشيش قدامكم ضلمة.",
+        "en": "Your team walks to Lord and the bush ahead is dark."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "خلي الرامي يضرب الحشيش من قدام",
+            "en": "Let the marksman check it from the front"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "إنت تدخل الحشيش الأول والفريق وراك بخطوتين",
+            "en": "You enter the bush first, with the team two steps behind"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارمي S1 في الحشيش وكمل ماشي",
+            "en": "Throw S1 into the bush and keep walking"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "لو فيه حد جوه لازم يصرف مهاراته عليك. إنت بتستحمل، والكاري لأ.",
+        "en": "If someone is inside, they must spend their skills on you. You survive that; your carry does not."
+      }
+    },
+    {
+      "id": "tigreal-4",
+      "heroId": "tigreal",
+      "focus": "map",
+      "situation": {
+        "ar": "كسبتوا فايت والخصم ناقص اتنين، وTurtle نازل بعد ثواني.",
+        "en": "You won a fight, they are two down, and Turtle spawns in seconds."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "اقفل الممر اللي هيرجعوا منه والجانجلر ياخد Turtle",
+            "en": "Close the path they return by while your jungler takes Turtle"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "الحق اللي هربوا لبرجهم",
+            "en": "Chase the survivors to their tower"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اقف جنب الجانجلر في الحفرة",
+            "en": "Stand beside your jungler in the pit"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "وقفتك في الممر بتمنع السرقة. الجري لبرجهم ممكن يرجع لهم الفايت.",
+        "en": "Standing in the path stops the steal. Chasing to their tower can give the fight back."
+      }
+    },
+    {
+      "id": "franco-1",
+      "heroId": "franco",
+      "focus": "timing",
+      "situation": {
+        "ar": "خصم في اللاين واقف ورا مينيونز ومستنيك ترمي.",
+        "en": "A lane opponent hides behind minions, waiting for your hook."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى لحظة ما يتحرك عشان يضرب مينيون وارمي قدام خطوته",
+            "en": "Wait until he moves to last-hit and throw ahead of his step"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "غير مكانك لزاوية مفيهاش مينيونز",
+            "en": "Move to an angle without minions"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارمي دلوقتي، ممكن تعدي",
+            "en": "Throw now, it might slip through"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "الخطاف بيقف عند أول هدف. وقت الضربة الأخيرة اللاعب بيمشي في خط متوقع.",
+        "en": "The hook stops at the first target. When last-hitting, a player walks a predictable line."
+      }
+    },
+    {
+      "id": "franco-2",
+      "heroId": "franco",
+      "focus": "combo",
+      "situation": {
+        "ar": "سحبت الرامي بتاعهم وفريقك على بعد خطوتين.",
+        "en": "You pulled their marksman, and your team is two steps away."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ألتميت على طول يثبته لحد ما فريقك يوصل",
+            "en": "Ultimate at once to hold him until your team arrives"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "S2 يبطأه وتوفر الألتميت",
+            "en": "Slow him with S2 and save the ultimate"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "هجمات عادية وتستنى",
+            "en": "Basic attacks and wait"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "الرامي هو أغلى صيدة، والتأخير بيديه فرصة لـ Purify أو فليكر.",
+        "en": "A marksman is the best catch, and a delay gives him Purify or Flicker."
+      }
+    },
+    {
+      "id": "franco-3",
+      "heroId": "franco",
+      "focus": "positioning",
+      "situation": {
+        "ar": "الخصم عارف إنك فرانكو وبيلعب بعيد عن الحشيش.",
+        "en": "They know you are Franco and stay away from bushes."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "كمل رمي خطافات في نفس الحشيش",
+            "en": "Keep throwing hooks from the same bush"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اقف باين جنب الموجة وهدد بالخطاف",
+            "en": "Stand visible near the wave and threaten the hook"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اختفي من الخريطة وظهر في لاين تاني",
+            "en": "Leave the map and show up in another lane"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "خوفهم من مكانك لوحده بيخسرهم فارم. لما ماتبانش، كل اللاينات بتخاف.",
+        "en": "Fear of where you are costs them farm. When you are unseen, every lane is afraid."
+      }
+    },
+    {
+      "id": "franco-4",
+      "heroId": "franco",
+      "focus": "map",
+      "situation": {
+        "ar": "هتلعب ضد فاني وبتدخل على الرامي بتاعك كل شوية.",
+        "en": "You face Fanny, who keeps diving your marksman."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل جانجلها ودور عليها",
+            "en": "Go into her jungle and look for her"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "خليك جنب الرامي ووفر الألتميت لحظة نزولها",
+            "en": "Stay by the marksman and keep the ultimate for her landing"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارمي الخطاف في طريق كابلاتها",
+            "en": "Throw hooks into her cable path"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "الألتميت على هدف محدد ومابيتفاديش بالحركة. خطاف على فاني وهي طايرة حظ.",
+        "en": "The ultimate is targeted and cannot be dodged by moving. Hooking a flying Fanny is luck."
+      }
+    },
+    {
+      "id": "chou-1",
+      "heroId": "chou",
+      "focus": "combo",
+      "situation": {
+        "ar": "هتبدأ 1 ضد 1 ومعاك المهارات كلها.",
+        "en": "You start a one-on-one with every skill ready."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "S1 تلات مرات ورا بعض بسرعة",
+            "en": "S1 three times as fast as you can"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "S1 مرتين مع هجمات بينهم، والتالتة لما تتأكد إنها هتصيب",
+            "en": "S1 twice with attacks between, and the third only when it will land"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "الألتميت الأول وبعدها S1",
+            "en": "The ultimate first, then S1"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "الضربة التالتة هي اللي بترفع. لو رميتها بسرعة وضاعت، خصمك هو اللي هيبدأ.",
+        "en": "The third hit is the knock-up. Rush it and miss, and your opponent takes over."
+      }
+    },
+    {
+      "id": "chou-2",
+      "heroId": "chou",
+      "focus": "timing",
+      "situation": {
+        "ar": "داخل على الميدج، وهي محضرة Stun عليك.",
+        "en": "You go in on a mage who is holding a stun for you."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى تصرفه على حد تاني",
+            "en": "Wait until she spends it on someone else"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استخدم S2 لحظة رمي الـ Stun وبعدها كمل",
+            "en": "Use S2 as she throws the stun, then continue"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ادخل بالـ S2 عشان توصل أسرع",
+            "en": "Use S2 to reach her faster"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "حصانة S2 قصيرة. لو استخدمتها في الدخول، الـ Stun هييجي بعدها.",
+        "en": "The immunity on S2 is short. Spend it to go in, and the stun comes right after."
+      }
+    },
+    {
+      "id": "chou-3",
+      "heroId": "chou",
+      "focus": "positioning",
+      "situation": {
+        "ar": "فايت 5 ضد 5 والرامي بتاعهم واقف ورا.",
+        "en": "A five-on-five fight, and their marksman stands at the back."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارفسه بعيد عن الفايت",
+            "en": "Kick him out of the fight"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "لف من الجنب، فليكر وراه وارفسه ناحية فريقك",
+            "en": "Circle around, Flicker behind him and kick him toward your team"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ادخل من قدام على أقرب واحد",
+            "en": "Go in from the front onto the closest enemy"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "اتجاه الرفسة بيفرق: ناحية فريقك يعني كيل، بعيد يعني تأخير بس.",
+        "en": "The kick's direction decides it: toward your team is a kill, away is only a delay."
+      }
+    },
+    {
+      "id": "chou-4",
+      "heroId": "chou",
+      "focus": "farm",
+      "situation": {
+        "ar": "موجتك قربت من برجك وTurtle هينزل بعد نص دقيقة ناحيتك.",
+        "en": "Your wave is near your tower and Turtle spawns on your side in half a minute."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "فضل في اللاين لحد ما الفايت يبدأ",
+            "en": "Stay in lane until the fight begins"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "انزل بدري وسيب الموجة لبرجك",
+            "en": "Go early and let your tower take the wave"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "نضف الموجة بسرعة وانزل للنهر",
+            "en": "Clear the wave quickly, then go to the river"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "موجة منضفة = خصمك مش هياخد برجك وإنت مش موجود، وكمان بتوصل في الوقت.",
+        "en": "With the wave cleared, your opponent cannot take your tower while you are gone, and you still arrive in time."
+      }
+    },
+    {
+      "id": "saber-1",
+      "heroId": "saber",
+      "focus": "combo",
+      "situation": {
+        "ar": "رامي لوحده ودمه حوالي 70%، والألتميت جاهز.",
+        "en": "A lone marksman at about 70% health, with your ultimate ready."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "S2 تقرب بيه وهجمات عادية",
+            "en": "S2 to get close, then basic attacks"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "S1 الأول، وبعدها الألتميت، وهجمة وS2",
+            "en": "S1 first, then the ultimate, an attack and S2"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "الألتميت على طول وبعدها S1",
+            "en": "The ultimate at once, then S1"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "السيوف بتقلل دفاعه قبل الضربات التلاتة. من غيرها ممكن يفضل عايش بشوية دم.",
+        "en": "The swords cut his armour before the three strikes. Without them he may survive with a sliver."
+      }
+    },
+    {
+      "id": "saber-2",
+      "heroId": "saber",
+      "focus": "timing",
+      "situation": {
+        "ar": "وصلت المستوى 4 أول واحد. الميد دمه 90%، والرامي بتاعهم 50%.",
+        "en": "You hit level 4 first. Their mage is at 90% health, their marksman at 50%."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "روح للرامي حتى لو أبعد شوية",
+            "en": "Go to the marksman even if he is further"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "كمل فارم للمستوى 6",
+            "en": "Keep farming to level 6"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ساعد الميد بتاعك لأنه أقرب",
+            "en": "Help your mage because it is closer"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "سيبر بيقتل اللي دمه مش كامل. اختار الأضعف مش الأقرب.",
+        "en": "Saber kills those who are not at full health. Choose the weakest, not the closest."
+      }
+    },
+    {
+      "id": "saber-3",
+      "heroId": "saber",
+      "focus": "positioning",
+      "situation": {
+        "ar": "الخصم معاه ديجي وتشو، والفايت هيبدأ.",
+        "en": "They have Diggie and Chou, and a fight is about to start."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى مهاراتهم تتصرف وبعدها اقفل على الكاري",
+            "en": "Wait until their skills are used, then lock the carry"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اقفل على ديجي الأول",
+            "en": "Lock Diggie first"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ادخل أول واحد بالألتميت",
+            "en": "Go in first with your ultimate"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "ديجي بيلغي التحكم وتشو بيرفسك. دخولك بدري بيضيع أهم مهارة عندك.",
+        "en": "Diggie cancels control and Chou kicks you away. Going early wastes your most important skill."
+      }
+    },
+    {
+      "id": "saber-4",
+      "heroId": "saber",
+      "focus": "map",
+      "situation": {
+        "ar": "فاضل دقيقة على Lord والألتميت جاهز.",
+        "en": "One minute to Lord, and your ultimate is ready."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى جوه الحفرة بالريتري",
+            "en": "Wait in the pit with Retribution"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "دور على لاعب ماشي لوحده قبل ما ينزل",
+            "en": "Look for a lone player before it spawns"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارجع اشتري واستنى الفايت",
+            "en": "Go back to shop and wait for the fight"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "كيل واحد قبل Lord بيخليه 5 ضد 4، والريتري ساعتها أسهل بكتير.",
+        "en": "One kill before Lord makes it five against four, and Retribution becomes much easier."
+      }
+    },
+    {
+      "id": "gusion-1",
+      "heroId": "gusion",
+      "focus": "combo",
+      "situation": {
+        "ar": "رميت S2 وعايز أكبر ضرر من رجوع الخناجر.",
+        "en": "You threw S2 and want the most damage from the recall."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى الخناجر تختفي لوحدها",
+            "en": "Let the daggers disappear on their own"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اسحب فوراً من مكانك",
+            "en": "Recall at once from where you stand"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اتحرك لحد ما الهدف يبقى بينك وبين الخناجر واسحب",
+            "en": "Move until the target is between you and the daggers, then recall"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "الخناجر بتضرب في طريق الرجوع كمان. الزاوية بتاعتك هي نص الضرر.",
+        "en": "The daggers hit on the way back too. Your angle is half of the damage."
+      }
+    },
+    {
+      "id": "gusion-2",
+      "heroId": "gusion",
+      "focus": "timing",
+      "situation": {
+        "ar": "قتلت الميدج بالكومبو، والضغطة التانية من الألتميت لسه معاك، وتانكهم جاي.",
+        "en": "You killed the mage, still have the second press of your ultimate, and their tank is coming."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل بيها على التانك",
+            "en": "Use it to go into the tank"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اخرج بالضغطة التانية",
+            "en": "Leave with the second press"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "امشي ناحية فريقك وخليها احتياطي",
+            "en": "Walk to your team and keep it in reserve"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "خدت اللي جيت عشانه. من غير مهارات إنت أضعف واحد في الفايت.",
+        "en": "You got what you came for. With no skills left, you are the weakest hero in the fight."
+      }
+    },
+    {
+      "id": "gusion-3",
+      "heroId": "gusion",
+      "focus": "positioning",
+      "situation": {
+        "ar": "قبل الفايت الخصم شايفك على الخريطة وإنت بتقرب.",
+        "en": "Before the fight, they can see you on the map as you approach."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل بسرعة قبل ما يستعدوا",
+            "en": "Go in fast before they get ready"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استنى جنب فريقك لحد ما حد يفتح",
+            "en": "Wait beside your team until someone engages"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارجع للضلمة ولف من ناحية تانية",
+            "en": "Go back into the fog and come from another side"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "قاتل متشاف قاتل ناقص نص قوته: هيمشوا في اتجاهك ومهاراتهم جاهزة.",
+        "en": "An assassin who is seen has lost half his power: they face you with their skills ready."
+      }
+    },
+    {
+      "id": "gusion-4",
+      "heroId": "gusion",
+      "focus": "farm",
+      "situation": {
+        "ar": "الخصم معاه كاجا وخوفرا، والجيم متساوي في الدقيقة 6.",
+        "en": "They have Kaja and Khufra, and the game is even at minute 6."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "افتح فايتات 5 ضد 5",
+            "en": "Start five-on-five fights"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "العب مع فريقك وادخل آخر واحد",
+            "en": "Stay with your team and go in last"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "فارم وصيد لاعيبة لوحدهم بعيد عن الاتنين دول",
+            "en": "Farm and hunt lone players away from those two"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "اتنين تحكم مباشر معناها إن أي دخول وسطهم موت. خد كيلاتك في مكان هما مش فيه.",
+        "en": "Two targeted controls mean any entry near them is death. Take your kills where they are not."
+      }
+    },
+    {
+      "id": "ling-1",
+      "heroId": "ling",
+      "focus": "farm",
+      "situation": {
+        "ar": "أول 4 دقايق والخصم بيتخانق على لاين بعيد.",
+        "en": "It is the first four minutes, and a fight breaks out in a far lane."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "كمل الجانجل بتاعك لحد أول أيتم",
+            "en": "Finish your jungle until your first item"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "سيب الجانجل والحق الفايت",
+            "en": "Leave your jungle and join the fight"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "خد كامب من جانجلهم وارجع",
+            "en": "Take one camp from their jungle and return"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "لينج من غير أيتمز وطاقة مابيقتلش. كل دقيقة فارم بدري بتقدم لحظة قوتك.",
+        "en": "Without items and energy, Ling does not kill. Every early minute of farm brings your power closer."
+      }
+    },
+    {
+      "id": "ling-2",
+      "heroId": "ling",
+      "focus": "timing",
+      "situation": {
+        "ar": "إنت فوق الحيطة والفايت بدأ، والميدج لسه ماسكة الـ Stun بتاعها.",
+        "en": "You are on the wall, the fight has begun, and their mage still holds her stun."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استناها تصرفه وبعدها انزل",
+            "en": "Wait until she uses it, then drop"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "انزل على الميدج فوراً",
+            "en": "Drop on the mage at once"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "انزل على حد تاني بعيد عنها",
+            "en": "Drop on someone else, far from her"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "فوق الحيطة إنت في أمان، والوقت معاك. ثانيتين صبر بيفرقوا بين كيل وموتة.",
+        "en": "On the wall you are safe and time is yours. Two seconds of patience separate a kill from a death."
+      }
+    },
+    {
+      "id": "ling-3",
+      "heroId": "ling",
+      "focus": "combo",
+      "situation": {
+        "ar": "استخدمت الألتميت وسط الخصم، والسيوف وقعت على الأرض.",
+        "en": "You used your ultimate among them, and the swords are on the ground."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "كمل هجمات عادية مكانك",
+            "en": "Keep attacking where you stand"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "خد سيف واحد واهرب على أقرب حيطة",
+            "en": "Take one sword and escape to the nearest wall"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "عدي على السيوف بالترتيب عشان ترجع S2 وتكمل",
+            "en": "Pass over the swords in order to refresh S2 and keep going"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "كل سيف بيرجّع S2، يعني اندفاع وضرر تاني. الوقوف مكانك بيضيع الألتميت كله.",
+        "en": "Each sword refreshes S2, which means another dash and more damage. Standing still wastes the whole ultimate."
+      }
+    },
+    {
+      "id": "ling-4",
+      "heroId": "ling",
+      "focus": "map",
+      "situation": {
+        "ar": "فريقك بيدافع كويس 4 ضد 5، ولاين بعيد من غير حماية.",
+        "en": "Your team defends well four against five, and a far lane is empty."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارجع دافع مع فريقك",
+            "en": "Go back and defend with your team"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "افتح عليهم من ورا لوحدك",
+            "en": "Attack them from behind alone"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اضغط البرج البعيد وارجع أول ما يلفوا ليك",
+            "en": "Push the far tower and leave as soon as they turn to you"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "إنت أسرع واحد في الخريطة. لو لفوا ليك فريقك ارتاح، ولو مالفوش البرج وقع.",
+        "en": "You are the fastest on the map. If they turn, your team is relieved; if not, the tower falls."
+      }
+    },
+    {
+      "id": "eudora-1",
+      "heroId": "eudora",
+      "focus": "combo",
+      "situation": {
+        "ar": "الجانجلر بتاعهم دخل مداك والألتميت جاهز.",
+        "en": "Their jungler walks into your range, and your ultimate is ready."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "الألتميت الأول من بعيد",
+            "en": "The ultimate first, from range"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "S1 وبعدها الألتميت والـ S2 في الآخر",
+            "en": "S1, the ultimate, then S2"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "S2 يثبته، وS1، وبعدها الألتميت",
+            "en": "S2 to stun, S1, then the ultimate"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "التثبيت بيضمن إن الباقي يصيب، والعلامة بتزود ضرر الألتميت.",
+        "en": "The stun guarantees the rest, and the mark raises the ultimate's damage."
+      }
+    },
+    {
+      "id": "eudora-2",
+      "heroId": "eudora",
+      "focus": "positioning",
+      "situation": {
+        "ar": "فايت على Turtle بعد شوية، ومفيش عندك أي مهارة هروب.",
+        "en": "A Turtle fight is coming, and you have no escape skill."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "اكشف الحشيش قدام فريقك",
+            "en": "Check bushes ahead of your team"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استنى في حشيش على جنب، قريب من فريقك",
+            "en": "Wait in a side bush, close to your team"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اقف ورا الرامي بتاعك",
+            "en": "Stand behind your marksman"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "قوة يودورا في إن محدش شايفها. ولو اتشافت قدام فريقها مابتعيش.",
+        "en": "Eudora's strength is being unseen. Seen ahead of her team, she does not survive."
+      }
+    },
+    {
+      "id": "eudora-3",
+      "heroId": "eudora",
+      "focus": "timing",
+      "situation": {
+        "ar": "معاك الكومبو كامل، والتانك بتاعهم واقف قدامك والكاري ورا بخطوتين.",
+        "en": "Your combo is ready. Their tank is in front, and the carry is two steps behind."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "فرّغ الكومبو في التانك",
+            "en": "Empty your combo into the tank"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استنى لحد ما الكاري يقرب",
+            "en": "Wait until the carry comes closer"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "فليكر للمدى وS2 على الكاري",
+            "en": "Flicker into range and S2 the carry"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "كومبو على التانك معناه إنك مش موجود لحد ما المهارات ترجع.",
+        "en": "A combo on the tank means you do not exist until your skills return."
+      }
+    },
+    {
+      "id": "eudora-4",
+      "heroId": "eudora",
+      "focus": "map",
+      "situation": {
+        "ar": "نضفت الموجة وميد الخصم لسه بتنضف.",
+        "en": "You cleared the wave while their mage is still clearing."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل حشيش النهر واستنى حد يعدي",
+            "en": "Enter the river bush and wait for someone to cross"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ارجع البرج واستنى الموجة الجاية",
+            "en": "Go back to the tower and wait for the next wave"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اضرب ميد الخصم وهي بتنضف",
+            "en": "Hit their mage while she clears"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "الثواني الفاضية بعد الموجة هي وقت الصيد. كل ثانية تحت برجك ضايعة.",
+        "en": "The free seconds after a wave are for hunting. Every second under your tower is lost."
+      }
+    },
+    {
+      "id": "angela-1",
+      "heroId": "angela",
+      "focus": "combo",
+      "situation": {
+        "ar": "عايز S2 يكمل ويثبت هدف سريع.",
+        "en": "You want S2 to finish and hold a fast target."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "S2 الأول وبعدها S1",
+            "en": "S2 first, then S1"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "S2 لوحده من أقصى المدى",
+            "en": "S2 alone from maximum range"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "3 مرات S1 الأول وبعدها S2",
+            "en": "Three S1 first, then S2"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "كل علامة بتبطأ الهدف أكتر، فمايقدرش يبعد ويقطع الخيط.",
+        "en": "Each mark slows the target more, so he cannot run out of the string."
+      }
+    },
+    {
+      "id": "angela-2",
+      "heroId": "angela",
+      "focus": "timing",
+      "situation": {
+        "ar": "الفايتر بتاعك قرر يدخل على الصف الخلفي ودمه كامل.",
+        "en": "Your fighter decides to dive the back line at full health."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "وفره للرامي لو احتاج",
+            "en": "Keep it in case your marksman needs it"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ابدأ الألتميت عليه دلوقتي قبل ما ياخد ضرر",
+            "en": "Start your ultimate on him now, before he takes damage"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "استنى لحد ما دمه ينزل للنص",
+            "en": "Wait until he drops to half"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "الدرع قبل الضرر بيتستفاد منه كله، ومعاه تثبيت على هدفه. متأخر بيبقى إنقاذ بس.",
+        "en": "A shield before the damage is used in full, and brings control on his target. Late, it is only a rescue."
+      }
+    },
+    {
+      "id": "angela-3",
+      "heroId": "angela",
+      "focus": "map",
+      "situation": {
+        "ar": "إنت تحت مع الرامي، وفايت بدأ فوق عند Lord.",
+        "en": "You are bottom with the marksman, and a fight starts at Lord."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "امشي هناك بسرعة",
+            "en": "Walk there quickly"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "فضل مع الرامي وكمل فارم",
+            "en": "Stay with the marksman and keep farming"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ألتميت على اللي داخل فوق من مكانك",
+            "en": "Use your ultimate from where you are on the one diving"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "مفيش مسافة على ألتميت أنجيلا. ده الفرق بينها وبين أي سابورت تاني.",
+        "en": "Angela's ultimate has no distance. That is what separates her from other supports."
+      }
+    },
+    {
+      "id": "angela-4",
+      "heroId": "angela",
+      "focus": "positioning",
+      "situation": {
+        "ar": "الألتميت مش جاهز، والفايت هيبدأ وقاتل الخصم مش ظاهر.",
+        "en": "Your ultimate is down, a fight is starting, and their assassin is missing."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "جنب الرامي بالظبط",
+            "en": "Right beside your marksman"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "قدام عشان S1 يوصل للكاري بتاعهم",
+            "en": "Forward, so S1 reaches their carry"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ورا التانك، بعيد عن أي حشيش ضلمة، وS1 على اللي قدام",
+            "en": "Behind your tank, away from dark bushes, S1 on the front"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "من غير ألتميت إنت أسهل كيل في الخريطة. لو وقفت لازق في الرامي، القاتل بياخدكم الاتنين.",
+        "en": "Without your ultimate you are the easiest kill on the map. Glued to your marksman, the assassin gets both of you."
+      }
+    },
+    {
+      "id": "miya-1",
+      "heroId": "miya",
+      "focus": "positioning",
+      "situation": {
+        "ar": "الفايت بدأ والتانك بتاعهم قريب منك، والكاري بتاعهم بعيد.",
+        "en": "The fight has begun. Their tank is close, and their carry is far."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى التانك يبعد",
+            "en": "Wait until the tank moves away"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "عدي عليه عشان توصل للكاري",
+            "en": "Walk past him to reach the carry"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اضرب التانك من مكان آمن وخلي الأسهم تتفرع",
+            "en": "Hit the tank from safety and let your arrows split"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "الرامي بيضرب أقرب هدف آمن. كل خطوة لقدام بتخسرك ثواني ضرر أو حياتك.",
+        "en": "A marksman hits the closest safe target. Every step forward costs you seconds of damage, or your life."
+      }
+    },
+    {
+      "id": "miya-2",
+      "heroId": "miya",
+      "focus": "timing",
+      "situation": {
+        "ar": "قاتل الخصم نط عليك والألتميت جاهز.",
+        "en": "Their assassin jumps on you, and your ultimate is ready."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "S2 تحت رجليك وبعدها الألتميت",
+            "en": "S2 under your feet, then the ultimate"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "كمل ضرب، ضررك أعلى",
+            "en": "Keep shooting, your damage is higher"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ألتميت، غير مكانك، وكمل ضرب من زاوية تانية",
+            "en": "Ultimate, change position, and shoot from another angle"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "الألتميت بيشيل التبطيء ويخفيك، وده مهربك الوحيد. تبادل الضرب مع قاتل خسران.",
+        "en": "The ultimate removes slows and hides you, and it is your only escape. Trading with an assassin is a loss."
+      }
+    },
+    {
+      "id": "miya-3",
+      "heroId": "miya",
+      "focus": "farm",
+      "situation": {
+        "ar": "الدقيقة 5، إنت متساوي في اللاين، وفايت على Turtle في الناحية التانية.",
+        "en": "Minute 5, your lane is even, and there is a Turtle fight on the far side."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "كمل الموجة واضغط البرج",
+            "en": "Keep the wave and pressure the tower"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "سيب اللاين وروح الفايت",
+            "en": "Leave the lane and join the fight"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "زق الموجة وبعدها امشي ناحيته",
+            "en": "Push the wave, then walk toward it"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "ميا بتكسب الجيم بالأيتمز. الناحية البعيدة بتاخد منك موجتين عشان توصل متأخر.",
+        "en": "Miya wins games with items. The far side costs two waves to arrive late."
+      }
+    },
+    {
+      "id": "miya-4",
+      "heroId": "miya",
+      "focus": "combo",
+      "situation": {
+        "ar": "حد بيقرب منك وعايز تثبته.",
+        "en": "Someone is approaching, and you want to root him."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارمي S2 قدام خطوته عشان يبقى في النص",
+            "en": "Throw S2 ahead of his step so he is in the centre"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ارميه مكانه بالظبط",
+            "en": "Throw it exactly where he stands"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ارميه تحت رجليك وهو جاي",
+            "en": "Throw it at your own feet as he comes"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "التثبيت في نص الدايرة بس، والهدف بيتحرك لحد ما الأسهم تنزل.",
+        "en": "Only the centre of the circle roots, and the target moves before the arrows land."
+      }
+    },
+    {
+      "id": "lesley-1",
+      "heroId": "lesley",
+      "focus": "combo",
+      "situation": {
+        "ar": "عايز أعلى ضرر في تبادل لاين سريع.",
+        "en": "You want the most damage in a quick lane trade."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "S1 وبعدها طلقة، وابعد",
+            "en": "S1, then one shot, then step away"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استنى الطلقة القاتلة تجهز واضرب",
+            "en": "Wait for Lethal Shot to be ready, then shoot"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "هجمات عادية ورا بعض",
+            "en": "Basic attacks one after another"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "أي مهارة بتجهز الطلقة القاتلة. من غيرها هجماتك أضعف من أي رامي.",
+        "en": "Any skill readies Lethal Shot. Without it, your attacks are weaker than any other marksman's."
+      }
+    },
+    {
+      "id": "lesley-2",
+      "heroId": "lesley",
+      "focus": "timing",
+      "situation": {
+        "ar": "بتقنص بالألتميت، وقاتل بقى على خطوتين منك.",
+        "en": "You are sniping with your ultimate, and an assassin is two steps away."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "كمل القنص لآخر طلقة",
+            "en": "Finish every bullet"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "وقف القنص وS1 تختفي",
+            "en": "Stop sniping and hide with S1"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "S2 يزقه ويرجعك لورا، وبعدها طلقة",
+            "en": "S2 to push him and jump back, then shoot"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "S2 بيلغي القنص ويطلع طلقة فوراً ويبعد المهاجم. ضغطة واحدة بتعمل التلاتة.",
+        "en": "S2 cancels the ultimate, fires a bullet at once and pushes the attacker. One press does all three."
+      }
+    },
+    {
+      "id": "lesley-3",
+      "heroId": "lesley",
+      "focus": "positioning",
+      "situation": {
+        "ar": "عايز تقنص الميدج، بس التانك بتاعهم واقف بينكم.",
+        "en": "You want to snipe the mage, but their tank stands between you."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "اقنص، ممكن طلقة تعدي",
+            "en": "Snipe anyway, a bullet may pass"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اختار هدف تاني مكشوف",
+            "en": "Choose another exposed target"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اتحرك لزاوية فاضية وبعدها ابدأ",
+            "en": "Move to a clear angle, then start"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "أي بطل في الطريق بيصد الطلقات. القنص من غير زاوية بيضيع الألتميت على التانك.",
+        "en": "Any hero in the way blocks the bullets. Without an angle, the ultimate is wasted on the tank."
+      }
+    },
+    {
+      "id": "lesley-4",
+      "heroId": "lesley",
+      "focus": "map",
+      "situation": {
+        "ar": "فاضل 20 ثانية على Lord.",
+        "en": "Lord spawns in 20 seconds."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى الفايت يبدأ وبعدها اضرب",
+            "en": "Wait for the fight, then shoot"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "كمل فارم في لاين بعيد",
+            "en": "Keep farming a far lane"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اوصل بدري وابدأ تنزل دمهم من بعيد",
+            "en": "Arrive early and start wearing them down from range"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "فايت الخصم داخله بنص دمه فايت مكسوب. دي ميزة ليسلي عن أي رامي.",
+        "en": "A fight they enter at half health is already won. That is Lesley's edge over other marksmen."
+      }
+    },
+    {
+      "id": "tank-1",
+      "role": "tank",
+      "focus": "positioning",
+      "situation": {
+        "ar": "إنت التانك وماشي مع فريقك في منطقة ضلمة.",
+        "en": "You are the tank, walking with your team through the dark."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ورا، وتدخل لما الفايت يبدأ",
+            "en": "Behind, and enter when the fight starts"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "في النص عشان تلحق أي حد",
+            "en": "In the middle, to reach anyone"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "قدامهم بخطوتين",
+            "en": "Two steps ahead of them"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "أول مهارة لازم تيجي فيك. لو جت في غيرك الفايت بيبدأ وإنتوا ناقصين.",
+        "en": "The first skill must hit you. If it hits anyone else, you start the fight a player down."
+      }
+    },
+    {
+      "id": "tank-2",
+      "role": "tank",
+      "focus": "timing",
+      "situation": {
+        "ar": "شايف فرصة تفتح، بس الميد والرامي بتوعك لسه بعيد.",
+        "en": "You see a chance to engage, but your mage and marksman are still far."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "افتح، الفرصة مش هتتكرر",
+            "en": "Engage, the chance will not come again"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اسحب الخصم ناحية فريقك",
+            "en": "Draw them toward your team"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "استنى وهدد من غير ما تصرف مهاراتك",
+            "en": "Wait and threaten without using your skills"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "فتحة من غير ضرر وراها بتبقى موتة ليك. بص على فريقك قبل الخصم.",
+        "en": "An engage with no damage behind it is just your death. Look at your team before you look at them."
+      }
+    },
+    {
+      "id": "tank-3",
+      "role": "tank",
+      "focus": "map",
+      "situation": {
+        "ar": "خلصت مساعدة في لاين، وTurtle بعد 30 ثانية.",
+        "en": "You finished helping a lane, and Turtle is 30 seconds away."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارجع القاعدة تكمل دمك",
+            "en": "Go back to base to refill"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "فضل مع اللاين لحد ما الموجة تخلص",
+            "en": "Stay until the wave is done"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "روح جهز الرؤية حوالين Turtle",
+            "en": "Go and set up vision around Turtle"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "الهدف بيتكسب قبل ما ينزل، واللي واصل الأول بيختار المكان.",
+        "en": "Objectives are won before they spawn, and whoever arrives first chooses the ground."
+      }
+    },
+    {
+      "id": "tank-4",
+      "role": "tank",
+      "focus": "combo",
+      "situation": {
+        "ar": "معاك مهارة تحكم على مجموعة ومهارة تحكم على هدف واحد.",
+        "en": "You have one area control skill and one single-target one."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "الاتنين على الكاري",
+            "en": "Both on the carry"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "المجموعة تفتح بيها، والتانية للي يهرب",
+            "en": "Open with the area one, and keep the other for whoever escapes"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "الاتنين على أول واحد قدامك",
+            "en": "Both on the first one you see"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "التحكم المتسلسل أطول من التحكم المتراكب. التانية بعد الأولى مش معاها.",
+        "en": "Chained control lasts longer than stacked control. Use the second after the first, not with it."
+      }
+    },
+    {
+      "id": "fighter-1",
+      "role": "fighter",
+      "focus": "farm",
+      "situation": {
+        "ar": "إنت فايتر في الـ EXP Lane وخصمك أقوى منك في أول الجيم.",
+        "en": "You are a fighter in the EXP lane, and your opponent is stronger early."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "خلي الموجة قريبة من برجك وخد الضربات الأخيرة",
+            "en": "Keep the wave near your tower and take last hits"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "نضف الموجة بالمهارات من بعيد",
+            "en": "Clear with skills from range"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اتخانق معاه على كل مينيون",
+            "en": "Fight him over every minion"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "الموجة القريبة من برجك بتخلي الخصم مكشوف للجانجلر، وإنت بتوصل لمستواك في أمان.",
+        "en": "A wave near your tower exposes him to your jungler while you level up safely."
+      }
+    },
+    {
+      "id": "fighter-2",
+      "role": "fighter",
+      "focus": "positioning",
+      "situation": {
+        "ar": "فايت جماعي والتانك بتاعك فتح.",
+        "en": "A team fight, and your tank has engaged."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل قبل التانك المرة الجاية",
+            "en": "Go in before the tank next time"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ادخل من الجنب على الصف الخلفي",
+            "en": "Enter from the side onto the back line"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اضرب اللي التانك ماسكه",
+            "en": "Hit whoever the tank is holding"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "الفايتر بيستحمل كفاية يوصل للكاري، ومحدش غيرك هيخوفه.",
+        "en": "A fighter survives long enough to reach the carry, and nobody else will scare him."
+      }
+    },
+    {
+      "id": "fighter-3",
+      "role": "fighter",
+      "focus": "timing",
+      "situation": {
+        "ar": "خصمك في اللاين صرف مهارة الهروب بتاعته.",
+        "en": "Your lane opponent has just used his escape skill."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى الجانجلر بتاعك",
+            "en": "Wait for your jungler"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اهجم دلوقتي بكل حاجة",
+            "en": "Go all in now"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "زق الموجة وهو مش قادر يرد",
+            "en": "Push the wave while he cannot answer"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "أول كام ثانية بعد ما مهارته تتصرف هي أضعف لحظة ليه. لو استنيت هترجع له.",
+        "en": "The first seconds after he uses it are his weakest. Wait, and it comes back."
+      }
+    },
+    {
+      "id": "fighter-4",
+      "role": "fighter",
+      "focus": "map",
+      "situation": {
+        "ar": "كسرت برج اللاين بتاعك في الدقيقة 7.",
+        "en": "You broke your lane's tower at minute 7."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ساعد في أقرب هدف أو برج مع فريقك",
+            "en": "Help with the nearest objective or tower"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ارجع اعمل فارم في لاينك",
+            "en": "Go back to farming your lane"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "كمل ضغط للبرج التاني لو شايف خصمك",
+            "en": "Keep pushing the next tower if you can see your opponent"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "البرج اللي كسرته حررك، والأفضلية بتضيع لو ماتحركتش بيها.",
+        "en": "Breaking the tower set you free, and the lead fades if you do not move with it."
+      }
+    },
+    {
+      "id": "assassin-1",
+      "role": "assassin",
+      "focus": "timing",
+      "situation": {
+        "ar": "فايت جماعي بدأ، وإنت القاتل.",
+        "en": "A team fight has started, and you are the assassin."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى التحكم يتصرف وبعدها ادخل على الكاري",
+            "en": "Wait for their control to be used, then jump the carry"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ادخل مع التانك في نفس اللحظة",
+            "en": "Go in at the same moment as your tank"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ادخل على أول واحد دمه يقل",
+            "en": "Jump whoever gets low first"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "التحكم اللي بييجي على التانك مش هييجي عليك.",
+        "en": "Control spent on your tank is control you will not take."
+      }
+    },
+    {
+      "id": "assassin-2",
+      "role": "assassin",
+      "focus": "farm",
+      "situation": {
+        "ar": "جانكين ورا بعض فشلوا وإنت متأخر مستوى.",
+        "en": "Two ganks in a row failed, and you are a level behind."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ارجع للجانجل لحد ما تعوض",
+            "en": "Return to your jungle until you catch up"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "كمل جانكات لحد ما واحد ينجح",
+            "en": "Keep ganking until one works"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "جانك أخير على أضعف لاين",
+            "en": "One last gank on the weakest lane"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "قاتل متأخر في المستوى مابيقتلش، وكل محاولة بتأخرك أكتر.",
+        "en": "An assassin behind in levels does not kill, and every attempt puts you further back."
+      }
+    },
+    {
+      "id": "assassin-3",
+      "role": "assassin",
+      "focus": "positioning",
+      "situation": {
+        "ar": "الخصم حاطط رؤية في الطريق اللي بتدخل منه كل مرة.",
+        "en": "They have vision on the path you always use."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "ادخل أسرع",
+            "en": "Go in faster"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "خلي التانك يشيل الرؤية الأول",
+            "en": "Let your tank clear the vision first"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "غير الطريق حتى لو أطول",
+            "en": "Change your path, even if it is longer"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "المفاجأة هي نص ضررك. طريق متوقع بيلغيها.",
+        "en": "Surprise is half of your damage. A predictable path removes it."
+      }
+    },
+    {
+      "id": "assassin-4",
+      "role": "assassin",
+      "focus": "combo",
+      "situation": {
+        "ar": "الكومبو بتاعك بينزل الهدف لـ 15% ومش بيقتله.",
+        "en": "Your combo leaves the target at 15% and does not kill."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استنى حليف يضربه الأول وبعدها ادخل",
+            "en": "Let a teammate hit him first, then go in"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ادخل برضه، هيخاف ويرجع",
+            "en": "Go in anyway, he will be scared off"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "وفر Execute أو آخر مهارة للنهاية",
+            "en": "Keep Execute or your last skill for the end"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "كومبو من غير كيل بيسيبك من غير مهارات وسط الخصم.",
+        "en": "A combo without a kill leaves you among them with nothing ready."
+      }
+    },
+    {
+      "id": "mage-1",
+      "role": "mage",
+      "focus": "farm",
+      "situation": {
+        "ar": "إنت الميدج والموجة وصلت، والخصم بيحاول يتحرك قبلك.",
+        "en": "You are the mage, the wave has arrived, and your opponent wants to leave first."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "اضرب الخصم عشان يتأخر",
+            "en": "Hit your opponent to slow him"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "نضف الموجة بأسرع كومبو وبعدها اتحرك",
+            "en": "Clear with your fastest combo, then move"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "سيب الموجة وامشي معاه",
+            "en": "Leave the wave and follow him"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "الموجة هي تذكرة الروتيشن. اللي بيمشي من غير ما ينضف بيخسر برج.",
+        "en": "The wave is your ticket to rotate. Leave without clearing and you lose the tower."
+      }
+    },
+    {
+      "id": "mage-2",
+      "role": "mage",
+      "focus": "positioning",
+      "situation": {
+        "ar": "فايت كبير وإنت مالكش مهارة هروب.",
+        "en": "A big fight, and you have no escape."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "قريب عشان المهارات ماتضيعش",
+            "en": "Close, so your skills cannot miss"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "على آخر مدى مهاراتك وورا التانك",
+            "en": "At the edge of your range, behind your tank"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "جنب الرامي",
+            "en": "Beside your marksman"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "ضررك لازم يوصل وإنت لأ. لو اضطريت تقرب، يبقى ده مش وقت الفايت.",
+        "en": "Your damage must arrive and you must not. If you have to walk in, it is not the time to fight."
+      }
+    },
+    {
+      "id": "mage-3",
+      "role": "mage",
+      "focus": "timing",
+      "situation": {
+        "ar": "معاك مهارة تثبيت واحدة، وقاتل الخصم مش ظاهر.",
+        "en": "You have one stun, and their assassin is missing."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استخدمها على الكاري لو دخل مداك",
+            "en": "Use it on their carry if he enters your range"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "ارميها على التانك عشان تبطأه",
+            "en": "Throw it at their tank to slow him"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "وفرها لنفسك أو للرامي لما يظهر",
+            "en": "Keep it for yourself or your marksman when he shows"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "لو صرفتها، القاتل هيدخل في اللحظة دي بالظبط.",
+        "en": "Spend it, and the assassin comes in at exactly that moment."
+      }
+    },
+    {
+      "id": "mage-4",
+      "role": "mage",
+      "focus": "map",
+      "situation": {
+        "ar": "الفايت بيحصل في النهر وفيه طريقين: ضلمة قصير، ومكشوف أطول.",
+        "en": "The fight is in the river. One path is short and dark, the other longer and safe."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "القصير بس بعد مهارة تكشفه",
+            "en": "The short one, after a skill to check it"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "القصير، الوقت أهم",
+            "en": "The short one, time matters more"
+          },
+          "grade": 0
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "الطريق المكشوف",
+            "en": "The safe path"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "ميدج ميت مابيوصلش خالص. ثانيتين زيادة أرخص من موتة.",
+        "en": "A dead mage never arrives. Two extra seconds are cheaper than a death."
+      }
+    },
+    {
+      "id": "marksman-1",
+      "role": "marksman",
+      "focus": "positioning",
+      "situation": {
+        "ar": "إنت الرامي والفايت بدأ. تضرب مين؟",
+        "en": "You are the marksman, and the fight has begun. Whom do you hit?"
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "الكاري بتاعهم حتى لو بعيد",
+            "en": "Their carry, even if he is far"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "أقرب هدف تقدر تضربه وإنت في أمان",
+            "en": "The closest target you can hit safely"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اللي التانك بتاعك ماسكه",
+            "en": "Whoever your tank is holding"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "ضرر مستمر لخمس ثواني أهم من محاولة توصل للكاري وتموت.",
+        "en": "Five seconds of steady damage beat dying on the way to the carry."
+      }
+    },
+    {
+      "id": "marksman-2",
+      "role": "marksman",
+      "focus": "farm",
+      "situation": {
+        "ar": "فريقك طالب مساعدة في فايت بعيد، وموجتين على برجك.",
+        "en": "Your team asks for help in a far fight, and two waves are at your tower."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "سيبهم وامشي فوراً",
+            "en": "Leave them and go at once"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "خد موجة واحدة وامشي",
+            "en": "Take one wave and go"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "خد الموجتين وبعدها اتحرك مع فريقك",
+            "en": "Take the waves, then move with your team"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "موجتين تقريباً نص أيتم. هتوصل متأخر في الحالتين، فاوصل أقوى.",
+        "en": "Two waves are a good part of an item. You will be late either way, so arrive stronger."
+      }
+    },
+    {
+      "id": "marksman-3",
+      "role": "marksman",
+      "focus": "timing",
+      "situation": {
+        "ar": "معاك مهارة هروب واحدة، وعايز تتقدم تاخد كيل على لاعب دمه قليل.",
+        "en": "You have one escape and want to step forward for a kill on a low target."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استخدمها والحقه",
+            "en": "Use it to chase him"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اضرب من مكانك وسيبه لو بعد",
+            "en": "Shoot from where you are and let him go if he runs"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "ماتستخدمهاش للهجوم إلا لو كل خطرهم باين",
+            "en": "Use it to attack only if every threat is visible"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "مهارة الهروب حياتك في الفايت الجاي. كيل واحد مايستاهلهاش.",
+        "en": "Your escape is your life in the next fight. One kill is not worth it."
+      }
+    },
+    {
+      "id": "marksman-4",
+      "role": "marksman",
+      "focus": "map",
+      "situation": {
+        "ar": "آخر الجيم، وفريقك متفرق، وفيه كامب في جانجل ضلمة.",
+        "en": "Late game, your team is spread out, and there is a camp in a dark jungle."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "خده لو الجانجلر بتاعك جنبك",
+            "en": "Take it if your jungler is beside you"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "سيبه وامشي مع التانك",
+            "en": "Leave it and walk with your tank"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "خده بسرعة لوحدك",
+            "en": "Take it quickly on your own"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "في الوقت ده موتة الرامي ممكن تخلص الجيم. أي ذهب من غير حماية غالي.",
+        "en": "At this point, a marksman's death can end the game. Gold without protection is expensive."
+      }
+    },
+    {
+      "id": "support-1",
+      "role": "support",
+      "focus": "positioning",
+      "situation": {
+        "ar": "إنت السابورت والفايت هيبدأ.",
+        "en": "You are the support, and a fight is about to start."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "بعيد خالص عشان تعيش",
+            "en": "Far away, to stay alive"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "قريب من الكاري بحيث توصله، ومش لازق فيه",
+            "en": "Close enough to reach your carry, but not on top of him"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "جنب التانك تساعده يفتح",
+            "en": "Beside your tank, to help him engage"
+          },
+          "grade": 50
+        }
+      ],
+      "why": {
+        "ar": "لو لزقت فيه، مهارة واحدة بتمسككم الاتنين. ولو بعدت مش هتلحق تنقذه.",
+        "en": "Glued to him, one skill catches both of you. Too far, and you cannot save him."
+      }
+    },
+    {
+      "id": "support-2",
+      "role": "support",
+      "focus": "timing",
+      "situation": {
+        "ar": "الكاري بتاعك دمه 80% والفايت لسه بيبدأ، ومعاك هيل كبير.",
+        "en": "Your carry is at 80% as the fight begins, and you hold a big heal."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "استخدمه دلوقتي عشان يبقى كامل",
+            "en": "Use it now so he is full"
+          },
+          "grade": 0
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "استخدمه لو أكتر من حليف ناقص",
+            "en": "Use it if several teammates are hurt"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "استنى الضرر الكبير وبعدها استخدمه",
+            "en": "Wait for the big damage, then use it"
+          },
+          "grade": 100
+        }
+      ],
+      "why": {
+        "ar": "هيل على دم شبه كامل بيضيع نصه، وساعة الخطر مش هيبقى معاك.",
+        "en": "A heal on nearly full health is half wasted, and you will not have it when it matters."
+      }
+    },
+    {
+      "id": "support-3",
+      "role": "support",
+      "focus": "map",
+      "situation": {
+        "ar": "فريقك بيبدأ Lord. إنت تعمل إيه؟",
+        "en": "Your team starts Lord. What is your job?"
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "اقف في الممر اللي الخصم هييجي منه",
+            "en": "Stand on the path they will come from"
+          },
+          "grade": 100
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "اقف ورا الكاري تعالجه",
+            "en": "Stand behind the carry and heal"
+          },
+          "grade": 50
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "اضرب Lord معاهم",
+            "en": "Hit Lord with them"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "ضررك مش هيفرق، بس معلومة إنهم جايين بتفرق جداً.",
+        "en": "Your damage changes nothing, but knowing they are coming changes everything."
+      }
+    },
+    {
+      "id": "support-4",
+      "role": "support",
+      "focus": "combo",
+      "situation": {
+        "ar": "معاك مهارة بتبطأ وتانية بتثبت.",
+        "en": "You have a slow and a root."
+      },
+      "options": [
+        {
+          "key": "a",
+          "text": {
+            "ar": "التثبيت الأول لو الهدف واقف",
+            "en": "The root first, if the target stands still"
+          },
+          "grade": 50
+        },
+        {
+          "key": "b",
+          "text": {
+            "ar": "التبطيء الأول وبعدها التثبيت",
+            "en": "The slow first, then the root"
+          },
+          "grade": 100
+        },
+        {
+          "key": "c",
+          "text": {
+            "ar": "الاتنين مع بعض",
+            "en": "Both together"
+          },
+          "grade": 0
+        }
+      ],
+      "why": {
+        "ar": "التبطيء بيخلي التثبيت يصيب. والاتنين مع بعض بيضيعوا مدة واحدة فيهم.",
+        "en": "The slow makes the root land. Together, one of them is wasted."
+      }
+    }
+  ]
+}
