@@ -548,7 +548,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 
 ## Wave 1: skins, frames, nameplates and badges (2026-12-25)
 - **Art:** the pack's skins had holes and leftover background, so all twenty pieces were cut again from its reference sheets. `scripts/make-cosmetics-sheets.py` packs them into two WebP sheets (about 835 KB).
-- **Data:** new types `skin` and `nameplate` (added to 049, which is not applied yet) and migration 052 with the owner's prices in Coins. The pack's "+" rarities map to the plain ones.
+- **Data:** new types `skin` and `nameplate` (added to 049) and migration 052 with the owner's prices in Coins. The pack's "+" rarities map to the plain ones.
 - **App:** a skin stands in for the warrior and his gear on the profile and the public card; the name sits on its plate; badges and frames use the existing slots. Try-on works for all of them. Later skins can come from an https `layerAssetUrl` without an app update.
 - **Checked:** unit and database tests, web build as a guest. Not checked on a phone.
 ## Consistency pass from the same recording (2026-12-25, owner request)
@@ -558,5 +558,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Draft:** the rating is shown as a fit percentage with a colour (`domain/draft/fit.ts`), with a note that it is our estimate and not a win rate, plus two or three tags. Official win and ban rates are a small line below. The order of the suggestions did not change.
 - **Patch changes:** an Arabic summary (which skills went up, down or changed) above the official English text.
 - **Reaction game:** Retribution in an energy ring that lights up on green. Timing code unchanged.
-- **Not live yet:** the mission reward fix still needs migration 051 on the live database.
 - **Checked:** all five checks, web build in Arabic as a guest. Not tested on a phone.
+
+## Live (2026-12-25, approved by the owner)
+- Migrations 049, 050, 051 and 052 applied to the live database; PRs 67 and 66 merged and sent to the preview channel. No public release.
+- The two security-definer views the advisor reports (`public_profiles`, `public_equipped_cosmetics`) are intended: read-only for the app since 036.
