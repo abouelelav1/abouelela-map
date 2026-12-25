@@ -33,11 +33,11 @@
 - [ ] Confirm no console errors or crashes on cold start and background/foreground resume.
 
 ## 5. Preview APK Build (Internal Testing)
-```bash
-cd apps/mobile
-npx eas login
-npx eas build --platform android --profile preview
-```
+GitHub → Actions → **Build APK** → Run workflow:
+- `github` (default) builds on GitHub's machine; the APK is under "Artifacts" at the bottom of the run, for 7 days. It does not go through Expo's build servers.
+- `expo` builds on Expo's servers (free plan: 15 Android builds a month) and gives a link on expo.dev.
+
+Both use the same signing key, kept by Expo, so the APK installs over the old one. From a computer: `cd apps/mobile && npx eas build --platform android --profile preview`.
 - [ ] Install the generated `.apk` on at least 2 Android devices (including a mid-range screen ~360dp width).
 - [ ] Verify APK size is reasonable (game icons ~3.6 MB; no hero splash art or HD skins bundled).
 

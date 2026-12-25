@@ -9,6 +9,7 @@ import { CategoryTabs } from '@/components/ui/CategoryTabs';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { useLiveSkinTrialStore } from '@/stores/liveSkinTrialStore';
+import { TRIAL_VIDEO } from '@/domain/cosmetics/live';
 import { colors, fontSize, fontWeight, spacing, tactical } from '@/theme';
 
 import { FrameMeter } from './FrameMeter';
@@ -49,9 +50,9 @@ function LiveTrial() {
     setNote(null);
     try {
       // Untouched original: any edit or lower quality would flatten the animation to one frame.
-      const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: false, quality: 1, exif: false });
+      const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images', 'videos'], allowsEditing: false, quality: 1, exif: false });
       const asset = result.assets?.[0];
-      if (!result.canceled && asset) setSource(asset.uri);
+      if (!result.canceled && asset) setSource(asset.type === 'video' ? `${TRIAL_VIDEO}${asset.uri}` : asset.uri);
     } catch {
       setNote(t('cosmetics.studio.live.failed'));
     }

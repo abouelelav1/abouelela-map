@@ -152,7 +152,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 4G.9 Store each piece's upgrade level (+1 to +10) on the server; the owner decides its price or condition.
 - [x] 4G.10 Character skins, wave 1: five skins, five frames, five nameplates and five badges in the style shop (049 types, migration 052).
 - [x] 4G.10 Moving skins (`liveVideoUrl`, animated WebP) on the profile, the shop and Home.
-- [ ] 4G.11 Real video skins (mp4): needs `expo-video` and a new APK; owner decides.
+- [x] 4G.11 Real video skins (mp4) in app 1.2.0 with `expo-video` (owner agreed 2026-12-25). Still to do: try it on a real phone.
 - [ ] 4G.4 Check smoothness and battery on a real phone.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)

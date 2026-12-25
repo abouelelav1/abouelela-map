@@ -588,7 +588,7 @@ const en = {
     studio: {
       previewTools: 'Preview tools (only for you)',
       previewTabs: { live: 'Moving skin', skins: 'Skins', stages: 'Stages', upgrade: 'Upgrade' },
-      live: { about: 'Play the sample, or pick an animated WebP or GIF from your phone. It shows on your profile, the shop and Home, until you close the app.', sample: 'Play sample', pick: 'From my phone', stop: 'Back to my character', failed: 'Could not open your photos. Try again.', fps: 'Smoothness now', low: 'Lowest' },
+      live: { about: 'Play the sample, or pick a video or an animated WebP from your phone. It shows on your profile, the shop and Home, until you close the app.', sample: 'Play sample', pick: 'From my phone', stop: 'Back to my character', failed: 'Could not open your photos. Try again.', fps: 'Smoothness now', low: 'Lowest' },
       takeOffCard: 'None',
       moreInShop: '{{count}} in the shop',
       nothingYet: 'Nothing here yet. Play to earn some.',
