@@ -20,12 +20,13 @@ interface AcTextProps {
   live?: boolean;
 }
 
-export function AcText({ children, face = 'regular', size = 16, color = ac.ink, style, header, live }: AcTextProps) {
+export function AcText({ children, face = 'regular', size = 16, color = ac.text, style, header, live }: AcTextProps) {
+  const px = face === 'display' ? Math.round(size * 0.88) : size;
   return (
     <Text
       accessibilityRole={header ? 'header' : undefined}
       accessibilityLiveRegion={live ? 'polite' : undefined}
-      style={[{ fontFamily: acFont[face], fontSize: size, lineHeight: Math.round(size * (face === 'display' ? 1.35 : 1.75)), color, textAlign: 'left' }, style]}
+      style={[{ fontFamily: acFont[face], fontSize: px, lineHeight: Math.round(px * 1.7), color, textAlign: 'left' }, style]}
     >
       {children}
     </Text>
@@ -42,7 +43,7 @@ interface AcButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function AcButton({ label, onPress, tone = 'gold', color = ac.ink, disabled, style }: AcButtonProps) {
+export function AcButton({ label, onPress, tone = 'gold', color = ac.text, disabled, style }: AcButtonProps) {
   return (
     <Pressable
       onPress={onPress}
@@ -52,21 +53,21 @@ export function AcButton({ label, onPress, tone = 'gold', color = ac.ink, disabl
       style={({ pressed }) => [
         styles.button,
         tone === 'gold' && { backgroundColor: ac.gold },
-        tone === 'ink' && { backgroundColor: ac.ink },
+        tone === 'ink' && { backgroundColor: ac.purple },
         tone === 'line' && { borderWidth: 2, borderColor: color },
         disabled && styles.disabled,
         pressed && styles.pressed,
         style,
       ]}
     >
-      <AcText face="bold" color={tone === 'gold' ? ac.ink : tone === 'ink' ? ac.surface : color} style={styles.center}>
+      <AcText face="bold" color={tone === 'gold' ? ac.bg : tone === 'ink' ? ac.text : color} style={styles.center}>
         {label}
       </AcText>
     </Pressable>
   );
 }
 
-/** Page with the green header. `hero` goes inside the dark area, `children` on paper. */
+/** Page with a raised header. `hero` goes inside the header, `children` under it. */
 export function AcScreen({ title, intro, hero, children }: { title: string; intro?: string; hero?: ReactNode; children?: ReactNode }) {
   const { locale } = useLocale();
   const Back = isRTL() ? ArrowRight : ArrowLeft;
@@ -82,13 +83,13 @@ export function AcScreen({ title, intro, hero, children }: { title: string; intr
               hitSlop={8}
               style={styles.back}
             >
-              <Back size={20} color={ac.surface} />
+              <Back size={20} color={ac.text} />
             </Pressable>
-            <AcText face="display" size={30} color={ac.surface} header style={styles.flex}>
+            <AcText face="display" size={30} color={ac.text} header style={styles.flex}>
               {title}
             </AcText>
           </View>
-          {intro ? <AcText color={ac.mint}>{intro}</AcText> : null}
+          {intro ? <AcText color={ac.soft}>{intro}</AcText> : null}
           {hero}
         </View>
         <View style={styles.body}>
@@ -105,12 +106,12 @@ export function AcScreen({ title, intro, hero, children }: { title: string; intr
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: ac.forest },
-  scroll: { flex: 1, backgroundColor: ac.paper },
+  root: { flex: 1, backgroundColor: ac.bg },
+  scroll: { flex: 1, backgroundColor: ac.bg },
   grow: { flexGrow: 1, paddingBottom: 48 },
-  head: { backgroundColor: ac.forest, padding: 16, gap: 10 },
+  head: { backgroundColor: ac.panel, borderBottomWidth: 1, borderBottomColor: ac.line, padding: 16, gap: 10 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  back: { width: 40, height: 40, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.forest2 },
+  back: { width: 40, height: 40, borderRadius: acRadius, alignItems: 'center', justifyContent: 'center', backgroundColor: ac.panel2 },
   flex: { flex: 1 },
   body: { padding: 16, gap: 24 },
   button: { minHeight: 48, borderRadius: acRadius, paddingHorizontal: 20, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },

@@ -51,7 +51,7 @@ export function Quiz({ lesson, next }: { lesson: Lesson; next: Lesson | null }) 
               >
                 <View style={[styles.radio, chosen && styles.radioOn]} />
                 <AcText style={styles.flex}>{option}</AcText>
-                {right ? <Check size={22} color={ac.moss} /> : null}
+                {right ? <Check size={22} color={ac.gold} /> : null}
                 {wrong ? <X size={22} color={ac.redDeep} /> : null}
               </Pressable>
             );
@@ -87,12 +87,12 @@ export function Quiz({ lesson, next }: { lesson: Lesson; next: Lesson | null }) 
 const styles = StyleSheet.create({
   stack: { gap: 26 },
   question: { gap: 8 },
-  option: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 2, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.surface, paddingHorizontal: 14, paddingVertical: 6 },
+  option: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 2, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.panel, paddingHorizontal: 14, paddingVertical: 6 },
   chosen: { borderColor: ac.blue },
-  right: { borderColor: ac.moss, backgroundColor: ac.mint },
+  right: { borderColor: ac.gold, backgroundColor: ac.goldSoft },
   wrong: { borderColor: ac.redDeep, backgroundColor: ac.redSoft },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: ac.muted },
   radioOn: { borderColor: ac.blue, borderWidth: 6 },
   flex: { flex: 1 },
-  result: { gap: 12, borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.surface, padding: 18 },
+  result: { gap: 12, borderWidth: 1, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.panel, padding: 18 },
 });

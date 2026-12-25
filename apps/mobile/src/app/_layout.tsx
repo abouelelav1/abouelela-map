@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GameDataProvider } from '@/db';
 import { DialogHost } from '@/components/ui/DialogHost';
@@ -33,6 +33,54 @@ import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, navigationTheme } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
+
+/**
+ * Every opened screen ends above the phone's own navigation bar; the lists add their own space (24 or
+ * more) inside that. The tabs do it themselves because of the floating bar.
+ */
+function RootStack() {
+  const { bottom } = useSafeAreaInsets();
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background, paddingBottom: bottom } }}>
+      <Stack.Screen name="(tabs)" options={{ contentStyle: { backgroundColor: colors.background } }} />
+      <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
+      <Stack.Screen name="auth/login" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="auth/register" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="account/edit" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="account/verify" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="search" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="hero/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="stores" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="stores/[offerId]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="coach/test/[heroId]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="counters" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="counters/[heroId]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="items" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="items/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="builds" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="builds/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="builds/create" options={{ animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="draft" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="tournaments/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="tournaments/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="teams/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="teams/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="lfg/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="missions/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="leaderboard/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="achievements/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="player/[number]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="support/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="support/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="notifications/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="cosmetics" options={{ animation: 'slide_from_bottom' }} />
+    </Stack>
+  );
+}
 
 function RootLayout() {
   const hasHydrated = useSettingsStore((s) => s.hasHydrated);
@@ -88,49 +136,7 @@ function RootLayout() {
               <PushBridge />
               <AnalyticsBridge />
               <GameDataProvider>
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    contentStyle: { backgroundColor: colors.background },
-                  }}
-                >
-                  <Stack.Screen name="(tabs)" />
-                  <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
-                  <Stack.Screen name="auth/login" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="auth/register" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="account/edit" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="account/verify" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="search" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-                  <Stack.Screen name="hero/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="stores" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="stores/[offerId]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="coach/test/[heroId]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="counters" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="counters/[heroId]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="items" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="items/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="builds" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="builds/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="builds/create" options={{ animation: 'slide_from_bottom' }} />
-                  <Stack.Screen name="draft" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="tournaments/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="tournaments/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="teams/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="teams/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="lfg/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="missions/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="leaderboard/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="achievements/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="player/[number]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="support/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="support/[id]" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="notifications/index" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />
-                  <Stack.Screen name="cosmetics" options={{ animation: 'slide_from_bottom' }} />
-                </Stack>
+                <RootStack />
               </GameDataProvider>
               <OtaUpdateBanner />
               <DialogHost />

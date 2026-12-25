@@ -99,6 +99,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
   - [ ] Blank second when opening Heroes and hero tabs; skeletons.
   - [ ] Bottom bar covers the end of some screens.
 - [x] V.4 Second recording (4:27): mission rewards for every player (051), Arabic dots and fonts, one list of sections with a back button everywhere, equal pictures on Home, stores in sight.
+- [x] V.5 Consistency pass: dark academy and training, clear names on the tactical map, bottom space, draft fit and tags, Arabic patch summary, reaction game look.
 - [ ] V.3 Additions
   - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
   - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.

@@ -6,7 +6,7 @@ import { router, type Href } from 'expo-router';
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 
@@ -50,7 +50,6 @@ type Feedback = { tone: 'success' | 'danger' | 'info'; text: string } | null;
 export default function CosmeticsShopScreen() {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const insets = useSafeAreaInsets();
   const { userId } = useAuthSession();
   const catalogue = useCosmeticsCatalogue();
   const owned = useOwnedCosmetics();
@@ -137,7 +136,7 @@ export default function CosmeticsShopScreen() {
     : null;
 
   const actionBar = selected ? (
-    <View style={[styles.actionBar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
+    <View style={[styles.actionBar, { paddingBottom: spacing.md }]}>
       <View style={styles.flex}>
         <Text style={styles.selectedName} numberOfLines={1}>
           {cosmeticName(selected, locale)}

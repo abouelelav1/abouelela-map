@@ -122,6 +122,32 @@ export function patchChangeFor(changes: readonly PatchChange[], slug: string): P
   return changes.find((c) => c.slug === slug) ?? null;
 }
 
+/** Which skills went up, down or changed, from the headings of the official notes: "[Skill 1] (↑)". */
+export interface PatchSummary {
+  buff: string[];
+  nerf: string[];
+  adjust: string[];
+}
+export function patchSummary(lines: readonly string[]): PatchSummary {
+  const out: PatchSummary = { buff: [], nerf: [], adjust: [] };
+  for (const line of lines) {
+    const m = /^\[(.+?)\]\s*\(([↑↓~])\)/.exec(line.trim());
+    if (m) out[m[2] === '↑' ? 'buff' : m[2] === '↓' ? 'nerf' : 'adjust'].push(m[1]!);
+  }
+  return out;
+}
+/** "Skill 1" → "المهارة 1"; a name we do not know stays as the official notes write it. */
+export function patchPartAr(part: string): string {
+  const skill = /^Skill (\d)$/i.exec(part);
+  if (skill) return `المهارة ${skill[1]}`;
+  return { passive: 'الباسيف', ultimate: 'الألتميت', attributes: 'الأرقام الأساسية', 'base attributes': 'الأرقام الأساسية', 'basic attack': 'الضربة العادية' }[part.toLowerCase()] ?? part;
+}
+/** One Arabic line per kind of change, e.g. "تقوية: المهارة 1، الألتميت". */
+export function patchSummaryAr(lines: readonly string[]): string[] {
+  const s = patchSummary(lines);
+  return ([['تقوية', s.buff], ['إضعاف', s.nerf], ['تعديل', s.adjust]] as const).filter(([, parts]) => parts.length).map(([name, parts]) => `${name}: ${parts.map(patchPartAr).join('، ')}`);
+}
+
 export function parsePatchChanges(raw: unknown): PatchChange[] {
   if (!Array.isArray(raw)) return [];
   return raw

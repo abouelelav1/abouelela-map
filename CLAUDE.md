@@ -24,7 +24,7 @@
 - Support Arabic (RTL) and English (LTR) cleanly. Keep English game terms (EXP Lane, Gold Lane, KDA, Buff/Nerf) legible inside Arabic text.
 
 - **Owner decision (2026-12-25):** every screen follows the Compete style: cut-corner frames (`ChamferBox`, `TacticalFrame`), cards gunmetal `#14151A` / `#1E2027` with steel borders `#30333B`, forged gold for actions and selection, small radii. Purple stays for the Draft button, rarity and role accents. Where the list above or "Production UI Stack" differs, this line wins.
-- **Owner decision (2026-12-24):** the Academy (`app/academy`, `features/academy`) keeps the green and gold design of the owner's original project, with its own fonts and colours in `features/academy/theme.ts`. The rest of the app keeps the palette above.
+- **Owner decision (2026-12-25):** the Academy and the training games use the app's dark look (`#09090F`, `#141222`, purple and gold), with no white or green screens. This replaces the 2026-12-24 decision to keep the original green design. Colours: `features/academy/theme.ts`; text is Cairo like the rest of the app.
 
 ## Security & Data Rules (Non-Negotiable)
 - NEVER expose `SUPABASE_SERVICE_ROLE_KEY` in mobile or client code.

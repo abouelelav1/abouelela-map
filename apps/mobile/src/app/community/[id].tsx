@@ -56,7 +56,7 @@ export default function CommunityPostScreen() {
 
   return (
     <GradientBackground>
-      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <KeyboardAvoidingView behavior="padding" style={styles.flex}>
           <FlatList
             data={body ? [] : list}

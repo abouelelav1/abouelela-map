@@ -126,7 +126,7 @@ export default function SupportTicketThreadScreen() {
 
   return (
     <GradientBackground>
-      <SafeAreaView style={styles.root} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
         <KeyboardAvoidingView
           style={styles.root}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}

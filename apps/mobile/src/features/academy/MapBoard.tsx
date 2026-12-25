@@ -68,7 +68,7 @@ function Minion({ clock, lane, offset, enemy }: { clock: SharedValue<number>; la
       opacity: t < 0.05 ? t / 0.05 : t > 0.92 ? (1 - t) / 0.08 : 1,
     };
   });
-  return <AnimatedCircle animatedProps={animatedProps} r={4} fill={enemy ? ac.red : ac.blueLight} stroke={ac.ink} strokeWidth={1.5} />;
+  return <AnimatedCircle animatedProps={animatedProps} r={4} fill={enemy ? ac.red : ac.blueLight} stroke={ac.bg} strokeWidth={1.5} />;
 }
 
 function Marching() {
@@ -109,42 +109,44 @@ export function MapBoard({ active = null, onPick, animate = false, label, childr
     <View accessible={!onPick} accessibilityLabel={label} style={{ width: '100%', aspectRatio: 1 }}>
       {PHOTO ? <Image source={PHOTO} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       <Svg width="100%" height="100%" viewBox="0 0 400 400" style={StyleSheet.absoluteFill}>
-        {PHOTO ? null : <Rect width={400} height={400} rx={14} fill={ac.ink} />}
-        <Rect x={14} y={14} width={372} height={372} rx={8} fill={on('jungle') ? ac.mossLight : ac.moss} fillOpacity={PHOTO ? (on('jungle') ? 0.35 : 0) : 1} {...pick('jungle')} />
+        {PHOTO ? null : <Rect width={400} height={400} rx={14} fill={ac.bg} />}
+        <Rect x={14} y={14} width={372} height={372} rx={8} fill={on('jungle') ? ac.jungleOn : ac.jungle} fillOpacity={PHOTO ? (on('jungle') ? 0.35 : 0) : 1} {...pick('jungle')} />
         {PHOTO ? null : [...TREES, ...TREES.map(([x, y, r]): [number, number, number] => [400 - x, 400 - y, r])].map(([x, y, r]) => (
-          <Path key={`${x}-${y}`} d={`M${x} ${y - r * 1.4}L${x + r} ${y + r * 0.7}H${x - r}Z`} fill={ac.forest} pointerEvents="none" />
+          <Path key={`${x}-${y}`} d={`M${x} ${y - r * 1.4}L${x + r} ${y + r * 0.7}H${x - r}Z`} fill={ac.tree} pointerEvents="none" />
         ))}
         {[...CAMPS, ...CAMPS.map(mirror)].map(([x, y]) => (
-          <Circle key={`${x}-${y}`} cx={x} cy={y} r={6} fill={on('jungle') ? ac.gold : ac.forest} stroke={ac.ink} strokeWidth={2} pointerEvents="none" />
+          <Circle key={`${x}-${y}`} cx={x} cy={y} r={6} fill={on('jungle') ? ac.gold : ac.purple} stroke={ac.bg} strokeWidth={2} pointerEvents="none" />
         ))}
         <Path d={RIVER} stroke={on('river') ? ac.gold : ac.river} strokeWidth={30} strokeOpacity={PHOTO ? (on('river') ? 0.55 : 0) : 1} fill="none" strokeLinecap="round" {...pick('river')} />
+        {PHOTO || on('river') ? null : <Path d={RIVER} stroke={ac.blueLight} strokeOpacity={0.5} strokeWidth={2.5} strokeDasharray="22 26" fill="none" strokeLinecap="round" pointerEvents="none" />}
         {BUSHES.map(([x, y]) => (
-          <Ellipse key={x} cx={x} cy={y} rx={10} ry={6} fill={ac.bush} stroke={ac.ink} strokeWidth={1.5} pointerEvents="none" />
+          <Ellipse key={x} cx={x} cy={y} rx={10} ry={6} fill={ac.bush} stroke={ac.bg} strokeWidth={1.5} pointerEvents="none" />
         ))}
         {(['top', 'mid', 'bottom'] as const).map((id) => (
           <G key={id} {...pick(id)}>
-            {PHOTO ? null : <Path d={LANES[id]} stroke={ac.ink} strokeWidth={25} fill="none" />}
+            {PHOTO ? null : <Path d={LANES[id]} stroke={ac.bg} strokeWidth={25} fill="none" />}
             <Path d={LANES[id]} stroke={on(id) ? ac.gold : ac.lane} strokeWidth={19} strokeOpacity={PHOTO ? (on(id) ? 0.55 : 0) : 1} fill="none" />
+            {PHOTO || on(id) ? null : <Path d={LANES[id]} stroke={ac.purpleLight} strokeOpacity={0.35} strokeWidth={3} fill="none" pointerEvents="none" />}
           </G>
         ))}
         {([[128, 118], [272, 282]] as Point[]).map(([x, y]) => (
           <G key={x} {...pick('monsters')}>
-            <Circle cx={x} cy={y} r={19} fill={ac.ink} />
+            <Circle cx={x} cy={y} r={19} fill={ac.bg} />
             <Circle cx={x} cy={y} r={14} fill={on('monsters') ? ac.gold : ac.monster} />
-            <Path d={`M${x - 7} ${y - 4}L${x - 2} ${y}M${x + 7} ${y - 4}L${x + 2} ${y}M${x - 6} ${y + 7}L${x - 2} ${y + 4}L${x + 2} ${y + 7}L${x + 6} ${y + 4}`} stroke={ac.ink} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+            <Path d={`M${x - 7} ${y - 4}L${x - 2} ${y}M${x + 7} ${y - 4}L${x + 2} ${y}M${x - 6} ${y + 7}L${x - 2} ${y + 4}L${x + 2} ${y + 7}L${x + 6} ${y + 4}`} stroke={ac.bg} strokeWidth={2.5} fill="none" strokeLinecap="round" />
           </G>
         ))}
-        {[{ x: 52, y: 348, c: ac.blue }, { x: 348, y: 52, c: ac.red }].map(({ x, y, c }) => (
+        {[{ x: 52, y: 348, c: ac.blueLight }, { x: 348, y: 52, c: ac.red }].map(({ x, y, c }) => (
           <G key={x} {...pick('base')}>
-            <Circle cx={x} cy={y} r={31} fill={ac.ink} />
-            <Circle cx={x} cy={y} r={27} fill={on('base') ? ac.gold : ac.lane} />
-            <Path d={`M${x} ${y - 17}L${x + 13} ${y}L${x} ${y + 17}L${x - 13} ${y}Z`} fill={c} stroke={ac.ink} strokeWidth={2.5} strokeLinejoin="round" />
+            <Circle cx={x} cy={y} r={31} fill={ac.bg} />
+            <Circle cx={x} cy={y} r={27} fill={on('base') ? ac.gold : ac.panel2} />
+            <Path d={`M${x} ${y - 17}L${x + 13} ${y}L${x} ${y + 17}L${x - 13} ${y}Z`} fill={c} stroke={ac.bg} strokeWidth={2.5} strokeLinejoin="round" />
           </G>
         ))}
         {animate && !still ? <Marching /> : null}
-        {[...TURRETS.map((p) => ({ p, c: ac.blue as string })), ...TURRETS.map((p) => ({ p: mirror(p), c: ac.red as string }))].map(({ p: [x, y], c }) => (
+        {[...TURRETS.map((p) => ({ p, c: ac.blueLight as string })), ...TURRETS.map((p) => ({ p: mirror(p), c: ac.red as string }))].map(({ p: [x, y], c }) => (
           <G key={`${x}-${y}`} {...pick('turrets')}>
-            <Path d={`M${x - 7} ${y + 8}V${y - 4}L${x} ${y - 11}L${x + 7} ${y - 4}V${y + 8}Z`} fill={c} stroke={ac.ink} strokeWidth={2.5} strokeLinejoin="round" />
+            <Path d={`M${x - 7} ${y + 8}V${y - 4}L${x} ${y - 11}L${x + 7} ${y - 4}V${y + 8}Z`} fill={c} stroke={ac.bg} strokeWidth={2.5} strokeLinejoin="round" />
             {on('turrets') ? <Circle cx={x} cy={y} r={17} fill="none" stroke={ac.gold} strokeWidth={4} /> : null}
           </G>
         ))}

@@ -9,12 +9,12 @@ export function ProLock({ text }: { text: string }) {
   return (
     <View style={styles.box}>
       <Lock size={30} color={ac.gold} />
-      <AcText color={ac.surface}>{text}</AcText>
+      <AcText color={ac.text}>{text}</AcText>
       <AcButton label="شوف برو" onPress={() => router.push('/academy/pro' as Href)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: ac.forest, borderRadius: acRadius, padding: 20, gap: 14, alignItems: 'flex-start' },
+  box: { backgroundColor: ac.panel, borderRadius: acRadius, padding: 20, gap: 14, alignItems: 'flex-start' },
 });

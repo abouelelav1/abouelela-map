@@ -26,7 +26,7 @@ export default function PlaysScreen() {
             accessibilityState={{ selected: p.id === id }}
             style={[styles.chip, p.id === id && styles.chipOn]}
           >
-            <AcText face="semibold">{p.title}</AcText>
+            <AcText face="semibold" color={p.id === id ? ac.bg : ac.text}>{p.title}</AcText>
           </Pressable>
         ))}
       </View>
@@ -37,7 +37,7 @@ export default function PlaysScreen() {
       <View style={styles.wrap}>
         {(['tank', 'fighter', 'mage', 'jungler', 'marksman'] as const).map((u) => (
           <View key={u} style={styles.key}>
-            <View style={styles.dot}><RoleIcon role={UNITS[u].role} size={16} color={ac.surface} /></View>
+            <View style={styles.dot}><RoleIcon role={UNITS[u].role} size={16} color={ac.text} /></View>
             <AcText size={14}>{UNITS[u].name}</AcText>
           </View>
         ))}
@@ -48,7 +48,7 @@ export default function PlaysScreen() {
 
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.surface },
+  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.panel },
   chipOn: { backgroundColor: ac.gold, borderColor: ac.gold },
   key: { flexDirection: 'row', alignItems: 'center', gap: 6, marginEnd: 6 },
   dot: { width: 26, height: 26, borderRadius: 13, backgroundColor: ac.blue, alignItems: 'center', justifyContent: 'center' },

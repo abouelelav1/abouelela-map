@@ -23,7 +23,7 @@ export default function ArcadeGameScreen() {
   const title = game === 'wheel' ? (isAr ? 'عجلة الحظ اليومية' : 'Daily lucky wheel') : isArcadeGame(game) ? GAME_INFO[game][locale] : '';
   return (
     <GradientBackground>
-      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <BackHeader title={title} />
           {game === 'wheel' ? <WheelGame /> : isArcadeGame(game) ? <Play key={game} game={game} /> : (
