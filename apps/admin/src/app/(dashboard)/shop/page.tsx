@@ -182,7 +182,7 @@ function Fields({ isAr, item }: { isAr: boolean; item?: ShopItemRow }) {
       </div>
       {!item || item.type === 'skin' ? (
         <div className="md:col-span-2">
-          <label className={LABEL}>{tr(['رابط السكن المتحرك (اختياري، WebP متحرك)', 'Moving skin link (optional, animated WebP)'])}</label>
+          <label className={LABEL}>{tr(['رابط السكن المتحرك (اختياري، mp4 أو WebP متحرك)', 'Moving skin link (optional, mp4 or animated WebP)'])}</label>
           <input name="live_url" type="url" defaultValue={p.liveVideoUrl ?? ''} placeholder="https://" className={`ltr-term ${INPUT}`} />
         </div>
       ) : null}

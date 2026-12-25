@@ -1,0 +1,90 @@
+name: Build APK
+
+# Makes an installable Android APK (preview channel). Run it by hand: Actions → Build APK → Run workflow.
+#   github  builds on GitHub's machine, so it does not use one of Expo's monthly builds.
+#   expo    builds on Expo's servers; the link to the APK appears on expo.dev and in the log.
+# Both sign with the same key, which Expo keeps, so a new APK installs over the old one.
+on:
+  push:
+    branches: [claude/apk-1.2.0]
+  workflow_dispatch:
+    inputs:
+      where:
+        description: Where to build
+        type: choice
+        options: [github, expo]
+        default: github
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      WHERE: ${{ inputs.where || 'github' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 17
+        if: env.WHERE == 'github'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Build on Expo
+        if: env.WHERE == 'expo'
+        working-directory: apps/mobile
+        run: eas build --platform android --profile preview --non-interactive
+
+      - name: Read the public app settings
+        if: env.WHERE == 'github'
+        working-directory: apps/mobile
+        run: |
+          eas env:pull preview --non-interactive --path "$RUNNER_TEMP/app.env"
+          grep -E '^EXPO_PUBLIC_[A-Z0-9_]+=' "$RUNNER_TEMP/app.env" | sed -E "s/=[\"'](.*)[\"']$/=\1/" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/app.env"
+
+      - name: Build on GitHub
+        if: env.WHERE == 'github'
+        working-directory: apps/mobile
+        run: eas build --local --platform android --profile preview --non-interactive --output "$RUNNER_TEMP/moba-pro.apk"
+
+      # A build without the server address opens as an offline app, which is easy to miss.
+      - name: Check the APK
+        if: env.WHERE == 'github'
+        run: |
+          cd "$RUNNER_TEMP"
+          unzip -p moba-pro.apk assets/index.android.bundle > bundle
+          grep -aq 'supabase\.co' bundle || { echo '::error::The server address is missing from the app.'; exit 1; }
+          ls -lh moba-pro.apk
+
+      - name: Keep the APK
+        if: env.WHERE == 'github'
+        uses: actions/upload-artifact@v4
+        with:
+          name: moba-pro-apk
+          path: ${{ runner.temp }}/moba-pro.apk
+          retention-days: 7
+          compression-level: 0
