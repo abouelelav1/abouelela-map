@@ -27,7 +27,7 @@ export default function ProScreen() {
         <AcText face="display" size={24} color={ac.surface}>{pro ? 'البرو مفتوح عندك' : 'الاشتراك لسه متفتحش'}</AcText>
         <AcText color={ac.mint}>
           {pro
-            ? until ? `شغال لحد ${new Date(until).toLocaleDateString('ar-EG')}.` : 'كل المحتوى مفتوح ليك.'
+            ? until ? `شغال لحد ${new Date(until).toLocaleDateString('ar-EG-u-nu-latn')}.` : 'كل المحتوى مفتوح ليك.'
             : 'هيبقى من خلال Google Play لما التطبيق ينزل على المتجر.'}
         </AcText>
       </View>

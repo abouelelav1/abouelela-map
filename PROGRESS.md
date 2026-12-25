@@ -522,3 +522,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - The coach is written by us and works offline. It is not a language model.
 - Hero levels show on Profile and on the public player card (hidden with a private profile).
 - Checked in the web preview (AR + EN) as a guest. Not tested on a real phone.
+
+## Fixes from the owner's second recording (2026-12-25, 4:27)
+- **Mission rewards:** only the first player each day could claim a mission; everybody else got "could not claim". The wallet reference lacked the player's id. Fixed in migration 051, with a test of two players.
+- **Arabic text:** the dots of a final "ي" were cut on Android because lines were shorter than Cairo needs, and Arabic inside `numeric` text fell back to the phone's own font. Both are fixed in `AppText` for the whole app.
+- **Navigation:** `domain/navigation/sections.ts` lists every section. Home shows the daily four, eight game tools and both stores; "All sections" shows the rest. Tests fail if a screen is missing from the list or has no back button. Community and All sections now have one.
+- **Pictures:** Home's sections share one frame and one icon size; arena tiles no longer spill out of their frame.
+- **Digits:** dates use 0-9 in Arabic too. An empty partner list says the first stores are coming instead of "no matching offers".
+- **Checked:** tests and the web build in Arabic and English. The Android line height is checked by calculation, not on a phone yet.

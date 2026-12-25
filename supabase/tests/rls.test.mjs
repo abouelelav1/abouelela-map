@@ -604,6 +604,8 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('010: claiming grants the mission XP', (await as('authenticated', lone, `select public.claim_mission_reward('${mission}') as xp`)).rows[0].xp === 40
     && (await as('authenticated', lone, `select xp_balance from public.wallets where user_id = '${lone}'`)).rows[0].xp_balance === before + 40);
   await expectError('010: a reward is claimed once per period', () => as('authenticated', lone, `select public.claim_mission_reward('${mission}')`));
+  for (let i = 0; i < 3; i++) await as('authenticated', players[10], `select public.record_mission_event('open_hero')`);
+  check('051: a second player can claim the same mission in the same period', (await as('authenticated', players[10], `select public.claim_mission_reward('${mission}') as xp`)).rows[0].xp === 40);
 }
 
 {

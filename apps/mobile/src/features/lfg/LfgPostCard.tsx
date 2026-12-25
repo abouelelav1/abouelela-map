@@ -56,7 +56,7 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
           </View>
           <View style={styles.statBadge}>
             <Text numeric style={styles.statLabel}>
-              {post.totalMatches.toLocaleString()} {isAr ? 'مباراة' : 'matches'}
+              {post.totalMatches.toLocaleString('en-US')} {isAr ? 'مباراة' : 'matches'}
             </Text>
           </View>
           <View style={styles.statBadge}>
@@ -80,8 +80,8 @@ export function LfgPostCard({ c, post, index }: { c: LfgController; post: LfgPos
         {post.minTotalMatches > 0 ? (
           <Text style={styles.minMatchesText}>
             {isAr
-              ? `الحد الأدنى المطلوب: ${post.minTotalMatches.toLocaleString()} مباراة`
-              : `Minimum required: ${post.minTotalMatches.toLocaleString()} matches`}
+              ? `الحد الأدنى المطلوب: ${post.minTotalMatches.toLocaleString('en-US')} مباراة`
+              : `Minimum required: ${post.minTotalMatches.toLocaleString('en-US')} matches`}
           </Text>
         ) : null}
 
