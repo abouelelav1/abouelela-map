@@ -37,3 +37,6 @@ $$;
 revoke all on function public.admin_roles_give_staff_items() from public, anon, authenticated;
 create trigger admin_roles_give_staff_items_trg after insert on public.admin_roles
   for each row execute function public.admin_roles_give_staff_items();
+
+-- The name the owner chose for the winged frame of 060.
+update public.cosmetic_items set name_ar = 'إطار حنين الملكي' where slug = 'border-haneen' and name_ar = 'إطار حنين';

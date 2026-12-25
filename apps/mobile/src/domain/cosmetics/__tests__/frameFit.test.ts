@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import catalogue from '../../../../../../packages/shared/seed/cosmetics.json';
-import { fitFrame, fitOrnate, hasOpening, isOrnate } from '../frameFit';
+import { FRAME_BOX, fitFrame, fitOrnate, hasOpening, isOrnate, isWide } from '../frameFit';
 
 const borders = catalogue.items.filter((i) => i.type === 'avatar_border') as unknown as { slug: string; previewConfig?: { art?: string }; preview_config_json?: { art?: string } }[];
 const artOf = (b: (typeof borders)[number]) => (b.previewConfig ?? b.preview_config_json)?.art ?? b.slug;
@@ -34,6 +34,17 @@ describe('photo inside a border', () => {
         assert.ok(Math.abs(fit.left / fit.art - (1 - photo) / 2) < 1e-9, 'middle across');
       }
     }
+  });
+
+  it('spreads the wings where there is room, and keeps the photo its full size', () => {
+    const size = 84;
+    const roomy = fitOrnate('border_haneen', size * FRAME_BOX, true);
+    assert.ok(Math.abs(roomy.art - size * 3.12) < 0.01 && Math.abs(roomy.tall! - size * 1.95) < 0.01);
+    assert.ok(roomy.photo >= size && roomy.photo < size * 1.05);
+    assert.ok(Math.abs(roomy.top + roomy.photo / 2 - roomy.tall! * 0.496) < 1e-9 && Math.abs(roomy.left + roomy.photo / 2 - roomy.art / 2) < 1e-9);
+    assert.ok(fitOrnate('border_haneen', size * FRAME_BOX).art < roomy.art);
+    assert.equal(fitOrnate('border_admin', 100, true).art, fitOrnate('border_admin', 100).art);
+    assert.deepEqual([isWide('border_haneen'), isWide('border_admin'), isWide(null)], [true, false, false]);
   });
 
   it('still places a picture it does not know', () => {

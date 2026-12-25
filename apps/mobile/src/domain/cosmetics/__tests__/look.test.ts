@@ -59,6 +59,8 @@ describe('the style shop', () => {
     const slugs = (owned?: Set<string>) => shopItems(catalogue, 'avatar_border', 'all', owned).map((i) => i.slug);
     assert.ok(!slugs().includes('border-haneen'));
     assert.ok(slugs(new Set(['border-haneen'])).includes('border-haneen'));
+    // An admin who gives it a price puts it in the shop.
+    assert.ok(shopItems([{ ...get('border-haneen'), priceCoins: 500 }], 'avatar_border').length === 1);
   });
 
   it('lifts what hides the gear only while a piece of gear is tried on', () => {

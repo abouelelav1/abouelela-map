@@ -107,7 +107,7 @@ export default function PlayerCardScreen() {
               <Animated.View entering={FadeInDown.duration(260)}>
                 <GradientCard variant="highlight" glow contentStyle={styles.hero}>
                   <View style={styles.avatarWrap}>
-                    <AvatarWithBorder name={c.displayName} path={extras.data?.avatarPath} size={92} border={worn.avatar_border} ring={[tactical.goldBright, colors.gold, '#B45309']} />
+                    <AvatarWithBorder name={c.displayName} path={extras.data?.avatarPath} size={92} border={worn.avatar_border} roomy ring={[tactical.goldBright, colors.gold, '#B45309']} />
                     <LinearGradient colors={gradients.gold} style={[styles.levelPill, shadow.card]}>
                       <Text numeric style={styles.levelText}>
                         LV {c.level}

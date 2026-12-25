@@ -23,6 +23,8 @@ interface AvatarFrameProps {
   slug?: string | null;
   /** `compact` in lists: moving frames stand still. */
   intensity?: BorderIntensity;
+  /** Nothing stands beside the photo, so a winged border may spread to its full width. */
+  roomy?: boolean;
   children: ReactNode;
 }
 
@@ -50,8 +52,8 @@ function SquareFrame({ size, children, config, rarity = 'common', intensity }: A
 }
 
 /** Moving frame: the round photo sits under it, in the middle of its opening. */
-function MovingFrame({ size, children, art, intensity }: AvatarFrameProps & { art: string }) {
-  const fit = fitOrnate(art, size * FRAME_BOX);
+function MovingFrame({ size, children, art, intensity, roomy }: AvatarFrameProps & { art: string }) {
+  const fit = fitOrnate(art, size * FRAME_BOX, roomy);
   return (
     <View style={{ width: fit.art, height: fit.tall, direction: 'ltr' }}>
       <View style={[styles.avatar, { width: fit.photo, height: fit.photo, borderRadius: fit.photo / 2, top: fit.top, left: fit.left }]}>{children}</View>

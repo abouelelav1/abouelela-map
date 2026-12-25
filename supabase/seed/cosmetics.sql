@@ -108,7 +108,7 @@ values
   ('wave2-badge-fox', 'badge', 'قناع الثعلب ساكورا', 'Sakura Fox Mask', 'mythic', 320, null, null, '{"glow":"#F43F5E","art":"badge-fox","animated":true}'::jsonb, 270),
   ('wave2-badge-core', 'badge', 'قلب الميكا الكهربائي', 'Mecha Core', 'mythic', 350, null, null, '{"glow":"#38BDF8","art":"badge-core","animated":true}'::jsonb, 280),
   ('wave2-badge-voidcrown', 'badge', 'تاج الفراغ الملكي SSSR', 'Void Crown SSSR', 'sssr', 600, null, null, '{"glow":"#A855F7","art":"badge-voidcrown","animated":true}'::jsonb, 290),
-  ('border-haneen', 'avatar_border', 'إطار حنين', 'Haneen', 'sssr', null, null, null, '{"stops":["#A855F7","#FBBF24"],"glow":"#A855F7","art":"border_haneen","shape":"round","animated":true,"giftOnly":true}'::jsonb, 305),
+  ('border-haneen', 'avatar_border', 'إطار حنين الملكي', 'Haneen', 'sssr', null, null, null, '{"stops":["#A855F7","#FBBF24"],"glow":"#A855F7","art":"border_haneen","shape":"round","animated":true,"giftOnly":true}'::jsonb, 305),
   ('border-queen-of-ice', 'avatar_border', 'ملكة الجليد', 'Queen of Ice', 'sssr', null, null, null, '{"stops":["#BAE6FD","#7C3AED"],"glow":"#7DD3FC","art":"border_queen_of_ice","shape":"round","animated":true}'::jsonb, 300),
   ('border-admin', 'avatar_border', 'إطار الأدمن', 'ADMIN', 'sssr', null, null, null, '{"stops":["#FBBF24","#7C3AED"],"glow":"#A855F7","art":"border_admin","shape":"round","animated":true,"staffOnly":true}'::jsonb, 310)
 on conflict (slug) do update set
