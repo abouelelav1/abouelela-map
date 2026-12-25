@@ -691,3 +691,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **How it runs:** `match_analyses` (migration 061, admins only) → pg_cron once a minute → Edge Function `match-analysis` → Gemini Interactions API in the background. The function accepts only the waiting row's own secret. The key is the Supabase secret `GEMINI_API_KEY`; busy models give way to the next in `GEMINI_MODEL`. One game at a time, up to 7 hours of video a day (the free tier reads 8).
 - Wrong times cost little: when the first part shows no draft, the reading stops there and says so.
 - The video is never downloaded: Gemini opens the public link itself.
+
+## A second look at match readings (2026-12-26)
+- **Check step:** after the game is read, Gemini gets the draft again (sharp, for the bans) and every moment as a 45-second clip. Each moment then carries a verdict (seen, corrected, wrong, not visible), a confidence and the first wording. If this step fails, the reading still goes to review, marked.
+- **Official skill texts** of the ten heroes (`official_heroes`, synced from mobilelegends.com) go with the request; effects and numbers outside them must not be written.
+- **Review:** the admin ticks the moments to keep (wrong and not visible ones start unticked) and opens each one on YouTube. Migration 063.

@@ -40,9 +40,11 @@ export async function reviewMatchAction(fd: FormData): Promise<void> {
   const row = rows.ok ? rows.data.find((r) => r.id === id) : null;
   if (!row) finish({ ok: false, error: 'not_found' }, '');
   const draft = readDraft(text, heroes, row.draft?.unsure ?? []);
+  const keep = fd.getAll('keep').map(Number).filter((n) => Number.isInteger(n) && n >= 0);
+  if (!keep.length) finish({ ok: false, error: 'no_moments' }, '', id);
   // A lesson about the wrong heroes is worse than none.
   if (draft.problems.length) finish({ ok: false, error: draft.problems[0]! }, '', id);
-  finish(await reviewMatch(db, id, true, text('note').slice(0, 1000), draft), 'approved');
+  finish(await reviewMatch(db, id, true, text('note').slice(0, 1000), draft, keep), 'approved');
 }
 
 export async function retryMatchAction(fd: FormData): Promise<void> {

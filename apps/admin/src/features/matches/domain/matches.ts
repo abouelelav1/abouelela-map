@@ -6,12 +6,12 @@ export interface Ban { hero: string; slug: string | null }
 export interface Pick extends Ban { player: string; lane: string }
 export interface Side { team: string; bans: Ban[]; picks: Pick[] }
 export interface Draft { blue: Side; red: Side; unsure: string[]; problems: string[] }
-export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string }
-export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[] }
-export type MatchStatus = 'queued' | 'draft' | 'play' | 'review' | 'approved' | 'rejected' | 'failed';
+export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string; seen?: 'right' | 'partly' | 'wrong' | 'not_shown'; confidence?: number; was?: string }
+export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[]; checked?: boolean }
+export type MatchStatus = 'queued' | 'draft' | 'play' | 'check' | 'review' | 'approved' | 'rejected' | 'failed';
 
 export const LANES = ['exp', 'gold', 'mid', 'jungle', 'roam', 'unknown'] as const;
-export const isWaiting = (status: MatchStatus) => status === 'queued' || status === 'draft' || status === 'play';
+export const isWaiting = (status: MatchStatus) => status === 'queued' || status === 'draft' || status === 'play' || status === 'check';
 
 /** "1:02:30", "12:05" or "45" (minutes) as seconds. */
 export function parseTime(raw: string): number | null {
