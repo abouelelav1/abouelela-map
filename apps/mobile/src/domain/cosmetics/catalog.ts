@@ -161,12 +161,12 @@ export function highlights(items: readonly CosmeticItem[], stateOf: (i: Cosmetic
 /** Only the shop has it: a price, and not owned. */
 export const isForSale = (s: ItemState) => s.kind === 'coins' || s.kind === 'shop';
 const ROW_ORDER: Record<ItemState['kind'], number> = { equipped: 0, owned: 1, ready: 2, locked: 3, coins: 4, shop: 4 };
-/** The profile's row for one type: worn, owned, ready to take, then what playing opens, closest first. Nothing that is sold. */
+/** The profile's row for one type: worn, owned, ready to take, then what playing opens, closest first. Nothing that is sold, and a team item only for who has it. */
 export function profileItems(items: readonly CosmeticItem[], stateOf: (i: CosmeticItem) => ItemState, type?: CosmeticType): CosmeticItem[] {
   return items
     .filter((i) => type === undefined || i.type === type)
     .map((item) => ({ item, state: stateOf(item) }))
-    .filter((x) => !isForSale(x.state))
+    .filter((x) => !isForSale(x.state) && (!x.item.previewConfig.staffOnly || x.state.kind === 'owned' || x.state.kind === 'equipped'))
     .sort((a, b) => ROW_ORDER[a.state.kind] - ROW_ORDER[b.state.kind] || share(b.state) - share(a.state) || RARITY_ORDER[b.item.rarity] - RARITY_ORDER[a.item.rarity])
     .map((x) => x.item);
 }

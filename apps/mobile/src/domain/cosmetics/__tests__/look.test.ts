@@ -45,14 +45,22 @@ describe('the player look', () => {
 
 describe('the style shop', () => {
   it('has ten of each collection, and boys and girls together make all skins', () => {
-    for (const tab of ['skin', 'avatar_border', 'nameplate', 'badge'] as const) assert.equal(shopItems(catalogue, tab).length, 10, tab);
+    for (const tab of ['skin', 'avatar_border', 'nameplate', 'badge'] as const) assert.equal(shopItems(catalogue, tab).length, tab === 'avatar_border' ? 11 : 10, tab);
     assert.equal(shopItems(catalogue, 'skin', 'male').length, 5);
     assert.equal(shopItems(catalogue, 'skin', 'female').length, 5);
   });
 
   it('hides nothing that can be bought', () => {
     const shown = new Set(SHOP_TABS.flatMap((tab) => shopItems(catalogue, tab)).map((i) => i.slug));
-    for (const i of catalogue.filter((c) => c.unlock === null)) assert.ok(shown.has(i.slug), i.slug);
+    for (const i of catalogue.filter((c) => c.unlock === null && !c.previewConfig.staffOnly)) assert.ok(shown.has(i.slug), i.slug);
+  });
+
+  it('shows the ADMIN frame only to a team member who has it', () => {
+    const slugs = (owned?: Set<string>) => shopItems(catalogue, 'avatar_border', 'all', owned).map((i) => i.slug);
+    assert.ok(!slugs().includes('border-admin'));
+    assert.ok(slugs().includes('border-queen-of-ice'));
+    assert.ok(slugs(new Set(['border-admin'])).includes('border-admin'));
+    assert.ok(!profileItems(catalogue, (i) => itemState(i, { owned: [], progress: null, coins: 0 }), 'avatar_border').some((i) => i.slug === 'border-admin'));
   });
 
   it('wears one item of a type at a time', () => {

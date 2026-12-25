@@ -7,13 +7,13 @@ import { StatKpiCard, StatusPill } from '@/components/EsportsUi';
 import {
   adjustWalletAction,
   awardAchievementAction,
-  grantCosmeticAction,
   grantProAction,
   revokeCosmeticAction,
   setPostingMuteAction,
   setSuspensionAction,
   updateProfileAction,
 } from '@/features/users/actions';
+import { GiftPicker } from '@/features/users/components/GiftPicker';
 import { isUuid, SUSPENSION_MAX_DAYS, WALLET_ADJUST_MAX } from '@/features/users/domain/users';
 import { getPostingMute, loadGiftCatalogs, loadUserFile } from '@/features/users/repository';
 import { requireAdmin } from '@/lib/auth/session';
@@ -27,6 +27,7 @@ const NOTICES: Record<string, { ar: string; en: string }> = {
   wallet_added: { ar: 'اتضاف الرصيد للاعب.', en: 'Balance added.' },
   wallet_deducted: { ar: 'اتخصم الرصيد.', en: 'Balance deducted.' },
   cosmetic_granted: { ar: 'اتبعت الكوزمتك للاعب ببلاش.', en: 'Cosmetic granted for free.' },
+  cosmetics_granted: { ar: 'اتبعتت كل الهدايا للاعب.', en: 'All gifts were sent.' },
   already_owned: { ar: 'اللاعب عنده الكوزمتك ده أصلاً، محصلش تغيير.', en: 'The player already owns it; nothing changed.' },
   cosmetic_revoked: { ar: 'اتسحب الكوزمتك.', en: 'Cosmetic revoked.' },
   nothing_changed: { ar: 'محصلش تغيير.', en: 'Nothing changed.' },
@@ -50,6 +51,7 @@ const ERRORS: Record<string, { ar: string; en: string }> = {
   bad_hours: { ar: 'الساعات من 0 لـ 2160 (0 = رجّع النشر).', en: 'Hours: 0–2160 (0 allows posting again).' },
   bad_pro_days: { ar: 'أيام البرو من 0 لـ 366 (0 = شيل الممنوح).', en: 'Pro days: 0–366 (0 removes the grant).' },
   bad_item: { ar: 'اختار عنصر من القايمة.', en: 'Pick an item from the list.' },
+  staff_only: { ar: 'العنصر ده لفريق الإدارة بس.', en: 'This item is for the team only.' },
   admin_target: { ar: 'مينفعش توقف حساب أدمن.', en: 'Admin accounts cannot be suspended.' },
   paid_item: { ar: 'ده متشتري بجوجل بلاي؛ بيتسحب بس بـ Refund من جوجل.', en: 'Bought through Google Play; only a Play refund reverses it.' },
   insufficient: { ar: 'رصيد اللاعب مش كفاية للخصم ده.', en: 'The player does not have enough balance for this deduction.' },
@@ -138,6 +140,8 @@ export default async function UserFilePage({ params, searchParams }: Props) {
   const p = f.profile;
   const catalogs = catalogRes && catalogRes.ok ? catalogRes.data : null;
   const ownedIds = new Set(f.cosmetics.map((c) => c.id));
+  // Team items are refused for players by the database, so they are not offered.
+  const gifts = (catalogs?.cosmetics ?? []).filter((c) => !ownedIds.has(c.id) && (p.admin_role !== null || !c.preview_config_json.staffOnly));
   const earnedIds = new Set(f.achievements.map((a) => a.id));
   const walletKey = randomUUID();
 
@@ -246,30 +250,13 @@ export default async function UserFilePage({ params, searchParams }: Props) {
             </form>
           </section>
 
-          <section className="card p-6">
-            <h2 className="font-display text-lg font-bold text-ink">{isAr ? 'هدية كوزمتك ببلاش' : 'Free cosmetic'}</h2>
-            <p className="mt-1 text-xs text-muted">{isAr ? 'أي إطار أو كارت أو عنصر، حتى اللي بفلوس في المتجر.' : 'Any frame, card or item — even store items.'}</p>
-            {catalogs && catalogs.cosmetics.some((c) => !ownedIds.has(c.id)) ? (
-              <form action={grantCosmeticAction} className="mt-4 space-y-3">
-                <input type="hidden" name="user_id" value={p.id} />
-                <div>
-                  <label className={LABEL}>{isAr ? 'العنصر' : 'Item'}</label>
-                  <select name="cosmetic_id" required className={INPUT}>
-                    {catalogs.cosmetics
-                      .filter((c) => !ownedIds.has(c.id))
-                      .map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.label} — {c.hint}
-                        </option>
-                      ))}
-                  </select>
-                </div>
-                <Reason isAr={isAr} />
-                <Notify isAr={isAr} />
-                <button type="submit" className="btn-esports">
-                  {isAr ? 'ابعت الهدية' : 'Send gift'}
-                </button>
-              </form>
+          <section className="card p-6 xl:col-span-2">
+            <h2 className="font-display text-lg font-bold text-ink">{isAr ? 'هدايا ببلاش' : 'Free gifts'}</h2>
+            <p className="mt-1 text-xs text-muted">{isAr ? 'اختار من الصور قد ما تحب، وكلهم يتبعتوا مرة واحدة. حتى اللي بفلوس في المتجر.' : 'Pick as many pictures as you like and send them together, even store items.'}</p>
+            {!catalogs ? (
+              <p role="alert" className="mt-4 text-sm text-danger">{isAr ? 'مقدرناش نحمّل الهدايا، حدّث الصفحة.' : 'Could not load the gifts; reload the page.'}</p>
+            ) : gifts.length > 0 ? (
+              <GiftPicker key={f.cosmetics.length} userId={p.id} items={gifts} isAr={isAr} />
             ) : (
               <p className="mt-4 text-sm text-muted">{isAr ? 'اللاعب عنده كل الكوزمتكس المتاحة.' : 'The player owns every available cosmetic.'}</p>
             )}

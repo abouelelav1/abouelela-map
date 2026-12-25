@@ -8,6 +8,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { PartIcon } from '@/components/avatar/EvolutionSprite';
 import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
 import { PackSprite } from '@/components/avatar/PackSprite';
+import { isOrnate } from '@/domain/cosmetics/frameFit';
 import { RARITY_COLORS, isEquipmentSlot } from '@/domain/cosmetics/catalog';
 import { isPartSlot, type EvolutionStage } from '@/domain/cosmetics/evolution';
 import { skinIcon } from '@/domain/cosmetics/pack';
@@ -35,7 +36,7 @@ export const GearBox = memo(function GearBox({ item, slot, size, active = false,
 
 /** Shop thumbnails have their own sizes; scale them to the box. */
 function Fit({ item, size, type }: { item: CosmeticItem; size: number; type: CosmeticType }) {
-  const natural = isEquipmentSlot(type) || type === 'skin' ? 88 : type === 'name_style' ? 96 : type === 'badge' ? 62 : 124;
+  const natural = isOrnate(item.previewConfig.art) ? 102 : isEquipmentSlot(type) || type === 'skin' ? 88 : type === 'name_style' ? 96 : type === 'badge' ? 62 : 124;
   return (
     <View style={{ transform: [{ scale: size / natural }] }}>
       <CosmeticThumb item={item} />
