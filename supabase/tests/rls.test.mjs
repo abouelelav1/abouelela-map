@@ -1872,6 +1872,20 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('046: the account waits for its files', () => as('authenticated', A, `select public.delete_my_account('DELETE')`));
   await db.exec(`delete from storage.objects where bucket_id = 'community-media'`);
 
+  // 056: general posts.
+  const C = '00000000-0000-0000-0000-000000005601';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${C}', '{"display_name":"Writer"}')`);
+  const say = (body, kind = 'post', u = C) => as('authenticated', u, `select public.submit_community_post('${kind}', '${body}', null, 800, 600) as id`);
+  await expectError('056: an empty post is refused', () => say('  '));
+  await expectError('056: an unknown kind is refused', () => say('hello', 'ad'));
+  await expectError('056: 1000 characters at most', () => say('x'.repeat(1001)));
+  const words = (await say('y'.repeat(900))).rows[0].id;
+  await review(words, 'approved');
+  const shown = (await feed()).find((r) => r.id === words);
+  check('056: words without a picture are published', shown?.kind === 'post' && shown.image_path === null && shown.image_width === null);
+  await expectError('056: only the author deletes it', () => as('authenticated', B, `select public.delete_my_community_post('${words}')`));
+  check('056: deleting it returns no file', (await as('authenticated', C, `select public.delete_my_community_post('${words}') as p`)).rows[0].p === null && !(await feed()).some((r) => r.id === words));
+
   const live = (url, until = `now() + interval '2 hours'`) => as('authenticated', ADMIN, `insert into public.live_streams (creator_name, platform, stream_url, live_until) values ('Test channel', 'youtube', '${url}', ${until})`);
   await live('https://www.youtube.com/watch?v=abcdefghijk');
   await live('https://www.youtube.com/watch?v=abcdefghijl', `now() - interval '1 minute'`);

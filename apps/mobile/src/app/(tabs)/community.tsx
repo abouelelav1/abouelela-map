@@ -80,7 +80,7 @@ export default function CommunityScreen() {
     switch (tab) {
       case 'patch':
         return [{ type: 'patchAll' }];
-      case 'comics':
+      case 'posts':
         return [...status(feed.query, posts.length, 'posts'), ...posts];
       case 'videos': {
         const list = guides.items.filter((g) => heroFilter === 'all' || g.heroId === heroFilter);
@@ -120,7 +120,7 @@ export default function CommunityScreen() {
     if (item.state === 'error') return <ErrorState onRetry={() => void (item.key === 'heroes' ? heroes.refetch() : reload())} />;
     switch (item.key) {
       case 'posts':
-        return <EmptyState icon="images-outline" title={isAr ? 'لسه مفيش كوميكس' : 'No comics yet'} message={isAr ? 'ابعت أول كوميكس، وهينزل هنا بعد المراجعة.' : 'Send the first one. It appears here after review.'} actionLabel={isAr ? 'ابعت كوميكس' : 'Send a comic'} onAction={create} />;
+        return <EmptyState icon="images-outline" title={isAr ? 'لسه مفيش منشورات' : 'No posts yet'} message={isAr ? 'اكتب أول منشور، وهينزل هنا بعد المراجعة.' : 'Write the first one. It appears here after review.'} actionLabel={isAr ? 'اكتب منشور' : 'Write a post'} onAction={create} />;
       case 'videos':
         return <EmptyState icon="logo-youtube" title={isAr ? 'لسه مفيش شروحات' : 'No videos yet'} message={isAr ? 'بنختار شروحات كويسة لكل بطل. لحد ما تنزل، افتح صفحة البطل ودوّر على شرحه.' : 'We are picking good videos for each hero. Until then, open a hero and search for a guide.'} actionLabel={isAr ? 'اختار بطل' : 'Choose a hero'} onAction={() => setTab('heroes')} />;
       case 'live':
@@ -172,18 +172,18 @@ export default function CommunityScreen() {
           onViewableItemsChanged={({ viewableItems }) => see(viewableItems.flatMap((v) => (v.item.type === 'post' ? [v.item.post] : [])))}
           onEndReachedThreshold={0.6}
           onEndReached={() => {
-            if ((tab === 'all' || tab === 'comics') && feed.query.hasNextPage && !feed.query.isFetchingNextPage) void feed.query.fetchNextPage();
+            if ((tab === 'all' || tab === 'posts') && feed.query.hasNextPage && !feed.query.isFetchingNextPage) void feed.query.fetchNextPage();
           }}
           ListFooterComponent={feed.query.isFetchingNextPage ? <ActivityIndicator color={colors.goldHighlight} style={styles.footer} /> : null}
           refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.goldHighlight} colors={[colors.gold]} progressBackgroundColor={colors.surface} />}
         />
-        {(tab === 'all' || tab === 'comics') && items.some((i) => i.type === 'post') ? (
-          <Pressable onPress={create} accessibilityRole="button" accessibilityLabel={isAr ? 'ابعت كوميكس جديد' : 'Send a new comic'} style={({ pressed }) => [styles.fab, pressed && styles.pressed]}>
+        {(tab === 'all' || tab === 'posts') && items.some((i) => i.type === 'post') ? (
+          <Pressable onPress={create} accessibilityRole="button" accessibilityLabel={isAr ? 'اكتب منشور جديد' : 'Write a new post'} style={({ pressed }) => [styles.fab, pressed && styles.pressed]}>
             <LinearGradient colors={gradients.forgedGold} style={StyleSheet.absoluteFill} />
             <View>
               <Plus size={20} color={tactical.gunmetalDeep} strokeWidth={3} />
             </View>
-            <Text style={styles.fabText}>{isAr ? 'كوميكس' : 'Comic'}</Text>
+            <Text style={styles.fabText}>{isAr ? 'منشور' : 'Post'}</Text>
           </Pressable>
         ) : null}
       </SafeAreaView>

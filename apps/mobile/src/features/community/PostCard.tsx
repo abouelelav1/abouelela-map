@@ -25,7 +25,7 @@ import { showCommunityError, showSampleNote } from './actions';
 import { useDeletePost, useToggleLike } from './hooks';
 import { RoleTag, SampleTag } from './parts';
 
-/** One comic or meme. `full` is the post's own page: the whole picture and no link to itself. */
+/** One post: words, a picture, or both. `full` is the post's own page: the whole picture and no link to itself. */
 export const PostCard = memo(function PostCard({ post, full = false, onDeleted }: { post: CommunityPost; full?: boolean; onDeleted?: () => void }) {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
@@ -37,9 +37,11 @@ export const PostCard = memo(function PostCard({ post, full = false, onDeleted }
   const [now] = useState(() => Date.now());
   const sample = isSample(post.id);
   const { author } = post;
-  const art = communitySampleArt[post.imagePath];
-  const uri = sample ? null : communityImageUrl(post.imagePath);
-  const kind = post.kind === 'comic' ? (isAr ? 'كوميكس' : 'Comic') : isAr ? 'ميم' : 'Meme';
+  const art = post.imagePath ? communitySampleArt[post.imagePath] : undefined;
+  const uri = sample || !post.imagePath ? null : communityImageUrl(post.imagePath);
+  const kind = isAr ? 'منشور' : 'Post';
+  const width = post.imageWidth ?? 2;
+  const height = post.imageHeight ?? 1;
 
   /** Runs for signed-in players on a real post; explains itself otherwise. */
   const guard = (fn: () => void) => () => {
@@ -64,18 +66,18 @@ export const PostCard = memo(function PostCard({ post, full = false, onDeleted }
     }
   };
   const onDelete = async () => {
-    const ok = await confirmAction(isAr ? 'تمسح المنشور ده بصورته وتعليقاته؟ مش هينفع ترجّعه.' : 'Delete this post, its picture and comments? This cannot be undone.', { confirm: isAr ? 'امسح' : 'Delete', cancel: isAr ? 'إلغاء' : 'Cancel' });
+    const ok = await confirmAction(isAr ? 'تمسح المنشور ده وتعليقاته؟ مش هينفع ترجّعه.' : 'Delete this post and its comments? This cannot be undone.', { confirm: isAr ? 'امسح' : 'Delete', cancel: isAr ? 'إلغاء' : 'Cancel' });
     if (ok) remove.mutate(post.id, { onSuccess: onDeleted, onError: (e) => showCommunityError(e, isAr) });
   };
 
-  const picture = broken || (!art && !uri) ? (
+  const picture = !post.imagePath ? null : broken || (!art && !uri) ? (
     <View style={[styles.broken, { aspectRatio: 2 }]}>
       <Text style={styles.meta}>{isAr ? 'الصورة مش متاحة' : 'Picture unavailable'}</Text>
     </View>
   ) : (
     <Image
       source={art ?? { uri: uri! }}
-      style={[styles.image, { aspectRatio: full ? post.imageWidth / post.imageHeight : cardRatio(post.imageWidth, post.imageHeight) }]}
+      style={[styles.image, { aspectRatio: full ? width / height : cardRatio(width, height) }]}
       contentFit="cover"
       contentPosition="top"
       transition={180}
@@ -124,12 +126,14 @@ export const PostCard = memo(function PostCard({ post, full = false, onDeleted }
       </View>
 
       {post.body ? (
-        <Text style={styles.body} numberOfLines={full ? undefined : 4}>
-          {splitHashtags(post.body).map((part, i) => (part.tag ? <Text key={i} style={styles.hashtag}>{part.text}</Text> : part.text))}
-        </Text>
+        <Pressable onPress={open} disabled={full} accessibilityRole={full ? undefined : 'button'}>
+          <Text style={styles.body} numberOfLines={full ? undefined : picture ? 4 : 8}>
+            {splitHashtags(post.body).map((part, i) => (part.tag ? <Text key={i} style={styles.hashtag}>{part.text}</Text> : part.text))}
+          </Text>
+        </Pressable>
       ) : null}
 
-      {full ? <View style={styles.frame}>{picture}</View> : (
+      {!picture ? null : full ? <View style={styles.frame}>{picture}</View> : (
         <Pressable onPress={open} accessibilityRole="button" accessibilityLabel={isAr ? 'افتح المنشور' : 'Open post'} style={styles.frame}>
           {picture}
         </Pressable>

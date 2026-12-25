@@ -87,3 +87,6 @@ We work as a full product team building a flagship commercial product: Egypt fir
 2. Never leave placeholder screens, `TODO` stubs, or broken imports.
 3. Before finishing a task, run `npm run typecheck`, the unit tests and `npm run test:db`, and fix every failure. CI (`.github/workflows/ci.yml`) runs the same checks on every push and PR.
 4. Mark the completed task as `[x]` in `ROADMAP.md`, append a concise summary to `PROGRESS.md`, and run `git add -A && git commit -m "feat: <task title>"`.
+
+## Community (owner decision 2026-12-25)
+- The community is for general posts (words, pictures, or both), not only comics. Every post is reviewed before it is public.

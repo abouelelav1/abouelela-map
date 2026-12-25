@@ -1,15 +1,18 @@
-import { communityPostSchema, liveStreamSchema, youtubeGuideSchema, type CommunityPost, type CommunityRole, type LiveStream, type YouTubeGuide } from '@abouelela/shared';
+import { POST_BODY_MIN, communityPostSchema, liveStreamSchema, youtubeGuideSchema, type CommunityPost, type CommunityRole, type LiveStream, type YouTubeGuide } from '@abouelela/shared';
 
 export const COMMUNITY_TABS = [
   { key: 'all', ar: 'الكل', en: 'All' },
   { key: 'patch', ar: 'الباتش', en: 'Patch' },
-  { key: 'comics', ar: 'كوميكس وميمز', en: 'Comics & memes' },
+  { key: 'posts', ar: 'المنشورات', en: 'Posts' },
   { key: 'videos', ar: 'شروحات يوتيوب', en: 'YouTube guides' },
   { key: 'live', ar: 'لايفات', en: 'Live' },
   { key: 'heroes', ar: 'أدلة الأبطال', en: 'Hero guides' },
 ] as const;
 export type CommunityTab = (typeof COMMUNITY_TABS)[number]['key'];
 export const isCommunityTab = (v: unknown): v is CommunityTab => COMMUNITY_TABS.some((t) => t.key === v);
+
+/** A post can go when it has a picture, or a few words. */
+export const canSendPost = (body: string, hasImage: boolean): boolean => hasImage || body.trim().length >= POST_BODY_MIN;
 
 type Row = Record<string, unknown>;
 const rows = (data: unknown): Row[] => (Array.isArray(data) ? data.filter((r): r is Row => typeof r === 'object' && r !== null) : []);
@@ -74,7 +77,7 @@ export type MyPostStatus = 'pending' | 'approved' | 'rejected' | 'removed';
 export interface MyPost {
   id: string;
   body: string;
-  imagePath: string;
+  imagePath: string | null;
   status: MyPostStatus;
   note: string | null;
   createdAt: string;
@@ -82,8 +85,8 @@ export interface MyPost {
 export function parseMyPosts(data: unknown): MyPost[] {
   return rows(data).flatMap((r) => {
     const status = (['pending', 'approved', 'rejected', 'removed'] as const).find((s) => s === r.status);
-    return typeof r.id === 'string' && typeof r.image_path === 'string' && status
-      ? [{ id: r.id, body: String(r.body ?? ''), imagePath: r.image_path, status, note: typeof r.review_note === 'string' ? r.review_note : null, createdAt: String(r.created_at ?? '') }]
+    return typeof r.id === 'string' && status
+      ? [{ id: r.id, body: String(r.body ?? ''), imagePath: typeof r.image_path === 'string' ? r.image_path : null, status, note: typeof r.review_note === 'string' ? r.review_note : null, createdAt: String(r.created_at ?? '') }]
       : [];
   });
 }
@@ -143,7 +146,7 @@ export const COMMUNITY_ERRORS: Record<CommunityErrorCode, { ar: string; en: stri
   muted: { ar: 'النشر متوقف عندك مؤقتاً. السبب في الإشعارات.', en: 'Posting is paused for you. See your notifications.' },
   limit: { ar: 'وصلت للحد اليومي. جرّب بكرة.', en: 'You reached the daily limit. Try tomorrow.' },
   not_found: { ar: 'المنشور ده مبقاش موجود.', en: 'This post is no longer available.' },
-  permission: { ar: 'اسمح للتطبيق يفتح الصور عشان تختار الكوميكس.', en: 'Allow photo access to choose your comic.' },
+  permission: { ar: 'اسمح للتطبيق يفتح الصور عشان تختار الصورة.', en: 'Allow photo access to choose a picture.' },
   too_large: { ar: 'الصورة أكبر من 5 ميجا أو أبعادها مش مناسبة.', en: 'The picture is over 5 MB or its size does not fit.' },
   bad_type: { ar: 'اختار صورة JPG أو PNG أو WebP.', en: 'Choose a JPG, PNG or WebP picture.' },
   upload_failed: { ar: 'معرفناش نرفع الصورة. جرّب تاني.', en: 'Could not upload the picture. Try again.' },
