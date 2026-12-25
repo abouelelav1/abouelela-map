@@ -96,6 +96,8 @@ export type LfgFormError =
   | 'bad_note';
 
 export type LfgActionError =
+  | 'posting_muted'
+  | 'posting_limit'
   | 'offline'
   | 'signed_out'
   | 'verification_required'
@@ -179,6 +181,8 @@ export function mapLfgError(error: { message?: string | null } | null | undefine
   if (!msg) return 'unknown';
   if (msg.includes('network') || msg.includes('fetch') || msg.includes('offline')) return 'offline';
   if (msg.includes('sign in required')) return 'signed_out';
+  if (msg.includes('posting muted')) return 'posting_muted';
+  if (msg.includes('daily posting limit')) return 'posting_limit';
   if (msg.includes('active seasonal verification required')) return 'verification_required';
   if (msg.includes('only the team captain')) return 'captain_only';
   if (msg.includes('active lfg post limit')) return 'post_limit_reached';

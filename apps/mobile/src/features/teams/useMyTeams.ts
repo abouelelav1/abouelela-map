@@ -18,6 +18,8 @@ const FORM_ERRORS: Record<TeamFormError, { ar: string; en: string }> = {
 };
 
 const ACTION_ERRORS: Record<TeamActionError, { ar: string; en: string }> = {
+  posting_muted: { ar: 'النشر متوقف على حسابك مؤقتاً. التفاصيل في الإشعارات، وتقدر تكلم الدعم.', en: 'Posting is paused on your account. See your notifications or contact Support.' },
+  posting_limit: { ar: 'وصلت لحد النشر النهارده. جرّب بكرة.', en: 'You reached the daily posting limit. Try again tomorrow.' },
   offline: { ar: 'محتاج اتصال بالإنترنت لتنفيذ العملية.', en: 'Internet connection is required.' },
   signed_out: { ar: 'سجل الدخول أولاً.', en: 'Please sign in first.' },
   verification_required: { ar: 'مطلوب توثيق حسابك الموسمي (90 يوم) لإنشاء فريق أو الانضمام.', en: 'Active 90-day verification is required.' },

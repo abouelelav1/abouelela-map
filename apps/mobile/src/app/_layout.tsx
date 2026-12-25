@@ -22,6 +22,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GameDataProvider } from '@/db';
 import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
 import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
+import { CrashScreen } from '@/features/system/CrashScreen';
 import { PushBridge } from '@/features/notifications/PushBridge';
 import { detectDeviceLocale, initI18n, isRTLLocale } from '@/i18n';
 import { applyLayoutDirection } from '@/lib/direction';
@@ -139,5 +140,8 @@ function RootLayout() {
 }
 
 const styles = StyleSheet.create({ root: { flex: 1, backgroundColor: colors.background } });
+
+/** Expo Router shows this instead of closing when any screen throws. */
+export { CrashScreen as ErrorBoundary };
 
 export default wrapRoot(RootLayout);

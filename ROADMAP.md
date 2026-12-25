@@ -51,7 +51,7 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [ ] 1.6 Monitoring & backups (**owner 2026-12-19: Google Drive backup moved to the very end of the plan**): error / latency alerts; **owner decision 2026-12-19: daily database backup to the owner's Google Drive** (scheduled CI job, `pg_dump` → Drive) until revenue pays for Supabase Pro; restore tested.
   - [x] 1.6a Daily snapshot inside the database (migration 037, 7 days, restore tested live). Covers mistakes, **not** the loss of the Supabase project.
   - [ ] 1.6b Encrypted daily copy outside Supabase (Google Drive); workflow and restore script are ready and tested on a sample database; needs the owner to enter the secrets on GitHub. Storage files are not covered yet either.
-  - [ ] 1.6c Error / latency alerts.
+  - [x] 1.6c Hourly self-check warns super admins in the app and on the dashboard (migration 044); app errors go to Sentry, which e-mails the owner.
 - [x] 1.7 RLS / permissions / security review of every table plus common attack tests (see `SECURITY_REVIEW.md`).
 - [x] 1.8 Admin & operations (start): users page (search, suspend, history) and app statistics, plus owner-requested gifts: add / deduct Coins and XP, free cosmetics, hand-awarded achievements, profile edits.
 
@@ -70,6 +70,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 - [x] 3.2 No-show (forfeit after a grace period), rescheduling, withdrawal, disputes and refereeing.
 - [x] 3.3 Results log and verification: proof image, both sides confirm, referee decision, full tournament change history.
 - [ ] 3.4 Realtime seats / match status / results; double elimination.
+  - [x] 3.4a Open tournament screens refresh by themselves when seats, status or results change (migration 044).
+  - [ ] 3.4b Double elimination.
 - [ ] 3.5 Sponsors and prizes; Coins / XP / badge rewards through `grant_reward`; share results.
   - [x] 3.5a Coins / XP for places 1–3 paid by a super admin, sponsor on the tournament, share the result (migration 041).
   - [ ] 3.5b Badge or cosmetic rewards.
@@ -112,7 +114,8 @@ Rules from the master plan: one phase at a time; a phase closes only when its ac
 ### Phase 6 — Community & safety (safety first)
 - [ ] 6.1 Block, report, mute, content review, admin reports dashboard, posting limits, image checks.
   - [x] 6.1a Block (both ways), reports on players / LFG posts / teams with the text kept, admin reports page, real player names (migration 039).
-  - [ ] 6.1b Mute, posting limits, image checks.
+  - [x] 6.1b Posting mute and daily posting limits (migration 044).
+  - [ ] 6.1c Image checks (today: reports and admin review only).
 - [ ] 6.2 Friends (mutual follows) and follow.
 - [ ] 6.3 Find players by rank / role / main hero / language / play times; squads and friend invites.
 - [ ] 6.4 Posts, comments, reactions, pagination, realtime.

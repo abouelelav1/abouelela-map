@@ -226,6 +226,22 @@ export async function grantPro(db: SupabaseClient, userId: string, days: number,
   return error ? fail(userActionError(error)) : ok(undefined);
 }
 
+export interface PostingMute {
+  muted_until: string;
+  reason: string;
+}
+
+/** The active mute, if any. A read failure shows as none: the form below still works. */
+export async function getPostingMute(db: SupabaseClient, userId: string): Promise<PostingMute | null> {
+  const { data } = await db.from('posting_mutes').select('muted_until, reason').eq('user_id', userId).gt('muted_until', new Date().toISOString()).maybeSingle();
+  return (data as PostingMute | null) ?? null;
+}
+
+export async function setPostingMute(db: SupabaseClient, userId: string, hours: number, reason: string): Promise<UsersResult<void>> {
+  const { error } = await db.rpc('admin_set_posting_mute', { p_user_id: userId, p_hours: hours, p_reason: reason });
+  return error ? fail(userActionError(error)) : ok(undefined);
+}
+
 export async function setSuspension(
   db: SupabaseClient,
   userId: string,

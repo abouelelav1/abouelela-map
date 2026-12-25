@@ -67,7 +67,7 @@ npx eas build --platform android --profile production
 ## Push notifications & crash reporting
 1. Build a new APK after any native library change: `eas build --profile preview --platform android` (OTA cannot add native code). Also bump `expo.version` in `app.json` in the same change, so OTA updates with the new native code never reach older APKs (runtime policy `appVersion`).
 2. Push: sign in on a real phone and allow notifications; a row appears in `push_tokens`. Send a test from the admin Notifications page; tapping it opens its route.
-3. Sentry (optional until launch): create a React Native project on sentry.io, then `eas env:create --environment preview --name EXPO_PUBLIC_SENTRY_DSN --value "<dsn>" --visibility plaintext` (and `production`). Without it, crash reporting stays off.
+3. Sentry is on in installed builds (project `moba-pro/abouelela-map`; the public DSN is in `lib/sentry.ts`). Left: confirm an error from a real phone, and before launch add source maps (`SENTRY_AUTH_TOKEN` as a GitHub and EAS secret) so errors show real file names.
 
 ## Off-site backup (Google Drive)
 `.github/workflows/offsite-backup.yml` runs daily and does nothing until these repository secrets exist (GitHub → Settings → Secrets and variables → Actions). Enter them on GitHub only, never in a chat or a file in the repository.

@@ -21,6 +21,7 @@ import {
   type TournamentSummary,
 } from '@/domain/tournaments/rules';
 import { useLocale } from '@/hooks/useLocale';
+import { useLiveTournaments } from '@/features/tournaments/useLiveTournaments';
 import { fetchTournaments } from '@/services/tournaments/tournamentService';
 import { colors, fontSize, fontWeight, gradients, radius, spacing } from '@/theme';
 
@@ -63,6 +64,7 @@ export default function TournamentsListScreen() {
     { key: 'finished', label: isAr ? 'خلصت' : 'Finished' },
   ];
 
+  useLiveTournaments();
   const query = useQuery({
     queryKey: ['tournaments', 'list'],
     queryFn: fetchTournaments,

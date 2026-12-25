@@ -5,6 +5,7 @@ import { Card, RoleBadge, SectionTitle } from '@/components/ui';
 import { EmptyState } from '@/components/states';
 import { AuditList } from '@/features/audit/components/AuditList';
 import { actorNames, countAuditSince, recentAudit } from '@/features/audit/repository';
+import { OpsAlerts } from '@/features/ops/OpsAlerts';
 import { heroStats } from '@/features/heroes/domain/heroList';
 import { listHeroes } from '@/features/heroes/repository';
 import { CAPABILITIES, can } from '@/lib/auth/roles';
@@ -46,6 +47,8 @@ export default async function OverviewPage() {
         <p className="text-sm text-muted">{t.overview.welcome}</p>
         <h1 className="text-3xl font-extrabold">{t.shell.overview}</h1>
       </div>
+
+      <OpsAlerts isAr={locale === 'ar'} />
 
       <section aria-labelledby="content-stats" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">

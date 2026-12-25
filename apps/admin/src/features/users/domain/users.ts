@@ -20,6 +20,7 @@ export const USER_ACTION_ERRORS = [
   'bad_name',
   'bad_country',
   'bad_days',
+  'bad_hours',
   'bad_item',
   'admin_target',
   'paid_item',

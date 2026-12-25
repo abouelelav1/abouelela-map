@@ -7,6 +7,7 @@ import { Alert, Platform } from 'react-native';
 
 import { DETAIL_TABS, scoresForWinner, groupMatchesByRound, isGroupsFormat, playoffMatches, MAX_DISPUTE_REASON, MIN_DISPUTE_REASON, requiredWinsForBestOf, validateBestOfScore, type DetailTab, type TournamentActionError, type TournamentMatchItem } from '@/domain/tournaments/rules';
 import { useAuthSession } from '@/hooks/useAuthSession';
+import { useLiveTournaments } from '@/features/tournaments/useLiveTournaments';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
 import { confirmMatchResult, disputeMatchResult, fetchTournamentDetail, registerForTournament, reportMatchResult, TournamentActionFailure, withdrawTournamentRegistration, type EvidenceFile } from '@/services/tournaments/tournamentService';
@@ -53,6 +54,8 @@ export function useTournamentDetail(tournamentId: string) {
   const [scoreB, setScoreB] = useState('0');
   const [disputeReason, setDisputeReason] = useState('');
   const [evidence, setEvidence] = useState<EvidenceFile | null>(null);
+
+  useLiveTournaments(tournamentId);
 
   const detailQuery = useQuery({
     queryKey: ['tournaments', 'detail', tournamentId, userId],
