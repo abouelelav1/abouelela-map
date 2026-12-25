@@ -25,6 +25,7 @@ import { LoreTab, OfficialMatchups, OfficialStatsCard, PanelTitle, PatchChangeCa
 import { useHeroSkins, useOfficialHero } from '@/features/hero/officialHooks';
 import { heroGuideScore } from '@/features/hero/score';
 import { SkillsTab } from '@/features/hero/SkillsTab';
+import { MasteryTab } from '@/features/mastery/MasteryTab';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -36,6 +37,7 @@ import { fontFamilyFor } from '@/theme/typography';
 
 const TABS = [
   { key: 'overview', ar: 'نظرة عامة', en: 'Overview' },
+  { key: 'mastery', ar: 'خطة الاحتراف', en: 'Mastery' },
   { key: 'lore', ar: 'القصة', en: 'Lore' },
   { key: 'skills', ar: 'المهارات', en: 'Skills' },
   { key: 'skins', ar: 'الاسكنز', en: 'Skins' },
@@ -81,6 +83,7 @@ export default function HeroDetailScreen() {
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/heroes'));
   const openHero = (heroId: string) => router.push({ pathname: '/hero/[id]', params: { id: heroId } });
+  const openPlan = (heroId: string) => router.push({ pathname: '/hero/[id]', params: { id: heroId, section: 'mastery' } });
   const changeTab = (next: Tab) => {
     if (Platform.OS !== 'web') void Haptics.selectionAsync();
     setTab(next);
@@ -130,6 +133,7 @@ export default function HeroDetailScreen() {
               <HeroGuideCard hero={h} />
             </View>
           ) : null}
+          {tab === 'mastery' ? <MasteryTab hero={h} onOpenHero={openPlan} /> : null}
           {tab === 'lore' ? <LoreTab hero={h} isAr={isAr} onOpenHero={openHero} /> : null}
           {tab === 'skills' ? <SkillsTab hero={h} /> : null}
           {tab === 'skins' ? <SkinsTab hero={h} isAr={isAr} /> : null}

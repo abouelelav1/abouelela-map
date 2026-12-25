@@ -124,6 +124,11 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 4D.2 Skill quiz (pictures and data are in the app).
 - [ ] 4D.3 Guess the voice: needs our own recordings; Moonton's voice lines are not ours to use.
 
+### Phase 4E — Hero mastery plans (owner request 2026-12-25)
+- [x] 4E.1 `HeroMasterySchema`, check script, 10 heroes (Tigreal, Franco, Chou, Saber, Gusion, Ling, Eudora, Angela, Miya, Lesley) and the "خطة الاحتراف" tab.
+- [ ] 4E.2 A pro player reviews the 10 plans (`expertReviewed`), then the other heroes.
+- [ ] 4E.3 Level test per hero (phase 5): turn on the button in the tab.
+
 ### Phase 4C — Protection and income (owner request 2026-12-25)
 - [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
 - [ ] 4C.2 Private repository; hardened Android build tested on a phone.

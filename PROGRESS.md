@@ -504,3 +504,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - `scripts/make-hero-shadows.py` puts the 133 shadows on 4 sheets made from the bundled portraits: an over-the-air update may hold at most 1000 files, and `updateLimit.test.ts` now checks it. Icons are drawn in `features/arcade/art.tsx`.
 - Admin `/arcade`: daily limits, wheel chances, last 7 days, and how fast a player can buy the whole Coins shop.
 - Played through in the web preview (AR + EN) against a mock server. Not tested on a real phone.
+
+## 2026-12-25 — Hero mastery plans
+- Shared: `packages/shared/src/mastery.ts` (schema, `checkMasteryFile`, `masteryProgress`) and `seed/hero-mastery.json` with 10 heroes, 37 combos and 70 drills, AR + EN.
+- To add a hero: `npm run mastery:new -- <hero>` prints an empty plan, fill it in the JSON, then `npm run validate-seed` (CI runs it too). It checks the hero, role, lane, skills and spells against the game data, all four levels, both languages, and that no sentence is copied from another plan. A plan must be looked at again when its hero moves to another patch.
+- App: a "خطة الاحتراف" tab on the hero page (`features/mastery/`). Ticked drills stay on the phone per account; a level opens when the ones below it are done. Heroes without a plan show the ready ones. No new native package, no new asset files.
+- The text is our own editorial, written from the skill data in the app. `expertReviewed` is false for all ten and the tab says so.
+- The level-test button is shown disabled until phase 5.
+- Checked in the web preview (AR + EN). Not tested on a real phone.
