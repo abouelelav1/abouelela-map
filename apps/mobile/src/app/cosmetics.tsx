@@ -77,7 +77,7 @@ export default function StyleShopScreen() {
   const ownedList = useMemo(() => owned.data ?? [], [owned.data]);
   const coins = wallet.data?.coinsBalance ?? null;
   const stateOf = (item: CosmeticItem) => itemState(item, { owned: ownedList, progress: null, coins: coins ?? 0 });
-  const items = useMemo(() => shopItems(catalogue.data ?? [], tab, gender), [catalogue.data, tab, gender]);
+  const items = useMemo(() => shopItems(catalogue.data ?? [], tab, gender, new Set(ownedList.map((o) => o.cosmeticId))), [catalogue.data, tab, gender, ownedList]);
   // Follow the catalogue, so a refreshed price also updates the buy button.
   const selected = picked ? (catalogue.data?.find((i) => i.id === picked.id) ?? picked) : null;
 

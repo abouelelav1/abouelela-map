@@ -7,8 +7,10 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, RadialGradient, St
 
 import { localAsset, type AssetSource } from '@/assets';
 import { GearSprite } from '@/components/avatar/GearSprite';
-import { FRAME_BOX, fitFrame, type FrameFit } from '@/domain/cosmetics/frameFit';
+import { FRAME_BOX, fitFrame, fitOrnate, isOrnate, type FrameFit } from '@/domain/cosmetics/frameFit';
 import { colors } from '@/theme';
+
+import { AnimatedAvatarBorder, type BorderIntensity } from './AnimatedAvatarBorder';
 
 const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
 
@@ -18,6 +20,8 @@ interface AvatarFrameProps {
   rarity?: CosmeticRarity;
   /** Cosmetic slug: a bundled `assets/images/borders/<slug>.png` replaces the drawn frame. */
   slug?: string | null;
+  /** `compact` in lists: moving frames stand still. */
+  intensity?: BorderIntensity;
   children: ReactNode;
 }
 
@@ -27,6 +31,7 @@ interface AvatarFrameProps {
  * ring on the UI thread (Reanimated), so the avatar itself never re-renders.
  */
 export function AvatarFrame(props: AvatarFrameProps) {
+  if (isOrnate(props.config?.art)) return <MovingFrame {...props} art={props.config!.art!} />;
   const image = localAsset('border', props.slug);
   if (image === null && props.config?.shape === 'square') return <SquareFrame {...props} config={props.config} />;
   return image !== null ? <ImageFrame {...props} image={image} /> : <DrawnFrame {...props} />;
@@ -40,6 +45,19 @@ function SquareFrame({ size, children, config, rarity = 'common' }: AvatarFrameP
     <FittedFrame outer={outer} fit={fit} corner={fit.photo * 0.08} glow={config.glow} art={<GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={fit.art} />}>
       {children}
     </FittedFrame>
+  );
+}
+
+/** Moving frame: the round photo sits under it, in the middle of its opening. */
+function MovingFrame({ size, children, art, intensity }: AvatarFrameProps & { art: string }) {
+  const fit = fitOrnate(art, size * FRAME_BOX);
+  return (
+    <View style={{ width: fit.art, height: fit.art, direction: 'ltr' }}>
+      <View style={[styles.avatar, { width: fit.photo, height: fit.photo, borderRadius: fit.photo / 2, top: fit.top, left: fit.left }]}>{children}</View>
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <AnimatedAvatarBorder art={art} size={fit.art} intensity={intensity} />
+      </View>
+    </View>
   );
 }
 

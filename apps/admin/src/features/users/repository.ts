@@ -2,6 +2,7 @@ import 'server-only';
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import type { PicturedItem } from '@/features/shop/domain/list';
 import type { Localized } from '@/lib/forms';
 
 import { USERS_PAGE_SIZE, userActionError, type UserActionError, type UserFilter } from './domain/users';
@@ -104,8 +105,18 @@ export interface CatalogOption {
   hint: string;
 }
 
+/** A cosmetic as the gift list shows it. */
+export interface GiftItem extends PicturedItem {
+  id: string;
+  name_ar: string;
+  name_en: string;
+  price_coins: number | null;
+  price_egp: number | null;
+  is_active: boolean;
+}
+
 export interface UserCatalogs {
-  cosmetics: (CatalogOption & { nameAr: string; nameEn: string })[];
+  cosmetics: GiftItem[];
   achievements: (CatalogOption & { titleAr: string; titleEn: string })[];
 }
 
@@ -144,23 +155,16 @@ export async function loadGiftCatalogs(db: SupabaseClient): Promise<UsersResult<
   const [cRes, aRes] = await Promise.all([
     db
       .from('cosmetic_items')
-      .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp')
+      .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,is_active,preview_config_json')
       .is('deleted_at', null)
       .order('sort_order', { ascending: true }),
     db.from('achievements').select('id,slug,title,coins_reward,xp_reward').eq('is_active', true).order('sort_order', { ascending: true }),
   ]);
   if (cRes.error) return fail(userActionError(cRes.error));
   if (aRes.error) return fail(userActionError(aRes.error));
-  type C = { id: string; slug: string; type: string; name_ar: string; name_en: string; rarity: string; price_coins: number | null; price_egp: number | null };
   type A = { id: string; slug: string; title: Localized; coins_reward: number; xp_reward: number };
   return ok({
-    cosmetics: ((cRes.data ?? []) as C[]).map((c) => ({
-      id: c.id,
-      label: `${c.name_ar} · ${c.name_en}`,
-      hint: `${c.type} · ${c.rarity}${c.price_coins != null ? ` · ${c.price_coins} Coins` : ''}${c.price_egp != null ? ` · ${c.price_egp} EGP` : ''}`,
-      nameAr: c.name_ar,
-      nameEn: c.name_en,
-    })),
+    cosmetics: (cRes.data ?? []) as unknown as GiftItem[],
     achievements: ((aRes.data ?? []) as A[]).map((a) => ({
       id: a.id,
       label: `${a.title.ar} · ${a.title.en}`,
@@ -191,9 +195,10 @@ export async function adjustWallet(
   return ok({ coinsDelta: row.coins_delta, xpDelta: row.xp_delta });
 }
 
-export async function grantCosmetic(db: SupabaseClient, userId: string, cosmeticId: string, reason: string): Promise<UsersResult<boolean>> {
-  const { data, error } = await db.rpc('admin_grant_cosmetic', { p_user_id: userId, p_cosmetic_id: cosmeticId, p_reason: reason });
-  return error ? fail(userActionError(error)) : ok(data === true);
+/** Gives all the items or none; answers with the ids that were new to the player. */
+export async function grantCosmetics(db: SupabaseClient, userId: string, cosmeticIds: string[], reason: string): Promise<UsersResult<string[]>> {
+  const { data, error } = await db.rpc('admin_grant_cosmetics', { p_user_id: userId, p_cosmetic_ids: cosmeticIds, p_reason: reason });
+  return error ? fail(userActionError(error)) : ok((data ?? []) as string[]);
 }
 
 export async function revokeCosmetic(db: SupabaseClient, userId: string, cosmeticId: string, reason: string): Promise<UsersResult<boolean>> {

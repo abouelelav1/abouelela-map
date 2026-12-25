@@ -33,6 +33,14 @@ const ROUND: Readonly<Record<string, Opening>> = {
   'mythic-gold': [0.208, 0.209, 0.791, 0.791],
   'polished-steel': [0.159, 0.16, 0.84, 0.84],
 };
+/**
+ * Moving frames with tall ornaments, by art name: the photo's diameter and centre as shares of the picture,
+ * and the picture's side as a share of a usual frame's box. The picture gets that whole room, so it covers no text.
+ */
+const ORNATE: Readonly<Record<string, { photo: number; x: number; y: number; side: number }>> = {
+  border_queen_of_ice: { photo: 0.56, x: 0.5, y: 0.48, side: 1.1 },
+  border_admin: { photo: 0.43, x: 0.5, y: 0.48, side: 1.16 },
+};
 /** A picture an admin uploaded: nothing is known about it. */
 const UNKNOWN: Opening = [0.15, 0.15, 0.85, 0.85];
 
@@ -52,7 +60,8 @@ export interface FrameFit {
   top: number;
 }
 
-export const hasOpening = (art: string | null | undefined): boolean => Object.hasOwn(SQUARE, art ?? '') || Object.hasOwn(ROUND, art ?? '');
+export const isOrnate = (art: string | null | undefined): boolean => Object.hasOwn(ORNATE, art ?? '');
+export const hasOpening = (art: string | null | undefined): boolean => isOrnate(art) || Object.hasOwn(SQUARE, art ?? '') || Object.hasOwn(ROUND, art ?? '');
 
 /** Places photo and border in a box of `outer`. `art` is the square border's art name or the round one's slug. */
 export function fitFrame(art: string | null | undefined, outer: number): FrameFit {
@@ -60,4 +69,12 @@ export function fitFrame(art: string | null | undefined, outer: number): FrameFi
   const open = Math.max(r - l, b - t);
   const side = (outer * TARGET) / open;
   return { photo: outer * TARGET * UNDER, art: side, left: outer / 2 - ((l + r) / 2) * side, top: outer / 2 - ((t + b) / 2) * side };
+}
+
+/** A moving frame's picture is the whole box; `left` and `top` place the photo in it. */
+export function fitOrnate(art: string, outer: number): FrameFit {
+  const o = ORNATE[art]!;
+  const side = outer * o.side;
+  const photo = side * o.photo;
+  return { photo, art: side, left: o.x * side - photo / 2, top: o.y * side - photo / 2 };
 }

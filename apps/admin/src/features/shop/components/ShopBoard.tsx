@@ -10,10 +10,11 @@ import { cx } from '@/components/ui';
 import { paginate } from '@/lib/paging';
 
 import { toggleShopItemAction, type ShopActionState } from '../actions';
-import { activeFilters, listShop, NO_FILTERS, PAGE_SIZES, pictureOf, shopStats, SORTS, TABS, type ShopFilters, type Sort, type Tab } from '../domain/list';
+import { activeFilters, listShop, NO_FILTERS, PAGE_SIZES, shopStats, SORTS, TABS, type ShopFilters, type Sort, type Tab } from '../domain/list';
 import { PRICE_KINDS } from '../domain/shop';
 import { ERRORS, PRICES, RARITIES, TYPES, UNLOCKS, type Pair } from '../labels';
 import type { ShopItemRow } from '../repository';
+import { ItemPicture as Picture } from './ItemPicture';
 import { ShopEditor } from './ShopEditor';
 
 const TAB_LABELS: Record<Tab, Pair> = { all: ['الكل', 'All'], skin: ['السكنات', 'Skins'], avatar_border: ['إطارات الصورة', 'Frames'], nameplate: ['شرائط الاسم', 'Nameplates'], badge: ['الشارات', 'Badges'] };
@@ -40,25 +41,6 @@ const priceText = (i: ShopItemRow, isAr: boolean): string => {
   if (i.unlock) return `${UNLOCKS[i.unlock.kind]?.[isAr ? 0 : 1] ?? ''} ${i.unlock.value}`;
   return isAr ? 'مكافأة بس' : 'Reward only';
 };
-
-/** The item's own picture; its colours when it has none or the picture does not load. */
-function Picture({ item, small }: { item: ShopItemRow; small?: boolean }) {
-  const src = pictureOf(item);
-  const [failed, setFailed] = useState<string | null>(null);
-  const p = item.preview_config_json;
-  if (src && failed !== src) {
-    const wide = item.type === 'profile_theme' || item.type === 'banner';
-    return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailed(src)} className={cx('size-full', wide ? 'object-cover' : small ? 'object-contain' : 'object-contain p-2')} />;
-  }
-  const colours = p.stops?.length ? p.stops : ['#2A2444', '#141222'];
-  return (
-    <span aria-hidden className="flex size-full items-center justify-center">
-      <span className={cx('flex items-center justify-center rounded-lg px-3 font-bold', small ? 'size-9 text-xs' : 'h-16 min-w-24 text-xl')} style={{ background: `linear-gradient(135deg, ${colours.join(', ')})`, color: p.textColor ?? '#fff' }}>
-        {p.textColor || item.type === 'name_style' ? 'Aa' : ''}
-      </span>
-    </span>
-  );
-}
 
 interface RowProps {
   item: ShopItemRow;

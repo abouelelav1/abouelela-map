@@ -665,3 +665,13 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Privacy text** says who sees what, and when.
 - **Checked:** all five checks with 29 new database tests; web build in Arabic and English with a mocked server. Not tested on a phone.
 - **Next:** chat, with one "message request" from someone who does not follow you (owner decision 2026-12-25).
+
+## Two moving frames, and many gifts at once (2026-12-25, owner request)
+- **Frames:** `border-queen-of-ice` (SSSR) and `border-admin`, drawn by `AnimatedAvatarBorder` from the owner's animated WebP. `intensity="compact"` (lists), reduced motion, light effects and hidden screens show the still picture. The frame takes its whole room, so it covers no text.
+- **Ids:** the database allows dashes only in a slug, so `border_queen_of_ice` and `border_admin` are the art names and the slugs use dashes.
+- **Photo:** same centre as the owner's spec (50% across, 48% down). 56% wide in Queen of Ice instead of 50%, which left a dark gap at the sides; 43% in ADMIN.
+- **ADMIN is for the team only:** the database refuses it to players, the shop hides it from them, and it goes with the admin role. Today's admins receive it. White patches left in its picture were removed.
+- **Queen of Ice has no price yet:** it is a gift or a prize until the owner sets one in the shop page.
+- **Gifts:** the player's page has a list of pictures with search and types. `admin_grant_cosmetics` gives all the chosen items or none, and the player gets one notification.
+- **Migration 059** before the merge. JavaScript and pictures only (927 of 930), so OTA to 1.2.0 is enough.
+- **Checked:** all five checks; both frames in the web build (AR, EN, reduced motion); the gift list in a local dashboard with made-up data. Not tested on a phone.

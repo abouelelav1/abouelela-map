@@ -3,6 +3,8 @@ import { describe, it } from 'node:test';
 
 import {
   cosmeticGiftPayload,
+  cosmeticGiftsPayload,
+  parseGiftIds,
   isIdempotencyKey,
   normalizeQuery,
   pageCount,
@@ -100,6 +102,22 @@ describe('admin users domain', () => {
     assert.equal(userActionError({ code: 'P0002', message: 'user not found' }), 'not_found');
     assert.equal(userActionError({ message: 'fetch failed' }), 'network');
     assert.equal(userActionError(null), 'unknown');
+  });
+
+  it('reads several gifts, each once', () => {
+    const a = '11111111-1111-4111-8111-111111111111';
+    const b = '22222222-2222-4222-8222-222222222222';
+    assert.deepEqual(parseGiftIds([a, b, a]), [a, b]);
+    for (const bad of [[], ['x'], [a, null], Array.from({ length: 101 }, (_, i) => `11111111-1111-4111-8111-${String(i).padStart(12, '0')}`)]) assert.equal(parseGiftIds(bad), null);
+  });
+
+  it('sends one message for several gifts', () => {
+    const item = (n: number) => ({ name_ar: `هدية${n}`, name_en: `Gift${n}` });
+    assert.equal(cosmeticGiftsPayload([]), null);
+    assert.deepEqual(cosmeticGiftsPayload([item(1)]), cosmeticGiftPayload('هدية1', 'Gift1'));
+    const five = cosmeticGiftsPayload([1, 2, 3, 4, 5].map(item));
+    assert.match(five?.title.en ?? '', /5 gifts/);
+    assert.match(five?.body.ar ?? '', /هدية1، هدية2، هدية3 و2 كمان/);
   });
 
   it('announces gifts but not deductions', () => {

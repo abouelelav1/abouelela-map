@@ -21,7 +21,7 @@ export function CosmeticThumb({ item }: { item: CosmeticItem }) {
   switch (item.type) {
     case 'avatar_border':
       return (
-        <AvatarFrame size={64} config={item.previewConfig} slug={item.slug} rarity={item.rarity}>
+        <AvatarFrame size={64} config={item.previewConfig} slug={item.slug} rarity={item.rarity} intensity="compact">
           <UserRound size={30} color={colors.textSecondary} />
         </AvatarFrame>
       );

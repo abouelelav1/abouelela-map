@@ -2220,5 +2220,29 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('058: a deleted account frees its place', (await room()) && (await claim(C)) === 'ok');
 }
 
+// =====================================================================================
+// MOBA PRO 059: moving frames, the team's own frame, and several gifts at once
+// =====================================================================================
+{
+  const P = '00000000-0000-4000-8059-000000000001';
+  const E = '00000000-0000-4000-8059-000000000002';
+  await db.exec(`insert into auth.users (id) values ('${P}'), ('${E}'); insert into public.admin_roles (user_id, role) values ('${E}', 'content_editor')`);
+  const id = async (slug) => (await db.query(`select id from public.cosmetic_items where slug = '${slug}'`)).rows[0].id;
+  const [ice, team, dragon, plate] = [await id('border-queen-of-ice'), await id('border-admin'), await id('wave1-border-dragon'), await id('wave2-plate-void')];
+  const give = async (who, to, ids) => (await as('authenticated', who, `select public.admin_grant_cosmetics('${to}', array[${ids.map((i) => `'${i}'`).join(',')}]::uuid[], 'Gift test') as r`)).rows[0].r;
+  const has = async (who) => (await db.query(`select cosmetic_id from public.user_cosmetics where user_id = '${who}'`)).rows.map((r) => r.cosmetic_id);
+  check('059: several gifts in one call, each once', (await give(ADMIN, P, [ice, dragon, ice])).length === 2 && (await has(P)).length === 2);
+  check('059: what he has is not given again', (await give(ADMIN, P, [ice, dragon])).length === 0);
+  check('059: each gift is in the log', (await db.query(`select count(*)::int as n from public.audit_logs where table_name = 'user_cosmetics' and record_id = '${P}'`)).rows[0].n === 2);
+  await expectError('059: an empty choice is refused', () => as('authenticated', ADMIN, `select public.admin_grant_cosmetics('${P}', '{}'::uuid[], 'Gift test')`));
+  await expectError('059: editors do not give gifts', () => give(E, P, [plate]));
+  await expectError('059: players do not give gifts', () => give(P, P, [plate]));
+  await expectError('059: the ADMIN frame is refused to a player', () => give(ADMIN, P, [plate, team]));
+  check('059: and then nothing of that call is given', !(await has(P)).includes(plate));
+  check('059: a team member gets it and wears it', (await give(ADMIN, E, [team])).length === 1 && (await as('authenticated', E, `select * from public.equip_cosmetic('${team}')`)).rows[0].is_equipped === true);
+  await db.exec(`delete from public.admin_roles where user_id = '${E}'`);
+  check('059: it goes with the role', !(await has(E)).includes(team));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

@@ -22,6 +22,7 @@ export const USER_ACTION_ERRORS = [
   'bad_days',
   'bad_hours',
   'bad_item',
+  'staff_only',
   'admin_target',
   'paid_item',
   'insufficient',
@@ -177,6 +178,26 @@ export function cosmeticGiftPayload(nameAr: string, nameEn: string): Notificatio
     body: { ar: `فريق MOBA PRO هداك «${nameAr}». البسه من الكوزمتكس.`, en: `The MOBA PRO team gave you "${nameEn}". Equip it from Cosmetics.` },
     route: '/cosmetics',
   };
+}
+
+/** One message for everything that was sent together. */
+export function cosmeticGiftsPayload(items: readonly { name_ar: string; name_en: string }[]): NotificationPayload | null {
+  if (items.length === 0) return null;
+  if (items.length === 1) return cosmeticGiftPayload(items[0]!.name_ar, items[0]!.name_en);
+  const some = (names: string[], more: string) => names.slice(0, 3).join(more === 'و' ? '، ' : ', ') + (names.length > 3 ? (more === 'و' ? ` و${names.length - 3} كمان` : ` and ${names.length - 3} more`) : '');
+  return {
+    kind: 'gift',
+    title: { ar: `وصلتلك ${items.length} هدايا 🎁`, en: `You got ${items.length} gifts 🎁` },
+    body: { ar: `فريق MOBA PRO هداك: ${some(items.map((i) => i.name_ar), 'و')}. البسهم من المتجر.`, en: `The MOBA PRO team gave you: ${some(items.map((i) => i.name_en), 'and')}. Equip them from the shop.` },
+    route: '/cosmetics',
+  };
+}
+
+/** The items ticked in the gift list: valid ids, each once; null when there is none or too many. */
+export const GIFTS_MAX = 100;
+export function parseGiftIds(raw: readonly unknown[]): string[] | null {
+  const ids = [...new Set(raw)];
+  return ids.length > 0 && ids.length <= GIFTS_MAX && ids.every(isUuid) ? (ids as string[]) : null;
 }
 
 export function achievementGiftPayload(titleAr: string, titleEn: string): NotificationPayload {

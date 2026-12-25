@@ -128,6 +128,8 @@ export const cosmeticPreviewConfigSchema = z.object({
   /** Frame ornament style drawn by the client. */
   ornament: z.enum(['crown', 'circuit', 'flame', 'void', 'laurel', 'none']).optional(),
   animated: z.boolean().optional(),
+  /** For the team only: players do not see it in the shop, and the database refuses it to them. */
+  staffOnly: z.boolean().optional(),
   /** Title text colour / badge icon name. */
   textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   icon: z.string().optional(),

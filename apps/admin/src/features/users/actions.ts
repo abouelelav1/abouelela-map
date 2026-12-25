@@ -9,9 +9,10 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 import {
   achievementGiftPayload,
-  cosmeticGiftPayload,
+  cosmeticGiftsPayload,
   isIdempotencyKey,
   isUuid,
+  parseGiftIds,
   suspensionPayload,
   validateProfileEdit,
   validateReason,
@@ -19,7 +20,7 @@ import {
   validateWalletAdjust,
   walletGiftPayload,
 } from './domain/users';
-import { adjustWallet, awardAchievement, grantCosmetic, revokeCosmetic, grantPro, setPostingMute, setSuspension, updateProfile } from './repository';
+import { adjustWallet, awardAchievement, grantCosmetics, revokeCosmetic, grantPro, setPostingMute, setSuspension, updateProfile } from './repository';
 
 function go(userId: string, params: Record<string, string>): never {
   redirect(`/users/${userId}?${new URLSearchParams(params).toString()}`);
@@ -66,22 +67,22 @@ export async function adjustWalletAction(fd: FormData): Promise<void> {
   done(userId, parsed.data.coins < 0 || parsed.data.xp < 0 ? 'wallet_deducted' : 'wallet_added');
 }
 
-export async function grantCosmeticAction(fd: FormData): Promise<void> {
+export async function grantCosmeticsAction(fd: FormData): Promise<void> {
   const { userId, notify, db } = await begin(fd);
-  const cosmeticId = String(fd.get('cosmetic_id') ?? '');
-  if (!isUuid(cosmeticId)) go(userId, { error: 'bad_item' });
+  const ids = parseGiftIds(fd.getAll('cosmetic_ids'));
+  if (!ids) go(userId, { error: 'bad_item' });
   const reason = validateReason(fd.get('reason'));
   if (!reason.ok) go(userId, { error: reason.error });
 
-  const res = await grantCosmetic(db, userId, cosmeticId, reason.data);
+  const res = await grantCosmetics(db, userId, ids, reason.data);
   if (!res.ok) go(userId, { error: res.error });
-  if (!res.data) go(userId, { notice: 'already_owned' });
+  if (res.data.length === 0) go(userId, { notice: 'already_owned' });
   if (notify) {
-    const { data } = await db.from('cosmetic_items').select('name_ar,name_en').eq('id', cosmeticId).maybeSingle();
-    const item = data as { name_ar: string; name_en: string } | null;
-    if (item) await notifyPlayer(db, userId, cosmeticGiftPayload(item.name_ar, item.name_en));
+    const { data } = await db.from('cosmetic_items').select('name_ar,name_en').in('id', res.data).order('sort_order');
+    const message = cosmeticGiftsPayload((data ?? []) as { name_ar: string; name_en: string }[]);
+    if (message) await notifyPlayer(db, userId, message);
   }
-  done(userId, 'cosmetic_granted');
+  done(userId, res.data.length > 1 ? 'cosmetics_granted' : 'cosmetic_granted');
 }
 
 export async function revokeCosmeticAction(fd: FormData): Promise<void> {

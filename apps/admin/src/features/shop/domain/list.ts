@@ -63,8 +63,9 @@ export function listShop(items: readonly ShopItemRow[], f: ShopFilters, isAr: bo
 export const activeFilters = (f: ShopFilters): number => [f.rarity !== 'all', f.price !== 'all', f.status !== 'all', f.type !== 'all' && !(TABS as readonly string[]).includes(f.type)].filter(Boolean).length;
 
 const ART = new Set<string>(art);
+export type PicturedItem = Pick<ShopItemRow, 'slug' | 'type' | 'rarity' | 'preview_config_json'>;
 /** The item's own picture: an uploaded one, else the app's artwork; null when the app draws it from colours. */
-export function pictureOf(item: Pick<ShopItemRow, 'slug' | 'type' | 'rarity' | 'preview_config_json'>): string | null {
+export function pictureOf(item: PicturedItem): string | null {
   const { layerAssetUrl, art: name } = item.preview_config_json;
   if (layerAssetUrl) return layerAssetUrl;
   const usual = `${item.type === 'avatar_border' ? 'frame' : item.type}-${item.rarity}`;
