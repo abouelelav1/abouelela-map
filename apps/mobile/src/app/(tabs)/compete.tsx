@@ -264,7 +264,7 @@ export default function CompeteScreen() {
               </View>
             </View>
           </View>
-          <ChamferButton label={isAr ? 'ابدأ الدرافت الآن ➔' : 'Start the draft ➔'} onPress={() => router.push('/draft')} accessibilityLabel={t('compete.draft')} />
+          <ChamferButton label={isAr ? 'ابدأ الدرافت دلوقتي' : 'Start the draft'} onPress={() => router.push('/draft')} accessibilityLabel={t('compete.draft')} />
         </TacticalFrame>
       </Animated.View>
 

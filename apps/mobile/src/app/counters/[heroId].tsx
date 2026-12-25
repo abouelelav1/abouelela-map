@@ -64,7 +64,7 @@ export default function HeroCountersScreen() {
 
   return (
     <GradientBackground>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xxxl }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxxl }} showsVerticalScrollIndicator={false}>
         {/* Ref 03 header: artwork, gold HERO COUNTER tag, big name, top counters row */}
         <View style={[styles.banner, { paddingTop: insets.top + spacing.md }]}>
           <View style={StyleSheet.absoluteFill}>

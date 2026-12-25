@@ -110,7 +110,7 @@ export function MyMatchPanel({ tournamentId, userId, isAr, tx, opponentName }: {
   };
 
   const fmt = (iso: string | null) =>
-    iso ? new Date(iso).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+    iso ? new Date(iso).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 
   const confirmWithdraw = () =>
     showDialog(

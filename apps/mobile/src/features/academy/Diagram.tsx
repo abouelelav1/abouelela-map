@@ -7,7 +7,7 @@ import type { DiagramId } from '@/domain/academy/lessons';
 import { BUSHES, MapBoard } from './MapBoard';
 import { ac, acFont } from './theme';
 
-const INK = ac.ink;
+const INK = ac.bg;
 const GOLD = ac.gold;
 const BLUE = ac.blueLight;
 const RED = ac.red;
@@ -51,7 +51,7 @@ const Dot = ({ x, y, c, r = 9 }: { x: number; y: number; c: string; r?: number }
   <Circle cx={x} cy={y} r={r} fill={c} stroke={INK} strokeWidth={2.5} />
 );
 
-function Text({ x, y, children, size = 15, fill = INK }: { x: number; y: number; children: string; size?: number; fill?: string }) {
+function Text({ x, y, children, size = 15, fill = ac.text }: { x: number; y: number; children: string; size?: number; fill?: string }) {
   return (
     <SvgText x={x} y={y} textAnchor="middle" fontSize={size} fill={fill} fontFamily={acFont.bold}>
       {children}
@@ -67,16 +67,16 @@ function LastHit() {
   ];
   return (
     <Board w={400} h={200} label="شريط دم الجندي في 3 لحظات، والضربة في الأخيرة">
-      <Rect width={400} height={200} rx={14} fill={ac.forest} />
+      <Rect width={400} height={200} rx={14} fill={ac.panel} />
       {bars.map((b) => (
         <G key={b.y}>
           <Rect x={26} y={b.y} width={210} height={22} rx={5} fill={INK} />
           <Rect x={29} y={b.y + 3} width={204 * b.hp} height={16} rx={3} fill={b.ok ? GOLD : RED} />
-          <Path d={`M78 ${b.y - 6}v34`} stroke={ac.surface} strokeWidth={3} />
-          <Text x={312} y={b.y + 17} fill={b.ok ? GOLD : ac.mint} size={17}>{b.note}</Text>
+          <Path d={`M78 ${b.y - 6}v34`} stroke={ac.text} strokeWidth={3} />
+          <Text x={312} y={b.y + 17} fill={b.ok ? GOLD : ac.soft} size={17}>{b.note}</Text>
         </G>
       ))}
-      <Text x={78} y={194} size={12} fill={ac.mint}>قوة ضربتك</Text>
+      <Text x={78} y={194} size={12} fill={ac.soft}>قوة ضربتك</Text>
     </Board>
   );
 }
@@ -89,10 +89,10 @@ function Waves() {
   ];
   return (
     <Board w={440} h={226} label="مكان تقابل الجنود في التثبيت والزق البطيء والزق السريع">
-      <Rect width={440} height={226} rx={14} fill={ac.forest} />
+      <Rect width={440} height={226} rx={14} fill={ac.panel} />
       {rows.map((r) => (
         <G key={r.y}>
-          <Rect x={50} y={r.y - 12} width={286} height={24} fill="#dcebd2" stroke={INK} strokeWidth={2.5} />
+          <Rect x={50} y={r.y - 12} width={286} height={24} fill={ac.lane} stroke={INK} strokeWidth={2.5} />
           <Path d={`M26 ${r.y + 16}v-24l12-12l12 12v24z`} fill={BLUE} stroke={INK} strokeWidth={2.5} />
           <Path d={`M330 ${r.y + 16}v-24l12-12l12 12v24z`} fill={RED} stroke={INK} strokeWidth={2.5} />
           {Array.from({ length: r.blue }, (_, i) => (
@@ -101,7 +101,7 @@ function Waves() {
           {Array.from({ length: r.red }, (_, i) => (
             <Dot key={`r${i}`} x={r.at + 9 + i * 13} y={r.y + (i % 2 ? 4 : -4)} c={RED} r={6} />
           ))}
-          <Text x={398} y={r.y + 5} fill={ac.surface}>{r.name}</Text>
+          <Text x={398} y={r.y + 5} fill={ac.text}>{r.name}</Text>
         </G>
       ))}
     </Board>
@@ -118,12 +118,12 @@ function Teamfight() {
   ];
   return (
     <Board w={400} h={230} label="مكان كل دور في القتال الجماعي">
-      <Rect width={400} height={230} rx={14} fill={ac.moss} />
+      <Rect width={400} height={230} rx={14} fill={ac.jungle} />
       <Arrow id="tf" d="M252 34Q320 22 340 66" />
       {people.map((p) => (
         <G key={p.n}>
           <Dot x={p.x} y={p.y} c={BLUE} r={14} />
-          <Text x={p.x} y={p.y + 32} fill={ac.surface}>{p.n}</Text>
+          <Text x={p.x} y={p.y + 32} fill={ac.text}>{p.n}</Text>
         </G>
       ))}
       {([[292, 118], [300, 172], [350, 98], [364, 150]] as [number, number][]).map(([x, y]) => (

@@ -27,7 +27,7 @@ export function HistoryList({ tournamentId, matchId, matches, participantById, i
     queryKey: ['tournaments', 'detail', tournamentId, 'history', matchId ?? 'all'],
     queryFn: () => fetchTournamentHistory(tournamentId, matchId ?? null),
   });
-  const when = (iso: string) => new Date(iso).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const when = (iso: string) => new Date(iso).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const label = (id: string | null | undefined) => (id ? participantById.get(id)?.label ?? null : null);
 
   if (query.isPending) return <ActivityIndicator color={colors.goldHighlight} />;

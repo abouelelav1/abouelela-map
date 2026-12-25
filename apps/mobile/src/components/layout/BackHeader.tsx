@@ -31,7 +31,7 @@ export function BackHeader({ title, subtitle, accessory }: BackHeaderProps) {
       {title || subtitle ? (
         <View style={styles.text}>
           {title ? (
-            <Text style={styles.title} accessibilityRole="header">
+            <Text style={[styles.title, title.length > 18 && styles.long]} accessibilityRole="header">
               {title}
             </Text>
           ) : null}
@@ -59,5 +59,6 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: 2 },
   title: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black, textAlign: 'left' },
+  long: { fontSize: fontSize.xl },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
 });

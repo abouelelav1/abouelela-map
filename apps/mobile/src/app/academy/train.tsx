@@ -24,7 +24,7 @@ export default function TrainScreen() {
       <View style={styles.tabs} accessibilityRole="tablist">
         {GAMES.map((g) => (
           <Pressable key={g.id} onPress={() => setGame(g.id)} accessibilityRole="tab" accessibilityState={{ selected: g.id === game }} style={[styles.tab, g.id === game && styles.on]}>
-            <AcText face="bold" color={g.id === game ? ac.surface : ac.ink}>{g.label}</AcText>
+            <AcText face="bold" color={g.id === game ? ac.text : ac.muted}>{g.label}</AcText>
           </Pressable>
         ))}
       </View>
@@ -47,6 +47,6 @@ export default function TrainScreen() {
 
 const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', gap: 8 },
-  tab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.surface },
-  on: { backgroundColor: ac.moss, borderColor: ac.moss },
+  tab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.panel },
+  on: { backgroundColor: ac.purple, borderColor: ac.purpleLight },
 });

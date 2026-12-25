@@ -1,15 +1,14 @@
 import { formatCount, normalizeSearchText, type CommunityPost, type Hero, type LiveStream, type YouTubeGuide } from '@abouelela/shared';
 import { FlashList } from '@shopify/flash-list';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Plus } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, Plus } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { competeArt, kineticArt } from '@/assets/uiArt';
+import { competeArt } from '@/assets/uiArt';
 import { EmptyState, ErrorState, HeroAvatar, SectionHeader, SkeletonList } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
@@ -27,6 +26,7 @@ import { useUnreadNotificationCount } from '@/features/home/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
+import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/theme';
 
 type Item =
@@ -184,10 +184,13 @@ export default function CommunityScreen() {
 
 function Header({ isAr }: { isAr: boolean }) {
   const { t } = useTranslation();
+  const Back = isRTL() ? ArrowRight : ArrowLeft;
   const unread = useUnreadNotificationCount();
   return (
     <View style={styles.header}>
-      <Image source={kineticArt.tabHome} style={styles.emblem} contentFit="contain" accessible={false} />
+      <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityRole="button" accessibilityLabel={t('heroDetail.back')} style={styles.back}>
+        <Back size={20} color={colors.text} />
+      </Pressable>
       <Text style={styles.title} accessibilityRole="header">
         {isAr ? 'المجتمع' : 'Community'}
       </Text>
@@ -229,7 +232,7 @@ function HeroRow({ heroes, perHero, isAr }: { heroes: Hero[]; perHero: Map<strin
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, paddingTop: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
-  emblem: { width: 42, height: 42 },
+  back: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border },
   title: { flex: 1, color: colors.gold, fontSize: 28, lineHeight: 42, fontWeight: fontWeight.black, textAlign: 'left' },
   tabs: { paddingVertical: spacing.md },
   list: { paddingBottom: 90 },

@@ -71,7 +71,7 @@ export default function ArcadeScreen() {
             </GameTile>
             <GameTile title={GAME_INFO.counter[locale]} sub={isAr ? 'اختار البطل المضاد' : 'Pick the counter'} prize={prize('counter')} onPress={() => openGame('counter')}>
               <Image source={gameAsset('heroes', 'karina')} style={[styles.duel, { borderColor: colors.primaryHover }]} accessible={false} />
-              <ArenaIcon name="versus" size={46} />
+              <ArenaIcon name="versus" size={30} />
               <Image source={gameAsset('heroes', 'lancelot')} style={[styles.duel, { borderColor: colors.goldHighlight }]} accessible={false} />
             </GameTile>
             <GameTile soon title={isAr ? 'اختبار المهارات' : 'Skill quiz'} sub={isAr ? 'أسئلة قدرات الأبطال' : 'Questions on hero skills'} prize={isAr ? 'قريب' : 'Soon'}>
@@ -158,12 +158,12 @@ const styles = StyleSheet.create({
   tile: { width: '47%', flexGrow: 1 },
   soon: { opacity: 0.7 },
   tileBox: { padding: spacing.md, gap: 3 },
-  art: { height: 92, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+  art: { height: 92, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
   mark: { position: 'absolute', color: colors.goldHighlight, fontSize: 28, lineHeight: 40, fontWeight: fontWeight.black },
   markStart: { left: 8, top: 2, color: '#A855F7' },
   markEnd: { right: 8, bottom: 6 },
-  duel: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5 },
-  skill: { width: 46, height: 46, borderRadius: 9, borderWidth: 1.5, borderColor: colors.primaryHover },
+  duel: { width: 48, height: 48, borderRadius: 24, borderWidth: 2.5 },
+  skill: { width: 38, height: 38, borderRadius: 9, borderWidth: 1.5, borderColor: colors.primaryHover },
   tileTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   prize: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderColor: tactical.goldEdge, backgroundColor: colors.goldMuted },
   prizeOff: { borderColor: colors.border, backgroundColor: colors.chip },

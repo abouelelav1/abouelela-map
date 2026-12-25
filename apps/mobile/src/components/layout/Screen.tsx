@@ -2,12 +2,15 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BackHeader } from '@/components/layout/BackHeader';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
 import { Text } from '@/components/ui/AppText';
 
 interface ScreenProps {
+  /** Shows a back button beside the title: for every screen that is not in the bottom bar. */
+  back?: boolean;
   title?: string;
   subtitle?: string;
   /** Rendered at the end (trailing edge) of the title row. */
@@ -18,9 +21,11 @@ interface ScreenProps {
   contentStyle?: ViewStyle;
 }
 
-export function Screen({ title, subtitle, headerAccessory, children, scroll = true, contentStyle }: ScreenProps) {
+export function Screen({ back, title, subtitle, headerAccessory, children, scroll = true, contentStyle }: ScreenProps) {
   const header =
-    title || headerAccessory ? (
+    back ? (
+      <BackHeader title={title} subtitle={subtitle} accessory={headerAccessory} />
+    ) : title || headerAccessory ? (
       <View style={styles.header}>
         <View style={styles.headerText}>
           {title ? (

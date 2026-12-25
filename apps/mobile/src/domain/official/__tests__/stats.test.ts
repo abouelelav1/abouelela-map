@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { formatDelta, formatRate, groupSkins, parsePatchChanges, parseStatsRow, patchChangeFor, skinTier, sortSkins, storagePublicUrl } from '../stats';
+import { patchSummaryAr } from '../stats';
 
 describe('official data', () => {
   it('parses a stats row', () => {
@@ -53,5 +54,13 @@ describe('official data', () => {
     assert.equal(skinTier('Grand').ar, 'جراند');
     assert.equal(skinTier('???').rank, 0);
     assert.equal(storagePublicUrl('https://p.co/', 'hero-skins', 'aamon/1-card.webp'), 'https://p.co/storage/v1/object/public/hero-skins/aamon/1-card.webp');
+  });
+});
+
+describe('patch summary', () => {
+  it('sorts the skills by what happened to them', () => {
+    const lines = ['Intro.', '[Skill 1] (↓)', 'Damage: 1 >> 2', '[Ultimate] (↑)', '[Passive] (~)', '[Feral Form] (↑)'];
+    assert.deepEqual(patchSummaryAr(lines), ['تقوية: الألتميت، Feral Form', 'إضعاف: المهارة 1', 'تعديل: الباسيف']);
+    assert.deepEqual(patchSummaryAr(['Only text']), []);
   });
 });

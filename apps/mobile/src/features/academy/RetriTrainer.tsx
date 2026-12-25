@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { Lock, Star, Zap } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -50,13 +51,13 @@ const HINT: Record<Exclude<Outcome, 'won'>, string> = {
 function MonsterArt({ kind }: { kind: MonsterKind }) {
   return (
     <Svg width={170} height={130} viewBox="0 0 170 130">
-      <G stroke={ac.ink} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round">
+      <G stroke={ac.outline} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round">
         {kind === 'turtle' ? (
           <>
-            <Path d="M28 96L18 118H44L52 100M118 100L126 118H152L142 96" fill={ac.mossLight} />
+            <Path d="M28 96L18 118H44L52 100M118 100L126 118H152L142 96" fill={ac.turtle} />
             <Path d="M20 96Q24 34 85 28Q146 34 150 96Z" fill={ac.monster} />
             <Path d="M85 28V96M52 40L60 96M118 40L110 96M30 66H140" fill="none" />
-            <Path d="M136 74Q166 66 162 90Q156 104 134 98Z" fill={ac.mossLight} />
+            <Path d="M136 74Q166 66 162 90Q156 104 134 98Z" fill={ac.turtle} />
             <Path d="M14 98H156" />
           </>
         ) : (
@@ -117,10 +118,10 @@ export function RetriTrainer() {
               accessibilityRole="button"
               accessibilityState={{ disabled: !open }}
               accessibilityLabel={`مرحلة ${l.id}: ${l.name}${open ? `، ${done[l.id]?.stars ?? 0} نجوم` : '، مقفولة'}`}
-              style={({ pressed }) => [styles.level, !open && styles.locked, pressed && { borderColor: ac.moss }]}
+              style={({ pressed }) => [styles.level, !open && styles.locked, pressed && { borderColor: ac.purpleLight }]}
             >
               <View style={styles.badge}>
-                {open ? <AcText face="display" size={22} color={ac.gold}>{String(l.id)}</AcText> : <Lock size={18} color={ac.mint} />}
+                {open ? <AcText face="display" size={22} color={ac.gold}>{String(l.id)}</AcText> : <Lock size={18} color={ac.soft} />}
               </View>
               <View style={styles.flex}>
                 <AcText face="bold">{l.name}</AcText>
@@ -230,27 +231,27 @@ function Match({ level, onFinish, onExit, onNext }: { level: RetriLevel; onFinis
       <View style={styles.arena}>
         <Animated.View style={shakeStyle}><MonsterArt kind={level.monster} /></Animated.View>
         <View style={styles.bar}>
-          <View style={[styles.hp, { width: share(hp) }]} />
+          <LinearGradient colors={['#FF8A7A', '#EF4444', '#B91C1C']} style={[styles.hp, { width: share(hp) }]} />
           {Array.from({ length: segments }, (_, i) => (
             <View key={i} style={[styles.tick, { left: share((i + 1) * SEGMENT) }]} />
           ))}
           {level.line ? <View style={[styles.line, { left: share(round.retri) }]} /> : null}
         </View>
         <View style={styles.between}>
-          <AcText face="bold" color={ac.surface}>{level.numbers ? `دم الوحش ${num(hp)}` : 'كل خانة 2000 دم'}</AcText>
+          <AcText face="bold" color={ac.text}>{level.numbers ? `دم الوحش ${num(hp)}` : 'كل خانة 2000 دم'}</AcText>
           <AcText face="bold" color={ac.gold}>{`الريتري ${num(round.retri)}`}</AcText>
         </View>
       </View>
       <View style={styles.actions}>
         {level.skill > 0 ? (
           <Pressable onPressIn={() => press('skill')} disabled={!live || used.skill} accessibilityRole="button" accessibilityLabel="المهارة" style={[styles.action, styles.skill, (!live || used.skill) && styles.used]}>
-            <Zap size={30} color={ac.surface} fill={ac.surface} />
-            <AcText face="bold" size={13} color={ac.surface}>{`مهارة ${num(round.skill)}`}</AcText>
+            <Zap size={30} color={ac.text} fill={ac.text} />
+            <AcText face="bold" size={13} color={ac.text}>{`مهارة ${num(round.skill)}`}</AcText>
           </Pressable>
         ) : null}
         <Pressable onPressIn={() => press('retri')} disabled={!live || used.retri} accessibilityRole="button" accessibilityLabel="ريتري" style={[styles.action, styles.retri, (!live || used.retri) && styles.used]}>
-          {icon ? <Image source={icon} style={styles.icon} contentFit="cover" /> : <Star size={34} color={ac.ink} />}
-          <AcText face="bold" size={15}>ريتري</AcText>
+          {icon ? <Image source={icon} style={styles.icon} contentFit="cover" /> : <Star size={34} color={ac.bg} />}
+          <AcText face="bold" size={15} color={ac.bg}>ريتري</AcText>
         </Pressable>
       </View>
 
@@ -258,17 +259,17 @@ function Match({ level, onFinish, onExit, onNext }: { level: RetriLevel; onFinis
         <View style={styles.cover}>
           {phase === 'ready' ? (
             <>
-              <AcText size={17} color={ac.surface} style={styles.center}>{level.tip}</AcText>
-              <AcText color={ac.mint} style={styles.center}>{`${ROUNDS} جولات، واكسب اتنين عشان تعدّي.`}</AcText>
+              <AcText size={17} color={ac.text} style={styles.center}>{level.tip}</AcText>
+              <AcText color={ac.soft} style={styles.center}>{`${ROUNDS} جولات، واكسب اتنين عشان تعدّي.`}</AcText>
               <AcButton label="ابدأ" onPress={start} />
-              <AcButton label="كل المراحل" tone="line" color={ac.surface} onPress={onExit} />
+              <AcButton label="كل المراحل" tone="line" color={ac.text} onPress={onExit} />
             </>
           ) : null}
           {phase === 'countdown' ? <AcText face="display" size={90} color={ac.gold}>{String(count)}</AcText> : null}
           {phase === 'result' && result ? (
             <>
-              <AcText face="display" size={34} color={result.outcome === 'won' ? ac.gold : ac.surface} live>{MESSAGE[result.outcome]}</AcText>
-              <AcText size={17} color={ac.surface} style={styles.center}>
+              <AcText face="display" size={34} color={result.outcome === 'won' ? ac.gold : ac.text} live>{MESSAGE[result.outcome]}</AcText>
+              <AcText size={17} color={ac.text} style={styles.center}>
                 {result.outcome === 'won' ? `ضغطت بعد ${((result.reaction ?? 0) / 1000).toFixed(2)} ثانية. ${result.points} نقطة${result.combo ? '، ومعاهم بونص الكومبو' : ''}.` : HINT[result.outcome]}
               </AcText>
               <AcButton label={results.length >= ROUNDS ? 'شوف النتيجة' : 'الجولة اللي بعدها'} onPress={() => (results.length >= ROUNDS ? setPhase('done') : start())} />
@@ -276,12 +277,12 @@ function Match({ level, onFinish, onExit, onNext }: { level: RetriLevel; onFinis
           ) : null}
           {phase === 'done' ? (
             <>
-              <Stars n={earned} size={40} off={ac.forest2} />
+              <Stars n={earned} size={40} off={ac.panel2} />
               <AcText face="display" size={30} color={ac.gold} live>{earned ? 'عدّيت المرحلة' : 'جرّب تاني'}</AcText>
-              <AcText color={ac.surface} style={styles.center}>{`${results.filter((r) => r.outcome === 'won').length} من ${ROUNDS} · ${points} نقطة${earned === 2 ? '. للنجمة التالتة اضغط أسرع في التلاتة.' : ''}`}</AcText>
+              <AcText color={ac.text} style={styles.center}>{`${results.filter((r) => r.outcome === 'won').length} من ${ROUNDS} · ${points} نقطة${earned === 2 ? '. للنجمة التالتة اضغط أسرع في التلاتة.' : ''}`}</AcText>
               {earned && onNext ? <AcButton label="المرحلة الجاية" onPress={onNext} /> : null}
-              <AcButton label="العب تاني" tone={earned && onNext ? 'line' : 'gold'} color={ac.surface} onPress={() => { setResults([]); start(); }} />
-              <AcButton label="كل المراحل" tone="line" color={ac.surface} onPress={onExit} />
+              <AcButton label="العب تاني" tone={earned && onNext ? 'line' : 'gold'} color={ac.text} onPress={() => { setResults([]); start(); }} />
+              <AcButton label="كل المراحل" tone="line" color={ac.text} onPress={onExit} />
             </>
           ) : null}
         </View>
@@ -296,22 +297,22 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch', gap: 8 },
   center: { textAlign: 'center' },
   levels: { gap: 8 },
-  level: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, padding: 10, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.surface },
+  level: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, padding: 10, borderRadius: acRadius, borderWidth: 1, borderColor: ac.line, backgroundColor: ac.panel },
   locked: { opacity: 0.55 },
-  badge: { width: 42, height: 42, borderRadius: acRadius, backgroundColor: ac.forest, alignItems: 'center', justifyContent: 'center' },
-  panel: { backgroundColor: ac.forest, borderRadius: acRadius, padding: 14, gap: 14, minHeight: 470 },
-  pip: { width: 14, height: 14, borderRadius: 7, backgroundColor: ac.forest2, borderWidth: 2, borderColor: ac.ink },
-  arena: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 12, borderRadius: acRadius, backgroundColor: '#1C4937', padding: 14 },
+  badge: { width: 42, height: 42, borderRadius: acRadius, backgroundColor: ac.panel2, alignItems: 'center', justifyContent: 'center' },
+  panel: { backgroundColor: ac.panel, borderRadius: acRadius, padding: 14, gap: 14, minHeight: 470 },
+  pip: { width: 14, height: 14, borderRadius: 7, backgroundColor: ac.panel2, borderWidth: 2, borderColor: ac.bg },
+  arena: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 12, borderRadius: acRadius, backgroundColor: ac.arena, padding: 14 },
   // Health empties the same way in both languages.
-  bar: { direction: 'ltr', width: '100%', height: 26, borderRadius: 4, backgroundColor: ac.ink },
-  hp: { height: 26, borderRadius: 4, backgroundColor: ac.red },
-  tick: { position: 'absolute', top: 0, bottom: 0, width: 1.5, backgroundColor: ac.ink },
-  line: { position: 'absolute', top: -7, bottom: -7, width: 4, borderRadius: 2, backgroundColor: ac.gold },
+  bar: { direction: 'ltr', width: '100%', height: 30, borderRadius: 6, borderWidth: 2, borderColor: ac.purpleLight, backgroundColor: ac.bg, boxShadow: '0 0 14px rgba(239,68,68,0.45)' },
+  hp: { height: 26, borderRadius: 4 },
+  tick: { position: 'absolute', top: 0, bottom: 0, width: 1.5, backgroundColor: ac.bg },
+  line: { position: 'absolute', top: -7, bottom: -7, width: 4, borderRadius: 2, backgroundColor: ac.goldLight, boxShadow: '0 0 10px #FBBF24' },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: 16 },
   action: { width: 116, height: 104, borderRadius: 20, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  skill: { backgroundColor: ac.blue },
-  retri: { backgroundColor: ac.gold },
+  skill: { backgroundColor: ac.purple, borderWidth: 2, borderColor: ac.purpleLight, boxShadow: '0 0 18px rgba(124,58,237,0.6)' },
+  retri: { backgroundColor: ac.gold, borderWidth: 2, borderColor: '#FFE29A', boxShadow: '0 0 22px rgba(245,158,11,0.6)' },
   used: { opacity: 0.4 },
   icon: { width: 58, height: 58, borderRadius: 29 },
-  cover: { ...StyleSheet.absoluteFill, borderRadius: acRadius, backgroundColor: 'rgba(14,33,28,0.93)', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 20 },
+  cover: { ...StyleSheet.absoluteFill, borderRadius: acRadius, backgroundColor: 'rgba(9,9,15,0.92)', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 20 },
 });

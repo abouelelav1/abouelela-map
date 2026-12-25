@@ -130,7 +130,8 @@ export function ScenarioPlayer({ scenario, heroById, onDecide, saved, nextLabel,
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.lg },
-  frame: { borderWidth: 1.5, borderColor: tactical.steel, borderRadius: 10, overflow: 'hidden', backgroundColor: tactical.gunmetalDeep },
+  // Wider than the cards, for a roomier map.
+  frame: { marginHorizontal: -spacing.md, borderWidth: 1.5, borderColor: tactical.steel, borderRadius: 10, overflow: 'hidden', backgroundColor: tactical.gunmetalDeep },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, backgroundColor: '#221A3D', borderBottomWidth: 1.5, borderBottomColor: tactical.goldEdge },
   barTitle: { flexShrink: 1, color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   clock: { flexDirection: 'row', alignItems: 'center', gap: 5 },

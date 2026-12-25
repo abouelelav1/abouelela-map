@@ -522,3 +522,21 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - The coach is written by us and works offline. It is not a language model.
 - Hero levels show on Profile and on the public player card (hidden with a private profile).
 - Checked in the web preview (AR + EN) as a guest. Not tested on a real phone.
+
+## Fixes from the owner's second recording (2026-12-25, 4:27)
+- **Mission rewards:** only the first player each day could claim a mission; everybody else got "could not claim". The wallet reference lacked the player's id. Fixed in migration 051, with a test of two players.
+- **Arabic text:** the dots of a final "ي" were cut on Android because lines were shorter than Cairo needs, and Arabic inside `numeric` text fell back to the phone's own font. Both are fixed in `AppText` for the whole app.
+- **Navigation:** `domain/navigation/sections.ts` lists every section. Home shows the daily four, eight game tools and both stores; "All sections" shows the rest. Tests fail if a screen is missing from the list or has no back button. Community and All sections now have one.
+- **Pictures:** Home's sections share one frame and one icon size; arena tiles no longer spill out of their frame.
+- **Digits:** dates use 0-9 in Arabic too. An empty partner list says the first stores are coming instead of "no matching offers".
+- **Checked:** tests and the web build in Arabic and English. The Android line height is checked by calculation, not on a phone yet.
+
+## Consistency pass from the same recording (2026-12-25, owner request)
+- **Academy and training:** dark palette and Cairo in every screen, posters, map and diagrams; no white or green screens (owner decision, `CLAUDE.md`). The two old academy fonts are no longer packed. Health bars glow, and a ready minion lights up gold.
+- **Tactical map:** `domain/coach/labels.ts` places the A / B / C plates and the Lord or Turtle sign so that they cover no hero and no other sign; a dotted line joins each plate to its exact place. Tested on all 12 situations at three widths. The map is a little wider.
+- **Bottom space:** opened screens end above the phone's navigation bar (root layout); tab screens end 24 px above the floating bar.
+- **Draft:** the rating is shown as a fit percentage with a colour (`domain/draft/fit.ts`), with a note that it is our estimate and not a win rate, plus two or three tags. Official win and ban rates are a small line below. The order of the suggestions did not change.
+- **Patch changes:** an Arabic summary (which skills went up, down or changed) above the official English text.
+- **Reaction game:** Retribution in an energy ring that lights up on green. Timing code unchanged.
+- **Not live yet:** the mission reward fix still needs migration 051 on the live database.
+- **Checked:** all five checks, web build in Arabic as a guest. Not tested on a phone.

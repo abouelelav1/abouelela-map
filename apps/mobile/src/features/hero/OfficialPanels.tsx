@@ -12,6 +12,7 @@ import {
   formatDelta,
   formatRate,
   patchChangeFor,
+  patchSummaryAr,
   skinTier,
   groupSkins,
   type HeroSkin,
@@ -68,7 +69,7 @@ export function OfficialStatsCard({ hero, isAr }: { hero: Hero; isAr: boolean })
       </View>
       <Text style={styles.source}>
         {isAr ? 'المصدر: mobilelegends.com (رسمي)' : 'Source: mobilelegends.com (official)'}
-        {s?.syncedAt ? ` • ${new Date(s.syncedAt).toLocaleDateString(isAr ? 'ar-EG' : 'en-GB')}` : ''}
+        {s?.syncedAt ? ` • ${new Date(s.syncedAt).toLocaleDateString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB')}` : ''}
         {stats.isError && !s ? (isAr ? ' • معرفناش نحمّل الأرقام' : ' • could not load') : !stats.isPending && !s ? (isAr ? ' • لسه مفيش داتا' : ' • no data yet') : ''}
       </Text>
     </View>
@@ -100,9 +101,9 @@ export function PatchChangeCard({ hero, isAr }: { hero: Hero; isAr: boolean }) {
   const change = patch.data ? patchChangeFor(patch.data.changes, hero.id) : null;
   if (!patch.data || !change) return null;
   const meta = {
-    buff: { color: colors.success, ar: 'بف ↑', en: 'Buff ↑' },
-    nerf: { color: colors.danger, ar: 'نيرف ↓', en: 'Nerf ↓' },
-    adjust: { color: colors.goldHighlight, ar: 'تعديل ~', en: 'Adjusted ~' },
+    buff: { color: colors.success, ar: 'تقوية ↑ (Buff)', line: 'البطل اتقوّى في الباتش ده.', en: 'Buff ↑' },
+    nerf: { color: colors.danger, ar: 'إضعاف ↓ (Nerf)', line: 'البطل اتضعّف في الباتش ده.', en: 'Nerf ↓' },
+    adjust: { color: colors.goldHighlight, ar: 'تعديل ~ (Adjust)', line: 'اتعدّل البطل: حاجات زادت وحاجات قلّت.', en: 'Adjusted ~' },
   }[change.direction];
   return (
     <View style={[styles.panel, { borderColor: `${meta.color}66` }]}>
@@ -110,6 +111,13 @@ export function PatchChangeCard({ hero, isAr }: { hero: Hero; isAr: boolean }) {
       <View style={[styles.dirPill, { backgroundColor: `${meta.color}22`, borderColor: meta.color }]}>
         <Text style={[styles.dirText, { color: meta.color }]}>{isAr ? meta.ar : meta.en}</Text>
       </View>
+      {isAr ? (
+        <View style={styles.patchSummary}>
+          <Text style={styles.patchSummaryText}>{meta.line}</Text>
+          {patchSummaryAr(change.lines).map((x) => <Text key={x} style={styles.patchSummaryPart}>{x}</Text>)}
+          <Text style={styles.source}>التفاصيل بالإنجليزي زي ما نزلت رسمي:</Text>
+        </View>
+      ) : null}
       {change.lines.slice(0, 12).map((line, i) => (
         <Text key={i} style={[styles.patchLine, /^\[/.test(line) && styles.patchHead]}>
           {line}
@@ -320,6 +328,9 @@ const styles = StyleSheet.create({
   source: { color: colors.textMuted, fontSize: 10, textAlign: 'left' },
   dirPill: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1 },
   dirText: { fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  patchSummary: { gap: 2 },
+  patchSummaryText: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
+  patchSummaryPart: { color: colors.text, fontSize: fontSize.sm, textAlign: 'left' },
   patchLine: { color: colors.textSecondary, fontSize: 12, textAlign: 'left', writingDirection: 'ltr' },
   patchHead: { color: colors.text, fontWeight: fontWeight.bold, marginTop: 4 },
   skinRow: { gap: spacing.sm, paddingEnd: spacing.md },

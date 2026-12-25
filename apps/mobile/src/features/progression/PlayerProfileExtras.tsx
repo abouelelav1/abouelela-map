@@ -125,7 +125,7 @@ function ActivityRow({ event, isAr }: { event: ActivityEvent; isAr: boolean }) {
         {verb} <Text style={styles.strong}>{isAr ? event.title.ar : event.title.en}</Text>
       </Text>
       {!Number.isNaN(date.getTime()) ? (
-        <Text style={styles.muted}>{date.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}</Text>
+        <Text style={styles.muted}>{date.toLocaleDateString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' })}</Text>
       ) : null}
     </View>
   );

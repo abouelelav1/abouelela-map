@@ -9,6 +9,7 @@ import Svg, { Circle, G, Path } from 'react-native-svg';
 
 import { gameAsset } from '@/assets';
 import { Text } from '@/components/ui/AppText';
+import { layoutLabels, type Plate } from '@/domain/coach/labels';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
 import { absoluteFillObject, colors, fontWeight, tactical } from '@/theme';
@@ -137,14 +138,12 @@ function Pulse({ at, color, width, radius }: { at: MapPoint; color: string; widt
   return <Animated.View pointerEvents="none" style={[styles.pulse, { width: r * 2, height: r * 2, borderRadius: r, borderColor: color, left: mx * k - r, top: my * k - r }, style]} />;
 }
 
-function Objective({ kind, at, width, label }: { kind: 'lord' | 'turtle'; at: MapPoint; width: number; label: string }) {
+function Objective({ kind, at, label }: { kind: 'lord' | 'turtle'; at: Plate; label: string }) {
   const clock = useClock(2200);
-  const [mx, my] = toMap(at);
-  const k = width / MAP_W;
   const glow = useAnimatedStyle(() => ({ transform: [{ scale: 1 + Math.sin(clock.value * Math.PI * 2) * 0.05 }] }));
   const color = kind === 'lord' ? colors.goldHighlight : '#22D3EE';
   return (
-    <Animated.View pointerEvents="none" style={[styles.objective, { left: mx * k - 40, top: my > MAP_H / 2 ? (my + 26) * k : Math.max(2, (my - 92) * k) }, glow]}>
+    <Animated.View pointerEvents="none" style={[styles.objective, { left: at.x - at.w / 2, top: at.y - at.h / 2, width: at.w, height: at.h }, glow]}>
       <Svg width={34} height={34} viewBox="0 0 40 40">
         <Circle cx={20} cy={20} r={18} fill="#17130A" stroke={color} strokeWidth={2.4} />
         {kind === 'lord' ? (
@@ -184,37 +183,53 @@ export function TacticalMapSimulator({ scenario, heroById, playing, step, select
     ? Object.keys(playing?.steps[step - 1]?.move ?? {}).map((id) => ({ id, from: before[id]!.at, to: board[id]!.at }))
     : playing ? [] : Object.entries(scenario.heading).map(([id, to]) => ({ id, from: board[id]!.at, to: pointOf(to) }));
   const look = playing && step > 0 ? playing.steps[step - 1]?.look : undefined;
-  const size = Math.max(26, Math.round(width * 0.078));
+  const size = Math.max(26, Math.round(width * 0.074));
   const nameOf = (id: string) => { const h = heroById.get(id); return h ? l(h.name) : id; };
   const mine = nameOf(scenario.units[scenario.me]!.heroId);
   const description = isAr ? `خريطة الموقف. ${l(scenario.status)}. إنت ${mine}، بالإطار الدهبي.` : `Map of the situation. ${l(scenario.status)}. You are ${mine}, with the gold ring.`;
   const objectiveLabel = scenario.objective === 'lord' ? (isAr ? 'LORD • اللورد' : 'LORD') : isAr ? 'TURTLE • التيرتل' : 'TURTLE';
 
-  // Above the heroes while choosing, under them once they move.
-  const pins = scenario.options.map((o) => {
-            const [mx, my] = toMap(pointOf(o.at));
-            const on = selected === o.key;
-            const color = OPTION_COLORS[o.key];
-            const letter = o.key.toUpperCase();
-            const low = my > MAP_H * 0.84;
-            return (
-              <Pressable
-                key={o.key}
-                onPress={onSelect ? () => onSelect(o.key) : undefined}
-                disabled={!onSelect}
-                hitSlop={8}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: on, disabled: !onSelect }}
-                accessibilityLabel={`${isAr ? 'موقع' : 'Spot'} ${letter}: ${l(o.label)}`}
-                style={[styles.pin, { left: (mx * width) / MAP_W - 24, top: (my * width) / MAP_W - 15, opacity: playing && !on ? 0.35 : 1 }]}
-              >
-                <View style={[styles.pinDot, { borderColor: color, boxShadow: `0 0 ${on ? 14 : 6}px ${color}` }, on && { backgroundColor: color }]}>
-                  <Text numeric style={[styles.pinText, { color: on ? tactical.gunmetalDeep : color }]}>{letter}</Text>
-                </View>
-                {playing ? null : <Text style={[styles.pinLabel, low && styles.pinLabelUp]}>{isAr ? `موقع ${letter}` : `Spot ${letter}`}</Text>}
-              </Pressable>
-            );
-          });
+  const k = width / MAP_W;
+  const px = (p: MapPoint) => { const [x, y] = toMap(p); return { x: x * k, y: y * k }; };
+  const plates = useMemo(() => {
+    const at = (p: MapPoint) => { const [x, y] = toMap(p); return { x: (x * width) / MAP_W, y: (y * width) / MAP_W }; };
+    return layoutLabels({
+      board: { w: width, h: (width * MAP_H) / MAP_W },
+      heroes: Object.values(board).map((u) => at(u.at)),
+      heroSize: size,
+      spots: playing ? [] : scenario.options.map((o) => at(pointOf(o.at))),
+      sign: scenario.objective && scenario.hotspot ? at(pointOf(scenario.hotspot)) : null,
+    });
+  }, [board, playing, scenario, size, width]);
+
+  /** The exact places: a dot each, under the heroes. */
+  const dots = scenario.options.map((o) => {
+    const p = px(pointOf(o.at));
+    const color = OPTION_COLORS[o.key];
+    const on = selected === o.key;
+    return <View key={o.key} pointerEvents="none" style={[styles.spot, { left: p.x - 6, top: p.y - 6, borderColor: color, boxShadow: `0 0 ${on ? 14 : 6}px ${color}`, opacity: playing && !on ? 0.3 : 1 }, on && { backgroundColor: color }]} />;
+  });
+  const labels = playing ? null : scenario.options.map((o, i) => {
+    const plate = plates.spots[i];
+    if (!plate) return null;
+    const on = selected === o.key;
+    const color = OPTION_COLORS[o.key];
+    const letter = o.key.toUpperCase();
+    return (
+      <Pressable
+        key={o.key}
+        onPress={onSelect ? () => onSelect(o.key) : undefined}
+        disabled={!onSelect}
+        hitSlop={10}
+        accessibilityRole="radio"
+        accessibilityState={{ checked: on, disabled: !onSelect }}
+        accessibilityLabel={`${isAr ? 'موقع' : 'Spot'} ${letter}: ${l(o.label)}`}
+        style={[styles.plate, { left: plate.x - plate.w / 2, top: plate.y - plate.h / 2, width: plate.w, height: plate.h, borderColor: color, boxShadow: `0 0 ${on ? 12 : 4}px ${color}` }, on && { backgroundColor: color }]}
+      >
+        <Text style={[styles.plateText, { color: on ? tactical.gunmetalDeep : color }]} numberOfLines={1}>{isAr ? `موقع ${letter}` : `Spot ${letter}`}</Text>
+      </Pressable>
+    );
+  });
 
   return (
     <View style={styles.map} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
@@ -229,14 +244,23 @@ export function TacticalMapSimulator({ scenario, heroById, playing, step, select
         <>
           {scenario.hotspot ? <Pulse at={pointOf(scenario.hotspot)} color={colors.goldHighlight} width={width} radius={44} /> : null}
           {look ? <Pulse key={`look${step}`} at={pointOf(look)} color="#FFFFFF" width={width} radius={36} /> : null}
-          {playing ? pins : null}
+          {playing ? null : (
+            <Svg width={width} height={(width * MAP_H) / MAP_W} style={StyleSheet.absoluteFill} pointerEvents="none">
+              {scenario.options.map((o, i) => {
+                const from = px(pointOf(o.at));
+                const to = plates.spots[i];
+                return to ? <Path key={o.key} d={`M${from.x} ${from.y}L${to.x} ${to.y}`} stroke={OPTION_COLORS[o.key]} strokeOpacity={0.8} strokeWidth={1.5} strokeDasharray="3 3" /> : null;
+              })}
+            </Svg>
+          )}
+          {dots}
           <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {Object.entries(board).map(([id, u], i) => (
               <Token key={id} heroId={u.heroId} name={nameOf(u.heroId)} at={u.at} down={u.down} enemy={id.startsWith('e')} me={id === scenario.me} width={width} size={size} order={i} />
             ))}
           </View>
-          {playing ? null : pins}
-          {scenario.objective && scenario.hotspot ? <Objective kind={scenario.objective} at={pointOf(scenario.hotspot)} width={width} label={objectiveLabel} /> : null}
+          {scenario.objective && plates.sign ? <Objective kind={scenario.objective} at={plates.sign} label={objectiveLabel} /> : null}
+          {labels}
         </>
       ) : null}
     </View>
@@ -252,12 +276,10 @@ const styles = StyleSheet.create({
   initial: { color: colors.text, fontSize: 14, fontWeight: fontWeight.bold },
   fallen: { ...absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(5,6,10,0.55)' },
   pulse: { position: 'absolute', borderWidth: 2.5 },
-  objective: { position: 'absolute', width: 80, alignItems: 'center' },
+  objective: { position: 'absolute', alignItems: 'center' },
   objectiveTag: { marginTop: -6, borderWidth: 1, borderRadius: 6, paddingHorizontal: 5, backgroundColor: 'rgba(12,13,17,0.92)' },
   objectiveText: { fontSize: 9, lineHeight: 14, fontWeight: fontWeight.bold },
-  pin: { position: 'absolute', width: 48, alignItems: 'center' },
-  pinDot: { width: 30, height: 30, borderRadius: 15, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(12,13,17,0.88)' },
-  pinText: { fontSize: 16, lineHeight: 20, fontWeight: fontWeight.black },
-  pinLabelUp: { position: 'absolute', top: -14 },
-  pinLabel: { color: '#FFFFFF', fontSize: 9, lineHeight: 13, fontWeight: fontWeight.bold, textShadowColor: '#000000', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
+  spot: { position: 'absolute', width: 12, height: 12, borderRadius: 6, borderWidth: 2, backgroundColor: tactical.gunmetalDeep },
+  plate: { position: 'absolute', zIndex: 5, borderWidth: 1.5, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(12,13,17,0.94)' },
+  plateText: { fontSize: 12, lineHeight: 20, fontWeight: fontWeight.bold },
 });

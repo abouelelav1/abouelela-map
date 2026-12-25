@@ -34,7 +34,7 @@ export function OverviewTab({ c, detail }: { c: TournamentDetailController; deta
             <View key={m.id} style={styles.todayRow}>
               <Text style={styles.todayTeam} numberOfLines={1}>{m.participantA ? participantById.get(m.participantA)?.label ?? '—' : '—'}</Text>
               <Text numeric style={styles.todayMid}>
-                {m.status === 'completed' ? `${m.scoreA ?? 0} - ${m.scoreB ?? 0}` : new Date(m.scheduledAt!).toLocaleTimeString(isAr ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}
+                {m.status === 'completed' ? `${m.scoreA ?? 0} - ${m.scoreB ?? 0}` : new Date(m.scheduledAt!).toLocaleTimeString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}
               </Text>
               <Text style={[styles.todayTeam, { textAlign: 'right' }]} numberOfLines={1}>{m.participantB ? participantById.get(m.participantB)?.label ?? '—' : '—'}</Text>
             </View>

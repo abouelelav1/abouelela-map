@@ -208,7 +208,7 @@ export default function NotificationsInboxScreen() {
                             </View>
                             <Text style={styles.itemBody}>{isAr ? item.body.ar : item.body.en}</Text>
                             <Text style={styles.timeText}>
-                              {new Date(item.createdAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB')}
+                              {new Date(item.createdAt).toLocaleString(isAr ? 'ar-EG-u-nu-latn' : 'en-GB')}
                             </Text>
                           </View>
                         </View>

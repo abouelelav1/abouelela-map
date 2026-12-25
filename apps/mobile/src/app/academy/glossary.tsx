@@ -41,7 +41,7 @@ export default function GlossaryScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { minHeight: 48, borderWidth: 2, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.surface, paddingHorizontal: 14, fontSize: 16, color: ac.ink, fontFamily: acFont.regular },
+  input: { minHeight: 48, borderWidth: 2, borderColor: ac.line, borderRadius: acRadius, backgroundColor: ac.panel, paddingHorizontal: 14, fontSize: 16, color: ac.text, fontFamily: acFont.regular },
   term: { borderTopWidth: 1, borderTopColor: ac.line, paddingVertical: 12 },
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
 });

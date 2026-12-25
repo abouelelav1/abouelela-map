@@ -25,7 +25,7 @@ export default function HeroTestScreen() {
   const hero = heroes.data?.find((h) => h.id === heroId);
   return (
     <GradientBackground>
-      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView ref={scroller} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <BackHeader title={hero ? (isAr ? `اختبار ${hero.name.ar}` : `${hero.name.en} test`) : isAr ? 'اختبار البطل' : 'Hero test'} />
           {heroes.isError ? (
