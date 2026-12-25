@@ -22,7 +22,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { GradientCard } from '@/components/ui/GradientCard';
-import { SkeletonList } from '@/components/ui/SkeletonCard';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import {
   getMissionProgressPercent,
   getMissionState,
