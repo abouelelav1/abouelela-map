@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { competeArt, rankBadgeArt } from '@/assets/uiArt';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/AppText';
+import { ForgedIcon, type ForgedIconName } from '@/components/ui/ForgedIcon';
 import { HudIconButton } from '@/components/ui/HudIconButton';
 import { ChamferButton, chamferPoints, TacticalFrame } from '@/components/ui/TacticalFrame';
 import { useHeroes } from '@/db';
@@ -146,10 +147,10 @@ function BracketTree() {
 }
 
 /** 2×2 HUD pod. */
-function HudPod({ icon, title, subtitle, onPress, children }: { icon: number; title: string; subtitle: string; onPress: () => void; children?: ReactNode }) {
+function HudPod({ icon, title, subtitle, onPress, children }: { icon: number | ForgedIconName; title: string; subtitle: string; onPress: () => void; children?: ReactNode }) {
   return (
     <TacticalFrame cut={12} hazard={false} onPress={onPress} accessibilityLabel={title} style={styles.pod} contentStyle={styles.podContent}>
-      <Image source={icon} style={styles.podIcon} contentFit="contain" />
+      {typeof icon === 'string' ? <ForgedIcon name={icon} size={48} /> : <Image source={icon} style={styles.podIcon} contentFit="contain" />}
       <Text style={styles.podTitle} numberOfLines={2}>
         {title}
       </Text>
@@ -271,7 +272,7 @@ export default function CompeteScreen() {
       <Animated.View entering={enter(170)} style={styles.grid}>
         <HudPod icon={competeArt.iconTeams} title={isAr ? 'إدارة الفرق 5v5' : '5v5 Teams'} subtitle={isAr ? 'كوّن فريقك وادعي صحابك' : 'Build your squad'} onPress={() => router.push('/teams' as Href)} />
         <HudPod icon={competeArt.iconLfg} title={isAr ? 'البحث عن لاعبين LFG' : 'Find players (LFG)'} subtitle={isAr ? 'لاقي تيم أو لاعب ناقص' : 'Find a team or player'} onPress={() => router.push('/lfg' as Href)} />
-        <HudPod icon={competeArt.trophyArena} title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'} subtitle={isAr ? 'أعلى XP في MOBA PRO' : 'Top XP in MOBA PRO'} onPress={() => router.push('/leaderboard' as Href)} />
+        <HudPod icon="leaderboard" title={isAr ? 'ترتيب اللاعبين' : 'Leaderboard'} subtitle={isAr ? 'أعلى XP في MOBA PRO' : 'Top XP in MOBA PRO'} onPress={() => router.push('/leaderboard' as Href)} />
         <HudPod icon={competeArt.iconXp} title={isAr ? 'مهام الـ XP والموسم' : 'XP & season missions'} subtitle={isAr ? 'كمّل مهامك واكسب XP' : 'Complete missions, earn XP'} onPress={() => router.push('/missions' as Href)}>
           {xpRatio !== null && xp !== null ? (
             <View style={styles.xpWrap} accessibilityLabel={isAr ? `المستوى ${levelFromXp(xp)}` : `Level ${levelFromXp(xp)}`}>

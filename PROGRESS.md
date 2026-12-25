@@ -474,3 +474,7 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## 2026-12-25 — One look for every screen (approved by the owner 2026-12-25)
 - `ChamferBox` draws the cut-corner steel frame; `GradientCard`, `GradientButton`, `CategoryTabs`, `FilterChips`, `StatTile` and `SearchBar` use it or its colours, so all 50+ screens follow the Compete style.
 - Tokens: cards gunmetal instead of violet, gold for actions and selection, small radii. Purple stays for the Draft button, rarity and role accents. The Academy keeps its own look.
+
+## 2026-12-25 — Icon check
+- Checked by eye and by a new test (`iconCoverage.test.ts`): 133 heroes, 541 skills, 104 items, 12 spells, 6 emblems and 17 talents each have their own, matching picture. Only Dori (released after the asset pack) and her 4 skills are waiting for pictures.
+- "All tools" uses the 3D artwork instead of flat icons; Academy, Roles & Lanes, Leaderboard and Achievements got drawn icons in the same metal and gold (`ForgedIcon`), so the trophy now means tournaments only.

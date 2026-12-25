@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
-import { GraduationCap } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { gameAsset } from '@/assets';
 import { Text } from '@/components/ui/AppText';
+import { ForgedIcon } from '@/components/ui/ForgedIcon';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { LESSONS } from '@/domain/academy/lessons';
@@ -39,9 +39,7 @@ export function TrainingHub() {
       <SectionHeader title={isAr ? 'اتمرّن واتعلم' : 'Train and learn'} accent={colors.gold} />
       <View style={styles.row}>
         <TacticalFrame cut={12} hazard={false} style={styles.pod} contentStyle={styles.content} onPress={() => router.push('/academy' as Href)} accessibilityLabel={isAr ? 'الأكاديمية' : 'Academy'}>
-          <View style={[styles.icon, styles.academy]}>
-            <GraduationCap size={28} color={tactical.goldBright} />
-          </View>
+          <ForgedIcon name="academy" size={50} />
           <Text style={styles.title}>{isAr ? 'الأكاديمية' : 'Academy'}</Text>
           <Text style={styles.sub} numberOfLines={2}>{isAr ? 'دروس وخطط متحركة على الخريطة' : 'Lessons and animated plays (in Arabic)'}</Text>
           <Progress value={passed} max={LESSONS.length} label={isAr ? `خلّصت ${passed} درس من ${LESSONS.length}` : `${passed} of ${LESSONS.length} lessons done`} />
@@ -63,7 +61,6 @@ const styles = StyleSheet.create({
   pod: { flex: 1 },
   content: { flex: 1, padding: spacing.md, gap: spacing.xs, minHeight: 168 },
   icon: { width: 48, height: 48, borderRadius: 24, borderWidth: 1.5, borderColor: tactical.goldEdge },
-  academy: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#173F2E' },
   title: { color: colors.text, fontSize: fontSize.md, fontFamily: fontFamilyFor('cairo', '800'), lineHeight: 24, textAlign: 'left' },
   sub: { color: colors.textSecondary, fontSize: fontSize.xs, lineHeight: 18, textAlign: 'left' },
   progress: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: 'auto' },
