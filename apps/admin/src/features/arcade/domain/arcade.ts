@@ -1,5 +1,5 @@
-/** Games arena settings. Pure validation shared by the admin actions and tests; limits match migration 047. */
-export const GAMES = ['shadow', 'counter', 'reaction', 'memory'] as const;
+/** Games arena settings. Pure validation shared by the admin actions and tests; limits match migrations 047 and 053. */
+export const GAMES = ['shadow', 'counter', 'skill', 'item', 'reaction', 'memory'] as const;
 export type Game = (typeof GAMES)[number];
 export const PRIZE_MAX = 1000;
 

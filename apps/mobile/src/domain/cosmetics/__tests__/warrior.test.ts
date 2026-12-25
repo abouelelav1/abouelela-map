@@ -74,7 +74,8 @@ describe('shadow warrior', () => {
       const a = packArt(name)!;
       const sheet = PACK_SHEETS[a.sheet]!;
       assert.ok(a.x + a.width <= sheet.width && a.y + a.height <= sheet.height, name);
-      assert.ok(catalogue.some((c) => c.previewConfig.art === name), `${name} is in no item`);
+      const skin = name.startsWith('icon-') ? name.replace(/^icon-(.+)-\w+$/, 'skin-$1') : name;
+      assert.ok(catalogue.some((c) => c.previewConfig.art === skin), `${name} is in no item`);
     }
     assert.equal(packArt('toString'), null);
     assert.deepEqual(sheetCell('wings', 'epic'), { row: 3, column: 2 });

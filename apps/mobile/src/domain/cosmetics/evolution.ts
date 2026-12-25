@@ -103,11 +103,11 @@ export function stageLoadout(s: EvolutionStage): Loadout {
   };
 }
 
-/** The profile's cover, frame and name in the stage's colours; the player's title, badge and theme stay. */
+/** The stage's cover, frame and name where the player wears none of his own. */
 export function withStageLook(loadout: Loadout, s: EvolutionStage | null): Loadout {
   if (!s) return loadout;
   const { avatar_border, name_style, banner } = stageLoadout(s);
-  return { ...loadout, avatar_border, name_style, banner };
+  return { avatar_border, name_style, banner, ...loadout };
 }
 
 /** Time of one sweep of light at an upgrade level, from the pack. */

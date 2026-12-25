@@ -61,6 +61,12 @@ export function useHeroSkills(heroId: string | undefined) {
   });
 }
 
+/** Every skill of every hero: only for screens that need them all. */
+export function useAllSkills(enabled = true) {
+  const db = useGameDb();
+  return useQuery({ queryKey: gameKeys.allSkills(), queryFn: () => repo.getAllSkills(db), enabled, ...local });
+}
+
 export function useSkillsByIds(ids: readonly string[]) {
   const db = useGameDb();
   return useQuery({ queryKey: gameKeys.skillsByIds(ids), queryFn: () => repo.getSkillsByIds(db, ids), ...local });

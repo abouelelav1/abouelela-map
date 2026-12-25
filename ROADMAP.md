@@ -100,6 +100,9 @@ Found on a real phone; the web preview does not show most of them. Order = order
   - [ ] Bottom bar covers the end of some screens.
 - [x] V.4 Second recording (4:27): mission rewards for every player (051), Arabic dots and fonts, one list of sections with a back button everywhere, equal pictures on Home, stores in sight.
 - [x] V.5 Consistency pass: dark academy and training, clear names on the tactical map, bottom space, draft fit and tags, Arabic patch summary, reaction game look.
+- [x] V.6 Real content: own questions for all 134 heroes, mosaic Home, meta page, patch news in Community, no samples in installed versions.
+- [x] V.7 Home as a game lobby: arena stage with the player's character, mode posters, quick tools, meta banner.
+- [x] V.8 Wave 2 cosmetics (054), four-collection style shop, one player look on Home, profile and shop.
 - [ ] V.3 Additions
   - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
   - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.
@@ -123,8 +126,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
 
 ### Phase 4D — Games arena (owner request 2026-12-25)
 - [x] 4D.1 Arena with shadow, speed counter, reaction, memory, daily wheel and chest; prizes decided by the server (migration 047); admin page. Phone check still needed.
-- [ ] 4D.2 Skill quiz (pictures and data are in the app).
-- [ ] 4D.3 Guess the voice: needs our own recordings; Moonton's voice lines are not ours to use.
+- [x] 4D.2 Skill quiz, with prizes (053).
+- [x] 4D.3 Guess the item from its passive, instead of the voice game (owner decision 2026-12-25).
 
 ### Phase 4E — Hero mastery plans (owner request 2026-12-25)
 - [x] 4E.1 `HeroMasterySchema`, check script, 10 heroes (Tigreal, Franco, Chou, Saber, Gusion, Ling, Eudora, Angela, Miya, Lesley) and the "خطة الاحتراف" tab.
@@ -135,7 +138,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] 4F.1 Draft assistant rates by team needs, synergy, lane matchups and win condition; win rates only break ties.
 - [x] 4F.2 Five-situation level test for every hero, saved to the profile, with drills from the mastery plan (migration 048).
 - [x] 4F.3 `TacticalMapSimulator` and 12 animated situations, with XP and Coins decided by the server.
-- [ ] 4F.4 A pro player reviews `traits.ts`, the 12 situations and the 64 questions; then more situations and more heroes with their own questions.
+- [ ] 4F.4 A pro player reviews `traits.ts`, the 12 situations and the 312 questions; then more situations and more heroes with their own questions.
 - [ ] 4F.5 Free chat with a language model (needs an API key on the server, a monthly budget and the owner's approval).
 
 ### Phase 4G — Interactive profile and the shadow warrior (owner request 2026-12-25)

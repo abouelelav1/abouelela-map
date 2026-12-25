@@ -58,6 +58,14 @@ export const heroPopArt: Record<string, number> = {
   akai: require('../../assets/ui/kinetic/hero-akai.webp'),
 };
 
+/** The Home lobby: the empty arena and the three mode posters (owner pack, no text on them). */
+export const homeLobbyArt = {
+  stadium: require('../../assets/home_lobby/lobby_stadium_bg.jpg'),
+  coach: require('../../assets/home_lobby/card_ai_coach.jpg'),
+  arcade: require('../../assets/home_lobby/card_minigames.jpg'),
+  community: require('../../assets/home_lobby/card_community.jpg'),
+} satisfies Record<string, number>;
+
 /** Pictures of the sample community posts, by their `imagePath`. */
 export const communitySampleArt: Record<string, number> = {
   'tank-heals': require('../../assets/ui/community/sample-tank-heals.webp'),

@@ -16,6 +16,7 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { ItemIcon, PricePill } from '@/components/ui/ItemTile';
 import { useItem, useItemRecipe, useItemsByIds } from '@/db';
 import { recipeCost } from '@/domain/items/guide';
+import { passiveText } from '@/repositories/itemPassives';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
@@ -56,6 +57,7 @@ export default function ItemDetailScreen() {
   const data = item.data;
   const cost = recipe.data ? recipeCost(data, recipe.data.components) : null;
 
+  const passive = passiveText(data);
   return (
     <Shell>
       <Animated.View entering={FadeInDown.duration(320)}>
@@ -87,7 +89,7 @@ export default function ItemDetailScreen() {
       {data.passive ? (
         <Section title={t('items.passive')} icon={<Sparkles size={15} color={colors.primaryHover} />}>
           <Text style={styles.passiveName}>{l(data.passive.name)}</Text>
-          {data.passive.description ? <Text style={styles.body}>{l(data.passive.description)}</Text> : null}
+          {passive ? <Text style={styles.body}>{l(passive)}</Text> : null}
         </Section>
       ) : null}
 

@@ -13,6 +13,8 @@ const LABEL = 'block text-xs font-semibold text-muted';
 type Pair = readonly [ar: string, en: string];
 const NAMES: Record<Game, Pair> = {
   shadow: ['خمن البطل من الظل', 'Guess the shadow'],
+  skill: ['اختبار المهارات', 'Skill quiz'],
+  item: ['خمن الأيتم من الباسيف', 'Guess the item'],
   counter: ['تحدي الكاونتر السريع', 'Speed counter'],
   reaction: ['سرعة رد الفعل', 'Reaction tap'],
   memory: ['ذاكرة البطاقات', 'Memory match'],

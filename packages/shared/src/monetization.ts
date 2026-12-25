@@ -134,6 +134,8 @@ export const cosmeticPreviewConfigSchema = z.object({
   /** Picture bundled with the app: `<slot>-<rarity>` on the gear sheet, or a name in assets/cosmetics/index.json. */
   art: z.string().optional(),
   shape: z.enum(['round', 'square']).optional(),
+  /** Whose skin it is, for the shop's filter. */
+  gender: z.enum(['male', 'female']).optional(),
   /** Moving particles of a cover. */
   particles: z.enum(['stars', 'snow', 'embers', 'sparks']).optional(),
   /** A picture (animated WebP too) drawn over the warrior instead of `art`; https only. */

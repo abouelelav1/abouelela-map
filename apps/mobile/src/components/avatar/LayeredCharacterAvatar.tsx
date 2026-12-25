@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { LAYER_CANVAS, evolutionStage, figureLayers, type EvolutionMix } from '@/domain/cosmetics/evolution';
 
-import { Backlight, MagicCircle } from './AvatarStage';
+import { Backlight, MagicCircle, STAGE_FEET } from './AvatarStage';
 import { Bolts } from './ItemUpgradeVFX';
 import { LayerSprite } from './EvolutionSprite';
 import { useLoop, useMotionAllowed } from './motion';
@@ -19,7 +19,7 @@ const FEET = 895;
  * pieces of different stages fit together. The cover is behind this, on the stage's box, and the
  * upgrade effects are around it, in `ItemUpgradeVFX`.
  */
-export const LayeredCharacterAvatar = memo(function LayeredCharacterAvatar({ mix, width, height, label }: { mix: EvolutionMix; width: number; height: number; label: string }) {
+export const LayeredCharacterAvatar = memo(function LayeredCharacterAvatar({ mix, width, height, label, circle = true }: { mix: EvolutionMix; width: number; height: number; label?: string; circle?: boolean }) {
   const motion = useMotionAllowed();
   const breath = useLoop(2300, motion, true);
   const flap = useLoop(1900, motion, true);
@@ -28,14 +28,14 @@ export const LayeredCharacterAvatar = memo(function LayeredCharacterAvatar({ mix
   const stage = evolutionStage(mix.look);
   if (!stage) return null;
   const { glow, primary } = stage.colors;
-  const ground = height * 0.95;
+  const ground = height * (1 - STAGE_FEET);
   const scale = ground / FEET;
   const layers = figureLayers(mix.parts);
   const draw = (wings: boolean) => layers.filter((l) => (l.name === 'wings') === wings).map((l) => <LayerSprite key={l.key} cell={l.cell} scale={scale} />);
   return (
-    <View style={[styles.root, { width, height }]} accessible accessibilityRole="image" accessibilityLabel={label} pointerEvents="none">
+    <View style={[styles.root, { width, height }]} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">
       <Backlight color={primary} width={width} height={height} />
-      {stage.magicCircle ? <MagicCircle color={glow} width={width} bottom={height * 0.09} /> : null}
+      {circle && stage.magicCircle ? <MagicCircle color={glow} width={width} bottom={height * STAGE_FEET} /> : null}
       {/* Wings and swords may reach past the box; the slots are drawn over them. */}
       <Animated.View style={[styles.body, { left: (width - LAYER_CANVAS.width * scale) / 2, width: LAYER_CANVAS.width * scale, height: ground }, breathing]}>
         <Animated.View style={[StyleSheet.absoluteFill, flapping]}>{draw(true)}</Animated.View>

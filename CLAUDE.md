@@ -24,6 +24,7 @@
 - Support Arabic (RTL) and English (LTR) cleanly. Keep English game terms (EXP Lane, Gold Lane, KDA, Buff/Nerf) legible inside Arabic text.
 
 - **Owner decision (2026-12-25):** every screen follows the Compete style: cut-corner frames (`ChamferBox`, `TacticalFrame`), cards gunmetal `#14151A` / `#1E2027` with steel borders `#30333B`, forged gold for actions and selection, small radii. Purple stays for the Draft button, rarity and role accents. Where the list above or "Production UI Stack" differs, this line wins.
+- **Owner decision (2026-12-25, later):** Home is a game lobby after the owner's reference picture: arena stage with the player's own character, mode posters, violet neon glass buttons (`features/home/lobby/`, colours in `lobby` of the theme). On Home only, this wins over the gunmetal line above.
 - **Owner decision (2026-12-25):** the Academy and the training games use the app's dark look (`#09090F`, `#141222`, purple and gold), with no white or green screens. This replaces the 2026-12-24 decision to keep the original green design. Colours: `features/academy/theme.ts`; text is Cairo like the rest of the app.
 
 ## Security & Data Rules (Non-Negotiable)

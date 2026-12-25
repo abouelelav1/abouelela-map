@@ -125,6 +125,10 @@ export type ItemState =
 
 const holds = (o: OwnedCosmetic, item: Pick<CosmeticItem, 'id' | 'slug'>) => o.cosmeticId === item.id || o.cosmeticId === item.slug;
 
+/** The owned list after putting an item on or taking it off: one item per type. */
+export const wear = (owned: readonly OwnedCosmetic[], item: Pick<CosmeticItem, 'id' | 'slug' | 'type'>, on: boolean): OwnedCosmetic[] =>
+  owned.map((o) => (o.type === item.type ? { ...o, isEquipped: on && holds(o, item) } : o));
+
 export function itemState(item: CosmeticItem, context: { owned: readonly OwnedCosmetic[]; progress: UnlockProgress | null; coins: number }): ItemState {
   const mine = context.owned.find((o) => holds(o, item));
   if (mine) return { kind: mine.isEquipped ? 'equipped' : 'owned' };

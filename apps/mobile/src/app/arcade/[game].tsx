@@ -37,7 +37,7 @@ export default function ArcadeGameScreen() {
 
 function Play({ game }: { game: ArcadeGame }) {
   const { t } = useTranslation();
-  const data = useArcadeData();
+  const data = useArcadeData(game);
   const status = useArcadeStatus();
   const { phase, start, startPractice, finish, signedIn } = useRound(game, data);
   if (data.failed) return <ErrorState onRetry={data.retry} />;

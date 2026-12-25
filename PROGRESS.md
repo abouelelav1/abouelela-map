@@ -563,3 +563,28 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## Live (2026-12-25, approved by the owner)
 - Migrations 049, 050, 051 and 052 applied to the live database; PRs 67 and 66 merged and sent to the preview channel. No public release.
 - The two security-definer views the advisor reports (`public_profiles`, `public_equipped_cosmetics`) are intended: read-only for the app since 036.
+
+## Real content instead of placeholders (2026-12-25, owner request)
+- **Hero tests:** every one of the 134 heroes now has questions of his own. 248 new ones (two per hero, AR + EN) written by us from each hero's skills in the app; the test adds two of his role and a map situation. A pro player has not reviewed them yet. The server keeps the same grades (053); a test for a hero who has his own questions must use them.
+- **Arena:** "Skill quiz" and "Guess the item" are open. The item game replaces "Guess the voice" (owner's choice: no sound files). Skill texts hide the hero's name. 37 passives had no text in the game data, so `seed/item-passives.json` has our own words, without numbers; the item page shows them too. Each game pays up to 30 Coins and 30 XP a day; admins can change it on `/arcade`.
+- **Home:** one mosaic (`features/home/HomeBento.tsx`) instead of long cards: tall tiles for the coach and the week's top hero, one frame for eight tools, thin strips for tournaments and top players. The animated hero showcase moved to its own page, `/meta`, so Home no longer runs its loops or a one-second clock.
+- **Samples:** installed versions no longer show "sample" posts, streams or videos. Community opens with the latest official patch (who went up and down). Real comics, streams, videos and store offers still have to come from the owner and players.
+- **Checked:** all five checks, web build in Arabic and English as a guest. Not tested on a phone.
+
+## Home as a game lobby (2026-12-25, owner reference)
+- Replaces the mosaic of the same day. `features/home/lobby/`: `LobbyStage` (arena, the equipped character or skin breathing and floating, name plate, Coins, notifications, settings, two glass buttons), `ModeCarousel` (coach, arena, community), `ToolPills` (academy, counters, builds, items), `MetaBanner` (three meta heroes with official win rates). Geometry is pure and tested in `domain/home/lobby.ts`.
+- Pictures: `assets/home_lobby/` (4 files). The app now has exactly 930 pictures, the limit of `updateLimit.test.ts`: the next picture must go on a sheet or replace one.
+- The "live" badge shows only while a stream is live; "+50" is the most one arena game pays a day, read from the server. The evolution stage is not shown on Home, because no player owns a stage yet (open owner decision).
+- Off Home, still in "All sections" or Compete: search, style shop, stores, emblems, spells, lanes, compare, tournaments strip, leaders strip.
+- `edges()` in `lib/rtl.ts`: the web build reads `start`/`end` of absolute views as left/right, so they are resolved there.
+- Only packages already in the app. Checked on the web in AR and EN, guest and signed in with mocked data, 320 to 768 px. Not tested on a phone.
+
+## One player look: wave 2, style shop, profile and Home (2026-12-25, owner request)
+- **Wave 2:** five skins, frames, nameplates and badges with the owner's names and prices (054, `cosmetics.json`). The pack's PNGs still had the backdrop, floor circle and dark halo, so the pieces were cut again from its reference sheets, like wave 1: skins 640 x 900 with the feet on one line.
+- **Registry:** `src/assets/cosmeticSheets.ts` with static `require()`s; places in `assets/cosmetics/index.json`. Sheets instead of a file per piece (about 130 files), because an update may hold 1000 files. `assets/borders` (10 pictures no code used; the app reads `assets/images/borders`) and its script were removed to make room: 923 pictures, limit 930.
+- **One state:** `usePlayerCosmetics()` is read by Home, the profile and the shop. Owned and worn items stay on the server; wearing shows at once and is undone if the server refuses. The chosen stage and upgrade levels are kept on the phone (`playerLookStore`), one per account. A skin stands in for the stage; without it the stage is back. A frame, plate or name the player wears wins over the stage's.
+- **One figure:** `PlayerFigure` draws a skin, a stage or the warrior in the same box, feet on the same line.
+- **Profile:** a worn skin shows its own pieces in the slots. Review strips for ten skins, ten stages and +0 to +10: preview channel, development and web only (`lib/previewTools.ts`). PR 69 had hidden them from installed versions by accident.
+- **Style shop:** skins (all, boys, girls), frames, nameplates, badges, ten each, and "more" for everything else on sale. The preview stays in view while the list scrolls. One button: buy, equip, equipped, with "take off".
+- **Checked:** all five checks, and a bought-and-worn skin, frame, plate and badge on the web with a mocked server, then seen on the profile and Home. Not tested on a phone or against the live database.
+- **Open:** players cannot earn a stage or an upgrade yet, so the public release shows neither, and other players do not see them.

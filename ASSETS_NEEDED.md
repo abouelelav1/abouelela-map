@@ -20,7 +20,7 @@
 
 ## الملخص
 
-- **صور أساسية ناقصة:** 23
+- **صور أساسية ناقصة:** 33
 
 | القسم | الفولدر | النسبة | المقاس | الصيغة | الموجود |
 | --- | --- | --- | --- | --- | --- |
@@ -29,10 +29,10 @@
 | أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 1/104 + 🎮 103 |
 | أيقونات الإمبلم | `emblems/` | 1:1 | 512×512 | .png (شفاف) | 0/6 + 🎮 6 |
 | أيقونات سبلز المعركة | `spells/` | 1:1 | 512×512 | .png (شفاف) | 0/12 + 🎮 12 |
-| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 5/16 |
+| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 5/21 |
 | ثيمات البروفايل | `themes/` | 16:9 | 1920×1080 | .jpg | 5/5 |
 | بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 2/8 |
-| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 3/8 |
+| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 3/13 |
 | صور العروض (المتاجر الشريكة) | `offers/` | 1:1 | 800×800 | .jpg | 5/5 (اختياري) |
 | لوجوهات المتاجر الشريكة | `partners/` | 1:1 | 512×512 | .png (شفاف) | 3/3 (اختياري) |
 
@@ -517,6 +517,11 @@
 | ⬜ ناقصة | `borders/wave1-border-frost.png` | بلورات الجليد · Frosted Ice |  |
 | ⬜ ناقصة | `borders/wave1-border-dragon.png` | لهيب التنين · Dragon Flame |  |
 | ⬜ ناقصة | `borders/wave1-border-sssr.png` | التاج الملكي SSSR · Supreme SSSR |  |
+| ⬜ ناقصة | `borders/wave2-border-valkyrie.png` | أجنحة الفالكيري الذهبية · Angelic Valkyrie |  |
+| ⬜ ناقصة | `borders/wave2-border-pirate.png` | قرصان الزمرد الملعون · Cursed Emerald |  |
+| ⬜ ناقصة | `borders/wave2-border-sakura.png` | ساكورا والكاتانا · Sakura Katana |  |
+| ⬜ ناقصة | `borders/wave2-border-mecha.png` | ميكا الدوائر الكهربائية · Mecha Circuit |  |
+| ⬜ ناقصة | `borders/wave2-border-void.png` | الثقب الأسود SSSR · Void SSSR |  |
 
 ### ثيمات البروفايل — Profile themes
 
@@ -571,6 +576,11 @@
 | ⬜ ناقصة | `badges/wave1-badge-ice.png` | نجمة الجليد · Ice Star |  |
 | ⬜ ناقصة | `badges/wave1-badge-dragon.png` | جمجمة التنين · Dragon Skull |  |
 | ⬜ ناقصة | `badges/wave1-badge-crown.png` | التاج المجنح SSSR · Golden Crown SSSR |  |
+| ⬜ ناقصة | `badges/wave2-badge-shield.png` | درع الفالكيري · Valkyrie Shield |  |
+| ⬜ ناقصة | `badges/wave2-badge-skull.png` | جمجمة القرصان الملعون · Cursed Skull |  |
+| ⬜ ناقصة | `badges/wave2-badge-fox.png` | قناع الثعلب ساكورا · Sakura Fox Mask |  |
+| ⬜ ناقصة | `badges/wave2-badge-core.png` | قلب الميكا الكهربائي · Mecha Core |  |
+| ⬜ ناقصة | `badges/wave2-badge-voidcrown.png` | تاج الفراغ الملكي SSSR · Void Crown SSSR |  |
 
 ### صور العروض (المتاجر الشريكة) — Partner offer art
 

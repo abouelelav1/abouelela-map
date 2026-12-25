@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "about": "Our own words for passives the reference data has no text for. No numbers: they change every patch.",
+  "items": [
+    {
+      "id": "blade-armor",
+      "text": {
+        "ar": "اللي يضربك هجمة عادية بيرجعله جزء من الضرر.",
+        "en": "Whoever hits you with a basic attack takes part of the damage back."
+      }
+    },
+    {
+      "id": "blade-of-the-heptaseas",
+      "text": {
+        "ar": "لو بقالك شوية بره القتال، هجمتك الجاية بتوجع أكتر وبتبطأ الهدف.",
+        "en": "After a while out of combat, your next basic attack hits harder and slows the target."
+      }
+    },
+    {
+      "id": "blood-wings",
+      "text": {
+        "ar": "بيديك درع كبير بيرجع تاني لو بقالك شوية من غير ما تتضرب.",
+        "en": "Gives a large shield that comes back after a while without taking damage."
+      }
+    },
+    {
+      "id": "brute-force-breastplate",
+      "text": {
+        "ar": "كل ما تضرب بهجمة أو مهارة بتزيد سرعتك ودفاعك، وبتتراكم.",
+        "en": "Hitting with attacks or skills raises your speed and defense, and it stacks."
+      }
+    },
+    {
+      "id": "chastise-pauldron",
+      "text": {
+        "ar": "البطل اللي يضربك سرعة هجومه بتقل، وسقفها كمان بيقل.",
+        "en": "The hero who damages you attacks more slowly, and his attack speed limit drops too."
+      }
+    },
+    {
+      "id": "clock-of-destiny",
+      "text": {
+        "ar": "كل فترة بيزود الـ HP والـ Magic Power لوحده، ولما يكمل بيدي مكافأة زيادة.",
+        "en": "Adds HP and Magic Power by itself over time, with a bonus once it is full."
+      }
+    },
+    {
+      "id": "corrosion-scythe",
+      "text": {
+        "ar": "الهجمات العادية بتبطأ الهدف، وسرعة هجومك بتزيد مع كل ضربة.",
+        "en": "Basic attacks slow the target, and your attack speed grows with every hit."
+      }
+    },
+    {
+      "id": "cursed-helmet",
+      "text": {
+        "ar": "بيحرق كل اللي قريبين منك بضرر Magic مستمر، وبينضف الموجات بسرعة.",
+        "en": "Burns everyone near you with constant magic damage and clears waves fast."
+      }
+    },
+    {
+      "id": "demon-hunter-sword",
+      "text": {
+        "ar": "كل هجمة عادية بتاخد نسبة من الـ HP الحالي بتاع الهدف. وحش على التانكات.",
+        "en": "Every basic attack takes a share of the target's current HP. Deadly to tanks."
+      }
+    },
+    {
+      "id": "divine-glaive",
+      "text": {
+        "ar": "اختراقك السحري بيزيد كل ما الـ Magic Defense بتاع الهدف يبقى أعلى.",
+        "en": "Your magic penetration grows the more Magic Defense the target has."
+      }
+    },
+    {
+      "id": "elegant-gem",
+      "text": {
+        "ar": "لما مستواك يزيد بيرجعلك جزء من الـ HP والمانا.",
+        "en": "Leveling up restores part of your HP and mana."
+      }
+    },
+    {
+      "id": "feather-of-heaven",
+      "text": {
+        "ar": "هجماتك العادية بتعمل ضرر Magic زيادة بيكبر مع الـ Magic Power.",
+        "en": "Your basic attacks deal extra magic damage that grows with Magic Power."
+      }
+    },
+    {
+      "id": "flask-of-the-oasis",
+      "text": {
+        "ar": "لما تعالج أو تحمي زميل دمه قليل بياخد درع زيادة.",
+        "en": "Healing or shielding a low teammate gives him an extra shield."
+      }
+    },
+    {
+      "id": "fleeting-time",
+      "text": {
+        "ar": "لما تقتل أو تساعد في قتلة، وقت الألتميت بيقل جامد.",
+        "en": "A kill or an assist cuts the cooldown of your ultimate heavily."
+      }
+    },
+    {
+      "id": "glowing-wand",
+      "text": {
+        "ar": "مهاراتك بتحرق الهدف وبتاخد نسبة من الـ Max HP بتاعه مع الوقت.",
+        "en": "Your skills burn the target for a share of his Max HP over time."
+      }
+    },
+    {
+      "id": "golden-staff",
+      "text": {
+        "ar": "بيحول الـ Crit لسرعة هجوم، وكل كام هجمة بتشغل تأثيرات الهجوم أكتر من مرة.",
+        "en": "Turns critical chance into attack speed, and every few attacks trigger attack effects several times."
+      }
+    },
+    {
+      "id": "great-dragon-spear",
+      "text": {
+        "ar": "لما تستخدم الألتميت بتاخد سرعة حركة كبيرة لثواني.",
+        "en": "Using your ultimate gives a big burst of movement speed."
+      }
+    },
+    {
+      "id": "guardian-helmet",
+      "text": {
+        "ar": "لما تخرج من القتال شوية، الـ HP بيرجعلك بسرعة كل ثانية.",
+        "en": "A short while after leaving combat, your HP comes back quickly every second."
+      }
+    },
+    {
+      "id": "haass-claws",
+      "text": {
+        "ar": "كل Crit بيزود سرعة هجومك لثواني.",
+        "en": "Every critical hit raises your attack speed for a few seconds."
+      }
+    },
+    {
+      "id": "hunter-strike",
+      "text": {
+        "ar": "لما تضرب نفس البطل كذا مرة ورا بعض بتاخد سرعة تلحقه بيها.",
+        "en": "Hitting the same hero several times in a row gives you speed to chase him."
+      }
+    },
+    {
+      "id": "ice-queen-wand",
+      "text": {
+        "ar": "أي مهارة تصيب بطل بتبطأه، والبطء بيتراكم.",
+        "en": "Any skill that hits a hero slows him, and the slow stacks."
+      }
+    },
+    {
+      "id": "queens-wings",
+      "text": {
+        "ar": "لما دمك ينزل للخطر، الضرر عليك بيقل وعلاجك من المهارات بيزيد لثواني.",
+        "en": "When you get low, you take less damage and your skills heal more for a few seconds."
+      }
+    },
+    {
+      "id": "radiant-armor",
+      "text": {
+        "ar": "كل ما تاخد ضرر Magic ورا بعض، الضرر الـ Magic اللي بعده بيقل.",
+        "en": "Taking magic damage repeatedly makes the magic damage after it weaker."
+      }
+    },
+    {
+      "id": "sky-piercer",
+      "text": {
+        "ar": "بيقتل فوراً أي بطل دمه نزل لنسبة صغيرة، والنسبة بتكبر مع القتلات.",
+        "en": "Instantly kills a hero whose HP falls to a small share, and that share grows with kills."
+      }
+    },
+    {
+      "id": "starlium-scythe",
+      "text": {
+        "ar": "بعد المهارة، هجمتك العادية الجاية بتعمل ضرر True من الـ Magic Power وبتبطأ.",
+        "en": "After a skill, your next basic attack deals true damage from Magic Power and slows."
+      }
+    },
+    {
+      "id": "thunder-belt",
+      "text": {
+        "ar": "للتانكات: بعد أي مهارة، هجمتك الجاية بتعمل ضرر True وبتبطأ اللي حواليك.",
+        "en": "For tanks: after any skill, your next attack deals true damage and slows those around."
+      }
+    },
+    {
+      "id": "war-axe",
+      "text": {
+        "ar": "كل ما تفضل تضرب، الـ Physical Attack والاختراق بيزيدوا لحد ما يكملوا.",
+        "en": "The longer you keep hitting, the more Physical Attack and penetration you gain, up to a limit."
+      }
+    },
+    {
+      "id": "wind-of-nature",
+      "text": {
+        "ar": "بتضغط عليه فتبقى محصن من كل الضرر الـ Physical لثانيتين.",
+        "en": "Press it and no physical damage touches you for two seconds."
+      }
+    },
+    {
+      "id": "winter-crown",
+      "text": {
+        "ar": "بتضغط عليه فتتجمد مكانك ومحدش يقدر يأذيك للحظات.",
+        "en": "Press it to freeze in place, and nothing can hurt you for a moment."
+      }
+    },
+    {
+      "id": "wishing-lantern",
+      "text": {
+        "ar": "كل ما تعمل ضرر كفاية في بطل، بتطلع فراشة تاخد نسبة من دمه.",
+        "en": "Dealing enough damage to a hero releases a butterfly that takes a share of his HP."
+      }
+    },
+    {
+      "id": "demon-boots",
+      "text": {
+        "ar": "بيرجعلك مانا لما تقتل أو تساعد، وكمان من المينيونز.",
+        "en": "Restores mana from kills, assists and minions."
+      }
+    },
+    {
+      "id": "warrior-boots",
+      "text": {
+        "ar": "كل ما تاخد هجمات عادية، دفاعك الـ Physical بيزيد.",
+        "en": "Your physical defense grows as you take basic attacks."
+      }
+    },
+    {
+      "id": "rapid-boots",
+      "text": {
+        "ar": "سرعة عالية جداً وإنت بره القتال، وبتقل أول ما تضرب أو تتضرب.",
+        "en": "Very high speed out of combat, which drops once you hit or get hit."
+      }
+    },
+    {
+      "id": "flame-retribution",
+      "text": {
+        "ar": "الـ Retribution على بطل بيسرق من قوة هجومه.",
+        "en": "Using Retribution on a hero steals some of his attack power."
+      }
+    },
+    {
+      "id": "encourage",
+      "text": {
+        "ar": "إنت واللي جنبك من فريقك قوة هجومكم وسرعته بتزيد.",
+        "en": "You and teammates nearby gain attack power and attack speed."
+      }
+    },
+    {
+      "id": "favor",
+      "text": {
+        "ar": "لما تعالج أو تدي درع لزميل، زمايلك بياخدوا علاج زيادة.",
+        "en": "Healing or shielding a teammate gives your team extra healing."
+      }
+    },
+    {
+      "id": "dire-hit",
+      "text": {
+        "ar": "مهاراتك على هدف دمه قليل بتضيف ضرر زيادة يخلص عليه.",
+        "en": "Your skills add extra finishing damage to a target who is low."
+      }
+    }
+  ]
+}

@@ -20,21 +20,21 @@ import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
 import { cosmeticName, levelFromXp, warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
-import { evolutionStage, withStageLook } from '@/domain/cosmetics/evolution';
+import { evolutionStage } from '@/domain/cosmetics/evolution';
 import { useAvatar, useMyProfile } from '@/features/account/hooks';
 import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
 import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
 import { initialsOf } from '@/domain/account/avatar';
 import { useMyBuilds } from '@/features/builds/hooks';
 import { WarriorStudio } from '@/features/avatar/WarriorStudio';
-import { useLoadout, useOwnedCosmetics, useUnlockProgress, useWallet } from '@/features/cosmetics/hooks';
+import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
+import { useOwnedCosmetics, useUnlockProgress, useWallet } from '@/features/cosmetics/hooks';
 import { SuspensionBanner } from '@/features/account/SuspensionBanner';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { MyHeroLevels } from '@/features/coach/HeroLevels';
 import { useLocale } from '@/hooks/useLocale';
-import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 import { useLocalized } from '@/hooks/useLocalized';
 import { getAuthService } from '@/services/auth/authService';
 import { fetchPlayerVerification, type VerificationSummary } from '@/services/verification/verificationService';
@@ -45,9 +45,10 @@ export default function ProfileScreen() {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const { userId } = useAuthSession();
-  const { loadout, isPending } = useLoadout();
+  const look = usePlayerCosmetics();
+  const { loadout, isPending } = look;
   // Look only: the power and the title below stay the player's own.
-  const stage = evolutionStage(useCosmeticPreviewStore((s) => s.evolution?.look ?? null));
+  const stage = evolutionStage(look.mix?.look ?? null);
   const wallet = useWallet();
   const xp = wallet.data?.xpBalance ?? null;
   useDailyCheckIn();
@@ -154,7 +155,7 @@ export default function ProfileScreen() {
           displayName={signedIn ? displayName : t('profile.guest')}
           subtitle={signedIn ? (walletFailed ? undefined : t('cosmetics.level', { level })) : t('profile.guestBody')}
           initials={signedIn ? initials : undefined}
-          loadout={withStageLook(loadout, stage)}
+          loadout={look.card}
           previewLabel={stage ? t('cosmetics.evolution.stage', { n: stage.stage }) : null}
           avatarUri={signedIn ? avatarUrlFor(profile.data?.avatarPath) : null}
           onAvatarPress={signedIn && profile.data ? onAvatarPress : undefined}
@@ -165,7 +166,7 @@ export default function ProfileScreen() {
         />
       )}
       {signedIn ? <FactStrip title={loadout.title ? cosmeticName(loadout.title, locale) : t('cosmetics.studio.noTitle')} /> : null}
-      <WarriorStudio loadout={loadout} />
+      <WarriorStudio />
 
       {signedIn ? (
         <>

@@ -2,9 +2,8 @@ import { Image } from 'expo-image';
 import { memo } from 'react';
 import { View } from 'react-native';
 
-import { PACK_SHEETS, packArt } from '@/domain/cosmetics/pack';
-
-const SHEETS = [require('../../../assets/cosmetics/skins.webp') as number, require('../../../assets/cosmetics/extras.webp') as number];
+import { cosmeticSheets } from '@/assets/cosmeticSheets';
+import { PACK_SHEETS, PACK_SHEET_NAMES, packArt } from '@/domain/cosmetics/pack';
 
 /** One picture of a cosmetics pack, as large as fits the box, in its middle. */
 export const PackSprite = memo(function PackSprite({ art, width, height, tint }: { art: string; width: number; height: number; tint?: string }) {
@@ -17,7 +16,7 @@ export const PackSprite = memo(function PackSprite({ art, width, height, tint }:
     <View style={{ width, height, alignItems: 'center', justifyContent: 'center', direction: 'ltr' }}>
       <View style={{ width: cell.width * scale, height: cell.height * scale, overflow: 'hidden' }}>
         <Image
-          source={SHEETS[cell.sheet]}
+          source={cosmeticSheets[PACK_SHEET_NAMES[cell.sheet]!]}
           style={{ position: 'absolute', left: -cell.x * scale, top: -cell.y * scale, width: sheet.width * scale, height: sheet.height * scale }}
           contentFit="fill"
           allowDownscaling={false}

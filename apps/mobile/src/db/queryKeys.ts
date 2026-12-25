@@ -13,6 +13,7 @@ export const gameKeys = {
   heroesByIds: (ids: readonly string[]) => [...gameKeys.all, 'heroes', 'by-ids', ids] as const,
   heroSkills: (id: string) => [...gameKeys.all, 'hero', id, 'skills'] as const,
   skillsByIds: (ids: readonly string[]) => [...gameKeys.all, 'skills', 'by-ids', ids] as const,
+  allSkills: () => [...gameKeys.all, 'skills', 'all'] as const,
   countersFor: (id: string) => [...gameKeys.all, 'hero', id, 'countered-by'] as const,
   strongAgainst: (id: string) => [...gameKeys.all, 'hero', id, 'strong-against'] as const,
   allCounters: () => [...gameKeys.all, 'counters'] as const,

@@ -20,6 +20,7 @@ import { GuideCard } from '@/features/community/GuideCard';
 import { useCommunityFeed, useLiveStreams, useYoutubeGuides } from '@/features/community/hooks';
 import { LiveRow, LiveStrip } from '@/features/community/LiveStrip';
 import { Pills } from '@/features/community/parts';
+import { PatchNews } from '@/features/community/PatchNews';
 import { PostCard } from '@/features/community/PostCard';
 import { useViewTracking } from '@/features/community/useViewTracking';
 import { useUnreadNotificationCount } from '@/features/home/hooks';
@@ -31,6 +32,7 @@ import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/th
 
 type Item =
   | { type: 'live' }
+  | { type: 'patch' }
   | { type: 'post'; post: CommunityPost }
   | { type: 'videosHead' }
   | { type: 'video'; guide: YouTubeGuide }
@@ -94,6 +96,7 @@ export default function CommunityScreen() {
       default:
         return [
           { type: 'live' },
+          { type: 'patch' },
           ...(posts.length ? posts.slice(0, 1) : status(feed.query, 0, 'posts')),
           ...(guides.items.length ? [{ type: 'videosHead' } as const, ...guides.items.slice(0, 2).map((guide): Item => ({ type: 'video', guide }))] : []),
           ...posts.slice(1),
@@ -131,7 +134,8 @@ export default function CommunityScreen() {
     }
     return (
       <View style={[styles.block, styles.pad]}>
-        {item.type === 'post' ? <PostCard post={item.post} />
+        {item.type === 'patch' ? <PatchNews heroById={heroById} />
+          : item.type === 'post' ? <PostCard post={item.post} />
           : item.type === 'video' ? <GuideCard guide={item.guide} hero={item.guide.heroId ? heroById.get(item.guide.heroId) : undefined} patch={guides.patch} />
           : item.type === 'stream' ? <LiveRow stream={item.stream} sample={streams.sample} />
           : item.type === 'videosHead' ? <SectionHeader accent="#FF0000" title={isAr ? 'شروحات الأبطال • يوتيوب' : 'Hero guides • YouTube'} actionLabel={isAr ? 'عرض الكل' : 'See all'} onAction={() => setTab('videos')} />

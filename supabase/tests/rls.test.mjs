@@ -1905,7 +1905,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const w0 = await wallet();
 
   await expectError('047: guests cannot start a paid round', () => as('anon', null, `select public.start_arcade_round('shadow')`));
-  check('047: guests see the games', (await status(null)).games.length === 4 && (await status(null)).rounds === 0);
+  check('047: guests see the games', (await status(null)).games.length === 6 && (await status(null)).rounds === 0);
   const s1 = await start('shadow');
   const qs = s1.payload.questions;
   check('047: shadow questions have four different options with the answer', qs.length === 13 && qs.every((q) => new Set(q.options).size === 4 && q.options.includes(q.answer)));
@@ -1964,6 +1964,21 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await db.exec(`update public.arcade_daily set day = day - 7 where user_id = '${Q}'; insert into public.user_cosmetics (user_id, cosmetic_id, source) select '${Q}', id, 'grant' from public.cosmetic_items on conflict do nothing; update public.arcade_wheel set weight = 1000`);
   check('047: owning everything turns a piece into Coins', (await db.query(`select public._arcade_pay_daily('${Q}', 'chest', '{"kind":"piece","amount":0}') as p`)).rows[0].p.amount === 150);
 
+  const itemSeed = JSON.parse(readFileSync(new URL('../../packages/shared/seed/mlbb-seed.json', import.meta.url), 'utf8')).items;
+  const ourTexts = new Set(JSON.parse(readFileSync(new URL('../../packages/shared/seed/item-passives.json', import.meta.url), 'utf8')).items.map((x) => x.id));
+  const withText = new Set(itemSeed.filter((x) => x.passive && (x.passive.description || ourTexts.has(x.id))).map((x) => x.id));
+  const sk = await start('skill');
+  check('053: a skill belongs to the answer', sk.payload.questions.length === 13 && sk.payload.questions.every((q) => q.skill.startsWith(`${q.answer}-`) && new Set(q.options).size === 4 && q.options.includes(q.answer)));
+  await age(sk.id, 60);
+  const skr = await finish(sk.id, right(sk));
+  check('053: ten right skills pay the full prize', skr.score === 100 && skr.coins === 30 && skr.xp === 30);
+  const seen = new Set();
+  for (let i = 0; i < 12; i++) {
+    const it = await start('item');
+    if (!it.payload.questions.every((q) => q.item === q.answer && new Set(q.options).size === 4 && q.options.includes(q.answer) && withText.has(q.item))) seen.add('bad');
+    it.payload.questions.forEach((q) => q.options.forEach((o) => withText.has(o) || seen.add('bad')));
+  }
+  check('053: every item asked about has a text in the app', !seen.has('bad'));
   await expectError('047: players cannot write rounds', () => as('authenticated', P, `insert into public.arcade_rounds (user_id, game, payload) values ('${P}', 'shadow', '{}')`));
   await expectError('047: players cannot grant themselves a piece', () => as('authenticated', P, `select public._arcade_piece('${P}')`));
   await as('authenticated', P, `update public.arcade_games set coins_per_day = 1000`);
@@ -1979,7 +1994,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const P = '00000000-0000-0000-0000-000000004801';
   const Q = '00000000-0000-0000-0000-000000004802';
   await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Student"}'), ('${Q}', '{"display_name":"Watcher"}');
-    insert into public.official_heroes (official_id, slug, name, roles) values (9801, 'chou', 'Chou', '{fighter}'), (9802, 'layla', 'Layla', '{marksman}') on conflict do nothing`);
+    insert into public.official_heroes (official_id, slug, name, roles) values (9801, 'chou', 'Chou', '{fighter}'), (9802, 'layla', 'Layla', '{marksman}'), (9803, 'brand-new', 'Brand New', '{marksman}') on conflict do nothing`);
   const seed = (f) => JSON.parse(readFileSync(new URL(`../../packages/shared/seed/${f}`, import.meta.url), 'utf8'));
   const maps = seed('coach-scenarios.json').scenarios;
   const questions = seed('coach-questions.json').questions;
@@ -2024,20 +2039,22 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('048: two levels up pay twice the XP', t2.level === 'master' && t2.xp === 60 && t2.weak.length === 0);
   await db.exec(`update public.hero_assessments set taken_on = taken_on - 1 where user_id = '${P}'`);
   check('048: a bad day keeps the best level', (await test('chou', sheet(own, map, 4))).level === 'beginner' && (await db.query(`select level from public.hero_assessments where user_id = '${P}'`)).rows[0].level === 'master');
-  check('048: a hero without his own questions is tested by role', (await test('layla', sheet(role, map))).level === 'master');
+  await expectError('053: a hero with questions of his own is not tested by role alone', () => test('layla', sheet(role, map)));
+  check('053: two questions of his own and two of his role make a test', (await test('layla', sheet([...questions.filter((q) => q.heroId === 'layla'), ...role.slice(0, 2)], map))).level === 'master');
+  check('048: a new hero without questions is tested by role', (await test('brand-new', sheet(role, map), Q)).level === 'master');
 
   const number = (await db.query(`select player_number as n from public.profiles where id = '${P}'`)).rows[0].n;
   const levels = async (u) => (await as(u ? 'authenticated' : 'anon', u, `select * from public.get_player_hero_levels(${number})`)).rows;
   check('048: levels show on the public card', (await levels(null)).length === 2);
   await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${P}'`);
   check('048: a private profile hides them from others only', (await levels(Q)).length === 0 && (await levels(P)).length === 2);
-  check('048: players read only their own results', (await as('authenticated', Q, `select * from public.hero_assessments`)).rows.length === 0 && (await as('authenticated', Q, `select * from public.coach_progress`)).rows.length === 0);
+  check('048: players read only their own results', (await as('authenticated', Q, `select * from public.hero_assessments where user_id = '${P}'`)).rows.length === 0 && (await as('authenticated', Q, `select * from public.coach_progress`)).rows.length === 0);
   check('048: players cannot read the grades', (await as('authenticated', P, `select * from public.coach_items`)).rows.length === 0);
   await expectError('048: players cannot write a level', () => as('authenticated', P, `update public.hero_assessments set level = 'master'`));
   await as('authenticated', P, `update public.coach_rewards set coins = 200`);
   check('048: players cannot raise the prizes', (await db.query(`select max(coins) as m from public.coach_rewards`)).rows[0].m === 10);
   await expectError('048: coach numbers are for admins', () => as('authenticated', P, `select public.admin_coach_stats()`));
-  check('048: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_coach_stats() as s`)).rows[0].s.tests === 2);
+  check('048: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_coach_stats() as s`)).rows[0].s.tests === 3);
 }
 
 // 050: the shadow warrior ---------------------------------------------------------------------------
@@ -2076,7 +2093,10 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', P, `select public.purchase_cosmetic_with_coins('${await id('skin-neon')}', 'skin-buy-0001')`);
   check('052: a skin is bought with earned Coins at the server price', (await db.query(`select coins_balance as c from public.wallets where user_id = '${P}'`)).rows[0].c === 3200
     && (await db.query(`select count(*)::int as n from public.user_cosmetics where user_id = '${P}' and cosmetic_type = 'skin'`)).rows[0].n === 1);
-  check('052: all twenty pieces are in the shop', (await db.query(`select count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave1)-'`)).rows[0].n === 20);
+  check('052: all twenty pieces are in the shop', (await db.query(`select count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave1)-' and sort_order < 250`)).rows[0].n === 20);
+  const wave2 = (await db.query(`select type::text as type, count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave[12])-' group by type`)).rows;
+  check('054: ten skins, frames, nameplates and badges', wave2.length === 4 && wave2.every((r) => r.n === 10));
+  check('054: every skin says whose it is', (await db.query(`select count(*)::int as n from public.cosmetic_items where type = 'skin' and preview_config_json->>'gender' in ('male', 'female')`)).rows[0].n === 10);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
