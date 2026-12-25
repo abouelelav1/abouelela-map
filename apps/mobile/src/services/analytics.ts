@@ -33,6 +33,8 @@ export type AnalyticsEvent =
   | { name: 'map_play_opened'; play: string }
   | { name: 'content_reported'; target: string; reason: string }
   | { name: 'player_blocked'; block: boolean }
+  | { name: 'arcade_round'; game: string; score: number; practice: boolean }
+  | { name: 'arcade_daily'; kind: 'wheel' | 'chest' }
   | { name: 'community_post_sent'; kind: string }
   | { name: 'community_stream_opened'; platform: string; sample: boolean }
   | { name: 'community_video_opened'; hero: string | null; sample: boolean }

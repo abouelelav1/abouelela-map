@@ -495,3 +495,12 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Admin: `/community` for review, badges, streams and guides; reported pictures are shown and deleted with the post.
 - Viewer numbers older than 30 minutes are hidden. Videos and streams open in their own app or the browser.
 - Checked in the web preview (AR + EN) with test data. Not tested on a real phone.
+
+## 2026-12-25 — Games arena (owner design 2026-12-25)
+- Server (047): `start_arcade_round` keeps the questions and the clock, `finish_arcade_round` works out the prize up to a daily limit per game, `spin_daily_wheel` and `open_daily_chest` pay once a day. Coins still cannot be spent on a chance: the wheel is free and cannot be bought.
+- Counter answers come from the official matchups (7 days, all ranks); practice uses the bundled counters.
+- Known limit: the phone must know which picture to show, so a modified app could answer for the player. The daily limit bounds it.
+- App: `/arcade` (Home stays lit), `/arcade/[game]`, a card on Home. Guests and offline players get practice rounds without prizes. No new native package.
+- `scripts/make-hero-shadows.py` makes the 133 shadow pictures from the bundled portraits (560 KB). Icons are drawn in `features/arcade/art.tsx`.
+- Admin `/arcade`: daily limits, wheel chances, last 7 days, and how fast a player can buy the whole Coins shop.
+- Played through in the web preview (AR + EN) against a mock server. Not tested on a real phone.

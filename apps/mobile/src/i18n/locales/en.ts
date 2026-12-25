@@ -171,6 +171,7 @@ const en = {
     compete: 'Compete',
     explore: 'Explore',
     community: 'Community',
+    arcade: 'Games arena',
     profile: 'Profile',
   },
   compete: {
