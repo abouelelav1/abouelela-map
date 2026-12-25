@@ -19,7 +19,7 @@ import {
   validateWalletAdjust,
   walletGiftPayload,
 } from './domain/users';
-import { adjustWallet, awardAchievement, grantCosmetic, revokeCosmetic, grantPro, setSuspension, updateProfile } from './repository';
+import { adjustWallet, awardAchievement, grantCosmetic, revokeCosmetic, grantPro, setPostingMute, setSuspension, updateProfile } from './repository';
 
 function go(userId: string, params: Record<string, string>): never {
   redirect(`/users/${userId}?${new URLSearchParams(params).toString()}`);
@@ -137,6 +137,17 @@ export async function grantProAction(fd: FormData): Promise<void> {
   const res = await grantPro(db, userId, days, reason);
   if (!res.ok) go(userId, { error: res.error });
   done(userId, days === 0 ? 'pro_removed' : 'pro_granted');
+}
+
+export async function setPostingMuteAction(fd: FormData): Promise<void> {
+  const { userId, db } = await begin(fd);
+  const hours = Number(String(fd.get('hours') ?? '').trim() || Number.NaN);
+  if (!Number.isInteger(hours) || hours < 0 || hours > 2160) go(userId, { error: 'bad_hours' });
+  const reason = validateReason(fd.get('reason'));
+  if (!reason.ok) go(userId, { error: reason.error });
+  const res = await setPostingMute(db, userId, hours, reason.data);
+  if (!res.ok) go(userId, { error: res.error });
+  done(userId, hours === 0 ? 'mute_removed' : 'muted');
 }
 
 export async function setSuspensionAction(fd: FormData): Promise<void> {

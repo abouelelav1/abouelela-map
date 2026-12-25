@@ -460,3 +460,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Simulated 300 rounds per level: a 200 ms player wins at least 65% on every level; slow presses and playing without the skill fail the late levels.
 - Animated plays: opening, gank, Turtle, bushes, Lord. A real map picture can replace the drawn ground: `apps/mobile/assets/images/academy/map.webp`, square, our base bottom left.
 
+
+## 2026-12-25 — Live tournaments, posting rules, alerts, Sentry
+- Migration 044 (live): Realtime on tournaments, matches and registrations; `posting_mutes` + `admin_set_posting_mute`; daily limits on LFG posts, teams and profile text (`posting_guard`); hourly `ops_check` with `ops_alerts`.
+- App: `useLiveTournaments`, crash screen instead of closing (`features/system/CrashScreen`), unexpected request failures reported to Sentry without row values (`domain/system/errorReports`).
+- Admin: pause posting on the player page, problems box on the overview.
+- Not tested on a real phone yet.

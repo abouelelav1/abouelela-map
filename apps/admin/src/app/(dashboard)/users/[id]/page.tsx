@@ -10,11 +10,12 @@ import {
   grantCosmeticAction,
   grantProAction,
   revokeCosmeticAction,
+  setPostingMuteAction,
   setSuspensionAction,
   updateProfileAction,
 } from '@/features/users/actions';
 import { isUuid, SUSPENSION_MAX_DAYS, WALLET_ADJUST_MAX } from '@/features/users/domain/users';
-import { loadGiftCatalogs, loadUserFile } from '@/features/users/repository';
+import { getPostingMute, loadGiftCatalogs, loadUserFile } from '@/features/users/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -35,6 +36,8 @@ const NOTICES: Record<string, { ar: string; en: string }> = {
   suspended: { ar: 'الحساب اتوقف.', en: 'Account suspended.' },
   pro_granted: { ar: 'اتفتح البرو للاعب.', en: 'Pro granted.' },
   pro_removed: { ar: 'اتشال البرو الممنوح.', en: 'Granted Pro removed.' },
+  muted: { ar: 'اتوقف النشر للاعب واتبعتله السبب.', en: 'Posting paused; the player was told why.' },
+  mute_removed: { ar: 'رجع النشر للاعب.', en: 'Posting is allowed again.' },
   unsuspended: { ar: 'اتشال الإيقاف.', en: 'Suspension lifted.' },
 };
 
@@ -44,6 +47,7 @@ const ERRORS: Record<string, { ar: string; en: string }> = {
   bad_name: { ar: 'الاسم من 2 لـ 32 حرف.', en: 'Name must be 2–32 characters.' },
   bad_country: { ar: 'كود الدولة حرفين إنجليزي (EG، SA…).', en: 'Country is a 2-letter code (EG, SA…).' },
   bad_days: { ar: `عدد الأيام من 1 لـ ${SUSPENSION_MAX_DAYS} (أو فاضي = لحد ما تشيله).`, en: `Days 1–${SUSPENSION_MAX_DAYS} (or empty = until lifted).` },
+  bad_hours: { ar: 'الساعات من 0 لـ 2160 (0 = رجّع النشر).', en: 'Hours: 0–2160 (0 allows posting again).' },
   bad_pro_days: { ar: 'أيام البرو من 0 لـ 366 (0 = شيل الممنوح).', en: 'Pro days: 0–366 (0 removes the grant).' },
   bad_item: { ar: 'اختار عنصر من القايمة.', en: 'Pick an item from the list.' },
   admin_target: { ar: 'مينفعش توقف حساب أدمن.', en: 'Admin accounts cannot be suspended.' },
@@ -121,7 +125,7 @@ export default async function UserFilePage({ params, searchParams }: Props) {
   const db = await createSupabaseServerClient();
   if (!db) redirect('/not-configured');
 
-  const [fileRes, catalogRes] = await Promise.all([loadUserFile(db, id), canManage ? loadGiftCatalogs(db) : Promise.resolve(null)]);
+  const [fileRes, catalogRes, mute] = await Promise.all([loadUserFile(db, id), canManage ? loadGiftCatalogs(db) : Promise.resolve(null), getPostingMute(db, id)]);
   if (!fileRes.ok) {
     if (fileRes.error === 'not_found') notFound();
     return (
@@ -355,6 +359,29 @@ export default async function UserFilePage({ params, searchParams }: Props) {
                 </div>
               </form>
             )}
+          </section>
+
+          <section className="card p-6">
+            <h2 className="font-display text-lg font-bold text-ink">{isAr ? 'وقف النشر بس' : 'Pause posting only'}</h2>
+            <p className="mt-1 text-sm text-muted">
+              {isAr ? 'أخف من الإيقاف: مش هيقدر ينشر LFG أو يعمل فريق أو يغيّر اسمه والنبذة، وباقي التطبيق شغال. بيوصله السبب.' : 'Milder than a suspension: no LFG posts, new teams or profile text; everything else works. The player is told why.'}
+            </p>
+            {mute ? (
+              <p className="mt-3 text-sm font-semibold text-gold">
+                {isAr ? 'متوقف لحد ' : 'Paused until '}{when(mute.muted_until, isAr)} · {mute.reason}
+              </p>
+            ) : null}
+            <form action={setPostingMuteAction} className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+              <input type="hidden" name="user_id" value={p.id} />
+              <div>
+                <label className={LABEL}>{isAr ? 'عدد الساعات (0 = رجّع النشر)' : 'Hours (0 = allow again)'}</label>
+                <input name="hours" type="number" min={0} max={2160} required className={INPUT} />
+              </div>
+              <Reason isAr={isAr} />
+              <div className="flex items-end">
+                <button type="submit" className="btn-esports">{isAr ? 'حفظ' : 'Save'}</button>
+              </div>
+            </form>
           </section>
 
           <section className="card p-6">

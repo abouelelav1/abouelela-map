@@ -1704,5 +1704,48 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('043: invented install ids cannot flood analytics', () => as('anon', null, `select public.log_analytics_events(gen_random_uuid(), 'android', '1.1.0', '[{"name":"app_open"}]')`));
 }
 
+// 044: posting mute and limits, self-check ----------------------------------------------------
+{
+  const P = '00000000-0000-0000-0000-000000004401';
+  const Q = '00000000-0000-0000-0000-000000004402';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Writer"}'), ('${Q}', '{"display_name":"Reader"}')`);
+  const rename = (who, n) => as('authenticated', who, `update public.profiles set display_name = '${n}' where id = '${who}'`);
+  const mute = (h, by = ADMIN, who = P) => as('authenticated', by, `select public.admin_set_posting_mute('${who}', ${h}, 'spam posts') as u`);
+  await expectError('044: players cannot mute', () => mute(5, Q));
+  await expectError('044: players cannot remove a mute', () => as('authenticated', P, `delete from public.posting_mutes`));
+  await expectError('044: admins cannot be muted', () => mute(5, ADMIN, ADMIN));
+  await expectError('044: hours are limited', () => mute(5000));
+  await rename(P, 'Writer One');
+  await mute(5);
+  await expectError('044: a muted player cannot change text', () => rename(P, 'Writer Two'));
+  await as('authenticated', P, `update public.profiles set preferred_locale = 'en' where id = '${P}'`);
+  check('044: other settings still work', (await db.query(`select preferred_locale as l from public.profiles where id = '${P}'`)).rows[0].l === 'en');
+  check('044: the player is told why', (await as('authenticated', P, `select body->>'en' as b from public.notifications where kind = 'account_notice'`)).rows.some((r) => r.b.includes('spam posts')));
+  check('044: mutes are private', (await as('authenticated', Q, `select 1 from public.posting_mutes`)).rows.length === 0);
+  await as('authenticated', ADMIN, `update public.profiles set bio = null where id = '${P}'`);
+  await mute(0);
+  for (let i = 0; i < 9; i++) await rename(P, `Writer ${i}x`);
+  await expectError('044: text edits are limited per day', () => rename(P, 'Once more'));
+  await rename(Q, 'Reader One');
+  await db.exec(`update public.posting_log set created_at = now() - interval '25 hours' where user_id = '${P}'`);
+  await rename(P, 'Next day');
+  check('044: the limit ends after a day', true);
+  await expectError('044: the log is closed', () => as('authenticated', P, `delete from public.posting_log`));
+
+  await db.exec(`delete from public.ops_alerts; delete from public.content_reports; delete from public.match_disputes; delete from backup.snapshots; delete from public.official_hero_stats`);
+  check('044: a healthy system raises nothing', (await db.query(`select public.ops_check() as n`)).rows[0].n === 0);
+  await db.exec(`insert into backup.snapshots (label, taken_at) values ('old', now() - interval '40 hours')`);
+  const told = async () => (await db.query(`select count(*)::int as n from public.notifications where user_id = '${ADMIN}' and title->>'en' = 'Operations alert'`)).rows[0].n;
+  const before = await told();
+  await db.query(`select public.ops_check()`);
+  await db.query(`select public.ops_check()`);
+  check('044: a problem is reported once a day', (await told()) === before + 1);
+  check('044: only admins read alerts', (await as('authenticated', P, `select 1 from public.ops_alerts`)).rows.length === 0 && (await as('authenticated', ADMIN, `select 1 from public.ops_alerts`)).rows.length === 1);
+  await db.exec(`insert into backup.snapshots (label) values ('new')`);
+  await db.query(`select public.ops_check()`);
+  check('044: a solved problem is cleared', (await db.query(`select 1 from public.ops_alerts`)).rows.length === 0);
+  await expectError('044: players cannot run the check', () => as('authenticated', P, `select public.ops_check()`));
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

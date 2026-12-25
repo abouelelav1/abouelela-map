@@ -34,6 +34,8 @@ export interface TeamDetail {
 export type TeamFormError = 'bad_name' | 'bad_tag' | 'bad_description' | 'bad_invite_code';
 
 export type TeamActionError =
+  | 'posting_muted'
+  | 'posting_limit'
   | 'offline'
   | 'signed_out'
   | 'verification_required'
@@ -94,6 +96,8 @@ export function mapTeamError(error: { message?: string | null; code?: string | n
   if (!msg) return 'unknown';
   if (msg.includes('network') || msg.includes('fetch') || msg.includes('offline')) return 'offline';
   if (msg.includes('sign in required')) return 'signed_out';
+  if (msg.includes('posting muted')) return 'posting_muted';
+  if (msg.includes('daily posting limit')) return 'posting_limit';
   if (msg.includes('active seasonal verification required')) return 'verification_required';
   if (msg.includes('captain team limit')) return 'captain_limit';
   if (msg.includes('invalid invite code')) return 'invalid_invite';
