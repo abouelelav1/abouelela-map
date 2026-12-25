@@ -1,4 +1,4 @@
-import { COSMETIC_RARITIES, COSMETIC_TYPES, type CosmeticPreviewConfig } from '@abouelela/shared';
+import { COSMETIC_RARITIES, COSMETIC_TYPES, UNLOCK_KINDS, type CosmeticPreviewConfig } from '@abouelela/shared';
 import { redirect } from 'next/navigation';
 
 import { StatKpiCard, StatusPill } from '@/components/EsportsUi';
@@ -19,10 +19,23 @@ const TYPES: Record<string, Pair> = {
   banner: ['بانر', 'Banner'],
   title: ['لقب', 'Title'],
   badge: ['شارة', 'Badge'],
+  helmet: ['خوذة', 'Helmet'],
+  armor: ['درع', 'Armor'],
+  weapon: ['سلاح', 'Weapon'],
+  wings: ['أجنحة', 'Wings'],
+  aura: ['هالة', 'Aura'],
+  name_style: ['ستايل الاسم', 'Name style'],
+};
+const UNLOCKS: Record<string, Pair> = {
+  level: ['المستوى', 'Level'],
+  missions: ['مهام مستلمة', 'Missions claimed'],
+  streak: ['أيام ورا بعض', 'Day streak'],
+  achievements: ['إنجازات', 'Achievements'],
 };
 const PRICES: Record<string, Pair> = {
   coins: ['كوينز', 'Coins'],
   egp: ['Google Play (جنيه)', 'Google Play (EGP)'],
+  progress: ['بالتقدم (مستوى / مهام…)', 'By progress (level / missions…)'],
   reward: ['مكافأة بس (من غير سعر)', 'Reward only (no price)'],
 };
 const NOTICES: Record<string, Pair> = {
@@ -38,6 +51,8 @@ const ERRORS: Record<string, Pair> = {
   bad_rarity: ['اختار ندرة من القايمة.', 'Choose a rarity.'],
   bad_ads: ['عدد الإعلانات من 0 لـ 50.', 'Ads: 0 to 50.'],
   bad_price: ['السعر لازم يكون أكبر من صفر، والكوينز رقم صحيح.', 'The price must be above zero; Coins are whole numbers.'],
+  bad_unlock: ['اختار شرط الفتح، والرقم صحيح من 1 لـ 99999.', 'Choose the requirement; the number is 1 to 99999.'],
+  bad_layer: ['رابط الصورة لازم يبدأ بـ https://', 'The picture link must start with https://'],
   bad_color: ['الألوان بصيغة ‎#RRGGBB‎.', 'Colours use #RRGGBB.'],
   bad_stops: ['محتاج من لونين لـ 4 ألوان. اللقب محتاج لون نص.', 'Use 2–4 colours. A title needs a text colour.'],
   bad_icon: ['اسم الأيقونة حروف إنجليزي صغيرة.', 'Icon name: lowercase letters.'],
@@ -111,8 +126,16 @@ function Fields({ isAr, item }: { isAr: boolean; item?: ShopItemRow }) {
         </select>
       </div>
       <div>
-        <label className={LABEL}>{tr(['السعر', 'Price'])}</label>
-        <input name="price" type="number" min={0} step="0.01" defaultValue={item?.price_coins ?? item?.price_egp ?? ''} className={INPUT} />
+        <label className={LABEL}>{tr(['السعر أو الرقم المطلوب', 'Price or number to reach'])}</label>
+        <input name="price" type="number" min={0} step="0.01" defaultValue={item?.price_coins ?? item?.price_egp ?? item?.unlock?.value ?? ''} className={INPUT} />
+      </div>
+      <div>
+        <label className={LABEL}>{tr(['شرط الفتح (لو بالتقدم)', 'Requirement (if by progress)'])}</label>
+        <select name="unlock_kind" defaultValue={item?.unlock?.kind ?? 'level'} className={INPUT}>
+          {UNLOCK_KINDS.map((v) => (
+            <option key={v} value={v}>{tr(UNLOCKS[v] ?? [v, v])}</option>
+          ))}
+        </select>
       </div>
       <div>
         <label className={LABEL}>{tr(['أو بكام إعلان؟ (0 = لأ)', 'Or how many ads? (0 = no)'])}</label>
@@ -150,6 +173,10 @@ function Fields({ isAr, item }: { isAr: boolean; item?: ShopItemRow }) {
         <label className={LABEL}>{tr(['أيقونة الشارة', 'Badge icon'])}</label>
         <input name="icon" defaultValue={p.icon ?? ''} placeholder="crown / shield / chart" className={`ltr-term ${INPUT}`} />
       </div>
+      <div className="md:col-span-2">
+        <label className={LABEL}>{tr(['رابط صورة القطعة على الشخصية (اختياري، WebP متحرك ينفع)', 'Picture on the character (optional, animated WebP works)'])}</label>
+        <input name="layer_url" type="url" defaultValue={p.layerAssetUrl ?? ''} placeholder="https://" className={`ltr-term ${INPUT}`} />
+      </div>
       <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink">
         <input type="checkbox" name="animated" defaultChecked={p.animated ?? false} />
         {tr(['متحرك', 'Animated'])}
@@ -182,8 +209,8 @@ export default async function ShopAdminPage({ searchParams }: { searchParams: Pr
         <h1 className="font-display text-2xl font-bold text-white">{tr(['متجر الستايل', 'Style shop'])}</h1>
         <p className="mt-1 text-sm text-purple-100/90">
           {tr([
-            'لكل منتج سعر واحد: كوينز أو Google Play أو مكافأة بس. الشراء من Google Play لسه مش مفعّل، فالمنتجات دي بتظهر "قريبًا".',
-            'Each item has one price: Coins, Google Play, or reward only. Google Play buying is not live yet, so those items show as "soon".',
+            'لكل منتج سعر واحد: كوينز أو Google Play أو فتح بالتقدم أو مكافأة بس. الشراء من Google Play لسه مش مفعّل، فالمنتجات دي بتظهر "قريبًا".',
+            'Each item has one price: Coins, Google Play, progress, or reward only. Google Play buying is not live yet, so those items show as "soon".',
           ])}
         </p>
       </div>
@@ -228,7 +255,7 @@ export default async function ShopAdminPage({ searchParams }: { searchParams: Pr
                       <p className="ltr-term text-xs text-faint">{item.slug} • {item.rarity} • #{item.sort_order}</p>
                     </div>
                     <StatusPill tone={item.price_coins !== null ? 'gold' : 'muted'}>
-                      {item.price_coins !== null ? `${item.price_coins} Coins` : item.price_egp !== null ? `${item.price_egp} EGP` : tr(['مكافأة', 'Reward'])}
+                      {item.price_coins !== null ? `${item.price_coins} Coins` : item.price_egp !== null ? `${item.price_egp} EGP` : item.unlock ? `${tr(UNLOCKS[item.unlock.kind] ?? ['', ''])} ${item.unlock.value}` : tr(['مكافأة', 'Reward'])}
                     </StatusPill>
                   </div>
                   <div className="mt-4 flex items-center gap-3">

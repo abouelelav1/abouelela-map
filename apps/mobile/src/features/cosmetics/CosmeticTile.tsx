@@ -5,6 +5,8 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { GearSprite } from '@/components/avatar/GearSprite';
+import { StyledName } from '@/components/avatar/StyledName';
 import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
 import { BannerArt, CosmeticBadge, RarityTag, ThemeBackdrop, TitlePlate } from '@/components/cosmetics/CosmeticVisuals';
 import { Text } from '@/components/ui/AppText';
@@ -14,10 +16,11 @@ import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 /** Small type-specific preview of a cosmetic, used in shop tiles. */
 export function CosmeticThumb({ item }: { item: CosmeticItem }) {
+  const { t } = useTranslation();
   switch (item.type) {
     case 'avatar_border':
       return (
-        <AvatarFrame size={64} config={item.previewConfig} slug={item.slug}>
+        <AvatarFrame size={64} config={item.previewConfig} slug={item.slug} rarity={item.rarity}>
           <UserRound size={30} color={colors.textSecondary} />
         </AvatarFrame>
       );
@@ -41,6 +44,10 @@ export function CosmeticThumb({ item }: { item: CosmeticItem }) {
       );
     case 'badge':
       return <CosmeticBadge item={item} size={56} />;
+    case 'name_style':
+      return <StyledName name={t('cosmetics.nameSample')} item={item} />;
+    default:
+      return <GearSprite item={item} size={80} />;
   }
 }
 
@@ -101,7 +108,7 @@ export const CosmeticTile = memo(function CosmeticTile({ item, owned, equipped, 
         ) : (
           <>
             <Lock size={12} color={colors.textSecondary} />
-            <Text style={styles.status}>{t('cosmetics.notForSale')}</Text>
+            <Text style={styles.status}>{item.unlock ? `${t(`cosmetics.unlock.${item.unlock.kind}`)} ${item.unlock.value}` : t('cosmetics.notForSale')}</Text>
           </>
         )}
       </View>

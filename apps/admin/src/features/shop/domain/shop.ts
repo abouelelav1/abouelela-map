@@ -1,8 +1,11 @@
 /** Shop catalogue (cosmetic_items). Pure validation shared by the admin actions and tests. */
-import { COSMETIC_RARITIES, COSMETIC_TYPES, type CosmeticPreviewConfig, type CosmeticRarity, type CosmeticType } from '@abouelela/shared';
+import { COSMETIC_RARITIES, COSMETIC_TYPES, UNLOCK_KINDS, type CosmeticPreviewConfig, type CosmeticRarity, type CosmeticType, type CosmeticUnlock } from '@abouelela/shared';
 
-/** One price per item (owner rule): earned Coins, Google Play in EGP, or reward only. */
-export const PRICE_KINDS = ['coins', 'egp', 'reward'] as const;
+/** One way to get an item (owner rule): earned Coins, Google Play in EGP, progress in the app, or reward only. */
+export const PRICE_KINDS = ['coins', 'egp', 'progress', 'reward'] as const;
+export const UNLOCK_MAX = 99_999;
+/** Settings this form edits; the rest of an item's look (picture, movement, particles) is kept as it is. */
+export const FORM_LOOK_KEYS = ['stops', 'glow', 'textColor', 'icon', 'ornament', 'animated', 'layerAssetUrl'] as const;
 export type PriceKind = (typeof PRICE_KINDS)[number];
 
 export const ORNAMENTS = ['none', 'crown', 'circuit', 'flame', 'void', 'laurel'] as const;
@@ -17,7 +20,9 @@ export interface ShopItemInput {
   nameEn: string;
   rarity: string;
   priceKind: string;
+  /** Coins, EGP, or the number to reach when `priceKind` is `progress`. */
   price: number;
+  unlockKind: string;
   /** Rewarded ads that also unlock the item; 0 = not offered. */
   adViews: number;
   sortOrder: number;
@@ -28,6 +33,8 @@ export interface ShopItemInput {
   ornament: string;
   icon: string;
   animated: boolean;
+  /** https picture (animated WebP too) drawn on the character instead of the usual one. */
+  layerUrl: string;
 }
 
 export interface ValidShopItem {
@@ -39,11 +46,12 @@ export interface ValidShopItem {
   priceCoins: number | null;
   priceEgp: number | null;
   priceAds: number | null;
+  unlock: CosmeticUnlock | null;
   sortOrder: number;
   preview: CosmeticPreviewConfig;
 }
 
-export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_ads' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order';
+export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_ads' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order' | 'bad_unlock' | 'bad_layer';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -61,6 +69,7 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   if (!has(PRICE_KINDS, input.priceKind)) return bad('bad_price');
   if (input.priceKind === 'coins' && !(Number.isInteger(input.price) && input.price > 0 && input.price <= COINS_MAX)) return bad('bad_price');
   if (input.priceKind === 'egp' && !(input.price > 0 && input.price <= EGP_MAX && Math.round(input.price * 100) === input.price * 100)) return bad('bad_price');
+  if (input.priceKind === 'progress' && !(has(UNLOCK_KINDS, input.unlockKind) && Number.isInteger(input.price) && input.price > 0 && input.price <= UNLOCK_MAX)) return bad('bad_unlock');
   if (!Number.isInteger(input.adViews) || input.adViews < 0 || input.adViews > ADS_MAX) return bad('bad_ads');
   if (!Number.isInteger(input.sortOrder) || input.sortOrder < 0 || input.sortOrder > 10000) return bad('bad_sort_order');
 
@@ -73,6 +82,9 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   const icon = input.icon.trim();
   if (icon && !/^[a-z0-9-]{2,32}$/.test(icon)) return bad('bad_icon');
 
+  const layerUrl = input.layerUrl.trim();
+  if (layerUrl && !/^https:\/\/[^\s"'<>]+$/.test(layerUrl)) return bad('bad_layer');
+
   const preview: CosmeticPreviewConfig = {};
   if (stops.length) preview.stops = stops;
   if (glow) preview.glow = glow;
@@ -80,6 +92,7 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   if (icon) preview.icon = icon;
   if (has(ORNAMENTS, input.ornament) && input.ornament !== 'none') preview.ornament = input.ornament as CosmeticPreviewConfig['ornament'];
   if (input.animated) preview.animated = true;
+  if (layerUrl) preview.layerAssetUrl = layerUrl;
 
   return {
     ok: true,
@@ -92,12 +105,20 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
       priceCoins: input.priceKind === 'coins' ? input.price : null,
       priceEgp: input.priceKind === 'egp' ? input.price : null,
       priceAds: input.adViews || null,
+      unlock: input.priceKind === 'progress' ? { kind: input.unlockKind as CosmeticUnlock['kind'], value: input.price } : null,
       sortOrder: input.sortOrder,
       preview,
     },
   };
 }
 
-export function priceKindOf(row: { price_coins: number | null; price_egp: number | string | null }): PriceKind {
+/** The look to store: what the form says, over the parts it does not show. */
+export function mergeLook(current: CosmeticPreviewConfig, edited: CosmeticPreviewConfig): CosmeticPreviewConfig {
+  const kept = Object.fromEntries(Object.entries(current).filter(([key]) => !(FORM_LOOK_KEYS as readonly string[]).includes(key)));
+  return { ...kept, ...edited };
+}
+
+export function priceKindOf(row: { price_coins: number | null; price_egp: number | string | null; unlock?: CosmeticUnlock | null }): PriceKind {
+  if (row.unlock) return 'progress';
   return row.price_coins !== null ? 'coins' : row.price_egp !== null ? 'egp' : 'reward';
 }

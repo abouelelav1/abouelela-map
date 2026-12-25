@@ -2,7 +2,7 @@ import { COSMETIC_TYPES, type CosmeticItem, type CosmeticType } from '@abouelela
 import { FlashList } from '@shopify/flash-list';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -176,6 +176,8 @@ export default function CosmeticsShopScreen() {
         <GradientButton label={t('cosmetics.notEnoughCoins')} variant="ghost" disabled />
       ) : check?.reason === 'sign_in_required' ? (
         <GradientButton label={t('cosmetics.signInToBuy')} variant="ghost" onPress={() => setFeedback({ tone: 'info', text: t('cosmetics.errors.sign_in_required') })} />
+      ) : selected.unlock ? (
+        <GradientButton label={t('cosmetics.openInProfile')} variant="gold" onPress={() => router.navigate('/profile' as Href)} />
       ) : (
         <GradientButton label={t('cosmetics.notForSale')} variant="ghost" disabled />
       )}

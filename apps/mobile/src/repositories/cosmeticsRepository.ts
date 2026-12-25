@@ -9,6 +9,7 @@ import {
 import bundled from '@abouelela/shared/seed/cosmetics.json';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import type { UnlockProgress } from '@/domain/cosmetics/catalog';
 import { CosmeticsError, toCosmeticsError } from '@/domain/cosmetics/errors';
 
 import { withOfflineCache } from '@/lib/offlineCache';
@@ -33,6 +34,12 @@ export interface CosmeticsRepository {
    * Google and grants the item. Nothing is granted on the device.
    */
   verifyPlayPurchase(userId: string, item: CosmeticItem, purchase: PlayPurchaseRef): Promise<void>;
+  /** Takes a free item the player has reached; the server checks his progress. */
+  claim(item: CosmeticItem): Promise<void>;
+  /** The player's own numbers for the unlock requirements; `null` for guests. */
+  getUnlockProgress(userId: string | null): Promise<UnlockProgress | null>;
+  /** Ids of what another player wears. */
+  getPlayerLoadout(playerNumber: number): Promise<string[]>;
   equip(item: CosmeticItem): Promise<void>;
   unequip(item: CosmeticItem): Promise<void>;
 }
@@ -60,6 +67,7 @@ export function mapCosmeticRow(r: Row): CosmeticItem {
     priceCoins: r.price_coins === null ? null : Number(r.price_coins),
     priceEgp: r.price_egp === null ? null : Number(r.price_egp),
     priceAds: r.price_ads === null || r.price_ads === undefined ? null : Number(r.price_ads),
+    unlock: r.unlock ?? null,
     previewConfig: r.preview_config_json ?? {},
     sortOrder: Number(r.sort_order ?? 100),
   });
@@ -74,7 +82,14 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
       const result = await withOfflineCache('cosmetics-catalogue', async () => {
         const { data, error } = await this.client.from('cosmetic_items').select('*').order('sort_order');
         if (error) throw new Error(error.message);
-        return (data ?? []).map(mapCosmeticRow);
+        // A row this version cannot draw (a newer type) is skipped, not allowed to empty the shop.
+        return (data ?? []).flatMap((r) => {
+          try {
+            return [mapCosmeticRow(r)];
+          } catch {
+            return [];
+          }
+        });
       });
       return result.data.length ? result.data : bundledCatalogue();
     } catch {
@@ -107,14 +122,15 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
       .select('cosmetic_id, cosmetic_type, is_equipped, acquired_at')
       .eq('user_id', userId);
     if (error) throw new CosmeticsError('network', error.message);
-    return (data ?? []).map((r) =>
-      ownedCosmeticSchema.parse({
+    return (data ?? []).flatMap((r) => {
+      const row = ownedCosmeticSchema.safeParse({
         cosmeticId: r.cosmetic_id,
         type: r.cosmetic_type,
         isEquipped: r.is_equipped,
         acquiredAt: new Date(r.acquired_at as string).toISOString(),
-      }),
-    );
+      });
+      return row.success ? [row.data] : [];
+    });
   }
 
   async listAdViews(userId: string | null): Promise<Record<string, number>> {
@@ -141,6 +157,24 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     if (error) throw toCosmeticsError(error.message);
   }
 
+  async claim(item: CosmeticItem): Promise<void> {
+    const { error } = await this.client.rpc('claim_cosmetic', { p_cosmetic_id: item.id });
+    if (error) throw toCosmeticsError(error.message);
+  }
+
+  async getUnlockProgress(userId: string | null): Promise<UnlockProgress | null> {
+    if (!userId) return null;
+    const { data, error } = await this.client.rpc('get_unlock_progress');
+    if (error) throw toCosmeticsError(error.message);
+    const r = (data ?? {}) as Record<string, unknown>;
+    return { level: Number(r.level) || 0, missions: Number(r.missions) || 0, streak: Number(r.streak) || 0, achievements: Number(r.achievements) || 0 };
+  }
+
+  async getPlayerLoadout(playerNumber: number): Promise<string[]> {
+    const { data, error } = await this.client.rpc('get_player_loadout', { p_player_number: playerNumber });
+    if (error) throw toCosmeticsError(error.message);
+    return (Array.isArray(data) ? (data as Row[]) : []).map((r) => String(r.cosmetic_id));
+  }
 
   async equip(item: CosmeticItem): Promise<void> {
     const { error } = await this.client.rpc('equip_cosmetic', { p_cosmetic_id: item.id });
@@ -174,6 +208,18 @@ export class BundledCosmeticsRepository implements CosmeticsRepository {
   }
 
   async listOwned(): Promise<OwnedCosmetic[]> {
+    return [];
+  }
+
+  async claim(): Promise<void> {
+    throw new CosmeticsError('sign_in_required');
+  }
+
+  async getUnlockProgress(): Promise<UnlockProgress | null> {
+    return null;
+  }
+
+  async getPlayerLoadout(): Promise<string[]> {
     return [];
   }
 

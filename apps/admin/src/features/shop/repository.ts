@@ -1,11 +1,11 @@
 import 'server-only';
 
-import type { CosmeticPreviewConfig, CosmeticRarity, CosmeticType } from '@abouelela/shared';
+import type { CosmeticPreviewConfig, CosmeticRarity, CosmeticType, CosmeticUnlock } from '@abouelela/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 
-import type { ValidShopItem } from './domain/shop';
+import { mergeLook, type ValidShopItem } from './domain/shop';
 
 export interface ShopItemRow {
   id: string;
@@ -17,6 +17,7 @@ export interface ShopItemRow {
   price_coins: number | null;
   price_egp: number | null;
   price_ads: number | null;
+  unlock: CosmeticUnlock | null;
   preview_config_json: CosmeticPreviewConfig;
   is_active: boolean;
   sort_order: number;
@@ -25,7 +26,7 @@ export interface ShopItemRow {
 export async function loadShopItems(db: SupabaseClient): Promise<Result<ShopItemRow[]>> {
   const { data, error } = await db
     .from('cosmetic_items')
-    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,price_ads,preview_config_json,is_active,sort_order')
+    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,price_ads,unlock,preview_config_json,is_active,sort_order')
     .is('deleted_at', null)
     .order('type')
     .order('sort_order')
@@ -41,6 +42,7 @@ function row(item: ValidShopItem) {
     price_coins: item.priceCoins,
     price_egp: item.priceEgp,
     price_ads: item.priceAds,
+    unlock: item.unlock,
     preview_config_json: item.preview,
     sort_order: item.sortOrder,
   };
@@ -54,7 +56,11 @@ export async function createShopItem(db: SupabaseClient, item: ValidShopItem): P
 
 /** The slug and type never change: owners, Google Play products and equipped slots depend on them. */
 export async function updateShopItem(db: SupabaseClient, id: string, item: ValidShopItem): Promise<Result<void>> {
-  const { data, error } = await db.from('cosmetic_items').update(row(item)).eq('id', id).eq('type', item.type).eq('slug', item.slug).select('id');
+  const current = await db.from('cosmetic_items').select('preview_config_json').eq('id', id).maybeSingle();
+  if (current.error) return fail(mapDbError(current.error) ?? 'unknown');
+  if (!current.data) return fail('not_found');
+  const look = mergeLook((current.data.preview_config_json ?? {}) as CosmeticPreviewConfig, item.preview);
+  const { data, error } = await db.from('cosmetic_items').update({ ...row(item), preview_config_json: look }).eq('id', id).eq('type', item.type).eq('slug', item.slug).select('id');
   if (error) return fail(mapDbError(error) ?? 'unknown');
   return (data ?? []).length === 1 ? ok(undefined) : fail('not_found');
 }

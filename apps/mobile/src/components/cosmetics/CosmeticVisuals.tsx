@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Polygon, Stop } from 'react-native-svg';
 
 import { localAsset } from '@/assets';
+import { AnimatedCover } from '@/components/avatar/AnimatedCover';
 import { Text } from '@/components/ui/AppText';
 import { RARITY_COLORS, cosmeticName } from '@/domain/cosmetics/catalog';
 import { useLocale } from '@/hooks/useLocale';
@@ -53,6 +54,7 @@ export function BannerArt({ config, height, slug }: { config?: CosmeticPreviewCo
       </View>
     );
   }
+  if (config?.particles) return <AnimatedCover config={config} />;
   return <DrawnBanner config={config} height={height} />;
 }
 

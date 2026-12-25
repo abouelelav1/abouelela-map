@@ -522,3 +522,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - The coach is written by us and works offline. It is not a language model.
 - Hero levels show on Profile and on the public player card (hidden with a private profile).
 - Checked in the web preview (AR + EN) as a guest. Not tested on a real phone.
+
+## Interactive profile and the shadow warrior (2026-12-25)
+- **Data:** the cosmetics system was extended, not duplicated: six new types, `common` and `sssr` rarities, `cosmetic_items.unlock` (migrations 049, 050). An item has one way in: progress, Coins, Google Play or a prize. `claim_cosmetic` counts the player's real level, claimed missions, longest streak and achievements in the database.
+- **App:** `components/avatar` (stage, gear sheet, particles, cover, name) and `features/avatar/WarriorStudio`; pure rules in `domain/cosmetics/{catalog,stage}.ts`. Movement stops when the screen is hidden or the phone asks for less motion. The art is two WebP files (340 KB).
+- **Honest numbers:** "Character power" is our own number (level × 50 + worn gear). The win rate and match count of the mock-up are not shown, because the app has no source for them; title, items and claimed missions take their place.
+- **Old apps:** a catalogue row that a version cannot read is now skipped instead of replacing the whole shop.
+- **Checked:** unit and database tests, and the web build in Arabic and English with mock data. Not checked on a real phone.

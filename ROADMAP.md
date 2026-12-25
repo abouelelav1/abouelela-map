@@ -136,6 +136,12 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 4F.4 A pro player reviews `traits.ts`, the 12 situations and the 64 questions; then more situations and more heroes with their own questions.
 - [ ] 4F.5 Free chat with a language model (needs an API key on the server, a monthly budget and the owner's approval).
 
+### Phase 4G — Interactive profile and the shadow warrior (owner request 2026-12-25)
+- [x] 4G.1 Shadow warrior on a living rune circle with six slots (helmet, armor, weapon, wings, aura, frame), six rarities from common to SSSR, layers ready for animated pictures (`layerAssetUrl`, `animationConfig`).
+- [x] 4G.2 48 items unlocked by level, missions, streak and achievements, or bought with earned Coins; claimed through `claim_cosmetic` (migrations 049, 050), shown on the public player card.
+- [x] 4G.3 Moving covers and name styles with instant try-on; admin can set the unlock requirement and a layer picture.
+- [ ] 4G.4 Check smoothness and battery on a real phone.
+
 ### Phase 4C — Protection and income (owner request 2026-12-25)
 - [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
 - [ ] 4C.2 Private repository; hardened Android build tested on a phone.

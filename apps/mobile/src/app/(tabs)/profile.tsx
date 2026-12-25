@@ -11,6 +11,7 @@ import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { Screen } from '@/components/layout/Screen';
 import { ErrorState, HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
+import { ChamferBox } from '@/components/ui/ChamferBox';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { ForgedIcon, type ForgedIconName } from '@/components/ui/ForgedIcon';
 import { GradientCard } from '@/components/ui/GradientCard';
@@ -18,13 +19,14 @@ import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import { useHeroesByIds } from '@/db';
 import { COUNTRY_NAMES, isCountryCode } from '@/domain/account/validation';
-import { levelFromXp } from '@/domain/cosmetics/catalog';
+import { cosmeticName, levelFromXp, warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
 import { useAvatar, useMyProfile } from '@/features/account/hooks';
 import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
 import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
 import { initialsOf } from '@/domain/account/avatar';
 import { useMyBuilds } from '@/features/builds/hooks';
-import { useLoadout, useWallet } from '@/features/cosmetics/hooks';
+import { WarriorStudio } from '@/features/avatar/WarriorStudio';
+import { useLoadout, useOwnedCosmetics, useUnlockProgress, useWallet } from '@/features/cosmetics/hooks';
 import { SuspensionBanner } from '@/features/account/SuspensionBanner';
 import { formatPlayerNumber } from '@/domain/progression/rules';
 import { useDailyCheckIn, useMyPlayerCard } from '@/features/progression/hooks';
@@ -72,6 +74,7 @@ export default function ProfileScreen() {
 
   // Unknown values are shown as unknown, never as "unverified" or zero XP.
   const walletFailed = wallet.isError && !wallet.data;
+  const level = levelFromXp(xp ?? 0).level;
   const loadFailed = verificationFailed || walletFailed || (profile.isError && !profile.data) || myCard.failed;
   const retryLoad = () => {
     loadVerification();
@@ -145,15 +148,19 @@ export default function ProfileScreen() {
       ) : (
         <PlayerCard
           displayName={signedIn ? displayName : t('profile.guest')}
-          subtitle={signedIn ? undefined : t('profile.guestBody')}
+          subtitle={signedIn ? (walletFailed ? undefined : t('cosmetics.level', { level })) : t('profile.guestBody')}
           initials={signedIn ? initials : undefined}
           loadout={loadout}
           avatarUri={signedIn ? avatarUrlFor(profile.data?.avatarPath) : null}
           onAvatarPress={signedIn && profile.data ? onAvatarPress : undefined}
           avatarBusy={avatar.change.isPending || avatar.remove.isPending}
           avatarA11yLabel={isAr ? 'تغيير صورة البروفايل' : 'Change profile photo'}
+          tier={warriorTier(loadout)}
+          power={walletFailed ? undefined : t('cosmetics.studio.power', { value: warriorPower(loadout, level).toLocaleString('en-US') })}
         />
       )}
+      {signedIn ? <FactStrip title={loadout.title ? cosmeticName(loadout.title, locale) : t('cosmetics.studio.noTitle')} /> : null}
+      <WarriorStudio loadout={loadout} />
 
       {signedIn ? (
         <>
@@ -242,6 +249,30 @@ export default function ProfileScreen() {
         </TacticalFrame>
       </View>
     </Screen>
+  );
+}
+
+/** Title, items owned and missions claimed: the player's own numbers, never MLBB stats. */
+function FactStrip({ title }: { title: string }) {
+  const { t } = useTranslation();
+  const owned = useOwnedCosmetics();
+  const progress = useUnlockProgress();
+  const facts = [
+    [t('cosmetics.studio.statTitle'), title],
+    [t('cosmetics.studio.statPieces'), owned.data ? String(owned.data.length) : '—'],
+    [t('cosmetics.studio.statMissions'), progress.data ? String(progress.data.missions) : '—'],
+  ] as const;
+  return (
+    <ChamferBox cut={8} style={styles.facts}>
+      {facts.map(([label, value]) => (
+        <View key={label} style={styles.fact} accessible accessibilityLabel={`${label}: ${value}`}>
+          <Text style={styles.factLabel}>{label}</Text>
+          <Text style={styles.factValue} numberOfLines={1}>
+            {value}
+          </Text>
+        </View>
+      ))}
+    </ChamferBox>
   );
 }
 
@@ -335,6 +366,10 @@ function AccountCard() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  facts: { flexDirection: 'row', paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
+  fact: { flex: 1, alignItems: 'center' },
+  factLabel: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'center' },
+  factValue: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'center' },
   pressed: { opacity: 0.8 },
   guestCard: { padding: spacing.lg, gap: spacing.md },
   authRow: { flexDirection: 'row', gap: spacing.sm },

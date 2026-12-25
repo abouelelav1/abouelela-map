@@ -934,7 +934,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2036,6 +2036,39 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('048: players cannot raise the prizes', (await db.query(`select max(coins) as m from public.coach_rewards`)).rows[0].m === 10);
   await expectError('048: coach numbers are for admins', () => as('authenticated', P, `select public.admin_coach_stats()`));
   check('048: the admin page has numbers', (await as('authenticated', ADMIN, `select public.admin_coach_stats() as s`)).rows[0].s.tests === 2);
+}
+
+// 050: the shadow warrior ---------------------------------------------------------------------------
+{
+  const P = '00000000-0000-0000-0000-000000005001';
+  const Q = '00000000-0000-0000-0000-000000005002';
+  await db.exec(readFileSync(new URL('../seed/cosmetics.sql', import.meta.url), 'utf8'));
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${P}', '{"display_name":"Warrior"}'), ('${Q}', '{"display_name":"Visitor"}')`);
+  const id = async (slug) => (await db.query(`select id from public.cosmetic_items where slug = '${slug}'`)).rows[0].id;
+  const claim = async (slug, u = P) => (await as('authenticated', u, `select * from public.claim_cosmetic('${await id(slug)}')`)).rows[0];
+  await expectError('050: guests claim nothing', async () => as('anon', null, `select public.claim_cosmetic('${await id('helmet-common')}')`));
+  check('050: a new player takes his first item', (await claim('helmet-common')).source === 'reward');
+  await expectError('050: an item is taken once', () => claim('helmet-common'));
+  await expectError('050: a locked item stays locked', () => claim('helmet-sssr'));
+  await expectError('050: an item with a price cannot be claimed', () => claim('weapon-mythic'));
+  await db.exec(`insert into public.wallets (user_id, xp_balance) values ('${P}', 25000) on conflict (user_id) do update set xp_balance = 25000`);
+  const progress = (await as('authenticated', P, `select public.get_unlock_progress() as p`)).rows[0].p;
+  check('050: progress is the player\'s own', progress.level === 51 && progress.missions === 0 && progress.streak === 0);
+  check('050: reaching the level opens it', (await claim('helmet-sssr')).cosmetic_type === 'helmet');
+  await expectError('050: missions are counted on the server', () => claim('wings-common'));
+  await db.exec(`insert into public.user_streaks (user_id, current_streak, longest_streak) values ('${P}', 0, 5) on conflict (user_id) do update set longest_streak = 5`);
+  check('050: the longest streak counts, not today\'s', (await claim('aura-rare')).source === 'reward');
+  await as('authenticated', P, `select public.equip_cosmetic('${await id('helmet-common')}')`);
+  await as('authenticated', P, `select public.equip_cosmetic('${await id('helmet-sssr')}')`);
+  await as('authenticated', P, `select public.equip_cosmetic('${await id('aura-rare')}')`);
+  const number = (await db.query(`select player_number as n from public.profiles where id = '${P}'`)).rows[0].n;
+  const worn = async (u) => (await as(u ? 'authenticated' : 'anon', u, `select * from public.get_player_loadout(${number})`)).rows.length;
+  check('050: one item per slot, shown on the public card', (await worn(null)) === 2);
+  await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${P}'`);
+  check('050: a private profile hides it from others only', (await worn(Q)) === 0 && (await worn(P)) === 2);
+  await expectError('050: free or priced, never both', () => db.exec(`update public.cosmetic_items set price_coins = 5 where slug = 'helmet-common'`));
+  await expectError('050: the requirement must be valid', () => db.exec(`update public.cosmetic_items set unlock = '{"kind":"luck","value":1}' where slug = 'helmet-common'`));
+  await expectError('050: players do not write ownership', () => as('authenticated', P, `insert into public.user_cosmetics (user_id, cosmetic_id, cosmetic_type, source) select '${P}', id, type, 'reward' from public.cosmetic_items where slug = 'aura-sssr'`));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
