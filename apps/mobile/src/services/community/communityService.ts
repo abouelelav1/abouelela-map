@@ -97,7 +97,7 @@ export interface PickedImage {
   ext: 'jpg' | 'png' | 'webp';
 }
 /** Opens the gallery; null when the player cancels. */
-export async function pickComic(): Promise<PickedImage | null> {
+export async function pickPostImage(): Promise<PickedImage | null> {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) throw new CommunityError('permission');
   const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8, exif: false });
@@ -109,9 +109,15 @@ export async function pickComic(): Promise<PickedImage | null> {
   return { uri: asset.uri, width: Math.round(asset.width), height: Math.round(asset.height), ext };
 }
 
-/** Uploads the picture, then sends the post for review. A refused post leaves no file behind. */
-export async function submitPost(userId: string, input: { kind: PostKind; body: string; image: PickedImage }): Promise<void> {
+/** Sends a post for review, after uploading its picture if it has one. A refused post leaves no file behind. */
+export async function submitPost(userId: string, input: { body: string; image: PickedImage | null }): Promise<void> {
   const supabase = client();
+  const kind: PostKind = 'post';
+  if (!input.image) {
+    const { error } = await supabase.rpc('submit_community_post', { p_kind: kind, p_body: input.body.trim(), p_image_path: null, p_width: null, p_height: null });
+    check(error);
+    return;
+  }
   let bytes: ArrayBuffer;
   try {
     bytes = await (await fetch(input.image.uri)).arrayBuffer();
@@ -124,7 +130,7 @@ export async function submitPost(userId: string, input: { kind: PostKind; body: 
   const up = await files.upload(path, bytes, { contentType: contentTypeOf(input.image.ext), upsert: false });
   if (up.error) throw new CommunityError(/row-level security/i.test(up.error.message) ? 'limit' : 'upload_failed');
   const { error } = await supabase.rpc('submit_community_post', {
-    p_kind: input.kind, p_body: input.body.trim(), p_image_path: path, p_width: input.image.width, p_height: input.image.height,
+    p_kind: kind, p_body: input.body.trim(), p_image_path: path, p_width: input.image.width, p_height: input.image.height,
   });
   if (error) {
     await files.remove([path]);

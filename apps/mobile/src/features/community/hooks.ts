@@ -1,4 +1,4 @@
-import type { CommunityPost, LiveStream, PostKind, YouTubeGuide } from '@abouelela/shared';
+import type { CommunityPost, LiveStream, YouTubeGuide } from '@abouelela/shared';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
@@ -120,7 +120,7 @@ export function useSubmitPost() {
   const { userId } = useAuthSession();
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: (input: { kind: PostKind; body: string; image: api.PickedImage }) => {
+    mutationFn: (input: { body: string; image: api.PickedImage | null }) => {
       if (!userId) throw new api.CommunityError('signed_out');
       return api.submitPost(userId, input);
     },

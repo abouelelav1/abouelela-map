@@ -4,7 +4,7 @@ export const SECTION_GUIDE: Readonly<Record<string, { ar: string; en: string }>>
   coach: { ar: 'اختبار لمستواك في كل بطل، ونصايح على قد إجاباتك.', en: 'Tests your level with each hero and advises you from your answers.' },
   arcade: { ar: 'ألعاب صغيرة عن Mobile Legends تكسب منها كوينز و XP كل يوم.', en: 'Small games about Mobile Legends that pay Coins and XP every day.' },
   retri: { ar: 'تمرين على توقيت الريتري عشان محدش ياخد منك اللورد.', en: 'Practise Retribution timing so nobody steals your Lord.' },
-  community: { ar: 'كوميكس اللاعيبة، وشروحات يوتيوب، واللايفات.', en: 'Players’ comics, YouTube guides and live streams.' },
+  community: { ar: 'منشورات اللاعيبة، والباتش الجديد، وشروحات يوتيوب، واللايفات.', en: 'Players’ posts, the new patch, YouTube guides and live streams.' },
   heroes: { ar: 'كل الأبطال: المهارات والبيلد والكومبو والاسكنز والأرقام الرسمية.', en: 'Every hero: skills, builds, combos, skins and official numbers.' },
   meta: { ar: 'أقوى أبطال الأسبوع ده بالأرقام الرسمية.', en: 'This week’s strongest heroes, from the official numbers.' },
   tiers: { ar: 'ترتيب كل الأبطال من الأقوى للأضعف حسب رانكك.', en: 'Every hero from strongest to weakest, for your rank.' },

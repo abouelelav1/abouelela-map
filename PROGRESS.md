@@ -613,9 +613,15 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## Patch page, app guide, verify once (2026-12-25, owner request)
 - **Patch:** `/patch`, and a "Patch" tab in Community, show every hero of the latest official patch. The four counters (all, buffed, nerfed, adjusted) are the filters. A hero is one row that opens to "was / now" for each number (`domain/official/patch.ts`). The player's own heroes come first. The short card in Community shows names and opens the full list, instead of "+22" that led nowhere. Only hero changes are stored by the sync; item and map changes of a patch are not.
 - **Guide:** `/guide` explains every section in one line with a way in, after six first steps. It follows the first-run page, and Home links to it. A test fails when a new section has no line.
-- **Verification (055, not applied yet):** once per account instead of every 90 days, with three screenshots: profile and total matches, highest rank, main heroes. An approval ends on 2099-12-31, so teams, LFG, tournaments and account deletion read it as before; players verified today stay verified. Older app versions can still send one picture. The admin sees the three side by side and which are missing. The season mission hides for a player who is already verified.
+- **Verification (055, live since 2026-12-25):** once per account instead of every 90 days, with three screenshots: profile and total matches, highest rank, main heroes. An approval ends on 2099-12-31, so teams, LFG, tournaments and account deletion read it as before; players verified today stay verified. Older app versions can still send one picture. The admin sees the three side by side and which are missing. The season mission hides for a player who is already verified.
 - **Consequence to know:** match counts in LFG are the ones from the day of the verification.
 - **Checked:** all five checks (new database tests for the three pictures), and the web build with the real patch notes and a mocked server, including sending three pictures. Not tested on a phone.
+
+## Posts instead of comics (2026-12-25, owner decision)
+- The community takes any post: words, a picture, or both, up to 1000 characters (056, live since 2026-12-25). The "comic / meme" choice is gone; old ones stay and show as posts. Review before publishing and three posts a day are unchanged.
+- App versions from before this skip the new posts instead of breaking. Sending from the new version needs 056 on the server first.
+- The author's notification now says "taken down" when a published post is removed.
+- Checked: all five checks, with new database tests for posts without a picture. Not tested on a phone.
 
 ## App 1.2.0: video skins and a Build APK button (2026-12-25, owner agreed)
 - **Native change:** `expo-video` added, version 1.2.0, versionCode 7. OTA updates after this merge reach only 1.2.0 installs, so PR 73 is merged first and everyone then installs the new APK once.
