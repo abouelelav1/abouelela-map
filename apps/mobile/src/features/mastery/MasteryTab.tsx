@@ -14,7 +14,7 @@ import { gameAsset, skillAsset } from '@/assets';
 import { ErrorState, HeroAvatar, SkeletonCard } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
-import { useBattleSpells, useHeroesByIds, useHeroSkills } from '@/db';
+import { useBattleSpells, useCountersFor, useHeroesByIds, useHeroSkills } from '@/db';
 import { Card } from '@/features/hero/Card';
 import { HeroTestButton } from '@/features/coach/HeroLevels';
 import { SLOT_COLORS, SLOT_SHORT } from '@/features/hero/skillVisuals';
@@ -272,13 +272,57 @@ function Tag({ text, gold }: { text: string; gold?: boolean }) {
 function NoPlan({ hero, onOpenHero }: { hero: Hero; onOpenHero: (id: string) => void }) {
   const isAr = useLocale().locale === 'ar';
   const l = useLocalized();
+  const Arrow = isRTL() ? ChevronLeft : ChevronRight;
   const ready = useHeroesByIds(masteryHeroIds);
   // The same role first: those plans teach the closest habits.
   const list = [...(ready.data ?? [])].sort((a, b) => Number(b.roles.some((r) => hero.roles.includes(r))) - Number(a.roles.some((r) => hero.roles.includes(r))));
+  const threats = (useCountersFor(hero.id).data ?? []).slice(0, 5);
   return (
-    <Card title={isAr ? `خطة ${hero.name.ar} لسه مش جاهزة` : `${hero.name.en}'s plan is not ready yet`}>
-      <Text style={styles.body}>{isAr ? 'دي الخطط الجاهزة دلوقتي، والأقرب لدور البطل ده في الأول.' : 'These plans are ready now, starting with the closest role.'}</Text>
-      <HeroTestButton hero={hero} />
+    <View style={styles.stack}>
+      <Card title={isAr ? `خطة سريعة لـ ${hero.name.ar}` : `Quick plan for ${hero.name.en}`}>
+        <Text style={styles.body}>{l(hero.overview)}</Text>
+        {hero.phaseTips ? MASTERY_PHASES.map((phase) => (
+          <View key={phase} style={styles.planRow}>
+            <View style={[styles.planBar, { backgroundColor: PHASE_COLORS[phase] }]} />
+            <View style={styles.flex}>
+              <Text style={[styles.strong, { color: PHASE_COLORS[phase] }]}>{PHASE_NAMES[phase][isAr ? 0 : 1]}</Text>
+              <Text style={styles.body}>{l(hero.phaseTips![phase])}</Text>
+            </View>
+          </View>
+        )) : null}
+        <HeroTestButton hero={hero} />
+      </Card>
+      {hero.combos.length > 0 ? (
+        <Card title={isAr ? 'الكومبو' : 'Combo'}>
+          {hero.combos.map((c, i) => (
+            <View key={i} style={styles.gap}>
+              <View style={styles.steps}>
+                {c.sequence.map((step, n) => (
+                  <Fragment key={n}>
+                    {n > 0 ? <Arrow size={14} color={colors.textSecondary} /> : null}
+                    <Step step={step as ComboStep} heroId={hero.id} again={c.sequence[n - 1] === step} />
+                  </Fragment>
+                ))}
+              </View>
+              <Text style={styles.muted}>{l(c.description)}</Text>
+            </View>
+          ))}
+        </Card>
+      ) : null}
+      {threats.length > 0 ? (
+        <Card title={isAr ? 'خد بالك من' : 'Watch out for'}>
+          <View style={styles.heroes}>
+            {threats.map(({ hero: h }) => (
+              <Pressable key={h.id} onPress={() => onOpenHero(h.id)} accessibilityRole="link" accessibilityLabel={l(h.name)} style={({ pressed }) => [styles.hero, pressed && styles.pressed]}>
+                <HeroAvatar hero={h} size={52} glow={false} />
+                <Text style={styles.heroName} numberOfLines={1}>{l(h.name)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </Card>
+      ) : null}
+    <Card title={isAr ? 'خطط كاملة بتدريبات' : 'Full plans with drills'}>
+      <Text style={styles.body}>{isAr ? `الخطة الكاملة لـ ${hero.name.ar} لسه بتتكتب. دي الجاهزة، والأقرب لدوره في الأول.` : `The full plan for ${hero.name.en} is still being written. These are ready, closest role first.`}</Text>
       <View style={styles.heroes}>
         {list.map((h) => (
           <Pressable key={h.id} onPress={() => onOpenHero(h.id)} accessibilityRole="link" accessibilityLabel={isAr ? `خطة ${h.name.ar}` : `${h.name.en} plan`} style={({ pressed }) => [styles.hero, pressed && styles.pressed]}>
@@ -288,6 +332,8 @@ function NoPlan({ hero, onOpenHero }: { hero: Hero; onOpenHero: (id: string) => 
         ))}
       </View>
     </Card>
+      <Text style={styles.source}>{isAr ? 'الخطة السريعة متجمعة من صفحة البطل والكاونترات في التطبيق.' : "The quick plan is put together from the app's hero page and counters."}</Text>
+    </View>
   );
 }
 

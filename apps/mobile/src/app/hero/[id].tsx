@@ -28,6 +28,8 @@ import { SkillsTab } from '@/features/hero/SkillsTab';
 import { MasteryTab } from '@/features/mastery/MasteryTab';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
+import { shareLink } from '@/domain/share/links';
+import { useMissionPing } from '@/hooks/useMissionPing';
 import { useLocalized } from '@/hooks/useLocalized';
 import { isRTL } from '@/lib/rtl';
 import { getCachedRemoteMedia } from '@/services/hybridMedia';
@@ -59,6 +61,8 @@ const BANNER_H = 330;
 /** Height of the solid top bar's button row; the tabs dock right under it. */
 const BAR_H = 50;
 const STUCK_AT = BANNER_H - BAR_H;
+/** The big name is about to slide under the bar: the bar turns solid and carries the name itself. */
+const NAMED_AT = STUCK_AT - 75;
 
 export default function HeroDetailScreen() {
   const { t } = useTranslation();
@@ -73,6 +77,8 @@ export default function HeroDetailScreen() {
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   // Once the art has scrolled away, the top bar turns solid and carries the hero's name and the tabs.
   const [stuck, setStuck] = useState(false);
+  const [named, setNamed] = useState(false);
+  useMissionPing('open_hero', hero.data?.id);
   const [quickView, setQuickView] = useState<QuickViewTarget | null>(null);
 
   useEffect(() => {
@@ -122,7 +128,10 @@ export default function HeroDetailScreen() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
-        onScroll={(e) => setStuck(e.nativeEvent.contentOffset.y >= STUCK_AT)}
+        onScroll={(e) => {
+          setStuck(e.nativeEvent.contentOffset.y >= STUCK_AT);
+          setNamed(e.nativeEvent.contentOffset.y >= NAMED_AT);
+        }}
       >
         <HeroBanner hero={h} topInset={insets.top} isAr={isAr} />
         <TabBar tab={tab} onChange={changeTab} isAr={isAr} />
@@ -147,7 +156,7 @@ export default function HeroDetailScreen() {
           ) : null}
         </Animated.View>
       </ScrollView>
-      <TopBar hero={h} topInset={insets.top} isAr={isAr} onBack={goBack} stuck={stuck}>
+      <TopBar hero={h} topInset={insets.top} isAr={isAr} onBack={goBack} stuck={named}>
         {stuck ? <TabBar tab={tab} onChange={changeTab} isAr={isAr} /> : null}
       </TopBar>
       <QuickViewSheet target={quickView} onClose={() => setQuickView(null)} />
@@ -167,8 +176,8 @@ function TopBar({ hero, topInset, isAr, onBack, stuck, children }: { hero: Hero;
   const share = () =>
     void Share.share({
       message: isAr
-        ? `${l(hero.name)} — ${l(hero.title)} على MOBA PRO 🎮\nmobapro://hero/${hero.id}`
-        : `${l(hero.name)} — ${l(hero.title)} on MOBA PRO 🎮\nmobapro://hero/${hero.id}`,
+        ? `${l(hero.name)} — ${l(hero.title)} على MOBA PRO 🎮\n${shareLink('hero', hero.id)}`
+        : `${l(hero.name)} — ${l(hero.title)} on MOBA PRO 🎮\n${shareLink('hero', hero.id)}`,
     });
   return (
     <View style={[styles.topWrap, stuck && styles.topSolid]} pointerEvents="box-none">
@@ -177,8 +186,8 @@ function TopBar({ hero, topInset, isAr, onBack, stuck, children }: { hero: Hero;
         <Back size={18} color={colors.text} />
       </IconBtn>
       <View style={[styles.topTitle, !isAr && styles.topTitleOne]} pointerEvents="none">
-        <Text style={styles.topTitleAr}>{stuck ? l(hero.name) : isAr ? 'تفاصيل البطل' : 'Hero details'}</Text>
-        {isAr ? <Text style={styles.topTitleEn}>{stuck ? hero.name.en.toUpperCase() : 'HERO DETAILS'}</Text> : null}
+        {stuck ? <Text style={styles.topTitleAr}>{l(hero.name)}</Text> : null}
+        {stuck && isAr ? <Text style={styles.topTitleEn}>{hero.name.en.toUpperCase()}</Text> : null}
       </View>
       <View style={styles.topActions}>
         <IconBtn onPress={share} label={isAr ? 'مشاركة' : 'Share'}>
@@ -233,7 +242,7 @@ function HeroBanner({ hero, topInset, isAr }: { hero: Hero; topInset: number; is
         <View style={styles.badges}>
           {tier ? (
             <View style={styles.tierBadge}>
-              <Text numeric style={styles.tierBadgeText}>{`${tier}-TIER`}</Text>
+              <Text numeric style={styles.tierBadgeText}>{`TIER ${tier}`}</Text>
             </View>
           ) : null}
           <View style={styles.roleBadge}>

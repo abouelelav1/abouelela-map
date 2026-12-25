@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   mapVerificationError,
   verificationScreenshotPath,
+  type ShotInput,
   VERIFICATION_LIMITS,
   type VerificationInput,
   type VerificationSubmitError,
@@ -13,7 +14,6 @@ import { getSupabaseClient } from '@/lib/supabase';
 export const VERIFICATION_BUCKET = 'verification-screenshots';
 
 export {
-  SEASON_VERIFICATION_DAYS,
   evaluateSeasonalVerification,
   type PlayerVerificationRecord,
   type VerificationStatus,
@@ -94,9 +94,9 @@ export interface SubmitVerificationInput {
 }
 
 /**
- * Submits a seasonal verification request:
- *   1. uploads the screenshot to the private bucket verification-screenshots/<uid>/…
- *   2. creates the pending request pointing at that object (the database guard re-checks it).
+ * Submits the verification request:
+ *   1. uploads the three screenshots to the private bucket verification-screenshots/<uid>/…
+ *   2. creates the pending request pointing at those objects (the database guard re-checks it).
  * Needs a connection and a signed-in player; nothing is pretended locally when that fails.
  */
 export async function submitPlayerVerification(input: SubmitVerificationInput): Promise<VerificationSummary> {
@@ -105,20 +105,27 @@ export async function submitPlayerVerification(input: SubmitVerificationInput): 
   if (!input.userId) throw new VerificationSubmitFailure('signed_out');
   const { form } = input;
 
-  let body: ArrayBuffer;
-  try {
-    body = await (await fetch(form.screenshot.uri)).arrayBuffer();
-  } catch {
-    throw new VerificationSubmitFailure('upload_failed');
-  }
-  if (body.byteLength > VERIFICATION_LIMITS.maxScreenshotBytes) throw new VerificationSubmitFailure('upload_failed');
-
-  const path = verificationScreenshotPath(input.userId, form.screenshot.mimeType);
-  const upload = await supabase.storage
-    .from(VERIFICATION_BUCKET)
-    .upload(path, body, { contentType: form.screenshot.mimeType, upsert: false })
-    .catch((e: unknown) => ({ data: null, error: e as { message?: string } }));
-  if (upload.error) throw new VerificationSubmitFailure(mapVerificationError(upload.error as { message?: string }) === 'offline' ? 'offline' : 'upload_failed');
+  const userId = input.userId;
+  const upload = async (shot: ShotInput): Promise<string> => {
+    let body: ArrayBuffer;
+    try {
+      body = await (await fetch(shot.uri)).arrayBuffer();
+    } catch {
+      throw new VerificationSubmitFailure('upload_failed');
+    }
+    if (body.byteLength > VERIFICATION_LIMITS.maxScreenshotBytes) throw new VerificationSubmitFailure('upload_failed');
+    const path = verificationScreenshotPath(userId, shot.mimeType);
+    const { error } = await supabase.storage
+      .from(VERIFICATION_BUCKET)
+      .upload(path, body, { contentType: shot.mimeType, upsert: false })
+      .catch((e: unknown) => ({ data: null, error: e as { message?: string } }));
+    if (error) throw new VerificationSubmitFailure(mapVerificationError(error as { message?: string }) === 'offline' ? 'offline' : 'upload_failed');
+    return path;
+  };
+  // One after the other: three pictures at once often fail on a weak connection.
+  const profile = await upload(form.shots.profile);
+  const rank = await upload(form.shots.rank);
+  const heroes = await upload(form.shots.heroes);
 
   const { data, error } = await supabase
     .from('player_verifications')
@@ -129,7 +136,9 @@ export async function submitPlayerVerification(input: SubmitVerificationInput): 
       total_matches: form.totalMatches,
       preferred_roles: form.roles,
       favorite_hero_ids: form.heroIds,
-      screenshot_url: path,
+      screenshot_url: profile,
+      screenshot_rank_url: rank,
+      screenshot_heroes_url: heroes,
     })
     .select('*')
     .single();
@@ -142,7 +151,7 @@ export async function submitPlayerVerification(input: SubmitVerificationInput): 
     totalMatches: Number(data.total_matches ?? 0),
     preferredRoles: Array.isArray(data.preferred_roles) ? data.preferred_roles : [],
     favoriteHeroIds: Array.isArray(data.favorite_hero_ids) ? data.favorite_hero_ids : [],
-    screenshotUrl: String(data.screenshot_url ?? path),
+    screenshotUrl: String(data.screenshot_url ?? profile),
     status: (data.status as VerificationStatus) ?? 'pending',
     verifiedAt: data.verified_at ?? null,
     expiresAt: data.expires_at ?? null,

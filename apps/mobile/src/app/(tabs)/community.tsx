@@ -21,6 +21,7 @@ import { useCommunityFeed, useLiveStreams, useYoutubeGuides } from '@/features/c
 import { LiveRow, LiveStrip } from '@/features/community/LiveStrip';
 import { Pills } from '@/features/community/parts';
 import { PatchNews } from '@/features/community/PatchNews';
+import { PatchView } from '@/features/patch/PatchView';
 import { PostCard } from '@/features/community/PostCard';
 import { useViewTracking } from '@/features/community/useViewTracking';
 import { useUnreadNotificationCount } from '@/features/home/hooks';
@@ -33,6 +34,7 @@ import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/th
 type Item =
   | { type: 'live' }
   | { type: 'patch' }
+  | { type: 'patchAll' }
   | { type: 'post'; post: CommunityPost }
   | { type: 'videosHead' }
   | { type: 'video'; guide: YouTubeGuide }
@@ -76,6 +78,8 @@ export default function CommunityScreen() {
       count > 0 ? [] : [{ type: 'state', key, state: q.isLoading ? 'loading' : q.isError ? 'error' : 'empty' }];
     const posts = feed.items.map((post): Item => ({ type: 'post', post }));
     switch (tab) {
+      case 'patch':
+        return [{ type: 'patchAll' }];
       case 'comics':
         return [...status(feed.query, posts.length, 'posts'), ...posts];
       case 'videos': {
@@ -135,6 +139,7 @@ export default function CommunityScreen() {
     return (
       <View style={[styles.block, styles.pad]}>
         {item.type === 'patch' ? <PatchNews heroById={heroById} />
+          : item.type === 'patchAll' ? <PatchView />
           : item.type === 'post' ? <PostCard post={item.post} />
           : item.type === 'video' ? <GuideCard guide={item.guide} hero={item.guide.heroId ? heroById.get(item.guide.heroId) : undefined} patch={guides.patch} />
           : item.type === 'stream' ? <LiveRow stream={item.stream} sample={streams.sample} />
@@ -172,7 +177,7 @@ export default function CommunityScreen() {
           ListFooterComponent={feed.query.isFetchingNextPage ? <ActivityIndicator color={colors.goldHighlight} style={styles.footer} /> : null}
           refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.goldHighlight} colors={[colors.gold]} progressBackgroundColor={colors.surface} />}
         />
-        {tab === 'all' || tab === 'comics' ? (
+        {(tab === 'all' || tab === 'comics') && items.some((i) => i.type === 'post') ? (
           <Pressable onPress={create} accessibilityRole="button" accessibilityLabel={isAr ? 'ابعت كوميكس جديد' : 'Send a new comic'} style={({ pressed }) => [styles.fab, pressed && styles.pressed]}>
             <LinearGradient colors={gradients.forgedGold} style={StyleSheet.absoluteFill} />
             <View>

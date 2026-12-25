@@ -13,6 +13,7 @@ import {
   formatRate,
   patchChangeFor,
   patchSummaryAr,
+  skinPriceText,
   skinTier,
   groupSkins,
   type HeroSkin,
@@ -21,6 +22,7 @@ import {
 } from '@/domain/official/stats';
 import { useLocalized } from '@/hooks/useLocalized';
 import { skinImageUrl } from '@/services/official/officialService';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, radius, spacing, tactical } from '@/theme';
 import { fontFamilyFor } from '@/theme/typography';
 
@@ -45,7 +47,7 @@ export function PanelTitle({ ar, en, trailing, onPress, isAr }: { ar: string; en
 
 /** Official win / pick / ban rates with rank and window pickers. */
 export function OfficialStatsCard({ hero, isAr }: { hero: Hero; isAr: boolean }) {
-  const [rank, setRank] = useState<number>(101);
+  const [rank, setRank] = useState<number>(() => useSettingsStore.getState().interests?.rank ?? 101);
   const [days, setDays] = useState<number>(7);
   const stats = useOfficialStats(hero.id, rank, days);
   const s = stats.data;
@@ -162,7 +164,7 @@ export function SkinCard({ skin, recolours = 0, isAr, wide, onPress }: { skin: H
         </Text>
         {skin.price ? (
           <Text numeric style={styles.skinPrice} numberOfLines={1}>
-            {skin.price}
+            {skinPriceText(skin.price, isAr)}
           </Text>
         ) : null}
         {recolours > 0 ? (

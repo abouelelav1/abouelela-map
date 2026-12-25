@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import { mergeLook, priceKindOf, validateShopItem, type ShopItemInput } from './shop';
 
 const base: ShopItemInput = {
-  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300, unlockKind: '', layerUrl: '', adViews: 0,
+  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300, unlockKind: '', layerUrl: '', liveUrl: '', adViews: 0,
   sortOrder: 60, stops: ['#FDE68A', '#B45309', '', ''], glow: '#FBBF24', textColor: '', ornament: 'crown', icon: '', animated: true,
 };
 const error = (patch: Partial<ShopItemInput>) => {
@@ -60,6 +60,9 @@ describe('admin shop domain', () => {
     assert.deepEqual(kept, { art: 'helmet-epic', particles: 'embers', stops: ['#111111', '#222222'] });
     assert.equal(error({ layerUrl: 'http://x.y/a.webp' }), 'bad_layer');
     assert.equal(error({ layerUrl: 'https://x.y/a.webp' }), null);
+    assert.equal(error({ type: 'skin', liveUrl: 'https://x.y/a.webp?v=1' }), null);
+    assert.equal(error({ type: 'skin', liveUrl: 'https://x.y/a.txt' }), 'bad_live');
+    assert.equal(error({ liveUrl: 'https://x.y/a.webp' }), 'bad_live');
   });
 
   it('titles need a text colour instead of a gradient', () => {

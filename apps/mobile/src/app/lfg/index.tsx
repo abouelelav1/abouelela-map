@@ -35,7 +35,7 @@ export default function LfgScreen() {
         >
           <BackHeader
             title={isAr ? 'البحث عن لاعبين وفرق (LFG)' : 'Find Players & Teams (LFG)'}
-            subtitle={isAr ? 'بيانات السيرفر والمباريات موثّقة تلقائياً من حساب اللاعب' : 'Verified server & total matches pulled directly from seasonal check'}
+            subtitle={isAr ? 'بيانات السيرفر والمباريات موثّقة تلقائياً من حساب اللاعب' : 'Verified server & total matches from the account verification'}
           />
 
           <LfgHeroCard c={c} />

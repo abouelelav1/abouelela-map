@@ -25,8 +25,8 @@ export function LfgHeroCard({ c }: { c: LfgController }) {
           <Text style={styles.heroTitle}>{isAr ? 'كوّن تشكيلتك بسرعة وأمان' : 'Build Your Squad Faster'}</Text>
           <Text style={styles.heroSub}>
             {isAr
-              ? 'كل إعلان هنا مرتبط بتوثيق الـ 90 يوم: عدد المباريات والسيرفر حقيقي 100%.'
-              : 'Every post displays verified total matches & server ID from 90-day verification.'}
+              ? 'كل إعلان هنا من حساب موثّق: عدد المباريات والسيرفر من وقت التوثيق.'
+              : 'Every post is from a verified account: matches and server as they were when it was verified.'}
           </Text>
         </View>
       </View>
@@ -43,7 +43,7 @@ export function LfgHeroCard({ c }: { c: LfgController }) {
           <View style={styles.rowGap}>
             <ShieldAlert size={16} color={colors.goldHighlight} />
             <Text style={styles.gateText}>
-              {isAr ? 'يمكنك التصفح الآن، ويلزم توثيق حسابك الموسمي لنشر إعلان.' : 'You can browse now; seasonal verification is required to publish a post.'}
+              {isAr ? 'يمكنك التصفح الآن، ولازم توثّق حسابك عشان تنزل إعلان.' : 'You can browse now; verify your account to publish a post.'}
             </Text>
           </View>
           <GradientButton

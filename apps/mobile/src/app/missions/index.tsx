@@ -30,7 +30,10 @@ import {
   summarizeMissionXp,
   type MissionActionError,
   type MissionCadence,
+  type MissionWithProgress,
 } from '@/domain/missions/rules';
+import { missionGuide } from '@/domain/missions/guide';
+import { useMissionGuideStore } from '@/stores/missionGuideStore';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import {
@@ -50,6 +53,9 @@ const ERRORS: Record<MissionActionError, { ar: string; en: string }> = {
   unknown: { ar: 'تعذر استلام المكافأة. حاول مرة أخرى.', en: 'Could not claim reward. Try again.' },
 };
 
+/** `claimingId` while every reward is being claimed. */
+const ALL = 'all';
+
 const TABS: readonly { key: MissionCadence; ar: string; en: string }[] = [
   { key: 'daily', ar: 'يومية', en: 'Daily' },
   { key: 'weekly', ar: 'أسبوعية', en: 'Weekly' },
@@ -62,6 +68,7 @@ export default function MissionsScreen() {
   const tx = (m: { ar: string; en: string }) => (isAr ? m.ar : m.en);
   const { userId } = useAuthSession();
   const qc = useQueryClient();
+  const follow = useMissionGuideStore((s) => s.follow);
 
   const [tab, setTab] = useState<MissionCadence>('daily');
   const [claimingId, setClaimingId] = useState<string | null>(null);
@@ -89,6 +96,18 @@ export default function MissionsScreen() {
     [allMissions, tab],
   );
 
+  /** Opens the mission's own screen; a reminder of what to do follows the player there. */
+  const goDo = (m: MissionWithProgress) => {
+    const href = missionGuide(m.eventKey)?.href;
+    if (!href) return;
+    if (!userId) {
+      router.push('/auth/login' as Href);
+      return;
+    }
+    follow(m.id);
+    router.push(href as Href);
+  };
+
   const handleClaim = async (missionId: string) => {
     if (!userId) {
       router.push('/auth/login' as Href);
@@ -109,6 +128,40 @@ export default function MissionsScreen() {
     } finally {
       setClaimingId(null);
     }
+  };
+
+  const claimable = allMissions.filter((m) => getMissionState(m) === 'claimable');
+  /** One tap for every finished mission. Each is claimed on the server; one that fails does not stop the rest. */
+  const handleClaimAll = async () => {
+    setClaimingId(ALL);
+    let xp = 0;
+    let coins = 0;
+    let claimed = 0;
+    let failure: MissionActionError | null = null;
+    for (const m of claimable) {
+      try {
+        xp += await claimMissionReward(m.id);
+        coins += m.coinsReward;
+        claimed += 1;
+      } catch (e) {
+        failure = e instanceof MissionActionFailure ? e.code : 'unknown';
+      }
+    }
+    if (claimed > 0 && Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    await qc.invalidateQueries({ queryKey: ['missions', 'list'] });
+    setClaimingId(null);
+    if (claimed === 0) {
+      showDialog(tx({ ar: 'تنبيه', en: 'Notice' }), tx(ERRORS[failure ?? 'unknown']));
+      return;
+    }
+    const got = `+${xp} XP${coins > 0 ? ` · +${coins} Coins` : ''}`;
+    const left = claimable.length - claimed;
+    showDialog(
+      tx({ ar: 'تم استلام المكافآت!', en: 'Rewards claimed!' }),
+      left > 0
+        ? tx({ ar: `استلمت ${got}. فيه ${left} مااتستلمتش، جرّب تاني.`, en: `You got ${got}. ${left} could not be claimed, try again.` })
+        : tx({ ar: `استلمت ${got}.`, en: `You got ${got}.` }),
+    );
   };
 
   return (
@@ -168,6 +221,14 @@ export default function MissionsScreen() {
                 onPress={() => router.push('/auth/login' as Href)}
               />
             ) : null}
+            {userId && claimable.length > 1 ? (
+              <GradientButton
+                label={claimingId === ALL ? (isAr ? 'جاري الاستلام...' : 'Claiming...') : isAr ? `استلم الكل (${claimable.length})` : `Claim all (${claimable.length})`}
+                variant="gold"
+                disabled={claimingId !== null}
+                onPress={() => void handleClaimAll()}
+              />
+            ) : null}
           </GradientCard>
 
           {/* Cadence Tabs */}
@@ -215,6 +276,7 @@ export default function MissionsScreen() {
               const state = getMissionState(m);
               const pct = getMissionProgressPercent(m.progress, m.targetCount);
               const isClaiming = claimingId === m.id;
+              const guide = missionGuide(m.eventKey);
               return (
                 <Animated.View key={m.id} entering={FadeInDown.delay(idx * 45).duration(240)}>
                   <GradientCard contentStyle={styles.missionCard}>
@@ -256,7 +318,7 @@ export default function MissionsScreen() {
                               : `Collect +${m.xpReward} XP${m.coinsReward > 0 ? ` + ${m.coinsReward} coins` : ''}`
                         }
                         variant="gold"
-                        disabled={isClaiming}
+                        disabled={claimingId !== null}
                         onPress={() => void handleClaim(m.id)}
                       />
                     ) : state === 'claimed' ? (
@@ -264,7 +326,12 @@ export default function MissionsScreen() {
                         <CheckCircle2 size={15} color={colors.success} />
                         <Text style={styles.claimedText}>{isAr ? 'تم استلام المكافأة ✓' : 'Reward Claimed ✓'}</Text>
                       </View>
-                    ) : null}
+                    ) : (
+                      <>
+                        {guide ? <Text style={styles.steps}>{tx(guide.steps)}</Text> : null}
+                        {guide?.href ? <GradientButton label={tx(guide.action)} variant="ghost" onPress={() => goDo(m)} /> : null}
+                      </>
+                    )}
                   </GradientCard>
                 </Animated.View>
               );
@@ -333,6 +400,7 @@ const styles = StyleSheet.create({
   missionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   missionTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black, textAlign: 'left' },
   missionDesc: { color: colors.textSecondary, fontSize: fontSize.xs, marginTop: 2, textAlign: 'left' },
+  steps: { color: colors.goldHighlight, fontSize: fontSize.sm, textAlign: 'left' },
   xpPill: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,

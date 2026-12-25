@@ -396,16 +396,18 @@ export function KineticHeroShowcase() {
           </Svg>
         </View>
 
+        {heroPopArt[hero.id] ? null : (
+          <Animated.View key={`card-${hero.id}`} entering={reduce ? undefined : FadeIn.duration(300)} style={[styles.cardArt, { width: cardW - 18, height: cardH - 18, left: (stageW - cardW) / 2 + 9 }]} pointerEvents="none">
+            <ShowcaseArt hero={hero} width={cardW - 18} height={cardH - 18} />
+          </Animated.View>
+        )}
+
         {/* Hero art breaks out of the card top; one fixed square box keeps every hero the same size. */}
         <Animated.View style={[styles.art, { width: artSize, height: artSize, left: (stageW - artSize) / 2 }, floatStyle]} pointerEvents="none">
           <Animated.View key={`art-${hero.id}`} entering={reduce ? undefined : ZoomIn.duration(420)} style={styles.fill}>
             {heroPopArt[hero.id] ? (
               <Image source={heroPopArt[hero.id]} style={styles.fill} contentFit="contain" contentPosition="bottom" transition={150} />
-            ) : (
-              <View style={styles.artFallback}>
-                <ShowcaseArt hero={hero} width={cardW - 24} height={cardW - 24} />
-              </View>
-            )}
+            ) : null}
           </Animated.View>
         </Animated.View>
 
@@ -493,7 +495,7 @@ const styles = StyleSheet.create({
   bloom: { position: 'absolute', top: 40 },
   cardFrame: { position: 'absolute', top: 140 },
   art: { position: 'absolute', top: 46 },
-  artFallback: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 40 },
+  cardArt: { position: 'absolute', top: 149, borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   plate: { position: 'absolute', top: 140 + 300 - 104, height: 96, justifyContent: 'flex-end' },
   plateFade: { position: 'absolute', left: 0, right: 0, top: -30, bottom: 0 },
   plateInner: { gap: 6, paddingBottom: 6 },

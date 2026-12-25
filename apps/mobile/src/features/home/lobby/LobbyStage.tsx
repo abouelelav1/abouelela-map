@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { homeLobbyArt } from '@/assets/uiArt';
 import { STAGE_FEET, STAGE_RATIO } from '@/components/avatar/AvatarStage';
 import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
+import { LiveSkinStage } from '@/components/avatar/LiveSkinStage';
 import { Nameplate } from '@/components/avatar/Nameplate';
 import { PlayerFigure } from '@/components/avatar/PlayerFigure';
 import { StyledName } from '@/components/avatar/StyledName';
@@ -56,7 +57,11 @@ export function LobbyStage() {
       </View>
       <LinearGradient colors={[lobby.sky, 'rgba(14,11,34,0.55)', 'rgba(14,11,34,0)']} locations={[0, 0.5, 1]} style={[styles.shade, { top: 0, height: Math.max(at.picture.top, 0) + 90 }]} pointerEvents="none" />
       <LinearGradient colors={gradients.fadeToBackground} style={[styles.shade, { bottom: -1, height: Math.round(at.height * 0.24) }]} pointerEvents="none" />
-      {look.isPending ? null : (
+      {look.live !== null ? (
+        <Pressable onPress={go('/profile')} accessibilityRole="button" accessibilityLabel={isAr ? 'شخصيتك. افتح حسابي' : 'Your character. Open my profile'} style={[styles.abs, { left: 0, right: 0, bottom: 0, top: insets.top + 40 }]}>
+          <LiveSkinStage videoUrl={look.live} posterImage={<PlayerFigure look={look} width={figureWidth} circle={false} />} />
+        </Pressable>
+      ) : look.isPending ? null : (
         <View style={[styles.abs, { ...edges({ start: at.feet.start - figureWidth / 2 }), top: at.feet.top - at.figure, width: figureWidth, height: figureHeight }]}>
           <Character mix={look.mix} figure={look.figure} level={look.level} width={figureWidth} label={isAr ? 'شخصيتك. افتح حسابي' : 'Your character. Open my profile'} />
         </View>
@@ -190,9 +195,9 @@ const styles = StyleSheet.create({
   identity: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 },
   guestFace: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: tactical.goldEdge },
   plate: { flex: 1 },
-  brand: { color: tactical.goldBright, fontSize: 16, lineHeight: 24, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
+  brand: { color: tactical.goldBright, fontSize: 16, lineHeight: 22, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
   playerRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  player: { color: colors.text, fontSize: 12, fontWeight: fontWeight.bold, textAlign: 'left' },
+  player: { color: colors.text, fontSize: 13, lineHeight: 25, fontWeight: fontWeight.bold, textAlign: 'left' },
   // Hangs from the picture, so a long name keeps its room.
   levelTag: { position: 'absolute', bottom: -8, alignItems: 'center' },
   level: { paddingHorizontal: 6, borderRadius: 4, overflow: 'hidden', backgroundColor: colors.primary, color: colors.text, fontSize: 11, lineHeight: 15, fontWeight: fontWeight.black },

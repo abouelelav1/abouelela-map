@@ -17,7 +17,8 @@ describe('classifyPath', () => {
       assert.deepEqual(decide({ pathname: p }), { action: 'next' });
       assert.deepEqual(decide({ pathname: p, configured: false }), { action: 'next' });
     }
-    for (const p of ['/legal', '/legal/other', '/', '/heroes', '/login/extra', '/LOGIN', '/audit']) assert.equal(classifyPath(p), 'protected');
+    for (const p of ['/s/hero/miya', '/s/player/10001', '/s/post/0b1c-22']) assert.equal(classifyPath(p), 'public');
+    for (const p of ['/s', '/s/hero', '/s/users/1', '/s/hero/a/b', '/s/hero/../users', '/legal', '/legal/other', '/', '/heroes', '/login/extra', '/LOGIN', '/audit']) assert.equal(classifyPath(p), 'protected');
   });
 });
 

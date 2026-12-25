@@ -2,10 +2,9 @@ import { EQUIPMENT_SLOTS, type CosmeticItem, type CosmeticType, type EquipmentSl
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
-import { Plus, X } from 'lucide-react-native';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { X } from 'lucide-react-native';
+import { useCallback, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
@@ -17,16 +16,15 @@ import { ChamferBox } from '@/components/ui/ChamferBox';
 import { ForgedIcon } from '@/components/ui/ForgedIcon';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
-import { RARITY_COLORS, cosmeticName, highlights, isEquipmentSlot, nextReward, type ItemState } from '@/domain/cosmetics/catalog';
-import { CosmeticThumb } from '@/features/cosmetics/CosmeticTile';
+import { RARITY_COLORS, cosmeticName, highlights, isForSale, nextReward, profileItems, type ItemState } from '@/domain/cosmetics/catalog';
 import { useClaimCosmetic, useEquipCosmetic, usePurchaseCosmetic, useUnequipCosmetic, useWardrobe } from '@/features/cosmetics/hooks';
 import { EVOLUTION_STAGES, PART_SLOTS, evolutionStage, fullStage, isPartSlot, mixLevel, withLevel, withPart, type EvolutionMix, type EvolutionStage, type MixTarget } from '@/domain/cosmetics/evolution';
 import { MAX_UPGRADE } from '@/domain/cosmetics/upgrade';
 import { previewToolsAllowed } from '@/lib/previewTools';
-import type { PlayerLook } from '@/domain/cosmetics/look';
+import { shopTabOf, type PlayerLook } from '@/domain/cosmetics/look';
 import { skinIcon } from '@/domain/cosmetics/pack';
 import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
-import { PackSprite } from '@/components/avatar/PackSprite';
+import { LiveSkinStage } from '@/components/avatar/LiveSkinStage';
 import { PlayerFigure, figureColor } from '@/components/avatar/PlayerFigure';
 import { useLocale } from '@/hooks/useLocale';
 import { CosmeticsError } from '@/repositories';
@@ -37,7 +35,10 @@ import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/th
 import { GearSprite } from '@/components/avatar/GearSprite';
 import { EvolutionCard, PartIcon } from '@/components/avatar/EvolutionSprite';
 import { ItemUpgradeVFX } from '@/components/avatar/ItemUpgradeVFX';
-import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
+
+import { GearBox } from './GearBox';
+import { ItemTray } from './ItemTray';
+import { PreviewBox } from './PreviewBox';
 
 const FEATURED = 'featured';
 type Tab = CosmeticType | typeof FEATURED;
@@ -86,9 +87,15 @@ export function WarriorStudio() {
   const items = useMemo(() => wardrobe.items.filter((i) => STUDIO_TYPES.includes(i.type)), [wardrobe.items]);
   const next = useMemo(() => nextReward(items, stateOf), [items, stateOf]);
   const readyCount = useMemo(() => items.filter((i) => stateOf(i).kind === 'ready').length, [items, stateOf]);
-  const shown = useMemo(() => (tab === FEATURED ? highlights(items, stateOf, 6) : items.filter((i) => i.type === tab)), [items, stateOf, tab]);
+  // The profile holds what the player has or can reach by playing; what is sold stays in the shop.
+  const shown = useMemo(() => (tab === FEATURED ? highlights(profileItems(items, stateOf), stateOf, 8) : profileItems(items, stateOf, tab)), [items, stateOf, tab]);
+  const forSale = useMemo(() => items.filter((i) => (tab === FEATURED || i.type === tab) && isForSale(stateOf(i))).length, [items, stateOf, tab]);
+  const wornHere = tab === FEATURED ? null : (items.find((i) => i.type === tab && stateOf(i).kind === 'equipped') ?? null);
   const picked = pickedId ? (items.find((i) => i.id === pickedId) ?? null) : null;
   const busy = claim.isPending || equip.isPending || unequip.isPending || purchase.isPending;
+
+  const skinWorn = items.some((i) => i.type === 'skin' && stateOf(i).kind === 'equipped');
+  const coveredBySkin = (item: CosmeticItem) => skinWorn && (isPartSlot(item.type) || item.type === 'aura');
 
   const buzz = (good: boolean) => {
     if (Platform.OS !== 'web') void Haptics.notificationAsync(good ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
@@ -114,6 +121,30 @@ export function WarriorStudio() {
     setPreview(item.type, item.slug);
     analytics.track({ name: 'cosmetic_previewed', slug: item.slug, type: item.type });
   };
+  /** A piece he owns goes on with one tap, so changing gear is as quick as looking at it. */
+  const onItem = (item: CosmeticItem) => {
+    const { kind } = stateOf(item);
+    if (isPartSlot(item.type) || item.type === 'aura') {
+      // A stage or a skin covers the gear: show the gear while he changes it.
+      if (look.mix) setMix(null);
+    }
+    if (kind !== 'owned' || !wardrobe.signedIn) {
+      tryOn(item);
+      if (coveredBySkin(item)) setPreview('skin', null);
+      return;
+    }
+    setNotice(null);
+    setPicked(null);
+    clearPreview();
+    if (coveredBySkin(item)) setPreview('skin', null);
+    equip.mutate(item, {
+      onSuccess: () => {
+        buzz(true);
+        setNotice({ text: t(coveredBySkin(item) ? 'cosmetics.studio.wornUnderSkin' : 'cosmetics.studio.worn', { name: cosmeticName(item, locale) }), bad: false });
+      },
+      onError,
+    });
+  };
   const trySkin = (item: CosmeticItem | null) => {
     setNotice(null);
     setPicked(null);
@@ -124,7 +155,8 @@ export function WarriorStudio() {
     claim.mutate(item, {
       onSuccess: () => {
         buzz(true);
-        setPicked(null);
+        // It stays picked, so the panel offers to put it on if it did not go on by itself.
+        setPicked(item.id);
         setNotice({ text: t('cosmetics.studio.claimed'), bad: false });
       },
       onError,
@@ -145,7 +177,7 @@ export function WarriorStudio() {
         },
         onError,
       });
-    } else if (state.kind === 'shop') router.push('/cosmetics');
+    } else if (state.kind === 'shop') router.push({ pathname: '/cosmetics', params: { tab: shopTabOf(item.type) } });
   };
 
   if (wardrobe.isPending) {
@@ -162,29 +194,13 @@ export function WarriorStudio() {
     <View style={styles.col}>
       <Stage
         look={look}
+        live={look.live}
         active={look.mix && target !== 'all' ? target : tab}
         onSlot={(slot) => {
           setTab(slot);
           if (look.mix && isPartSlot(slot)) setTarget(slot);
         }}
       />
-      {previewToolsAllowed ? (
-        <>
-          <SkinPreview items={items} worn={look.loadout.skin?.id ?? null} onPick={trySkin} />
-          <EvolutionPreview
-            mix={mix}
-            target={target}
-            onTarget={setTarget}
-            onChange={(next) => {
-              setPicked(null);
-              if (!next) setTarget('all');
-              setMix(next);
-            }}
-          />
-          <UpgradePreview level={look.mix ? mixLevel(look.mix, target) : upgrade} onChange={(n) => (look.mix ? setMix(withLevel(look.mix, target, n)) : setUpgrade(n))} />
-        </>
-      ) : null}
-
       <ChamferBox style={styles.dev} corners={tactical.goldEdge}>
         <View style={styles.head}>
           <ForgedIcon name="achievements" size={30} />
@@ -197,29 +213,51 @@ export function WarriorStudio() {
           <ErrorState message={t('cosmetics.studio.failed')} onRetry={wardrobe.retry} />
         ) : (
           <>
-            {panel ? (
-              <RewardPanel item={panel.item} state={panel.state} trying={Boolean(picked)} ready={readyCount} busy={busy} signedIn={wardrobe.signedIn} onAct={act} onStop={stopTrying} />
-            ) : (
-              <Text style={styles.muted}>{t('cosmetics.studio.allDone')}</Text>
-            )}
-            {notice ? (
-              <Text style={[styles.notice, { color: notice.bad ? colors.danger : colors.success }]} accessibilityLiveRegion="polite">
-                {notice.text}
-              </Text>
-            ) : null}
             <CategoryTabs<Tab>
               tabs={TABS.map((value) => ({ value, label: value === FEATURED ? t('cosmetics.studio.featured') : t(`cosmetics.types.${value}`) }))}
               value={tab}
               onChange={setTab}
             />
-            <View style={styles.grid}>
-              {shown.map((item) => (
-                <ItemCell key={item.id} item={item} state={stateOf(item)} picked={item.id === pickedId} name={cosmeticName(item, locale)} onPress={tryOn} />
-              ))}
-            </View>
+            <ItemTray
+              key={tab}
+              items={shown}
+              stateOf={stateOf}
+              pickedId={pickedId}
+              worn={wornHere}
+              forSale={forSale}
+              onPress={onItem}
+              onTakeOff={(item) => unequip.mutate(item, { onSuccess: () => stopTrying(item), onError })}
+              onShop={() => router.push({ pathname: '/cosmetics', params: { tab: tab === FEATURED ? 'gear' : shopTabOf(tab) } })}
+            />
+            {notice ? (
+              <Text style={[styles.notice, { color: notice.bad ? colors.danger : colors.success }]} accessibilityLiveRegion="polite">
+                {notice.text}
+              </Text>
+            ) : null}
+            {panel ? (
+              <RewardPanel item={panel.item} state={panel.state} trying={Boolean(picked)} ready={readyCount} busy={busy} signedIn={wardrobe.signedIn} onAct={act} onStop={stopTrying} />
+            ) : (
+              <Text style={styles.muted}>{t('cosmetics.studio.allDone')}</Text>
+            )}
           </>
         )}
       </ChamferBox>
+      {previewToolsAllowed ? (
+        <PreviewBox
+          skins={<SkinPreview items={items} worn={look.loadout.skin?.id ?? null} onPick={trySkin} />}
+          stages={<EvolutionPreview
+            mix={mix}
+            target={target}
+            onTarget={setTarget}
+            onChange={(next) => {
+              setPicked(null);
+              if (!next) setTarget('all');
+              setMix(next);
+            }}
+          />}
+          upgrade={<UpgradePreview level={look.mix ? mixLevel(look.mix, target) : upgrade} onChange={(n) => (look.mix ? setMix(withLevel(look.mix, target, n)) : setUpgrade(n))} />}
+        />
+      ) : null}
     </View>
   );
 }
@@ -230,7 +268,7 @@ function SkinPreview({ items, worn, onPick }: { items: readonly CosmeticItem[]; 
   const { locale } = useLocale();
   const skins = items.filter((i) => i.type === 'skin');
   return (
-    <ChamferBox cut={8} style={styles.preview}>
+    <View style={styles.preview}>
       <Text style={styles.small}>{t('cosmetics.studio.skinPreview')}</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cards}>
         <Pressable onPress={() => onPick(null)} accessibilityRole="button" accessibilityState={{ selected: worn === null }} style={[styles.skinCard, styles.cardMine, worn === null && styles.cardOn]}>
@@ -243,7 +281,7 @@ function SkinPreview({ items, worn, onPick }: { items: readonly CosmeticItem[]; 
           </Pressable>
         ))}
       </ScrollView>
-    </ChamferBox>
+    </View>
   );
 }
 
@@ -257,7 +295,7 @@ function EvolutionPreview({ mix, target, onTarget, onChange }: { mix: EvolutionM
   const stage = !mix ? null : single ? mix.parts[single] : whole;
   const pick = (n: number | null) => onChange(mix && single ? withPart(mix, single, n) : n === null ? null : fullStage(n, mix));
   return (
-    <ChamferBox cut={8} style={styles.preview}>
+    <View style={styles.preview}>
       <Text style={styles.small}>{t('cosmetics.evolution.preview')}</Text>
       {mix ? (
         <View style={styles.targets}>
@@ -299,7 +337,7 @@ function EvolutionPreview({ mix, target, onTarget, onChange }: { mix: EvolutionM
           </Pressable>
         ))}
       </ScrollView>
-    </ChamferBox>
+    </View>
   );
 }
 
@@ -307,7 +345,7 @@ function EvolutionPreview({ mix, target, onTarget, onChange }: { mix: EvolutionM
 function UpgradePreview({ level, onChange }: { level: number; onChange: (n: number) => void }) {
   const { t } = useTranslation();
   return (
-    <ChamferBox cut={8} style={styles.preview}>
+    <View style={styles.preview}>
       <Text style={styles.small}>{t('cosmetics.studio.upgradePreview')}</Text>
       <View style={styles.previewRow}>
         {Array.from({ length: MAX_UPGRADE + 1 }, (_, n) => (
@@ -318,12 +356,12 @@ function UpgradePreview({ level, onChange }: { level: number; onChange: (n: numb
           </Pressable>
         ))}
       </View>
-    </ChamferBox>
+    </View>
   );
 }
 
 /** Stage with three slots on each side, joined to the figure by thin lines. */
-function Stage({ look, active, onSlot }: { look: PlayerLook; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
+function Stage({ look, live, active, onSlot }: { look: PlayerLook; live: string | number | null; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
   const { figure: loadout, mix, level: upgrade } = look;
   const skin = loadout.skin;
   const { t } = useTranslation();
@@ -367,8 +405,9 @@ function Stage({ look, active, onSlot }: { look: PlayerLook; active: Tab; onSlot
       <View style={styles.stageInner} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
         {w > 0 ? (
           <>
+            {live !== null ? <View style={styles.live}><LiveSkinStage videoUrl={live} posterImage={<PlayerFigure look={look} width={figure} />} /></View> : null}
             <View style={[styles.figure, { left: (w - figure) / 2 }]}>
-              <PlayerFigure look={look} width={figure} label={name ?? t('cosmetics.studio.stage')} />
+              {live === null ? <PlayerFigure look={look} width={figure} label={name ?? t('cosmetics.studio.stage')} /> : null}
             </View>
             <View style={StyleSheet.absoluteFill} pointerEvents="none">
               {LEFT.map((s, i) => line(s, i, false))}
@@ -406,35 +445,6 @@ function SlotButton({ slot, item, evolution, upgrade, active, label, onPress }: 
   );
 }
 
-/** Rarity-coloured box round an item. High rarities breathe. */
-const GearBox = memo(function GearBox({ item, slot, size, active = false, dim = false, evolution = null }: { item?: CosmeticItem; slot?: EquipmentSlot; size: number; active?: boolean; dim?: boolean; evolution?: EvolutionStage | null }) {
-  const palette = !item ? null : evolution ? { stops: [evolution.colors.primary, evolution.colors.secondary] as const } : RARITY_COLORS[item.rarity];
-  const part = evolution && item && isPartSlot(item.type) ? item.type : null;
-  const icon = item?.type === 'skin' && slot ? skinIcon(item.previewConfig.art, slot) : null;
-  const shines = item?.rarity === 'sssr' || item?.rarity === 'mythic';
-  const swing = useLoop(1500, useMotionAllowed() && shines, true);
-  const glow = useAnimatedStyle(() => ({ opacity: 0.35 + swing.value * 0.65 }));
-  return (
-    <View style={[styles.box, { width: size, height: size, borderColor: active ? colors.goldHighlight : (palette?.stops[0] ?? tactical.steel) }, dim && styles.dim]}>
-      {palette ? <LinearGradient colors={[`${palette.stops[1]}CC`, '#0C0D11']} style={StyleSheet.absoluteFill} /> : null}
-      {part && evolution ? <PartIcon stage={evolution.stage} slot={part} size={size - 6} /> : null}
-      {shines && palette ? <Animated.View style={[StyleSheet.absoluteFill, { boxShadow: `inset 0px 0px 14px ${palette.stops[0]}` }, glow]} /> : null}
-      {icon ? <PackSprite art={icon} width={size - 3} height={size - 3} /> : null}
-      {part || icon ? null : item ? <Fit type={item.type} size={size - 6} item={item} /> : <Plus size={18} color={tactical.steelLight} />}
-    </View>
-  );
-});
-
-/** Shop thumbnails have their own sizes; scale them to the box. */
-function Fit({ item, size, type }: { item: CosmeticItem; size: number; type: CosmeticType }) {
-  const natural = isEquipmentSlot(type) || type === 'skin' ? 88 : type === 'name_style' ? 96 : type === 'badge' ? 62 : 124;
-  return (
-    <View style={{ transform: [{ scale: size / natural }] }}>
-      <CosmeticThumb item={item} />
-    </View>
-  );
-}
-
 function RewardPanel({ item, state, trying, ready, busy, signedIn, onAct, onStop }: {
   item: CosmeticItem;
   state: ItemState;
@@ -467,7 +477,7 @@ function RewardPanel({ item, state, trying, ready, busy, signedIn, onAct, onStop
         <GearBox item={item} size={54} />
         <View style={styles.flex}>
           <Text style={styles.small} numberOfLines={1}>
-            {trying ? t('cosmetics.studio.trying') : ready > 0 ? t('cosmetics.studio.ready', { count: ready }) : t('cosmetics.studio.nextTitle')}
+            {state.kind === 'equipped' ? t('cosmetics.equipped') : state.kind === 'owned' ? t('cosmetics.owned') : trying ? t('cosmetics.studio.trying') : ready > 0 ? t('cosmetics.studio.ready', { count: ready }) : t('cosmetics.studio.nextTitle')}
           </Text>
           <View style={styles.nameRow}>
             <Text style={styles.itemName} numberOfLines={1}>
@@ -502,60 +512,21 @@ function RewardPanel({ item, state, trying, ready, busy, signedIn, onAct, onStop
   );
 }
 
-const ItemCell = memo(function ItemCell({ item, state, picked, name, onPress }: { item: CosmeticItem; state: ItemState; picked: boolean; name: string; onPress: (i: CosmeticItem) => void }) {
-  const { t } = useTranslation();
-  const [text, tone] =
-    state.kind === 'equipped'
-      ? [t('cosmetics.studio.stateEquipped'), colors.success]
-      : state.kind === 'owned'
-        ? [t('cosmetics.studio.stateOwned'), '#C4B5FD']
-        : state.kind === 'ready'
-          ? [t('cosmetics.studio.stateReady'), colors.goldHighlight]
-          : state.kind === 'locked'
-            ? [`${state.have.toLocaleString('en-US')} / ${state.need.toLocaleString('en-US')}`, colors.textSecondary]
-            : state.kind === 'coins'
-              ? [t('cosmetics.studio.buy', { price: state.price.toLocaleString('en-US') }), colors.goldHighlight]
-              : [t('cosmetics.studio.toShop'), colors.textSecondary];
-  const away = state.kind === 'locked' || state.kind === 'coins' || state.kind === 'shop';
-  return (
-    <Pressable
-      onPress={() => onPress(item)}
-      accessibilityRole="button"
-      accessibilityState={{ selected: picked }}
-      accessibilityLabel={`${name}, ${t(`cosmetics.rarity.${item.rarity}`)}, ${text}`}
-      style={({ pressed }) => [styles.cell, picked && styles.cellPicked, state.kind === 'ready' && styles.cellReady, pressed && styles.pressed]}
-    >
-      <GearBox item={item} size={60} dim={away} />
-      <Text style={styles.cellName} numberOfLines={1}>
-        {name}
-      </Text>
-      <Text style={[styles.cellRarity, { color: RARITY_COLORS[item.rarity].text }]} numberOfLines={1}>
-        {t(`cosmetics.rarity.${item.rarity}`)}
-      </Text>
-      <View style={[styles.state, { borderColor: `${tone}88`, backgroundColor: `${tone}1A` }]}>
-        <Text style={[styles.stateText, { color: tone }]} numberOfLines={1}>
-          {text}
-        </Text>
-      </View>
-    </Pressable>
-  );
-});
-
 const styles = StyleSheet.create({
   flex: { flex: 1, gap: 4 },
   col: { gap: spacing.lg },
   pressed: { opacity: 0.82 },
   stage: { overflow: 'hidden' },
   stageInner: { height: STAGE_HEIGHT, direction: 'ltr' },
+  // Inside the cut-corner frame, so its line stays in sight.
+  live: { position: 'absolute', top: 5, bottom: 5, left: 5, right: 5, overflow: 'hidden', borderRadius: 10 },
   figure: { position: 'absolute', top: 30 },
   slots: { position: 'absolute', top: 14, gap: 8 },
   slot: { width: SLOT + 8, height: 98, alignItems: 'center', gap: 1 },
   slotLabel: { color: colors.text, fontSize: 11, lineHeight: 17, fontWeight: fontWeight.bold, textAlign: 'center' },
   slotEmpty: { color: colors.textSecondary, fontSize: 10, lineHeight: 16 },
   slotCode: { fontSize: fontSize.xs, lineHeight: 16, fontWeight: fontWeight.bold },
-  box: { borderWidth: 1.5, borderRadius: 4, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0C0D11' },
-  dim: { opacity: 0.72 },
-  preview: { padding: spacing.md, gap: spacing.sm },
+  preview: { gap: spacing.sm },
   previewRow: { flexDirection: 'row', gap: 3, direction: 'ltr' },
   cards: { gap: 6 },
   card: { width: CARD_WIDTH + 4, height: Math.round((CARD_WIDTH * 280) / 168) + 4, borderWidth: 2, borderColor: tactical.steel, borderRadius: 4, overflow: 'hidden' },
@@ -589,12 +560,4 @@ const styles = StyleSheet.create({
   goalValue: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   track: { height: 8, borderRadius: 4, backgroundColor: '#2A2B33', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  cell: { flexBasis: '30%', flexGrow: 1, maxWidth: '33%', alignItems: 'center', gap: 2, padding: spacing.sm, borderRadius: 4, borderWidth: 1, borderColor: tactical.steel, backgroundColor: tactical.gunmetal },
-  cellPicked: { borderColor: colors.goldHighlight, backgroundColor: '#221C10' },
-  cellReady: { borderColor: tactical.goldEdge },
-  cellName: { color: colors.text, fontSize: fontSize.xs, lineHeight: 18, fontWeight: fontWeight.bold, textAlign: 'center' },
-  cellRarity: { fontSize: 10, lineHeight: 15, fontWeight: fontWeight.bold, textAlign: 'center' },
-  state: { alignSelf: 'stretch', borderWidth: 1, borderRadius: 3, paddingHorizontal: 4, alignItems: 'center' },
-  stateText: { fontSize: 11, lineHeight: 18, fontWeight: fontWeight.bold, textAlign: 'center' },
 });

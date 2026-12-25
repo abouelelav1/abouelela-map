@@ -15,6 +15,7 @@ import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { useBattleSpells, useBuild, useCountersFor, useEmblems, useHero, useHeroSkills, useItemsByIds } from '@/db';
 import { buildCost } from '@/domain/builds/draft';
+import { useRecordMission } from '@/hooks/useMissionPing';
 import { buildShareText, encodeBuildCode } from '@/domain/builds/share';
 import { useDeleteBuild, useMyBuild } from '@/features/builds/hooks';
 import { GuideCard } from '@/features/hero/BuildsTab';
@@ -54,6 +55,8 @@ export default function BuildDetailsScreen() {
   const loading = mine.isPending || (!mine.data && editorial.isPending && editorial.fetchStatus !== 'idle') || (build && (hero.isPending || items.isPending || emblems.isPending || spells.isPending));
   const failed = mine.isError || editorial.isError || hero.isError || items.isError;
 
+  const recordMission = useRecordMission();
+
   const shareText = () => {
     if (!build || !hero.data) return '';
     const emblem = emblems.data?.find((e) => e.id === build.emblemId);
@@ -74,6 +77,7 @@ export default function BuildDetailsScreen() {
     const message = shareText();
     if (!message) return;
     analytics.track({ name: 'build_shared', method: 'share' });
+    recordMission('share_build');
     if (Platform.OS === 'web' && typeof navigator !== 'undefined' && !navigator.share) {
       await Clipboard.setStringAsync(message);
       flashCopied();

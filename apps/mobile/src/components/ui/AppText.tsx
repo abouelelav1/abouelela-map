@@ -1,7 +1,7 @@
 import type { ComponentRef, Ref } from 'react';
 import { Platform, StyleSheet, Text as RNText, type TextProps as RNTextProps } from 'react-native';
 
-import { keepLtr } from '@/lib/bidi';
+import { keepLtr, keepNumbers } from '@/lib/bidi';
 import { isRTL } from '@/lib/rtl';
 
 import { fontFamilyFor, hasArabic, lineHeightFor } from '@/theme/typography';
@@ -32,7 +32,7 @@ export function Text({ numeric = false, style, ref, children, ...rest }: AppText
   const lineHeight = lineHeightFor(fontFamily, flat.fontSize, flat.lineHeight);
   // JSX like `{done} / {total}` arrives as several pieces: join them so the whole line is isolated once.
   const pieces = numeric && isRTL() ? (Array.isArray(children) ? children : [children]) : null;
-  const content = pieces?.every((c) => typeof c === 'string' || typeof c === 'number') ? keepLtr(pieces.join('')) : children;
+  const content = pieces?.every((c) => typeof c === 'string' || typeof c === 'number') ? keepLtr(pieces.join('')) : typeof children === 'string' && isRTL() ? keepNumbers(children) : children;
   return (
     <RNText
       ref={ref}

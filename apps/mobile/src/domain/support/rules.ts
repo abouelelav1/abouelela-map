@@ -17,7 +17,7 @@ export const SUPPORT_LIMITS = {
 
 export const SUPPORT_CATEGORY_LABELS: Record<SupportCategory, { ar: string; en: string }> = {
   account: { ar: 'الحساب', en: 'Account' },
-  verification: { ar: 'التوثيق الموسمي', en: 'Verification' },
+  verification: { ar: 'توثيق الحساب', en: 'Verification' },
   payment: { ar: 'المدفوعات', en: 'Payment' },
   tournament: { ar: 'البطولات', en: 'Tournament' },
   bug: { ar: 'مشكلة تقنية', en: 'Bug Report' },

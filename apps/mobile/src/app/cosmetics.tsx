@@ -2,7 +2,7 @@ import type { CosmeticItem } from '@abouelela/shared';
 import { FlashList } from '@shopify/flash-list';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, type Href } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { ArrowLeft, ArrowRight, Check, RotateCcw, UserRound } from 'lucide-react-native';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Image } from 'expo-image';
@@ -11,6 +11,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 
+import { LiveSkinStage } from '@/components/avatar/LiveSkinStage';
 import { Nameplate } from '@/components/avatar/Nameplate';
 import { PlayerFigure } from '@/components/avatar/PlayerFigure';
 import { STAGE_RATIO } from '@/components/avatar/AvatarStage';
@@ -67,7 +68,8 @@ export default function StyleShopScreen() {
   const takeOff = useUnequipCosmetic();
   const adViews = useAdViews();
   const watchAd = useWatchAd();
-  const [tab, setTab] = useState<ShopTab>('skin');
+  const asked = useLocalSearchParams<{ tab?: string }>().tab;
+  const [tab, setTab] = useState<ShopTab>(SHOP_TABS.find((x) => x === asked) ?? 'skin');
   const [gender, setGender] = useState<GenderFilter>('all');
   const [picked, setPicked] = useState<CosmeticItem | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -204,6 +206,8 @@ export default function StyleShopScreen() {
           </View>
         ) : (
           <FlashList
+            // A new list per tab, so each one opens from its top.
+            key={`${tab}-${gender}`}
             data={items}
             numColumns={2}
             keyExtractor={(item) => item.id}
@@ -268,7 +272,13 @@ function LivePreview({ onReset }: { onReset?: () => void }) {
         {card.banner ? <BannerArt config={card.banner.previewConfig} slug={card.banner.slug} height={card.banner.previewConfig.particles ? 0 : tall} /> : null}
         <LinearGradient colors={['rgba(9,9,15,0.2)', 'rgba(9,9,15,0.75)']} style={StyleSheet.absoluteFill} />
       </View>
-      <PlayerFigure look={look} width={(tall - 14) / STAGE_RATIO} label={t('cosmetics.livePreview')} />
+      {look.live !== null ? (
+        <View style={[styles.live, { width: Math.round(tall * 0.86), height: tall - 14 }]}>
+          <LiveSkinStage videoUrl={look.live} posterImage={<PlayerFigure look={look} width={(tall - 14) / STAGE_RATIO} />} />
+        </View>
+      ) : (
+        <PlayerFigure look={look} width={(tall - 14) / STAGE_RATIO} label={t('cosmetics.livePreview')} />
+      )}
       <View style={styles.identity}>
         <AvatarFrame size={58} config={card.avatar_border?.previewConfig} slug={card.avatar_border?.slug} rarity={card.avatar_border?.rarity}>
           {photo ? <Image source={{ uri: photo }} style={styles.photo} contentFit="cover" accessible={false} /> : userId ? <Text style={styles.initials}>{initialsOf(name)}</Text> : <UserRound size={28} color={colors.textSecondary} />}
@@ -302,6 +312,7 @@ const styles = StyleSheet.create({
   back: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border },
   stage: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.sm },
   stageBack: { position: 'absolute', top: 6, bottom: 6, left: 6, right: 6, overflow: 'hidden', borderRadius: 6 },
+  live: { overflow: 'hidden', borderRadius: 6 },
   identity: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   name: { fontSize: fontSize.sm, textAlign: 'center' },

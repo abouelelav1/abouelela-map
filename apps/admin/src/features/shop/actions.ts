@@ -36,6 +36,7 @@ function parse(fd: FormData) {
     icon: text('icon'),
     animated: fd.get('animated') === 'on',
     layerUrl: text('layer_url'),
+    liveUrl: text('live_url'),
   });
 }
 

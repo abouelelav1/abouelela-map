@@ -158,6 +158,19 @@ export function highlights(items: readonly CosmeticItem[], stateOf: (i: Cosmetic
     .map((x) => x.item);
 }
 
+/** Only the shop has it: a price, and not owned. */
+export const isForSale = (s: ItemState) => s.kind === 'coins' || s.kind === 'shop';
+const ROW_ORDER: Record<ItemState['kind'], number> = { equipped: 0, owned: 1, ready: 2, locked: 3, coins: 4, shop: 4 };
+/** The profile's row for one type: worn, owned, ready to take, then what playing opens, closest first. Nothing that is sold. */
+export function profileItems(items: readonly CosmeticItem[], stateOf: (i: CosmeticItem) => ItemState, type?: CosmeticType): CosmeticItem[] {
+  return items
+    .filter((i) => type === undefined || i.type === type)
+    .map((item) => ({ item, state: stateOf(item) }))
+    .filter((x) => !isForSale(x.state))
+    .sort((a, b) => ROW_ORDER[a.state.kind] - ROW_ORDER[b.state.kind] || share(b.state) - share(a.state) || RARITY_ORDER[b.item.rarity] - RARITY_ORDER[a.item.rarity])
+    .map((x) => x.item);
+}
+
 const RARITY_POWER: Record<CosmeticRarity, number> = { common: 100, rare: 250, epic: 500, legendary: 900, mythic: 1500, sssr: 2500 };
 /** The warrior's strength in this app: what he wears and the player's level. It is not an MLBB number. */
 export const warriorPower = (loadout: Loadout, level: number): number =>

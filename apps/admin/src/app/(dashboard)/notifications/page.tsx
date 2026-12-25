@@ -105,7 +105,7 @@ export default async function NotificationsAdminPage({
               className="w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink"
             >
               <option value="self">{isAr ? 'حسابي فقط (إشعار تجريبي)' : 'My Account Only (Test)'}</option>
-              <option value="verified">{isAr ? 'اللاعبون الموثقون موسمياً فقط' : 'Verified Players Only'}</option>
+              <option value="verified">{isAr ? 'اللاعبون الموثقون فقط' : 'Verified Players Only'}</option>
               <option value="all">{isAr ? 'جميع اللاعبين المسجلين' : 'All Registered Players'}</option>
             </select>
           </div>

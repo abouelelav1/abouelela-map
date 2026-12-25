@@ -84,6 +84,8 @@ export function ItemTile({ item, onPress, variant = 'grid', badge, size, style }
   const { t } = useTranslation();
   const l = useLocalized();
   const name = l(item.name);
+  // The Arabic name is stored as "English — Arabic"; the grid gives each its own line.
+  const arabic = name === item.name.en ? null : (name.split(' — ')[1] ?? name);
   const a11y = `${name}, ${t(`itemCategory.${item.category}`)}, ${t('ui.gold', { price: item.price })}`;
   const summary = item.passive ? l(item.passive.name) : t(`itemCategory.${item.category}`);
 
@@ -150,9 +152,14 @@ export function ItemTile({ item, onPress, variant = 'grid', badge, size, style }
       {circle(size ?? 52, true)}
       <View style={styles.body}>
         <Text style={styles.name} numberOfLines={2}>
-          {name}
+          {item.name.en}
         </Text>
-        <Text style={styles.summary} numberOfLines={2}>
+        {arabic ? (
+          <Text style={styles.arabic} numberOfLines={1}>
+            {arabic}
+          </Text>
+        ) : null}
+        <Text style={styles.summary} numberOfLines={1}>
           {summary}
         </Text>
       </View>
@@ -213,6 +220,7 @@ const styles = StyleSheet.create({
   chipName: { color: colors.textSecondary, fontSize: 10, textAlign: 'center' },
   pressed: { opacity: 0.8 },
   pressedBg: { backgroundColor: colors.surfaceAlt },
+  arabic: { color: colors.goldHighlight, fontSize: 12, textAlign: 'left' },
   name: { color: colors.text, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
   summary: { color: '#A78BFA', fontSize: fontSize.xs, lineHeight: 16, textAlign: 'left' },
   inlinePrice: { flexDirection: 'row', alignItems: 'center', gap: 4 },

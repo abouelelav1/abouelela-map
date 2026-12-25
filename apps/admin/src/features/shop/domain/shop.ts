@@ -5,7 +5,7 @@ import { COSMETIC_RARITIES, COSMETIC_TYPES, UNLOCK_KINDS, type CosmeticPreviewCo
 export const PRICE_KINDS = ['coins', 'egp', 'progress', 'reward'] as const;
 export const UNLOCK_MAX = 99_999;
 /** Settings this form edits; the rest of an item's look (picture, movement, particles) is kept as it is. */
-export const FORM_LOOK_KEYS = ['stops', 'glow', 'textColor', 'icon', 'ornament', 'animated', 'layerAssetUrl'] as const;
+export const FORM_LOOK_KEYS = ['stops', 'glow', 'textColor', 'icon', 'ornament', 'animated', 'layerAssetUrl', 'liveVideoUrl'] as const;
 export type PriceKind = (typeof PRICE_KINDS)[number];
 
 export const ORNAMENTS = ['none', 'crown', 'circuit', 'flame', 'void', 'laurel'] as const;
@@ -35,6 +35,8 @@ export interface ShopItemInput {
   animated: boolean;
   /** https picture (animated WebP too) drawn on the character instead of the usual one. */
   layerUrl: string;
+  /** https loop of a skin (animated WebP). */
+  liveUrl: string;
 }
 
 export interface ValidShopItem {
@@ -51,7 +53,7 @@ export interface ValidShopItem {
   preview: CosmeticPreviewConfig;
 }
 
-export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_ads' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order' | 'bad_unlock' | 'bad_layer';
+export type ShopItemError = 'bad_slug' | 'bad_name' | 'bad_type' | 'bad_rarity' | 'bad_price' | 'bad_ads' | 'bad_color' | 'bad_stops' | 'bad_icon' | 'bad_sort_order' | 'bad_unlock' | 'bad_layer' | 'bad_live';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -85,6 +87,9 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   const layerUrl = input.layerUrl.trim();
   if (layerUrl && !/^https:\/\/[^\s"'<>]+$/.test(layerUrl)) return bad('bad_layer');
 
+  const liveUrl = input.liveUrl.trim();
+  if (liveUrl && (input.type !== 'skin' || !/^https:\/\/[^\s"'<>]+\.(?:webp|gif|avif|mp4|webm)(?:\?[^\s"'<>]*)?$/i.test(liveUrl))) return bad('bad_live');
+
   const preview: CosmeticPreviewConfig = {};
   if (stops.length) preview.stops = stops;
   if (glow) preview.glow = glow;
@@ -93,6 +98,7 @@ export function validateShopItem(input: ShopItemInput): { ok: true; data: ValidS
   if (has(ORNAMENTS, input.ornament) && input.ornament !== 'none') preview.ornament = input.ornament as CosmeticPreviewConfig['ornament'];
   if (input.animated) preview.animated = true;
   if (layerUrl) preview.layerAssetUrl = layerUrl;
+  if (liveUrl) preview.liveVideoUrl = liveUrl;
 
   return {
     ok: true,

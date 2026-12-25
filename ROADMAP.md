@@ -92,8 +92,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
   - [x] Shop preview shows "Player" with no photo instead of the signed-in player; "wearing now" on an item that is only being tried; the buy button looks active before Google Play purchases open.
   - [x] Block question is cut off; replace the 38 system alerts with our own dialog.
 - [ ] V.2 Look and language
-  - [ ] Real spell and skill pictures in the hero's build tab.
-  - [ ] Small grey text: raise the 11 px size and the contrast.
+  - [x] Real spell and skill pictures in the hero's build tab.
+  - [ ] Small grey text: raise the 11 px size and the contrast. (2026-12-25: the smallest theme size is 12 now; a few fixed 11 px labels and the contrast are left.)
   - [ ] English mode still shows Arabic titles; Arabic mode shows lore, "strong against" and patch notes in English.
   - [ ] One digit style and one patch number (now 1.9.62, 2.2.23 and 2.2.38).
   - [ ] Blank second when opening Heroes and hero tabs; skeletons.
@@ -104,9 +104,9 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] V.7 Home as a game lobby: arena stage with the player's character, mode posters, quick tools, meta banner.
 - [x] V.8 Wave 2 cosmetics (054), four-collection style shop, one player look on Home, profile and shop.
 - [ ] V.3 Additions
-  - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
-  - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.
-  - [ ] Live tier list from official statistics with date and rank filter.
+  - [x] Shared links (hero, player, post) open an https page with a picture card and a button into the app. Opening the app straight from the link (Android App Links) needs a new APK.
+  - [x] First-run steps for new players: rank, roles, favourite heroes; Home, the tier list and hero stats use them.
+  - [x] Live tier list from official statistics with date and rank filter.
   - [ ] Retribution game: real art, sound and vibration, whole board on one screen, weekly leaderboard checked by the server.
   - [ ] Useful empty screens (tournaments, partner stores, teams).
 
@@ -151,6 +151,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] 4G.7 Free mix (owner wish 2026-12-25): any stage's helmet, armor, weapon and wings on one body, each with its own upgrade look. `LayeredCharacterAvatar` draws transparent layers cut from the owner's cards. Preview only.
 - [ ] 4G.9 Store each piece's upgrade level (+1 to +10) on the server; the owner decides its price or condition.
 - [x] 4G.10 Character skins, wave 1: five skins, five frames, five nameplates and five badges in the style shop (049 types, migration 052).
+- [x] 4G.10 Moving skins (`liveVideoUrl`, animated WebP) on the profile, the shop and Home.
+- [ ] 4G.11 Real video skins (mp4): needs `expo-video` and a new APK; owner decides.
 - [ ] 4G.4 Check smoothness and battery on a real phone.
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)

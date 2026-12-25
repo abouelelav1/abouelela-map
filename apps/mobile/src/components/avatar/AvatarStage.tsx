@@ -9,7 +9,7 @@ import { RARITY_COLORS, warriorTier, type Loadout } from '@/domain/cosmetics/cat
 import { FIGURE, stageLayers, type StageLayer } from '@/domain/cosmetics/stage';
 
 import { GearSprite } from './GearSprite';
-import { useLoop, useMotionAllowed } from './motion';
+import { useDecorAllowed, useLoop, useMotionAllowed } from './motion';
 import { Particles } from './Particles';
 import { SkinFigure } from './SkinFigure';
 
@@ -69,7 +69,7 @@ function Layer({ layer, scale }: { layer: StageLayer; scale: number }) {
   });
   const shine = useAnimatedStyle(() => ({ opacity: swing.value * 0.3 }));
   return (
-    <Animated.View style={[styles.layer, { left: box.x * scale, top: box.y * scale, width: size, height: size }, moving]}>
+    <Animated.View renderToHardwareTextureAndroid style={[styles.layer, { left: box.x * scale, top: box.y * scale, width: size, height: size }, moving]}>
       <View style={flip ? styles.flip : undefined}>
         <GearSprite item={item} size={size} />
         {kind === 'shimmer' ? (
@@ -84,10 +84,10 @@ function Layer({ layer, scale }: { layer: StageLayer; scale: number }) {
 
 export function Backlight({ color, width, height }: { color: string; width: number; height: number }) {
   const id = `bl${useId().replace(/:/g, '')}`;
-  const swing = useLoop(2600, useMotionAllowed(), true);
+  const swing = useLoop(2600, useDecorAllowed(), true);
   const breathing = useAnimatedStyle(() => ({ opacity: 0.75 + swing.value * 0.25 }));
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, breathing]}>
+    <Animated.View renderToHardwareTextureAndroid style={[StyleSheet.absoluteFill, breathing]}>
       <Svg width={width} height={height}>
         <Defs>
           <RadialGradient id={id} cx="50%" cy="50%" r="50%">
@@ -104,14 +104,14 @@ export function Backlight({ color, width, height }: { color: string; width: numb
 
 /** A turning rune circle, laid flat under the feet. */
 export function MagicCircle({ color, width, bottom }: { color: string; width: number; bottom: number }) {
-  const turn = useLoop(24000, useMotionAllowed());
+  const turn = useLoop(24000, useDecorAllowed());
   const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
   const c = 100;
   const at = (deg: number, r: number) => [c + Math.cos((deg * Math.PI) / 180) * r, c + Math.sin((deg * Math.PI) / 180) * r] as const;
   const triangle = (from: number) => [0, 120, 240].map((d) => at(from + d, 66).join(',')).join(' ');
   return (
     <View style={[styles.circle, { width, height: width, bottom: bottom - width / 2, left: '50%', marginLeft: -width / 2 }]}>
-      <Animated.View style={spin}>
+      <Animated.View renderToHardwareTextureAndroid style={spin}>
         <Svg width={width} height={width} viewBox="0 0 200 200">
           <Circle cx={c} cy={c} r={96} fill={color} fillOpacity={0.14} stroke={color} strokeWidth={3} />
           <Circle cx={c} cy={c} r={90} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={1} />

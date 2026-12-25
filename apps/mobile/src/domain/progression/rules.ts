@@ -1,4 +1,5 @@
 /** Player identity & progression (migration 018). Pure helpers: no React / Supabase imports. */
+import { shareLink } from '../share/links';
 
 export interface LocalizedText {
   ar: string;
@@ -85,10 +86,10 @@ export function achievementProgress(list: readonly Achievement[]): { earned: num
 export const myRank = (board: readonly LeaderboardEntry[], playerNumber: number | null) =>
   playerNumber === null ? null : board.find((e) => e.playerNumber === playerNumber)?.rank ?? null;
 
-/** Deep link that opens a player's card in the app. */
-export const playerCardLink = (playerNumber: number) => `mobapro://player/${Math.trunc(playerNumber)}`;
+/** Public page of a player's card; it opens the card in the app. */
+export const playerCardLink = (playerNumber: number) => shareLink('player', Math.trunc(playerNumber));
 
-/** Text for the system share sheet: name, ID, level and the deep link. */
+/** Text for the system share sheet: name, ID, level and the link. */
 export function playerShareMessage(card: Pick<PlayerCard, 'playerNumber' | 'displayName' | 'level'>, locale: 'ar' | 'en'): string {
   const id = formatPlayerNumber(card.playerNumber);
   const link = playerCardLink(card.playerNumber);

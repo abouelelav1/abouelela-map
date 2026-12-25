@@ -25,7 +25,7 @@ const ACTION_ERRORS: Record<LfgActionError, { ar: string; en: string }> = {
   posting_limit: { ar: 'وصلت لحد النشر النهارده. جرّب بكرة.', en: 'You reached the daily posting limit. Try again tomorrow.' },
   offline: { ar: 'محتاج اتصال بالإنترنت.', en: 'Internet connection required.' },
   signed_out: { ar: 'سجل الدخول أولاً لاستعراض ونشر إعلانات البحث.', en: 'Please sign in first.' },
-  verification_required: { ar: 'مطلوب توثيق حسابك الموسمي (90 يوم) لنشر إعلان LFG.', en: 'Active 90-day verification is required to post.' },
+  verification_required: { ar: 'لازم توثّق حسابك عشان تنزل إعلان.', en: 'Verify your account to post.' },
   captain_only: { ar: 'كابتن الفريق فقط يمكنه نشر إعلان باسم الفريق.', en: 'Only the team captain can post for a team.' },
   post_limit_reached: { ar: 'وصلت للحد الأقصى (3 إعلانات نشطة). أغلق إعلاناً قديماً أولاً.', en: 'Active post limit reached (3). Close an old post first.' },
   unknown: { ar: 'حدث خطأ غير متوقع. حاول مرة أخرى.', en: 'Something went wrong. Please try again.' },

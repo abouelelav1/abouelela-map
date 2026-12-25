@@ -588,3 +588,31 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Style shop:** skins (all, boys, girls), frames, nameplates, badges, ten each, and "more" for everything else on sale. The preview stays in view while the list scrolls. One button: buy, equip, equipped, with "take off".
 - **Checked:** all five checks, and a bought-and-worn skin, frame, plate and badge on the web with a mocked server, then seen on the profile and Home. Not tested on a phone or against the live database.
 - **Open:** players cannot earn a stage or an upgrade yet, so the public release shows neither, and other players do not see them.
+
+## Missions that lead somewhere, and the second video (2026-12-25, owner request)
+- **Missions:** each one says how it is done and has a button to its screen (`domain/missions/guide.ts`). A small bar follows the player there with the steps and live progress, then "claim" brings him back (`features/missions/MissionGuideBar.tsx`). "Claim all" takes every finished reward, one server call each. `open_hero` and `share_build` are now recorded, so admins can use them.
+- **Dead link:** a gift notification pointed to `/account`, which is not a screen. `appRoute()` translates such addresses for notifications, push and `mobapro://` links; unknown ones open our own page instead of the English "Unmatched Route".
+- **Session:** `useAuthSession` is one store, so a new screen no longer shows a guest for a moment.
+- **From the video:** counter buttons under the status bar, shop tabs keeping the old scroll, half-empty hero card on `/meta`, double title on the hero page, "TIER S+", community button over the empty text, cut labels, signed numbers and percentages in Arabic, item names on two lines, skin prices in Arabic, smallest text 12.
+- **Tier list:** `/tiers`, from the official numbers by rank, period and role. S to D is our own ordering and says so; heroes picked in under 0.5% of matches are left out.
+- **Mastery:** the 124 heroes without a full plan show a quick plan from data the app already had (phases, combo, who beats them).
+- **Build tab:** real pictures for skills, spells, emblems and talents.
+- **Checked:** all five checks; web build in Arabic and English with a mocked server, including a mission from its button to its reward. Not tested on a phone. No database change.
+- **Open:** in the owner's video the card picture of Floryn's "Melody of Light" looks broken; the file is in Supabase Storage and was not opened.
+
+## Moving skins, items in a row, lighter effects (2026-12-25, owner request)
+- **OTA check:** neither `expo-video` nor `expo-av` is in runtime 1.1.0, and both need a new APK, so nothing was installed. `expo-image`, already in the app, plays animated WebP, GIF and AVIF: silent, looping, kept on disk.
+- **`LiveSkinStage`:** `videoUrl` plus `posterImage` (the still skin, shown while loading, offline, or when the file fails). Fades into `#09090F` on four sides, stops when the screen is hidden or with reduced motion. Used on the profile, the shop preview and Home. An mp4 link keeps the still skin in this version (`domain/cosmetics/live.ts`).
+- **Data:** `liveVideoUrl` in a skin's `preview_config_json`, optional, https only; admins set it on `/shop`. No migration. No skin has one yet.
+- **Tools:** `scripts/make-live-skin.sh in.mp4 out.webp` turns a video into the WebP; `scripts/make-live-sample.py` drew the bundled sample. The owner's preview box plays the sample or a file from the phone.
+- **Items:** right under the character, one row per type that scrolls sideways: take off, owned, ready, then what playing opens. One tap puts an owned piece on. What is sold moved to the shop's new "gear" tab, and the row ends with a card that leads there. Trying gear hides the chosen stage or skin, which used to cover it.
+- **Smoothness:** rows render only what is in sight, boxes in rows no longer pulse, turning and glowing layers are drawn once on Android, and settings have "light effects". The preview box shows frames per second on the phone itself.
+- **Leftovers:** first-run page `/setup`; share pages `/s/hero|player|post/<id>` on the admin site, open to everyone and with public data only.
+- **Checked:** all five checks; web build with a mocked server: change a weapon, claim, sample skin on three screens, setup. Smoothness, battery and the moving skin were not measured on a phone.
+
+## Patch page, app guide, verify once (2026-12-25, owner request)
+- **Patch:** `/patch`, and a "Patch" tab in Community, show every hero of the latest official patch. The four counters (all, buffed, nerfed, adjusted) are the filters. A hero is one row that opens to "was / now" for each number (`domain/official/patch.ts`). The player's own heroes come first. The short card in Community shows names and opens the full list, instead of "+22" that led nowhere. Only hero changes are stored by the sync; item and map changes of a patch are not.
+- **Guide:** `/guide` explains every section in one line with a way in, after six first steps. It follows the first-run page, and Home links to it. A test fails when a new section has no line.
+- **Verification (055, not applied yet):** once per account instead of every 90 days, with three screenshots: profile and total matches, highest rank, main heroes. An approval ends on 2099-12-31, so teams, LFG, tournaments and account deletion read it as before; players verified today stay verified. Older app versions can still send one picture. The admin sees the three side by side and which are missing. The season mission hides for a player who is already verified.
+- **Consequence to know:** match counts in LFG are the ones from the day of the verification.
+- **Checked:** all five checks (new database tests for the three pictures), and the web build with the real patch notes and a mocked server, including sending three pictures. Not tested on a phone.

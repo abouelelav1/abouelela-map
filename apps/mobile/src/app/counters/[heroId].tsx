@@ -71,7 +71,7 @@ export default function HeroCountersScreen() {
             <HeroArtwork hero={target} shape="banner" monogram={false} width={width} height={380 + insets.top} />
           </View>
           <LinearGradient colors={['rgba(9,9,15,0.45)', 'rgba(9,9,15,0.2)', '#09090F']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
-          <View style={styles.bannerPad}>
+          <View style={[styles.bannerPad, { top: insets.top + spacing.sm }]}>
             <BackHeader
               accessory={
                 <Pressable
@@ -176,7 +176,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 const styles = StyleSheet.create({
   shell: { flex: 1, padding: spacing.lg, gap: spacing.lg },
   banner: { minHeight: 360, justifyContent: 'flex-end', paddingBottom: spacing.lg, overflow: 'hidden' },
-  bannerPad: { position: 'absolute', top: 0, start: 0, end: 0, paddingHorizontal: spacing.lg },
+  bannerPad: { position: 'absolute', start: 0, end: 0, paddingHorizontal: spacing.lg },
   compare: {
     flexDirection: 'row',
     alignItems: 'center',

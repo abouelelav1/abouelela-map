@@ -40,8 +40,8 @@ export function RegistrationGate({ c, detail }: { c: TournamentDetailController;
         <ShieldAlert size={18} color={colors.goldHighlight} />
         <Text style={styles.verifyText}>
           {isAr
-            ? 'يجب توثيق حسابك الموسمي (90 يوم) قبل التسجيل في البطولة.'
-            : 'Complete your 90-day seasonal verification to register.'}
+            ? 'وثّق حسابك مرة واحدة قبل التسجيل في البطولة.'
+            : 'Verify your account once to register.'}
         </Text>
       </View>
       <GradientButton

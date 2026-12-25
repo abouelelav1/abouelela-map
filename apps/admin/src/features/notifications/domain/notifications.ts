@@ -134,10 +134,10 @@ export function validateBroadcastInput(input: {
 export function verificationApprovedPayload(): NotificationPayload {
   return {
     kind: 'verification_approved',
-    title: { ar: 'تم توثيق حسابك الموسمي ✓', en: 'Seasonal Verification Approved ✓' },
+    title: { ar: 'حسابك اتوثّق ✓', en: 'Your account is verified ✓' },
     body: {
-      ar: 'مبروك! حسابك موثّق لمدة 90 يوم. يمكنك الآن التسجيل في البطولات الرسمية وتكوين الفرق.',
-      en: 'Congrats! Your account is verified for 90 days. You can now join tournaments and teams.',
+      ar: 'مبروك! حسابك موثّق ومش هتحتاج تعيدها. تقدر دلوقتي تدخل البطولات وتعمل فريق.',
+      en: 'Congrats! Your account is verified and you will not need to do it again. You can now join tournaments and teams.',
     },
     route: '/account/verify',
   };

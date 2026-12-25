@@ -23,7 +23,7 @@ const ACTION_ERRORS: Record<TeamActionError, { ar: string; en: string }> = {
   posting_limit: { ar: 'وصلت لحد النشر النهارده. جرّب بكرة.', en: 'You reached the daily posting limit. Try again tomorrow.' },
   offline: { ar: 'محتاج اتصال بالإنترنت لتنفيذ العملية.', en: 'Internet connection is required.' },
   signed_out: { ar: 'سجل الدخول أولاً.', en: 'Please sign in first.' },
-  verification_required: { ar: 'مطلوب توثيق حسابك الموسمي (90 يوم) لإنشاء فريق أو الانضمام.', en: 'Active 90-day verification is required.' },
+  verification_required: { ar: 'لازم توثّق حسابك الأول عشان تعمل فريق أو تنضم.', en: 'Verify your account first.' },
   captain_limit: { ar: 'وصلت للحد الأقصى للفرق التي تقودها (3 فرق).', en: 'Captain limit reached (max 3 teams).' },
   name_or_tag_taken: { ar: 'اسم الفريق أو التاج مستخدم بالفعل. اختر اسماً آخر.', en: 'Team name or tag is already taken.' },
   invalid_invite: { ar: 'كود الدعوة غير صحيح أو منتهي.', en: 'Invalid invite code.' },

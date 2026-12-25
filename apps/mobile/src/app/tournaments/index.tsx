@@ -107,8 +107,8 @@ export default function TournamentsListScreen() {
                 <Text style={styles.heroTitle}>{isAr ? 'بطولات الموسم التنافسية' : 'Seasonal Competitive Arena'}</Text>
                 <Text style={styles.heroSub}>
                   {isAr
-                    ? 'التسجيل يتطلب توثيق حسابك الموسمي (90 يوم) لضمان عدالة المنافسة.'
-                    : 'Active 90-day player verification is required to join official brackets.'}
+                    ? 'لازم توثّق حسابك مرة واحدة قبل التسجيل.'
+                    : 'Verify your account once before you register.'}
                 </Text>
               </View>
             </View>

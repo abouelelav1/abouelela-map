@@ -6,7 +6,6 @@ import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 import type { Localized } from '@/lib/forms';
 
 import {
-  EXPIRING_WITHIN_DAYS,
   findAccountClashes,
   isStoragePath,
   toVerificationItem,
@@ -33,7 +32,6 @@ export interface VerificationPage {
 
 export async function listVerifications(db: SupabaseClient, filters: VerificationFilters): Promise<Result<VerificationPage>> {
   const nowIso = new Date().toISOString();
-  const soonIso = new Date(Date.now() + EXPIRING_WITHIN_DAYS * 86_400_000).toISOString();
   const from = (filters.page - 1) * VERIFICATION_PAGE_SIZE;
 
   let query = db.from('player_verifications').select('*', { count: 'exact' });
@@ -42,10 +40,7 @@ export async function listVerifications(db: SupabaseClient, filters: Verificatio
       query = query.eq('status', 'pending').order('created_at', { ascending: true });
       break;
     case 'approved':
-      query = query.eq('status', 'approved').gt('expires_at', nowIso).order('expires_at', { ascending: true });
-      break;
-    case 'expiring':
-      query = query.eq('status', 'approved').gt('expires_at', nowIso).lte('expires_at', soonIso).order('expires_at', { ascending: true });
+      query = query.eq('status', 'approved').gt('expires_at', nowIso).order('verified_at', { ascending: false });
       break;
     case 'rejected':
       query = query.eq('status', 'rejected').order('reviewed_at', { ascending: false });
@@ -64,7 +59,7 @@ export async function listVerifications(db: SupabaseClient, filters: Verificatio
   const items = ((data ?? []) as VerificationRow[]).map((r) => toVerificationItem(r));
 
   // Signed URLs for real bucket paths only (legacy https rows are shown as links, not images).
-  const paths = items.filter((i) => isStoragePath(i.screenshotPath, i.userId)).map((i) => i.screenshotPath);
+  const paths = items.flatMap((i) => i.shots.flatMap((s) => (s.path && isStoragePath(s.path, i.userId) ? [s.path] : [])));
   const screenshots = new Map<string, string>();
   if (paths.length) {
     const { data: signed } = await db.storage.from(VERIFICATION_BUCKET).createSignedUrls(paths, SIGNED_URL_SECONDS);

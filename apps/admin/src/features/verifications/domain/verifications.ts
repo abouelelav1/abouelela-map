@@ -1,14 +1,12 @@
 /**
- * Seasonal player verification review (admin). The database is the authority:
+ * Player verification review (admin): once per account, three screenshots (migration 055). The database is the authority:
  * approve_player_verification / reject_player_verification (migration 011) check is_admin(),
  * only act on pending requests and refuse an MLBB account already verified elsewhere.
  */
-export const VERIFICATION_TABS = ['pending', 'expiring', 'approved', 'rejected', 'expired'] as const;
+export const VERIFICATION_TABS = ['pending', 'approved', 'rejected', 'expired'] as const;
 export type VerificationTab = (typeof VERIFICATION_TABS)[number];
 
 export const VERIFICATION_PAGE_SIZE = 20;
-/** Approvals whose 90 days end within this many days show under "expiring". */
-export const EXPIRING_WITHIN_DAYS = 7;
 export const REJECT_REASON = { min: 5, max: 300 } as const;
 export const NOTES_MAX = 300;
 
@@ -40,6 +38,8 @@ export interface VerificationRow {
   preferred_roles: string[] | null;
   favorite_hero_ids: string[] | null;
   screenshot_url: string;
+  screenshot_rank_url?: string | null;
+  screenshot_heroes_url?: string | null;
   season_label: string | null;
   status: 'pending' | 'approved' | 'rejected' | 'expired';
   reviewer_notes: string | null;
@@ -50,6 +50,7 @@ export interface VerificationRow {
   created_at: string;
 }
 
+export type ShotKind = 'profile' | 'rank' | 'heroes';
 export interface VerificationItem {
   id: string;
   userId: string;
@@ -59,6 +60,8 @@ export interface VerificationItem {
   roles: string[];
   heroIds: string[];
   screenshotPath: string;
+  /** All pictures of the request; null = this app version did not ask for it. */
+  shots: { kind: ShotKind; path: string | null }[];
   status: VerificationRow['status'];
   /** Approved rows past expires_at count as expired even before the expiry job runs. */
   effectiveStatus: VerificationRow['status'];
@@ -70,6 +73,7 @@ export interface VerificationItem {
 }
 
 const DAY = 86_400_000;
+const FOR_GOOD = Date.UTC(2090, 0, 1);
 
 export function toVerificationItem(row: VerificationRow, now = Date.now()): VerificationItem {
   const expiresMs = row.expires_at ? Date.parse(row.expires_at) : null;
@@ -83,12 +87,18 @@ export function toVerificationItem(row: VerificationRow, now = Date.now()): Veri
     roles: row.preferred_roles ?? [],
     heroIds: row.favorite_hero_ids ?? [],
     screenshotPath: row.screenshot_url,
+    shots: [
+      { kind: 'profile', path: row.screenshot_url },
+      { kind: 'rank', path: row.screenshot_rank_url ?? null },
+      { kind: 'heroes', path: row.screenshot_heroes_url ?? null },
+    ],
     status: row.status,
     effectiveStatus: expiredByTime ? 'expired' : row.status,
     reviewerNotes: row.reviewer_notes,
     reviewedAt: row.reviewed_at,
     expiresAt: row.expires_at,
-    daysLeft: row.status === 'approved' && expiresMs !== null && !expiredByTime ? Math.ceil((expiresMs - now) / DAY) : null,
+    // Null for an account verified for good (2099).
+    daysLeft: row.status === 'approved' && expiresMs !== null && !expiredByTime && expiresMs < FOR_GOOD ? Math.ceil((expiresMs - now) / DAY) : null,
     createdAt: row.created_at,
   };
 }

@@ -19,7 +19,7 @@ const values = (over: Partial<VerificationFormValues> = {}): VerificationFormVal
   totalMatches: '2450',
   roles: ['mage', 'roam'],
   heroIds: ['layla', 'tigreal'],
-  screenshot: shot,
+  shots: { profile: shot, rank: { ...shot, uri: 'file:///b.jpg' }, heroes: { ...shot, uri: 'file:///c.jpg' } },
   ...over,
 });
 
@@ -31,12 +31,12 @@ describe('verification form', () => {
     assert.equal(r.value.mlbbPlayerId, '123456789');
     assert.equal(r.value.mlbbServerId, '2001');
     assert.equal(r.value.totalMatches, 2450);
-    assert.equal(r.value.screenshot.mimeType, 'image/jpeg');
+    assert.equal(r.value.shots.profile.mimeType, 'image/jpeg');
   });
 
   it('reports every problem with a stable code', () => {
     const r = validateVerificationForm(
-      values({ mlbbPlayerId: '12', mlbbServerId: '', totalMatches: '999999', roles: ['a', 'b', 'c', 'd'], heroIds: ['1', '2', '3', '4', '5', '6'], screenshot: null }),
+      values({ mlbbPlayerId: '12', mlbbServerId: '', totalMatches: '999999', roles: ['a', 'b', 'c', 'd'], heroIds: ['1', '2', '3', '4', '5', '6'], shots: { profile: null, rank: null, heroes: null } }),
     );
     assert.equal(r.ok, false);
     if (r.ok) return;
@@ -46,15 +46,19 @@ describe('verification form', () => {
       totalMatches: 'invalid_matches',
       roles: 'too_many_roles',
       heroIds: 'too_many_heroes',
-      screenshot: 'screenshot_required',
+      profile: 'screenshot_required',
+      rank: 'screenshot_required',
+      heroes: 'screenshot_required',
     });
   });
 
   it('checks screenshot type and size like the private bucket does', () => {
-    const big = validateVerificationForm(values({ screenshot: { ...shot, fileSize: VERIFICATION_LIMITS.maxScreenshotBytes + 1 } }));
-    assert.equal(!big.ok && big.errors.screenshot, 'screenshot_too_large');
-    const gif = validateVerificationForm(values({ screenshot: { uri: 'file:///x.gif', mimeType: 'image/gif', fileSize: 10 } }));
-    assert.equal(!gif.ok && gif.errors.screenshot, 'screenshot_type');
+    const big = validateVerificationForm(values({ shots: { ...values().shots, rank: { ...shot, uri: 'file:///b.jpg', fileSize: VERIFICATION_LIMITS.maxScreenshotBytes + 1 } } }));
+    assert.equal(!big.ok && big.errors.rank, 'screenshot_too_large');
+    const gif = validateVerificationForm(values({ shots: { ...values().shots, heroes: { uri: 'file:///x.gif', mimeType: 'image/gif', fileSize: 10 } } }));
+    assert.equal(!gif.ok && gif.errors.heroes, 'screenshot_type');
+    const twice = validateVerificationForm(values({ shots: { profile: shot, rank: shot, heroes: { ...shot, uri: 'file:///c.jpg' } } }));
+    assert.equal(!twice.ok && twice.errors.rank, 'screenshot_repeated');
     assert.equal(screenshotMimeOf(undefined, 'file:///x/IMG_1.PNG'), 'image/png');
     assert.equal(screenshotMimeOf('image/jpg', 'content://media/1'), 'image/jpeg');
     assert.equal(screenshotMimeOf(null, 'content://media/1'), null);
@@ -92,6 +96,12 @@ describe('evaluateSeasonalVerification', () => {
     verifiedAt: new Date(now + expiresInMs - 90 * day).toISOString(),
     expiresAt: new Date(now + expiresInMs).toISOString(),
     updatedAt: new Date(now).toISOString(),
+  });
+
+  it('is for good once the server says so', () => {
+    const once = evaluateSeasonalVerification({ ...approved(0), expiresAt: '2099-12-31T00:00:00+00:00' }, now);
+    assert.deepEqual([once.effectiveStatus, once.permanent, once.needsSeasonalRenewal], ['approved', true, false]);
+    assert.equal(evaluateSeasonalVerification(approved(90 * day), now).permanent, false);
   });
 
   it('is active with the days left inside the 90-day window', () => {

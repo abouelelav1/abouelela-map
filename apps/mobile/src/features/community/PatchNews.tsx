@@ -5,54 +5,65 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { HeroAvatar } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { TacticalFrame } from '@/components/ui/TacticalFrame';
+import { orderChanges } from '@/domain/official/patch';
 import { useLatestPatch } from '@/features/hero/officialHooks';
+import { PATCH_KINDS } from '@/features/patch/PatchView';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
 
-const KINDS = [
-  { key: 'buff', ar: 'اتقوّوا', en: 'Buffed', color: colors.success },
-  { key: 'nerf', ar: 'اتضعّفوا', en: 'Nerfed', color: colors.danger },
-  { key: 'adjust', ar: 'اتعدّلوا', en: 'Adjusted', color: colors.goldHighlight },
-] as const;
-const SHOWN = 5;
+const SHOWN = 4;
+const open = (kind: string) => router.push({ pathname: '/patch', params: { kind } });
 
-/** The latest official patch: who went up and who went down. Tapping a hero opens what changed. */
+/** The latest official patch in short: a few heroes with their names, and the way to all of them. */
 export function PatchNews({ heroById }: { heroById: ReadonlyMap<string, Hero> }) {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const l = useLocalized();
   const patch = useLatestPatch().data;
+  const mine = useSettingsStore((s) => s.interests?.heroes);
   if (!patch || !patch.changes.length) return null;
   return (
     <TacticalFrame cut={12} hazard={false} contentStyle={styles.card}>
       <Text style={styles.title}>{isAr ? `آخر باتش رسمي: ${patch.version}` : `Latest official patch: ${patch.version}`}</Text>
-      {KINDS.map((k) => {
-        const changed = patch.changes.filter((c) => c.direction === k.key);
-        const heroes = changed.flatMap((c) => heroById.get(c.slug) ?? []);
-        if (!heroes.length) return null;
+      {(['buff', 'nerf', 'adjust'] as const).map((key) => {
+        const kind = PATCH_KINDS[key];
+        const list = orderChanges(patch.changes, key, mine);
+        const heroes = list.flatMap((c) => heroById.get(c.slug) ?? []).slice(0, SHOWN);
+        if (!list.length) return null;
         return (
-          <View key={k.key} style={styles.row}>
-            <Text style={[styles.kind, { color: k.color }]}>{`${k[locale]} (${changed.length})`}</Text>
-            {heroes.slice(0, SHOWN).map((h) => (
-              <Pressable key={h.id} onPress={() => router.push({ pathname: '/hero/[id]', params: { id: h.id } })} hitSlop={4} accessibilityRole="link" accessibilityLabel={`${l(h.name)}, ${k[locale]}`}>
-                <HeroAvatar hero={h} size={38} ringColor={k.color} glow={false} />
-              </Pressable>
-            ))}
-            {heroes.length > SHOWN ? <Text style={styles.more}>{`+${heroes.length - SHOWN}`}</Text> : null}
-          </View>
+          <Pressable key={key} onPress={() => open(key)} accessibilityRole="link" accessibilityLabel={isAr ? `${kind.ar}: ${list.length}. شوفهم كلهم` : `${kind.en}: ${list.length}. See them all`} style={({ pressed }) => [styles.group, pressed && styles.pressed]}>
+            <View style={styles.head}>
+              <Text style={[styles.kind, { color: kind.color }]}>{`${kind[locale]} (${list.length})`}</Text>
+              {list.length > heroes.length ? <Text style={styles.all}>{isAr ? 'شوفهم كلهم ›' : 'See all ›'}</Text> : null}
+            </View>
+            <View style={styles.row}>
+              {heroes.map((h) => (
+                <View key={h.id} style={styles.hero}>
+                  <HeroAvatar hero={h} size={42} ringColor={kind.color} glow={false} />
+                  <Text style={styles.name} numberOfLines={1}>{l(h.name)}</Text>
+                </View>
+              ))}
+            </View>
+          </Pressable>
         );
       })}
-      <Text style={styles.source}>{isAr ? 'المصدر: mobilelegends.com. دوس على البطل تشوف اتغير فيه إيه.' : 'Source: mobilelegends.com. Tap a hero to see what changed.'}</Text>
+      <Text style={styles.source}>{isAr ? 'المصدر: mobilelegends.com' : 'Source: mobilelegends.com'}</Text>
     </TacticalFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { padding: spacing.md, gap: spacing.sm },
+  card: { padding: spacing.md, gap: spacing.md },
   title: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black, textAlign: 'left' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  kind: { width: 92, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
-  more: { color: colors.textSecondary, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  group: { gap: spacing.sm },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  kind: { fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
+  all: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
+  row: { flexDirection: 'row' },
+  hero: { width: '25%', alignItems: 'center', gap: 2 },
+  name: { color: colors.text, fontSize: 12, fontWeight: fontWeight.bold, textAlign: 'center' },
   source: { color: colors.textSecondary, fontSize: 12, textAlign: 'left' },
+  pressed: { opacity: 0.8 },
 });
