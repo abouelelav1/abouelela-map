@@ -580,7 +580,7 @@ const en = {
   cosmetics: {
     nameSample: 'Your name',
     openInProfile: 'Open in my profile',
-    evolution: { preview: 'Temporary preview of the ten evolution stages (not saved)', mine: 'My character', stage: 'Stage {{n}}' },
+    evolution: { preview: 'Temporary preview of the ten stages and free mix (not saved)', mine: 'My character', all: 'All', none: 'None', stage: 'Stage {{n}}' },
     unlock: { level: 'Level', missions: 'Missions claimed', streak: 'Day streak', achievements: 'Achievements' },
     slots: { helmet: 'Helmet', armor: 'Armor', weapon: 'Weapon', wings: 'Wings', aura: 'Aura', avatar_border: 'Frame' },
     studio: {

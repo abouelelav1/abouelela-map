@@ -47,7 +47,7 @@ export default function ProfileScreen() {
   const { userId } = useAuthSession();
   const { loadout, isPending } = useLoadout();
   // Look only: the power and the title below stay the player's own.
-  const stage = evolutionStage(useCosmeticPreviewStore((s) => s.evolutionStage));
+  const stage = evolutionStage(useCosmeticPreviewStore((s) => s.evolution?.look ?? null));
   const wallet = useWallet();
   const xp = wallet.data?.xpBalance ?? null;
   useDailyCheckIn();

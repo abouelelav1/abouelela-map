@@ -1,8 +1,11 @@
-import type { SHEETS } from '@/domain/cosmetics/evolution';
-
-/** The evolution pack's pictures, on three sheets. `evolutionPlace` finds a stage's picture on them. */
-export const PROFILE_EVOLUTION_ASSETS: Record<keyof typeof SHEETS, number> = {
-  characters: require('../../assets/profile_evolution/characters.webp') as number,
+/** The evolution pack's pictures: transparent layers (two stages on a sheet) and the ten cards. `layerCell` finds a layer on them. */
+export const PROFILE_EVOLUTION_ASSETS: { layers: readonly number[]; cards: number } = {
+  layers: [
+    require('../../assets/profile_evolution/layers-0.webp') as number,
+    require('../../assets/profile_evolution/layers-1.webp') as number,
+    require('../../assets/profile_evolution/layers-2.webp') as number,
+    require('../../assets/profile_evolution/layers-3.webp') as number,
+    require('../../assets/profile_evolution/layers-4.webp') as number,
+  ],
   cards: require('../../assets/profile_evolution/cards.webp') as number,
-  parts: require('../../assets/profile_evolution/parts.webp') as number,
 };

@@ -3,14 +3,34 @@ import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { COSMETIC_RARITIES, cosmeticItemSchema } from '@abouelela/shared';
+import { COSMETIC_RARITIES, EVOLUTION_TIERS, cosmeticItemSchema } from '@abouelela/shared';
 
 import { RARITY_ORDER } from '../catalog';
-import { EVOLUTION_STAGES, MAX_STAGE_PARTICLES, PART_SLOTS, SHEETS, STAGE_COUNT, evolutionPlace, evolutionStage, shimmerMs, stageLoadout, withStageLook } from '../evolution';
+import {
+  EVOLUTION_STAGES,
+  LAYER_CANVAS,
+  LAYER_SHEETS,
+  MAX_STAGE_PARTICLES,
+  PART_SLOTS,
+  STAGE_COUNT,
+  evolutionStage,
+  figureLayers,
+  fullStage,
+  layerCell,
+  mixLevel,
+  mixLoadout,
+  partWindow,
+  shimmerMs,
+  stageLoadout,
+  withLevel,
+  withPart,
+  withStageLook,
+} from '../evolution';
 
 describe('evolution stages', () => {
   it('ten stages in order cover the six rarities and never step back', () => {
     assert.deepEqual(EVOLUTION_STAGES.map((s) => s.stage), Array.from({ length: STAGE_COUNT }, (_, i) => i + 1));
+    assert.deepEqual(EVOLUTION_STAGES.map((s) => s.tier), [...EVOLUTION_TIERS]);
     assert.deepEqual([...new Set(EVOLUTION_STAGES.map((s) => s.rarity))], [...COSMETIC_RARITIES]);
     for (let i = 1; i < STAGE_COUNT; i += 1) assert.ok(RARITY_ORDER[EVOLUTION_STAGES[i]!.rarity] >= RARITY_ORDER[EVOLUTION_STAGES[i - 1]!.rarity]);
   });
@@ -41,25 +61,50 @@ describe('evolution stages', () => {
     for (const type of ['banner', 'avatar_border', 'name_style'] as const) assert.equal(look[type]?.rarity, 'sssr');
   });
 
-  it('finds every picture inside its sheet, each at its own place', () => {
-    const seen = new Set<string>();
+  it('every stage has its transparent layers, inside the sheet and the canvas', () => {
     for (const s of EVOLUTION_STAGES) {
-      for (const picture of ['character', 'card', ...PART_SLOTS] as const) {
-        const place = evolutionPlace(s.stage, picture);
-        if (!place) {
-          assert.ok(picture === 'wings' && !s.hasWings);
-          continue;
-        }
-        const { columns, rows } = SHEETS[place.sheet];
-        assert.ok(place.column < columns && place.row < rows);
-        const key = `${place.sheet}/${place.column}/${place.row}`;
-        assert.ok(!seen.has(key), key);
-        seen.add(key);
+      for (const slot of PART_SLOTS) {
+        const cell = layerCell(s.stage, slot);
+        assert.equal(Boolean(cell), slot !== 'wings' || s.hasWings, `${s.stage}/${slot}`);
+        assert.equal(Boolean(partWindow(s.stage, slot)), Boolean(cell));
+        if (!cell) continue;
+        const sheet = LAYER_SHEETS[cell.sheet]!;
+        assert.ok(cell.x + cell.width <= sheet.width && cell.y + cell.height <= sheet.height);
+        assert.ok(cell.left + cell.width <= LAYER_CANVAS.width && cell.top + cell.height <= LAYER_CANVAS.height);
       }
     }
-    for (const sheet of Object.keys(SHEETS)) assert.ok(existsSync(fileURLToPath(new URL(`../../../../assets/profile_evolution/${sheet}.webp`, import.meta.url))));
-    assert.equal(evolutionPlace(11, 'card'), null);
+    const dir = new URL('../../../../assets/profile_evolution/', import.meta.url);
+    for (const file of ['cards', ...LAYER_SHEETS.map((_, i) => `layers-${i}`)]) assert.ok(existsSync(fileURLToPath(new URL(`${file}.webp`, dir))), file);
     assert.equal(evolutionStage(null), null);
+    assert.equal(evolutionStage(11), null);
+  });
+
+  it('draws the layers back to front, and the bare body only where it shows', () => {
+    const names = (parts: Parameters<typeof figureLayers>[0]) => figureLayers(parts).map((l) => l.name);
+    assert.deepEqual(names(fullStage(5).parts), ['wings', 'weapon_back', 'armor', 'helmet', 'weapon']);
+    assert.deepEqual(names(fullStage(1).parts), ['armor', 'helmet', 'weapon']);
+    assert.deepEqual(names({ helmet: null, armor: null, weapon: 3, wings: 9 }), ['wings', 'base', 'weapon']);
+  });
+
+  it('free mix: a stage 3 weapon, stage 9 wings and stage 6 armor on one body', () => {
+    const mix = withPart(withPart(withPart(fullStage(10), 'weapon', 3), 'wings', 9), 'armor', 6);
+    assert.deepEqual(figureLayers(mix.parts).map((l) => l.key), ['9/wings', '6/armor', '10/helmet', '3/weapon']);
+    const worn = mixLoadout(mix);
+    assert.equal(worn.weapon?.rarity, 'rare');
+    assert.equal(worn.wings?.rarity, 'mythic');
+    assert.equal(worn.banner?.rarity, 'sssr');
+    assert.equal(withPart(mix, 'wings', 2).parts.wings, null);
+    assert.equal(mixLoadout(withPart(mix, 'wings', null)).wings, undefined);
+  });
+
+  it('each piece has its own upgrade level; the character is as strong as his weakest piece', () => {
+    let mix = withLevel(fullStage(7), 'all', 10);
+    assert.equal(mixLevel(mix), 10);
+    mix = withLevel(mix, 'weapon', 4);
+    assert.deepEqual([mixLevel(mix), mixLevel(mix, 'weapon'), mixLevel(mix, 'wings')], [4, 4, 10]);
+    assert.equal(mixLevel(withPart(mix, 'weapon', null)), 10);
+    assert.equal(mixLevel(withPart(mix, 'wings', null), 'wings'), 0);
+    assert.deepEqual(fullStage(8, mix).levels, mix.levels);
   });
 
   it('light sweeps faster as the upgrade grows', () => {
