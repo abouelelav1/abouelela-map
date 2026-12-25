@@ -13,6 +13,7 @@ import {
   formatRate,
   patchChangeFor,
   patchSummaryAr,
+  skinPriceText,
   skinTier,
   groupSkins,
   type HeroSkin,
@@ -162,7 +163,7 @@ export function SkinCard({ skin, recolours = 0, isAr, wide, onPress }: { skin: H
         </Text>
         {skin.price ? (
           <Text numeric style={styles.skinPrice} numberOfLines={1}>
-            {skin.price}
+            {skinPriceText(skin.price, isAr)}
           </Text>
         ) : null}
         {recolours > 0 ? (

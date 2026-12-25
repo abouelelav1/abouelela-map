@@ -1,6 +1,8 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { LayoutGrid } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/ui/AppText';
@@ -16,7 +18,9 @@ import { colors, fontSize, fontWeight, spacing } from '@/theme';
 export default function HomeScreen() {
   const { t } = useTranslation();
   const isAr = useLocale().locale === 'ar';
+  const { top } = useSafeAreaInsets();
   return (
+    <View style={styles.root}>
     <ScrollView style={styles.root} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <LobbyStage />
       <ModeCarousel />
@@ -31,10 +35,14 @@ export default function HomeScreen() {
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </View>
     </ScrollView>
+      {/* Keeps the phone's clock and icons readable while the page scrolls under them. */}
+      <LinearGradient colors={[colors.background, 'rgba(9,9,15,0.7)', 'rgba(9,9,15,0)']} style={[styles.status, { height: top + spacing.sm }]} pointerEvents="none" />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  status: { position: 'absolute', top: 0, left: 0, right: 0 },
   root: { flex: 1, backgroundColor: colors.background },
   // The tab layout already keeps the page above the bar; this is the breathing room on top of that.
   content: { gap: spacing.md, paddingBottom: spacing.xxxl },

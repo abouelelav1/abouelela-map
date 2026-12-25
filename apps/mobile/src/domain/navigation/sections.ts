@@ -22,6 +22,7 @@ export const APP_SECTIONS = [
   s('play', 'community', '/community', 'المجتمع', 'Community'),
   s('learn', 'heroes', '/heroes', 'الأبطال', 'Heroes'),
   s('learn', 'meta', '/meta', 'أبطال الميتا', 'Meta heroes'),
+  s('learn', 'tiers', '/tiers', 'ترتيب الأبطال', 'Tier list'),
   s('learn', 'academy', '/academy', 'الأكاديمية', 'Academy'),
   s('learn', 'items', '/items', 'الأيتمز', 'Items'),
   s('learn', 'builds', '/builds', 'البيلدات', 'Builds'),

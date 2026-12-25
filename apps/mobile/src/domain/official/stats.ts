@@ -17,6 +17,19 @@ export const OFFICIAL_WINDOWS = [
 ] as const;
 export type OfficialWindow = (typeof OFFICIAL_WINDOWS)[number]['days'];
 
+/** How a skin is got, in the player's language. The source writes it in English only. */
+export function skinPriceText(price: string, isAr: boolean): string {
+  if (!isAr) return price;
+  const event = /^Obtained via the MLBB\s*[×xX]\s*(.+?) event$/.exec(price) ?? /^MLBB\s*[×xX]\s*(.+?) Collab Events?$/.exec(price);
+  if (event) return `إيفنت ${event[1]}`;
+  const star = /^([\d/]+) StarLight (?:Reward|Member)$/.exec(price);
+  if (star) return `ستارلايت ${star[1]}`;
+  const season = /^Season (\d+)$/.exec(price);
+  if (season) return `هدية موسم ${season[1]}`;
+  if (price === 'Limited-time Event') return 'إيفنت لفترة محدودة';
+  return price.replace(/ or /g, ' أو ');
+}
+
 export interface MatchupEntry {
   officialId: number;
   slug: string | null;

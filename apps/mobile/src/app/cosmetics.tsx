@@ -204,6 +204,8 @@ export default function StyleShopScreen() {
           </View>
         ) : (
           <FlashList
+            // A new list per tab, so each one opens from its top.
+            key={`${tab}-${gender}`}
             data={items}
             numColumns={2}
             keyExtractor={(item) => item.id}

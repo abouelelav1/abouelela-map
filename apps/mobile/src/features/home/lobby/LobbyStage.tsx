@@ -190,9 +190,9 @@ const styles = StyleSheet.create({
   identity: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 },
   guestFace: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: tactical.goldEdge },
   plate: { flex: 1 },
-  brand: { color: tactical.goldBright, fontSize: 16, lineHeight: 24, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
+  brand: { color: tactical.goldBright, fontSize: 16, lineHeight: 22, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
   playerRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  player: { color: colors.text, fontSize: 12, fontWeight: fontWeight.bold, textAlign: 'left' },
+  player: { color: colors.text, fontSize: 13, lineHeight: 25, fontWeight: fontWeight.bold, textAlign: 'left' },
   // Hangs from the picture, so a long name keeps its room.
   levelTag: { position: 'absolute', bottom: -8, alignItems: 'center' },
   level: { paddingHorizontal: 6, borderRadius: 4, overflow: 'hidden', backgroundColor: colors.primary, color: colors.text, fontSize: 11, lineHeight: 15, fontWeight: fontWeight.black },

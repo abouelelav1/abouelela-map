@@ -588,3 +588,14 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Style shop:** skins (all, boys, girls), frames, nameplates, badges, ten each, and "more" for everything else on sale. The preview stays in view while the list scrolls. One button: buy, equip, equipped, with "take off".
 - **Checked:** all five checks, and a bought-and-worn skin, frame, plate and badge on the web with a mocked server, then seen on the profile and Home. Not tested on a phone or against the live database.
 - **Open:** players cannot earn a stage or an upgrade yet, so the public release shows neither, and other players do not see them.
+
+## Missions that lead somewhere, and the second video (2026-12-25, owner request)
+- **Missions:** each one says how it is done and has a button to its screen (`domain/missions/guide.ts`). A small bar follows the player there with the steps and live progress, then "claim" brings him back (`features/missions/MissionGuideBar.tsx`). "Claim all" takes every finished reward, one server call each. `open_hero` and `share_build` are now recorded, so admins can use them.
+- **Dead link:** a gift notification pointed to `/account`, which is not a screen. `appRoute()` translates such addresses for notifications, push and `mobapro://` links; unknown ones open our own page instead of the English "Unmatched Route".
+- **Session:** `useAuthSession` is one store, so a new screen no longer shows a guest for a moment.
+- **From the video:** counter buttons under the status bar, shop tabs keeping the old scroll, half-empty hero card on `/meta`, double title on the hero page, "TIER S+", community button over the empty text, cut labels, signed numbers and percentages in Arabic, item names on two lines, skin prices in Arabic, smallest text 12.
+- **Tier list:** `/tiers`, from the official numbers by rank, period and role. S to D is our own ordering and says so; heroes picked in under 0.5% of matches are left out.
+- **Mastery:** the 124 heroes without a full plan show a quick plan from data the app already had (phases, combo, who beats them).
+- **Build tab:** real pictures for skills, spells, emblems and talents.
+- **Checked:** all five checks; web build in Arabic and English with a mocked server, including a mission from its button to its reward. Not tested on a phone. No database change.
+- **Open:** in the owner's video the card picture of Floryn's "Melody of Light" looks broken; the file is in Supabase Storage and was not opened.

@@ -176,7 +176,7 @@ export default function PlayerCardScreen() {
                 <StatTile value={String(c.achievements)} label={isAr ? 'إنجازات' : 'Achievements'} icon="ribbon" accent={colors.goldHighlight} style={styles.kpi} />
                 <StatTile
                   value={`${c.tournamentsWon}/${c.tournamentsPlayed}`}
-                  label={isAr ? 'بطولات (فوز/لعب)' : 'Tournaments (won/played)'}
+                  label={isAr ? 'بطولات' : 'Tournaments'}
                   icon="trophy"
                   accent={colors.gold}
                   style={styles.kpi}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { metaPicks, officialEdge, percent } from '../meta';
+import { liveTiers, metaPicks, officialEdge, percent } from '../meta';
 import type { MatchupEntry, OfficialHeroStats } from '../stats';
 
 const row = (slug: string, winRate: number | null, pickRate: number, banRate = 0, top: MatchupEntry[] = [], bottom: MatchupEntry[] = []): OfficialHeroStats => ({
@@ -26,4 +26,24 @@ describe('official meta', () => {
     assert.equal(percent(0.5732), '57.3%');
     assert.equal(percent(null), '—');
   });
+});
+
+describe('live tier list', () => {
+  const row = (slug: string, winRate: number | null, pickRate = 0.02, banRate = 0) =>
+    ({ slug, bigrank: 101, windowDays: 7, winRate, pickRate, banRate, countersTop: [], countersBottom: [], teammatesTop: [], teammatesBottom: [], syncedAt: '' });
+
+  it('puts the strongest tenth in S and agrees with the meta page', () => {
+    const board = Array.from({ length: 20 }, (_, i) => row(`h${String(i).padStart(2, '0')}`, 0.56 - i * 0.005));
+    const { rows } = liveTiers(board);
+    assert.deepEqual(rows.map((r) => r.tier).join(''), 'SSAAAABBBBBBCCCCCDDD');
+    assert.deepEqual(rows.slice(0, 5).map((r) => r.slug), metaPicks(board, 5).map((r) => r.slug));
+  });
+
+  it('counts bans, and lists heroes with too few matches apart', () => {
+    const { rows, tooFew } = liveTiers([row('won', 0.52), row('feared', 0.51, 0.02, 0.5), row('rare', 0.7, 0.001), row('none', null)]);
+    assert.deepEqual(rows.map((r) => r.slug), ['feared', 'won']);
+    assert.deepEqual(tooFew, ['none', 'rare']);
+  });
+
+  it('is empty without data', () => assert.deepEqual(liveTiers([]), { rows: [], tooFew: [] }));
 });

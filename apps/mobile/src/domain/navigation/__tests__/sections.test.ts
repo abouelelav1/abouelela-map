@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { APP_SECTIONS, HOME_TOOLS, SECTION_GROUPS, sectionOf } from '../sections';
 
 const APP = fileURLToPath(new URL('../../../app/', import.meta.url));
-const files = readdirSync(APP, { recursive: true, encoding: 'utf8' }).map((f) => f.replace(/\\/g, '/')).filter((f) => f.endsWith('.tsx') && !f.includes('_layout'));
+const files = readdirSync(APP, { recursive: true, encoding: 'utf8' }).map((f) => f.replace(/\\/g, '/')).filter((f) => f.endsWith('.tsx') && !f.includes('_layout') && !f.startsWith('+'));
 const routeOf = (f: string) => `/${f.replace(/\.tsx$/, '').replace(/\([^)]+\)\//g, '').replace(/(^|\/)index$/, '')}`.replace(/\/$/, '') || '/';
 const routes = new Map(files.map((f) => [routeOf(f), f]));
 

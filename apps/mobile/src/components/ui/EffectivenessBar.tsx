@@ -53,8 +53,7 @@ export function EffectivenessBar({ value, label, showValue = true, height = 8 }:
           {label ? <Text style={styles.label}>{label}</Text> : <View />}
           {showValue ? (
             <Text numeric style={[styles.value, { color }]}>
-              {clamped}
-              <Text numeric style={styles.unit}>/100</Text>
+              {`${clamped}/100`}
             </Text>
           ) : null}
         </View>

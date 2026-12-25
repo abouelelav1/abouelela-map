@@ -45,7 +45,7 @@ export function ModeCarousel() {
           <LiveBadge label={isAr ? 'مباشر' : 'LIVE'} />
         ) : (
           <View style={[styles.badge, styles.quietBadge]}>
-            <Text style={styles.quietText} numberOfLines={1}>{isAr ? 'كوميكس وشروحات' : 'Comics and guides'}</Text>
+            <Text style={styles.quietText} numberOfLines={1}>{isAr ? 'كوميكس وميمز' : 'Comics'}</Text>
           </View>
         )}
       </Poster>

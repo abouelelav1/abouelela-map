@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { formatDelta, formatRate, groupSkins, parsePatchChanges, parseStatsRow, patchChangeFor, skinTier, sortSkins, storagePublicUrl } from '../stats';
-import { patchSummaryAr } from '../stats';
+import { patchSummaryAr, skinPriceText } from '../stats';
 
 describe('official data', () => {
   it('parses a stats row', () => {
@@ -62,5 +62,14 @@ describe('patch summary', () => {
     const lines = ['Intro.', '[Skill 1] (↓)', 'Damage: 1 >> 2', '[Ultimate] (↑)', '[Passive] (~)', '[Feral Form] (↑)'];
     assert.deepEqual(patchSummaryAr(lines), ['تقوية: الألتميت، Feral Form', 'إضعاف: المهارة 1', 'تعديل: الباسيف']);
     assert.deepEqual(patchSummaryAr(['Only text']), []);
+  });
+});
+
+describe('skin prices', () => {
+  it('reads in Arabic, and stays as published in English', () => {
+    assert.equal(skinPriceText('32000 or 599', true), '32000 أو 599');
+    assert.equal(skinPriceText('Limited-time Event', true), 'إيفنت لفترة محدودة');
+    assert.equal(skinPriceText('Season 12', true), 'هدية موسم 12');
+    assert.equal(skinPriceText('Season 12', false), 'Season 12');
   });
 });

@@ -92,8 +92,8 @@ Found on a real phone; the web preview does not show most of them. Order = order
   - [x] Shop preview shows "Player" with no photo instead of the signed-in player; "wearing now" on an item that is only being tried; the buy button looks active before Google Play purchases open.
   - [x] Block question is cut off; replace the 38 system alerts with our own dialog.
 - [ ] V.2 Look and language
-  - [ ] Real spell and skill pictures in the hero's build tab.
-  - [ ] Small grey text: raise the 11 px size and the contrast.
+  - [x] Real spell and skill pictures in the hero's build tab.
+  - [ ] Small grey text: raise the 11 px size and the contrast. (2026-12-25: the smallest theme size is 12 now; a few fixed 11 px labels and the contrast are left.)
   - [ ] English mode still shows Arabic titles; Arabic mode shows lore, "strong against" and patch notes in English.
   - [ ] One digit style and one patch number (now 1.9.62, 2.2.23 and 2.2.38).
   - [ ] Blank second when opening Heroes and hero tabs; skeletons.
@@ -106,7 +106,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] V.3 Additions
   - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
   - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.
-  - [ ] Live tier list from official statistics with date and rank filter.
+  - [x] Live tier list from official statistics with date and rank filter.
   - [ ] Retribution game: real art, sound and vibration, whole board on one screen, weekly leaderboard checked by the server.
   - [ ] Useful empty screens (tournaments, partner stores, teams).
 

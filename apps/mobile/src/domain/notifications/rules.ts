@@ -1,3 +1,5 @@
+import { appRoute } from '../navigation/appRoute';
+
 export type NotificationKind =
   | 'verification_approved'
   | 'verification_rejected'
@@ -40,7 +42,7 @@ export function isValidExpoPushToken(raw: string): boolean {
 export function sanitizeNotificationRoute(route: string | null | undefined): string | null {
   if (!route) return null;
   const trimmed = route.trim();
-  return SAFE_ROUTE_REGEX.test(trimmed) ? trimmed : null;
+  return SAFE_ROUTE_REGEX.test(trimmed) ? appRoute(trimmed) : null;
 }
 
 export function countUnreadNotifications(items: readonly Pick<InAppNotificationItem, 'readAt'>[]): number {

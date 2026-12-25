@@ -172,7 +172,7 @@ export default function CommunityScreen() {
           ListFooterComponent={feed.query.isFetchingNextPage ? <ActivityIndicator color={colors.goldHighlight} style={styles.footer} /> : null}
           refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.goldHighlight} colors={[colors.gold]} progressBackgroundColor={colors.surface} />}
         />
-        {tab === 'all' || tab === 'comics' ? (
+        {(tab === 'all' || tab === 'comics') && items.some((i) => i.type === 'post') ? (
           <Pressable onPress={create} accessibilityRole="button" accessibilityLabel={isAr ? 'ابعت كوميكس جديد' : 'Send a new comic'} style={({ pressed }) => [styles.fab, pressed && styles.pressed]}>
             <LinearGradient colors={gradients.forgedGold} style={StyleSheet.absoluteFill} />
             <View>

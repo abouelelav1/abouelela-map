@@ -24,6 +24,7 @@ import { DialogHost } from '@/components/ui/DialogHost';
 import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
 import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
 import { CrashScreen } from '@/features/system/CrashScreen';
+import { MissionGuideBar } from '@/features/missions/MissionGuideBar';
 import { PushBridge } from '@/features/notifications/PushBridge';
 import { detectDeviceLocale, initI18n, isRTLLocale } from '@/i18n';
 import { applyLayoutDirection } from '@/lib/direction';
@@ -76,6 +77,7 @@ function RootStack() {
       <Stack.Screen name="notifications/index" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="emblems" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="spells" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="tiers" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="meta" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="lanes" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="cosmetics" options={{ animation: 'slide_from_bottom' }} />
@@ -139,6 +141,7 @@ function RootLayout() {
               <GameDataProvider>
                 <RootStack />
               </GameDataProvider>
+              <MissionGuideBar />
               <OtaUpdateBanner />
               <DialogHost />
             </BottomSheetModalProvider>

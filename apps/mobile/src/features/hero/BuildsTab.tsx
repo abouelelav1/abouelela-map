@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BattleSpell, Build, Emblem, Hero, HeroSkill, Item } from '@abouelela/shared';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Fragment, useMemo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { gameAsset, skillAsset } from '@/assets';
 import type { QuickViewTarget } from '@/components/QuickViewSheet';
 import { DataSourceBadge, EmptyState, ErrorState, GlowRing, HeroAvatar, ItemTile, SkeletonList } from '@/components/ui';
 import type { CounterWithHero } from '@/db';
@@ -176,6 +178,7 @@ export function GuideCard({
                 label={l(emblem.name)}
                 color={glow.gold}
                 colorEnd={glow.purple}
+                source={gameAsset('emblems', emblem.id)}
                 icon="ribbon"
                 size={52}
                 onPress={() => onQuickView({ type: 'emblem', emblem })}
@@ -185,6 +188,7 @@ export function GuideCard({
                   key={talent.id}
                   label={l(talent.name)}
                   color={colors.primaryHover}
+                  source={gameAsset('talents', talent.id)}
                   icon={talent.tier === 3 ? 'diamond' : talent.tier === 2 ? 'prism' : 'triangle'}
                   size={44}
                   onPress={() => onQuickView({ type: 'emblem', emblem })}
@@ -204,7 +208,7 @@ export function GuideCard({
                   ) : null}
                   <View style={styles.skillCell}>
                     <GlowRing size={48} color={SLOT_COLORS[skill.slot]}>
-                      <Ionicons name={SLOT_ICONS[skill.slot]} size={20} color={SLOT_COLORS[skill.slot]} />
+                      <RoundPicture source={skillAsset(skill.heroId, skill.slot)} size={42} fallback={<Ionicons name={SLOT_ICONS[skill.slot]} size={20} color={SLOT_COLORS[skill.slot]} />} />
                     </GlowRing>
                     <View style={[styles.slotTag, { borderColor: SLOT_COLORS[skill.slot] }]}>
                       <Text numeric style={[styles.slotTagText, { color: SLOT_COLORS[skill.slot] }]}>{SLOT_SHORT[skill.slot]}</Text>
@@ -227,6 +231,7 @@ export function GuideCard({
                   key={spell.id}
                   label={l(spell.name)}
                   color={index === 0 ? glow.gold : colors.primaryHover}
+                  source={gameAsset('spells', spell.id)}
                   icon="flash"
                   size={index === 0 ? 52 : 44}
                   onPress={() => onQuickView({ type: 'spell', spell })}
@@ -282,10 +287,17 @@ function Section({ title, trailingTitle, children }: { title: string; trailingTi
   );
 }
 
+type ImageSource = ReturnType<typeof gameAsset>;
+/** The real game picture; the plain icon only where the app has none. */
+function RoundPicture({ source, size, fallback }: { source: ImageSource; size: number; fallback: ReactNode }) {
+  return source ? <Image source={source} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" accessible={false} /> : fallback;
+}
+
 function CircleChoice({
   label,
   color,
   colorEnd,
+  source,
   icon,
   size,
   onPress,
@@ -293,6 +305,7 @@ function CircleChoice({
   label: string;
   color: string;
   colorEnd?: string;
+  source: ImageSource;
   icon: keyof typeof Ionicons.glyphMap;
   size: number;
   onPress: () => void;
@@ -300,7 +313,7 @@ function CircleChoice({
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.circleCell, pressed && styles.pressed]}>
       <GlowRing size={size} color={color} colorEnd={colorEnd}>
-        <Ionicons name={icon} size={size * 0.4} color={color} />
+        <RoundPicture source={source} size={size - 6} fallback={<Ionicons name={icon} size={size * 0.4} color={color} />} />
       </GlowRing>
       <Text style={styles.circleLabel} numberOfLines={2}>
         {label}
