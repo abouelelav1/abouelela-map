@@ -616,3 +616,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Verification (055, not applied yet):** once per account instead of every 90 days, with three screenshots: profile and total matches, highest rank, main heroes. An approval ends on 2099-12-31, so teams, LFG, tournaments and account deletion read it as before; players verified today stay verified. Older app versions can still send one picture. The admin sees the three side by side and which are missing. The season mission hides for a player who is already verified.
 - **Consequence to know:** match counts in LFG are the ones from the day of the verification.
 - **Checked:** all five checks (new database tests for the three pictures), and the web build with the real patch notes and a mocked server, including sending three pictures. Not tested on a phone.
+
+## App 1.2.0: video skins and a Build APK button (2026-12-25, owner agreed)
+- **Native change:** `expo-video` added, version 1.2.0, versionCode 7. OTA updates after this merge reach only 1.2.0 installs, so PR 73 is merged first and everyone then installs the new APK once.
+- **`LiveSkinStage`:** an mp4 or webm link now plays: silent, looping, over the player's own music, kept on disk, paused when the screen is hidden or with reduced motion. The still skin shows until the video plays, and again if it fails. Animated WebP works as before. The preview box accepts a video from the phone.
+- **Build APK (`.github/workflows/build-apk.yml`):** run by hand. Builds on GitHub's machine or on Expo, and the GitHub build fails if the server address is missing from the app.
+- **Also in this APK for the first time:** the hardening set up earlier (R8, no cleartext traffic, no device backup, login session in the Keystore). R8 can break a native library, so the APK needs a full try on a phone.
+- **Checked:** all five checks; a real mp4 on the profile and Home in the web build. Not tested on a phone.
+- **Trial build:** the GitHub build ran once from the branch and succeeded in 22 minutes, 156 MB for all processor types, signed with the key kept by Expo. It was before the last small video fix. The file was not opened or installed.

@@ -111,8 +111,15 @@ function VideoLoop({ url, onReady, onFail }: LoopState & { url: string }) {
     const sub = player.addListener('statusChange', ({ status }) => {
       if (status === 'error') onFail();
     });
-    return () => sub.remove();
-  }, [onFail, player]);
+    // A stage that was hidden when its first frame came gets no second "first frame"; playing is proof enough.
+    const started = player.addListener('playingChange', ({ isPlaying }) => {
+      if (isPlaying) onReady();
+    });
+    return () => {
+      sub.remove();
+      started.remove();
+    };
+  }, [onFail, onReady, player]);
   return <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} surfaceType="textureView" onFirstFrameRender={onReady} />;
 }
 
