@@ -2286,5 +2286,19 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('061: a deleted game can be added again', Boolean((await add(ADMIN, 'abcdefghijk', 60, 480, 700)).rows[0].id));
 }
 
+// =====================================================================================
+// MOBA PRO 063: the second look, and the moments the reviewer keeps
+// =====================================================================================
+{
+  const id = (await as('authenticated', ADMIN, `select public.admin_add_match_analysis('zzzzzzzzzzz', 'Game', 0, 100, 130) as id`)).rows[0].id;
+  const state = async () => (await db.query(`select * from public.match_analyses where id = '${id}'`)).rows[0];
+  await db.exec(`update public.match_analyses set status = 'check', play = '{"winner":"red","moments":[{"ar":"a"},{"ar":"b"},{"ar":"c"}]}', updated_at = now() - interval '4 hours', called_at = now() where id = '${id}'; select public.match_analysis_tick()`);
+  check('063: a stuck second look still reaches the reviewer', (await state()).status === 'review' && (await state()).error === 'check_failed');
+  await as('authenticated', ADMIN, `select public.admin_review_match_analysis('${id}', true, '', null, array[2, 0])`);
+  check('063: only the chosen moments stay, in order', (await state()).play.moments.map((x) => x.ar).join() === 'a,c' && (await state()).play.winner === 'red');
+  await as('authenticated', ADMIN, `select public.admin_review_match_analysis('${id}', true, 'again')`);
+  check('063: without a choice all stay', (await state()).play.moments.length === 2);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

@@ -17,13 +17,16 @@ const STATUS: Record<MatchStatus, Pair> = {
   queued: ['مستني دوره', 'Waiting its turn'],
   draft: ['بيقرا الدرافت', 'Reading the draft'],
   play: ['بيحلل الجيم', 'Reading the game'],
+  check: ['بيتأكد من اللحظات', 'Checking the moments'],
   review: ['جاهز للمراجعة', 'Ready to review'],
   approved: ['متوافق عليه', 'Approved'],
   rejected: ['مرفوض', 'Rejected'],
   failed: ['ماكملش', 'Failed'],
 };
-const TONE = { queued: 'muted', draft: 'purple', play: 'purple', review: 'gold', approved: 'win', rejected: 'live', failed: 'live' } as const satisfies Record<MatchStatus, string>;
+const TONE = { queued: 'muted', draft: 'purple', play: 'purple', check: 'purple', review: 'gold', approved: 'win', rejected: 'live', failed: 'live' } as const satisfies Record<MatchStatus, string>;
 const KIND: Record<string, Pair> = { fight: ['فايت', 'Fight'], objective: ['Lord / Turtle', 'Lord / Turtle'], tower: ['برج', 'Tower'], rotation: ['روتيشن', 'Rotation'], mistake: ['غلطة', 'Mistake'], ending: ['النهاية', 'Ending'] };
+const SEEN: Record<string, Pair> = { right: ['اتأكد من الصورة', 'Seen in the video'], partly: ['اتصلح بعد المراجعة', 'Corrected'], wrong: ['كان غلط واتكتب من جديد', 'Was wrong, rewritten'], not_shown: ['مش باين في الفيديو', 'Not visible'] };
+const SEEN_TONE = { right: 'win', partly: 'gold', wrong: 'live', not_shown: 'muted' } as const;
 const LANE: Record<string, Pair> = { exp: ['EXP', 'EXP'], gold: ['Gold', 'Gold'], mid: ['Mid', 'Mid'], jungle: ['Jungle', 'Jungle'], roam: ['Roam', 'Roam'], unknown: ['مش معروف', 'Unknown'] };
 const NOTICES: Record<string, Pair> = {
   added: ['الماتش اتضاف. التحليل بياخد كام دقيقة، وحدّث الصفحة تشوف النتيجة.', 'Added. It takes a few minutes; refresh to see the result.'],
@@ -45,6 +48,7 @@ const ERRORS: Record<string, Pair> = {
   hero_twice: ['فيه بطل مكرر في الدرافت. صلحه الأول.', 'A hero is in the draft twice. Fix it first.'],
   unknown_hero: ['فيه بطل ناقص في الدرافت. اختاره الأول.', 'A hero is missing. Choose it first.'],
   picks_missing: ['لازم 5 أبطال لكل فريق.', 'Each team needs five heroes.'],
+  no_moments: ['سيب لحظة واحدة على الأقل، أو ارفض التحليل.', 'Keep at least one moment, or reject the analysis.'],
   not_found: ['مش موجود أو حالته اتغيرت. حدّث الصفحة.', 'Not found, or its state changed. Refresh the page.'],
   forbidden: ['مش مسموحلك تعمل ده.', 'You are not allowed to do this.'],
 };
@@ -126,6 +130,7 @@ function MatchCard({ row, heroes, tr, open }: { row: MatchRow; heroes: Hero[]; t
               <SideFields side="blue" value={row.draft.blue} heroes={heroes} tr={tr} />
               <SideFields side="red" value={row.draft.red} heroes={heroes} tr={tr} />
             </div>
+            {row.error?.startsWith('check_failed') ? <p className="text-sm font-semibold text-gold-hi">{tr(['المراجعة التانية ماكملتش. راجع اللحظات بنفسك من الفيديو.', 'The second look did not finish. Check the moments on the video yourself.'])}</p> : null}
             <Doubts items={[...row.draft.unsure, ...(row.play?.unsure ?? [])]} tr={tr} />
             {row.play ? (
               <>
@@ -137,9 +142,16 @@ function MatchCard({ row, heroes, tr, open }: { row: MatchRow; heroes: Hero[]; t
                 <ol className="space-y-3">
                   {row.play.moments.map((m, i) => (
                     <li key={i} className="card-plain p-4 text-sm">
+                      <div className="mb-2 flex flex-wrap items-center gap-3 text-xs">
+                        <label className="flex items-center gap-2 font-semibold text-ink"><input type="checkbox" name="keep" value={i} defaultChecked={m.seen !== 'wrong' && m.seen !== 'not_shown'} />{tr(['احتفظ بيها', 'Keep'])}</label>
+                        {m.seen ? <StatusPill tone={SEEN_TONE[m.seen]}>{tr(SEEN[m.seen]!)}</StatusPill> : null}
+                        {m.confidence ? <span className="text-muted">{tr([`ثقته ${m.confidence} من 10`, `${m.confidence}/10 sure`])}</span> : null}
+                        {m.at >= 0 ? <a href={watch(row.game_start + Math.max(0, m.at - 10))} target="_blank" rel="noreferrer" className="font-semibold text-gold-hi">{tr(['شوفها', 'Watch'])}</a> : null}
+                      </div>
                       <p className="font-bold text-ink"><bdi className="text-gold-hi">{m.at >= 0 ? showTime(m.at) : '—'}</bdi> · {tr(KIND[m.kind] ?? [m.kind, m.kind])}: {m.ar}</p>
                       <p className="mt-1 text-muted">{tr(['ليه: ', 'Why: '])}{m.why}</p>
                       <p className="mt-1 text-success">{tr(['الدرس: ', 'Lesson: '])}{m.lesson}</p>
+                      {m.was ? <p className="mt-1 text-xs text-muted">{tr(['كان مكتوب: ', 'Before: '])}{m.was}</p> : null}
                     </li>
                   ))}
                 </ol>

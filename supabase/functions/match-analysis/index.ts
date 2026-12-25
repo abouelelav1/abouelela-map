@@ -9,7 +9,7 @@
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-import { answerText, parseDraft, parsePlay, reasonOf, requestBody, type Hero, type MatchRow, type Stage } from './analysis.ts';
+import { answerText, applyCheck, parseDraft, parsePlay, reasonOf, requestBody, type Hero, type MatchRow, type Stage } from './analysis.ts';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -26,8 +26,8 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const found = await db
     .from('match_analyses')
-    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,tokens,tries,updated_at')
-    .eq('id', String(body.id)).eq('token', String(body.token)).is('deleted_at', null).in('status', ['queued', 'draft', 'play'])
+    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,play,tokens,tries,updated_at')
+    .eq('id', String(body.id)).eq('token', String(body.token)).is('deleted_at', null).in('status', ['queued', 'draft', 'play', 'check'])
     .maybeSingle();
   if (found.error) return reply(500, 'database');
   if (!found.data) return reply(404, 'nothing_waiting');
@@ -50,14 +50,16 @@ Deno.serve(async (req) => {
     const res = await fetch(`${API}${path}`, { ...init, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey } });
     return { ok: res.ok, status: res.status, body: (await res.json().catch(() => null)) as Record<string, unknown> | null };
   };
+  // Without the second look the reading can still be reviewed.
+  const end = (reason: string) => (row.status === 'check' ? { status: 'review', interaction_id: null, error: `check_failed ${reason}` } : { status: 'failed', error: reason });
   const stumble = async (status: number, reason: string) => {
     const again = (status === 429 || status >= 500) && row.tries < MAX_TRIES;
-    await save(again ? { tries: row.tries + 1, error: reason } : { status: 'failed', error: reason });
+    await save(again ? { tries: row.tries + 1, error: reason } : end(reason));
     return reply(200, again ? 'later' : 'failed');
   };
 
-  const stage: Stage = row.status === 'play' ? 'play' : 'draft';
-  const heroRows = await db.from('official_heroes').select('slug,name').limit(500);
+  const stage: Stage = row.status === 'play' || row.status === 'check' ? row.status : 'draft';
+  const heroRows = await db.from('official_heroes').select('slug,name,skills').limit(500);
   const heroes = ((heroRows.data ?? []) as Hero[]).filter((h) => h.slug && h.name);
   // Without the names no answer can be checked, so nothing is asked.
   if (heroRows.error || !heroes.length) return reply(500, 'no_hero_names');
@@ -77,7 +79,7 @@ Deno.serve(async (req) => {
   if (status !== 'completed') {
     // A run that failed on a busy moment is asked again from the start of its step.
     const again = row.tries < 3 || /quota|rate|overload|unavailable|exhausted|demand|try again/i.test(reason);
-    await save(again && row.tries < MAX_TRIES ? { interaction_id: null, tries: row.tries + 1, error: `${status} ${reason}` } : { status: 'failed', error: `${status} ${reason}` });
+    await save(again && row.tries < MAX_TRIES ? { interaction_id: null, tries: row.tries + 1, error: `${status} ${reason}` } : end(`${status} ${reason}`));
     return reply(200, status);
   }
   const used = Number((got.body?.usage as { total_tokens?: unknown } | undefined)?.total_tokens) || 0;
@@ -90,9 +92,13 @@ Deno.serve(async (req) => {
       await save({ ...(seen ? { status: 'play', error: null } : { status: 'failed', error: 'no_draft' }), interaction_id: null, draft, tokens: row.tokens + used, tries: 0 });
       return reply(200, seen ? 'draft_ready' : 'no_draft');
     }
-    await save({ status: 'review', interaction_id: null, play: parsePlay(answer), tokens: row.tokens + used, tries: 0, error: null });
+    if (stage === 'play') {
+      await save({ status: 'check', interaction_id: null, play: parsePlay(answer), tokens: row.tokens + used, tries: 0, error: null });
+      return reply(200, 'play_ready');
+    }
+    await save({ status: 'review', interaction_id: null, ...applyCheck(answer, row.draft!, row.play!, heroes), tokens: row.tokens + used, tries: 0, error: null });
   } catch {
-    await save(row.tries < 2 ? { interaction_id: null, tries: row.tries + 1, error: 'bad_answer' } : { status: 'failed', error: 'bad_answer' });
+    await save(row.tries < 2 ? { interaction_id: null, tries: row.tries + 1, error: 'bad_answer' } : end('bad_answer'));
     return reply(200, 'bad_answer');
   }
   return reply(200, 'ready');
