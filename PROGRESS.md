@@ -691,3 +691,8 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **How it runs:** `match_analyses` (migration 061, admins only) → pg_cron once a minute → Edge Function `match-analysis` → Gemini Interactions API in the background. The function accepts only the waiting row's own secret. The key is the Supabase secret `GEMINI_API_KEY`; busy models give way to the next in `GEMINI_MODEL`. One game at a time, up to 7 hours of video a day (the free tier reads 8).
 - Wrong times cost little: when the first part shows no draft, the reading stops there and says so.
 - The video is never downloaded: Gemini opens the public link itself.
+
+## Borders in the leaderboard, and the ADMIN frame for new team members (2026-12-26)
+- The leaderboard shows the border each player wears: moving in the top three, still in the rows. One call for the whole list (`get_worn_borders`, migration 062); hidden profiles show none, and without the function the list looks as before.
+- A new team member owns the ADMIN frame at once and puts it on himself. It still goes away with the role.
+- The rest of the ADMIN frame was done in PR 80: art, database lock, shop, profile, Home, public card, less motion. JavaScript only, so OTA to 1.2.0 is enough.

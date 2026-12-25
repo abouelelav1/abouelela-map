@@ -65,6 +65,8 @@ const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`)
   await db.exec(seedSql);
   const { rows } = await db.query('select count(*)::int as n from public.cosmetic_items');
   check(`cosmetics seed loads idempotently (${rows[0].n} items)`, rows[0].n >= bundled.items.length);
+  // The team owns the ADMIN frame from the start (062), and an owned item cannot be deleted.
+  await db.exec('delete from public.user_cosmetics');
   await db.exec(`delete from public.cosmetic_items where slug in (${bundled.items.map((i) => `'${i.slug}'`).join(',')})`);
 }
 const expectError = async (name, fn) => { try { await fn(); check(name + ' (expected error)', false); } catch (e) { check(name + ' -> ' + e.message.split('\n')[0], true); } };
@@ -936,7 +938,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2239,7 +2241,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('059: players do not give gifts', () => give(P, P, [plate]));
   await expectError('059: the ADMIN frame is refused to a player', () => give(ADMIN, P, [plate, team]));
   check('059: and then nothing of that call is given', !(await has(P)).includes(plate));
-  check('059: a team member gets it and wears it', (await give(ADMIN, E, [team])).length === 1 && (await as('authenticated', E, `select * from public.equip_cosmetic('${team}')`)).rows[0].is_equipped === true);
+  check('059: a team member gets it and wears it', (await has(E)).includes(team) && (await as('authenticated', E, `select * from public.equip_cosmetic('${team}')`)).rows[0].is_equipped === true);
   await db.exec(`delete from public.admin_roles where user_id = '${E}'`);
   check('059: it goes with the role', !(await has(E)).includes(team));
 }
@@ -2284,6 +2286,28 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('061: the daily quota is kept', () => add(ADMIN, 'eeeeeeeeeee', 0, 100, 3700));
   await as('authenticated', ADMIN, `select public.admin_delete_match_analysis('${id}')`);
   check('061: a deleted game can be added again', Boolean((await add(ADMIN, 'abcdefghijk', 60, 480, 700)).rows[0].id));
+}
+
+// =====================================================================================
+// MOBA PRO 062: borders in the leaderboard, and the ADMIN frame for new team members
+// =====================================================================================
+{
+  const [P, E] = ['00000000-0000-4000-8062-000000000001', '00000000-0000-4000-8062-000000000002'];
+  await db.exec(`insert into auth.users (id) values ('${P}'), ('${E}'); insert into public.admin_roles (user_id, role) values ('${E}', 'content_editor')`);
+  const row = async (slug) => (await db.query(`select id from public.cosmetic_items where slug = '${slug}'`)).rows[0].id;
+  const [team, dragon, plate] = [await row('border-admin'), await row('wave1-border-dragon'), await row('wave2-plate-void')];
+  const owned = async (who) => (await db.query(`select cosmetic_id, is_equipped from public.user_cosmetics where user_id = '${who}'`)).rows;
+  check('062: a new team member owns the ADMIN frame, not worn', (await owned(E)).some((r) => r.cosmetic_id === team && r.is_equipped === false));
+  check('062: a player does not', (await owned(P)).length === 0);
+  await db.exec(`insert into public.user_cosmetics (user_id, cosmetic_id, source) values ('${P}', '${dragon}', 'grant'), ('${P}', '${plate}', 'grant')`);
+  for (const i of [dragon, plate]) await as('authenticated', P, `select public.equip_cosmetic('${i}')`);
+  const number = async (who) => (await db.query(`select player_number from public.profiles where id = '${who}'`)).rows[0].player_number;
+  const [p, e] = [await number(P), await number(E)];
+  const worn = async () => (await as('anon', null, `select * from public.get_worn_borders(array[${p}, ${e}]::bigint[])`)).rows;
+  check('062: a list gets worn borders only', (await worn()).length === 1 && (await worn())[0].cosmetic_id === dragon);
+  await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${P}'`);
+  check('062: a hidden profile shows none', (await worn()).length === 0);
+  await expectError('062: nobody calls the trigger', () => as('authenticated', P, 'select public.admin_roles_give_staff_items()'));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
