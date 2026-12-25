@@ -20,7 +20,6 @@ const EXPO_PUSH_ENDPOINT = 'https://exp.host/--/api/v2/push/send';
 
 export interface NotificationLogRow {
   id: string;
-  user_id: string;
   kind: NotificationKind;
   title: LocalizedNotification;
   body: LocalizedNotification;
@@ -31,6 +30,7 @@ export interface NotificationLogRow {
 }
 
 export interface NotificationsDashboardData {
+  page: number;
   recent: NotificationLogRow[];
   activeTokensCount: number;
   totalSentCount: number;
@@ -168,15 +168,19 @@ export async function sendBroadcastNotification(
   return ok(total);
 }
 
-export async function loadNotificationsDashboard(db: SupabaseClient): Promise<Result<NotificationsDashboardData>> {
-  const [recentRes, tokensRes, totalRes, unreadRes] = await Promise.all([
+export const NOTIFICATIONS_PAGE = 20;
+
+export async function loadNotificationsDashboard(db: SupabaseClient, page = 1): Promise<Result<NotificationsDashboardData>> {
+  const from = (page - 1) * NOTIFICATIONS_PAGE;
+  // The page and the total come from one query.
+  const [recentRes, tokensRes, unreadRes] = await Promise.all([
     db
       .from('notifications')
-      .select('id,user_id,kind,title,body,route,read_at,push_sent_at,created_at')
+      .select('id,kind,title,body,route,read_at,push_sent_at,created_at', { count: 'exact' })
       .order('created_at', { ascending: false })
-      .limit(30),
+      .order('id')
+      .range(from, from + NOTIFICATIONS_PAGE - 1),
     db.from('push_tokens').select('id', { count: 'exact', head: true }).eq('enabled', true),
-    db.from('notifications').select('id', { count: 'exact', head: true }),
     db.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
   ]);
 
@@ -184,6 +188,7 @@ export async function loadNotificationsDashboard(db: SupabaseClient): Promise<Re
     const msg = (recentRes.error.message ?? '').toLowerCase();
     if (msg.includes('does not exist') || msg.includes('schema cache')) {
       return ok({
+        page: 1,
         recent: [],
         activeTokensCount: 0,
         totalSentCount: 0,
@@ -191,13 +196,16 @@ export async function loadNotificationsDashboard(db: SupabaseClient): Promise<Re
         migrationReady: false,
       });
     }
+    // A page past the end (an old link): show the first one.
+    if (page > 1 && recentRes.error.code === 'PGRST103') return loadNotificationsDashboard(db);
     return fail(mapDbError(recentRes.error) ?? 'unknown');
   }
 
   return ok({
-    recent: (recentRes.data ?? []) as NotificationLogRow[],
+    page,
+    recent: (recentRes.data ?? []) as unknown as NotificationLogRow[],
     activeTokensCount: tokensRes.count ?? 0,
-    totalSentCount: totalRes.count ?? 0,
+    totalSentCount: recentRes.count ?? 0,
     unreadCount: unreadRes.count ?? 0,
     migrationReady: true,
   });

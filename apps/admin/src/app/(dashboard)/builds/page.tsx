@@ -2,6 +2,8 @@ import { Trash2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { LazyDetails } from '@/components/LazyDetails';
+import { Pager } from '@/components/Pager';
 import { ConfirmSubmit, SubmitButton } from '@/components/ConfirmSubmit';
 import { FormSection, Select } from '@/components/form';
 import { Banner, EmptyState, ErrorState, PageHeader, Pill, StatusBadge } from '@/components/states';
@@ -12,6 +14,7 @@ import { getBuildOptions, listBuilds } from '@/features/builds/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { DB_ERRORS, type DbError } from '@/lib/db/errors';
 import { getI18n } from '@/lib/i18n/server';
+import { paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,6 +64,7 @@ export default async function BuildsPage({ searchParams }: { searchParams: Promi
   const spellMap = new Map(options.spells.map((s) => [s.id, s.name[locale]]));
   const defaultVersion = options.gameVersions.find((v) => v.isCurrent)?.id ?? options.gameVersions[0]?.id ?? '';
   const filtered = filterBuilds(buildsRes.data, filters);
+  const paged = paginate(filtered, parsePage(params.page), 12);
   const formText = {
     builds: t.builds,
     forms: t.forms,
@@ -102,7 +106,7 @@ export default async function BuildsPage({ searchParams }: { searchParams: Promi
           </Select>
         </label>
         <div className="flex items-end gap-2">
-          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
             {t.builds.apply}
           </button>
           {hasFilters ? (
@@ -132,7 +136,7 @@ export default async function BuildsPage({ searchParams }: { searchParams: Promi
             <span className="font-display text-base font-bold text-ink">{filtered.length}</span> {t.builds.results}
           </p>
           <ul className="flex flex-col gap-3">
-            {filtered.map((b) => {
+            {paged.rows.map((b) => {
               const titleText = b.title?.[locale] || b.title?.en || b.title?.ar || b.id;
               const notesText = b.notes?.[locale] || b.notes?.en || b.notes?.ar || '';
               const slotItems = orderedItemIds(b.build_items ?? []);
@@ -187,8 +191,7 @@ export default async function BuildsPage({ searchParams }: { searchParams: Promi
                   </ol>
 
                   {b.data_source === 'editorial' ? (
-                    <details className="rounded-xl border border-line/70 bg-obsidian/40 p-3">
-                      <summary className="cursor-pointer text-xs font-bold text-violet-300 hover:underline">{t.builds.edit}</summary>
+                    <LazyDetails className="rounded-lg border border-line bg-obsidian/40 p-3" summary={t.builds.edit} summaryClassName="cursor-pointer text-xs font-bold text-violet-300 hover:underline">
                       <div className="mt-4">
                         <BuildFormCard
                           mode="edit"
@@ -201,12 +204,13 @@ export default async function BuildsPage({ searchParams }: { searchParams: Promi
                           idPrefix={`edit_${b.id}_`}
                         />
                       </div>
-                    </details>
+                    </LazyDetails>
                   ) : null}
                 </li>
               );
             })}
           </ul>
+          <Pager info={paged} isAr={locale === 'ar'} noun={['بيلد', 'builds']} hrefFor={(p) => withPage('/builds', { hero: filters.heroId, source: filters.source === 'all' ? null : filters.source }, p)} />
         </section>
       )}
     </div>

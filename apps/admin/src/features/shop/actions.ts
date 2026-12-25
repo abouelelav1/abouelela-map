@@ -11,10 +11,6 @@ import { createShopItem, setShopItemActive, updateShopItem } from './repository'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function go(params: Record<string, string>): never {
-  redirect(`/shop?${new URLSearchParams(params).toString()}`);
-}
-
 function parse(fd: FormData) {
   const text = (key: string) => String(fd.get(key) ?? '');
   const number = (key: string) => (text(key).trim() === '' ? Number.NaN : Number(text(key)));
@@ -46,35 +42,28 @@ async function database() {
   return db;
 }
 
-export async function createShopItemAction(fd: FormData): Promise<void> {
-  await requireAdmin();
-  const parsed = parse(fd);
-  if (!parsed.ok) go({ error: parsed.error });
-  const res = await createShopItem(await database(), parsed.data);
-  if (!res.ok) go({ error: res.error });
-  revalidatePath('/shop');
-  go({ notice: 'created' });
-}
+/** What the drawer and the cards show. The page is not reloaded, so the search, filters and page number stay. */
+export type ShopActionState = { ok: true; code: 'created' | 'updated' | 'shown' | 'hidden'; at: number } | { ok: false; code: string; at: number } | null;
+const failed = (code: string): ShopActionState => ({ ok: false, code, at: Date.now() });
 
-export async function updateShopItemAction(fd: FormData): Promise<void> {
+export async function saveShopItemAction(_previous: ShopActionState, fd: FormData): Promise<ShopActionState> {
   await requireAdmin();
   const id = String(fd.get('id') ?? '');
-  if (!UUID.test(id)) go({ error: 'not_found' });
+  if (id && !UUID.test(id)) return failed('not_found');
   const parsed = parse(fd);
-  if (!parsed.ok) go({ error: parsed.error, edit: id });
-  const res = await updateShopItem(await database(), id, parsed.data);
-  if (!res.ok) go({ error: res.error, edit: id });
+  if (!parsed.ok) return failed(parsed.error);
+  const db = await database();
+  const res = id ? await updateShopItem(db, id, parsed.data) : await createShopItem(db, parsed.data);
+  if (!res.ok) return failed(res.error);
   revalidatePath('/shop');
-  go({ notice: 'updated' });
+  return { ok: true, code: id ? 'updated' : 'created', at: Date.now() };
 }
 
-export async function toggleShopItemAction(fd: FormData): Promise<void> {
+export async function toggleShopItemAction(id: string, active: boolean): Promise<ShopActionState> {
   await requireAdmin();
-  const id = String(fd.get('id') ?? '');
-  const nextActive = String(fd.get('next_active') ?? '') === 'true';
-  if (!UUID.test(id)) go({ error: 'not_found' });
-  const res = await setShopItemActive(await database(), id, nextActive);
-  if (!res.ok) go({ error: res.error });
+  if (!UUID.test(id)) return failed('not_found');
+  const res = await setShopItemActive(await database(), id, active === true);
+  if (!res.ok) return failed(res.error);
   revalidatePath('/shop');
-  go({ notice: nextActive ? 'shown' : 'hidden' });
+  return { ok: true, code: active === true ? 'shown' : 'hidden', at: Date.now() };
 }

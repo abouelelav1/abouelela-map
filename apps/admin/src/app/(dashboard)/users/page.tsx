@@ -65,10 +65,9 @@ export default async function UsersAdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight p-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO PLAYERS</p>
-        <h1 className="font-display mt-1 text-2xl font-bold text-white">{isAr ? 'المستخدمين' : 'Users'}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{isAr ? 'المستخدمين' : 'Users'}</h1>
+        <p className="mt-1 text-sm text-muted">
           {isAr
             ? 'دوّر على أي لاعب برقمه أو اسمه أو إيميله، وافتح ملفه: رصيده، وهداياه، وسجله، والإيقاف.'
             : 'Find any player by number, name or email and open their file: balance, gifts, history and suspension.'}

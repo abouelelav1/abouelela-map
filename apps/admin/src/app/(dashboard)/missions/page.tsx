@@ -43,13 +43,12 @@ export default async function MissionsAdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="page-head">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO SEASON PASS</p>
-          <h1 className="font-display mt-1 text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? 'إدارة مهام الـ XP والموسم' : 'XP Missions & Season Progression'}
           </h1>
-          <p className="mt-1 text-sm text-purple-100/90">
+          <p className="mt-1 text-sm text-muted">
             {isAr
               ? 'مهام يومية وأسبوعية وموسمية بتدي اللاعبين XP وكوينز. الكوينز بتتكسب بس ومبتتشتريش.'
               : 'Daily, weekly and seasonal missions that reward XP and earn-only Coins (Coins are never sold).'}

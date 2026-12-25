@@ -1,6 +1,6 @@
 {
   "name": "@abouelela/admin",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "MOBA PRO admin dashboard (Next.js App Router + Supabase SSR). Independent from the mobile app; same database.",
   "scripts": {

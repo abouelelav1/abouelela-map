@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { StatusPill } from '@/components/EsportsUi';
+import { Pager } from '@/components/Pager';
 import { resolveReportAction } from '@/features/reports/actions';
 import { groupReports, parseReportStatus, REPORT_FILTERS, snapshotText, type Decision, type ReportStatus } from '@/features/reports/domain/reports';
 import { loadReports } from '@/features/reports/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
+import { paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 type Pair = readonly [ar: string, en: string];
@@ -43,22 +45,21 @@ const ERRORS: Record<string, Pair> = {
 };
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireAdmin();
-  const { locale } = await getI18n();
+  const [, { locale }, db] = await Promise.all([requireAdmin(), getI18n(), createSupabaseServerClient()]);
   const isAr = locale === 'ar';
   const tr = (pair: Pair) => pair[isAr ? 0 : 1];
   const sp = await searchParams;
   const status = parseReportStatus(typeof sp.status === 'string' ? sp.status : undefined);
   const error = typeof sp.error === 'string' ? sp.error : null;
 
-  const db = await createSupabaseServerClient();
   if (!db) redirect('/not-configured');
   const loaded = await loadReports(db, status);
   if (!loaded.ok) {
     return <div className="card p-6 text-sm text-danger">{tr(['مقدرناش نحمّل البلاغات. حدّث الصفحة وجرّب تاني.', 'Could not load reports. Refresh and try again.'])}</div>;
   }
   const { rows, total } = loaded.data;
-  const groups = groupReports(rows);
+  const paged = paginate(groupReports(rows), parsePage(sp.page), 10);
+  const groups = paged.rows;
   const buttons = (type: string): { value: Decision; label: Pair; className: string }[] => [
     { value: 'remove', label: REMOVE[type] ?? ['امسح المحتوى', 'Remove'], className: 'btn-gold text-xs' },
     { value: 'action', label: ['اتعاملت معاه من ملف اللاعب', 'Handled from the player file'], className: 'btn-esports text-xs' },
@@ -67,9 +68,9 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="space-y-6">
-      <div className="card-highlight p-6">
-        <h1 className="font-display text-2xl font-bold text-white">{tr(['البلاغات', 'Reports'])}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{tr(['البلاغات', 'Reports'])}</h1>
+        <p className="mt-1 text-sm text-muted">
           {tr([
             'القرار الواحد بيقفل كل البلاغات على نفس المحتوى، وبيتسجل في سجل التعديلات. تغيير اسم اللاعب أو إيقافه من ملفه.',
             'One decision closes every report about the same content and is written to the audit log. Rename or suspend a player from their file.',
@@ -117,7 +118,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               <p key={i} dir="auto" className="whitespace-pre-wrap break-words text-sm text-ink">{line}</p>
             ))}
             {first.target_type === 'community_post' && first.status === 'open' && typeof first.snapshot.image === 'string' ? (
-              <img src={db.storage.from(COMMUNITY_MEDIA_BUCKET).getPublicUrl(first.snapshot.image).data.publicUrl} alt={tr(['الصورة المبلّغ عنها', 'Reported picture'])} className="mt-2 max-h-80 rounded-xl" />
+              <img loading="lazy" decoding="async" src={db.storage.from(COMMUNITY_MEDIA_BUCKET).getPublicUrl(first.snapshot.image).data.publicUrl} alt={tr(['الصورة المبلّغ عنها', 'Reported picture'])} className="mt-2 max-h-80 rounded-xl" />
             ) : null}
           </div>
 
@@ -150,6 +151,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           )}
         </section>
       ))}
+      <Pager info={paged} isAr={isAr} noun={['بلاغ مجمّع', 'reported items']} hrefFor={(p) => withPage('/reports', { status }, p)} />
     </div>
   );
 }

@@ -147,10 +147,10 @@ export default async function UserFilePage({ params, searchParams }: Props) {
         {isAr ? '→ كل المستخدمين' : '← All users'}
       </Link>
 
-      <div className="card-highlight p-6">
+      <div className="page-head">
         <p className="ltr-term text-xs font-bold uppercase tracking-wider text-amber-300">#{p.player_number}</p>
-        <h1 className="font-display mt-1 text-2xl font-bold text-white">{p.display_name}</h1>
-        <p className="ltr-term mt-1 text-sm text-purple-100/90">
+        <h1 className="text-2xl font-bold text-ink">{p.display_name}</h1>
+        <p className="ltr-term mt-1 text-sm text-muted">
           {p.email ?? '—'} · {p.country_code} · {p.preferred_locale.toUpperCase()}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -171,7 +171,7 @@ export default async function UserFilePage({ params, searchParams }: Props) {
             {p.suspension_reason}
           </p>
         ) : null}
-        <p className="mt-2 text-xs text-purple-100/70">
+        <p className="mt-2 text-xs text-faint">
           {isAr ? 'سجّل' : 'Joined'} {when(p.created_at, isAr)} · {isAr ? 'آخر دخول' : 'Last sign-in'} {when(p.last_sign_in_at, isAr)}
         </p>
       </div>

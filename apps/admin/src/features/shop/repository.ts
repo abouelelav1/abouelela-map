@@ -21,16 +21,16 @@ export interface ShopItemRow {
   preview_config_json: CosmeticPreviewConfig;
   is_active: boolean;
   sort_order: number;
+  created_at: string;
 }
 
 export async function loadShopItems(db: SupabaseClient): Promise<Result<ShopItemRow[]>> {
   const { data, error } = await db
     .from('cosmetic_items')
-    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,price_ads,unlock,preview_config_json,is_active,sort_order')
+    .select('id,slug,type,name_ar,name_en,rarity,price_coins,price_egp,price_ads,unlock,preview_config_json,is_active,sort_order,created_at')
     .is('deleted_at', null)
-    .order('type')
-    .order('sort_order')
-    .order('slug');
+    .order('created_at', { ascending: false })
+    .limit(1000);
   return error ? fail(mapDbError(error) ?? 'unknown') : ok((data ?? []) as ShopItemRow[]);
 }
 

@@ -630,3 +630,13 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Also in this APK for the first time:** the hardening set up earlier (R8, no cleartext traffic, no device backup, login session in the Keystore). R8 can break a native library, so the APK needs a full try on a phone.
 - **Checked:** all five checks; a real mp4 on the profile and Home in the web build. Not tested on a phone.
 - **Trial build:** the GitHub build ran once from the branch and succeeded in 22 minutes, 156 MB for all processor types, signed with the key kept by Expo. It was before the last small video fix. The file was not opened or installed.
+
+## Dashboard redesign and speed (2026-12-25, owner request)
+- **Region:** `apps/admin/vercel.json` runs the server code in Dublin, next to the database (eu-west-1). Without it Vercel uses Washington by default, and every page makes several calls in a row.
+- **Moving between sections:** a visited page opens again from the browser's memory for two minutes; any save clears it. Next's own client cache is used, so no new library.
+- **Lists:** real pages for the shop (12, 24 or 48), reports, notifications, community, audit log, heroes, items, builds and counters (`lib/paging.ts`, `components/Pager.tsx`). Edit forms are drawn only when opened. `select('*')` is gone from the lists.
+- **Measured** with the same made-up data and 90 ms per database call: the shop page went from 1,931 KB and 10,256 elements to 118 KB and about 530; going back to a visited section from about 700 ms to about 50.
+- **Look:** grouped sidebar (every page is in it, a test checks), path at the top, compact page titles and numbers, matt cards without shadows or blur.
+- **Shop:** search that forgives Arabic spelling, categories, filters, order, cards or table, real pictures (`scripts/make-shop-art.mjs` cuts them from the app's artwork; run it when that changes), and a side panel to add or edit. A refused form keeps what was typed.
+- **Server dot:** asks `/api/health` once a minute while the tab is open.
+- **Checked:** all five checks, both builds, and every shop action in a browser against a fake server. The live dashboard needs the owner's login.

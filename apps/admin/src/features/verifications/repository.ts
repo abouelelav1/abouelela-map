@@ -18,6 +18,8 @@ import {
 /** Private bucket from migration 012; files are opened through short-lived signed URLs. */
 export const VERIFICATION_BUCKET = 'verification-screenshots';
 const SIGNED_URL_SECONDS = 600;
+const COLUMNS =
+  'id,user_id,mlbb_player_id,mlbb_server_id,total_matches,preferred_roles,favorite_hero_ids,screenshot_url,screenshot_rank_url,screenshot_heroes_url,season_label,status,reviewer_notes,reviewed_by,reviewed_at,verified_at,expires_at,created_at';
 
 export interface VerificationPage {
   items: VerificationItem[];
@@ -34,7 +36,7 @@ export async function listVerifications(db: SupabaseClient, filters: Verificatio
   const nowIso = new Date().toISOString();
   const from = (filters.page - 1) * VERIFICATION_PAGE_SIZE;
 
-  let query = db.from('player_verifications').select('*', { count: 'exact' });
+  let query = db.from('player_verifications').select(COLUMNS, { count: 'exact' });
   switch (filters.tab) {
     case 'pending':
       query = query.eq('status', 'pending').order('created_at', { ascending: true });
@@ -75,7 +77,7 @@ export async function listVerifications(db: SupabaseClient, filters: Verificatio
     pendingItems.length
       ? db
           .from('player_verifications')
-          .select('*')
+          .select(COLUMNS)
           .eq('status', 'approved')
           .gt('expires_at', nowIso)
           .in('mlbb_player_id', [...new Set(pendingItems.map((i) => i.playerId))])

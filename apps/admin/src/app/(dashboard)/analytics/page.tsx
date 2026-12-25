@@ -36,10 +36,9 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight p-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-amber-300">GROWTH ANALYTICS</p>
-        <h1 className="font-display mt-1 text-2xl font-bold text-white">{isAr ? 'إحصائيات التطبيق' : 'App analytics'}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{isAr ? 'إحصائيات التطبيق' : 'App analytics'}</h1>
+        <p className="mt-1 text-sm text-muted">
           {isAr
             ? 'أرقام مجمّعة بس: أجهزة نشطة، وشاشات، ورجوع، ومسارات. مفيش أي بيانات شخصية.'
             : 'Aggregates only: active installs, screens, retention and funnels. No personal data.'}

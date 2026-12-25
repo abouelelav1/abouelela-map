@@ -69,13 +69,12 @@ export default async function SupportAdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="page-head">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO SUPPORT DESK</p>
-          <h1 className="font-display mt-1 text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? 'مركز الدعم الفني وتذاكر اللاعبين' : 'Player Support & Tickets Desk'}
           </h1>
-          <p className="mt-1 text-sm text-purple-100/90">
+          <p className="mt-1 text-sm text-muted">
             {isAr
               ? 'الرد المباشر على تذاكر اللاعبين المرتبطة بالتوثيق والمدفوعات والبطولات.'
               : 'Respond to player tickets linked to verification, payments, and tournaments.'}

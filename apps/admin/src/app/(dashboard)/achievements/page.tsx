@@ -111,10 +111,9 @@ export default async function AchievementsAdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight p-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO PROGRESSION</p>
-        <h1 className="font-display mt-1 text-2xl font-bold text-white">{isAr ? 'إدارة الإنجازات' : 'Achievements'}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{isAr ? 'إدارة الإنجازات' : 'Achievements'}</h1>
+        <p className="mt-1 text-sm text-muted">
           {isAr
             ? 'كل إنجاز بيتدفع مرة واحدة للاعب من السيرفر (كوينز بتتكسب بس + XP). تعديل المكافأة بيأثر على اللي هيكسبوه من دلوقتي بس.'
             : 'Each achievement pays a player once, server-side (earn-only Coins + XP). Changing a reward only affects players who earn it from now on.'}

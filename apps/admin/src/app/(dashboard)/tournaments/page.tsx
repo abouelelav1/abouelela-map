@@ -56,13 +56,12 @@ export default async function TournamentsPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="page-head">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO ESPORTS</p>
-          <h1 className="font-display mt-1 text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? 'إدارة البطولات والنزاعات' : 'Tournaments & Match Disputes'}
           </h1>
-          <p className="mt-1 text-sm text-purple-100/90">
+          <p className="mt-1 text-sm text-muted">
             {isAr
               ? 'إنشاء البطولات الرسمية، توليد جداول المواجهات (Brackets)، وحسم نتائج المباريات المتنازع عليها.'
               : 'Create official tournaments, generate single-elimination brackets, and resolve disputed matches.'}

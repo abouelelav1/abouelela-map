@@ -4,14 +4,16 @@ import Link from 'next/link';
 
 import { SubmitButton } from '@/components/ConfirmSubmit';
 import { TextArea, TextInput } from '@/components/form';
-import { Banner, EmptyState, ErrorState, PageHeader, Pagination, Pill } from '@/components/states';
+import { Pager } from '@/components/Pager';
+import { Banner, EmptyState, ErrorState, PageHeader, Pill } from '@/components/states';
 import { cx } from '@/components/ui';
 import { approveVerificationAction, rejectVerificationAction } from '@/features/verifications/actions';
-import { isStoragePath, NOTES_MAX, parseVerificationFilters, REJECT_REASON, VERIFICATION_TABS, type VerificationFilters } from '@/features/verifications/domain/verifications';
+import { isStoragePath, NOTES_MAX, parseVerificationFilters, REJECT_REASON, VERIFICATION_PAGE_SIZE, VERIFICATION_TABS, type VerificationFilters } from '@/features/verifications/domain/verifications';
 import { listVerifications } from '@/features/verifications/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { DB_ERRORS, type DbError } from '@/lib/db/errors';
 import { getI18n } from '@/lib/i18n/server';
+import { pageInfo } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -88,7 +90,7 @@ export default async function VerificationsPage({ searchParams }: { searchParams
           {v.search}
           <TextInput name="q" defaultValue={filters.q} inputMode="numeric" dir="ltr" className="w-56 font-mono" maxLength={20} />
         </label>
-        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
           {v.searchButton}
         </button>
         {filters.q ? (
@@ -119,7 +121,7 @@ export default async function VerificationsPage({ searchParams }: { searchParams
                           <figcaption className="text-xs font-bold text-muted">{label}</figcaption>
                           {url ? (
                             <a href={url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line bg-obsidian">
-                              <img src={url} alt={`${label} ${item.playerId}`} className="max-h-[260px] w-full object-contain transition group-hover:opacity-90" />
+                              <img loading="lazy" decoding="async" src={url} alt={`${label} ${item.playerId}`} className="max-h-[260px] w-full object-contain transition group-hover:opacity-90" />
                             </a>
                           ) : (
                             <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-line px-2 text-center text-xs text-muted">{v.noScreenshot}</div>
@@ -215,12 +217,7 @@ export default async function VerificationsPage({ searchParams }: { searchParams
               );
             })}
           </ul>
-          <Pagination
-            page={filters.page}
-            pages={result.data.pages}
-            hrefFor={(p) => `/verifications?${query(filters, p)}`}
-            labels={{ page: t.audit.page, of: t.audit.of, previous: t.audit.previous, next: t.audit.next }}
-          />
+          <Pager info={pageInfo(result.data.total, filters.page, VERIFICATION_PAGE_SIZE)} isAr={locale === 'ar'} noun={['طلب', 'requests']} hrefFor={(p) => `/verifications?${query(filters, p)}`} />
         </>
       )}
     </div>

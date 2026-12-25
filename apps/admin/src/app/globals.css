@@ -2,11 +2,11 @@
 
 /* MOBA PRO unified design tokens (synced with packages/shared/src/brand.ts & DESIGN_SPEC.md) */
 @theme {
-  --color-obsidian: #09090f;
+  --color-obsidian: #0b0b12;
   --color-surface: #141222;
   --color-surface-deep: #12101e;
   --color-elevated: #1c1930;
-  --color-line: #2a2444;
+  --color-line: #26213d;
   --color-primary: #7c3aed;
   --color-primary-hover: #9333ea;
   --color-gold: #f59e0b;
@@ -42,7 +42,7 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090f;
+    background: #0b0b12;
   }
   ::-webkit-scrollbar-thumb {
     background: #2a2444;
@@ -54,55 +54,50 @@
 }
 
 @layer components {
-  /* Primary Esports Card: Obsidian + Electric Purple glow */
-  .card {
-    border-radius: 1rem;
-    border: 1px solid rgb(124 58 237 / 0.45);
-    background: linear-gradient(160deg, #12101e 0%, #09090f 100%);
-    box-shadow: 0 0 0 1px rgb(124 58 237 / 0.06), 0 18px 40px -24px rgb(124 58 237 / 0.55);
-  }
-  .card-plain {
-    border-radius: 1rem;
-    border: 1px solid var(--color-line);
-    background: linear-gradient(160deg, #141222 0%, #0d0b18 100%);
-  }
-  /* Championship Gold Card (Verifications, VIP, Tournaments) */
+  /* Matt cards: no glow, blur or shadow, so long lists scroll smoothly. */
+  .card,
+  .card-plain,
   .card-gold {
-    border-radius: 1rem;
-    border: 1px solid rgb(245 158 11 / 0.5);
-    background: linear-gradient(160deg, #1a1523 0%, #09090f 100%);
-    box-shadow: 0 0 0 1px rgb(245 158 11 / 0.08), 0 18px 40px -24px rgb(245 158 11 / 0.45);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
   }
-  /* Featured Gradient Banner Card */
-  .card-highlight {
-    border-radius: 1rem;
-    border: 1px solid rgb(167 139 250 / 0.4);
-    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
-    box-shadow: 0 16px 36px -16px rgb(124 58 237 / 0.7);
+  .card-gold {
+    border-color: rgb(245 158 11 / 0.35);
   }
-  /* Esports Action Buttons */
+  /* Title row of a page: name, one line, and its action at the end. */
+  .page-head:has(> div:first-child) {
+    @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3;
+  }
   .btn-esports {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white transition;
-    background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
-    box-shadow: 0 6px 20px -6px rgb(124 58 237 / 0.75);
-  }
-  .btn-esports:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 8px 24px -4px rgb(147 51 234 / 0.85);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-primary-hover;
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-obsidian transition;
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-    box-shadow: 0 6px 20px -6px rgb(245 158 11 / 0.65);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2 text-sm font-bold text-obsidian transition-colors hover:bg-gold-hi;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-primary/60 disabled:opacity-50;
   }
   /* Circular Game Slots (Heroes, Items, Skills) */
   .slot-ring-purple {
     @apply rounded-full border-2 border-primary bg-surface-deep;
-    box-shadow: 0 0 14px rgb(124 58 237 / 0.45);
   }
   .slot-ring-gold {
     @apply rounded-full border-2 border-gold bg-surface-deep;
-    box-shadow: 0 0 14px rgb(245 158 11 / 0.45);
+  }
+  .skeleton {
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    animation: skeleton 1.4s ease-in-out infinite;
+  }
+  /* The slide-over editor. */
+  .drawer {
+    @apply m-0 h-dvh max-h-none w-full max-w-xl border-line bg-surface p-0 text-ink;
+    margin-inline-start: auto;
+    border-inline-start-width: 1px;
+  }
+  .drawer::backdrop {
+    background: rgb(5 5 10 / 0.7);
   }
   /* Keeps Latin terms (emails, env names, KDA) in order inside Arabic text. */
   .ltr-term {
@@ -111,8 +106,13 @@
   }
 }
 
-.backdrop-glow {
-  background:
-    radial-gradient(600px 360px at 85% -10%, rgb(124 58 237 / 0.18), transparent 70%),
-    radial-gradient(500px 320px at 0% 110%, rgb(245 158 11 / 0.08), transparent 70%);
+@keyframes skeleton {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }
