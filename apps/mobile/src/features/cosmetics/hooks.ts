@@ -1,8 +1,8 @@
-import type { CosmeticItem } from '@abouelela/shared';
+import type { CosmeticItem, OwnedCosmetic } from '@abouelela/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { RARITY_ORDER, itemState, resolveLoadout, sortCatalogue, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
+import { RARITY_ORDER, itemState, resolveLoadout, sortCatalogue, wear, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
 import { purchaseOutcome, type CosmeticPurchaseOutcome } from '@/domain/cosmetics/purchase';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { CosmeticsError, getCosmeticsRepository } from '@/repositories';
@@ -139,29 +139,35 @@ export function useWatchAd() {
   });
 }
 
-export function useEquipCosmetic() {
+/** Puts an item on (or takes it off) on the screen at once; the server's answer then confirms or undoes it. */
+function useWear(on: boolean) {
   const queryClient = useQueryClient();
   const { userId } = useAuthSession();
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
+  const key = cosmeticKeys.owned(userId);
   return useMutation({
     mutationFn: async (item: CosmeticItem) => {
-      await getCosmeticsRepository().equip(item);
-      analytics.track({ name: 'cosmetic_equipped', slug: item.slug });
+      if (on) {
+        await getCosmeticsRepository().equip(item);
+        analytics.track({ name: 'cosmetic_equipped', slug: item.slug });
+      } else await getCosmeticsRepository().unequip(item);
       return item;
     },
-    onSuccess: (item) => clearPreview(item.type),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) }),
+    onMutate: async (item) => {
+      await queryClient.cancelQueries({ queryKey: key });
+      const before = queryClient.getQueryData<OwnedCosmetic[]>(key);
+      if (before) queryClient.setQueryData<OwnedCosmetic[]>(key, wear(before, item, on));
+      clearPreview(item.type);
+      return { before };
+    },
+    onError: (_error, _item, context) => {
+      if (context?.before) queryClient.setQueryData(key, context.before);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
   });
 }
-
-export function useUnequipCosmetic() {
-  const queryClient = useQueryClient();
-  const { userId } = useAuthSession();
-  return useMutation({
-    mutationFn: (item: CosmeticItem) => getCosmeticsRepository().unequip(item),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) }),
-  });
-}
+export const useEquipCosmetic = () => useWear(true);
+export const useUnequipCosmetic = () => useWear(false);
 
 export function useUnlockProgress() {
   const { userId, ready } = useAuthSession();

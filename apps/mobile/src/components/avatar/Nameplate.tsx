@@ -35,7 +35,8 @@ export function Nameplate({ item, width = 190, children }: { item?: CosmeticItem
 
 const styles = StyleSheet.create({
   plate: { alignItems: 'center', justifyContent: 'center' },
-  face: { position: 'absolute', overflow: 'hidden', direction: 'ltr' },
+  // The tint keeps a light name readable on the gold and pink plates.
+  face: { position: 'absolute', overflow: 'hidden', direction: 'ltr', borderRadius: 4, backgroundColor: 'rgba(9,9,15,0.45)' },
   sweep: { position: 'absolute', left: 0, top: '-50%' },
   name: { alignItems: 'center' },
 });

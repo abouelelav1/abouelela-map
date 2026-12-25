@@ -17,22 +17,26 @@ import { ChamferBox } from '@/components/ui/ChamferBox';
 import { ForgedIcon } from '@/components/ui/ForgedIcon';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
-import { RARITY_COLORS, cosmeticName, highlights, isEquipmentSlot, nextReward, warriorTier, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
+import { RARITY_COLORS, cosmeticName, highlights, isEquipmentSlot, nextReward, type ItemState } from '@/domain/cosmetics/catalog';
 import { CosmeticThumb } from '@/features/cosmetics/CosmeticTile';
 import { useClaimCosmetic, useEquipCosmetic, usePurchaseCosmetic, useUnequipCosmetic, useWardrobe } from '@/features/cosmetics/hooks';
-import { EVOLUTION_STAGES, PART_SLOTS, evolutionStage, fullStage, isPartSlot, mixLevel, mixLoadout, withLevel, withPart, type EvolutionMix, type EvolutionStage, type MixTarget } from '@/domain/cosmetics/evolution';
+import { EVOLUTION_STAGES, PART_SLOTS, evolutionStage, fullStage, isPartSlot, mixLevel, withLevel, withPart, type EvolutionMix, type EvolutionStage, type MixTarget } from '@/domain/cosmetics/evolution';
 import { MAX_UPGRADE } from '@/domain/cosmetics/upgrade';
-import { samplesAllowed } from '@/services/community/samples';
+import { previewToolsAllowed } from '@/lib/previewTools';
+import type { PlayerLook } from '@/domain/cosmetics/look';
+import { skinIcon } from '@/domain/cosmetics/pack';
+import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
+import { PackSprite } from '@/components/avatar/PackSprite';
+import { PlayerFigure, figureColor } from '@/components/avatar/PlayerFigure';
 import { useLocale } from '@/hooks/useLocale';
 import { CosmeticsError } from '@/repositories';
 import { analytics } from '@/services/analytics';
 import { useCosmeticPreviewStore } from '@/stores/cosmeticPreviewStore';
 import { colors, fontSize, fontWeight, gradients, spacing, tactical } from '@/theme';
 
-import { AvatarStage } from '@/components/avatar/AvatarStage';
+import { GearSprite } from '@/components/avatar/GearSprite';
 import { EvolutionCard, PartIcon } from '@/components/avatar/EvolutionSprite';
 import { ItemUpgradeVFX } from '@/components/avatar/ItemUpgradeVFX';
-import { LayeredCharacterAvatar } from '@/components/avatar/LayeredCharacterAvatar';
 import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
 
 const FEATURED = 'featured';
@@ -43,10 +47,11 @@ const LEFT: readonly EquipmentSlot[] = ['helmet', 'armor', 'weapon'];
 const RIGHT: readonly EquipmentSlot[] = ['wings', 'aura', 'avatar_border'];
 const STAGE_HEIGHT = 352;
 const SLOT = 58;
+const SKIN_CARD = 62;
 const CARD_WIDTH = 66;
 
 /** The warrior, his six slots, and everything the player can wear, try or claim. */
-export function WarriorStudio({ loadout }: { loadout: Loadout }) {
+export function WarriorStudio() {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const wardrobe = useWardrobe();
@@ -57,13 +62,12 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
   const purchase = usePurchaseCosmetic();
   const setPreview = useCosmeticPreviewStore((s) => s.setPreview);
   const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
-  const mix = useCosmeticPreviewStore((s) => s.evolution);
-  const setMix = useCosmeticPreviewStore((s) => s.setEvolution);
+  const look = usePlayerCosmetics();
+  const { setMix, setUpgrade } = look;
+  const { mix, upgrade } = look.saved;
   // Which piece the two review strips change.
   const [target, setTarget] = useState<MixTarget>('all');
   const [tab, setTab] = useState<Tab>(FEATURED);
-  // Look only: nothing is upgraded or saved. Hidden in the public release.
-  const [upgrade, setUpgrade] = useState(0);
   const [pickedId, setPicked] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; bad: boolean } | null>(null);
 
@@ -110,6 +114,12 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
     setPreview(item.type, item.slug);
     analytics.track({ name: 'cosmetic_previewed', slug: item.slug, type: item.type });
   };
+  const trySkin = (item: CosmeticItem | null) => {
+    setNotice(null);
+    setPicked(null);
+    clearPreview();
+    setPreview('skin', item?.slug ?? null);
+  };
   const onClaim = (item: CosmeticItem) =>
     claim.mutate(item, {
       onSuccess: () => {
@@ -151,17 +161,16 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
   return (
     <View style={styles.col}>
       <Stage
-        loadout={mix ? mixLoadout(mix) : loadout}
-        mix={mix}
-        upgrade={mix ? mixLevel(mix) : upgrade}
-        active={mix && target !== 'all' ? target : tab}
+        look={look}
+        active={look.mix && target !== 'all' ? target : tab}
         onSlot={(slot) => {
           setTab(slot);
-          if (mix && isPartSlot(slot)) setTarget(slot);
+          if (look.mix && isPartSlot(slot)) setTarget(slot);
         }}
       />
-      {samplesAllowed ? (
+      {previewToolsAllowed ? (
         <>
+          <SkinPreview items={items} worn={look.loadout.skin?.id ?? null} onPick={trySkin} />
           <EvolutionPreview
             mix={mix}
             target={target}
@@ -172,7 +181,7 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
               setMix(next);
             }}
           />
-          <UpgradePreview level={mix ? mixLevel(mix, target) : upgrade} onChange={(n) => (mix ? setMix(withLevel(mix, target, n)) : setUpgrade(n))} />
+          <UpgradePreview level={look.mix ? mixLevel(look.mix, target) : upgrade} onChange={(n) => (look.mix ? setMix(withLevel(look.mix, target, n)) : setUpgrade(n))} />
         </>
       ) : null}
 
@@ -212,6 +221,29 @@ export function WarriorStudio({ loadout }: { loadout: Loadout }) {
         )}
       </ChamferBox>
     </View>
+  );
+}
+
+/** Temporary review strip for the owner: every skin on the character at once. */
+function SkinPreview({ items, worn, onPick }: { items: readonly CosmeticItem[]; worn: string | null; onPick: (item: CosmeticItem | null) => void }) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const skins = items.filter((i) => i.type === 'skin');
+  return (
+    <ChamferBox cut={8} style={styles.preview}>
+      <Text style={styles.small}>{t('cosmetics.studio.skinPreview')}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cards}>
+        <Pressable onPress={() => onPick(null)} accessibilityRole="button" accessibilityState={{ selected: worn === null }} style={[styles.skinCard, styles.cardMine, worn === null && styles.cardOn]}>
+          <Text style={styles.cardMineText}>{t('cosmetics.studio.noSkin')}</Text>
+        </Pressable>
+        {skins.map((s) => (
+          <Pressable key={s.id} onPress={() => onPick(s)} accessibilityRole="button" accessibilityState={{ selected: s.id === worn }} accessibilityLabel={cosmeticName(s, locale)} style={[styles.skinCard, s.id === worn && styles.cardOn]}>
+            <LinearGradient colors={[`${RARITY_COLORS[s.rarity].stops[1]}CC`, '#0C0D11']} style={StyleSheet.absoluteFill} />
+            <GearSprite item={s} size={SKIN_CARD} />
+          </Pressable>
+        ))}
+      </ScrollView>
+    </ChamferBox>
   );
 }
 
@@ -291,7 +323,9 @@ function UpgradePreview({ level, onChange }: { level: number; onChange: (n: numb
 }
 
 /** Stage with three slots on each side, joined to the figure by thin lines. */
-function Stage({ loadout, mix, upgrade, active, onSlot }: { loadout: Loadout; mix: EvolutionMix | null; upgrade: number; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
+function Stage({ look, active, onSlot }: { look: PlayerLook; active: Tab; onSlot: (slot: EquipmentSlot) => void }) {
+  const { figure: loadout, mix, level: upgrade } = look;
+  const skin = loadout.skin;
   const { t } = useTranslation();
   const { locale } = useLocale();
   const [w, setW] = useState(0);
@@ -300,10 +334,14 @@ function Stage({ loadout, mix, upgrade, active, onSlot }: { loadout: Loadout; mi
   // Each piece shows the colours of the stage it comes from.
   const stageOf = (slot: EquipmentSlot) => (mix && isPartSlot(slot) ? evolutionStage(mix.parts[slot]) : evolution);
   const levelOf = (slot: EquipmentSlot) => (mix && isPartSlot(slot) ? mixLevel(mix, slot) : upgrade);
-  const color = evolution?.colors.primary ?? RARITY_COLORS[warriorTier(loadout)].stops[0];
-  const name = evolution ? `${t('cosmetics.evolution.stage', { n: evolution.stage })} · ${locale === 'ar' ? evolution.nameAr : evolution.nameEn}` : null;
+  const name = evolution ? `${t('cosmetics.evolution.stage', { n: evolution.stage })} · ${locale === 'ar' ? evolution.nameAr : evolution.nameEn}` : skin ? cosmeticName(skin, locale) : null;
+  // A skin brings its own pieces; one it does not have is an empty slot, not the gear hidden under it.
+  const itemOf = (slot: EquipmentSlot) => (skin && isPartSlot(slot) ? (skinIcon(skin.previewConfig.art, slot) ? skin : undefined) : loadout[slot]);
   const rowY = (i: number) => 44 + i * 106;
-  const colorOf = (slot: EquipmentSlot) => (loadout[slot] ? (stageOf(slot)?.colors.primary ?? RARITY_COLORS[loadout[slot].rarity].stops[0]) : tactical.steelLight);
+  const colorOf = (slot: EquipmentSlot) => {
+    const item = itemOf(slot);
+    return item ? (stageOf(slot)?.colors.primary ?? RARITY_COLORS[item.rarity].stops[0]) : tactical.steelLight;
+  };
   const line = (slot: EquipmentSlot, i: number, right: boolean) => {
     const start = SLOT + 16;
     const end = w * 0.5 - 46 + (i === 2 ? 14 : 0);
@@ -319,7 +357,7 @@ function Stage({ loadout, mix, upgrade, active, onSlot }: { loadout: Loadout; mi
   const column = (slots: readonly EquipmentSlot[], side: { left: number } | { right: number }) => (
     <View style={[styles.slots, side]}>
       {slots.map((slot) => (
-        <SlotButton key={slot} slot={slot} item={loadout[slot]} evolution={stageOf(slot)} upgrade={levelOf(slot)} active={active === slot} label={t(`cosmetics.slots.${slot}`)} onPress={onSlot} />
+        <SlotButton key={slot} slot={slot} item={itemOf(slot)} evolution={stageOf(slot)} upgrade={levelOf(slot)} active={active === slot} label={t(`cosmetics.slots.${slot}`)} onPress={onSlot} />
       ))}
     </View>
   );
@@ -330,20 +368,14 @@ function Stage({ loadout, mix, upgrade, active, onSlot }: { loadout: Loadout; mi
         {w > 0 ? (
           <>
             <View style={[styles.figure, { left: (w - figure) / 2 }]}>
-              <ItemUpgradeVFX level={upgrade} color={color} width={figure} height={figure * 1.26} variant="figure">
-                {mix && name ? (
-                  <LayeredCharacterAvatar mix={mix} width={figure} height={figure * 1.26} label={name} />
-                ) : (
-                  <AvatarStage loadout={loadout} width={figure} label={t('cosmetics.studio.stage')} />
-                )}
-              </ItemUpgradeVFX>
+              <PlayerFigure look={look} width={figure} label={name ?? t('cosmetics.studio.stage')} />
             </View>
             <View style={StyleSheet.absoluteFill} pointerEvents="none">
               {LEFT.map((s, i) => line(s, i, false))}
               {RIGHT.map((s, i) => line(s, i, true))}
             </View>
-            {evolution && name ? (
-              <Text style={[styles.stageName, { color: evolution.text }]} numberOfLines={1}>
+            {name ? (
+              <Text style={[styles.stageName, { color: evolution?.text ?? figureColor(look) }]} numberOfLines={1}>
                 {name}
               </Text>
             ) : null}
@@ -364,7 +396,7 @@ function SlotButton({ slot, item, evolution, upgrade, active, label, onPress }: 
   return (
     <Pressable onPress={() => onPress(slot)} accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={`${label}: ${worn}`} style={({ pressed }) => [styles.slot, pressed && styles.pressed]}>
       <ItemUpgradeVFX level={item ? upgrade : 0} color={item ? (evolution?.colors.primary ?? RARITY_COLORS[item.rarity].stops[0]) : tactical.steel} width={SLOT} height={SLOT}>
-        <GearBox item={item} size={SLOT} active={active} evolution={evolution} />
+        <GearBox item={item} slot={slot} size={SLOT} active={active} evolution={evolution} />
       </ItemUpgradeVFX>
       <Text style={styles.slotLabel} numberOfLines={1}>
         {label}
@@ -375,9 +407,10 @@ function SlotButton({ slot, item, evolution, upgrade, active, label, onPress }: 
 }
 
 /** Rarity-coloured box round an item. High rarities breathe. */
-const GearBox = memo(function GearBox({ item, size, active = false, dim = false, evolution = null }: { item?: CosmeticItem; size: number; active?: boolean; dim?: boolean; evolution?: EvolutionStage | null }) {
+const GearBox = memo(function GearBox({ item, slot, size, active = false, dim = false, evolution = null }: { item?: CosmeticItem; slot?: EquipmentSlot; size: number; active?: boolean; dim?: boolean; evolution?: EvolutionStage | null }) {
   const palette = !item ? null : evolution ? { stops: [evolution.colors.primary, evolution.colors.secondary] as const } : RARITY_COLORS[item.rarity];
   const part = evolution && item && isPartSlot(item.type) ? item.type : null;
+  const icon = item?.type === 'skin' && slot ? skinIcon(item.previewConfig.art, slot) : null;
   const shines = item?.rarity === 'sssr' || item?.rarity === 'mythic';
   const swing = useLoop(1500, useMotionAllowed() && shines, true);
   const glow = useAnimatedStyle(() => ({ opacity: 0.35 + swing.value * 0.65 }));
@@ -386,7 +419,8 @@ const GearBox = memo(function GearBox({ item, size, active = false, dim = false,
       {palette ? <LinearGradient colors={[`${palette.stops[1]}CC`, '#0C0D11']} style={StyleSheet.absoluteFill} /> : null}
       {part && evolution ? <PartIcon stage={evolution.stage} slot={part} size={size - 6} /> : null}
       {shines && palette ? <Animated.View style={[StyleSheet.absoluteFill, { boxShadow: `inset 0px 0px 14px ${palette.stops[0]}` }, glow]} /> : null}
-      {part ? null : item ? <Fit type={item.type} size={size - 6} item={item} /> : <Plus size={18} color={tactical.steelLight} />}
+      {icon ? <PackSprite art={icon} width={size - 3} height={size - 3} /> : null}
+      {part || icon ? null : item ? <Fit type={item.type} size={size - 6} item={item} /> : <Plus size={18} color={tactical.steelLight} />}
     </View>
   );
 });
@@ -525,6 +559,7 @@ const styles = StyleSheet.create({
   previewRow: { flexDirection: 'row', gap: 3, direction: 'ltr' },
   cards: { gap: 6 },
   card: { width: CARD_WIDTH + 4, height: Math.round((CARD_WIDTH * 280) / 168) + 4, borderWidth: 2, borderColor: tactical.steel, borderRadius: 4, overflow: 'hidden' },
+  skinCard: { width: SKIN_CARD + 4, height: 92, borderWidth: 2, borderColor: tactical.steel, borderRadius: 4, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   cardPart: { height: (CARD_WIDTH * 280) / 168 - 24, justifyContent: 'center' },
   targets: { flexDirection: 'row', gap: 4 },
   target: { flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: tactical.steel, borderRadius: 3 },

@@ -102,6 +102,7 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [x] V.5 Consistency pass: dark academy and training, clear names on the tactical map, bottom space, draft fit and tags, Arabic patch summary, reaction game look.
 - [x] V.6 Real content: own questions for all 134 heroes, mosaic Home, meta page, patch news in Community, no samples in installed versions.
 - [x] V.7 Home as a game lobby: arena stage with the player's character, mode posters, quick tools, meta banner.
+- [x] V.8 Wave 2 cosmetics (054), four-collection style shop, one player look on Home, profile and shop.
 - [ ] V.3 Additions
   - [ ] Shared links open in a browser and in the app (https page instead of `mobapro://`), with a picture card for WhatsApp.
   - [ ] First-run steps for new players: rank, roles, favourite heroes; a Home that uses them.

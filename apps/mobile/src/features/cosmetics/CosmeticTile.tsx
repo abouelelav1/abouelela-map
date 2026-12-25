@@ -92,8 +92,8 @@ export const CosmeticTile = memo(function CosmeticTile({ item, owned, equipped, 
           <Check size={16} color={colors.textSecondary} />
         ) : null}
       </View>
-      <View style={styles.thumb}>
-        <CosmeticThumb item={item} />
+      <View style={[styles.thumb, item.type === 'skin' && styles.skin]}>
+        {item.type === 'skin' ? <GearSprite item={item} size={138} /> : <CosmeticThumb item={item} />}
       </View>
       <Text style={styles.name} numberOfLines={1}>
         {cosmeticName(item, locale)}
@@ -128,6 +128,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.88 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   thumb: { height: 92, alignItems: 'center', justifyContent: 'center' },
+  skin: { height: 140 },
   center: { alignItems: 'center' },
   sample: { color: colors.text, fontSize: 11, fontWeight: fontWeight.bold },
   swatch: { width: 96, height: 72, borderRadius: radius.md, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },

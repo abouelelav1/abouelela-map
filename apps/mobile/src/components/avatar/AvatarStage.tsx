@@ -15,9 +15,11 @@ import { SkinFigure } from './SkinFigure';
 
 const WARRIOR = require('../../../assets/avatar/shadow-warrior.webp') as number;
 const HEIGHT = FIGURE.height + 26;
-/** Height of the stage for a width of 1, and where the feet stand, as a share of it from the bottom. */
+/** Height of the stage for a width of 1, and the line every character stands on, as a share of it from the bottom. */
 export const STAGE_RATIO = HEIGHT / FIGURE.width;
-export const STAGE_FEET = { warrior: 0.15, skin: 0.075 } as const;
+export const STAGE_FEET = 0.075;
+/** The boots end above the bottom of the warrior's picture; he and his gear go down by this much to stand on the line. */
+const WARRIOR_DROP = 0.06;
 
 /** The shadow warrior wearing the loadout layer by layer, on his glowing circle unless the scene has its own floor. */
 export const AvatarStage = memo(function AvatarStage({ loadout, width, label, circle = true }: { loadout: Loadout; width: number; label?: string; circle?: boolean }) {
@@ -35,6 +37,7 @@ export const AvatarStage = memo(function AvatarStage({ loadout, width, label, ci
     <View style={[styles.root, { width, height }]} accessible={Boolean(label)} accessibilityRole={label ? 'image' : undefined} accessibilityLabel={label} pointerEvents="none">
       <Backlight color={glow} width={width} height={height} />
       {circle ? <MagicCircle color={glow} width={width * 0.86} bottom={height * 0.075} /> : null}
+      <View style={[StyleSheet.absoluteFill, { transform: [{ translateY: height * WARRIOR_DROP }] }]}>
       {stageLayers(loadout, 'behind').map((l) => (
         <Layer key={l.item.slug} layer={l} scale={scale} />
       ))}
@@ -42,6 +45,7 @@ export const AvatarStage = memo(function AvatarStage({ loadout, width, label, ci
       {stageLayers(loadout, 'front').map((l) => (
         <Layer key={l.item.slug} layer={l} scale={scale} />
       ))}
+      </View>
       <Particles kind="embers" color={glow} width={width} height={height * 0.9} count={12} />
     </View>
   );

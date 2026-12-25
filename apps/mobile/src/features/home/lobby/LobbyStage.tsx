@@ -8,16 +8,22 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { homeLobbyArt } from '@/assets/uiArt';
-import { AvatarStage, STAGE_FEET, STAGE_RATIO } from '@/components/avatar/AvatarStage';
+import { STAGE_FEET, STAGE_RATIO } from '@/components/avatar/AvatarStage';
 import { useLoop, useMotionAllowed } from '@/components/avatar/motion';
+import { Nameplate } from '@/components/avatar/Nameplate';
+import { PlayerFigure } from '@/components/avatar/PlayerFigure';
+import { StyledName } from '@/components/avatar/StyledName';
 import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
+import { CosmeticBadge } from '@/components/cosmetics/CosmeticVisuals';
 import { Text } from '@/components/ui/AppText';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import type { Loadout } from '@/domain/cosmetics/catalog';
+import type { PlayerLook } from '@/domain/cosmetics/look';
 import { lobbyLayout } from '@/domain/home/lobby';
 import { useMyProfile } from '@/features/account/hooks';
-import { useLoadout, useWallet } from '@/features/cosmetics/hooks';
+import { useWallet } from '@/features/cosmetics/hooks';
+import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
 import { useUnreadNotificationCount } from '@/features/home/hooks';
 import { useMyPlayerCard } from '@/features/progression/hooks';
 import { useAuthSession } from '@/hooks/useAuthSession';
@@ -27,6 +33,9 @@ import { colors, fontSize, fontWeight, gradients, lobby, spacing, tactical } fro
 
 import { GlassBox } from './NeonFrame';
 
+/** The name plate's width in the header: beside the picture and the three buttons on a 360-point phone. */
+const PLATE = 116;
+
 const go = (href: string) => () => router.push(href as Href);
 
 /** The arena with the player's own character on its platform. The top part of Home. */
@@ -35,10 +44,9 @@ export function LobbyStage() {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const at = lobbyLayout(width, height, insets.top);
-  const { loadout, isPending } = useLoadout();
-  const feet = loadout.skin ? STAGE_FEET.skin : STAGE_FEET.warrior;
+  const look = usePlayerCosmetics();
   // The feet are a little above the bottom of the character's own box.
-  const figureHeight = at.figure / (1 - feet);
+  const figureHeight = at.figure / (1 - STAGE_FEET);
   const figureWidth = figureHeight / STAGE_RATIO;
   return (
     <View style={[styles.stage, { height: at.height }]}>
@@ -48,12 +56,12 @@ export function LobbyStage() {
       </View>
       <LinearGradient colors={[lobby.sky, 'rgba(14,11,34,0.55)', 'rgba(14,11,34,0)']} locations={[0, 0.5, 1]} style={[styles.shade, { top: 0, height: Math.max(at.picture.top, 0) + 90 }]} pointerEvents="none" />
       <LinearGradient colors={gradients.fadeToBackground} style={[styles.shade, { bottom: -1, height: Math.round(at.height * 0.24) }]} pointerEvents="none" />
-      {isPending ? null : (
+      {look.isPending ? null : (
         <View style={[styles.abs, { ...edges({ start: at.feet.start - figureWidth / 2 }), top: at.feet.top - at.figure, width: figureWidth, height: figureHeight }]}>
-          <Character loadout={loadout} width={figureWidth} label={isAr ? 'شخصيتك. افتح حسابي' : 'Your character. Open my profile'} />
+          <Character mix={look.mix} figure={look.figure} level={look.level} width={figureWidth} label={isAr ? 'شخصيتك. افتح حسابي' : 'Your character. Open my profile'} />
         </View>
       )}
-      <Header top={insets.top + spacing.sm} loadout={loadout} />
+      <Header top={insets.top + spacing.sm} loadout={look.card} />
       <View style={[styles.abs, styles.actions, edges({ end: spacing.md }), { top: insets.top + 92 }]}>
         <StageButton icon={Swords} label={isAr ? 'تطوير الشخصية' : 'Upgrade'} onPress={go('/profile')} />
         <StageButton icon={ScrollText} label={isAr ? 'المهام اليومية' : 'Daily missions'} onPress={go('/missions')} />
@@ -63,15 +71,15 @@ export function LobbyStage() {
 }
 
 /** Breathes and floats on the platform; the shadow under him answers the float. */
-const Character = memo(function Character({ loadout, width, label }: { loadout: Loadout; width: number; label: string }) {
+const Character = memo(function Character({ mix, figure, level, width, label }: Pick<PlayerLook, 'mix' | 'figure' | 'level'> & { width: number; label: string }) {
   const float = useLoop(2300, useMotionAllowed(), true);
   const body = useAnimatedStyle(() => ({ transform: [{ translateY: -float.value * 5 }, { scaleY: 1 + float.value * 0.012 }] }));
   const shadow = useAnimatedStyle(() => ({ opacity: 0.6 - float.value * 0.2, transform: [{ scaleX: 1 - float.value * 0.1 }] }));
   return (
     <Pressable onPress={go('/profile')} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.fill, pressed && styles.pressed]}>
-      <Animated.View style={[styles.shadow, { left: width * 0.28, width: width * 0.44, bottom: width * STAGE_RATIO * (loadout.skin ? STAGE_FEET.skin : STAGE_FEET.warrior) - 7 }, shadow]} />
+      <Animated.View style={[styles.shadow, { left: width * 0.28, width: width * 0.44, bottom: width * STAGE_RATIO * STAGE_FEET - 7 }, shadow]} />
       <Animated.View style={[styles.body, body]}>
-        <AvatarStage loadout={loadout} width={width} circle={false} />
+        <PlayerFigure look={{ mix, figure, level }} width={width} circle={false} />
       </Animated.View>
     </Pressable>
   );
@@ -99,22 +107,31 @@ function Header({ top, loadout }: { top: number; loadout: Loadout }) {
     <View style={[styles.abs, styles.header, { top }]}>
       <Pressable onPress={go(guest ? '/auth/login' : '/profile')} accessibilityRole="button" accessibilityLabel={guest ? (isAr ? 'سجّل دخول' : 'Sign in') : `${name ?? ''}, ${isAr ? 'حسابي' : 'my profile'}`} style={({ pressed }) => [styles.identity, pressed && styles.pressed]}>
         {!guest && border ? (
-          <AvatarFrame size={44} config={border.previewConfig} slug={border.slug} rarity={border.rarity}>
+          <AvatarFrame size={38} config={border.previewConfig} slug={border.slug} rarity={border.rarity}>
             {photo}
           </AvatarFrame>
         ) : (
           photo
         )}
+        {!guest && card.data ? (
+          <View style={[styles.levelTag, edges({ start: 0 }), { width: border ? 52 : 44 }]} pointerEvents="none">
+            <Text numeric style={styles.level}>{`LV ${card.data.level}`}</Text>
+          </View>
+        ) : null}
         <View style={styles.plate}>
-          <Text style={styles.brand} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
-            MOBA PRO
-          </Text>
+          <View style={styles.playerRow}>
+            <Text style={[styles.brand, styles.shrink]} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
+              MOBA PRO
+            </Text>
+            {guest || !loadout.badge ? null : <CosmeticBadge item={loadout.badge} size={24} />}
+          </View>
           {guest ? (
             <Text style={styles.player} numberOfLines={1}>{isAr ? 'سجّل دخول' : 'Sign in'}</Text>
           ) : name ? (
             <View style={styles.playerRow}>
-              <Text style={[styles.player, styles.shrink]} numberOfLines={1}>{name}</Text>
-              {card.data ? <Text numeric style={styles.level}>{`LV ${card.data.level}`}</Text> : null}
+              <Nameplate item={loadout.nameplate} width={PLATE}>
+                <StyledName name={name} item={loadout.name_style} style={styles.player} />
+              </Nameplate>
             </View>
           ) : (
             <SkeletonBlock width={76} height={14} />
@@ -173,10 +190,12 @@ const styles = StyleSheet.create({
   identity: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 },
   guestFace: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: tactical.goldEdge },
   plate: { flex: 1 },
-  brand: { color: tactical.goldBright, fontSize: 18, lineHeight: 26, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
+  brand: { color: tactical.goldBright, fontSize: 16, lineHeight: 24, fontWeight: fontWeight.black, textAlign: 'left', textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 6 },
   playerRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   player: { color: colors.text, fontSize: 12, fontWeight: fontWeight.bold, textAlign: 'left' },
-  level: { color: lobby.neon, fontSize: 13, fontWeight: fontWeight.black },
+  // Hangs from the picture, so a long name keeps its room.
+  levelTag: { position: 'absolute', bottom: -8, alignItems: 'center' },
+  level: { paddingHorizontal: 6, borderRadius: 4, overflow: 'hidden', backgroundColor: colors.primary, color: colors.text, fontSize: 11, lineHeight: 15, fontWeight: fontWeight.black },
   hud: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   count: { position: 'absolute', top: -4, minWidth: 17, height: 17, borderRadius: 9, paddingHorizontal: 3, backgroundColor: tactical.live, alignItems: 'center', justifyContent: 'center' },
   countText: { color: colors.text, fontSize: 11, lineHeight: 14, fontWeight: fontWeight.black },

@@ -80,11 +80,11 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
         </Pressable>
         <View style={styles.identity}>
           <View style={styles.nameRow}>
-            <Nameplate item={loadout.nameplate}>
+            <Nameplate item={loadout.nameplate} width={badge ? 158 : 190}>
               <StyledName name={displayName} item={loadout.name_style} style={loadout.nameplate ? styles.plated : undefined} />
             </Nameplate>
-            {tier ? <RarityTag rarity={tier} /> : null}
             {badge ? <CosmeticBadge item={badge} size={28} /> : null}
+            {tier ? <RarityTag rarity={tier} /> : null}
           </View>
           {loadout.title ? <TitlePlate item={loadout.title} /> : null}
           {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}

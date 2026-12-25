@@ -53,12 +53,14 @@ describe('evolution stages', () => {
     }
   });
 
-  it('changes the cover, frame and name only, and nothing without a stage', () => {
-    const own = stageLoadout(EVOLUTION_STAGES[0]!);
+  it('fills in the cover, frame and name only, and never hides what the player wears', () => {
+    const { weapon, avatar_border } = stageLoadout(EVOLUTION_STAGES[0]!);
+    const own = { weapon };
     assert.equal(withStageLook(own, null), own);
     const look = withStageLook(own, evolutionStage(10));
     assert.equal(look.weapon, own.weapon);
     for (const type of ['banner', 'avatar_border', 'name_style'] as const) assert.equal(look[type]?.rarity, 'sssr');
+    assert.equal(withStageLook({ avatar_border }, evolutionStage(10)).avatar_border, avatar_border);
   });
 
   it('every stage has its transparent layers, inside the sheet and the canvas', () => {

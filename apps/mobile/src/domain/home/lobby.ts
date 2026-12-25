@@ -5,7 +5,7 @@ const PICTURE = { ratio: 1024 / 768, platformX: 0.676, platformY: 0.7 };
 /** The picture is drawn a little wider than the screen, so the platform is closer to the middle. */
 const ZOOM = 1.2;
 /** Name plate and buttons at the top. */
-const HEADER = 64;
+const HEADER = 74;
 const MIN_HEIGHT = 320;
 const MAX_HEIGHT = 440;
 

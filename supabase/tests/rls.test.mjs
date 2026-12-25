@@ -2093,7 +2093,10 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', P, `select public.purchase_cosmetic_with_coins('${await id('skin-neon')}', 'skin-buy-0001')`);
   check('052: a skin is bought with earned Coins at the server price', (await db.query(`select coins_balance as c from public.wallets where user_id = '${P}'`)).rows[0].c === 3200
     && (await db.query(`select count(*)::int as n from public.user_cosmetics where user_id = '${P}' and cosmetic_type = 'skin'`)).rows[0].n === 1);
-  check('052: all twenty pieces are in the shop', (await db.query(`select count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave1)-'`)).rows[0].n === 20);
+  check('052: all twenty pieces are in the shop', (await db.query(`select count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave1)-' and sort_order < 250`)).rows[0].n === 20);
+  const wave2 = (await db.query(`select type::text as type, count(*)::int as n from public.cosmetic_items where sort_order >= 200 and price_coins > 0 and slug ~ '^(skin|wave[12])-' group by type`)).rows;
+  check('054: ten skins, frames, nameplates and badges', wave2.length === 4 && wave2.every((r) => r.n === 10));
+  check('054: every skin says whose it is', (await db.query(`select count(*)::int as n from public.cosmetic_items where type = 'skin' and preview_config_json->>'gender' in ('male', 'female')`)).rows[0].n === 10);
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
