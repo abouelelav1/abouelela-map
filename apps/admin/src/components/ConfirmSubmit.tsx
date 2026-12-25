@@ -40,7 +40,7 @@ export function ConfirmSubmit({
   return (
     <span role="alertdialog" aria-label={question} className="flex flex-wrap items-center gap-2 rounded-xl border border-danger/40 bg-danger/5 p-2">
       <span className="max-w-xs px-1 text-xs text-red-100">{question}</span>
-      <button type="submit" disabled={pending} className={cx(base, 'h-9 bg-danger text-ink hover:brightness-110')}>
+      <button type="submit" disabled={pending} className={cx(base, 'h-9 bg-danger text-ink hover:bg-primary-hover')}>
         {confirmLabel}
       </button>
       <button type="button" onClick={() => setAsking(false)} className={cx(base, 'h-9 border border-line bg-surface/60')}>
@@ -54,8 +54,8 @@ export function ConfirmSubmit({
 export function SubmitButton({ children, pendingLabel, className, variant = 'primary' }: { children: ReactNode; pendingLabel: string; className?: string; variant?: 'primary' | 'ghost' | 'gold' }) {
   const { pending } = useFormStatus();
   const variants = {
-    primary: 'bg-gradient-to-br from-primary-hover to-primary text-ink shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] hover:brightness-110',
-    gold: 'bg-gradient-to-br from-gold-hi to-gold text-obsidian hover:brightness-105',
+    primary: 'bg-primary text-ink hover:bg-primary-hover',
+    gold: 'bg-gold text-obsidian hover:bg-gold-hi',
     ghost: 'border border-line bg-surface/60 text-ink hover:border-primary/60',
   } as const;
   return (

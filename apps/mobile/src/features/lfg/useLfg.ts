@@ -58,7 +58,7 @@ export function useLfg() {
   const postsQuery = useQuery({
     queryKey: ['lfg', 'posts', userId],
     enabled: Boolean(userId),
-    queryFn: fetchLfgPosts,
+    queryFn: () => fetchLfgPosts(userId),
   });
 
   const teamsQuery = useQuery({
@@ -140,7 +140,7 @@ export function useLfg() {
   const handleClosePost = (postId: string) => {
     showDialog(
       tx({ ar: 'إغلاق الإعلان', en: 'Close post' }),
-      tx({ ar: 'هل تريد إزالة هذا الإعلان من القائمة؟', en: 'Remove this post from the LFG feed?' }),
+      tx({ ar: 'الإعلان هيختفي، واللي مستني ردك هيوصله إنه اتقفل.', en: 'The post disappears and whoever is waiting is told.' }),
       [
         { text: tx({ ar: 'إلغاء', en: 'Cancel' }), style: 'cancel' },
         {

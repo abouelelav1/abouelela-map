@@ -14,10 +14,9 @@ import { LiveSkinStage } from '@/components/avatar/LiveSkinStage';
 import { Nameplate } from '@/components/avatar/Nameplate';
 import { PlayerFigure } from '@/components/avatar/PlayerFigure';
 import { StyledName } from '@/components/avatar/StyledName';
-import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
+import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
 import { CosmeticBadge } from '@/components/cosmetics/CosmeticVisuals';
 import { Text } from '@/components/ui/AppText';
-import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import type { Loadout } from '@/domain/cosmetics/catalog';
 import type { PlayerLook } from '@/domain/cosmetics/look';
@@ -106,18 +105,12 @@ function Header({ top, loadout }: { top: number; loadout: Loadout }) {
       <UserRound size={22} color={colors.goldHighlight} />
     </LinearGradient>
   ) : (
-    <PlayerAvatar name={name ?? ''} path={profile.data?.avatarPath} size={44} ring={[tactical.goldBright, colors.gold, '#B45309']} />
+    <AvatarWithBorder name={name ?? ''} path={profile.data?.avatarPath} size={border ? 38 : 44} border={border} ring={[tactical.goldBright, colors.gold, '#B45309']} />
   );
   return (
     <View style={[styles.abs, styles.header, { top }]}>
       <Pressable onPress={go(guest ? '/auth/login' : '/profile')} accessibilityRole="button" accessibilityLabel={guest ? (isAr ? 'سجّل دخول' : 'Sign in') : `${name ?? ''}, ${isAr ? 'حسابي' : 'my profile'}`} style={({ pressed }) => [styles.identity, pressed && styles.pressed]}>
-        {!guest && border ? (
-          <AvatarFrame size={38} config={border.previewConfig} slug={border.slug} rarity={border.rarity}>
-            {photo}
-          </AvatarFrame>
-        ) : (
-          photo
-        )}
+        {photo}
         {!guest && card.data ? (
           <View style={[styles.levelTag, edges({ start: 0 }), { width: border ? 52 : 44 }]} pointerEvents="none">
             <Text numeric style={styles.level}>{`LV ${card.data.level}`}</Text>

@@ -16,7 +16,7 @@ export interface CounterOptions {
 export async function listCounters(db: SupabaseClient): Promise<Result<CounterRow[]>> {
   const { data, error } = await db
     .from('hero_counters')
-    .select('*')
+    .select('id,hero_id,counter_hero_id,effectiveness,reason,key_skill_ids,recommended_item_ids,mistakes_to_avoid,data_source,game_version_id,is_published,created_at,updated_at')
     .order('hero_id')
     .order('effectiveness', { ascending: false })
     .limit(1000);

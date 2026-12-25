@@ -15,6 +15,7 @@ import { NAME_MAX, hasErrors, normalizeEmail, validateRegister, type FormErrors,
 import { SignUpOtpCard } from '@/features/account/SignUpOtpCard';
 import { finishAuth } from '@/features/account/useAuthRedirect';
 import { useLocale } from '@/hooks/useLocale';
+import { deviceHasRoom } from '@/services/account/deviceService';
 import { getAuthService, toAuthFailure, type AuthErrorCode } from '@/services/auth/authService';
 import { colors, fontSize } from '@/theme';
 
@@ -43,6 +44,10 @@ export default function RegisterScreen() {
     setBusy(true);
     setFailure(null);
     try {
+      if (!(await deviceHasRoom())) {
+        setFailure('device_full');
+        return;
+      }
       const { needsConfirmation } = await auth.signUp({ email: form.email, password: form.password, displayName: form.displayName, locale });
       if (needsConfirmation) setConfirmEmail(normalizeEmail(form.email));
       else finishAuth();

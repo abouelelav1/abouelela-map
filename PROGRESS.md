@@ -630,3 +630,38 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Also in this APK for the first time:** the hardening set up earlier (R8, no cleartext traffic, no device backup, login session in the Keystore). R8 can break a native library, so the APK needs a full try on a phone.
 - **Checked:** all five checks; a real mp4 on the profile and Home in the web build. Not tested on a phone.
 - **Trial build:** the GitHub build ran once from the branch and succeeded in 22 minutes, 156 MB for all processor types, signed with the key kept by Expo. It was before the last small video fix. The file was not opened or installed.
+
+## Account needed, two per phone (2026-12-25, owner decision for closed testing)
+- **`AccountGate`:** the app opens only for a signed-in player. Welcome, sign-in, sign-up and password reset stay open; every other screen and link goes to Welcome. A signed-in player who loses the network stays in. One switch turns it off later: `ACCOUNT_REQUIRED` in `domain/account/gate.ts`.
+- **Two accounts per phone (migration 058):** `claim_device` keeps the first two accounts on a phone and answers `full` to a third; sign-up asks `device_has_room` before it sends an e-mail. Deleting an account frees its place; admins are not counted. The phone is a one-way hash of its Android ID, and the privacy page says so.
+- **Not by IP, on purpose:** mobile networks put many people behind one IP, and a phone's IP changes.
+- **Limits:** if the check cannot reach the server it lets the player in, and a modified app could get around it.
+- **No new APK:** `expo-application` is already inside 1.2.0, so OTA is enough.
+- **Checked:** all five checks; guest, refused sign-up, full phone, sign-out and signed-in in the web build with a stand-in device id. Not tested on a phone, where the real Android ID is read.
+## QA pack: eight fixes (2026-12-25, owner request)
+- **Links:** an empty or unknown address opens Home at once, and a gift notification always leads to the profile.
+- **Profile:** a skeleton until the session and the account are loaded. "Guest" appears only when nobody is signed in.
+- **Counter page header and patch card:** already fixed in PR 72 and 73; checked again, also at 320 dp.
+- **One patch number:** `hooks/useCurrentPatch.ts` (official notes, then the last one seen, then `CURRENT_PATCH_VERSION`). Data collected on an earlier patch carries an "older data" mark; a tap names its patch, so nothing old is passed off as new.
+- **Borders:** `AvatarWithBorder` everywhere. Each border's real opening was measured (`domain/cosmetics/frameFit.ts`), because they differ in size and are not in the middle; a test fails when a shop border has no measurement.
+- **Shop:** a Coins purchase puts the item on at once, on the profile and Home.
+- **Preview tools:** off by default, behind "Developer mode" in Settings (preview channel only). A chosen stage or trial video shows only while it is on.
+- **Checked:** all five checks and the web build with a mocked server. JavaScript only. Not tested on a phone.
+## Dashboard redesign and speed (2026-12-25, owner request)
+- **Region:** `apps/admin/vercel.json` runs the server code in Dublin, next to the database (eu-west-1). Without it Vercel uses Washington by default, and every page makes several calls in a row.
+- **Moving between sections:** a visited page opens again from the browser's memory for two minutes; any save clears it. Next's own client cache is used, so no new library.
+- **Lists:** real pages for the shop (12, 24 or 48), reports, notifications, community, audit log, heroes, items, builds and counters (`lib/paging.ts`, `components/Pager.tsx`). Edit forms are drawn only when opened. `select('*')` is gone from the lists.
+- **Measured** with the same made-up data and 90 ms per database call: the shop page went from 1,931 KB and 10,256 elements to 118 KB and about 530; going back to a visited section from about 700 ms to about 50.
+- **Look:** grouped sidebar (every page is in it, a test checks), path at the top, compact page titles and numbers, matt cards without shadows or blur.
+- **Shop:** search that forgives Arabic spelling, categories, filters, order, cards or table, real pictures (`scripts/make-shop-art.mjs` cuts them from the app's artwork; run it when that changes), and a side panel to add or edit. A refused form keeps what was typed.
+- **Server dot:** asks `/api/health` once a minute while the tab is open.
+- **Checked:** all five checks, both builds, and every shop action in a browser against a fake server. The live dashboard needs the owner's login.
+## Joining a squad from the app (2026-12-25, owner request)
+- **Before:** a "looking for" post led only to the player's card, and joining needed the invite code by hand.
+- **Now:** "apply" on a team's post, "invite" on a player's post, with a few words. The other side gets a notification and a push, sees the name, rank, verified matches and heroes, and answers in `/lfg/requests`. "Accept" puts the player in the team, closes the post, tells whoever was waiting, and shows both the other's in-game ID.
+- **Posts:** two days instead of seven, renewable for a week after they end. Posts already live keep their date.
+- **Server (057, not applied yet; needs the owner's yes):** `lfg_requests`, written only by functions. Verification, minimum matches, team size, captain, blocks, mutes, suspension and 20 requests a day are checked there. Requests are deleted after 60 days.
+- **Merge order:** 057 first, then this. JavaScript only, so it reaches 1.2.0 installs as an update.
+- **Privacy text** says who sees what, and when.
+- **Checked:** all five checks with 29 new database tests; web build in Arabic and English with a mocked server. Not tested on a phone.
+- **Next:** chat, with one "message request" from someone who does not follow you (owner decision 2026-12-25).

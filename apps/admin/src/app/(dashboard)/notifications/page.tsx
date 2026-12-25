@@ -1,13 +1,16 @@
 import { redirect } from 'next/navigation';
 
 import { StatKpiCard, StatusPill } from '@/components/EsportsUi';
+import { Pager } from '@/components/Pager';
 import { sendBroadcastAction } from '@/features/notifications/actions';
 import {
   loadNotificationsDashboard,
+  NOTIFICATIONS_PAGE,
   type NotificationsDashboardData,
 } from '@/features/notifications/dispatcher';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
+import { pageInfo, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export default async function NotificationsAdminPage({
@@ -15,17 +18,15 @@ export default async function NotificationsAdminPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireAdmin();
-  const { locale } = await getI18n();
+  const [, { locale }, db] = await Promise.all([requireAdmin(), getI18n(), createSupabaseServerClient()]);
   const isAr = locale === 'ar';
   const sp = await searchParams;
   const notice = typeof sp.notice === 'string' ? sp.notice : null;
   const error = typeof sp.error === 'string' ? sp.error : null;
 
-  const db = await createSupabaseServerClient();
   if (!db) redirect('/not-configured');
 
-  const loaded = await loadNotificationsDashboard(db);
+  const loaded = await loadNotificationsDashboard(db, parsePage(sp.page));
   if (!loaded.ok) {
     return (
       <div className="card p-6 text-sm text-danger">
@@ -39,13 +40,12 @@ export default async function NotificationsAdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="card-highlight flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="page-head">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">MOBA PRO PUSH ENGINE</p>
-          <h1 className="font-display mt-1 text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? 'مركز الإشعارات اللحظية والبث العام' : 'Push Notifications & Broadcast Center'}
           </h1>
-          <p className="mt-1 text-sm text-purple-100/90">
+          <p className="mt-1 text-sm text-muted">
             {isAr
               ? 'يتم إرسال إشعارات تلقائية عند قبول التوثيق وتوليد جداول البطولات والرد على الدعم، ويمكنك إرسال إعلان فوري من هنا.'
               : 'Automatic alerts trigger on verification, brackets, matches & support replies — plus instant announcements below.'}
@@ -90,11 +90,11 @@ export default async function NotificationsAdminPage({
         />
       </section>
 
-      <section className="card p-6">
-        <h2 className="font-display text-lg font-bold text-ink">
+      <details className="card" open={error !== null}>
+        <summary className="cursor-pointer px-5 py-4 font-bold text-ink">
           {isAr ? '+ إرسال إعلان أو إشعار فوري' : '+ Send Announcement / Test Push'}
-        </h2>
-        <form action={sendBroadcastAction} className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        </summary>
+        <form action={sendBroadcastAction} className="grid grid-cols-1 gap-4 px-5 pb-5 md:grid-cols-2">
           <div>
             <label className="mb-1 block text-xs font-semibold text-muted">
               {isAr ? 'الجمهور المستهدف' : 'Target Audience'}
@@ -173,7 +173,7 @@ export default async function NotificationsAdminPage({
             </button>
           </div>
         </form>
-      </section>
+      </details>
 
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-ink">
@@ -206,6 +206,7 @@ export default async function NotificationsAdminPage({
             ))}
           </div>
         )}
+        <Pager info={pageInfo(totalSentCount, dashboard.page, NOTIFICATIONS_PAGE)} isAr={isAr} noun={['إشعار', 'notifications']} hrefFor={(p) => withPage('/notifications', {}, p)} />
       </section>
     </div>
   );

@@ -1,5 +1,4 @@
-import { Image } from 'expo-image';
-import { Camera, UserRound } from 'lucide-react-native';
+import { Camera } from 'lucide-react-native';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Nameplate } from '@/components/avatar/Nameplate';
@@ -9,7 +8,7 @@ import type { CosmeticRarity } from '@abouelela/shared';
 import type { Loadout } from '@/domain/cosmetics/catalog';
 import { absoluteFillObject, colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
-import { AvatarFrame } from './AvatarFrame';
+import { AvatarWithBorder } from './AvatarWithBorder';
 import { BannerArt, CosmeticBadge, RarityTag, ThemeBackdrop, TitlePlate } from './CosmeticVisuals';
 
 interface PlayerCardProps {
@@ -18,9 +17,9 @@ interface PlayerCardProps {
   loadout: Loadout;
   /** Highlights that the card shows try-on items that are not owned yet. */
   previewLabel?: string | null;
-  initials?: string;
-  /** Public URL of the player's photo. */
-  avatarUri?: string | null;
+  guest?: boolean;
+  /** Storage path of the player's photo. */
+  avatarPath?: string | null;
   /** Makes the avatar tappable (change photo) and shows a camera badge. */
   onAvatarPress?: () => void;
   avatarBusy?: boolean;
@@ -32,7 +31,7 @@ interface PlayerCardProps {
 }
 
 /** Profile hero card rendering the full cosmetic loadout: theme, banner, frame, title, badges. */
-export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initials, avatarUri, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
+export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest, avatarPath, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
   const badge = loadout.badge;
   // Moving covers fill the whole card; still banners keep their strip.
   const living = Boolean(loadout.banner?.previewConfig.particles);
@@ -56,22 +55,13 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, initi
           accessibilityRole={onAvatarPress ? 'button' : undefined}
           accessibilityLabel={avatarA11yLabel}
         >
-          <AvatarFrame size={84} config={loadout.avatar_border?.previewConfig} slug={loadout.avatar_border?.slug} rarity={loadout.avatar_border?.rarity}>
-            {avatarUri ? (
-              <Image source={{ uri: avatarUri }} style={styles.photo} contentFit="cover" transition={200} accessible={false} />
-            ) : initials ? (
-              <Text numeric={!/[\u0600-\u06FF]/.test(initials)} style={styles.initials}>
-                {initials}
-              </Text>
-            ) : (
-              <UserRound size={40} color={colors.textSecondary} />
-            )}
+          <AvatarWithBorder name={guest ? null : displayName} path={avatarPath} size={84} border={loadout.avatar_border}>
             {avatarBusy ? (
               <View style={styles.busy}>
                 <ActivityIndicator color={colors.goldHighlight} />
               </View>
             ) : null}
-          </AvatarFrame>
+          </AvatarWithBorder>
           {onAvatarPress ? (
             <View style={styles.camera} pointerEvents="none">
               <Camera size={14} color={colors.background} />
@@ -111,14 +101,12 @@ const styles = StyleSheet.create({
   },
   previewText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   body: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, marginTop: -48 },
-  avatarWrap: { marginStart: -12 },
+  avatarWrap: { marginEnd: spacing.sm, marginStart: -12 },
   identity: { flex: 1, gap: spacing.xs, paddingBottom: spacing.sm },
   nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   plated: { fontSize: fontSize.md, textAlign: 'center' },
   subtitle: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'left' },
   power: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },
-  initials: { color: colors.text, fontSize: 30, fontWeight: fontWeight.bold },
-  photo: { width: '100%', height: '100%' },
   busy: { ...absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(9,9,15,0.55)' },
   camera: {
     position: 'absolute',

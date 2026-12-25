@@ -11,11 +11,10 @@ import { GEAR_TYPES } from '@abouelela/shared';
 
 import { AvatarStage } from '@/components/avatar/AvatarStage';
 import { StyledName } from '@/components/avatar/StyledName';
-import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
+import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
 import { usePlayerLoadout } from '@/features/cosmetics/hooks';
 import { RarityTag } from '@/components/cosmetics/CosmeticVisuals';
 import { warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
-import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -108,13 +107,7 @@ export default function PlayerCardScreen() {
               <Animated.View entering={FadeInDown.duration(260)}>
                 <GradientCard variant="highlight" glow contentStyle={styles.hero}>
                   <View style={styles.avatarWrap}>
-                    {worn.avatar_border ? (
-                      <AvatarFrame size={92} config={worn.avatar_border.previewConfig} slug={worn.avatar_border.slug} rarity={worn.avatar_border.rarity}>
-                        <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} />
-                      </AvatarFrame>
-                    ) : (
-                      <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} ring={[tactical.goldBright, colors.gold, '#B45309']} />
-                    )}
+                    <AvatarWithBorder name={c.displayName} path={extras.data?.avatarPath} size={92} border={worn.avatar_border} ring={[tactical.goldBright, colors.gold, '#B45309']} />
                     <LinearGradient colors={gradients.gold} style={[styles.levelPill, shadow.card]}>
                       <Text numeric style={styles.levelText}>
                         LV {c.level}

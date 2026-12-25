@@ -22,6 +22,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { GameDataProvider } from '@/db';
 import { DialogHost } from '@/components/ui/DialogHost';
 import { OtaUpdateBanner } from '@/components/ui/OtaUpdateBanner';
+import { AccountGate } from '@/features/account/AccountGate';
 import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
 import { CrashScreen } from '@/features/system/CrashScreen';
 import { MissionGuideBar } from '@/features/missions/MissionGuideBar';
@@ -68,6 +69,7 @@ function RootStack() {
       <Stack.Screen name="teams/index" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="teams/[id]" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="lfg/index" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="lfg/requests" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="missions/index" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="leaderboard/index" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="achievements/index" options={{ animation: 'slide_from_right' }} />
@@ -143,6 +145,7 @@ function RootLayout() {
               <AnalyticsBridge />
               <GameDataProvider>
                 <RootStack />
+                <AccountGate />
               </GameDataProvider>
               <MissionGuideBar />
               <OtaUpdateBanner />

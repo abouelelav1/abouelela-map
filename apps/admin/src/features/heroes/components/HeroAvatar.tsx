@@ -26,7 +26,7 @@ export function HeroAvatar({ name, role, size = 'md' }: { name: string; role: He
     <span
       aria-hidden
       className={cx(
-        'ltr-term inline-flex shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-gradient-to-br font-display font-bold text-ink shadow-[0_0_18px_-8px_rgb(124_58_237/0.9)]',
+        'ltr-term inline-flex shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-gradient-to-br font-display font-bold text-ink',
         ROLE_GRADIENT[role ?? 'mage'],
         size === 'lg' ? 'size-16 text-2xl' : 'size-10 text-sm',
       )}

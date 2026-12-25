@@ -51,7 +51,7 @@ export default async function SharedPage({ params }: { params: Params }) {
         <p className="font-display text-lg font-bold tracking-wide">MOBA PRO</p>
       </div>
       <div className="card w-full overflow-hidden">
-        {picture ? <img src={picture} alt="" className="aspect-video w-full object-cover" /> : null}
+        {picture ? <img loading="lazy" decoding="async" src={picture} alt="" className="aspect-video w-full object-cover" /> : null}
         <div className="space-y-2 p-6">
           <h1 className="text-2xl font-extrabold text-ink">{thing.title}</h1>
           <p className="leading-7 text-muted">{thing.text}</p>

@@ -13,6 +13,7 @@ export type AuthErrorCode =
   | 'same_password'
   | 'otp_invalid'
   | 'email_send_failed'
+  | 'device_full'
   | 'unknown';
 
 export class AuthFailure extends Error {

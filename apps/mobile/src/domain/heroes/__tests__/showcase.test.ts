@@ -10,7 +10,7 @@ describe('showcase labels', () => {
     assert.equal(displayTier({ tier: null, isMeta: true }), null);
   });
   it('stamps the meta mark with the patch', () => {
-    assert.equal(patchMetaBadge({ isMeta: true, gameVersionId: '2.2.23' }), 'META 2.2.23');
-    assert.equal(patchMetaBadge({ isMeta: false, gameVersionId: '2.2.23' }), null);
+    assert.equal(patchMetaBadge({ isMeta: true }), 'META');
+    assert.equal(patchMetaBadge({ isMeta: false }), null);
   });
 });

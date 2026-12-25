@@ -3,9 +3,8 @@ import { FlashList } from '@shopify/flash-list';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
-import { ArrowLeft, ArrowRight, Check, RotateCcw, UserRound } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react-native';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Image } from 'expo-image';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +15,7 @@ import { Nameplate } from '@/components/avatar/Nameplate';
 import { PlayerFigure } from '@/components/avatar/PlayerFigure';
 import { STAGE_RATIO } from '@/components/avatar/AvatarStage';
 import { StyledName } from '@/components/avatar/StyledName';
-import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
+import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
 import { BannerArt, CosmeticBadge, ThemeBackdrop, TitlePlate } from '@/components/cosmetics/CosmeticVisuals';
 import { CoinsPill } from '@/components/cosmetics/WalletPills';
 import { Text } from '@/components/ui/AppText';
@@ -28,7 +27,6 @@ import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { adOffer, canBuy, cosmeticName, itemState } from '@/domain/cosmetics/catalog';
-import { initialsOf } from '@/domain/account/avatar';
 import { SHOP_TABS, shopItems, shopStep, type GenderFilter, type ShopTab } from '@/domain/cosmetics/look';
 import { useMyProfile } from '@/features/account/hooks';
 import { CosmeticTile } from '@/features/cosmetics/CosmeticTile';
@@ -38,7 +36,6 @@ import { useAuthSession } from '@/hooks/useAuthSession';
 import { useLocale } from '@/hooks/useLocale';
 import { isRTL } from '@/lib/rtl';
 import { CosmeticsError } from '@/repositories';
-import { avatarUrlFor } from '@/services/account/avatarService';
 import { getAdsService } from '@/services/ads';
 import { analytics } from '@/services/analytics';
 import { getBillingService } from '@/services/billing';
@@ -110,8 +107,8 @@ export default function StyleShopScreen() {
     purchase.mutate(item, {
       onSuccess: (outcome) => {
         if (outcome === 'cancelled') return;
-        if (outcome === 'unlocked' || outcome === 'verifying') {
-          setFeedback({ tone: 'success', text: t(outcome === 'unlocked' ? 'cosmetics.purchaseDone' : 'cosmetics.purchaseVerifying') });
+        if (outcome === 'worn' || outcome === 'unlocked' || outcome === 'verifying') {
+          setFeedback({ tone: 'success', text: t(outcome === 'worn' ? 'cosmetics.purchaseWorn' : outcome === 'unlocked' ? 'cosmetics.purchaseDone' : 'cosmetics.purchaseVerifying') });
           buzz(Haptics.NotificationFeedbackType.Success);
           return;
         }
@@ -264,7 +261,6 @@ function LivePreview({ onReset }: { onReset?: () => void }) {
   // Small phones keep room for the list.
   const tall = Math.round(Math.min(208, Math.max(150, height * 0.25)));
   const name = userId ? (profile.data?.displayName ?? t('profile.player')) : t('profile.guest');
-  const photo = userId ? avatarUrlFor(profile.data?.avatarPath) : null;
   return (
     <ChamferBox corners={look.hasPreview ? colors.goldHighlight : tactical.goldEdge} style={[styles.stage, { height: tall }]}>
       <View style={styles.stageBack}>
@@ -280,9 +276,7 @@ function LivePreview({ onReset }: { onReset?: () => void }) {
         <PlayerFigure look={look} width={(tall - 14) / STAGE_RATIO} label={t('cosmetics.livePreview')} />
       )}
       <View style={styles.identity}>
-        <AvatarFrame size={58} config={card.avatar_border?.previewConfig} slug={card.avatar_border?.slug} rarity={card.avatar_border?.rarity}>
-          {photo ? <Image source={{ uri: photo }} style={styles.photo} contentFit="cover" accessible={false} /> : userId ? <Text style={styles.initials}>{initialsOf(name)}</Text> : <UserRound size={28} color={colors.textSecondary} />}
-        </AvatarFrame>
+        <AvatarWithBorder name={userId ? name : null} path={userId ? profile.data?.avatarPath : null} size={58} border={card.avatar_border} />
         <View style={styles.nameRow}>
           <Nameplate item={card.nameplate} width={136}>
             <StyledName name={name} item={card.name_style} style={styles.name} />
@@ -316,8 +310,6 @@ const styles = StyleSheet.create({
   identity: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   name: { fontSize: fontSize.sm, textAlign: 'center' },
-  initials: { color: colors.text, fontSize: fontSize.lg, fontWeight: fontWeight.black },
-  photo: { width: '100%', height: '100%' },
   hint: { color: colors.textSecondary, fontSize: fontSize.xs, textAlign: 'center' },
   reset: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24 },
   resetText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },

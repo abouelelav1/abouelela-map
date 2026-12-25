@@ -59,11 +59,11 @@ export function ItemForm({ mode, initialValues, updatedAt, gameVersions, locale,
 
       <ItemFields values={state.values} errors={state.errors} mode={mode} gameVersions={gameVersions} locale={locale} t={t} />
 
-      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-line bg-obsidian/90 px-4 py-3 backdrop-blur">
+      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-line bg-obsidian/90 px-4 py-3">
         <button
           type="submit"
           disabled={pending || gameVersions.length === 0}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-primary-hover to-primary px-6 text-sm font-bold shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-bold transition hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
         >
           <Save aria-hidden className="size-4" />
           {mode === 'create' ? (pending ? t.items.creating : t.items.create) : pending ? t.forms.saving : t.forms.save}

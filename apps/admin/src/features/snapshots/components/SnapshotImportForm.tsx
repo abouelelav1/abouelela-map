@@ -92,7 +92,7 @@ export function SnapshotImportForm({ t }: { t: SnapshotFormText }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-gold-hi to-gold px-6 text-sm font-bold text-obsidian transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-gold px-6 text-sm font-bold text-obsidian transition hover:bg-gold-hi disabled:cursor-wait disabled:opacity-60"
         >
           <Upload aria-hidden className="size-4" />
           {pending ? t.snapshots.publishing : t.snapshots.publishButton}

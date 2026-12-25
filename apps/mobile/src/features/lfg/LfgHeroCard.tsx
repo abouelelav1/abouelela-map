@@ -54,7 +54,7 @@ export function LfgHeroCard({ c }: { c: LfgController }) {
         </View>
       ) : (
         <GradientButton
-          label={isAr ? '+ نشر إعلان بحث جديد' : '+ Publish New LFG Post'}
+          label={isAr ? 'انزل إعلان جديد' : '+ Publish New LFG Post'}
           variant="gold"
           onPress={() => setModalOpen(true)}
         />

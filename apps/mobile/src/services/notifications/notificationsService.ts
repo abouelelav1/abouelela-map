@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 import {
   isValidExpoPushToken,
-  sanitizeNotificationRoute,
+  notificationRoute,
   type InAppNotificationItem,
   type NotificationKind,
   type NotificationLocalized,
@@ -26,7 +26,7 @@ function toNotificationItem(row: Record<string, unknown>): InAppNotificationItem
     kind: String(row.kind ?? 'announcement') as NotificationKind,
     title: asLocalized(row.title),
     body: asLocalized(row.body),
-    route: sanitizeNotificationRoute(row.route ? String(row.route) : null),
+    route: notificationRoute(row.kind, row.route ? String(row.route) : null),
     readAt: row.read_at ? String(row.read_at) : null,
     pushSentAt: row.push_sent_at ? String(row.push_sent_at) : null,
     createdAt: String(row.created_at ?? ''),

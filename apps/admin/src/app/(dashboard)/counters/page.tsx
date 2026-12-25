@@ -2,6 +2,8 @@ import { ArrowRight, Trash2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { LazyDetails } from '@/components/LazyDetails';
+import { Pager } from '@/components/Pager';
 import { ConfirmSubmit } from '@/components/ConfirmSubmit';
 import { FormSection, Select } from '@/components/form';
 import { Banner, EmptyState, ErrorState, PageHeader, Pill, StatusBadge } from '@/components/states';
@@ -12,6 +14,7 @@ import { getCounterOptions, listCounters } from '@/features/counters/repository'
 import { requireAdmin } from '@/lib/auth/session';
 import { DB_ERRORS, type DbError } from '@/lib/db/errors';
 import { getI18n } from '@/lib/i18n/server';
+import { paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,6 +61,7 @@ export default async function CountersPage({ searchParams }: { searchParams: Pro
   const heroMap = new Map(options.heroes.map((h) => [h.id, h.name[locale]]));
   const defaultVersion = options.gameVersions.find((v) => v.isCurrent)?.id ?? options.gameVersions[0]?.id ?? '';
   const filtered = filterCounters(countersRes.data, filters);
+  const paged = paginate(filtered, parsePage(params.page), 20);
   const formText = {
     counters: t.counters,
     forms: t.forms,
@@ -89,7 +93,7 @@ export default async function CountersPage({ searchParams }: { searchParams: Pro
             ))}
           </Select>
         </label>
-        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
           {t.counters.apply}
         </button>
         {filters.heroId ? (
@@ -118,7 +122,7 @@ export default async function CountersPage({ searchParams }: { searchParams: Pro
             <span className="font-display text-base font-bold text-ink">{filtered.length}</span> {t.counters.results}
           </p>
           <ul className="flex flex-col gap-3">
-            {filtered.map((c) => {
+            {paged.rows.map((c) => {
               const targetName = heroMap.get(c.hero_id) ?? c.hero_id;
               const counterName = heroMap.get(c.counter_hero_id) ?? c.counter_hero_id;
               return (
@@ -154,8 +158,7 @@ export default async function CountersPage({ searchParams }: { searchParams: Pro
                     </p>
                   ) : null}
 
-                  <details className="rounded-xl border border-line/70 bg-obsidian/40 p-3">
-                    <summary className="cursor-pointer text-xs font-bold text-violet-300 hover:underline">{t.counters.edit}</summary>
+                  <LazyDetails className="rounded-lg border border-line bg-obsidian/40 p-3" summary={t.counters.edit} summaryClassName="cursor-pointer text-xs font-bold text-violet-300 hover:underline">
                     <div className="mt-4">
                       <CounterFormCard
                         mode="edit"
@@ -168,11 +171,12 @@ export default async function CountersPage({ searchParams }: { searchParams: Pro
                         idPrefix={`edit_${c.id}_`}
                       />
                     </div>
-                  </details>
+                  </LazyDetails>
                 </li>
               );
             })}
           </ul>
+          <Pager info={paged} isAr={locale === 'ar'} noun={['كاونتر', 'counters']} hrefFor={(p) => withPage('/counters', { hero: filters.heroId }, p)} />
         </section>
       )}
     </div>

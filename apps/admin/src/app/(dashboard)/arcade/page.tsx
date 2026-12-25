@@ -46,9 +46,9 @@ export default async function ArcadeAdminPage({ searchParams }: { searchParams: 
 
   return (
     <div className="space-y-6">
-      <div className="card-highlight p-6">
-        <h1 className="font-display text-2xl font-bold text-white">{tr(['ساحة الألعاب', 'Games arena'])}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{tr(['ساحة الألعاب', 'Games arena'])}</h1>
+        <p className="mt-1 text-sm text-muted">
           {tr([
             `اللاعب اللي بياخد كل جوايز اليوم بيكسب حوالي ${daily} كوين. كل حاجة بالكوينز في المتجر سعرها ${shopCoins}، يعني يشتريها كلها في ${days} يوم.`,
             `A player who takes every prize earns about ${daily} Coins a day. Everything sold for Coins costs ${shopCoins}, so they own it all in ${days} days.`,

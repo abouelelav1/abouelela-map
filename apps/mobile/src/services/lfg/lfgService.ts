@@ -9,6 +9,7 @@ import {
   type LfgPostItem,
   type LfgRank,
 } from '@/domain/lfg/rules';
+import { renewableSince } from '@/domain/lfg/requests';
 import { getSupabaseClient } from '@/lib/supabase';
 import { fetchPlayerNames } from '@/services/players/playerNames';
 
@@ -25,7 +26,8 @@ export interface CaptainTeamChoice {
   tag: string;
 }
 
-export async function fetchLfgPosts(): Promise<LfgPostItem[]> {
+/** Live posts, and the player's own ended ones that he can still renew (his come first). */
+export async function fetchLfgPosts(userId: string | null): Promise<LfgPostItem[]> {
   const supabase = getSupabaseClient();
   if (!supabase) return [];
 
@@ -34,7 +36,7 @@ export async function fetchLfgPosts(): Promise<LfgPostItem[]> {
     .from('lfg_posts')
     .select('id,user_id,kind,team_id,roles,rank,server_id,total_matches,min_total_matches,languages,note,expires_at,created_at')
     .is('deleted_at', null)
-    .gt('expires_at', nowIso)
+    .or(userId ? `expires_at.gt.${nowIso},and(user_id.eq.${userId},expires_at.gt.${renewableSince()})` : `expires_at.gt.${nowIso}`)
     .order('created_at', { ascending: false })
     .limit(60);
 
@@ -56,6 +58,7 @@ export async function fetchLfgPosts(): Promise<LfgPostItem[]> {
     ((teamsRes.data ?? []) as { id: string; name: string; tag: string }[]).map((t) => [t.id, t]),
   );
 
+  rows.sort((a, b) => Number(b.user_id === userId) - Number(a.user_id === userId));
   return rows.map((r) => {
     const uid = String(r.user_id);
     const tid = r.team_id ? String(r.team_id) : null;

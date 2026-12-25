@@ -25,8 +25,8 @@ export function LfgFilters({ c }: { c: LfgController }) {
         {(
           [
             { key: 'all', ar: 'الكل', en: 'All' },
-            { key: 'player_looking_for_team', ar: 'لاعب يبحث عن فريق', en: 'Players LFT' },
-            { key: 'team_looking_for_player', ar: 'فريق يبحث عن لاعب', en: 'Teams LFP' },
+            { key: 'player_looking_for_team', ar: 'لاعب عايز تيم', en: 'Players LFT' },
+            { key: 'team_looking_for_player', ar: 'تيم عايز لاعب', en: 'Teams LFP' },
           ] as const
         ).map((item) => {
           const active = kindFilter === item.key;

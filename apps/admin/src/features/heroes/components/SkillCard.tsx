@@ -120,7 +120,7 @@ export function SkillCard({
 
           {!readOnly ? (
             <div className="flex justify-end">
-              <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">
+              <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold transition hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60">
                 <Save aria-hidden className="size-4" />
                 {pending ? t.forms.saving : t.skills.save}
               </button>

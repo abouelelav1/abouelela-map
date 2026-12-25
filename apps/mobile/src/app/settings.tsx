@@ -18,6 +18,7 @@ import { useAuthSession } from '@/hooks/useAuthSession';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { useLocale } from '@/hooks/useLocale';
 import { confirmAction } from '@/lib/confirm';
+import { previewToolsAllowed } from '@/lib/previewTools';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 /** Settings (opened from the gear on Profile): language, offline data, account, notifications, about, sign out. */
@@ -29,6 +30,8 @@ export default function SettingsScreen() {
   const signOut = useSignOut();
   const lite = useSettingsStore((s) => s.liteEffects);
   const setLite = useSettingsStore((s) => s.setLiteEffects);
+  const dev = useSettingsStore((s) => s.devMode);
+  const setDev = useSettingsStore((s) => s.setDevMode);
   const version = Constants.expoConfig?.version ?? '1.0.0';
 
   const onSignOut = async () => {
@@ -66,6 +69,18 @@ export default function SettingsScreen() {
               <Switch value={lite} onValueChange={setLite} accessibilityLabel={isAr ? 'تأثيرات خفيفة' : 'Light effects'} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={colors.text} />
             </View>
           </GradientCard>
+
+          {previewToolsAllowed ? (
+            <GradientCard contentStyle={styles.card}>
+              <View style={styles.between}>
+                <View style={styles.grow}>
+                  <Text style={styles.label}>{isAr ? 'وضع المطور' : 'Developer mode'}</Text>
+                  <Text style={styles.muted}>{isAr ? 'يظهر أدوات تجربة السكنات والمراحل والترقيات في "حسابي". مش موجود في النسخة العامة.' : 'Shows the skin, stage and upgrade tools on your profile. Not in the public release.'}</Text>
+                </View>
+                <Switch value={dev} onValueChange={setDev} accessibilityLabel={isAr ? 'وضع المطور' : 'Developer mode'} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={colors.text} />
+              </View>
+            </GradientCard>
+          ) : null}
 
           {userId ? (
             <View style={styles.links}>
