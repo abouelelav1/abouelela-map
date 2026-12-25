@@ -129,8 +129,8 @@ function MatchCard({ row, heroes, tr, open }: { row: MatchRow; heroes: Hero[]; t
               <>
                 <p className="text-sm font-bold text-ink">
                   {tr(['الفايز: ', 'Winner: '])}
-                  {row.play.winner === 'unknown' ? tr(['مش معروف', 'unknown']) : row.draft[row.play.winner].team || tr(row.play.winner === 'blue' ? ['الأزرق', 'blue'] : ['الأحمر', 'red'])}
-                  {row.play.kills.blue !== null && row.play.kills.red !== null ? <bdi dir="ltr"> · {row.play.kills.blue} : {row.play.kills.red}</bdi> : null}
+                  <bdi>{row.play.winner === 'unknown' ? tr(['مش معروف', 'unknown']) : row.draft[row.play.winner].team || tr(row.play.winner === 'blue' ? ['الأزرق', 'blue'] : ['الأحمر', 'red'])}</bdi>
+                  {row.play.kills.blue !== null && row.play.kills.red !== null ? tr([` · الكيلات: الأزرق ${row.play.kills.blue}، الأحمر ${row.play.kills.red}`, ` · Kills: blue ${row.play.kills.blue}, red ${row.play.kills.red}`]) : null}
                 </p>
                 <ol className="space-y-3">
                   {row.play.moments.map((m, i) => (
