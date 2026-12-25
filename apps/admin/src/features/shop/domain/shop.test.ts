@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { priceKindOf, validateShopItem, type ShopItemInput } from './shop';
+import { mergeLook, priceKindOf, validateShopItem, type ShopItemInput } from './shop';
 
 const base: ShopItemInput = {
-  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300, adViews: 0,
+  slug: 'Nile-Gold', type: 'avatar_border', nameAr: 'ذهب النيل', nameEn: 'Nile Gold', rarity: 'epic', priceKind: 'coins', price: 300, unlockKind: '', layerUrl: '', adViews: 0,
   sortOrder: 60, stops: ['#FDE68A', '#B45309', '', ''], glow: '#FBBF24', textColor: '', ornament: 'crown', icon: '', animated: true,
 };
 const error = (patch: Partial<ShopItemInput>) => {
@@ -38,12 +38,28 @@ describe('admin shop domain', () => {
   it('rejects bad fields with stable codes', () => {
     assert.equal(error({ slug: 'no spaces' }), 'bad_slug');
     assert.equal(error({ nameAr: 'ا' }), 'bad_name');
-    assert.equal(error({ type: 'weapon' }), 'bad_type');
-    assert.equal(error({ rarity: 'common' }), 'bad_rarity');
+    assert.equal(error({ type: 'pet' }), 'bad_type');
+    assert.equal(error({ rarity: 'secret' }), 'bad_rarity');
     assert.equal(error({ stops: ['red', '#FFFFFF'] }), 'bad_color');
     assert.equal(error({ stops: ['#FFFFFF'] }), 'bad_stops');
     assert.equal(error({ icon: 'a b' }), 'bad_icon');
     assert.equal(error({ sortOrder: -1 }), 'bad_sort_order');
+  });
+
+  it('opens an item by progress instead of a price', () => {
+    const item = validateShopItem({ ...base, type: 'helmet', priceKind: 'progress', price: 12, unlockKind: 'level' });
+    assert.ok(item.ok);
+    assert.deepEqual([item.data.priceCoins, item.data.priceEgp, item.data.unlock], [null, null, { kind: 'level', value: 12 }]);
+    assert.equal(error({ priceKind: 'progress', price: 12, unlockKind: 'luck' }), 'bad_unlock');
+    assert.equal(error({ priceKind: 'progress', price: 0, unlockKind: 'level' }), 'bad_unlock');
+    assert.equal(priceKindOf({ price_coins: null, price_egp: null, unlock: { kind: 'level', value: 12 } }), 'progress');
+  });
+
+  it('keeps the picture and movement the form does not show', () => {
+    const kept = mergeLook({ art: 'helmet-epic', particles: 'embers', glow: '#FFFFFF', animated: true }, { stops: ['#111111', '#222222'] });
+    assert.deepEqual(kept, { art: 'helmet-epic', particles: 'embers', stops: ['#111111', '#222222'] });
+    assert.equal(error({ layerUrl: 'http://x.y/a.webp' }), 'bad_layer');
+    assert.equal(error({ layerUrl: 'https://x.y/a.webp' }), null);
   });
 
   it('titles need a text colour instead of a gradient', () => {

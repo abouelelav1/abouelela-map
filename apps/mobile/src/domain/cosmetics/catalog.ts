@@ -1,20 +1,25 @@
 import {
   COSMETIC_TYPES,
+  EQUIPMENT_SLOTS,
   type CosmeticItem,
   type CosmeticRarity,
   type CosmeticType,
+  type EquipmentSlot,
   type Locale,
   type OwnedCosmetic,
+  type UnlockKind,
 } from '@abouelela/shared';
 
-export const RARITY_ORDER: Record<CosmeticRarity, number> = { rare: 0, epic: 1, legendary: 2, mythic: 3 };
+export const RARITY_ORDER: Record<CosmeticRarity, number> = { common: 0, rare: 1, epic: 2, legendary: 3, mythic: 4, sssr: 5 };
 
 /** Display colours per rarity (frames of shop tiles, rarity tags). */
 export const RARITY_COLORS: Record<CosmeticRarity, { stops: [string, string]; text: string }> = {
+  common: { stops: ['#94A3B8', '#334155'], text: '#CBD5E1' },
   rare: { stops: ['#38BDF8', '#1E3A8A'], text: '#7DD3FC' },
   epic: { stops: ['#A855F7', '#4C1D95'], text: '#D8B4FE' },
   legendary: { stops: ['#F97316', '#7C2D12'], text: '#FDBA74' },
-  mythic: { stops: ['#FBBF24', '#92400E'], text: '#FDE68A' },
+  mythic: { stops: ['#F43F5E', '#7F1D1D'], text: '#FDA4AF' },
+  sssr: { stops: ['#FBBF24', '#EA580C'], text: '#FDE68A' },
 };
 
 export const cosmeticName = (item: Pick<CosmeticItem, 'nameAr' | 'nameEn'>, locale: Locale) =>
@@ -104,3 +109,59 @@ export function levelFromXp(xp: number): { level: number; progress: number; next
   const into = level === 100 ? per : Math.max(0, xp) % per;
   return { level, progress: into / per, nextAt: level === 100 ? xp : level * per };
 }
+
+// ---- the shadow warrior ----
+
+export type UnlockProgress = Record<UnlockKind, number>;
+export type ItemState =
+  | { kind: 'equipped' }
+  | { kind: 'owned' }
+  /** Reached: the player can take it now. */
+  | { kind: 'ready' }
+  | { kind: 'locked'; have: number; need: number; by: UnlockKind }
+  | { kind: 'coins'; price: number; have: number }
+  /** Google Play price or event prize: handled in the shop. */
+  | { kind: 'shop' };
+
+const holds = (o: OwnedCosmetic, item: Pick<CosmeticItem, 'id' | 'slug'>) => o.cosmeticId === item.id || o.cosmeticId === item.slug;
+
+export function itemState(item: CosmeticItem, context: { owned: readonly OwnedCosmetic[]; progress: UnlockProgress | null; coins: number }): ItemState {
+  const mine = context.owned.find((o) => holds(o, item));
+  if (mine) return { kind: mine.isEquipped ? 'equipped' : 'owned' };
+  if (item.unlock) {
+    const have = context.progress?.[item.unlock.kind] ?? 0;
+    return have >= item.unlock.value ? { kind: 'ready' } : { kind: 'locked', have, need: item.unlock.value, by: item.unlock.kind };
+  }
+  return item.priceCoins !== null ? { kind: 'coins', price: item.priceCoins, have: context.coins } : { kind: 'shop' };
+}
+
+const share = (s: ItemState) => (s.kind === 'ready' ? 1 : s.kind === 'locked' ? s.have / s.need : s.kind === 'coins' ? Math.min(0.99, s.have / s.price) : -1);
+/** The reward to show first: one that can be taken, or else the closest. Coins are a choice, not a goal, so they never show here. */
+export function nextReward(items: readonly CosmeticItem[], stateOf: (i: CosmeticItem) => ItemState): { item: CosmeticItem; state: ItemState } | null {
+  return items
+    .map((item) => ({ item, state: stateOf(item) }))
+    .filter((x) => x.state.kind === 'ready' || x.state.kind === 'locked')
+    .sort((a, b) => share(b.state) - share(a.state) || RARITY_ORDER[a.item.rarity] - RARITY_ORDER[b.item.rarity])[0] ?? null;
+}
+
+/** The short list on the profile: take now, then worn, then what is closest. */
+export function highlights(items: readonly CosmeticItem[], stateOf: (i: CosmeticItem) => ItemState, limit: number): CosmeticItem[] {
+  const rank: Record<ItemState['kind'], number> = { ready: 0, owned: 1, equipped: 2, locked: 3, coins: 3, shop: 4 };
+  return items
+    .map((item) => ({ item, state: stateOf(item) }))
+    .sort((a, b) => rank[a.state.kind] - rank[b.state.kind] || share(b.state) - share(a.state) || RARITY_ORDER[b.item.rarity] - RARITY_ORDER[a.item.rarity])
+    .slice(0, limit)
+    .map((x) => x.item);
+}
+
+const RARITY_POWER: Record<CosmeticRarity, number> = { common: 100, rare: 250, epic: 500, legendary: 900, mythic: 1500, sssr: 2500 };
+/** The warrior's strength in this app: what he wears and the player's level. It is not an MLBB number. */
+export const warriorPower = (loadout: Loadout, level: number): number =>
+  level * 50 + EQUIPMENT_SLOTS.reduce((n, slot) => n + (loadout[slot] ? RARITY_POWER[loadout[slot].rarity] : 0), 0);
+/** The rank beside the name: the average of the six slots, so one strong item is not enough. */
+export function warriorTier(loadout: Loadout): CosmeticRarity {
+  const worn = EQUIPMENT_SLOTS.map((slot) => loadout[slot]).filter((i): i is CosmeticItem => Boolean(i));
+  const average = Math.floor(worn.reduce((n, i) => n + RARITY_ORDER[i.rarity], 0) / EQUIPMENT_SLOTS.length);
+  return (Object.keys(RARITY_ORDER) as CosmeticRarity[]).find((r) => RARITY_ORDER[r] === average) ?? 'common';
+}
+export const isEquipmentSlot = (t: CosmeticType): t is EquipmentSlot => (EQUIPMENT_SLOTS as readonly string[]).includes(t);

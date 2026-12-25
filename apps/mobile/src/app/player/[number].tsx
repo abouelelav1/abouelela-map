@@ -2,10 +2,19 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Share2, UserCheck, UserPlus } from 'lucide-react-native';
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GEAR_TYPES } from '@abouelela/shared';
+
+import { AvatarStage } from '@/components/avatar/AvatarStage';
+import { StyledName } from '@/components/avatar/StyledName';
+import { AvatarFrame } from '@/components/cosmetics/AvatarFrame';
+import { usePlayerLoadout } from '@/features/cosmetics/hooks';
+import { RarityTag } from '@/components/cosmetics/CosmeticVisuals';
+import { warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
@@ -30,6 +39,7 @@ import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing, tacti
 export default function PlayerCardScreen() {
   const { number } = useLocalSearchParams<{ number?: string }>();
   const playerNumber = parsePlayerNumber(String(number ?? ''));
+  const { t } = useTranslation();
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const card = usePlayerCard(playerNumber);
@@ -37,6 +47,9 @@ export default function PlayerCardScreen() {
   const me = useMyPlayerCard();
   const isMe = playerNumber !== null && me.playerNumber === playerNumber;
   const follow = useFollow(isMe ? null : playerNumber);
+
+  const worn = usePlayerLoadout(playerNumber);
+  const hasGear = GEAR_TYPES.some((type) => worn[type]);
 
   const viewed = useRef(false);
   useEffect(() => {
@@ -95,7 +108,13 @@ export default function PlayerCardScreen() {
               <Animated.View entering={FadeInDown.duration(260)}>
                 <GradientCard variant="highlight" glow contentStyle={styles.hero}>
                   <View style={styles.avatarWrap}>
-                    <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} ring={[tactical.goldBright, colors.gold, '#B45309']} />
+                    {worn.avatar_border ? (
+                      <AvatarFrame size={92} config={worn.avatar_border.previewConfig} slug={worn.avatar_border.slug} rarity={worn.avatar_border.rarity}>
+                        <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} />
+                      </AvatarFrame>
+                    ) : (
+                      <PlayerAvatar name={c.displayName} path={extras.data?.avatarPath} size={92} ring={[tactical.goldBright, colors.gold, '#B45309']} />
+                    )}
                     <LinearGradient colors={gradients.gold} style={[styles.levelPill, shadow.card]}>
                       <Text numeric style={styles.levelText}>
                         LV {c.level}
@@ -103,10 +122,7 @@ export default function PlayerCardScreen() {
                     </LinearGradient>
                   </View>
 
-                  <Text style={styles.name} numberOfLines={1}>
-                    {c.displayName}
-                    {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
-                  </Text>
+                  <StyledName name={`${c.displayName}${isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}`} item={worn.name_style} style={styles.name} />
                   <View style={styles.idPill}>
                     <Text numeric style={styles.id}>
                       {formatPlayerNumber(c.playerNumber)}
@@ -168,6 +184,16 @@ export default function PlayerCardScreen() {
               </Animated.View>
 
               <PlayerHeroLevels playerNumber={c.playerNumber} mine={isMe} />
+              {hasGear ? (
+                <GradientCard contentStyle={styles.hero}>
+                  <View style={styles.stageHead}>
+                    <Text style={styles.followText}>{t('cosmetics.studio.playerStage')}</Text>
+                    <RarityTag rarity={warriorTier(worn)} />
+                  </View>
+                  <AvatarStage loadout={worn} width={220} label={t('cosmetics.studio.playerStage')} />
+                  <Text style={styles.power}>{t('cosmetics.studio.power', { value: warriorPower(worn, c.level).toLocaleString('en-US') })}</Text>
+                </GradientCard>
+              ) : null}
               <PlayerProfileExtras playerNumber={c.playerNumber} locale={locale} />
               {isMe ? null : <PlayerSafetyRow playerNumber={c.playerNumber} name={c.displayName} />}
 
@@ -195,7 +221,9 @@ const styles = StyleSheet.create({
   avatarText: { color: colors.text, fontSize: fontSize.xxl, fontWeight: fontWeight.black },
   levelPill: { marginTop: -12, paddingHorizontal: spacing.md, paddingVertical: 3, borderRadius: radius.pill },
   levelText: { color: colors.background, fontSize: fontSize.xs, fontWeight: fontWeight.black, letterSpacing: 0.5 },
-  name: { color: colors.text, fontSize: fontSize.xl, fontWeight: fontWeight.black },
+  name: { fontSize: fontSize.xl, textAlign: 'center' },
+  stageHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  power: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   idPill: {
     paddingHorizontal: spacing.md,
     paddingVertical: 3,

@@ -26,6 +26,7 @@ function parse(fd: FormData) {
     rarity: text('rarity'),
     priceKind: text('price_kind'),
     price: number('price'),
+    unlockKind: text('unlock_kind'),
     adViews: number('ad_views'),
     sortOrder: number('sort_order'),
     stops: fd.getAll('stops').map(String),
@@ -34,6 +35,7 @@ function parse(fd: FormData) {
     ornament: text('ornament'),
     icon: text('icon'),
     animated: fd.get('animated') === 'on',
+    layerUrl: text('layer_url'),
   });
 }
 

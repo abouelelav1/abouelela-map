@@ -20,7 +20,7 @@
 
 ## الملخص
 
-- **صور أساسية ناقصة:** 1
+- **صور أساسية ناقصة:** 23
 
 | القسم | الفولدر | النسبة | المقاس | الصيغة | الموجود |
 | --- | --- | --- | --- | --- | --- |
@@ -29,10 +29,10 @@
 | أيقونات المعدات | `items/` | 1:1 | 512×512 | .png (شفاف) | 1/104 + 🎮 103 |
 | أيقونات الإمبلم | `emblems/` | 1:1 | 512×512 | .png (شفاف) | 0/6 + 🎮 6 |
 | أيقونات سبلز المعركة | `spells/` | 1:1 | 512×512 | .png (شفاف) | 0/12 + 🎮 12 |
-| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 5/5 |
+| إطارات الأفاتار (Borders) | `borders/` | 1:1 | 1024×1024 | .png (شفاف) | 5/16 |
 | ثيمات البروفايل | `themes/` | 16:9 | 1920×1080 | .jpg | 5/5 |
-| بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 2/2 |
-| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 3/3 |
+| بانرات البروفايل | `profile-banners/` | 4:1 | 1600×400 | .jpg | 2/8 |
+| الشارات (Badges) | `badges/` | 1:1 | 256×256 | .png (شفاف) | 3/8 |
 | صور العروض (المتاجر الشريكة) | `offers/` | 1:1 | 800×800 | .jpg | 5/5 (اختياري) |
 | لوجوهات المتاجر الشريكة | `partners/` | 1:1 | 512×512 | .png (شفاف) | 3/3 (اختياري) |
 
@@ -506,6 +506,17 @@
 | ✅ موجودة | `borders/crimson-flame.png` | لهب قرمزي · Crimson Flame | 1024×1024 |
 | ✅ موجودة | `borders/emerald-void.png` | فراغ زمردي · Emerald Void | 1024×1024 |
 | ✅ موجودة | `borders/polished-steel.png` | فولاذ لامع · Polished Steel | 1024×1024 |
+| ⬜ ناقصة | `borders/frame-common.png` | إطار الفولاذ · Steel Frame |  |
+| ⬜ ناقصة | `borders/frame-rare.png` | إطار الجليد · Ice Frame |  |
+| ⬜ ناقصة | `borders/frame-epic.png` | إطار الأرجوان · Violet Frame |  |
+| ⬜ ناقصة | `borders/frame-legendary.png` | إطار الغروب · Sunset Frame |  |
+| ⬜ ناقصة | `borders/frame-mythic.png` | إطار الياقوت · Ruby Frame |  |
+| ⬜ ناقصة | `borders/frame-sssr.png` | إطار الذهب الملكي · Royal Gold Frame |  |
+| ⬜ ناقصة | `borders/wave1-border-pharaoh.png` | فرعوني أسطوري · Pharaoh Scarab |  |
+| ⬜ ناقصة | `borders/wave1-border-cyber.png` | نيون سايبر · Cyber Glitch |  |
+| ⬜ ناقصة | `borders/wave1-border-frost.png` | بلورات الجليد · Frosted Ice |  |
+| ⬜ ناقصة | `borders/wave1-border-dragon.png` | لهيب التنين · Dragon Flame |  |
+| ⬜ ناقصة | `borders/wave1-border-sssr.png` | التاج الملكي SSSR · Supreme SSSR |  |
 
 ### ثيمات البروفايل — Profile themes
 
@@ -535,6 +546,12 @@
 | --- | --- | --- | --- |
 | ✅ موجودة | `profile-banners/galaxy-stars.jpg` | نجوم المجرة · Galaxy Stars | 1600×400 |
 | ✅ موجودة | `profile-banners/golden-dawn.jpg` | شروق الذهب · Golden Dawn | 1600×400 |
+| ⬜ ناقصة | `profile-banners/cover-common.jpg` | ليل هادي · Quiet Night |  |
+| ⬜ ناقصة | `profile-banners/cover-rare.jpg` | شفق الشمال · Northern Lights |  |
+| ⬜ ناقصة | `profile-banners/cover-epic.jpg` | دوامة المجرة · Galaxy Swirl |  |
+| ⬜ ناقصة | `profile-banners/cover-legendary.jpg` | مطر الشرر · Spark Rain |  |
+| ⬜ ناقصة | `profile-banners/cover-mythic.jpg` | فوهة البركان · Volcano Mouth |  |
+| ⬜ ناقصة | `profile-banners/cover-sssr.jpg` | مجرة الذهب · Golden Galaxy |  |
 
 ### الشارات (Badges) — Badges
 
@@ -549,6 +566,11 @@
 | ✅ موجودة | `badges/meta-analyst.png` | محلل الميتا · Meta Analyst | 256×256 |
 | ✅ موجودة | `badges/counter-master.png` | بطل الكاونتر · Counter Master | 256×256 |
 | ✅ موجودة | `badges/founder.png` | مؤسس · Founder | 256×256 |
+| ⬜ ناقصة | `badges/wave1-badge-ankh.png` | عنخ الفرعون · Pharaoh Ankh |  |
+| ⬜ ناقصة | `badges/wave1-badge-katana.png` | كاتانا النيون · Neon Katana |  |
+| ⬜ ناقصة | `badges/wave1-badge-ice.png` | نجمة الجليد · Ice Star |  |
+| ⬜ ناقصة | `badges/wave1-badge-dragon.png` | جمجمة التنين · Dragon Skull |  |
+| ⬜ ناقصة | `badges/wave1-badge-crown.png` | التاج المجنح SSSR · Golden Crown SSSR |  |
 
 ### صور العروض (المتاجر الشريكة) — Partner offer art
 

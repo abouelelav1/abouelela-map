@@ -2,7 +2,7 @@ import type { CosmeticItem } from '@abouelela/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { resolveLoadout, sortCatalogue } from '@/domain/cosmetics/catalog';
+import { RARITY_ORDER, itemState, resolveLoadout, sortCatalogue, type ItemState, type Loadout } from '@/domain/cosmetics/catalog';
 import { purchaseOutcome, type CosmeticPurchaseOutcome } from '@/domain/cosmetics/purchase';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { CosmeticsError, getCosmeticsRepository } from '@/repositories';
@@ -15,6 +15,7 @@ export const cosmeticKeys = {
   catalogue: ['cosmetics', 'catalogue'] as const,
   wallet: (userId: string | null) => ['cosmetics', 'wallet', userId] as const,
   owned: (userId: string | null) => ['cosmetics', 'owned', userId] as const,
+  progress: (userId: string | null) => ['cosmetics', 'progress', userId] as const,
   adViews: (userId: string | null) => ['cosmetics', 'ad-views', userId] as const,
 };
 
@@ -151,4 +152,79 @@ export function useEquipCosmetic() {
     onSuccess: (item) => clearPreview(item.type),
     onSettled: () => void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) }),
   });
+}
+
+export function useUnequipCosmetic() {
+  const queryClient = useQueryClient();
+  const { userId } = useAuthSession();
+  return useMutation({
+    mutationFn: (item: CosmeticItem) => getCosmeticsRepository().unequip(item),
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) }),
+  });
+}
+
+export function useUnlockProgress() {
+  const { userId, ready } = useAuthSession();
+  return useQuery({ queryKey: cosmeticKeys.progress(userId), queryFn: () => getCosmeticsRepository().getUnlockProgress(userId), enabled: ready });
+}
+
+/** The warrior's wardrobe: catalogue, what this player can do with each item, and what he wears. */
+export function useWardrobe() {
+  const { userId } = useAuthSession();
+  const catalogue = useCosmeticsCatalogue();
+  const owned = useOwnedCosmetics();
+  const wallet = useWallet();
+  const progress = useUnlockProgress();
+  const coins = wallet.data?.coinsBalance ?? 0;
+  const stateOf = useMemo(() => {
+    const context = { owned: owned.data ?? [], progress: progress.data ?? null, coins };
+    return (item: CosmeticItem): ItemState => itemState(item, context);
+  }, [owned.data, progress.data, coins]);
+  return {
+    items: catalogue.data ?? [],
+    stateOf,
+    signedIn: Boolean(userId),
+    isPending: catalogue.isPending || (Boolean(userId) && (owned.isPending || progress.isPending)),
+    /** What the player owns or reached is unknown, so nothing may be shown as locked. */
+    failed: Boolean(userId) && ((owned.isError && !owned.data) || (progress.isError && !progress.data)),
+    retry: () => {
+      void owned.refetch();
+      void progress.refetch();
+      void wallet.refetch();
+    },
+  };
+}
+
+/** Takes a reached item and puts it on at once. */
+export function useClaimCosmetic() {
+  const queryClient = useQueryClient();
+  const { userId } = useAuthSession();
+  const clearPreview = useCosmeticPreviewStore((s) => s.clearPreview);
+  const catalogue = useCosmeticsCatalogue();
+  const owned = useOwnedCosmetics();
+  return useMutation({
+    mutationFn: async (item: CosmeticItem) => {
+      const worn = resolveLoadout(catalogue.data ?? [], owned.data ?? [])[item.type];
+      await getCosmeticsRepository().claim(item);
+      analytics.track({ name: 'cosmetic_claimed', slug: item.slug });
+      // It goes on at once only when it beats what he wears. It is his even if putting it on fails.
+      if (!worn || RARITY_ORDER[item.rarity] > RARITY_ORDER[worn.rarity]) await getCosmeticsRepository().equip(item).catch(() => undefined);
+      return item;
+    },
+    onSuccess: (item) => clearPreview(item.type),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: cosmeticKeys.owned(userId) });
+      void queryClient.invalidateQueries({ queryKey: cosmeticKeys.progress(userId) });
+    },
+  });
+}
+
+/** What another player wears. */
+export function usePlayerLoadout(playerNumber: number | null) {
+  const catalogue = useCosmeticsCatalogue();
+  const worn = useQuery({ queryKey: ['cosmetics', 'player', playerNumber], queryFn: () => getCosmeticsRepository().getPlayerLoadout(playerNumber!), enabled: playerNumber !== null, staleTime: 60_000 });
+  return useMemo(() => {
+    const items = (catalogue.data ?? []).filter((i) => worn.data?.includes(i.id));
+    return Object.fromEntries(items.map((i) => [i.type, i])) as Loadout;
+  }, [catalogue.data, worn.data]);
 }

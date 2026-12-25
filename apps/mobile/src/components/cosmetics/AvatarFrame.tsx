@@ -1,4 +1,4 @@
-import type { CosmeticPreviewConfig } from '@abouelela/shared';
+import type { CosmeticPreviewConfig, CosmeticRarity } from '@abouelela/shared';
 import { Image } from 'expo-image';
 import { useEffect, useId, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -6,6 +6,7 @@ import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, wi
 import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
 
 import { localAsset, type AssetSource } from '@/assets';
+import { GearSprite } from '@/components/avatar/GearSprite';
 import { colors } from '@/theme';
 
 const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
@@ -13,6 +14,7 @@ const DEFAULT_STOPS = ['#475569', '#2A2444'] as const;
 interface AvatarFrameProps {
   size: number;
   config?: CosmeticPreviewConfig | null;
+  rarity?: CosmeticRarity;
   /** Cosmetic slug: a bundled `assets/images/borders/<slug>.png` replaces the drawn frame. */
   slug?: string | null;
   children: ReactNode;
@@ -25,7 +27,23 @@ interface AvatarFrameProps {
  */
 export function AvatarFrame(props: AvatarFrameProps) {
   const image = localAsset('border', props.slug);
+  if (image === null && props.config?.shape === 'square') return <SquareFrame {...props} config={props.config} />;
   return image !== null ? <ImageFrame {...props} image={image} /> : <DrawnFrame {...props} />;
+}
+
+/** Square forged frame from the gear sheet, with the picture inside it. */
+function SquareFrame({ size, children, config, rarity = 'common' }: AvatarFrameProps & { config: CosmeticPreviewConfig }) {
+  const outer = size * 1.36;
+  const inner = outer * 0.74;
+  const edge = (outer - inner) / 2;
+  return (
+    <View style={{ width: outer, height: outer }}>
+      <View style={[styles.avatar, { width: inner, height: inner, borderRadius: 6, top: edge, start: edge, boxShadow: config.glow ? `0px 0px 16px ${config.glow}` : undefined }]}>{children}</View>
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <GearSprite item={{ type: 'avatar_border', rarity, previewConfig: config }} size={outer} />
+      </View>
+    </View>
+  );
 }
 
 /** Bundled border artwork: avatar in the middle, transparent PNG frame on top. */

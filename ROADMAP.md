@@ -138,6 +138,18 @@ Found on a real phone; the web preview does not show most of them. Order = order
 - [ ] 4F.4 A pro player reviews `traits.ts`, the 12 situations and the 64 questions; then more situations and more heroes with their own questions.
 - [ ] 4F.5 Free chat with a language model (needs an API key on the server, a monthly budget and the owner's approval).
 
+### Phase 4G — Interactive profile and the shadow warrior (owner request 2026-12-25)
+- [x] 4G.1 Shadow warrior on a living rune circle with six slots (helmet, armor, weapon, wings, aura, frame), six rarities from common to SSSR, layers ready for animated pictures (`layerAssetUrl`, `animationConfig`).
+- [x] 4G.2 48 items unlocked by level, missions, streak and achievements, or bought with earned Coins; claimed through `claim_cosmetic` (migrations 049, 050), shown on the public player card.
+- [x] 4G.3 Moving covers and name styles with instant try-on; admin can set the unlock requirement and a layer picture.
+- [x] 4G.5 `ItemUpgradeVFX`: looks for +1 to +10, with a review strip hidden in the public release. Look only; no upgrade is stored.
+- [x] 4G.6 Ten evolution stages from the owner's `moba_pro_profile_evolution` pack: assets on three sheets, registry, stage effects, cover, frame and name by stage, stage switcher hidden in the public release. Look only; no stage is stored.
+- [ ] 4G.8 Owner decides how a player reaches a stage (level, gear or missions); then it is stored and checked on the server.
+- [x] 4G.7 Free mix (owner wish 2026-12-25): any stage's helmet, armor, weapon and wings on one body, each with its own upgrade look. `LayeredCharacterAvatar` draws transparent layers cut from the owner's cards. Preview only.
+- [ ] 4G.9 Store each piece's upgrade level (+1 to +10) on the server; the owner decides its price or condition.
+- [x] 4G.10 Character skins, wave 1: five skins, five frames, five nameplates and five badges in the style shop (049 types, migration 052).
+- [ ] 4G.4 Check smoothness and battery on a real phone.
+
 ### Phase 4C — Protection and income (owner request 2026-12-25)
 - [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
 - [ ] 4C.2 Private repository; hardened Android build tested on a phone.

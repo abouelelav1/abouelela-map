@@ -30,14 +30,20 @@ export const CLICK_SOURCES = [
   'stores_featured',
   'deep_link',
 ] as const;
-export const COSMETIC_TYPES = ['avatar_border', 'profile_theme', 'banner', 'title', 'badge'] as const;
-export const COSMETIC_RARITIES = ['rare', 'epic', 'legendary', 'mythic'] as const;
+/** Worn by the shadow warrior on the profile stage. The frame slot is `avatar_border`. */
+export const GEAR_TYPES = ['helmet', 'armor', 'weapon', 'wings', 'aura'] as const;
+export const COSMETIC_TYPES = ['avatar_border', 'profile_theme', 'banner', 'title', 'badge', ...GEAR_TYPES, 'name_style', 'skin', 'nameplate'] as const;
+/** The six slots around the warrior. */
+export const EQUIPMENT_SLOTS = [...GEAR_TYPES, 'avatar_border'] as const;
+export const COSMETIC_RARITIES = ['common', 'rare', 'epic', 'legendary', 'mythic', 'sssr'] as const;
 
 export type PartnerKind = (typeof PARTNER_KINDS)[number];
 export type OfferCategory = (typeof OFFER_CATEGORIES)[number];
 export type DiscountType = (typeof DISCOUNT_TYPES)[number];
 export type PlacementSlot = (typeof PLACEMENT_SLOTS)[number];
 export type ClickSource = (typeof CLICK_SOURCES)[number];
+export type GearType = (typeof GEAR_TYPES)[number];
+export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
 export type CosmeticType = (typeof COSMETIC_TYPES)[number];
 export type CosmeticRarity = (typeof COSMETIC_RARITIES)[number];
 
@@ -99,6 +105,21 @@ export const sponsoredPlacementSchema = z.object({
   endsAt: isoDate.nullable(),
 });
 
+const layerBoxSchema = z.object({ x: z.number(), y: z.number(), width: z.number().positive() });
+/** How a layer moves on the stage. Unknown to an older app = it stands still. */
+export const animationConfigSchema = z.object({
+  kind: z.enum(['shimmer', 'sway', 'flap', 'pulse', 'float']),
+  durationMs: z.number().int().min(300).max(20000).optional(),
+  /** Degrees for sway, points for float, share of the size for flap and pulse. */
+  amplitude: z.number().min(0).max(30).optional(),
+});
+
+/** What a player must reach to take an item for free. */
+export const UNLOCK_KINDS = ['level', 'missions', 'streak', 'achievements'] as const;
+export const cosmeticUnlockSchema = z.object({ kind: z.enum(UNLOCK_KINDS), value: z.number().int().positive() });
+export type UnlockKind = (typeof UNLOCK_KINDS)[number];
+export type CosmeticUnlock = z.infer<typeof cosmeticUnlockSchema>;
+
 /** Rendering recipe for a cosmetic; every field is optional so older clients ignore new ones. */
 export const cosmeticPreviewConfigSchema = z.object({
   /** Gradient stops for frames, themes and banners (2–4 colours). */
@@ -110,6 +131,16 @@ export const cosmeticPreviewConfigSchema = z.object({
   /** Title text colour / badge icon name. */
   textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   icon: z.string().optional(),
+  /** Picture bundled with the app: `<slot>-<rarity>` on the gear sheet, or a name in assets/cosmetics/index.json. */
+  art: z.string().optional(),
+  shape: z.enum(['round', 'square']).optional(),
+  /** Moving particles of a cover. */
+  particles: z.enum(['stars', 'snow', 'embers', 'sparks']).optional(),
+  /** A picture (animated WebP too) drawn over the warrior instead of `art`; https only. */
+  layerAssetUrl: z.string().url().startsWith('https://').optional(),
+  /** Where that picture goes on the 340 × 404 figure; the slot's usual place when missing. */
+  layerBox: layerBoxSchema.optional(),
+  animationConfig: animationConfigSchema.optional(),
 });
 
 export const cosmeticItemSchema = z.object({
@@ -125,6 +156,8 @@ export const cosmeticItemSchema = z.object({
   priceEgp: z.number().positive().nullable(),
   /** Rewarded ads that unlock the item, next to its price; null = not offered. */
   priceAds: z.number().int().min(1).max(50).nullable().default(null),
+  /** Reached by playing instead of paid for; null = not offered. */
+  unlock: cosmeticUnlockSchema.nullable().default(null),
   previewConfig: cosmeticPreviewConfigSchema,
   sortOrder: z.number().int(),
 });

@@ -4,6 +4,8 @@
 > فيه كل اللي اتعمل لحد **2026-12-21**، وفين كل حاجة، وإزاي تكمّل.
 > **AI reading this:** read `CLAUDE.md` (rules + owner decisions), `ROADMAP.md` (plan, `[ ]` = not done), `PROGRESS.md` (history) after this file. Reply to the owner in Egyptian Arabic (masculine).
 
+> **أحدث حالة وتكملة الشغل: `STATUS.md` (2026-12-25).** لو فيه اختلاف مع الملف ده، `STATUS.md` هو الأحدث.
+
 ---
 
 ## 1. المشروع إيه

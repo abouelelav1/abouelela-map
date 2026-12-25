@@ -8,8 +8,11 @@ import { useTranslation } from 'react-i18next';
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Polygon, Stop } from 'react-native-svg';
 
 import { localAsset } from '@/assets';
+import { PackSprite } from '@/components/avatar/PackSprite';
+import { AnimatedCover } from '@/components/avatar/AnimatedCover';
 import { Text } from '@/components/ui/AppText';
 import { RARITY_COLORS, cosmeticName } from '@/domain/cosmetics/catalog';
+import { packArt } from '@/domain/cosmetics/pack';
 import { useLocale } from '@/hooks/useLocale';
 import { colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
@@ -53,6 +56,7 @@ export function BannerArt({ config, height, slug }: { config?: CosmeticPreviewCo
       </View>
     );
   }
+  if (config?.particles) return <AnimatedCover config={config} />;
   return <DrawnBanner config={config} height={height} />;
 }
 
@@ -106,6 +110,7 @@ export function CosmeticBadge({ item, size = 34 }: { item: CosmeticItem; size?: 
   if (image !== null) {
     return <Image source={image} style={{ width: size, height: size }} contentFit="contain" accessible={false} />;
   }
+  if (packArt(item.previewConfig.art)) return <PackSprite art={item.previewConfig.art!} width={size} height={size} />;
   return <DrawnBadge item={item} size={size} />;
 }
 

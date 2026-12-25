@@ -523,6 +523,21 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Hero levels show on Profile and on the public player card (hidden with a private profile).
 - Checked in the web preview (AR + EN) as a guest. Not tested on a real phone.
 
+## Interactive profile and the shadow warrior (2026-12-25)
+- **Data:** the cosmetics system was extended, not duplicated: six new types, `common` and `sssr` rarities, `cosmetic_items.unlock` (migrations 049, 050). An item has one way in: progress, Coins, Google Play or a prize. `claim_cosmetic` counts the player's real level, claimed missions, longest streak and achievements in the database.
+- **App:** `components/avatar` (stage, gear sheet, particles, cover, name) and `features/avatar/WarriorStudio`; pure rules in `domain/cosmetics/{catalog,stage}.ts`. Movement stops when the screen is hidden or the phone asks for less motion. The art is two WebP files (340 KB).
+- **Honest numbers:** "Character power" is our own number (level × 50 + worn gear). The win rate and match count of the mock-up are not shown, because the app has no source for them; title, items and claimed missions take their place.
+- **Old apps:** a catalogue row that a version cannot read is now skipped instead of replacing the whole shop.
+- **Checked:** unit and database tests, and the web build in Arabic and English with mock data. Not checked on a real phone.
+
+## Ten evolution stages (2026-12-25)
+- **Stages and rarities:** a stage (1–10) is the whole character, a rarity is one item. Stages map onto the six rarities as 1–2 common, 3–4 rare, 5–6 epic, 7 legendary, 8–9 mythic, 10 SSSR, so migrations 049 and 050 stay as they are (proposal, waiting for the owner).
+- **Transparent layers:** the pack's cards were enlarged four times and cut into transparent PNGs (helmet, armor, weapon, wings, a bare body), all on one 840 × 1020 canvas and one pose. They are in the owner's pack folder under `transparent/`. Hidden parts were rebuilt: wings are one side mirrored, stage 10's lowered arm and stage 8's hand come from stage 7.
+- **Sheets:** `scripts/make-evolution-sheets.py <pack folder>` packs them into five WebP sheets, two stages each, plus the cards (about 880 KB together). To change a piece, replace its PNG and run it again; no code changes.
+- **App:** the ten stages are in `packages/shared/src/evolution.ts`; rules and the free mix in `domain/cosmetics/evolution.ts`; drawing in `components/avatar/{LayeredCharacterAvatar,EvolutionSprite}.tsx`. The switcher changes the whole character or one piece, and each piece has its own upgrade look; the character's own effect follows his weakest piece. The player's power and title stay his own. Moving lights are capped at 26 (the pack asks for up to 60).
+- **Not shown:** the pack's `base_cp` "combat power"; the app counts its own.
+- **Checked:** unit tests and the web build in Arabic and English as a guest. Not checked on a real phone.
+
 ## Fixes from the owner's second recording (2026-12-25, 4:27)
 - **Mission rewards:** only the first player each day could claim a mission; everybody else got "could not claim". The wallet reference lacked the player's id. Fixed in migration 051, with a test of two players.
 - **Arabic text:** the dots of a final "ي" were cut on Android because lines were shorter than Cairo needs, and Arabic inside `numeric` text fell back to the phone's own font. Both are fixed in `AppText` for the whole app.
@@ -531,6 +546,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Digits:** dates use 0-9 in Arabic too. An empty partner list says the first stores are coming instead of "no matching offers".
 - **Checked:** tests and the web build in Arabic and English. The Android line height is checked by calculation, not on a phone yet.
 
+## Wave 1: skins, frames, nameplates and badges (2026-12-25)
+- **Art:** the pack's skins had holes and leftover background, so all twenty pieces were cut again from its reference sheets. `scripts/make-cosmetics-sheets.py` packs them into two WebP sheets (about 835 KB).
+- **Data:** new types `skin` and `nameplate` (added to 049, which is not applied yet) and migration 052 with the owner's prices in Coins. The pack's "+" rarities map to the plain ones.
+- **App:** a skin stands in for the warrior and his gear on the profile and the public card; the name sits on its plate; badges and frames use the existing slots. Try-on works for all of them. Later skins can come from an https `layerAssetUrl` without an app update.
+- **Checked:** unit and database tests, web build as a guest. Not checked on a phone.
 ## Consistency pass from the same recording (2026-12-25, owner request)
 - **Academy and training:** dark palette and Cairo in every screen, posters, map and diagrams; no white or green screens (owner decision, `CLAUDE.md`). The two old academy fonts are no longer packed. Health bars glow, and a ready minion lights up gold.
 - **Tactical map:** `domain/coach/labels.ts` places the A / B / C plates and the Lord or Turtle sign so that they cover no hero and no other sign; a dotted line joins each plate to its exact place. Tested on all 12 situations at three widths. The map is a little wider.

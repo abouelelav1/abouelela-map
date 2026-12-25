@@ -1,0 +1,358 @@
+{
+  "project": "MOBA PRO — Profile Evolution 10 Tiers",
+  "version": "1.0.0",
+  "ota_compatible": true,
+  "recommended_libraries": [
+    "expo-linear-gradient",
+    "react-native-svg",
+    "react-native-reanimated"
+  ],
+  "upgrade_vfx_levels": {
+    "1-3": {
+      "label": "توهج ابتدائي",
+      "shimmerSpeedMs": 2800,
+      "glowOpacity": 0.35,
+      "sparks": false,
+      "maxBadge": false
+    },
+    "4-6": {
+      "label": "طاقة متصاعدة",
+      "shimmerSpeedMs": 2000,
+      "glowOpacity": 0.6,
+      "sparks": true,
+      "maxBadge": false
+    },
+    "7-9": {
+      "label": "انفجار طاقة",
+      "shimmerSpeedMs": 1300,
+      "glowOpacity": 0.85,
+      "sparks": true,
+      "maxBadge": false
+    },
+    "10": {
+      "label": "الطور الأقصى MAX",
+      "shimmerSpeedMs": 900,
+      "glowOpacity": 1.0,
+      "sparks": true,
+      "maxBadge": true
+    }
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "id": "tier_01_common",
+      "rarity": "Common",
+      "code": "N",
+      "name_ar": "ظل مبتدئ",
+      "weapon_ar": "كوناي الظل الحديدي",
+      "wings_ar": null,
+      "has_wings": false,
+      "base_cp": 2400,
+      "colors": {
+        "primary": "#6B7280",
+        "secondary": "#374151",
+        "glow": "#9CA3AF",
+        "bg": "#11131A"
+      },
+      "vfx": {
+        "aura": "none",
+        "border_anim": "static",
+        "name_effect": "plain",
+        "particles": 0,
+        "magic_circle": false
+      },
+      "assets": {
+        "card_full": "tier_01_common/card_full.png",
+        "character_showcase": "tier_01_common/character_showcase.png",
+        "helmet_head": "tier_01_common/parts/helmet_head.png",
+        "armor_chest": "tier_01_common/parts/armor_chest.png",
+        "weapon": "tier_01_common/parts/weapon.png"
+      }
+    },
+    {
+      "tier": 2,
+      "id": "tier_02_uncommon",
+      "rarity": "Uncommon",
+      "code": "N+",
+      "name_ar": "مقاتل الظل",
+      "weapon_ar": "تانتو الزمرد المنحني",
+      "wings_ar": null,
+      "has_wings": false,
+      "base_cp": 9800,
+      "colors": {
+        "primary": "#10B981",
+        "secondary": "#065F46",
+        "glow": "#34D399",
+        "bg": "#0D1A15"
+      },
+      "vfx": {
+        "aura": "soft_mist",
+        "border_anim": "subtle_pulse",
+        "name_effect": "soft_glow",
+        "particles": 6,
+        "magic_circle": false
+      },
+      "assets": {
+        "card_full": "tier_02_uncommon/card_full.png",
+        "character_showcase": "tier_02_uncommon/character_showcase.png",
+        "helmet_head": "tier_02_uncommon/parts/helmet_head.png",
+        "armor_chest": "tier_02_uncommon/parts/armor_chest.png",
+        "weapon": "tier_02_uncommon/parts/weapon.png"
+      }
+    },
+    {
+      "tier": 3,
+      "id": "tier_03_rare",
+      "rarity": "Rare",
+      "code": "R",
+      "name_ar": "حارس النصل",
+      "weapon_ar": "كاتانا الطاقة الزرقاء",
+      "wings_ar": null,
+      "has_wings": false,
+      "base_cp": 26500,
+      "colors": {
+        "primary": "#38BDF8",
+        "secondary": "#0284C7",
+        "glow": "#7DD3FC",
+        "bg": "#0C1824"
+      },
+      "vfx": {
+        "aura": "blue_mist",
+        "border_anim": "shimmer_sweep",
+        "name_effect": "shimmer",
+        "particles": 10,
+        "magic_circle": false
+      },
+      "assets": {
+        "card_full": "tier_03_rare/card_full.png",
+        "character_showcase": "tier_03_rare/character_showcase.png",
+        "helmet_head": "tier_03_rare/parts/helmet_head.png",
+        "armor_chest": "tier_03_rare/parts/armor_chest.png",
+        "weapon": "tier_03_rare/parts/weapon.png"
+      }
+    },
+    {
+      "tier": 4,
+      "id": "tier_04_super_rare",
+      "rarity": "Super Rare",
+      "code": "SR",
+      "name_ar": "فارس العاصفة",
+      "weapon_ar": "رمح البرق الكهربائي",
+      "wings_ar": null,
+      "has_wings": false,
+      "base_cp": 68000,
+      "colors": {
+        "primary": "#3B82F6",
+        "secondary": "#1D4ED8",
+        "glow": "#60A5FA",
+        "bg": "#0B1528"
+      },
+      "vfx": {
+        "aura": "electric_sparks",
+        "border_anim": "lightning_pulse",
+        "name_effect": "electric_shimmer",
+        "particles": 16,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_04_super_rare/card_full.png",
+        "character_showcase": "tier_04_super_rare/character_showcase.png",
+        "helmet_head": "tier_04_super_rare/parts/helmet_head.png",
+        "armor_chest": "tier_04_super_rare/parts/armor_chest.png",
+        "weapon": "tier_04_super_rare/parts/weapon.png"
+      }
+    },
+    {
+      "tier": 5,
+      "id": "tier_05_epic",
+      "rarity": "Epic",
+      "code": "E",
+      "name_ar": "شبح المجرة",
+      "weapon_ar": "منجل الظل البنفسجي",
+      "wings_ar": "أجنحة دخان الظل الطيفي",
+      "has_wings": true,
+      "base_cp": 145000,
+      "colors": {
+        "primary": "#7C3AED",
+        "secondary": "#5B21B6",
+        "glow": "#C084FC",
+        "bg": "#150D24"
+      },
+      "vfx": {
+        "aura": "shadow_mist_wings",
+        "border_anim": "neon_flow",
+        "name_effect": "gradient_shimmer",
+        "particles": 22,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_05_epic/card_full.png",
+        "character_showcase": "tier_05_epic/character_showcase.png",
+        "helmet_head": "tier_05_epic/parts/helmet_head.png",
+        "armor_chest": "tier_05_epic/parts/armor_chest.png",
+        "weapon": "tier_05_epic/parts/weapon.png",
+        "wings": "tier_05_epic/parts/wings.png"
+      }
+    },
+    {
+      "tier": 6,
+      "id": "tier_06_epic_plus",
+      "rarity": "Epic+",
+      "code": "E+",
+      "name_ar": "قاتل العوالم",
+      "weapon_ar": "نصل البلازما النيون",
+      "wings_ar": "أجنحة نصال البرق والبلازما",
+      "has_wings": true,
+      "base_cp": 145200,
+      "colors": {
+        "primary": "#C026D3",
+        "secondary": "#7C3AED",
+        "glow": "#F0ABFC",
+        "bg": "#1A0C26"
+      },
+      "vfx": {
+        "aura": "plasma_lightning",
+        "border_anim": "electric_flow",
+        "name_effect": "neon_pulse",
+        "particles": 28,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_06_epic_plus/card_full.png",
+        "character_showcase": "tier_06_epic_plus/character_showcase.png",
+        "helmet_head": "tier_06_epic_plus/parts/helmet_head.png",
+        "armor_chest": "tier_06_epic_plus/parts/armor_chest.png",
+        "weapon": "tier_06_epic_plus/parts/weapon.png",
+        "wings": "tier_06_epic_plus/parts/wings.png"
+      }
+    },
+    {
+      "tier": 7,
+      "id": "tier_07_legend",
+      "rarity": "Legend",
+      "code": "SSR-",
+      "name_ar": "بطل الأساطير",
+      "weapon_ar": "سيف الشمس العملاق الناري",
+      "wings_ar": "أجنحة لهب العنقاء الذهبية",
+      "has_wings": true,
+      "base_cp": 320000,
+      "colors": {
+        "primary": "#F59E0B",
+        "secondary": "#B45309",
+        "glow": "#FDE68A",
+        "bg": "#1F160A"
+      },
+      "vfx": {
+        "aura": "solar_embers",
+        "border_anim": "golden_fire",
+        "name_effect": "gold_gradient_glow",
+        "particles": 34,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_07_legend/card_full.png",
+        "character_showcase": "tier_07_legend/character_showcase.png",
+        "helmet_head": "tier_07_legend/parts/helmet_head.png",
+        "armor_chest": "tier_07_legend/parts/armor_chest.png",
+        "weapon": "tier_07_legend/parts/weapon.png",
+        "wings": "tier_07_legend/parts/wings.png"
+      }
+    },
+    {
+      "tier": 8,
+      "id": "tier_08_mythic",
+      "rarity": "Mythic",
+      "code": "SSR",
+      "name_ar": "سيد الأبعاد",
+      "weapon_ar": "فأس التنين القرمزي المشتعل",
+      "wings_ar": "أجنحة التنين القرمزية",
+      "has_wings": true,
+      "base_cp": 750000,
+      "colors": {
+        "primary": "#EF4444",
+        "secondary": "#991B1B",
+        "glow": "#FCA5A5",
+        "bg": "#210B0D"
+      },
+      "vfx": {
+        "aura": "crimson_vortex",
+        "border_anim": "molten_pulse",
+        "name_effect": "crimson_gold_flame",
+        "particles": 40,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_08_mythic/card_full.png",
+        "character_showcase": "tier_08_mythic/character_showcase.png",
+        "helmet_head": "tier_08_mythic/parts/helmet_head.png",
+        "armor_chest": "tier_08_mythic/parts/armor_chest.png",
+        "weapon": "tier_08_mythic/parts/weapon.png",
+        "wings": "tier_08_mythic/parts/wings.png"
+      }
+    },
+    {
+      "tier": 9,
+      "id": "tier_09_mythic_plus",
+      "rarity": "Mythic+",
+      "code": "SSR+",
+      "name_ar": "إمبراطور الكسوف",
+      "weapon_ar": "الرمح الكوني النجمي",
+      "wings_ar": "أجنحة الكوكبات وهالة الكسوف",
+      "has_wings": true,
+      "base_cp": 1850000,
+      "colors": {
+        "primary": "#E0E7FF",
+        "secondary": "#8B5CF6",
+        "glow": "#FFFFFF",
+        "bg": "#121329"
+      },
+      "vfx": {
+        "aura": "eclipse_orbit",
+        "border_anim": "celestial_shimmer",
+        "name_effect": "starlight_prism",
+        "particles": 48,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_09_mythic_plus/card_full.png",
+        "character_showcase": "tier_09_mythic_plus/character_showcase.png",
+        "helmet_head": "tier_09_mythic_plus/parts/helmet_head.png",
+        "armor_chest": "tier_09_mythic_plus/parts/armor_chest.png",
+        "weapon": "tier_09_mythic_plus/parts/weapon.png",
+        "wings": "tier_09_mythic_plus/parts/wings.png"
+      }
+    },
+    {
+      "tier": 10,
+      "id": "tier_10_sssr",
+      "rarity": "SSSR",
+      "code": "SSSR",
+      "name_ar": "الحاكم الأعلى",
+      "weapon_ar": "سيف المجرة الإمبراطوري SSSR",
+      "wings_ar": "الأجنحة الإمبراطورية الستة الكونية",
+      "has_wings": true,
+      "base_cp": 4500000,
+      "colors": {
+        "primary": "#FFD700",
+        "secondary": "#DC2626",
+        "glow": "#A855F7",
+        "bg": "#190B24"
+      },
+      "vfx": {
+        "aura": "sssr_galaxy_burst",
+        "border_anim": "royal_rainbow_fire",
+        "name_effect": "sssr_animated_gold_crown",
+        "particles": 60,
+        "magic_circle": true
+      },
+      "assets": {
+        "card_full": "tier_10_sssr/card_full.png",
+        "character_showcase": "tier_10_sssr/character_showcase.png",
+        "helmet_head": "tier_10_sssr/parts/helmet_head.png",
+        "armor_chest": "tier_10_sssr/parts/armor_chest.png",
+        "weapon": "tier_10_sssr/parts/weapon.png",
+        "wings": "tier_10_sssr/parts/wings.png"
+      }
+    }
+  ]
+}
