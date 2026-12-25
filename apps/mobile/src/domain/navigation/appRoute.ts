@@ -8,3 +8,10 @@ export function appRoute(route: string): string {
   const known = ALIASES[clean] ?? clean;
   return query ? `${known}?${query}` : known;
 }
+
+/** The screen for a link that opened the app; an empty or unreadable one opens Home. */
+export function nativeLink(path: string | null | undefined): string {
+  const raw = (path ?? '').trim();
+  if (!raw || raw === '/') return '/';
+  return raw.startsWith('mobapro:') ? appRoute(raw) : raw;
+}

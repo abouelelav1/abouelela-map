@@ -402,7 +402,7 @@ const ar: TranslationShape = {
     noBans: 'مفيش بانات مقترحة دلوقتي.',
     lanes: 'تغطية اللاينات',
     openLane: 'فاضي',
-    disclaimer: 'التقييم التكتيكي من تحرير MOBA PRO حسب أدوار الأبطال وتناغمهم وجدول الكاونترات (باتش {{version}}). نسب الفوز والبان من mobilelegends.com لحد {{date}}، وللاطلاع بس.',
+    disclaimer: 'التقييم التكتيكي من تحرير MOBA PRO حسب أدوار الأبطال وتناغمهم وجدول الكاونترات. الباتش الحالي {{version}}. نسب الفوز والبان من mobilelegends.com لحد {{date}}، وللاطلاع بس.',
   },
   account: {
     welcomeTitle: 'اكسب ماتشات MLBB أكتر',
@@ -587,7 +587,7 @@ const ar: TranslationShape = {
     unlock: { level: 'المستوى', missions: 'مهام مستلمة', streak: 'أيام ورا بعض', achievements: 'إنجازات' },
     slots: { helmet: 'الخوذة', armor: 'الدرع', weapon: 'السلاح', wings: 'الأجنحة', aura: 'الهالة', avatar_border: 'الإطار' },
     studio: {
-      previewTools: 'أدوات المعاينة (ليك إنت بس)',
+      previewTools: 'أدوات المعاينة (للمطور بس)',
       previewTabs: { live: 'سكن متحرك', skins: 'السكنات', stages: 'المراحل', upgrade: 'الترقية' },
       live: { about: 'شغّل العيّنة أو اختار فيديو أو WebP متحرك من موبايلك، وهتلاقيه في حسابي والمتجر والرئيسية. بيقف لوحده لما تقفل التطبيق.', sample: 'شغّل العيّنة', pick: 'من موبايلي', stop: 'رجّع شخصيتي', failed: 'معرفناش نفتح الصور. جرّب تاني.', fps: 'السلاسة دلوقتي', low: 'أقل رقم' },
       takeOffCard: 'من غير',
@@ -681,7 +681,8 @@ const ar: TranslationShape = {
     notEnoughCoins: 'الكوينز مش كفاية',
     notForSale: 'جايزة إيفنت',
     signInToBuy: 'سجّل دخول للشراء',
-    purchaseDone: 'بقى بتاعك! دوس "تجهيز" يظهر في بروفايلك والرئيسية.',
+    purchaseDone: 'مبروك، بقى بتاعك! معرفناش نلبسه لوحده، فدوس "تجهيز".',
+    purchaseWorn: 'مبروك! بقى بتاعك ولابسه دلوقتي في بروفايلك والرئيسية.',
     purchaseVerifying: 'الدفع وصل. بنأكده مع Google Play والعنصر هيظهر خلال لحظات.',
     errors: {
       locked: 'لسه ماوصلتش للشرط بتاع القطعة دي.',
@@ -818,6 +819,9 @@ const ar: TranslationShape = {
     hard: 'صعب',
   },
   dataSource: {
+    older: 'داتا أقدم',
+    olderTitle: 'الداتا دي اتجمعت إمتى؟',
+    olderBody: 'الباتش الحالي في اللعبة {{current}}. المعلومات دي اتراجعت على باتش {{version}}، فممكن رقم يكون اتغير بعدها. التعديلات الجديدة كلها في صفحة الباتش.',
     editorial: 'تحريري',
     community: 'المجتمع',
     reference: 'حقائق اللعبة',

@@ -23,8 +23,7 @@ import { cosmeticName, levelFromXp, warriorPower, warriorTier } from '@/domain/c
 import { evolutionStage } from '@/domain/cosmetics/evolution';
 import { useAvatar, useMyProfile } from '@/features/account/hooks';
 import { XpProgressCard, StatGem } from '@/features/progression/ProfileStats';
-import { AvatarFailure, avatarUrlFor } from '@/services/account/avatarService';
-import { initialsOf } from '@/domain/account/avatar';
+import { AvatarFailure } from '@/services/account/avatarService';
 import { useMyBuilds } from '@/features/builds/hooks';
 import { WarriorStudio } from '@/features/avatar/WarriorStudio';
 import { usePlayerCosmetics } from '@/features/cosmetics/usePlayerCosmetics';
@@ -44,7 +43,7 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const { userId } = useAuthSession();
+  const { userId, ready } = useAuthSession();
   const look = usePlayerCosmetics();
   const { loadout, isPending } = look;
   // Look only: the power and the title below stay the player's own.
@@ -59,7 +58,6 @@ export default function ProfileScreen() {
   const myBuilds = useMyBuilds();
   const authAvailable = getAuthService().available;
   const displayName = profile.data?.displayName ?? t('profile.player');
-  const initials = initialsOf(displayName);
   const [verification, setVerification] = useState<VerificationSummary | null>(null);
   const [verificationFailed, setVerificationFailed] = useState(false);
 
@@ -81,6 +79,8 @@ export default function ProfileScreen() {
   const walletFailed = wallet.isError && !wallet.data;
   const level = levelFromXp(xp ?? 0).level;
   const loadFailed = verificationFailed || walletFailed || (profile.isError && !profile.data) || myCard.failed;
+  // A guest is shown only once it is certain that nobody is signed in. A paused (offline) load is not waited for.
+  const loading = !ready || isPending || (signedIn && (profile.isLoading || wallet.isLoading));
   const retryLoad = () => {
     loadVerification();
     void wallet.refetch();
@@ -148,23 +148,21 @@ export default function ProfileScreen() {
         </Pressable>
       }
     >
-      {isPending ? (
-        <SkeletonBlock height={170} rounded={radius.xl} />
-      ) : (
-        <PlayerCard
+      {loading ? <ProfileSkeleton label={t('common.loading')} /> : (
+        <>
+      <PlayerCard
+          guest={!signedIn}
           displayName={signedIn ? displayName : t('profile.guest')}
           subtitle={signedIn ? (walletFailed ? undefined : t('cosmetics.level', { level })) : t('profile.guestBody')}
-          initials={signedIn ? initials : undefined}
           loadout={look.card}
           previewLabel={stage ? t('cosmetics.evolution.stage', { n: stage.stage }) : null}
-          avatarUri={signedIn ? avatarUrlFor(profile.data?.avatarPath) : null}
+          avatarPath={signedIn ? profile.data?.avatarPath : null}
           onAvatarPress={signedIn && profile.data ? onAvatarPress : undefined}
           avatarBusy={avatar.change.isPending || avatar.remove.isPending}
           avatarA11yLabel={isAr ? 'تغيير صورة البروفايل' : 'Change profile photo'}
           tier={stage?.rarity ?? warriorTier(loadout)}
           power={walletFailed ? undefined : t('cosmetics.studio.power', { value: warriorPower(loadout, level).toLocaleString('en-US') })}
         />
-      )}
       {signedIn ? <FactStrip title={loadout.title ? cosmeticName(loadout.title, locale) : t('cosmetics.studio.noTitle')} /> : null}
       {signedIn && verification && verifyStatus !== 'approved' && verifyStatus !== 'pending' ? (
         <TacticalFrame cut={12} hazard={false} accent={colors.goldHighlight} onPress={() => router.push('/account/verify')} accessibilityLabel={isAr ? 'وثّق حسابك مرة واحدة' : 'Verify your account once'} contentStyle={styles.verifyCard}>
@@ -263,7 +261,27 @@ export default function ProfileScreen() {
           </Pressable>
         </TacticalFrame>
       </View>
+        </>
+      )}
     </Screen>
+  );
+}
+
+/** The profile's shape while the session and the account load. */
+function ProfileSkeleton({ label }: { label: string }) {
+  return (
+    <View style={styles.loading} accessible accessibilityRole="progressbar" accessibilityLabel={label}>
+      <SkeletonBlock height={190} rounded={radius.lg} />
+      <SkeletonBlock height={58} rounded={radius.sm} />
+      <SkeletonBlock height={390} rounded={radius.lg} />
+      <View style={styles.loadingRow}>
+        {[0, 1, 2].map((i) => (
+          <View key={i} style={styles.flex}>
+            <SkeletonBlock height={84} rounded={radius.md} />
+          </View>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -380,6 +398,8 @@ function AccountCard() {
 }
 
 const styles = StyleSheet.create({
+  loading: { gap: spacing.md },
+  loadingRow: { flexDirection: 'row', gap: spacing.sm },
   verifyCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
   flex: { flex: 1 },
   facts: { flexDirection: 'row', paddingVertical: spacing.sm, paddingHorizontal: spacing.md },

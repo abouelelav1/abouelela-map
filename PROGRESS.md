@@ -630,3 +630,13 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Also in this APK for the first time:** the hardening set up earlier (R8, no cleartext traffic, no device backup, login session in the Keystore). R8 can break a native library, so the APK needs a full try on a phone.
 - **Checked:** all five checks; a real mp4 on the profile and Home in the web build. Not tested on a phone.
 - **Trial build:** the GitHub build ran once from the branch and succeeded in 22 minutes, 156 MB for all processor types, signed with the key kept by Expo. It was before the last small video fix. The file was not opened or installed.
+
+## QA pack: eight fixes (2026-12-25, owner request)
+- **Links:** an empty or unknown address opens Home at once, and a gift notification always leads to the profile.
+- **Profile:** a skeleton until the session and the account are loaded. "Guest" appears only when nobody is signed in.
+- **Counter page header and patch card:** already fixed in PR 72 and 73; checked again, also at 320 dp.
+- **One patch number:** `hooks/useCurrentPatch.ts` (official notes, then the last one seen, then `CURRENT_PATCH_VERSION`). Data collected on an earlier patch carries an "older data" mark; a tap names its patch, so nothing old is passed off as new.
+- **Borders:** `AvatarWithBorder` everywhere. Each border's real opening was measured (`domain/cosmetics/frameFit.ts`), because they differ in size and are not in the middle; a test fails when a shop border has no measurement.
+- **Shop:** a Coins purchase puts the item on at once, on the profile and Home.
+- **Preview tools:** off by default, behind "Developer mode" in Settings (preview channel only). A chosen stage or trial video shows only while it is on.
+- **Checked:** all five checks and the web build with a mocked server. JavaScript only. Not tested on a phone.

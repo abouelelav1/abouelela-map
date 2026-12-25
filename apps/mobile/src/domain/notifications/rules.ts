@@ -45,6 +45,11 @@ export function sanitizeNotificationRoute(route: string | null | undefined): str
   return SAFE_ROUTE_REGEX.test(trimmed) ? appRoute(trimmed) : null;
 }
 
+/** Where a notification leads: its own screen, or for a gift without one the profile, where the Coins and items are. */
+export function notificationRoute(kind: unknown, route: string | null | undefined): string | null {
+  return sanitizeNotificationRoute(route) ?? (kind === 'gift' ? '/profile' : null);
+}
+
 export function countUnreadNotifications(items: readonly Pick<InAppNotificationItem, 'readAt'>[]): number {
   return items.reduce((acc, item) => acc + (item.readAt ? 0 : 1), 0);
 }
@@ -52,8 +57,8 @@ export function countUnreadNotifications(items: readonly Pick<InAppNotificationI
 /** Reads the in-app route from a push payload (`data.route`), never trusting it blindly. */
 export function routeFromPushData(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const route = (data as Record<string, unknown>).route;
-  return typeof route === 'string' ? sanitizeNotificationRoute(route) : null;
+  const { kind, route } = data as Record<string, unknown>;
+  return notificationRoute(kind, typeof route === 'string' ? route : null);
 }
 
 /** Register a push token only on a real device, for a signed-in player, once per account. */

@@ -14,7 +14,8 @@ import { CategoryTabs, EmptyState, ErrorState, HeroAvatar, SkeletonList } from '
 import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
-import { useAllCounters, useCurrentGameVersion, useHeroes } from '@/db';
+import { useCurrentPatch } from '@/hooks/useCurrentPatch';
+import { useAllCounters, useHeroes } from '@/db';
 import {
   DRAFT_LANES,
   MAX_BANS,
@@ -43,7 +44,7 @@ export default function DraftScreen() {
   const { locale } = useLocale();
   const heroes = useHeroes();
   const counters = useAllCounters();
-  const version = useCurrentGameVersion();
+  const patch = useCurrentPatch();
   const draft = useDraftStore();
   const recordMission = useRecordMission();
   const [picker, setPicker] = useState<DraftSide | null>(null);
@@ -145,7 +146,7 @@ export default function DraftScreen() {
           <Analysis report={report} tactics={tactics} estimate={smart && draft.allies.length + draft.enemies.length > 0 ? smart.estimate : null} heroById={heroById} />
         )}
 
-        <Text style={styles.disclaimer}>{t('draft.disclaimer', { version: version.data?.id ?? '—', date: brain.syncedAt.slice(0, 10) })}</Text>
+        <Text style={styles.disclaimer}>{t('draft.disclaimer', { version: patch, date: brain.syncedAt.slice(0, 10) })}</Text>
       </>
     );
   }
