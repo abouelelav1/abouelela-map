@@ -17,13 +17,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#09090F', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#0B0B12', colorScheme: 'dark' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale, dir } = await getI18n();
   return (
     <html lang={locale} dir={dir} className={`${cairo.variable} ${rajdhani.variable}`}>
-      <body className="backdrop-glow">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

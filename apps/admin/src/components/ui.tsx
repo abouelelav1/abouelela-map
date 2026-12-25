@@ -16,7 +16,7 @@ export function BrandMark({ size = 40, priority = false }: { size?: number; prio
       width={size}
       height={size}
       priority={priority}
-      className="rounded-xl border border-primary/40 shadow-[0_0_24px_-6px_rgb(124_58_237/0.8)]"
+      className="rounded-xl border border-primary/40"
     />
   );
 }
@@ -37,8 +37,8 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 type ButtonVariant = 'primary' | 'gold' | 'ghost';
 
 const BUTTON: Record<ButtonVariant, string> = {
-  primary: 'bg-gradient-to-br from-primary-hover to-primary text-ink shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] hover:brightness-110',
-  gold: 'bg-gradient-to-br from-gold-hi to-gold text-obsidian shadow-[0_8px_24px_-12px_rgb(245_158_11/0.9)] hover:brightness-105',
+  primary: 'bg-primary text-ink hover:bg-primary-hover',
+  gold: 'bg-gold text-obsidian hover:bg-gold-hi',
   ghost: 'border border-line bg-surface/60 text-ink hover:border-primary/60 hover:bg-surface',
 };
 

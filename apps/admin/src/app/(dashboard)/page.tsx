@@ -57,7 +57,7 @@ export default async function OverviewPage() {
             <Link href="/heroes" className="inline-flex h-9 items-center rounded-lg border border-line bg-surface/60 px-3 text-xs font-bold hover:border-primary/60">
               {t.overview.manageHeroes}
             </Link>
-            <Link href="/heroes/new" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gradient-to-br from-primary-hover to-primary px-3 text-xs font-bold">
+            <Link href="/heroes/new" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-bold">
               <Plus aria-hidden className="size-3.5" />
               {t.overview.newHero}
             </Link>

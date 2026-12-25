@@ -3,6 +3,7 @@ import { Plus, Search } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { Pager } from '@/components/Pager';
 import { Select, TextInput } from '@/components/form';
 import { Banner, EmptyState, ErrorState, PageHeader, Pill, StatusBadge } from '@/components/states';
 import { toggleItemPublishAction } from '@/features/items/actions';
@@ -11,6 +12,7 @@ import { listItems } from '@/features/items/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { DB_ERRORS, type DbError } from '@/lib/db/errors';
 import { getI18n } from '@/lib/i18n/server';
+import { paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,7 +40,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
   const newButton = (
     <Link
       href="/items/new"
-      className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] hover:brightness-110"
+      className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold hover:bg-primary-hover"
     >
       <Plus aria-hidden className="size-4" />
       {t.items.new}
@@ -96,7 +98,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
           </Select>
         </label>
         <div className="flex items-end gap-2">
-          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
             {t.items.apply}
           </button>
           {hasActiveItemFilters(filters) ? (
@@ -114,6 +116,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
       ) : (
         (() => {
           const items = filterItems(result.data, filters);
+          const paged = paginate(items, parsePage(params.page), 24);
           if (items.length === 0) {
             return (
               <EmptyState
@@ -135,7 +138,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
                 <span className="font-display text-base font-bold text-ink">{items.length}</span> {t.items.results}
               </p>
               <ul className="flex flex-col divide-y divide-line/70 overflow-hidden rounded-2xl border border-line bg-surface-deep/60">
-                {items.map((item) => (
+                {paged.rows.map((item) => (
                   <li key={item.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 transition hover:bg-surface/50">
                     <Link href={`/items/${item.id}`} className="flex min-w-44 flex-1 flex-col">
                       <span className="text-sm font-bold text-ink hover:text-violet-300">{item.name[locale]}</span>
@@ -180,6 +183,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
                   </li>
                 ))}
               </ul>
+              <Pager info={paged} isAr={locale === 'ar'} noun={['أيتم', 'items']} hrefFor={(p) => withPage('/items', { q: one(params.q), category: one(params.category), tier: one(params.tier), status: one(params.status) }, p)} />
             </section>
           );
         })()

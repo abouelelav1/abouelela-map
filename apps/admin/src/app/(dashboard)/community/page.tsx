@@ -2,13 +2,16 @@ import { COMMUNITY_ROLE_LABELS, COMMUNITY_ROLES, formatDuration, PLATFORM_LABELS
 import type { SupabaseClient } from '@supabase/supabase-js';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 
 import { StatusPill } from '@/components/EsportsUi';
+import { Pager } from '@/components/Pager';
 import { deletePictureAction, endStreamAction, reviewPostAction, saveGuideAction, saveStreamAction, setRoleAction, toggleGuideAction } from '@/features/community/actions';
 import { parsePostStatus, parseSection, POST_FILTERS, type PostStatus, type Section } from '@/features/community/domain/community';
-import { countPending, latestPatch, loadGuides, loadHeroOptions, loadPosts, loadStreams, type StoredGuide, type StoredStream } from '@/features/community/repository';
+import { countPending, latestPatch, loadGuides, loadHeroOptions, loadPosts, loadStreams, POSTS_PAGE, type StoredGuide, type StoredStream } from '@/features/community/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
+import { pageInfo, paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const INPUT = 'w-full rounded-xl border border-line bg-surface-deep px-3 py-2 text-sm text-ink';
@@ -50,8 +53,7 @@ const ERRORS: Record<string, Pair> = {
 };
 
 export default async function CommunityAdminPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireAdmin();
-  const { locale } = await getI18n();
+  const [, { locale }, db] = await Promise.all([requireAdmin(), getI18n(), createSupabaseServerClient()]);
   const isAr = locale === 'ar';
   const tr: Tr = (pair) => pair[isAr ? 0 : 1];
   const sp = await searchParams;
@@ -59,15 +61,14 @@ export default async function CommunityAdminPage({ searchParams }: { searchParam
   const notice = typeof sp.notice === 'string' ? NOTICES[sp.notice] : undefined;
   const error = typeof sp.error === 'string' ? sp.error : null;
   const edit = typeof sp.edit === 'string' ? sp.edit : null;
-  const db = await createSupabaseServerClient();
   if (!db) redirect('/not-configured');
-  const pending = await countPending(db);
+  const page = parsePage(sp.page);
 
   return (
     <div className="space-y-6">
-      <div className="card-highlight p-6">
-        <h1 className="font-display text-2xl font-bold text-white">{tr(['المجتمع', 'Community'])}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{tr(['المجتمع', 'Community'])}</h1>
+        <p className="mt-1 text-sm text-muted">
           {tr(['مفيش منشور بيظهر للاعيبة قبل ما توافق عليه. اللايف بيختفي لوحده لما مدته تخلص.', 'No post is public before you approve it. A stream disappears by itself when its time ends.'])}
         </p>
       </div>
@@ -76,23 +77,35 @@ export default async function CommunityAdminPage({ searchParams }: { searchParam
       <nav className="flex flex-wrap gap-2" aria-label={tr(['الأقسام', 'Sections'])}>
         {(Object.keys(SECTION) as Section[]).map((s) => (
           <Link key={s} href={`/community?section=${s}`} aria-current={s === section ? 'page' : undefined} className={`rounded-xl border px-4 py-2 text-sm font-bold ${s === section ? 'border-primary/50 bg-primary/15 text-ink' : 'border-line text-muted'}`}>
-            {tr(SECTION[s])}{s === 'posts' && pending ? ` (${pending})` : ''}
+            {tr(SECTION[s])}{s === 'posts' ? <Suspense fallback={null}><Pending db={db} /></Suspense> : null}
           </Link>
         ))}
       </nav>
-      {section === 'posts' ? <Posts db={db} status={parsePostStatus(sp.status)} tr={tr} isAr={isAr} />
-        : section === 'streams' ? <Streams db={db} tr={tr} isAr={isAr} edit={edit} open={error !== null} />
-        : <Guides db={db} tr={tr} edit={edit} open={error !== null} />}
+      {section === 'posts' ? <Posts db={db} status={parsePostStatus(sp.status)} page={page} tr={tr} isAr={isAr} />
+        : section === 'streams' ? <Streams db={db} tr={tr} isAr={isAr} page={page} edit={edit} open={error !== null} />
+        : <Guides db={db} tr={tr} isAr={isAr} page={page} edit={edit} open={error !== null} />}
     </div>
   );
+}
+
+/** Counted beside the page, not before it. */
+async function Pending({ db }: { db: SupabaseClient }) {
+  const n = await countPending(db);
+  return n ? <> ({n})</> : null;
+}
+
+/** The page that holds the row being edited, else the asked one. */
+function pageWith<T extends { id: string }>(rows: readonly T[], edit: string | null, page: number, size: number) {
+  const at = edit ? rows.findIndex((r) => r.id === edit) : -1;
+  return paginate(rows, at >= 0 ? Math.floor(at / size) + 1 : page, size);
 }
 
 const LoadError = ({ tr }: { tr: Tr }) => <div className="card p-6 text-sm text-danger">{tr(['مقدرناش نحمّل البيانات. حدّث الصفحة وجرّب تاني.', 'Could not load. Refresh and try again.'])}</div>;
 const Empty = ({ children }: { children: string }) => <div className="card-plain p-6 text-sm text-muted">{children}</div>;
 const when = (iso: string, isAr: boolean) => new Date(iso).toLocaleString(isAr ? 'ar-EG' : 'en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' });
 
-async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: PostStatus; tr: Tr; isAr: boolean }) {
-  const loaded = await loadPosts(db, status);
+async function Posts({ db, status, page, tr, isAr }: { db: SupabaseClient; status: PostStatus; page: number; tr: Tr; isAr: boolean }) {
+  const loaded = await loadPosts(db, status, page);
   if (!loaded.ok) return <LoadError tr={tr} />;
   const { rows, total } = loaded.data;
   return (
@@ -102,7 +115,6 @@ async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: Pos
           <Link key={s} href={`/community?section=posts&status=${s}`} aria-current={s === status ? 'page' : undefined} className={`text-sm font-bold ${s === status ? 'text-gold-hi underline' : 'text-muted'}`}>{tr(STATUS[s])}</Link>
         ))}
       </nav>
-      {total > rows.length ? <p className="text-sm text-muted">{tr([`ظاهر ${rows.length} من ${total}.`, `Showing ${rows.length} of ${total}.`])}</p> : null}
       {rows.length === 0 ? <Empty>{status === 'pending' ? tr(['مفيش حاجة مستنية مراجعة.', 'Nothing is waiting for review.']) : tr(['مفيش منشورات هنا.', 'No posts here.'])}</Empty> : null}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {rows.map((p) => {
@@ -114,7 +126,7 @@ async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: Pos
                 <Link href={`/users/${p.user_id}`} className="font-bold text-violet-300">{p.authorName}</Link>
                 <time dateTime={p.created_at} className="text-xs text-muted">{when(p.created_at, isAr)}</time>
               </div>
-              {showPicture && p.imageUrl ? <a href={p.imageUrl} target="_blank" rel="noreferrer"><img src={p.imageUrl} alt={p.body || tr(['صورة المنشور', 'Post picture'])} className="max-h-96 w-full rounded-xl bg-black object-contain" /></a> : null}
+              {showPicture && p.imageUrl ? <a href={p.imageUrl} target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" src={p.imageUrl} alt={p.body || tr(['صورة المنشور', 'Post picture'])} className="max-h-96 w-full rounded-xl bg-black object-contain" /></a> : null}
               {p.body ? <p dir="auto" className="whitespace-pre-wrap break-words text-sm text-ink">{p.body}</p> : null}
               {p.review_note ? <p dir="auto" className="text-sm text-muted">{tr(['السبب: ', 'Reason: '])}{p.review_note}</p> : null}
               {p.status === 'pending' || p.status === 'approved' ? (
@@ -152,6 +164,7 @@ async function Posts({ db, status, tr, isAr }: { db: SupabaseClient; status: Pos
           );
         })}
       </div>
+      <Pager info={pageInfo(total, loaded.data.page, POSTS_PAGE)} isAr={isAr} noun={['منشور', 'posts']} hrefFor={(p) => withPage('/community', { section: 'posts', status }, p)} />
     </div>
   );
 }
@@ -180,10 +193,11 @@ function StreamForm({ tr, s }: { tr: Tr; s?: StoredStream }) {
   );
 }
 
-async function Streams({ db, tr, isAr, edit, open }: { db: SupabaseClient; tr: Tr; isAr: boolean; edit: string | null; open: boolean }) {
+async function Streams({ db, tr, isAr, page, edit, open }: { db: SupabaseClient; tr: Tr; isAr: boolean; page: number; edit: string | null; open: boolean }) {
   const loaded = await loadStreams(db);
   if (!loaded.ok) return <LoadError tr={tr} />;
   const now = new Date().toISOString();
+  const paged = pageWith(loaded.data, edit, page, 12);
   return (
     <div className="space-y-4">
       <details className="card p-6" open={open && !edit}>
@@ -191,7 +205,7 @@ async function Streams({ db, tr, isAr, edit, open }: { db: SupabaseClient; tr: T
         <StreamForm tr={tr} />
       </details>
       {loaded.data.length === 0 ? <Empty>{tr(['مفيش لايفات متضافة.', 'No streams yet.'])}</Empty> : null}
-      {loaded.data.map((s) => {
+      {paged.rows.map((s) => {
         const live = new Date(s.live_until).toISOString() > now;
         return (
           <section key={s.id} className={live ? 'card p-5' : 'card-plain p-5'}>
@@ -210,6 +224,7 @@ async function Streams({ db, tr, isAr, edit, open }: { db: SupabaseClient; tr: T
           </section>
         );
       })}
+      <Pager info={paged} isAr={isAr} noun={['لايف', 'streams']} hrefFor={(p) => withPage('/community', { section: 'streams' }, p)} />
     </div>
   );
 }
@@ -230,9 +245,10 @@ function GuideForm({ tr, g, patch }: { tr: Tr; g?: StoredGuide; patch: string | 
   );
 }
 
-async function Guides({ db, tr, edit, open }: { db: SupabaseClient; tr: Tr; edit: string | null; open: boolean }) {
+async function Guides({ db, tr, isAr, page, edit, open }: { db: SupabaseClient; tr: Tr; isAr: boolean; page: number; edit: string | null; open: boolean }) {
   const [loaded, heroes, patch] = await Promise.all([loadGuides(db), loadHeroOptions(db), latestPatch(db)]);
   if (!loaded.ok) return <LoadError tr={tr} />;
+  const paged = pageWith(loaded.data, edit, page, 12);
   return (
     <div className="space-y-4">
       <datalist id="hero-slugs">{heroes.map((h) => <option key={h.slug} value={h.slug}>{h.name}</option>)}</datalist>
@@ -242,11 +258,11 @@ async function Guides({ db, tr, edit, open }: { db: SupabaseClient; tr: Tr; edit
       </details>
       {loaded.data.length === 0 ? <Empty>{tr(['مفيش شروحات متضافة. ضيف أول فيديو من فوق.', 'No guides yet. Add the first video above.'])}</Empty> : null}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {loaded.data.map((g) => (
+        {paged.rows.map((g) => (
           <section key={g.id} className={g.is_active ? 'card p-5' : 'card-plain p-5'}>
             <div className="flex gap-4">
               <a href={youtubeWatchUrl(g.video_id)} target="_blank" rel="noreferrer" className="shrink-0">
-                <img src={youtubeThumbUrl(g.video_id)} alt="" className="h-20 w-32 rounded-lg object-cover" />
+                <img loading="lazy" decoding="async" src={youtubeThumbUrl(g.video_id)} alt="" className="h-20 w-32 rounded-lg object-cover" />
               </a>
               <div className="min-w-0 flex-1">
                 <h2 dir="auto" className="text-sm font-bold text-ink">{g.title}</h2>
@@ -266,6 +282,7 @@ async function Guides({ db, tr, edit, open }: { db: SupabaseClient; tr: Tr; edit
           </section>
         ))}
       </div>
+      <Pager info={paged} isAr={isAr} noun={['شرح', 'guides']} hrefFor={(p) => withPage('/community', { section: 'guides' }, p)} />
     </div>
   );
 }

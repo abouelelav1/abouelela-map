@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 
 import { Select } from '@/components/form';
-import { EmptyState, ErrorState, PageHeader, Pagination } from '@/components/states';
+import { Pager } from '@/components/Pager';
+import { EmptyState, ErrorState, PageHeader } from '@/components/states';
 import { AuditList } from '@/features/audit/components/AuditList';
-import { AUDIT_ACTIONS, AUDITED_TABLES, parseAuditFilters, type AuditFilters } from '@/features/audit/domain/audit';
+import { AUDIT_ACTIONS, AUDIT_PAGE_SIZE, AUDITED_TABLES, parseAuditFilters, type AuditFilters } from '@/features/audit/domain/audit';
 import { actorNames, listAudit } from '@/features/audit/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
+import { pageInfo } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,10 +26,8 @@ function hrefFor(f: AuditFilters, page: number) {
 }
 
 export default async function AuditPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { user } = await requireAdmin();
-  const { t, locale } = await getI18n();
-  const filters = parseAuditFilters(await searchParams);
-  const db = await createSupabaseServerClient();
+  const [{ user }, { t, locale }, params, db] = await Promise.all([requireAdmin(), getI18n(), searchParams, createSupabaseServerClient()]);
+  const filters = parseAuditFilters(params);
   const result = db ? await listAudit(db, filters) : null;
   const actors = db && result?.ok ? await actorNames(db, result.data.entries.map((e) => e.actorId)) : new Map<string, string>();
   const filtered = Boolean(filters.table || filters.action);
@@ -60,7 +60,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
             ))}
           </Select>
         </label>
-        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+        <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
           {t.heroes.apply}
         </button>
         {filtered ? (
@@ -86,12 +86,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       ) : (
         <>
           <AuditList entries={result.data.entries} actors={actors} currentUserId={user.id} t={t.audit} locale={locale} />
-          <Pagination
-            page={filters.page}
-            pages={result.data.pages}
-            hrefFor={(p) => hrefFor(filters, p)}
-            labels={{ page: t.audit.page, of: t.audit.of, previous: t.audit.previous, next: t.audit.next }}
-          />
+          <Pager info={pageInfo(result.data.total, filters.page, AUDIT_PAGE_SIZE)} isAr={locale === 'ar'} noun={['عملية', 'entries']} hrefFor={(p) => hrefFor(filters, p)} />
         </>
       )}
     </div>

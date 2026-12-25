@@ -7,7 +7,7 @@ import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 
 import type { GuideRow, PostStatus, Review, StreamRow } from './domain/community';
 
-export const POSTS_PAGE = 50;
+export const POSTS_PAGE = 12;
 
 export interface PostRow {
   id: string;
@@ -25,10 +25,13 @@ export interface PostRow {
   fileStored: boolean;
 }
 
-export async function loadPosts(db: SupabaseClient, status: PostStatus): Promise<Result<{ rows: PostRow[]; total: number }>> {
+export async function loadPosts(db: SupabaseClient, status: PostStatus, page = 1): Promise<Result<{ rows: PostRow[]; total: number; page: number }>> {
+  const from = (page - 1) * POSTS_PAGE;
   const { data, error, count } = await db.from('community_posts')
     .select('id,user_id,kind,body,image_path,status,review_note,created_at', { count: 'exact' })
-    .eq('status', status).order('created_at', { ascending: status === 'pending' }).limit(POSTS_PAGE);
+    .eq('status', status).order('created_at', { ascending: status === 'pending' }).order('id').range(from, from + POSTS_PAGE - 1);
+  // A page past the end (its last post was just decided): go back to the first one.
+  if (error && page > 1 && error.code === 'PGRST103') return loadPosts(db, status);
   if (error) return fail(mapDbError(error) ?? 'unknown');
   const base = data ?? [];
   const ids = [...new Set(base.map((p) => String(p.user_id)))];
@@ -53,7 +56,7 @@ export async function loadPosts(db: SupabaseClient, status: PostStatus): Promise
     role: roleOf.get(p.user_id) ?? 'player',
     fileStored: p.image_path !== null && stored.has(p.image_path),
   }));
-  return ok({ rows, total: count ?? rows.length });
+  return ok({ rows, total: count ?? rows.length, page });
 }
 
 export async function countPending(db: SupabaseClient): Promise<number> {

@@ -3,6 +3,7 @@ import { Plus, Search } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { Pager } from '@/components/Pager';
 import { Select, TextInput } from '@/components/form';
 import { EmptyState, ErrorState, PageHeader, Pill, StatusBadge } from '@/components/states';
 import { cx } from '@/components/ui';
@@ -11,6 +12,7 @@ import { filterHeroes, hasActiveFilters, heroStatus, parseHeroFilters, SKILLS_PE
 import { listHeroes } from '@/features/heroes/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
+import { paginate, parsePage, withPage } from '@/lib/paging';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type Params = Record<string, string | string[] | undefined>;
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function HeroesPage({ searchParams }: { searchParams: Promise<Params> }) {
   await requireAdmin();
@@ -32,7 +36,7 @@ export default async function HeroesPage({ searchParams }: { searchParams: Promi
   const statusLabel = { published: t.heroes.statuses.published, draft: t.heroes.statuses.draft, deleted: t.heroes.statuses.deleted };
 
   const newButton = (
-    <Link href="/heroes/new" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] hover:brightness-110">
+    <Link href="/heroes/new" className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold hover:bg-primary-hover">
       <Plus aria-hidden className="size-4" />
       {t.heroes.new}
     </Link>
@@ -83,7 +87,7 @@ export default async function HeroesPage({ searchParams }: { searchParams: Promi
           </Select>
         </label>
         <div className="flex items-end gap-2">
-          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold">
+          <button type="submit" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold">
             {t.heroes.apply}
           </button>
         </div>
@@ -105,6 +109,7 @@ export default async function HeroesPage({ searchParams }: { searchParams: Promi
       ) : (
         (() => {
           const heroes = filterHeroes(result.data, filters);
+          const paged = paginate(heroes, parsePage(params.page), 24);
           if (heroes.length === 0) {
             return (
               <EmptyState
@@ -125,7 +130,7 @@ export default async function HeroesPage({ searchParams }: { searchParams: Promi
                 <span className="font-display text-base font-bold text-ink">{heroes.length}</span> {t.heroes.results}
               </p>
               <ul className="flex flex-col divide-y divide-line/70 overflow-hidden rounded-2xl border border-line bg-surface-deep/60">
-                {heroes.map((h) => {
+                {paged.rows.map((h) => {
                   const status = heroStatus(h);
                   const complete = h.skillCount >= SKILLS_PER_HERO;
                   return (
@@ -165,6 +170,7 @@ export default async function HeroesPage({ searchParams }: { searchParams: Promi
                   );
                 })}
               </ul>
+              <Pager info={paged} isAr={locale === 'ar'} noun={['بطل', 'heroes']} hrefFor={(p) => withPage('/heroes', { q: first(params.q), role: first(params.role), difficulty: first(params.difficulty), status: first(params.status), incomplete: first(params.incomplete) }, p)} />
             </section>
           );
         })()

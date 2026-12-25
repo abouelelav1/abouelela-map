@@ -50,32 +50,36 @@ export function RatingRing({
   );
 }
 
+const KPI_TONES = {
+  purple: { icon: 'bg-primary/15 text-violet-300', value: 'text-ink' },
+  gold: { icon: 'bg-gold/15 text-gold-hi', value: 'text-gold-hi' },
+  green: { icon: 'bg-success/15 text-success', value: 'text-success' },
+  red: { icon: 'bg-danger/15 text-danger', value: 'text-danger' },
+  neutral: { icon: 'bg-elevated text-muted', value: 'text-ink' },
+} as const;
+
 export function StatKpiCard({
   title,
   value,
   hint,
   accent = 'purple',
+  icon,
 }: {
   title: string;
   value: string | number;
   hint?: string;
-  accent?: 'purple' | 'gold' | 'green' | 'red';
+  accent?: keyof typeof KPI_TONES;
+  icon?: React.ReactNode;
 }) {
-  const cardClass = accent === 'gold' ? 'card-gold' : 'card';
-  const valueColor =
-    accent === 'gold'
-      ? 'text-gold-hi'
-      : accent === 'green'
-        ? 'text-success'
-        : accent === 'red'
-          ? 'text-danger'
-          : 'text-ink';
-
+  const tone = KPI_TONES[accent];
   return (
-    <div className={`${cardClass} p-4`}>
-      <p className="text-xs font-medium text-muted">{title}</p>
-      <p className={`font-display mt-1 text-2xl font-bold ${valueColor}`}>{value}</p>
-      {hint ? <p className="mt-1 text-xs text-faint">{hint}</p> : null}
+    <div className="card flex items-center gap-3 p-4">
+      {icon ? <span aria-hidden className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${tone.icon}`}>{icon}</span> : null}
+      <div className="min-w-0">
+        <p className="text-xs font-medium text-muted">{title}</p>
+        <p className={`font-display text-2xl font-bold leading-tight ${icon ? 'text-ink' : tone.value}`}>{value}</p>
+        {hint ? <p className={`text-xs ${accent === 'green' ? 'text-success' : 'text-faint'}`}>{hint}</p> : null}
+      </div>
     </div>
   );
 }

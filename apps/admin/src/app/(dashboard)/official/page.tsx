@@ -34,9 +34,9 @@ export default async function OfficialDataPage({ searchParams }: { searchParams:
 
   return (
     <div className="space-y-6">
-      <div className="card-highlight p-6">
-        <h1 className="font-display text-2xl font-bold text-white">{isAr ? 'الداتا الرسمية من mobilelegends.com' : 'Official data from mobilelegends.com'}</h1>
-        <p className="mt-1 text-sm text-purple-100/90">
+      <div className="page-head">
+        <h1 className="text-2xl font-bold text-ink">{isAr ? 'الداتا الرسمية من mobilelegends.com' : 'Official data from mobilelegends.com'}</h1>
+        <p className="mt-1 text-sm text-muted">
           {isAr
             ? 'الإحصائيات (فوز/اختيار/بان لكل رانك)، الكاونترات، المهارات والقصة بتتحدث لوحدها كل 3 ساعات. تفاصيل الباتش بتتلصق هنا.'
             : 'Stats per rank, counters, skills and lore refresh every 3 hours. Patch details are pasted here.'}

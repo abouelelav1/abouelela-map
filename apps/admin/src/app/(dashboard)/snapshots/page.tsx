@@ -32,7 +32,7 @@ export default async function SnapshotsPage() {
         <div>
           <a
             href="/api/snapshots/export"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-primary-hover to-primary px-5 text-sm font-bold shadow-[0_8px_24px_-10px_rgb(124_58_237/0.9)] transition hover:brightness-110"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold transition hover:bg-primary-hover"
           >
             <Download aria-hidden className="size-4" />
             {t.snapshots.exportButton}
