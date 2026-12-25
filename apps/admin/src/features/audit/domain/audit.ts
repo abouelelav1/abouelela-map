@@ -28,6 +28,7 @@ export const AUDITED_TABLES = [
   'live_streams',
   'arcade_games',
   'arcade_wheel',
+  'coach_rewards',
   'youtube_guides',
   'player_verifications',
   'payment_orders',

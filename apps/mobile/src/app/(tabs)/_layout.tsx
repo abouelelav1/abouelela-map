@@ -114,7 +114,7 @@ function TacticalTabBar({ state, descriptors, emitter, navigateToTab }: TabBarPr
   const routes = VISIBLE_TABS.map((name) => state.routes.find((r) => r.name === name)).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const currentName = state.routes[state.index]?.name;
   // Screens opened from Home keep Home lit.
-  const focusedName = ['explore', 'community', 'arcade'].includes(currentName ?? '') ? 'index' : currentName;
+  const focusedName = ['explore', 'community', 'arcade', 'coach'].includes(currentName ?? '') ? 'index' : currentName;
 
   return (
     <View
@@ -196,6 +196,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
       {/* All tools: opened from Home ("All tools"), not from the bar. */}
       <Tabs.Screen name="arcade" options={{ title: t('tabs.arcade'), href: null }} />
+      <Tabs.Screen name="coach" options={{ title: t('tabs.coach'), href: null }} />
       <Tabs.Screen name="community" options={{ title: t('tabs.community'), href: null }} />
       <Tabs.Screen name="explore" options={{ title: t('tabs.explore'), href: null }} />
     </Tabs>

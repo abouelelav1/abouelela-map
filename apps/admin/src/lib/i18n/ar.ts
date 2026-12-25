@@ -529,6 +529,7 @@ export const ar: Dictionary = {
       live_streams: 'اللايفات',
       arcade_games: 'ألعاب الساحة',
       arcade_wheel: 'عجلة الساحة',
+      coach_rewards: 'جوايز المدرب الذكي',
       youtube_guides: 'شروحات يوتيوب',
     },
     details: 'اعرض التغييرات',

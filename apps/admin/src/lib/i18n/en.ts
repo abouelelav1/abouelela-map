@@ -527,6 +527,7 @@ export const en = {
       live_streams: 'Live streams',
       arcade_games: 'Arena games',
       arcade_wheel: 'Arena wheel',
+      coach_rewards: 'Coach prizes',
       youtube_guides: 'YouTube guides',
     },
     details: 'Show changes',

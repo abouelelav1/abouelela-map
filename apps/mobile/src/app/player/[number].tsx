@@ -20,6 +20,7 @@ import { formatPlayerNumber, parsePlayerNumber, playerShareMessage } from '@/dom
 import { useFollow, useMyPlayerCard, usePlayerCard, usePlayerProfile } from '@/features/progression/hooks';
 import { PlayerSafetyRow } from '@/features/moderation/PlayerSafetyRow';
 import { PlayerProfileExtras } from '@/features/progression/PlayerProfileExtras';
+import { PlayerHeroLevels } from '@/features/coach/HeroLevels';
 import { useLocale } from '@/hooks/useLocale';
 import { analytics } from '@/services/analytics';
 import { ProgressionError } from '@/services/progression/progressionService';
@@ -166,6 +167,7 @@ export default function PlayerCardScreen() {
                 />
               </Animated.View>
 
+              <PlayerHeroLevels playerNumber={c.playerNumber} mine={isMe} />
               <PlayerProfileExtras playerNumber={c.playerNumber} locale={locale} />
               {isMe ? null : <PlayerSafetyRow playerNumber={c.playerNumber} name={c.displayName} />}
 

@@ -34,6 +34,21 @@ export function validateSlice(slot: string, kind: string, amount: string, weight
   return a === null || w === null ? { ok: false, error: 'bad_number' } : { ok: true, data: { slot: at, kind, amount: a, weight: w } };
 }
 
+/** What the AI coach pays (migration 048): `map` per first right decision, `test` per new hero level. */
+export interface CoachReward {
+  kind: 'map' | 'test';
+  coins: number;
+  xp: number;
+  per_day: number;
+}
+export function validateReward(kind: string, coins: string, xp: string, perDay: string): Result<CoachReward> {
+  if (kind !== 'map' && kind !== 'test') return { ok: false, error: 'invalid' };
+  const c = whole(coins, 0, 200);
+  const x = whole(xp, 0, 200);
+  const d = whole(perDay, 0, 50);
+  return c === null || x === null || d === null ? { ok: false, error: 'bad_number' } : { ok: true, data: { kind, coins: c, xp: x, per_day: d } };
+}
+
 /** Coins a player who takes every game prize earns in a day, plus the wheel's and the chest's average. */
 export function coinsPerDay(games: readonly Pick<GameSettings, 'coins_per_day' | 'is_active'>[], wheel: readonly WheelRow[]): number {
   const total = wheel.reduce((s, w) => s + w.weight, 0);

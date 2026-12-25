@@ -104,6 +104,7 @@ function RootLayout() {
                   <Stack.Screen name="hero/[id]" options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="stores" options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="stores/[offerId]" options={{ animation: 'slide_from_right' }} />
+                  <Stack.Screen name="coach/test/[heroId]" options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="counters" options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="counters/[heroId]" options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />

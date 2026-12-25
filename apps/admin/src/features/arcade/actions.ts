@@ -6,8 +6,8 @@ import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth/session';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
-import { validateGame, validateSlice } from './domain/arcade';
-import { saveGame, saveSlice } from './repository';
+import { validateGame, validateReward, validateSlice } from './domain/arcade';
+import { saveGame, saveReward, saveSlice } from './repository';
 
 async function start(fd: FormData) {
   await requireAdmin();
@@ -30,4 +30,9 @@ export async function saveSliceAction(fd: FormData): Promise<void> {
   const { db, text } = await start(fd);
   const parsed = validateSlice(text('slot'), text('kind'), text('amount'), text('weight'));
   finish(parsed.ok ? await saveSlice(db, parsed.data) : parsed);
+}
+export async function saveRewardAction(fd: FormData): Promise<void> {
+  const { db, text } = await start(fd);
+  const parsed = validateReward(text('kind'), text('coins'), text('xp'), text('per_day'));
+  finish(parsed.ok ? await saveReward(db, parsed.data) : parsed);
 }

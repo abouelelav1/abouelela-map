@@ -14,9 +14,9 @@ import { gameAsset, skillAsset } from '@/assets';
 import { ErrorState, HeroAvatar, SkeletonCard } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
-import { GradientButton } from '@/components/ui/GradientButton';
 import { useBattleSpells, useHeroesByIds, useHeroSkills } from '@/db';
 import { Card } from '@/features/hero/Card';
+import { HeroTestButton } from '@/features/coach/HeroLevels';
 import { SLOT_COLORS, SLOT_SHORT } from '@/features/hero/skillVisuals';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -73,7 +73,7 @@ function Plan({ hero, plan }: { hero: Hero; plan: HeroMastery }) {
           <LinearGradient colors={['#7C3AED', colors.goldHighlight]} start={{ x: isRTL() ? 1 : 0, y: 0 }} end={{ x: isRTL() ? 0 : 1, y: 0 }} style={[styles.fill, { width: `${progress.percent}%` }]} />
         </View>
         <Text style={styles.muted}>{isAr ? `${progress.done} من ${progress.total} تدريب` : `${progress.done} of ${progress.total} drills`}</Text>
-        <GradientButton label={isAr ? 'اختبر مستواك في البطل — قريب' : 'Test your level — coming soon'} variant="ghost" disabled onPress={() => undefined} />
+        <HeroTestButton hero={hero} />
       </ChamferBox>
 
       <Card title={isAr ? 'الهوية التكتيكية' : 'Tactical profile'}>
@@ -278,6 +278,7 @@ function NoPlan({ hero, onOpenHero }: { hero: Hero; onOpenHero: (id: string) => 
   return (
     <Card title={isAr ? `خطة ${hero.name.ar} لسه مش جاهزة` : `${hero.name.en}'s plan is not ready yet`}>
       <Text style={styles.body}>{isAr ? 'دي الخطط الجاهزة دلوقتي، والأقرب لدور البطل ده في الأول.' : 'These plans are ready now, starting with the closest role.'}</Text>
+      <HeroTestButton hero={hero} />
       <View style={styles.heroes}>
         {list.map((h) => (
           <Pressable key={h.id} onPress={() => onOpenHero(h.id)} accessibilityRole="link" accessibilityLabel={isAr ? `خطة ${h.name.ar}` : `${h.name.en} plan`} style={({ pressed }) => [styles.hero, pressed && styles.pressed]}>

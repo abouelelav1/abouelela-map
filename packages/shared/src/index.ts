@@ -6,3 +6,4 @@ export * from './monetization';
 export * from './accountDeletion';
 export * from './community';
 export * from './mastery';
+export * from './coach';

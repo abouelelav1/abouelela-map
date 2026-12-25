@@ -512,3 +512,13 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - The text is our own editorial, written from the skill data in the app. `expertReviewed` is false for all ten and the tab says so.
 - The level-test button is shown disabled until phase 5.
 - Checked in the web preview (AR + EN). Not tested on a real phone.
+
+## 2026-12-25 — Phase 5: tactical draft, hero level tests, animated tactical map
+- Draft: `domain/draft/traits.ts` says what each of the 134 heroes brings (editorial). `tactics.ts` rates a pick by open lane, missing jobs, synergy, answers to their heroes and matchups; official win and ban rates move the rating by 5 points at most. Bans are the heroes that would help them most. `brain.ts` (simulations) now only feeds "Why this ban?" and one reference line.
+- Coach data: `seed/coach-scenarios.json` (12 situations; places are names from `MAP_SPOTS` or percentages) and `seed/coach-questions.json` (40 for the ten heroes with a plan, 4 for each role). Heroes without their own questions are tested by role, and the app says so.
+- To add one: `npm run coach:new-map -- <id>` or `npm run coach:new-question -- <hero or role>`, fill it in, `npm run validate-seed`, then a migration with the output of `npm run coach:sql`. `test:db` fails until the server has the same grades.
+- Server (048): `submit_coach_decision` (each situation pays once: 5 Coins and 15 XP on the first try, half of the XP later, 5 a day) and `submit_hero_test` (once a day per hero; a new level pays 10 Coins and 30 XP per level, 3 a day). Admins change the prizes on `/arcade`.
+- Known limit: the answers are in the app because it explains them offline. One payment per situation and the daily limits bound it.
+- The coach is written by us and works offline. It is not a language model.
+- Hero levels show on Profile and on the public player card (hidden with a private profile).
+- Checked in the web preview (AR + EN) as a guest. Not tested on a real phone.

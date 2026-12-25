@@ -127,7 +127,14 @@ Found on a real phone; the web preview does not show most of them. Order = order
 ### Phase 4E — Hero mastery plans (owner request 2026-12-25)
 - [x] 4E.1 `HeroMasterySchema`, check script, 10 heroes (Tigreal, Franco, Chou, Saber, Gusion, Ling, Eudora, Angela, Miya, Lesley) and the "خطة الاحتراف" tab.
 - [ ] 4E.2 A pro player reviews the 10 plans (`expertReviewed`), then the other heroes.
-- [ ] 4E.3 Level test per hero (phase 5): turn on the button in the tab.
+- [x] 4E.3 Level test per hero: see 4F.2.
+
+### Phase 4F — Tactical draft, hero tests and the animated map (owner request 2026-12-25)
+- [x] 4F.1 Draft assistant rates by team needs, synergy, lane matchups and win condition; win rates only break ties.
+- [x] 4F.2 Five-situation level test for every hero, saved to the profile, with drills from the mastery plan (migration 048).
+- [x] 4F.3 `TacticalMapSimulator` and 12 animated situations, with XP and Coins decided by the server.
+- [ ] 4F.4 A pro player reviews `traits.ts`, the 12 situations and the 64 questions; then more situations and more heroes with their own questions.
+- [ ] 4F.5 Free chat with a language model (needs an API key on the server, a monthly budget and the owner's approval).
 
 ### Phase 4C — Protection and income (owner request 2026-12-25)
 - [x] 4C.1 Pro content on the server, rewarded-ads backend, avatar list closed, analytics flood limit (migration 043, live).
