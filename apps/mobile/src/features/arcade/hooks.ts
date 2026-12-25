@@ -3,11 +3,12 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { gameAsset } from '@/assets';
 import { HERO_SHADOWS } from '@/assets/heroShadows.generated';
-import { useAllCounters, useHeroes, useItems } from '@/db';
+import { useAllCounters, useAllSkills, useHeroes, useItems } from '@/db';
 import {
-  canRetry, parseQuestions, playable, practiceCounter, practiceShadow, practiceWaits,
-  type ArcadeErrorCode, type ArcadeGame, type Question, type RoundResult,
+  canRetry, isQuiz, parseQuestions, playable, practiceCounter, practiceItem, practiceShadow, practiceSkill, practiceWaits,
+  type ArcadeErrorCode, type ArcadeGame, type Question, type QuizKind, type RoundResult,
 } from '@/domain/arcade/rules';
+import { passiveText } from '@/repositories/itemPassives';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { analytics } from '@/services/analytics';
@@ -50,24 +51,42 @@ export function useOpenChest() {
 }
 
 /** Names, pictures and practice questions from the game data on the phone. */
-export function useArcadeData() {
+export function useArcadeData(game: ArcadeGame) {
   const heroes = useHeroes();
   const counters = useAllCounters();
   const items = useItems();
+  const skills = useAllSkills(game === 'skill');
   return useMemo(() => {
     const drawable = (heroes.data ?? []).filter((h) => HERO_SHADOWS[h.id] && gameAsset('heroes', h.id));
     const heroById = new Map(drawable.map((h) => [h.id, h]));
+    // A question needs a picture and a text for what it asks about.
+    const askableSkills = (skills.data ?? []).filter((s) => heroById.has(s.heroId) && s.description && gameAsset('skills', s.id));
+    const askableItems = (items.data ?? []).filter((i) => passiveText(i) && gameAsset('items', i.id));
+    const skillById = new Map(askableSkills.map((s) => [s.id, s]));
+    const itemById = new Map(askableItems.map((i) => [i.id, i]));
+    const knownOption = (kind: QuizKind, id: string) => (kind === 'item' ? itemById.has(id) : heroById.has(id));
+    const knownSubject = (kind: QuizKind, id: string) => (kind === 'skill' ? skillById.has(id) : knownOption(kind, id));
+    const usable = (kind: QuizKind, questions: readonly Question[]) => playable(questions, (id) => knownOption(kind, id), (id) => knownSubject(kind, id));
     return {
-      ready: Boolean(heroes.data && counters.data && items.data),
-      failed: heroes.isError || counters.isError || items.isError,
-      retry: () => void Promise.all([heroes.refetch(), counters.refetch(), items.refetch()]),
+      ready: Boolean(heroes.data && counters.data && items.data && (game !== 'skill' || skills.data)),
+      failed: heroes.isError || counters.isError || items.isError || skills.isError,
+      retry: () => void Promise.all([heroes.refetch(), counters.refetch(), items.refetch(), ...(game === 'skill' ? [skills.refetch()] : [])]),
+      skillById,
+      itemById,
+      usable,
       heroById,
       itemIds: (items.data ?? []).filter((i) => gameAsset('items', i.id)).map((i) => i.id),
       itemName: new Map((items.data ?? []).map((i) => [i.id, i.name])),
-      practice: (game: ArcadeGame): Question[] =>
-        game === 'shadow' ? practiceShadow(drawable) : playable(practiceCounter(counters.data ?? []), (id) => heroById.has(id)),
+      practice: (kind: QuizKind): Question[] => {
+        switch (kind) {
+          case 'shadow': return practiceShadow(drawable);
+          case 'counter': return usable(kind, practiceCounter(counters.data ?? []));
+          case 'skill': return practiceSkill(askableSkills, drawable);
+          case 'item': return practiceItem(askableItems);
+        }
+      },
     };
-  }, [heroes, counters, items]);
+  }, [game, heroes, counters, items, skills]);
 }
 export type ArcadeData = ReturnType<typeof useArcadeData>;
 
@@ -91,10 +110,10 @@ export function useRound(game: ArcadeGame, data: ArcadeData) {
   const refresh = useRefreshRewards();
   const [phase, setPhase] = useState<RoundPhase>({ step: 'intro' });
 
-  const quiz = game === 'shadow' || game === 'counter';
+  const quiz = isQuiz(game);
   const begin = (round: Round) =>
     setPhase(quiz && round.questions.length === 0 ? { step: 'failed', code: 'unavailable', retry: null } : { step: 'playing', round, key: Date.now() });
-  const startPractice = () => begin({ id: null, questions: quiz ? data.practice(game) : [], waits: practiceWaits() });
+  const startPractice = () => begin({ id: null, questions: isQuiz(game) ? data.practice(game) : [], waits: practiceWaits() });
   const start = async () => {
     if (!userId || !online) return startPractice();
     setPhase({ step: 'starting' });
@@ -103,7 +122,7 @@ export function useRound(game: ArcadeGame, data: ArcadeData) {
       const waits = (payload as { waits?: unknown } | null)?.waits;
       begin({
         id,
-        questions: playable(parseQuestions(payload), (h) => data.heroById.has(h)),
+        questions: isQuiz(game) ? data.usable(game, parseQuestions(payload)) : [],
         waits: Array.isArray(waits) && waits.length === 5 ? waits.map(Number) : practiceWaits(),
       });
     } catch (e) {

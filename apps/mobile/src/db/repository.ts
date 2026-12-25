@@ -132,6 +132,10 @@ export async function getHeroSkills(db: SqlExecutor, heroId: string): Promise<He
   );
 }
 
+export async function getAllSkills(db: SqlExecutor): Promise<HeroSkill[]> {
+  return parse<HeroSkill>(await db.getAllAsync<DataRow>('SELECT data FROM hero_skills ORDER BY hero_id, sort_order', []));
+}
+
 export async function getSkillsByIds(db: SqlExecutor, ids: readonly string[]): Promise<HeroSkill[]> {
   if (ids.length === 0) return [];
   return parse<HeroSkill>(

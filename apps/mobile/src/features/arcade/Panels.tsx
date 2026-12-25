@@ -16,7 +16,7 @@ import { colors, fontSize, fontWeight, spacing, tactical } from '@/theme';
 import { ArenaIcon, type ArenaArt } from './art';
 import { useArcadeBoard } from './hooks';
 
-const ART: Record<ArcadeGame, ArenaArt> = { shadow: 'gamepad', counter: 'versus', reaction: 'reaction', memory: 'cards' };
+const ART: Record<ArcadeGame, ArenaArt> = { shadow: 'gamepad', counter: 'versus', skill: 'xp', item: 'gem', reaction: 'reaction', memory: 'cards' };
 export const timeText = (game: ArcadeGame, ms: number, isAr: boolean) => (game === 'memory' ? (isAr ? `${seconds(ms)} ثانية` : `${seconds(ms)} s`) : isAr ? `${ms} مللي ثانية` : `${ms} ms`);
 
 function Payout({ icon, text }: { icon: ArenaArt; text: string }) {

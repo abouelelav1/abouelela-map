@@ -21,6 +21,7 @@ export const APP_SECTIONS = [
   s('play', 'retri', '/academy/train', 'تحدي الريتري', 'Retribution game'),
   s('play', 'community', '/community', 'المجتمع', 'Community'),
   s('learn', 'heroes', '/heroes', 'الأبطال', 'Heroes'),
+  s('learn', 'meta', '/meta', 'أبطال الميتا', 'Meta heroes'),
   s('learn', 'academy', '/academy', 'الأكاديمية', 'Academy'),
   s('learn', 'items', '/items', 'الأيتمز', 'Items'),
   s('learn', 'builds', '/builds', 'البيلدات', 'Builds'),
@@ -36,7 +37,7 @@ export const APP_SECTIONS = [
   s('compete', 'missions', '/missions', 'المهام', 'Missions'),
   s('compete', 'achievements', '/achievements', 'الإنجازات', 'Achievements'),
   s('store', 'cosmetics', '/cosmetics', 'متجر الستايل', 'Style shop'),
-  s('store', 'stores', '/stores', 'المتاجر الشريكة', 'Partner stores'),
+  s('store', 'stores', '/stores', 'المتاجر', 'Stores'),
   s('account', 'profile', '/profile', 'حسابي', 'My profile'),
   s('account', 'verify', '/account/verify', 'توثيق الحساب', 'Verification'),
   s('account', 'notifications', '/notifications', 'الإشعارات', 'Notifications'),
@@ -55,7 +56,7 @@ export const SECTION_GROUPS: readonly { key: SectionGroup; ar: string; en: strin
   { key: 'account', ar: 'حسابك', en: 'Your account' },
 ];
 
-/** Tools in Home's quick row. */
-export const HOME_TOOLS = ['items', 'builds', 'counters', 'compare', 'emblems', 'spells', 'lanes', 'retri'] as const;
+/** In Home's tools frame. */
+export const HOME_TOOLS = ['items', 'builds', 'counters', 'compare', 'emblems', 'spells', 'lanes', 'stores'] as const;
 
 export const sectionOf = (key: string): AppSection | undefined => APP_SECTIONS.find((x) => x.key === key);

@@ -74,10 +74,12 @@ export default function ArcadeScreen() {
               <ArenaIcon name="versus" size={30} />
               <Image source={gameAsset('heroes', 'lancelot')} style={[styles.duel, { borderColor: colors.goldHighlight }]} accessible={false} />
             </GameTile>
-            <GameTile soon title={isAr ? 'اختبار المهارات' : 'Skill quiz'} sub={isAr ? 'أسئلة قدرات الأبطال' : 'Questions on hero skills'} prize={isAr ? 'قريب' : 'Soon'}>
+            <GameTile title={GAME_INFO.skill[locale]} sub={isAr ? 'المهارة دي بتاعة مين؟' : 'Whose skill is this?'} prize={prize('skill')} onPress={() => openGame('skill')}>
               {['gusion-s1', 'aamon-ultimate', 'selena-s2'].map((id, i) => <Image key={id} source={gameAsset('skills', id)} style={[styles.skill, { transform: [{ rotate: `${(i - 1) * 9}deg` }, { translateY: i === 1 ? -5 : 0 }] }]} accessible={false} />)}
             </GameTile>
-            <GameTile soon title={isAr ? 'تخمين صوت البطل' : 'Guess the voice'} sub={isAr ? 'اسمع وخمّن العبارة' : 'Listen and guess'} prize={isAr ? 'قريب' : 'Soon'}><ArenaIcon name="voice" size={74} /></GameTile>
+            <GameTile title={isAr ? 'خمن الأيتم' : 'Guess the item'} sub={isAr ? 'الباسيف ده بتاع إيه؟' : 'Whose passive is this?'} prize={prize('item')} onPress={() => openGame('item')}>
+              {['blade-of-despair', 'immortality', 'holy-crystal'].map((id, i) => <Image key={id} source={gameAsset('items', id)} style={[styles.item, i === 1 && styles.itemMiddle]} accessible={false} />)}
+            </GameTile>
           </View>
 
           <Section icon="dice" title={isAr ? 'ألعاب سريعة للتسلية' : 'Quick games'} />
@@ -105,24 +107,24 @@ function Section({ icon, title, sub }: { icon: ArenaArt; title: string; sub?: st
   );
 }
 
-function GameTile({ title, sub, prize, soon, onPress, children }: { title: string; sub: string; prize: string; soon?: boolean; onPress?: () => void; children: ReactNode }) {
+function GameTile({ title, sub, prize, onPress, children }: { title: string; sub: string; prize: string; onPress: () => void; children: ReactNode }) {
   return (
-    <Pressable onPress={onPress} disabled={soon} accessibilityRole="button" accessibilityState={{ disabled: Boolean(soon) }} accessibilityLabel={`${title}، ${prize}`} style={({ pressed }) => [styles.tile, pressed && styles.pressed, soon && styles.soon]}>
-      <ChamferBox corners={soon ? tactical.steelLight : tactical.goldBright} cut={14} style={styles.tileBox}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}، ${prize}`} style={({ pressed }) => [styles.tile, pressed && styles.pressed]}>
+      <ChamferBox corners={tactical.goldBright} cut={14} style={styles.tileBox}>
         <View style={styles.art}>{children}</View>
         <Text style={styles.tileTitle} numberOfLines={1} adjustsFontSizeToFit>{title}</Text>
         <Text style={styles.small} numberOfLines={1}>{sub}</Text>
-        <Prize text={prize} coin={!soon} />
+        <Prize text={prize} />
       </ChamferBox>
     </Pressable>
   );
 }
 
-function Prize({ text, coin }: { text: string; coin: boolean }) {
+function Prize({ text }: { text: string }) {
   return (
-    <View style={[styles.prize, !coin && styles.prizeOff]}>
-      {coin ? <ArenaIcon name="coin" size={16} /> : null}
-      <Text style={[styles.prizeText, !coin && styles.prizeTextOff]} numberOfLines={1}>{text}</Text>
+    <View style={styles.prize}>
+      <ArenaIcon name="coin" size={16} />
+      <Text style={styles.prizeText} numberOfLines={1}>{text}</Text>
     </View>
   );
 }
@@ -156,7 +158,6 @@ const styles = StyleSheet.create({
   small: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   tile: { width: '47%', flexGrow: 1 },
-  soon: { opacity: 0.7 },
   tileBox: { padding: spacing.md, gap: 3 },
   art: { height: 92, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
   mark: { position: 'absolute', color: colors.goldHighlight, fontSize: 28, lineHeight: 40, fontWeight: fontWeight.black },
@@ -164,11 +165,11 @@ const styles = StyleSheet.create({
   markEnd: { right: 8, bottom: 6 },
   duel: { width: 48, height: 48, borderRadius: 24, borderWidth: 2.5 },
   skill: { width: 38, height: 38, borderRadius: 9, borderWidth: 1.5, borderColor: colors.primaryHover },
+  item: { width: 42, height: 42, borderRadius: 21, borderWidth: 1.5, borderColor: tactical.goldEdge },
+  itemMiddle: { transform: [{ scale: 1.25 }], zIndex: 1 },
   tileTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'left' },
   prize: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderColor: tactical.goldEdge, backgroundColor: colors.goldMuted },
-  prizeOff: { borderColor: colors.border, backgroundColor: colors.chip },
   prizeText: { color: colors.goldHighlight, fontSize: 12, fontWeight: fontWeight.bold },
-  prizeTextOff: { color: colors.textSecondary },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
   rowImage: { width: 54, height: 54, borderRadius: 27, borderWidth: 2, borderColor: tactical.goldEdge },
   rowPrize: { color: colors.goldHighlight, fontSize: fontSize.sm, fontWeight: fontWeight.bold, textAlign: 'left' },

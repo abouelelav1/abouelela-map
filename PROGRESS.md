@@ -563,3 +563,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 ## Live (2026-12-25, approved by the owner)
 - Migrations 049, 050, 051 and 052 applied to the live database; PRs 67 and 66 merged and sent to the preview channel. No public release.
 - The two security-definer views the advisor reports (`public_profiles`, `public_equipped_cosmetics`) are intended: read-only for the app since 036.
+
+## Real content instead of placeholders (2026-12-25, owner request)
+- **Hero tests:** every one of the 134 heroes now has questions of his own. 248 new ones (two per hero, AR + EN) written by us from each hero's skills in the app; the test adds two of his role and a map situation. A pro player has not reviewed them yet. The server keeps the same grades (053); a test for a hero who has his own questions must use them.
+- **Arena:** "Skill quiz" and "Guess the item" are open. The item game replaces "Guess the voice" (owner's choice: no sound files). Skill texts hide the hero's name. 37 passives had no text in the game data, so `seed/item-passives.json` has our own words, without numbers; the item page shows them too. Each game pays up to 30 Coins and 30 XP a day; admins can change it on `/arcade`.
+- **Home:** one mosaic (`features/home/HomeBento.tsx`) instead of long cards: tall tiles for the coach and the week's top hero, one frame for eight tools, thin strips for tournaments and top players. The animated hero showcase moved to its own page, `/meta`, so Home no longer runs its loops or a one-second clock.
+- **Samples:** installed versions no longer show "sample" posts, streams or videos. Community opens with the latest official patch (who went up and down). Real comics, streams, videos and store offers still have to come from the owner and players.
+- **Checked:** all five checks, web build in Arabic and English as a guest. Not tested on a phone.

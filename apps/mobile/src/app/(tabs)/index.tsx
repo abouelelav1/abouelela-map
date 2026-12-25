@@ -6,14 +6,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { GradientBackground } from '@/components/ui';
 import { HudIconButton } from '@/components/ui/HudIconButton';
 import { useUnreadNotificationCount } from '@/features/home/hooks';
-import { HomeSections } from '@/features/home/HomeSections';
+import { HomeBento } from '@/features/home/HomeBento';
 import { PlayerSummaryCard } from '@/features/home/PlayerSummaryCard';
-import { TopPlayersStrip } from '@/features/home/TopPlayersStrip';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
 import { colors, fontSize, fontWeight, spacing, tactical } from '@/theme';
 import { competeArt, kineticArt } from '@/assets/uiArt';
-import { KineticHeroShowcase } from '@/features/home/KineticHeroShowcase';
-import { ChampionshipCarousel } from '@/features/home/ChampionshipCarousel';
 import { Text } from '@/components/ui/AppText';
 
 export default function HomeScreen() {
@@ -25,11 +22,8 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Header />
         <PlayerSummaryCard />
-        <ChampionshipCarousel />
-        <HomeSections />
-        <KineticHeroShowcase />
+        <HomeBento />
         <HomeSponsoredBanner />
-        <TopPlayersStrip />
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </ScrollView>
     </SafeAreaView>
@@ -58,7 +52,7 @@ function Header() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.xl },
+  content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.lg },
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   welcome: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
