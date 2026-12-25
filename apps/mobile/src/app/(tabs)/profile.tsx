@@ -5,12 +5,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { competeArt, kineticArt } from '@/assets/uiArt';
+import { kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { Screen } from '@/components/layout/Screen';
 import { ErrorState, HeroAvatar, RoleBadge } from '@/components/ui';
 import { Text } from '@/components/ui/AppText';
 import { GradientButton } from '@/components/ui/GradientButton';
+import { ForgedIcon, type ForgedIconName } from '@/components/ui/ForgedIcon';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
@@ -216,7 +217,7 @@ export default function ProfileScreen() {
           onPress={() => router.push((myCard.playerNumber ? `/player/${myCard.playerNumber}` : signedIn ? '/account/profile-details' : '/auth/login') as Href)}
         />
         <Shortcut
-          art={competeArt.trophyArena}
+          art="achievements"
           color={colors.success}
           title={isAr ? 'الإنجازات' : 'Achievements'}
           subtitle={isAr ? 'بتدي كوينز و XP' : 'Pay Coins and XP'}
@@ -240,10 +241,10 @@ export default function ProfileScreen() {
   );
 }
 
-function Shortcut({ art, color, title, subtitle, onPress }: { art: number; color: string; title: string; subtitle: string; onPress: () => void }) {
+function Shortcut({ art, color, title, subtitle, onPress }: { art: number | ForgedIconName; color: string; title: string; subtitle: string; onPress: () => void }) {
   return (
     <TacticalFrame cut={12} hazard={false} accent={color} onPress={onPress} accessibilityLabel={title} style={styles.shortcut} contentStyle={styles.shortcutBody}>
-      <Image source={art} style={styles.shortcutArt} contentFit="contain" />
+      {typeof art === 'string' ? <ForgedIcon name={art} size={44} /> : <Image source={art} style={styles.shortcutArt} contentFit="contain" />}
       <Text style={styles.label} numberOfLines={1}>
         {title}
       </Text>

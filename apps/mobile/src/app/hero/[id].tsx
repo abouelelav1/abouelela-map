@@ -301,6 +301,9 @@ function CombatStats({ hero, isAr }: { hero: Hero; isAr: boolean }) {
   );
 }
 
+/** Shown in place of a skill picture that is not in the app yet (a hero released after the asset pack). */
+const SLOT_LETTER: Record<string, string> = { passive: 'P', s1: '1', s2: '2', s3: '3', ultimate: 'U' };
+
 function SkillsMini({ hero, isAr, onOpen }: { hero: Hero; isAr: boolean; onOpen: () => void }) {
   const skills = useHeroSkills(hero.id);
   return (
@@ -309,7 +312,11 @@ function SkillsMini({ hero, isAr, onOpen }: { hero: Hero; isAr: boolean; onOpen:
       <View style={styles.iconGrid}>
         {(skills.data ?? []).slice(0, 5).map((s) => {
           const icon = skillAsset(s.heroId, s.slot);
-          return icon ? <Image key={s.id} source={icon} style={styles.skillIcon} contentFit="cover" /> : <View key={s.id} style={[styles.skillIcon, styles.skillEmpty]} />;
+          return icon ? <Image key={s.id} source={icon} style={styles.skillIcon} contentFit="cover" /> : (
+            <View key={s.id} style={[styles.skillIcon, styles.skillEmpty, styles.skillLetterBox]}>
+              <Text numeric style={styles.skillLetter}>{SLOT_LETTER[s.slot]}</Text>
+            </View>
+          );
         })}
       </View>
       <Text style={styles.link}>{isAr ? 'التفاصيل ›' : 'Details ›'}</Text>
@@ -404,6 +411,8 @@ const styles = StyleSheet.create({
   fill: { height: '100%', borderRadius: 2 },
   iconGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   skillIcon: { width: 34, height: 34, borderRadius: 8, borderWidth: 1, borderColor: tactical.goldEdge },
+  skillLetterBox: { alignItems: 'center', justifyContent: 'center' },
+  skillLetter: { color: colors.goldHighlight, fontSize: 13 },
   skillEmpty: { backgroundColor: colors.chip },
   iconRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, alignItems: 'center' },
   itemIcon: { width: 28, height: 28, borderRadius: 14 },

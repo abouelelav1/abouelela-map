@@ -1,26 +1,28 @@
-import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
+import { gameAsset, type AssetSource } from '@/assets';
+import { kineticArt } from '@/assets/uiArt';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/AppText';
+import { ForgedIcon } from '@/components/ui/ForgedIcon';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { useItems } from '@/db';
-import { colors, fontSize, fontWeight, radius, shadow, spacing, roleColors } from '@/theme';
-
-type IconName = keyof typeof Ionicons.glyphMap;
+import { colors, fontSize, fontWeight, radius, spacing, roleColors, tactical } from '@/theme';
 
 interface TileConfig {
   key: string;
   title: string;
   desc: string;
-  icon: IconName;
+  art: AssetSource | null;
   accent: string;
   href: Href;
   badge?: string;
+  /** Game icons are round; the 3D set has its own shape. */
+  round?: boolean;
 }
 
 export default function ExploreScreen() {
@@ -34,7 +36,7 @@ export default function ExploreScreen() {
       key: 'items',
       title: t('explore.items'),
       desc: t('explore.itemsDesc'),
-      icon: 'cube',
+      art: kineticArt.items,
       accent: colors.gold,
       href: '/items',
       badge: itemCount === undefined ? undefined : String(itemCount),
@@ -43,16 +45,15 @@ export default function ExploreScreen() {
       key: 'builds',
       title: t('explore.builds'),
       desc: t('explore.buildsDesc'),
-      icon: 'hammer',
+      art: kineticArt.builds,
       accent: colors.primary,
       href: '/builds',
-      badge: '6+2',
     },
     {
       key: 'emblems',
       title: t('explore.emblems'),
       desc: t('explore.emblemsDesc'),
-      icon: 'ribbon',
+      art: gameAsset('emblems', 'mage-emblem'),
       accent: roleColors.mage,
       href: '/emblems',
       badge: '6',
@@ -61,7 +62,8 @@ export default function ExploreScreen() {
       key: 'spells',
       title: t('explore.spells'),
       desc: t('explore.spellsDesc'),
-      icon: 'flash',
+      art: gameAsset('spells', 'flicker'),
+      round: true,
       accent: roleColors.tank,
       href: '/spells',
       badge: '12',
@@ -73,7 +75,7 @@ export default function ExploreScreen() {
       key: 'cosmetics',
       title: t('profile.shop'),
       desc: t('profile.shopDesc'),
-      icon: 'diamond',
+      art: kineticArt.styleShop,
       accent: colors.primaryHover,
       href: '/cosmetics',
       badge: isAr ? 'ستايل' : 'FLEX',
@@ -82,7 +84,7 @@ export default function ExploreScreen() {
       key: 'stores',
       title: t('profile.stores'),
       desc: t('profile.storesDesc'),
-      icon: 'storefront',
+      art: kineticArt.partners,
       accent: colors.goldHighlight,
       href: '/stores',
       badge: isAr ? 'عروض' : 'OFFERS',
@@ -101,12 +103,7 @@ export default function ExploreScreen() {
           >
             <GradientCard variant="highlight" contentStyle={styles.featuredCard}>
               <View style={styles.topRow}>
-                <LinearGradient
-                  colors={[`${tile.accent}44`, `${tile.accent}12`]}
-                  style={[styles.iconCircle, { borderColor: `${tile.accent}88` }]}
-                >
-                  <Ionicons name={tile.icon} size={22} color={tile.accent} />
-                </LinearGradient>
+                {tile.art ? <Image source={tile.art} style={[styles.art, tile.round && styles.round]} contentFit="contain" /> : null}
                 {tile.badge ? (
                   <View style={[styles.pill, { borderColor: `${tile.accent}66`, backgroundColor: `${tile.accent}22` }]}>
                     <Text style={[styles.pillText, { color: tile.accent }]}>{tile.badge}</Text>
@@ -132,12 +129,7 @@ export default function ExploreScreen() {
           >
             <GradientCard contentStyle={styles.tileCard}>
               <View style={styles.topRow}>
-                <LinearGradient
-                  colors={[`${tile.accent}38`, `${tile.accent}0E`]}
-                  style={[styles.iconCircle, { borderColor: `${tile.accent}77` }]}
-                >
-                  <Ionicons name={tile.icon} size={22} color={tile.accent} />
-                </LinearGradient>
+                {tile.art ? <Image source={tile.art} style={[styles.art, tile.round && styles.round]} contentFit="contain" /> : null}
                 {tile.badge ? (
                   <View style={styles.numPill}>
                     <Text numeric style={[styles.numText, { color: tile.accent }]}>
@@ -159,9 +151,7 @@ export default function ExploreScreen() {
       <Animated.View entering={FadeInDown.delay(130).duration(300)}>
         <Pressable onPress={() => router.push('/academy' as Href)} accessibilityRole="button" style={({ pressed }) => [pressed && styles.pressed]}>
           <GradientCard variant="highlight" contentStyle={styles.laneBanner}>
-            <LinearGradient colors={['#2F6E3F', '#173F2E']} style={[styles.iconCircle, { borderColor: '#EDB51C' }]}>
-              <Ionicons name="school" size={22} color="#EDB51C" />
-            </LinearGradient>
+            <ForgedIcon name="academy" size={52} />
             <View style={styles.flex}>
               <Text style={styles.cardTitle}>{isAr ? 'الأكاديمية' : 'Academy'}</Text>
               <Text style={styles.cardDesc} numberOfLines={2}>
@@ -176,12 +166,7 @@ export default function ExploreScreen() {
       <Animated.View entering={FadeInDown.delay(160).duration(300)}>
         <Pressable onPress={() => router.push('/lanes')} style={({ pressed }) => [pressed && styles.pressed]}>
           <GradientCard contentStyle={styles.laneBanner}>
-            <LinearGradient
-              colors={['rgba(16,185,129,0.32)', 'rgba(16,185,129,0.08)']}
-              style={[styles.iconCircle, { borderColor: 'rgba(16,185,129,0.65)' }]}
-            >
-              <Ionicons name="map" size={22} color={colors.success} />
-            </LinearGradient>
+            <ForgedIcon name="lanes" size={52} />
             <View style={styles.flex}>
               <Text style={styles.cardTitle}>{t('explore.lanes')}</Text>
               <Text style={styles.cardDesc} numberOfLines={2}>
@@ -210,15 +195,8 @@ const styles = StyleSheet.create({
   gridCell: { width: '47.5%', flexGrow: 1 },
   tileCard: { padding: spacing.md, gap: spacing.sm, minHeight: 138 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
-  iconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...shadow.card,
-  },
+  art: { width: 52, height: 52 },
+  round: { borderRadius: 26, borderWidth: 1.5, borderColor: tactical.goldEdge },
   pill: { borderWidth: 1, paddingHorizontal: spacing.sm, paddingVertical: 3, borderRadius: radius.pill },
   pillText: { fontSize: fontSize.xs, fontWeight: fontWeight.black, letterSpacing: 0.3 },
   numPill: {
