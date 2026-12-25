@@ -487,3 +487,11 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Player photos on the leaderboard, player card, Home card and shop preview (`PlayerAvatar`). Shop: "Soon on Google Play" until purchases open.
 - `showDialog` / `DialogHost` replace every system alert. Numbers in Arabic keep their order (`lib/bidi.ts`).
 - Checked in the web preview (AR + EN) with test data. Not tested on a real phone.
+
+## 2026-12-25 — Community hub (owner design 2026-12-25)
+- Shared: `packages/shared/src/community.ts` (Zod schemas for CommunityPost, LiveStream, YouTubeGuide) and `seed/sample-community.json`. Samples are labelled, show only while the server has no content, and never in the `production` channel.
+- Database (046): posts wait for an admin; 3 posts, 10 uploads and 60 comments a day; one like / view / share per signed-in player; streams end at `live_until`; reports and account deletion cover the new content and the `community-media` bucket.
+- App: `/community` (inside the tabs, Home stays lit), `/community/[id]`, `/community/new`, a videos tab on the hero page, a card on Home. No new native package, so it ships over the air.
+- Admin: `/community` for review, badges, streams and guides; reported pictures are shown and deleted with the post.
+- Viewer numbers older than 30 minutes are hidden. Videos and streams open in their own app or the browser.
+- Checked in the web preview (AR + EN) with test data. Not tested on a real phone.

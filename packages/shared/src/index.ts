@@ -4,3 +4,4 @@ export * from './schemas';
 export * from './text';
 export * from './monetization';
 export * from './accountDeletion';
+export * from './community';

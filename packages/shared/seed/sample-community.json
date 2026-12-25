@@ -1,0 +1,30 @@
+{
+  "posts": [
+    {
+      "id": "sample-comic-tank", "kind": "comic",
+      "body": "لما تطلب من التانك يدخل الفايت وهو رايح يملى هيلث 😂💔 #MOBA #كوميكس",
+      "imagePath": "tank-heals", "imageWidth": 1282, "imageHeight": 388,
+      "publishedAt": "2026-12-25T01:00:00Z",
+      "author": { "name": "كوميكس تجريبي", "playerNumber": null, "avatarPath": null, "role": "creator" },
+      "mine": false, "liked": false, "likes": 0, "comments": 0, "shares": 0, "views": 0
+    },
+    {
+      "id": "sample-meme-lord", "kind": "meme",
+      "body": "كل تيم فيه الواحد ده 🙂",
+      "imagePath": "lord-chat", "imageWidth": 1200, "imageHeight": 800,
+      "publishedAt": "2026-12-24T20:00:00Z",
+      "author": { "name": "ميمز تجريبي", "playerNumber": null, "avatarPath": null, "role": "player" },
+      "mine": false, "liked": false, "likes": 0, "comments": 0, "shares": 0, "views": 0
+    }
+  ],
+  "streams": [
+    { "id": "sample-live-1", "creatorName": "قناة تجريبية 1", "avatarUrl": null, "platform": "youtube", "streamUrl": "https://www.youtube.com/results?search_query=mobile+legends+live", "title": null, "viewerCount": null },
+    { "id": "sample-live-2", "creatorName": "قناة تجريبية 2", "avatarUrl": null, "platform": "tiktok", "streamUrl": "https://www.tiktok.com/tag/mobilelegends", "title": null, "viewerCount": null },
+    { "id": "sample-live-3", "creatorName": "قناة تجريبية 3", "avatarUrl": null, "platform": "facebook", "streamUrl": "https://www.facebook.com/watch/hashtag/mobilelegends", "title": null, "viewerCount": null }
+  ],
+  "guides": [
+    { "id": "sample-guide-argus-1", "videoId": "k5mY3ypwybQ", "title": "بقدرة لا نهائية! أفضل باء وشرح مهارات وتكتيكات للبطل أرجوس Argus", "channelName": "قناة على YouTube", "heroId": "argus", "patch": null, "durationSeconds": null },
+    { "id": "sample-guide-argus-2", "videoId": "gNtLMpc0h8k", "title": "3-Minute Argus Tutorial in the EXP Lane || (MLBB S40) 2026", "channelName": "قناة على YouTube", "heroId": "argus", "patch": null, "durationSeconds": null },
+    { "id": "sample-guide-clint-1", "videoId": "04mNWeyIArM", "title": "دمج كلينت مرعب😱أحسن بيلد لكلينت|موبايل ليجند", "channelName": "قناة على YouTube", "heroId": "clint", "patch": null, "durationSeconds": null }
+  ]
+}

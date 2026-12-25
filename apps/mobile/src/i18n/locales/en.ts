@@ -170,6 +170,7 @@ const en = {
     draft: 'Draft',
     compete: 'Compete',
     explore: 'Explore',
+    community: 'Community',
     profile: 'Profile',
   },
   compete: {

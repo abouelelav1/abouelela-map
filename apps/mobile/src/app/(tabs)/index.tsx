@@ -8,6 +8,7 @@ import { GradientBackground, SectionHeader } from '@/components/ui';
 import { HudIconButton } from '@/components/ui/HudIconButton';
 import { TacticalFrame } from '@/components/ui/TacticalFrame';
 import { useUnreadNotificationCount } from '@/features/home/hooks';
+import { CommunityCard } from '@/features/home/CommunityCard';
 import { PlayerSummaryCard } from '@/features/home/PlayerSummaryCard';
 import { TopPlayersStrip } from '@/features/home/TopPlayersStrip';
 import { TrainingHub } from '@/features/home/TrainingHub';
@@ -28,6 +29,7 @@ export default function HomeScreen() {
         <Header />
         <PlayerSummaryCard />
         <ChampionshipCarousel />
+        <CommunityCard />
         <TrainingHub />
         <QuickAccess />
         <KineticHeroShowcase />

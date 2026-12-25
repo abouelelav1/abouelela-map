@@ -934,7 +934,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -1788,6 +1788,99 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('045: players cannot write draft counts', () => as('authenticated', N, `update public.draft_days set drafts = 5`));
   const num = (await db.query(`select player_number as n from public.profiles where id = '${N}'`)).rows[0].n;
   check('045: the public card carries the photo path', 'avatar_path' in (await as('anon', null, `select public.get_player_profile(${num}) as p`)).rows[0].p);
+}
+
+// 046: community hub ----------------------------------------------------------------------------
+{
+  const A = '00000000-0000-0000-0000-000000004601';
+  const B = '00000000-0000-0000-0000-000000004602';
+  await db.exec(`insert into auth.users (id, raw_user_meta_data) values ('${A}', '{"display_name":"Artist"}'), ('${B}', '{"display_name":"Fan"}')`);
+  const path = (u, n) => `${u}/post-${String(n).padStart(12, 'a')}.jpg`;
+  const upload = (u, p) => as('authenticated', u, `insert into storage.objects (bucket_id, name) values ('community-media', '${p}')`);
+  const submit = (u, p, body = 'هههه') => as('authenticated', u, `select public.submit_community_post('comic', '${body}', '${p}', 800, 600) as id`);
+  const feed = async (role = 'anon', u = null) => (await as(role, u, `select * from public.get_community_feed()`)).rows;
+  const review = (id, s, note = 'null', by = ADMIN) => as('authenticated', by, `select public.admin_review_community_post('${id}', '${s}', ${note})`);
+
+  await expectError('046: no upload into another folder', () => upload(B, path(A, 1)));
+  await expectError('046: a post needs its uploaded image', () => submit(A, path(A, 1)));
+  await upload(A, path(A, 1));
+  await expectError('046: nobody posts another player image', () => submit(B, path(A, 1)));
+  await expectError('046: guests cannot post', () => as('anon', null, `select public.submit_community_post('comic', 'x', '${path(A, 1)}', 800, 600)`));
+  await expectError('046: no direct insert', () => as('authenticated', A, `insert into public.community_posts (user_id, kind, image_path, image_width, image_height, status, published_at) values ('${A}', 'meme', '${path(A, 1)}', 100, 100, 'approved', now())`));
+  const queueNotes = async () => (await db.query(`select count(*)::int as n from public.notifications where user_id = '${ADMIN}' and title->>'en' = 'Content is waiting for review'`)).rows[0].n;
+  const id = (await submit(A, path(A, 1))).rows[0].id;
+  await upload(A, path(A, 2));
+  const id2 = (await submit(A, path(A, 2))).rows[0].id;
+  check('046: admins are told once per queue', (await queueNotes()) === 1);
+  check('046: pending posts are hidden', (await feed()).length === 0 && (await as('authenticated', B, `select 1 from public.community_posts`)).rows.length === 0);
+  check('046: the author sees their own', (await as('authenticated', A, `select 1 from public.community_posts`)).rows.length === 2);
+  await expectError('046: no likes before approval', () => as('authenticated', B, `select public.set_community_like('${id}', true)`));
+  await expectError('046: players cannot approve', () => review(id, 'approved', 'null', A));
+  await expectError('046: rejecting needs a reason', () => review(id2, 'rejected'));
+  await review(id, 'approved');
+  await review(id2, 'rejected', `'منقول'`);
+  await expectError('046: a decision is final', () => review(id2, 'approved'));
+  check('046: the author is told both times', (await as('authenticated', A, `select 1 from public.notifications where route = '/community'`)).rows.length === 2);
+  check('046: only the approved post is public', (await feed()).length === 1);
+
+  await as('authenticated', B, `select public.set_community_like('${id}', true)`);
+  await as('authenticated', B, `select public.set_community_like('${id}', true)`);
+  await as('authenticated', B, `select public.track_community(array['${id}']::uuid[], 'view')`);
+  await as('authenticated', B, `select public.track_community(array['${id}']::uuid[], 'view')`);
+  await as('authenticated', A, `select public.track_community(array['${id}']::uuid[], 'view')`);
+  await as('authenticated', B, `select public.track_community(array['${id}']::uuid[], 'share')`);
+  await expectError('046: likes are not faked as tracking', () => as('authenticated', B, `select public.track_community(array['${id}']::uuid[], 'like')`));
+  await expectError('046: guests do not move counters', () => as('anon', null, `select public.track_community(array['${id}']::uuid[], 'view')`));
+  await expectError('046: counters are closed', () => as('authenticated', B, `insert into public.community_interactions (post_id, kind, user_id) values ('${id}', 'like', '${A}')`));
+  const comment = (await as('authenticated', B, `select public.add_community_comment('${id}', 'جامدة') as id`)).rows[0].id;
+  await expectError('046: empty comments are refused', () => as('authenticated', B, `select public.add_community_comment('${id}', '   ')`));
+  let p = (await feed('authenticated', B))[0];
+  check('046: one like, view, share and comment', p.likes === 1 && p.views === 1 && p.shares === 1 && p.comments === 1 && p.liked === true && p.mine === false);
+  check('046: guests read comments', (await as('anon', null, `select * from public.get_community_comments('${id}')`)).rows.length === 1);
+  await expectError('046: only the writer deletes a comment', () => as('authenticated', A, `select public.delete_my_community_comment('${comment}')`));
+
+  await as('authenticated', ADMIN, `select public.admin_set_community_role('${A}', 'creator')`);
+  await expectError('046: players cannot give roles', () => as('authenticated', A, `select public.admin_set_community_role('${A}', 'staff')`));
+  check('046: the badge shows', (await feed())[0].author_role === 'creator');
+
+  await db.exec(`insert into public.user_blocks (blocker_id, blocked_id) values ('${A}', '${B}')`);
+  check('046: a block hides posts and comments', (await feed('authenticated', B)).length === 0 && (await as('authenticated', A, `select * from public.get_community_comments('${id}')`)).rows.length === 0);
+  await expectError('046: no comment through a block', () => as('authenticated', B, `select public.add_community_comment('${id}', 'x')`));
+  await db.exec(`delete from public.user_blocks where blocker_id = '${A}'`);
+
+  // Reports take content down.
+  await as('authenticated', A, `select public.report_content('community_comment', '${comment}', 'harassment')`);
+  await as('authenticated', B, `select public.report_content('community_post', '${id}', 'hate')`);
+  const rep = async (t) => (await db.query(`select id, snapshot from public.content_reports where target_type = '${t}' and status = 'open'`)).rows[0];
+  const rc = await rep('community_comment');
+  check('046: the reported text is kept', rc.snapshot.note === 'جامدة');
+  await as('authenticated', ADMIN, `select public.admin_resolve_report('${rc.id}', 'actioned', 'rude', true)`);
+  check('046: the comment is gone', (await db.query(`select 1 from public.community_comments`)).rows.length === 0);
+  await as('authenticated', ADMIN, `select public.admin_resolve_report('${(await rep('community_post')).id}', 'actioned', 'hate', true)`);
+  check('046: the post is gone', (await feed()).length === 0);
+
+  await upload(A, path(A, 3));
+  await submit(A, path(A, 3));
+  await upload(A, path(A, 4));
+  await expectError('046: three posts a day', () => submit(A, path(A, 4)));
+  for (let i = 5; i <= 10; i++) await upload(A, path(A, i));
+  await expectError('046: ten uploads a day', () => upload(A, path(A, 11)));
+  await expectError('046: only the author deletes a post', () => as('authenticated', B, `select public.delete_my_community_post('${id}')`));
+  check('046: deleting returns the file', (await as('authenticated', A, `select public.delete_my_community_post('${id}') as p`)).rows[0].p === path(A, 1));
+  await expectError('046: the account waits for its files', () => as('authenticated', A, `select public.delete_my_account('DELETE')`));
+  await db.exec(`delete from storage.objects where bucket_id = 'community-media'`);
+
+  const live = (url, until = `now() + interval '2 hours'`) => as('authenticated', ADMIN, `insert into public.live_streams (creator_name, platform, stream_url, live_until) values ('Test channel', 'youtube', '${url}', ${until})`);
+  await live('https://www.youtube.com/watch?v=abcdefghijk');
+  await live('https://www.youtube.com/watch?v=abcdefghijl', `now() - interval '1 minute'`);
+  await expectError('046: only known platforms', () => live('https://evil.example/youtube.com/x'));
+  await expectError('046: no plain http', () => live('http://www.youtube.com/watch?v=abcdefghijk'));
+  check('046: ended streams disappear', (await as('anon', null, `select 1 from public.live_streams`)).rows.length === 1 && (await as('authenticated', ADMIN, `select 1 from public.live_streams`)).rows.length === 2);
+  await expectError('046: players cannot add streams', () => as('authenticated', B, `insert into public.live_streams (creator_name, platform, stream_url) values ('Me', 'youtube', 'https://www.youtube.com/x')`));
+  await as('authenticated', ADMIN, `insert into public.youtube_guides (video_id, title, channel_name, hero_id, patch, is_active) values ('abcdefghijk', 'Guide one', 'Channel', 'layla', '2.2.23', true), ('abcdefghijl', 'Guide two', 'Channel', 'layla', null, false)`);
+  check('046: hidden guides stay hidden', (await as('anon', null, `select 1 from public.youtube_guides`)).rows.length === 1);
+  await expectError('046: a video id has 11 characters', () => as('authenticated', ADMIN, `insert into public.youtube_guides (video_id, title, channel_name) values ('javascript:', 'Guide', 'Channel')`));
+  await expectError('046: players cannot add guides', () => as('authenticated', B, `insert into public.youtube_guides (video_id, title, channel_name) values ('abcdefghijm', 'Guide', 'Channel')`));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

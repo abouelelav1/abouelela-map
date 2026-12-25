@@ -57,3 +57,9 @@ export const heroPopArt: Record<string, number> = {
   gusion: require('../../assets/ui/kinetic/hero-gusion.webp'),
   akai: require('../../assets/ui/kinetic/hero-akai.webp'),
 };
+
+/** Pictures of the sample community posts, by their `imagePath`. */
+export const communitySampleArt: Record<string, number> = {
+  'tank-heals': require('../../assets/ui/community/sample-tank-heals.webp'),
+  'lord-chat': require('../../assets/ui/community/sample-lord-chat.webp'),
+};
