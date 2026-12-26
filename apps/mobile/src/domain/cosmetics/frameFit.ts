@@ -36,12 +36,13 @@ const ROUND: Readonly<Record<string, Opening>> = {
 /**
  * Moving frames with tall ornaments, by art name: the photo's diameter and centre as shares of the picture,
  * and the picture's side as a share of a usual frame's box. The picture gets that whole room, so it covers no text.
- * `wide` is width over height, for a picture that is not a square.
+ * `wide` is width over height, for a picture that is not a square. `roomy` is `side` where nothing stands beside the
+ * photo: the wings spread and the photo keeps its full size.
  */
-const ORNATE: Readonly<Record<string, { photo: number; x: number; y: number; side: number; wide?: number }>> = {
+const ORNATE: Readonly<Record<string, { photo: number; x: number; y: number; side: number; wide?: number; roomy?: number }>> = {
   border_queen_of_ice: { photo: 0.56, x: 0.5, y: 0.48, side: 1.1 },
   border_admin: { photo: 0.43, x: 0.5, y: 0.48, side: 1.16 },
-  border_haneen: { photo: 0.33, x: 0.5, y: 0.51, side: 1.5, wide: 1179 / 687 },
+  border_haneen: { photo: 0.33, x: 0.5, y: 0.496, side: 1.5, wide: 1.6, roomy: 3.12 / 1.36 },
 };
 /** A picture an admin uploaded: nothing is known about it. */
 const UNKNOWN: Opening = [0.15, 0.15, 0.85, 0.85];
@@ -65,6 +66,8 @@ export interface FrameFit {
 }
 
 export const isOrnate = (art: string | null | undefined): boolean => Object.hasOwn(ORNATE, art ?? '');
+/** A border with wings, which wants a line of its own. */
+export const isWide = (art: string | null | undefined): boolean => isOrnate(art) && ORNATE[art!]!.roomy !== undefined;
 export const hasOpening = (art: string | null | undefined): boolean => isOrnate(art) || Object.hasOwn(SQUARE, art ?? '') || Object.hasOwn(ROUND, art ?? '');
 
 /** Places photo and border in a box of `outer`. `art` is the square border's art name or the round one's slug. */
@@ -76,9 +79,9 @@ export function fitFrame(art: string | null | undefined, outer: number): FrameFi
 }
 
 /** A moving frame's picture is the whole box; `left` and `top` place the photo in it. */
-export function fitOrnate(art: string, outer: number): FrameFit {
+export function fitOrnate(art: string, outer: number, roomy = false): FrameFit {
   const o = ORNATE[art]!;
-  const side = outer * o.side;
+  const side = outer * (roomy ? (o.roomy ?? o.side) : o.side);
   const photo = side * o.photo;
   const tall = side / (o.wide ?? 1);
   return { photo, art: side, tall, left: o.x * side - photo / 2, top: o.y * tall - photo / 2 };

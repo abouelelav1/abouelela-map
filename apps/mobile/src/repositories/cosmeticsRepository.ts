@@ -40,6 +40,8 @@ export interface CosmeticsRepository {
   getUnlockProgress(userId: string | null): Promise<UnlockProgress | null>;
   /** Ids of what another player wears. */
   getPlayerLoadout(playerNumber: number): Promise<string[]>;
+  /** Player number → the border he wears. Players without one, or with a hidden profile, are left out. */
+  getWornBorders(playerNumbers: readonly number[]): Promise<Map<number, string>>;
   equip(item: CosmeticItem): Promise<void>;
   unequip(item: CosmeticItem): Promise<void>;
 }
@@ -176,6 +178,12 @@ export class SupabaseCosmeticsRepository implements CosmeticsRepository {
     return (Array.isArray(data) ? (data as Row[]) : []).map((r) => String(r.cosmetic_id));
   }
 
+  async getWornBorders(playerNumbers: readonly number[]): Promise<Map<number, string>> {
+    const { data, error } = await this.client.rpc('get_worn_borders', { p_player_numbers: playerNumbers });
+    if (error) throw toCosmeticsError(error.message);
+    return new Map((Array.isArray(data) ? (data as Row[]) : []).map((r) => [Number(r.player_number), String(r.cosmetic_id)]));
+  }
+
   async equip(item: CosmeticItem): Promise<void> {
     const { error } = await this.client.rpc('equip_cosmetic', { p_cosmetic_id: item.id });
     if (error) throw toCosmeticsError(error.message);
@@ -219,6 +227,9 @@ export class BundledCosmeticsRepository implements CosmeticsRepository {
     return null;
   }
 
+  async getWornBorders(): Promise<Map<number, string>> {
+    return new Map();
+  }
   async getPlayerLoadout(): Promise<string[]> {
     return [];
   }

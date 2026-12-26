@@ -16,6 +16,7 @@ import { PlayerFigure } from '@/components/avatar/PlayerFigure';
 import { StyledName } from '@/components/avatar/StyledName';
 import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
 import { CosmeticBadge } from '@/components/cosmetics/CosmeticVisuals';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { SkeletonBlock } from '@/components/ui/Skeleton';
 import type { Loadout } from '@/domain/cosmetics/catalog';
@@ -130,6 +131,7 @@ function Header({ top, loadout }: { top: number; loadout: Loadout }) {
               <Nameplate item={loadout.nameplate} width={PLATE}>
                 <StyledName name={name} item={loadout.name_style} style={styles.player} />
               </Nameplate>
+              <AccountMark playerNumber={card.data?.playerNumber} size={14} />
             </View>
           ) : (
             <SkeletonBlock width={76} height={14} />

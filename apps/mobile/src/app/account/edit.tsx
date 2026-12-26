@@ -1,6 +1,6 @@
 import { HERO_ROLES, type HeroRole } from '@abouelela/shared';
 import { router, type Href } from 'expo-router';
-import { BadgeCheck, Camera, ChevronLeft, ChevronRight, Gamepad2, Globe, Info, LockKeyhole, Plus, ShieldQuestion, Sparkles, Swords, X, type LucideIcon } from 'lucide-react-native';
+import { Camera, ChevronLeft, ChevronRight, Gamepad2, Globe, Info, LockKeyhole, Plus, ShieldQuestion, Sparkles, Swords, X, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -11,6 +11,7 @@ import { showDialog } from '@/lib/dialog';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { EmptyState, ErrorState, FormField, HeroAvatar, HexIcon, SkeletonList } from '@/components/ui';
+import { MarkIcon } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -223,7 +224,7 @@ function Editor({
 
       <Section icon={Gamepad2} title={t('account.mlbbSection')} accent="#67E8F9">
         <View style={[styles.status, showVerified ? styles.statusVerified : styles.statusSelf]}>
-          {showVerified ? <BadgeCheck size={16} color={colors.success} /> : <ShieldQuestion size={16} color={colors.goldHighlight} />}
+          {showVerified ? <MarkIcon mark="verified" size={18} /> : <ShieldQuestion size={16} color={colors.goldHighlight} />}
           <Text style={[styles.statusText, { color: showVerified ? colors.success : colors.goldHighlight }]}>{showVerified ? t('account.verified') : t('account.selfReported')}</Text>
         </View>
         <View style={styles.row}>

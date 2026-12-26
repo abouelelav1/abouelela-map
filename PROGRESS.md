@@ -692,8 +692,18 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Wrong times cost little: when the first part shows no draft, the reading stops there and says so.
 - The video is never downloaded: Gemini opens the public link itself.
 
+## Borders in the leaderboard (2026-12-26)
+- The leaderboard shows the border each player wears: moving in the top three, still in the rows. One call for the whole list (`get_worn_borders`, migration 062); hidden profiles show none, and without the function the list looks as before.
+- The ADMIN frame stays as in PR 80 (the owner left out giving it to new admins by itself): art, database lock, shop, profile, Home, public card, less motion. JavaScript only, so OTA to 1.2.0 is enough.
+- **Haneen frame, from the owner's pack:** the pack's 1.6:1 art (576×360, 32 frames) replaces the one cut from the video; white left in the opening and two white feather frames were cleaned. Where the photo has a line of its own (profile card, public card) the wings spread to 3.12 × the photo, as the pack asks; next to a name (Home, shop, leaderboard) the frame stays smaller. A price set by an admin puts it in the shop.
+
 ## A second look at match readings (2026-12-26)
 - **Check step:** after the game is read, Gemini gets the draft again (sharp, for the bans) and every moment as a 45-second clip. Each moment then carries a verdict (seen, corrected, wrong, not visible), a confidence and the first wording. If this step fails, the reading still goes to review, marked.
 - **Official skill texts** of the ten heroes (`official_heroes`, synced from mobilelegends.com) go with the request; effects and numbers outside them must not be written.
 - **Review:** the admin ticks the moments to keep (wrong and not visible ones start unticked) and opens each one on YouTube. Migration 063.
 - **First live try (MPL ID S18 final, game 7):** the second look named five bans of the red side as sure, and none fitted the first look or the written source. A ban now stays only when both looks read it: that left four, all in the written source. The same try called all eight moments right with 10/10, so its confidence is not proof; the reviewer still watches the moments.
+
+## Blue and green checks (owner request 2026-12-26)
+- **Blue:** the account is verified (once, for good, as in 055). **Green:** verified in this season, which is the missions' season: a quarter of the year in Cairo. When it ends the check turns blue until the player sends new screenshots and an admin approves them.
+- A verified player can renew from the verification screen; while that request waits, or if it is refused, he stays verified everywhere (before, a newer request hid the approval in the app).
+- Shown by the name on Home, the profile, the public card, the leaderboard, the games boards, posts, comments and squad posts. `get_account_marks` (migration 064) answers a whole list in one call; hidden profiles show none.

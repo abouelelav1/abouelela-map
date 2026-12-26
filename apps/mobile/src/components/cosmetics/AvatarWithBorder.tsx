@@ -10,6 +10,7 @@ import { initialsOf } from '@/domain/account/avatar';
 import { avatarUrlFor } from '@/services/account/avatarService';
 import { colors, fontWeight } from '@/theme';
 
+import type { BorderIntensity } from './AnimatedAvatarBorder';
 import { AvatarFrame } from './AvatarFrame';
 
 interface AvatarWithBorderProps {
@@ -21,17 +22,21 @@ interface AvatarWithBorderProps {
   border: Pick<CosmeticItem, 'previewConfig' | 'slug' | 'rarity'> | null | undefined;
   /** Without a border: a coloured ring of this kind, or the plain drawn frame when left out. */
   ring?: readonly [string, string, ...string[]];
+  /** `compact` in lists: moving frames stand still. */
+  intensity?: BorderIntensity;
+  /** Nothing stands beside the photo, so a winged border may spread to its full width. */
+  roomy?: boolean;
   /** Drawn over the photo (such as a spinner). */
   children?: ReactNode;
 }
 
 /** A player's photo inside the border he wears: the same on his profile, his public card, Home and the shop. */
-export function AvatarWithBorder({ name, path, size, border, ring, children }: AvatarWithBorderProps) {
+export function AvatarWithBorder({ name, path, size, border, ring, intensity, roomy, children }: AvatarWithBorderProps) {
   const uri = avatarUrlFor(path);
   const [failed, setFailed] = useState<string | null>(null);
   if (!border && ring) return <PlayerAvatar name={name ?? ''} path={path} size={size} ring={ring} />;
   return (
-    <AvatarFrame size={size} config={border?.previewConfig} slug={border?.slug} rarity={border?.rarity}>
+    <AvatarFrame size={size} config={border?.previewConfig} slug={border?.slug} rarity={border?.rarity} intensity={intensity} roomy={roomy}>
       {uri && failed !== uri ? (
         <Image source={{ uri }} style={styles.fill} contentFit="cover" contentPosition="center" transition={200} onError={() => setFailed(uri)} accessible={false} />
       ) : name !== null ? (

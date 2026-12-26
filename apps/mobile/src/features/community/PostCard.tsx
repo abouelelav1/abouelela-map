@@ -8,6 +8,7 @@ import { Platform, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { communitySampleArt } from '@/assets/uiArt';
 import { shareLink } from '@/domain/share/links';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
@@ -103,6 +104,7 @@ export const PostCard = memo(function PostCard({ post, full = false, onDeleted }
               <Text style={styles.name} numberOfLines={1}>
                 {author.name}
               </Text>
+              <AccountMark playerNumber={author.playerNumber} />
               <RoleTag role={author.role} />
             </View>
             <View style={styles.nameRow}>

@@ -522,7 +522,7 @@
 | ⬜ ناقصة | `borders/wave2-border-sakura.png` | ساكورا والكاتانا · Sakura Katana |  |
 | ⬜ ناقصة | `borders/wave2-border-mecha.png` | ميكا الدوائر الكهربائية · Mecha Circuit |  |
 | ⬜ ناقصة | `borders/wave2-border-void.png` | الثقب الأسود SSSR · Void SSSR |  |
-| ⬜ ناقصة | `borders/border-haneen.png` | إطار حنين · Haneen |  |
+| ⬜ ناقصة | `borders/border-haneen.png` | إطار حنين الملكي · Haneen |  |
 | ⬜ ناقصة | `borders/border-queen-of-ice.png` | ملكة الجليد · Queen of Ice |  |
 | ⬜ ناقصة | `borders/border-admin.png` | إطار الأدمن · ADMIN |  |
 

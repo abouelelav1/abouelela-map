@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { BadgeCheck, CalendarClock, CheckCircle2, ImagePlus, Plus, ShieldAlert, ShieldCheck, ShieldX, X } from 'lucide-react-native';
+import { CalendarClock, CheckCircle2, ImagePlus, Plus, ShieldAlert, ShieldCheck, ShieldX, X } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { showDialog } from '@/lib/dialog';
 import { HeroPickerSheet } from '@/components/HeroPicker';
 import { Screen } from '@/components/layout/Screen';
 import { HeroAvatar } from '@/components/ui';
+import { MarkIcon } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -122,7 +123,10 @@ export default function PlayerVerificationScreen() {
 
   const status = summary?.effectiveStatus ?? 'unverified';
   // A new request is possible when unverified, rejected, expired, or in the renewal window.
-  const canSubmit = status === 'unverified' || status === 'rejected' || status === 'expired' || (status === 'approved' && Boolean(summary?.needsSeasonalRenewal));
+  const season = summary?.season;
+  // The green check: a verified player may send this season's screenshots, once at a time.
+  const canRenew = status === 'approved' && Boolean(summary?.permanent) && season?.done === false && season.request !== 'pending';
+  const canSubmit = canRenew || status === 'unverified' || status === 'rejected' || status === 'expired' || (status === 'approved' && Boolean(summary?.needsSeasonalRenewal));
   const heroList = useMemo(() => heroIds.map((id) => heroes.data?.find((h) => h.id === id)).filter((h) => h !== undefined), [heroIds, heroes.data]);
 
   const toggleRole = (roleId: string) => {
@@ -191,7 +195,7 @@ export default function PlayerVerificationScreen() {
           {loading ? (
             <ActivityIndicator color={colors.goldHighlight} />
           ) : status === 'approved' ? (
-            <BadgeCheck size={24} color={colors.success} />
+            <MarkIcon mark={season?.done ? 'season' : 'verified'} size={28} />
           ) : status === 'expired' ? (
             <CalendarClock size={24} color={colors.danger} />
           ) : status === 'rejected' ? (
@@ -202,7 +206,9 @@ export default function PlayerVerificationScreen() {
           <View style={styles.flex}>
             <Text style={styles.statusTitle}>
               {status === 'approved'
-                ? tx({ ar: 'حسابك موثّق', en: 'Your account is verified' })
+                ? season?.done
+                  ? tx({ ar: 'حسابك موثّق للسيزون ده', en: 'Verified for this season' })
+                  : tx({ ar: 'حسابك موثّق', en: 'Your account is verified' })
                 : status === 'pending'
                   ? tx({ ar: 'طلبك قيد المراجعة', en: 'Verification pending review' })
                   : status === 'expired'
@@ -217,6 +223,12 @@ export default function PlayerVerificationScreen() {
                 {summary.record.reviewerNotes}
               </Text>
             ) : null}
+            {season?.request === 'rejected' ? (
+              <Text style={styles.reason}>
+                {tx({ ar: 'طلب السيزون اترفض، وتوثيقك زي ما هو.', en: 'The season request was rejected. You are still verified.' })}
+                {season.notes ? ` ${season.notes}` : ''}
+              </Text>
+            ) : null}
             <Text style={styles.muted}>
               {tx({
                 ar: '3 صور من اللعبة، وبعد المراجعة تقدر تدخل البطولات وتعمل فريق وتنزل إعلان. لو غيّرت حسابك في اللعبة كلّم الدعم.',
@@ -224,6 +236,17 @@ export default function PlayerVerificationScreen() {
               })}
             </Text>
           </View>
+        </View>
+      </GradientCard>
+
+      <GradientCard contentStyle={styles.marks}>
+        <View style={styles.markRow}>
+          <MarkIcon mark="verified" size={20} />
+          <Text style={[styles.muted, styles.flex]}>{tx({ ar: 'علامة زرقا: حسابك موثّق. مرة واحدة ومابتخلصش.', en: 'Blue check: your account is verified. Once, and it does not run out.' })}</Text>
+        </View>
+        <View style={styles.markRow}>
+          <MarkIcon mark="season" size={20} />
+          <Text style={[styles.muted, styles.flex]}>{tx({ ar: 'علامة خضرا: موثّق السيزون ده. كل سيزون (3 شهور) ابعت صورك الجديدة لو عايز تفضل خضرا.', en: 'Green check: verified this season. Send new screenshots each season (three months) to keep it green.' })}</Text>
         </View>
       </GradientCard>
 
@@ -365,7 +388,9 @@ export default function PlayerVerificationScreen() {
             label={
               submitting
                 ? tx({ ar: 'جاري الرفع والإرسال...', en: 'Uploading & submitting...' })
-                : tx({ ar: 'إرسال طلب التوثيق', en: 'Submit verification' })
+                : canRenew
+                  ? tx({ ar: 'وثّق السيزون ده', en: 'Verify this season' })
+                  : tx({ ar: 'إرسال طلب التوثيق', en: 'Submit verification' })
             }
             onPress={() => void handleSubmit()}
             disabled={submitting}
@@ -374,7 +399,9 @@ export default function PlayerVerificationScreen() {
           <Text style={styles.lockedNote}>
             {status === 'pending'
               ? tx({ ar: 'طلبك بيتراجع دلوقتي — هتقدر تعدّل لو اترفض.', en: 'Your request is being reviewed — you can edit if it is rejected.' })
-              : tx({ ar: 'خلصت. مش محتاج تعمل حاجة تاني.', en: 'All done. Nothing more to do.' })}
+              : season?.request === 'pending'
+                ? tx({ ar: 'طلب السيزون بيتراجع، وحسابك لسه موثّق.', en: 'The season request is being reviewed. You are still verified.' })
+                : tx({ ar: 'خلصت. مش محتاج تعمل حاجة لحد السيزون الجاي.', en: 'All done until next season.' })}
           </Text>
         )}
       </GradientCard>
@@ -407,6 +434,8 @@ const styles = StyleSheet.create({
   statusTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.bold, marginBottom: 4, textAlign: 'left' },
   reason: { color: colors.danger, fontSize: fontSize.sm, fontWeight: fontWeight.semibold, marginBottom: 4, textAlign: 'left' },
   muted: { color: colors.textSecondary, fontSize: fontSize.sm, textAlign: 'left' },
+  marks: { padding: spacing.md, gap: spacing.sm },
+  markRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   formCard: { padding: spacing.lg, gap: spacing.md },
   row: { flexDirection: 'row', gap: spacing.sm },
   serverBox: { width: 110 },

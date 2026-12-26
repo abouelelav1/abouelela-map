@@ -1,8 +1,9 @@
 import { router, type Href } from 'expo-router';
-import { BadgeCheck, Clock, Globe, Shield, Swords, Trash2 } from 'lucide-react-native';
+import { Clock, Globe, Shield, Swords, Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { timeLeftLabel } from '@/domain/lfg/requests';
@@ -50,7 +51,7 @@ export function LfgPostCard({ c, r, post, index, onOpen }: { c: LfgController; r
           <Text style={styles.postTitle}>
             {isTeamPost && post.teamName ? `[${post.teamTag}] ${post.teamName}` : post.authorName}
           </Text>
-          <BadgeCheck size={16} color={colors.success} />
+          <AccountMark playerNumber={post.authorNumber} />
         </View>
 
         <View style={styles.statsStrip}>

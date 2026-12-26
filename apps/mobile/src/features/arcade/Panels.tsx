@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ErrorState } from '@/components/ui';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -126,6 +127,7 @@ export function Board({ game, refreshKey }: { game: 'reaction' | 'memory'; refre
             <Text numeric style={[styles.rank, r.rank <= 3 && styles.top]}>{`#${r.rank}`}</Text>
             <PlayerAvatar name={r.name} path={r.avatarPath} size={36} />
             <Text style={styles.name} numberOfLines={1}>{r.name}{r.mine ? (isAr ? ' (إنت)' : ' (you)') : ''}</Text>
+            <AccountMark playerNumber={r.playerNumber} />
             <Text style={styles.time}>{timeText(game, r.timeMs, isAr)}</Text>
           </ChamferBox>
         </Pressable>

@@ -1,10 +1,14 @@
+import type { CosmeticItem } from '@abouelela/shared';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import { Crown, Medal, Trophy } from 'lucide-react-native';
+import { useMemo } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
@@ -14,6 +18,7 @@ import { GradientBackground } from '@/components/ui/GradientBackground';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { formatPlayerNumber, myRank, type LeaderboardEntry } from '@/domain/progression/rules';
+import { useWornBorders } from '@/features/cosmetics/hooks';
 import { useMyPlayerCard, useXpLeaderboard } from '@/features/progression/hooks';
 import { useLocale } from '@/hooks/useLocale';
 import { colors, fontSize, fontWeight, gradients, radius, shadow, spacing } from '@/theme';
@@ -25,7 +30,8 @@ export default function LeaderboardScreen() {
   const isAr = locale === 'ar';
   const board = useXpLeaderboard();
   const { playerNumber } = useMyPlayerCard();
-  const entries = board.data ?? [];
+  const entries = useMemo(() => board.data ?? [], [board.data]);
+  const borderOf = useWornBorders(useMemo(() => entries.map((e) => e.playerNumber), [entries]));
   const mine = myRank(entries, playerNumber);
   const showPodium = entries.length >= 3;
   const podium = showPodium ? [entries[1]!, entries[0]!, entries[2]!] : [];
@@ -55,12 +61,15 @@ export default function LeaderboardScreen() {
                 </Text>
               )}
             </View>
-            <PlayerAvatar name={item.displayName} path={item.avatarPath} size={40} />
+            <RankAvatar entry={item} border={borderOf(item.playerNumber)} size={40} />
             <View style={styles.flex}>
-              <Text style={styles.name} numberOfLines={1}>
-                {item.displayName}
-                {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
-              </Text>
+              <View style={styles.nameRow}>
+                <Text style={[styles.name, styles.shrink]} numberOfLines={1}>
+                  {item.displayName}
+                  {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
+                </Text>
+                <AccountMark playerNumber={item.playerNumber} />
+              </View>
               <Text numeric style={styles.meta}>
                 {formatPlayerNumber(item.playerNumber)} · {isAr ? `مستوى ${item.level}` : `Level ${item.level}`}
               </Text>
@@ -122,15 +131,18 @@ export default function LeaderboardScreen() {
                             style={({ pressed }) => [styles.podiumCol, isFirst && styles.podiumFirst, pressed && styles.pressed]}
                           >
                             {isFirst ? <Crown size={20} color={colors.goldHighlight} style={styles.crown} /> : null}
-                            <PlayerAvatar name={entry.displayName} path={entry.avatarPath} size={isFirst ? 72 : 58} ring={[accent, `${accent}66`]} />
-                            <View style={[styles.podiumRankBadge, { backgroundColor: accent }]}>
+                            <RankAvatar entry={entry} border={borderOf(entry.playerNumber)} size={isFirst ? 72 : 58} ring={[accent, `${accent}66`]} full />
+                            <View style={[styles.podiumRankBadge, borderOf(entry.playerNumber) && styles.podiumRankClear, { backgroundColor: accent }]}>
                               <Text numeric style={styles.podiumRankText}>
                                 #{entry.rank}
                               </Text>
                             </View>
-                            <Text style={styles.podiumName} numberOfLines={1}>
-                              {entry.displayName}
-                            </Text>
+                            <View style={styles.nameRow}>
+                              <Text style={[styles.podiumName, styles.shrink]} numberOfLines={1}>
+                                {entry.displayName}
+                              </Text>
+                              <AccountMark playerNumber={entry.playerNumber} size={14} />
+                            </View>
                             <Text numeric style={[styles.podiumXp, { color: accent }]}>
                               {entry.xp.toLocaleString('en-US')} XP
                             </Text>
@@ -162,10 +174,18 @@ export default function LeaderboardScreen() {
   );
 }
 
+/** The photo in the border the player wears. The border needs room round it, so the photo gets a little smaller. */
+function RankAvatar({ entry, border, size, ring, full }: { entry: LeaderboardEntry; border: CosmeticItem | null; size: number; ring?: readonly [string, string]; full?: boolean }) {
+  if (!border) return <PlayerAvatar name={entry.displayName} path={entry.avatarPath} size={size} ring={ring} />;
+  return <AvatarWithBorder name={entry.displayName} path={entry.avatarPath} size={size * 0.78} border={border} intensity={full ? 'full' : 'compact'} />;
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   pressed: { opacity: 0.85 },
   flex: { flex: 1 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: '100%' },
+  shrink: { flexShrink: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl },
   header: { gap: spacing.md, marginBottom: spacing.md },
   gap: { height: spacing.sm },
@@ -183,6 +203,8 @@ const styles = StyleSheet.create({
   podiumInitials: { color: colors.text, fontSize: fontSize.md, fontWeight: fontWeight.black },
   podiumInitialsFirst: { color: colors.background, fontSize: fontSize.lg },
   podiumRankBadge: { marginTop: -12, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, ...shadow.card },
+  // A border may have a name along its bottom, so the number stays below it.
+  podiumRankClear: { marginTop: 0 },
   podiumRankText: { color: colors.background, fontSize: 10, fontWeight: fontWeight.black },
   podiumName: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.bold, marginTop: 2, textAlign: 'center' },
   podiumXp: { fontSize: fontSize.xs, fontWeight: fontWeight.black },

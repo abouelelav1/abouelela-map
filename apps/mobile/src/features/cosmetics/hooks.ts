@@ -280,3 +280,14 @@ export function usePlayerLoadout(playerNumber: number | null) {
     return Object.fromEntries(items.map((i) => [i.type, i])) as Loadout;
   }, [catalogue.data, worn.data]);
 }
+
+/** The border each player of a list wears. A list without them is still a good list, so an error shows nothing. */
+export function useWornBorders(playerNumbers: readonly number[]) {
+  const catalogue = useCosmeticsCatalogue();
+  const numbers = useMemo(() => [...new Set(playerNumbers)].sort((a, b) => a - b), [playerNumbers]);
+  const worn = useQuery({ queryKey: ['cosmetics', 'worn-borders', numbers], queryFn: () => getCosmeticsRepository().getWornBorders(numbers), enabled: numbers.length > 0, staleTime: 60_000, retry: 1 });
+  return useMemo(() => {
+    const items = new Map((catalogue.data ?? []).map((i) => [i.id, i]));
+    return (playerNumber: number): CosmeticItem | null => items.get(worn.data?.get(playerNumber) ?? '') ?? null;
+  }, [catalogue.data, worn.data]);
+}

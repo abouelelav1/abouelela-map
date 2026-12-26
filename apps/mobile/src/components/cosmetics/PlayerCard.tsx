@@ -3,9 +3,11 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Nameplate } from '@/components/avatar/Nameplate';
 import { StyledName } from '@/components/avatar/StyledName';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import type { CosmeticRarity } from '@abouelela/shared';
 import type { Loadout } from '@/domain/cosmetics/catalog';
+import { isWide } from '@/domain/cosmetics/frameFit';
 import { absoluteFillObject, colors, fontSize, fontWeight, radius, spacing } from '@/theme';
 
 import { AvatarWithBorder } from './AvatarWithBorder';
@@ -18,6 +20,8 @@ interface PlayerCardProps {
   /** Highlights that the card shows try-on items that are not owned yet. */
   previewLabel?: string | null;
   guest?: boolean;
+  /** For the check beside the name. */
+  playerNumber?: number | null;
   /** Storage path of the player's photo. */
   avatarPath?: string | null;
   /** Makes the avatar tappable (change photo) and shows a camera badge. */
@@ -31,8 +35,9 @@ interface PlayerCardProps {
 }
 
 /** Profile hero card rendering the full cosmetic loadout: theme, banner, frame, title, badges. */
-export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest, avatarPath, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
+export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest, playerNumber, avatarPath, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
   const badge = loadout.badge;
+  const wide = isWide(loadout.avatar_border?.previewConfig.art);
   // Moving covers fill the whole card; still banners keep their strip.
   const living = Boolean(loadout.banner?.previewConfig.particles);
   return (
@@ -47,15 +52,15 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest
           </View>
         ) : null}
       </View>
-      <View style={styles.body}>
+      <View style={[styles.body, wide && styles.bodyWide]}>
         <Pressable
-          style={styles.avatarWrap}
+          style={wide ? undefined : styles.avatarWrap}
           onPress={onAvatarPress}
           disabled={!onAvatarPress || avatarBusy}
           accessibilityRole={onAvatarPress ? 'button' : undefined}
           accessibilityLabel={avatarA11yLabel}
         >
-          <AvatarWithBorder name={guest ? null : displayName} path={avatarPath} size={84} border={loadout.avatar_border}>
+          <AvatarWithBorder name={guest ? null : displayName} path={avatarPath} size={84} border={loadout.avatar_border} roomy={wide}>
             {avatarBusy ? (
               <View style={styles.busy}>
                 <ActivityIndicator color={colors.goldHighlight} />
@@ -63,16 +68,17 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest
             ) : null}
           </AvatarWithBorder>
           {onAvatarPress ? (
-            <View style={styles.camera} pointerEvents="none">
+            <View style={[styles.camera, wide && styles.cameraWide]} pointerEvents="none">
               <Camera size={14} color={colors.background} />
             </View>
           ) : null}
         </Pressable>
-        <View style={styles.identity}>
-          <View style={styles.nameRow}>
+        <View style={[styles.identity, wide && styles.identityWide]}>
+          <View style={[styles.nameRow, wide && styles.centred]}>
             <Nameplate item={loadout.nameplate} width={badge ? 158 : 190}>
               <StyledName name={displayName} item={loadout.name_style} style={loadout.nameplate ? styles.plated : undefined} />
             </Nameplate>
+            <AccountMark playerNumber={playerNumber} size={20} />
             {badge ? <CosmeticBadge item={badge} size={28} /> : null}
             {tier ? <RarityTag rarity={tier} /> : null}
           </View>
@@ -102,6 +108,10 @@ const styles = StyleSheet.create({
   previewText: { color: colors.goldHighlight, fontSize: fontSize.xs, fontWeight: fontWeight.bold },
   body: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, marginTop: -48 },
   avatarWrap: { marginEnd: spacing.sm, marginStart: -12 },
+  // A winged border takes the whole line, and the name goes below it.
+  bodyWide: { flexDirection: 'column', alignItems: 'center', gap: spacing.xs, marginTop: -72 },
+  identityWide: { flex: 0, alignSelf: 'stretch', alignItems: 'center' },
+  centred: { justifyContent: 'center' },
   identity: { flex: 1, gap: spacing.xs, paddingBottom: spacing.sm },
   nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   plated: { fontSize: fontSize.md, textAlign: 'center' },
@@ -121,4 +131,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.background,
   },
+  // On the edge of the ring, off the name on the ribbon.
+  cameraWide: { bottom: 52, end: 70 },
 });

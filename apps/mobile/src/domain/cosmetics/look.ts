@@ -68,7 +68,8 @@ export type GenderFilter = 'all' | 'male' | 'female';
 const inPack = (i: CosmeticItem) => packArt(i.previewConfig.art) !== null || isOrnate(i.previewConfig.art) || Boolean(i.previewConfig.layerAssetUrl);
 const isMain = (type: CosmeticType) => (SHOP_TABS as readonly string[]).includes(type);
 export const isGear = (type: CosmeticType) => type === 'aura' || isPartSlot(type);
-const isHidden = (i: CosmeticItem) => Boolean(i.previewConfig.staffOnly || i.previewConfig.giftOnly);
+/** Not for everybody: the team's own item, or a personal gift until an admin gives it a price. */
+export const isHidden = (i: CosmeticItem) => Boolean(i.previewConfig.staffOnly || (i.previewConfig.giftOnly && i.priceCoins === null && i.priceEgp === null && i.priceAds === null));
 /** Where the shop sells a type. */
 export const shopTabOf = (type: CosmeticType): ShopTab => (isGear(type) ? 'gear' : isMain(type) ? (type as ShopTab) : 'more');
 const NONE: ReadonlySet<string> = new Set();
