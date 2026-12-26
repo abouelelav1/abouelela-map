@@ -2,6 +2,7 @@
 export const SECTION_GUIDE: Readonly<Record<string, { ar: string; en: string }>> = {
   draft: { ar: 'بتحط اختيارات تيمك والعدو، ويقولك تختار مين وتبند مين وليه.', en: 'Enter both teams’ picks and it tells you who to pick or ban, and why.' },
   coach: { ar: 'اختبار لمستواك في كل بطل، ونصايح على قد إجاباتك.', en: 'Tests your level with each hero and advises you from your answers.' },
+  lessons: { ar: 'لحظات من ماتشات المحترفين: حصل إيه وليه، ومعاها اللقطة على يوتيوب.', en: 'Moments from pro matches: what happened and why, with the clip on YouTube.' },
   arcade: { ar: 'ألعاب صغيرة عن Mobile Legends تكسب منها كوينز و XP كل يوم.', en: 'Small games about Mobile Legends that pay Coins and XP every day.' },
   retri: { ar: 'تمرين على توقيت الريتري عشان محدش ياخد منك اللورد.', en: 'Practise Retribution timing so nobody steals your Lord.' },
   community: { ar: 'منشورات اللاعيبة، والباتش الجديد، وشروحات يوتيوب، واللايفات.', en: 'Players’ posts, the new patch, YouTube guides and live streams.' },

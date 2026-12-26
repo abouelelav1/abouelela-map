@@ -713,3 +713,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - Each idea is a support ticket (`idea` / `design` / `skin`), so the thread, the reply alert and the limit of five open tickets are the existing ones. Pictures go to the private `idea-pictures` bucket (5 MB, five a day) and leave with the account.
 - Admin: Support has a "Player ideas" filter and shows the picture.
 - Order: apply 065 first, then merge. Without it the database refuses the new ticket kinds.
+
+## 2026-12-26: whole videos in the queue, and lessons in the AI coach (migration 066, waits for the owner)
+- **Queue:** an admin pastes up to 30 YouTube links. The function looks at 4 seconds every 5 minutes, reads the game clock and works out each game's start and end; the games then join the queue of 061. Start = place in the video minus the clock, so it is exact unless the game was paused before the first look.
+- **Quota:** a "limit reached" answer from every model rests the queue for 30 minutes and never fails a game. `match_ai_usage` keeps the day under 7 hours of video.
+- **Notice:** the owners get one notification when nothing of a video waits any more.
+- **Lessons:** `get_match_lessons` gives players the moments of approved games only. They show in Coach, on `/coach/lessons` (filter by hero) and on the hero's Mastery tab, each with its YouTube second. No chat (owner decision).
+- Order: apply 066, deploy `match-analysis`, then merge.

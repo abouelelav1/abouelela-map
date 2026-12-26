@@ -35,6 +35,7 @@ export type AnalyticsEvent =
   | { name: 'player_blocked'; block: boolean }
   | { name: 'cosmetic_claimed'; slug: string }
   | { name: 'coach_decision'; scenario: string; grade: number }
+  | { name: 'match_lesson_opened'; lesson: string }
   | { name: 'hero_test'; hero: string; score: number }
   | { name: 'mastery_drill'; hero: string; done: boolean }
   | { name: 'arcade_round'; game: string; score: number; practice: boolean }

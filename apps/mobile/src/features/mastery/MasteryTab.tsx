@@ -18,6 +18,7 @@ import { ChamferBox } from '@/components/ui/ChamferBox';
 import { useBattleSpells, useCountersFor, useHeroesByIds, useHeroSkills } from '@/db';
 import { Card } from '@/features/hero/Card';
 import { HeroTestButton } from '@/features/coach/HeroLevels';
+import { HeroLessons } from '@/features/coach/MatchLessons';
 import { SLOT_COLORS, SLOT_SHORT } from '@/features/hero/skillVisuals';
 import { useLocale } from '@/hooks/useLocale';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -37,7 +38,12 @@ const FOCUS: Record<DrillFocus, Pair> = { combo: ['كومبو', 'Combo'], timing
 /** The hero's mastery plan; heroes without one point to those that have it. */
 export function MasteryTab({ hero, onOpenHero }: { hero: Hero; onOpenHero: (id: string) => void }) {
   const plan = getMasteryPlan(hero.id);
-  return plan ? <Plan key={hero.id} hero={hero} plan={plan} /> : <NoPlan hero={hero} onOpenHero={onOpenHero} />;
+  return (
+    <View style={styles.stack}>
+      {plan ? <Plan key={hero.id} hero={hero} plan={plan} /> : <NoPlan hero={hero} onOpenHero={onOpenHero} />}
+      <HeroLessons hero={hero} />
+    </View>
+  );
 }
 
 function Plan({ hero, plan }: { hero: Hero; plan: HeroMastery }) {

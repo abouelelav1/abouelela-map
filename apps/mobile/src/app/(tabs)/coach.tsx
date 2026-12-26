@@ -91,6 +91,11 @@ export default function CoachScreen() {
               />
 
               <View style={styles.test}>
+                <Text style={styles.title}>{isAr ? 'اتعلم من ماتشات المحترفين' : 'Learn from pro matches'}</Text>
+                <Text style={styles.muted}>{isAr ? 'لحظات حقيقية: حصل إيه، وليه، وتعمل إيه في الرانك، ومعاها اللقطة على يوتيوب.' : 'Real moments: what happened, why, and what to do in ranked, with the clip on YouTube.'}</Text>
+                <GradientButton variant="ghost" label={isAr ? 'افتح الدروس' : 'Open the lessons'} onPress={() => router.push('/coach/lessons')} />
+              </View>
+              <View style={styles.test}>
                 <Text style={styles.title}>{isAr ? 'اختبر مستواك في بطل' : 'Test your level with a hero'}</Text>
                 <Text style={styles.muted}>{isAr ? '5 مواقف، وبعدها تعرف مستواك ونقاط ضعفك وتتدرب على إيه.' : 'Five situations, then your level, your weak points and what to train.'}</Text>
                 <GradientButton label={isAr ? 'اختار البطل' : 'Choose a hero'} onPress={() => setPicking(true)} />

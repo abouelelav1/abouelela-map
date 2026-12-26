@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
-import { BookOpen, ListOrdered, Newspaper, UserRoundCog, type LucideIcon } from 'lucide-react-native';
+import { BookOpen, GraduationCap, ListOrdered, Newspaper, UserRoundCog, type LucideIcon } from 'lucide-react-native';
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -45,6 +45,7 @@ const ROUND: Partial<Record<SectionKey, () => AssetSource | null>> = {
 const Drawn = ({ icon: Icon, size }: { icon: LucideIcon; size: number }) => <Icon size={size * 0.78} color={colors.goldHighlight} strokeWidth={1.8} />;
 const DRAWN: Partial<Record<SectionKey, (size: number) => ReactNode>> = {
   coach: (size) => <CoachAvatar size={size} />,
+  lessons: (size) => <Drawn icon={GraduationCap} size={size} />,
   arcade: (size) => <ArenaIcon name="gamepad" size={size} />,
   academy: (size) => <ForgedIcon name="academy" size={size} />,
   meta: (size) => <ArenaIcon name="reaction" size={size} />,
