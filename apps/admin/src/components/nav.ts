@@ -1,6 +1,6 @@
 /** The dashboard's sections, in their groups. Used by the sidebar and the path at the top. */
 export const NAV_GROUPS = [
-  { key: 'content', ar: 'المحتوى واللعب', en: 'Content and play', items: ['missions', 'achievements', 'shop', 'community', 'arcade', 'tournaments'] },
+  { key: 'content', ar: 'المحتوى واللعب', en: 'Content and play', items: ['missions', 'achievements', 'shop', 'community', 'challenges', 'arcade', 'tournaments'] },
   { key: 'follow', ar: 'المتابعة والدعم', en: 'Follow-up and support', items: ['analytics', 'users', 'verifications', 'reports', 'support', 'notifications'] },
   { key: 'data', ar: 'داتا اللعبة', en: 'Game data', items: ['heroes', 'items', 'counters', 'builds', 'matches', 'official', 'snapshots'] },
   { key: 'system', ar: 'الإدارة والنظام', en: 'System', items: ['payments', 'audit'] },

@@ -1,10 +1,10 @@
 # MOBA PRO — ملف التسليم (Handoff)
 
 > اقرا الملف ده الأول لو نقلت المشروع لجهاز تاني، أو لأي AI تاني (Claude / Gemini / غيرهم).
-> فيه كل اللي اتعمل لحد **2026-12-21**، وفين كل حاجة، وإزاي تكمّل.
+> فيه المشروع إيه، وفين كل حاجة، وإزاي تكمّل. اتحدّث **2026-12-26**.
 > **AI reading this:** read `CLAUDE.md` (rules + owner decisions), `ROADMAP.md` (plan, `[ ]` = not done), `PROGRESS.md` (history) after this file. Reply to the owner in Egyptian Arabic (masculine).
 
-> **أحدث حالة وتكملة الشغل: `STATUS.md` (2026-12-25).** لو فيه اختلاف مع الملف ده، `STATUS.md` هو الأحدث.
+> **أحدث حالة وتكملة الشغل: `STATUS.md` (2026-12-26).** اللي مستني موافقة المالك: `docs/release/1.3-approvals.md`. لو فيه اختلاف مع الملف ده، `STATUS.md` هو الأحدث.
 
 ---
 
@@ -19,7 +19,7 @@
 | تطبيق الموبايل (أندرويد) | `apps/mobile` | Expo SDK 58، React Native 0.88، Expo Router، TanStack Query، expo-sqlite |
 | لوحة الأدمن | `apps/admin` | Next.js 16 (App Router + Server Actions)، Tailwind |
 | الكود المشترك + الداتا | `packages/shared` | أنواع TypeScript، Zod، الـ seed (`seed/mlbb-seed.json`، dataVersion 6) |
-| قاعدة البيانات | `supabase` | PostgreSQL migrations 001–043، RLS على كل جدول، اختبارات PGlite |
+| قاعدة البيانات | `supabase` | PostgreSQL migrations (001–067 حية)، RLS على كل جدول، اختبارات PGlite |
 
 ---
 
@@ -28,7 +28,7 @@
 | الخدمة | التفاصيل |
 | --- | --- |
 | Supabase | المشروع `uerqdkomfleopohkzceb` — الداشبورد: `https://supabase.com/dashboard/project/uerqdkomfleopohkzceb` |
-| Expo / EAS | المشروع `laden1/moba-pro`، runtime `1.1.0`، قنوات `development` / `preview` / `production` |
+| Expo / EAS | المشروع `laden1/moba-pro`، runtime = نسخة التطبيق (1.2.0 على `main`، و1.3.0 مستنية)، قنوات `development` / `preview` / `production` |
 | GitHub Actions | `.github/workflows/ci.yml`: فحص (typecheck + tests + DB tests) على كل push/PR، وعلى `main` بينشر تحديث OTA لقناة `preview` |
 | Vercel (لوحة الأدمن) | `https://abouelela-map.vercel.app` — Root Directory = `apps/admin` |
 
@@ -67,7 +67,7 @@
 - **الحسابات:**
   - تسجيل بكود على الإيميل، ووضع ضيف، وبروفايل بصورة شخصية.
   - مستوى وXP، ورقم لاعب من #1.
-  - توثيق الحساب كل 90 يوم.
+  - توثيق الحساب مرة واحدة بـ 3 صور (علامة زرقا)، وتجديده كل سيزون (علامة خضرا).
 - **التنافسي:**
   - بطولات (فلاتر وتابات وجدول ومقاعد).
   - إقصاء مباشر، وتسجيل حضور، وغياب تلقائي، وطلب تأجيل، وحكام.
@@ -91,8 +91,16 @@
   - البطولات، والمجموعات، والبلاي أوف، والجدولة.
   - الحكام، والتوثيق، والدعم، والإشعارات، والداتا الرسمية، وسجل التعديلات.
 
+- **اللي اتضاف بعد 2026-12-21:**
+  - **المجتمع:** منشورات بمراجعة، شروحات يوتيوب، لايفات، بلاغات.
+  - **ساحة الألعاب والأكاديمية والمدرب الذكي:** ألعاب وكوينز، دروس، مواقف على خريطة، واختبار لكل بطل. الدرجات والجوايز على السيرفر.
+  - **الشخصية والستايل:** قطع وسكنات وبوردرات متحركة وشارات، وهدايا من الأدمن.
+  - **تحليل الماتشات:** لينك يوتيوب ← Edge Function `match-analysis` ← جيمناي ← مراجعة الأدمن ← دروس للاعيبة (`get_match_lessons`). الكود: `supabase/functions/match-analysis/` و`apps/admin/src/features/matches/`.
+  - **أفكار اللاعيبة:** نافذة في الرئيسية بتتبعت كتذاكر دعم (`features/support/IdeaWindow.tsx`).
+  - **اللايف وتحدي اللايف (1.3.0):** `app/live/[id].tsx`، `components/video/`، `features/community/LiveChallengeCard.tsx`، وصفحة `/challenges` في الأدمن.
+
 ### حالة القاعدة الحية
-- الـ migrations من **001 لحد 043** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
+- الـ migrations من **001 لحد 067** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
 - مهام pg_cron الشغالة:
 
 | المهمة | التوقيت |
@@ -103,7 +111,9 @@
 | daily-snapshot | `10 2 * * *` (UTC) |
 | analytics-purge | — |
 | tournament-reminders | — |
-| deliver-pushes | — |
+| deliver-pushes | كل دقيقة |
+| match-analysis | كل دقيقة (طابور تحليل الماتشات) |
+| ops-check | `17 * * * *` |
 
 ---
 
@@ -146,7 +156,7 @@ npm run test:db
 
 ---
 
-## 6. اللي فاضل (بالترتيب)
+## 6. اللي فاضل (قايمة 2026-12-21، والأحدث في `STATUS.md`)
 
 - **دلوقتي:**
   - ضبط مفاتيح Vercel ونشر لوحة الأدمن (شوف القسم 7).

@@ -1,7 +1,9 @@
 import { youtubeWatchUrl, type LiveStream, type YouTubeGuide } from '@abouelela/shared';
+import { router } from 'expo-router';
 import { Linking } from 'react-native';
 
 import { COMMUNITY_ERRORS } from '@/domain/community/rules';
+import { playableStream } from '@/domain/video/embed';
 import { showDialog } from '@/lib/dialog';
 import { analytics } from '@/services/analytics';
 import { CommunityError } from '@/services/community/communityService';
@@ -16,9 +18,11 @@ export async function openLink(url: string, isAr: boolean): Promise<void> {
   }
 }
 
+/** Inside the app when it can play there, otherwise on its platform. */
 export function openStream(stream: LiveStream, isAr: boolean) {
   analytics.track({ name: 'community_stream_opened', platform: stream.platform, sample: isSample(stream.id) });
-  void openLink(stream.streamUrl, isAr);
+  if (!isSample(stream.id) && playableStream(stream.streamUrl)) router.push({ pathname: '/live/[id]', params: { id: stream.id } });
+  else void openLink(stream.streamUrl, isAr);
 }
 export function openGuide(guide: YouTubeGuide, isAr: boolean) {
   analytics.track({ name: 'community_video_opened', hero: guide.heroId, sample: isSample(guide.id) });

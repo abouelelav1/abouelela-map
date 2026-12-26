@@ -9,7 +9,7 @@
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-import { answerText, applyCheck, askedSeconds, parseDraft, parsePlay, reasonOf, requestBody, type Hero, type MatchRow, type Stage } from './analysis.ts';
+import { answerText, applyCheck, askedSeconds, modelFor, parseDraft, parsePlay, reasonOf, requestBody, type Hero, type MatchRow, type Stage } from './analysis.ts';
 import { findGames, lengthOf, nextTimes, readScan, scanBody, type VideoRow } from './scan.ts';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
@@ -17,7 +17,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Busy: asked again each minute, this many times. */
 const MAX_TRIES = 45;
 /** An answer that takes longer than this is asked for again, from the next model. */
-const PATIENCE_MS = 20 * 60 * 1000;
+const PATIENCE_MS = 10 * 60 * 1000;
 const reply = (status: number, result: string) => new Response(JSON.stringify({ result }), { status, headers: { 'Content-Type': 'application/json' } });
 
 /** Out of quota on every model: the whole queue rests this long. */
@@ -25,9 +25,7 @@ const REST_MS = 30 * 60 * 1000;
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const apiKey = Deno.env.get('GEMINI_API_KEY');
-// A model that is busy or out of quota gives way to the next one.
 const models = (Deno.env.get('GEMINI_MODEL') || 'gemini-3.8-flash,gemini-4-hydrogen,gemini-3.6-flash').split(',').map((m) => m.trim()).filter(Boolean);
-const modelFor = (tries: number) => models[tries % models.length]!;
 const quotaOut = (reason: string) => /\b429\b|quota|exhausted|rate limit|per day/i.test(reason);
 /** After the last model said stop, a rest; before that, the next model. */
 const rest = (tries: number) => ((tries + 1) % models.length === 0 ? { next_at: new Date(Date.now() + REST_MS).toISOString() } : {});
@@ -42,7 +40,7 @@ async function call(path: string, body?: Record<string, unknown>) {
 
 /** One step of splitting a whole video into its games. */
 async function videoStep(id: string, token: string): Promise<Response> {
-  const found = await db.from('match_videos').select('id,video_id,title,length,status,interaction_id,samples,batch,tries,updated_at')
+  const found = await db.from('match_videos').select('id,video_id,title,length,status,interaction_id,samples,batch,model,tries,updated_at')
     .eq('id', id).eq('token', token).is('deleted_at', null).in('status', ['queued', 'scan']).maybeSingle();
   if (found.error) return reply(500, 'database');
   if (!found.data) return reply(404, 'nothing_waiting');
@@ -78,12 +76,15 @@ async function videoStep(id: string, token: string): Promise<Response> {
     const { error } = await db.rpc('match_video_split', { p_id: row.id, p_games: games });
     return error ? reply(500, 'database') : reply(200, 'split');
   };
+  const model = modelFor(models, row.model, row.tries);
   const times = nextTimes(row);
   if (!times.length) return finish(row.samples);
 
+  // The model that stumbled: the one that was asked, or the one being asked now.
+  const asking = row.interaction_id ? row.model : model;
   const stumble = async (status: number, reason: string) => {
-    if (quotaOut(reason)) await save({ interaction_id: null, tries: row.tries + 1, error: reason, ...rest(row.tries) });
-    else if ((status >= 500 || row.tries < 2) && row.tries < MAX_TRIES) await save({ interaction_id: null, tries: row.tries + 1, error: reason });
+    if (quotaOut(reason)) await save({ interaction_id: null, model: asking, tries: row.tries + 1, error: reason, ...rest(row.tries) });
+    else if ((status >= 500 || row.tries < 2) && row.tries < MAX_TRIES) await save({ interaction_id: null, model: asking, tries: row.tries + 1, error: reason });
     // A look past the end of a video whose length is not known: fewer looks at a time, then the end.
     else if (row.length === null && row.samples.length && row.batch > 1) await save({ interaction_id: null, tries: 0, batch: Math.floor(row.batch / 3) || 1, error: null });
     else if (row.length === null && row.samples.length) return finish(row.samples);
@@ -91,7 +92,6 @@ async function videoStep(id: string, token: string): Promise<Response> {
     return reply(200, 'stumbled');
   };
   if (!row.interaction_id) {
-    const model = modelFor(row.tries);
     const asked = await call('', scanBody(row, times, model));
     if (!asked.ok || typeof asked.body?.id !== 'string') return stumble(asked.status, reasonOf(asked.status, asked.body));
     await save({ interaction_id: asked.body.id, model });
@@ -119,7 +119,7 @@ Deno.serve(async (req) => {
   if (body.video === true) return videoStep(String(body.id), String(body.token));
   const found = await db
     .from('match_analyses')
-    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,play,tokens,tries,updated_at')
+    .select('id,video_id,title,draft_start,game_start,game_end,status,token,interaction_id,draft,play,tokens,model,tries,updated_at')
     .eq('id', String(body.id)).eq('token', String(body.token)).is('deleted_at', null).in('status', ['queued', 'draft', 'play', 'check'])
     .maybeSingle();
   if (found.error) return reply(500, 'database');
@@ -135,16 +135,17 @@ Deno.serve(async (req) => {
     await save({ status: 'failed', error: 'no_key' });
     return reply(200, 'no_key');
   }
-  const model = modelFor(row.tries);
+  const model = modelFor(models, row.model, row.tries);
+  const asking = row.interaction_id ? row.model : model;
   // Without the second look the reading can still be reviewed.
   const end = (reason: string) => (row.status === 'check' ? { status: 'review', interaction_id: null, error: `check_failed ${reason}` } : { status: 'failed', error: reason });
   const stumble = async (status: number, reason: string) => {
     if (quotaOut(reason)) {
-      await save({ tries: row.tries + 1, error: reason, ...rest(row.tries) });
+      await save({ model: asking, tries: row.tries + 1, error: reason, ...rest(row.tries) });
       return reply(200, 'quota');
     }
     const again = status >= 500 && row.tries < MAX_TRIES;
-    await save(again ? { tries: row.tries + 1, error: reason } : end(reason));
+    await save(again ? { model: asking, tries: row.tries + 1, error: reason } : end(reason));
     return reply(200, again ? 'later' : 'failed');
   };
 
