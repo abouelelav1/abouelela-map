@@ -10,6 +10,7 @@ import { kineticArt } from '@/assets/uiArt';
 import { PlayerCard } from '@/components/cosmetics/PlayerCard';
 import { Screen } from '@/components/layout/Screen';
 import { ErrorState, HeroAvatar, RoleBadge } from '@/components/ui';
+import { MarkIcon } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { GradientButton } from '@/components/ui/GradientButton';
@@ -152,6 +153,7 @@ export default function ProfileScreen() {
         <>
       <PlayerCard
           guest={!signedIn}
+          playerNumber={signedIn ? myCard.playerNumber : null}
           displayName={signedIn ? displayName : t('profile.guest')}
           subtitle={signedIn ? (walletFailed ? undefined : t('cosmetics.level', { level })) : t('profile.guestBody')}
           loadout={look.card}
@@ -370,7 +372,7 @@ function AccountCard() {
             {p.gameAccount.mlbbUserId} ({p.gameAccount.serverId})
           </Text>
           <View style={[styles.idBadge, p.gameAccount.isVerified ? styles.idVerified : styles.idSelf]}>
-            {p.gameAccount.isVerified ? <BadgeCheck size={12} color={colors.success} /> : <ShieldQuestion size={12} color={colors.goldHighlight} />}
+            {p.gameAccount.isVerified ? <MarkIcon mark="verified" size={14} /> : <ShieldQuestion size={12} color={colors.goldHighlight} />}
             <Text style={[styles.idBadgeText, { color: p.gameAccount.isVerified ? colors.success : colors.goldHighlight }]}>
               {p.gameAccount.isVerified ? t('account.verified') : t('account.selfReported')}
             </Text>

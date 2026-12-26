@@ -1,4 +1,4 @@
-import { answerText, clock, parseDraft, parsePlay, reasonOf, requestBody } from '../functions/match-analysis/analysis.ts';
+import { answerText, applyCheck, skillNotes, clock, parseDraft, parsePlay, reasonOf, requestBody } from '../functions/match-analysis/analysis.ts';
 
 let failed = 0;
 const check = (name, ok) => {
@@ -25,4 +25,15 @@ const p = parsePlay(JSON.stringify({ winner: 'purple', blue_kills: -4, red_kills
 check('odd values become unknown', p.winner === 'unknown' && p.kills.blue === null && p.kills.red === 12 && p.moments.length === 1 && p.moments[0].kind === 'fight' && p.lessons.length === 1);
 check('only the answer is read', answerText({ steps: [{ type: 'thought', content: [{ type: 'text', text: 'no' }] }, { type: 'model_output', content: [{ type: 'text', text: '{}' }] }] }) === '{}' && answerText(null) === '');
 check('a key never reaches the error', !reasonOf(400, { error: { message: 'bad key AIzaSyABCDEF_123-x' } }).includes('SyABC'));
+const skilled = heroes.map((h) => (h.name === 'Ling' ? { ...h, skills: [{ name: 'Dash', description: 'Deals 30 (+4*Hero Level)%' }, { name: 'Dash', description: 'twice' }] } : h));
+check('the official skill texts go with the game, once each', skillNotes(good, skilled).split('[Dash]').length === 2 && requestBody('play', { ...row, draft: good }, skilled, 'm').input[1].text.includes('+4*Hero Level') && skillNotes(null, skilled) === '');
+const first = { winner: 'red', kills: { blue: 1, red: 2 }, lessons: [], unsure: [], moments: [{ at: 128, kind: 'fight', ar: 'one', why: 'w', lesson: 'l' }, { at: -1, kind: 'fight', ar: 'no clock', why: 'w', lesson: 'l' }, { at: 5, kind: 'fight', ar: 'two', why: 'w', lesson: 'l' }] };
+const look = requestBody('check', { ...row, draft: good, play: first }, heroes, 'm');
+check('the second look has the draft and a clip for each moment with a time', look.input.filter((x) => x.type === 'video').length === 3 && look.input[1].processing.start_offset === '588s' && look.input[2].processing.start_offset === '480s' && look.input.every((x) => x.type !== 'video' || ['low', 'medium', 'high'].includes(x.resolution)));
+const known = parseDraft(answer(names.slice(0, 5), names.slice(5, 8).concat('Franco', 'Balmond')), heroes);
+const after = applyCheck(JSON.stringify({ blue_bans: [{ hero: 'Chou', sure: true }, { hero: 'Saber', sure: false }], red_bans: [{ hero: 'nobody', sure: true }], moments: [{ clip: 2, seen: 'partly', at: '2:20', what: 'new', why: '', lesson: 'x', confidence: 9 }, { clip: 3, seen: 'right', at: '9:00', what: 'other', confidence: 50 }] }), known, first, heroes);
+check('a ban stays only when both looks read it', after.draft.blue.bans[0].slug === null && applyCheck(JSON.stringify({ blue_bans: [{ hero: 'Ling', sure: true }, { hero: 'Miya', sure: false }], red_bans: [{ hero: 'Miya', sure: true }], moments: [] }), known, first, heroes).draft.blue.bans[0].slug === 'miya' && after.draft.red.bans[0].slug === null);
+const [m1, m2, m3] = after.play.moments;
+check('a corrected moment keeps its first wording beside it', m1.ar === 'new' && m1.was === 'one' && m1.at === 140 && m1.why === 'w' && m1.confidence === 9);
+check('moments without a clip or with a right verdict keep their words', m2.seen === undefined && m3.ar === 'two' && m3.at === 5 && m3.seen === 'right' && m3.confidence === undefined && after.play.checked);
 process.exit(failed ? 1 : 0);

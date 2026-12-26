@@ -65,8 +65,6 @@ const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`)
   await db.exec(seedSql);
   const { rows } = await db.query('select count(*)::int as n from public.cosmetic_items');
   check(`cosmetics seed loads idempotently (${rows[0].n} items)`, rows[0].n >= bundled.items.length);
-  // The team owns the ADMIN frame from the start (062), and an owned item cannot be deleted.
-  await db.exec('delete from public.user_cosmetics');
   await db.exec(`delete from public.cosmetic_items where slug in (${bundled.items.map((i) => `'${i.slug}'`).join(',')})`);
 }
 const expectError = async (name, fn) => { try { await fn(); check(name + ' (expected error)', false); } catch (e) { check(name + ' -> ' + e.message.split('\n')[0], true); } };
@@ -938,7 +936,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_account_marks', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2241,7 +2239,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await expectError('059: players do not give gifts', () => give(P, P, [plate]));
   await expectError('059: the ADMIN frame is refused to a player', () => give(ADMIN, P, [plate, team]));
   check('059: and then nothing of that call is given', !(await has(P)).includes(plate));
-  check('059: a team member gets it and wears it', (await has(E)).includes(team) && (await as('authenticated', E, `select * from public.equip_cosmetic('${team}')`)).rows[0].is_equipped === true);
+  check('059: a team member gets it and wears it', (await give(ADMIN, E, [team])).length === 1 && (await as('authenticated', E, `select * from public.equip_cosmetic('${team}')`)).rows[0].is_equipped === true);
   await db.exec(`delete from public.admin_roles where user_id = '${E}'`);
   check('059: it goes with the role', !(await has(E)).includes(team));
 }
@@ -2289,16 +2287,13 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
 }
 
 // =====================================================================================
-// MOBA PRO 062: borders in the leaderboard, and the ADMIN frame for new team members
+// MOBA PRO 062: borders in the leaderboard
 // =====================================================================================
 {
   const [P, E] = ['00000000-0000-4000-8062-000000000001', '00000000-0000-4000-8062-000000000002'];
-  await db.exec(`insert into auth.users (id) values ('${P}'), ('${E}'); insert into public.admin_roles (user_id, role) values ('${E}', 'content_editor')`);
+  await db.exec(`insert into auth.users (id) values ('${P}'), ('${E}')`);
   const row = async (slug) => (await db.query(`select id from public.cosmetic_items where slug = '${slug}'`)).rows[0].id;
-  const [team, dragon, plate] = [await row('border-admin'), await row('wave1-border-dragon'), await row('wave2-plate-void')];
-  const owned = async (who) => (await db.query(`select cosmetic_id, is_equipped from public.user_cosmetics where user_id = '${who}'`)).rows;
-  check('062: a new team member owns the ADMIN frame, not worn', (await owned(E)).some((r) => r.cosmetic_id === team && r.is_equipped === false));
-  check('062: a player does not', (await owned(P)).length === 0);
+  const [dragon, plate] = [await row('wave1-border-dragon'), await row('wave2-plate-void')];
   await db.exec(`insert into public.user_cosmetics (user_id, cosmetic_id, source) values ('${P}', '${dragon}', 'grant'), ('${P}', '${plate}', 'grant')`);
   for (const i of [dragon, plate]) await as('authenticated', P, `select public.equip_cosmetic('${i}')`);
   const number = async (who) => (await db.query(`select player_number from public.profiles where id = '${who}'`)).rows[0].player_number;
@@ -2307,7 +2302,48 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('062: a list gets worn borders only', (await worn()).length === 1 && (await worn())[0].cosmetic_id === dragon);
   await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${P}'`);
   check('062: a hidden profile shows none', (await worn()).length === 0);
-  await expectError('062: nobody calls the trigger', () => as('authenticated', P, 'select public.admin_roles_give_staff_items()'));
+}
+
+// =====================================================================================
+// MOBA PRO 063: the second look, and the moments the reviewer keeps
+// =====================================================================================
+{
+  const id = (await as('authenticated', ADMIN, `select public.admin_add_match_analysis('zzzzzzzzzzz', 'Game', 0, 100, 130) as id`)).rows[0].id;
+  const state = async () => (await db.query(`select * from public.match_analyses where id = '${id}'`)).rows[0];
+  await db.exec(`update public.match_analyses set status = 'check', play = '{"winner":"red","moments":[{"ar":"a"},{"ar":"b"},{"ar":"c"}]}', updated_at = now() - interval '4 hours', called_at = now() where id = '${id}'; select public.match_analysis_tick()`);
+  check('063: a stuck second look still reaches the reviewer', (await state()).status === 'review' && (await state()).error === 'check_failed');
+  await as('authenticated', ADMIN, `select public.admin_review_match_analysis('${id}', true, '', null, array[2, 0])`);
+  check('063: only the chosen moments stay, in order', (await state()).play.moments.map((x) => x.ar).join() === 'a,c' && (await state()).play.winner === 'red');
+  await as('authenticated', ADMIN, `select public.admin_review_match_analysis('${id}', true, 'again')`);
+  check('063: without a choice all stay', (await state()).play.moments.length === 2);
+}
+
+// =====================================================================================
+// MOBA PRO 064: the blue and the green check
+// =====================================================================================
+{
+  const ids = [1, 2, 3].map((n) => `00000000-0000-4000-8064-00000000000${n}`);
+  const [now, old, none] = ids;
+  await db.exec(`insert into auth.users (id) values ${ids.map((i) => `('${i}')`).join(',')}`);
+  let n = 640640640;
+  const verify = async (who, at) => {
+    n += 1;
+    await db.exec(`insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${who}', '${n}', '4021', 100, '${who}/a.png');
+      update public.player_verifications set status = 'approved', reviewed_by = '${ADMIN}', reviewed_at = now(), verified_at = ${at}, expires_at = '2099-12-31' where user_id = '${who}' and status = 'pending'`);
+  };
+  await verify(now, 'now()');
+  await verify(old, `now() - interval '200 days'`);
+  const numbers = (await db.query(`select id, player_number from public.profiles where id = any (array[${ids.map((i) => `'${i}'`).join(',')}]::uuid[])`)).rows;
+  const numberOf = (id) => numbers.find((r) => r.id === id).player_number;
+  const marks = async () => Object.fromEntries((await as('anon', null, `select * from public.get_account_marks(array[${ids.map(numberOf).join(',')}]::bigint[])`)).rows.map((r) => [r.player_number, r.mark]));
+  const seen = await marks();
+  check('064: verified this season is green, earlier is blue, never is nothing', seen[numberOf(now)] === 'season' && seen[numberOf(old)] === 'verified' && !(numberOf(none) in seen));
+  await db.exec(`insert into public.player_verifications (user_id, mlbb_player_id, mlbb_server_id, total_matches, screenshot_url) values ('${old}', '${n}', '4021', 100, '${old}/b.png')`);
+  check('064: a renewal that waits keeps the blue check', (await marks())[numberOf(old)] === 'verified');
+  await as('authenticated', ADMIN, `select public.approve_player_verification((select id from public.player_verifications where user_id = '${old}' and status = 'pending'))`);
+  check('064: and turns green once approved', (await marks())[numberOf(old)] === 'season');
+  await db.exec(`update public.profiles set profile_visibility = 'private' where id = '${now}'`);
+  check('064: a hidden profile shows no check', !(numberOf(now) in (await marks())));
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

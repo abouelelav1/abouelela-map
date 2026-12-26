@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { BackHeader } from '@/components/layout/BackHeader';
 import { EmptyState, ErrorState, SkeletonList } from '@/components/ui';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { ChamferBox } from '@/components/ui/ChamferBox';
 import { GradientBackground } from '@/components/ui/GradientBackground';
@@ -146,6 +147,7 @@ function CommentRow({ comment: c, isAr }: { comment: CommunityComment; isAr: boo
           <Text style={styles.name} numberOfLines={1}>
             {c.authorName}
           </Text>
+          <AccountMark playerNumber={c.authorNumber} size={14} />
           {c.authorRole === 'player' ? null : <RoleTag role={c.authorRole} />}
           <Text style={styles.time}>{timeAgo(c.createdAt, now, isAr)}</Text>
         </View>

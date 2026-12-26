@@ -45,7 +45,7 @@ async function call(db: SupabaseClient, name: string, params: Record<string, unk
 
 export const addMatch = (db: SupabaseClient, m: NewMatch) =>
   call(db, 'admin_add_match_analysis', { p_video_id: m.videoId, p_title: m.title, p_draft_start: m.draftStart, p_game_start: m.gameStart, p_game_end: m.gameEnd, p_source_url: m.sourceUrl });
-export const reviewMatch = (db: SupabaseClient, id: string, approve: boolean, note: string, draft: Draft | null) =>
-  call(db, 'admin_review_match_analysis', { p_id: id, p_approve: approve, p_note: note, p_draft: draft });
+export const reviewMatch = (db: SupabaseClient, id: string, approve: boolean, note: string, draft: Draft | null, keep: number[] | null = null) =>
+  call(db, 'admin_review_match_analysis', { p_id: id, p_approve: approve, p_note: note, p_draft: draft, p_keep: keep });
 export const retryMatch = (db: SupabaseClient, id: string) => call(db, 'admin_retry_match_analysis', { p_id: id });
 export const deleteMatch = (db: SupabaseClient, id: string) => call(db, 'admin_delete_match_analysis', { p_id: id });

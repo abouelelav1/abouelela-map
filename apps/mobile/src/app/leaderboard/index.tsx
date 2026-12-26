@@ -8,6 +8,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AvatarWithBorder } from '@/components/cosmetics/AvatarWithBorder';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { PlayerAvatar } from '@/components/ui/PlayerAvatar';
 import { BackHeader } from '@/components/layout/BackHeader';
 import { Text } from '@/components/ui/AppText';
@@ -62,10 +63,13 @@ export default function LeaderboardScreen() {
             </View>
             <RankAvatar entry={item} border={borderOf(item.playerNumber)} size={40} />
             <View style={styles.flex}>
-              <Text style={styles.name} numberOfLines={1}>
-                {item.displayName}
-                {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
-              </Text>
+              <View style={styles.nameRow}>
+                <Text style={[styles.name, styles.shrink]} numberOfLines={1}>
+                  {item.displayName}
+                  {isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}
+                </Text>
+                <AccountMark playerNumber={item.playerNumber} />
+              </View>
               <Text numeric style={styles.meta}>
                 {formatPlayerNumber(item.playerNumber)} · {isAr ? `مستوى ${item.level}` : `Level ${item.level}`}
               </Text>
@@ -133,9 +137,12 @@ export default function LeaderboardScreen() {
                                 #{entry.rank}
                               </Text>
                             </View>
-                            <Text style={styles.podiumName} numberOfLines={1}>
-                              {entry.displayName}
-                            </Text>
+                            <View style={styles.nameRow}>
+                              <Text style={[styles.podiumName, styles.shrink]} numberOfLines={1}>
+                                {entry.displayName}
+                              </Text>
+                              <AccountMark playerNumber={entry.playerNumber} size={14} />
+                            </View>
                             <Text numeric style={[styles.podiumXp, { color: accent }]}>
                               {entry.xp.toLocaleString('en-US')} XP
                             </Text>
@@ -177,6 +184,8 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   pressed: { opacity: 0.85 },
   flex: { flex: 1 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: '100%' },
+  shrink: { flexShrink: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl },
   header: { gap: spacing.md, marginBottom: spacing.md },
   gap: { height: spacing.sm },

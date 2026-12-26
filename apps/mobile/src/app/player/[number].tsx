@@ -16,6 +16,7 @@ import { usePlayerLoadout } from '@/features/cosmetics/hooks';
 import { RarityTag } from '@/components/cosmetics/CosmeticVisuals';
 import { warriorPower, warriorTier } from '@/domain/cosmetics/catalog';
 import { BackHeader } from '@/components/layout/BackHeader';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -115,7 +116,10 @@ export default function PlayerCardScreen() {
                     </LinearGradient>
                   </View>
 
-                  <StyledName name={`${c.displayName}${isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}`} item={worn.name_style} style={styles.name} />
+                  <View style={styles.nameRow}>
+                    <StyledName name={`${c.displayName}${isMe ? (isAr ? ' (إنت)' : ' (you)') : ''}`} item={worn.name_style} style={styles.name} />
+                    <AccountMark playerNumber={c.playerNumber} size={22} />
+                  </View>
                   <View style={styles.idPill}>
                     <Text numeric style={styles.id}>
                       {formatPlayerNumber(c.playerNumber)}
@@ -205,6 +209,7 @@ export default function PlayerCardScreen() {
 }
 
 const styles = StyleSheet.create({
+  nameRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   root: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.md },
   gapCol: { gap: spacing.md },

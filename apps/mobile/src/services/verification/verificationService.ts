@@ -19,7 +19,7 @@ export {
   type VerificationStatus,
   type VerificationSummary,
 } from './seasonal';
-import { evaluateSeasonalVerification, type PlayerVerificationRecord, type VerificationStatus, type VerificationSummary } from './seasonal';
+import { summarizeVerifications, type PlayerVerificationRecord, type VerificationStatus, type VerificationSummary } from './seasonal';
 
 /**
  * Cache keys are per account. A device-global key would leak one player's MLBB id, roles and
@@ -45,41 +45,44 @@ export async function fetchPlayerVerification(userId: string | null): Promise<Ve
       .select('*')
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+      .limit(5);
 
     failed = Boolean(error);
-    if (data) {
-      const record: PlayerVerificationRecord = {
-        id: String(data.id),
-        mlbbPlayerId: String(data.mlbb_player_id),
-        mlbbServerId: String(data.mlbb_server_id),
-        totalMatches: Number(data.total_matches ?? 0),
-        preferredRoles: Array.isArray(data.preferred_roles) ? data.preferred_roles : [],
-        favoriteHeroIds: Array.isArray(data.favorite_hero_ids) ? data.favorite_hero_ids : [],
-        screenshotUrl: String(data.screenshot_url ?? ''),
-        status: (data.status as VerificationStatus) ?? 'pending',
-        verifiedAt: data.verified_at ?? null,
-        expiresAt: data.expires_at ?? null,
-        reviewerNotes: data.reviewer_notes ?? null,
-        updatedAt: String(data.updated_at ?? new Date().toISOString()),
-      };
-      await AsyncStorage.setItem(localCacheKey(userId), JSON.stringify(record)).catch(() => {});
-      return evaluateSeasonalVerification(record);
+    if (data?.length) {
+      const records = (data as Record<string, unknown>[]).map(toRecord);
+      await AsyncStorage.setItem(localCacheKey(userId), JSON.stringify(records)).catch(() => {});
+      return summarizeVerifications(records);
     }
   }
 
   try {
     const cached = userId ? await AsyncStorage.getItem(localCacheKey(userId)) : null;
     if (cached) {
-      return evaluateSeasonalVerification(JSON.parse(cached) as PlayerVerificationRecord);
+      // Earlier builds kept one request, not a list.
+      const kept = JSON.parse(cached) as PlayerVerificationRecord | PlayerVerificationRecord[];
+      return summarizeVerifications(Array.isArray(kept) ? kept : [kept]);
     }
   } catch {
     // ignore corrupt cache
   }
   if (failed) throw new Error('verification_unavailable');
-  return evaluateSeasonalVerification(null);
+  return summarizeVerifications([]);
 }
+
+const toRecord = (data: Record<string, unknown>): PlayerVerificationRecord => ({
+  id: String(data.id),
+  mlbbPlayerId: String(data.mlbb_player_id),
+  mlbbServerId: String(data.mlbb_server_id),
+  totalMatches: Number(data.total_matches ?? 0),
+  preferredRoles: Array.isArray(data.preferred_roles) ? data.preferred_roles : [],
+  favoriteHeroIds: Array.isArray(data.favorite_hero_ids) ? data.favorite_hero_ids : [],
+  screenshotUrl: String(data.screenshot_url ?? ''),
+  status: (data.status as VerificationStatus) ?? 'pending',
+  verifiedAt: (data.verified_at as string | null) ?? null,
+  expiresAt: (data.expires_at as string | null) ?? null,
+  reviewerNotes: (data.reviewer_notes as string | null) ?? null,
+  updatedAt: String(data.updated_at ?? new Date().toISOString()),
+});
 
 export class VerificationSubmitFailure extends Error {
   constructor(readonly code: VerificationSubmitError) {
@@ -144,20 +147,6 @@ export async function submitPlayerVerification(input: SubmitVerificationInput): 
     .single();
   if (error) throw new VerificationSubmitFailure(mapVerificationError(error));
 
-  const record: PlayerVerificationRecord = {
-    id: String(data.id),
-    mlbbPlayerId: String(data.mlbb_player_id),
-    mlbbServerId: String(data.mlbb_server_id),
-    totalMatches: Number(data.total_matches ?? 0),
-    preferredRoles: Array.isArray(data.preferred_roles) ? data.preferred_roles : [],
-    favoriteHeroIds: Array.isArray(data.favorite_hero_ids) ? data.favorite_hero_ids : [],
-    screenshotUrl: String(data.screenshot_url ?? profile),
-    status: (data.status as VerificationStatus) ?? 'pending',
-    verifiedAt: data.verified_at ?? null,
-    expiresAt: data.expires_at ?? null,
-    reviewerNotes: data.reviewer_notes ?? null,
-    updatedAt: String(data.updated_at ?? new Date().toISOString()),
-  };
-  await AsyncStorage.setItem(localCacheKey(input.userId), JSON.stringify(record)).catch(() => {});
-  return evaluateSeasonalVerification(record);
+  // Read back with the earlier requests: a renewal that waits must not hide the approval.
+  return fetchPlayerVerification(userId).catch(() => summarizeVerifications([toRecord(data as Record<string, unknown>)]));
 }

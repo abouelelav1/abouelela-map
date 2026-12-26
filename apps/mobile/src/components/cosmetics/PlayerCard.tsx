@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Nameplate } from '@/components/avatar/Nameplate';
 import { StyledName } from '@/components/avatar/StyledName';
+import { AccountMark } from '@/components/ui/AccountMark';
 import { Text } from '@/components/ui/AppText';
 import type { CosmeticRarity } from '@abouelela/shared';
 import type { Loadout } from '@/domain/cosmetics/catalog';
@@ -19,6 +20,8 @@ interface PlayerCardProps {
   /** Highlights that the card shows try-on items that are not owned yet. */
   previewLabel?: string | null;
   guest?: boolean;
+  /** For the check beside the name. */
+  playerNumber?: number | null;
   /** Storage path of the player's photo. */
   avatarPath?: string | null;
   /** Makes the avatar tappable (change photo) and shows a camera badge. */
@@ -32,7 +35,7 @@ interface PlayerCardProps {
 }
 
 /** Profile hero card rendering the full cosmetic loadout: theme, banner, frame, title, badges. */
-export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest, avatarPath, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
+export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest, playerNumber, avatarPath, onAvatarPress, avatarBusy, avatarA11yLabel, tier, power }: PlayerCardProps) {
   const badge = loadout.badge;
   const wide = isWide(loadout.avatar_border?.previewConfig.art);
   // Moving covers fill the whole card; still banners keep their strip.
@@ -75,6 +78,7 @@ export function PlayerCard({ displayName, subtitle, loadout, previewLabel, guest
             <Nameplate item={loadout.nameplate} width={badge ? 158 : 190}>
               <StyledName name={displayName} item={loadout.name_style} style={loadout.nameplate ? styles.plated : undefined} />
             </Nameplate>
+            <AccountMark playerNumber={playerNumber} size={20} />
             {badge ? <CosmeticBadge item={badge} size={28} /> : null}
             {tier ? <RarityTag rarity={tier} /> : null}
           </View>

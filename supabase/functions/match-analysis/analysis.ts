@@ -11,20 +11,27 @@ export interface MatchRow {
   token: string;
   interaction_id: string | null;
   draft: Draft | null;
+  play: Play | null;
   tokens: number;
   tries: number;
   updated_at: string;
 }
-export type Stage = 'draft' | 'play';
+export type Stage = 'draft' | 'play' | 'check';
 export interface Pick { hero: string; slug: string | null; player: string; lane: string }
 export interface Ban { hero: string; slug: string | null }
 export interface Side { team: string; bans: Ban[]; picks: Pick[] }
 export interface Draft { blue: Side; red: Side; unsure: string[]; problems: string[] }
-export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string }
-export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[] }
-export interface Hero { slug: string; name: string }
+export type Seen = 'right' | 'partly' | 'wrong' | 'not_shown';
+/** `seen`, `confidence` and `was` come from the second look; `was` is the first wording when it changed. */
+export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string; seen?: Seen; confidence?: number; was?: string }
+export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[]; checked?: boolean }
+export interface Skill { name?: string; description?: string }
+export interface Hero { slug: string; name: string; skills?: Skill[] | null }
 
 const LANES = ['exp', 'gold', 'mid', 'jungle', 'roam', 'unknown'];
+const SEEN = ['right', 'partly', 'wrong', 'not_shown'];
+/** One clip is the draft; Gemini takes ten at most. */
+const CLIPS = 9;
 const KINDS = ['fight', 'objective', 'tower', 'rotation', 'mistake', 'ending'];
 const str = { type: 'string' };
 const list = (items: unknown) => ({ type: 'array', items });
@@ -40,9 +47,42 @@ const SCHEMAS: Record<Stage, unknown> = {
     lessons: list(str),
     unsure: list(str),
   }),
+  check: object({
+    blue_bans: list(object({ hero: str, sure: { type: 'boolean' } })),
+    red_bans: list(object({ hero: str, sure: { type: 'boolean' } })),
+    moments: list(object({ clip: { type: 'integer' }, seen: { type: 'string', enum: SEEN }, at: { type: 'string', description: 'MM:SS on the in-game clock' }, what: str, why: str, lesson: str, confidence: { type: 'integer', minimum: 1, maximum: 10 } })),
+  }),
 };
 
 const team = (s: Side) => `${s.team || '?'}: ${s.picks.map((p) => `${p.hero} (${p.lane})`).join(', ')}`;
+
+/** The official skill texts of the ten heroes, so the model explains with them and not from memory. */
+export function skillNotes(draft: Draft | null, heroes: readonly Hero[]): string {
+  const bySlug = new Map(heroes.map((h) => [h.slug, h]));
+  const lines = (draft ? [...draft.blue.picks, ...draft.red.picks] : []).flatMap((p) => {
+    const hero = p.slug ? bySlug.get(p.slug) : undefined;
+    const seen = new Set<string>();
+    const skills = (hero?.skills ?? []).filter((s) => s.name && s.description && !seen.has(s.name) && seen.add(s.name));
+    return hero && skills.length ? [`${hero.name}: ${skills.map((s) => `[${s.name}] ${s.description!.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').slice(0, 600)}`).join(' ')}`] : [];
+  });
+  return lines.length ? `Official skill texts of these heroes:\n${lines.join('\n')}\nA skill effect or a number that is not in these texts must not be written. Values that grow with the hero level must be worked out for the level at that time of the game.` : '';
+}
+
+/** The moments that get a clip, with their place in the list. */
+export const clipMoments = (play: Play | null) => (play?.moments ?? []).map((m, index) => ({ m, index })).filter(({ m }) => m.at >= 0).slice(0, CLIPS);
+
+function checkPrompt(row: MatchRow, heroes: readonly Hero[]): string {
+  return [
+    `These clips are from one game of Mobile Legends: Bang Bang ("${row.title}"). Clip 1 is the draft. Each clip after it is about 45 seconds round one moment that was described earlier, maybe wrongly.`,
+    row.draft ? `Picks: blue ${team(row.draft.blue)}. Red ${team(row.draft.red)}.` : '',
+    `Clip 1: read the bans of each side, in their order on the screen, up to five. They are small and grey: look also at the instant each ban is made, when the hero is shown larger. Use names from this list: ${heroes.map((h) => h.name).join(', ')}. "sure" is true only when the portrait or a written name is clear. Otherwise write "unknown".`,
+    'The other clips. Compare each description with what you see:',
+    ...clipMoments(row.play).map(({ m }, i) => `Clip ${i + 2} (game clock about ${showClock(m.at)}): ${m.ar} | why: ${m.why} | lesson: ${m.lesson}`),
+    '"seen": right = the clip shows it as described; partly = something in it is different (who, when, or the order); wrong = the clip shows something else; not_shown = the clip does not show it.',
+    'For every clip write "at" (the exact in-game clock of the event), and "what", "why" and "lesson" again, corrected, in simple Egyptian Arabic with game terms and hero names in English letters. Keep what was right. "why" must follow from what is seen, not from general knowledge. "confidence" is from 1 to 10.',
+    skillNotes(row.draft, heroes),
+  ].filter(Boolean).join('\n');
+}
 
 function prompt(stage: Stage, row: MatchRow, heroes: readonly Hero[]): string {
   if (stage === 'draft') {
@@ -60,23 +100,38 @@ function prompt(stage: Stage, row: MatchRow, heroes: readonly Hero[]): string {
     'You are a coach who prepares lessons for Egyptian players. Find the 6 to 10 moments that decided the game.',
     'For each: "at" is the in-game clock at the top of the screen; "what" is what happened; "why" is why it worked or failed (position, timing, vision, cooldowns, gold); "lesson" is what an ordinary player should do in ranked.',
     'Write "what", "why", "lesson", "lessons" and "unsure" in simple Egyptian Arabic, with game terms such as Lord, Turtle, Buff, Gank and hero names in English letters.',
+    skillNotes(row.draft, heroes),
     'Report only what is seen or heard in the video. No invented numbers. "lessons" is 3 to 5 short lessons from the whole game. If the end is not shown, the winner is "unknown". Put doubts in "unsure".',
   ].filter(Boolean).join('\n');
 }
 
 /** The body for Gemini's Interactions API. The draft is short and needs detail; the game is long and does not. */
 export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[], model: string): Record<string, unknown> {
+  const clip = (from: number, to: number, resolution: string, fps: number) => ({
+    type: 'video',
+    uri: `https://www.youtube.com/watch?v=${row.video_id}`,
+    resolution,
+    processing: { type: 'static', start_offset: `${from}s`, end_offset: `${to}s`, fps },
+  });
+  if (stage === 'check') {
+    return {
+      model,
+      background: true,
+      input: [
+        // `high` is the sharpest that video has.
+        clip(row.draft_start, row.game_start, 'high', 0.5),
+        ...clipMoments(row.play).map(({ m }) => clip(Math.max(row.game_start, row.game_start + m.at - 20), Math.min(row.game_end, row.game_start + m.at + 25), 'medium', 1)),
+        { type: 'text', text: checkPrompt(row, heroes) },
+      ],
+      response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMAS.check },
+    };
+  }
   const [from, to] = stage === 'draft' ? [row.draft_start, row.game_start] : [row.game_start, row.game_end];
   return {
     model,
     background: true,
     input: [
-      {
-        type: 'video',
-        uri: `https://www.youtube.com/watch?v=${row.video_id}`,
-        resolution: stage === 'draft' ? 'high' : 'low',
-        processing: { type: 'static', start_offset: `${from}s`, end_offset: `${to}s`, fps: stage === 'draft' ? 0.5 : 1 },
-      },
+      clip(from, to, stage === 'draft' ? 'high' : 'low', stage === 'draft' ? 0.5 : 1),
       { type: 'text', text: prompt(stage, row, heroes) },
     ],
     response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMAS[stage] },
@@ -151,6 +206,40 @@ export function parsePlay(json: string): Play {
     lessons: texts(raw.lessons, 6, 300),
     unsure: texts(raw.unsure, 10, 300),
   };
+}
+
+const showClock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+/** Puts the second look into the reading: bans that both looks agree on, and each moment with its verdict. */
+export function applyCheck(json: string, draft: Draft, play: Play, heroes: readonly Hero[]): { draft: Draft; play: Play } {
+  const raw = obj(JSON.parse(json));
+  const names = new Map(heroes.map((h) => [key(h.name), h]));
+  // Small grey portraits invite guesses, also "sure" ones: a ban stays only when both looks read it on that side.
+  const bans = (old: Ban[], v: unknown): Ban[] => {
+    const again = new Set(arr(v).map((b) => names.get(key(text(obj(b).hero, 40)))?.slug));
+    return old.map((b) => (b.slug && again.has(b.slug) ? b : { hero: 'unknown', slug: null }));
+  };
+  const next: Draft = { ...draft, blue: { ...draft.blue, bans: bans(draft.blue.bans, raw.blue_bans) }, red: { ...draft.red, bans: bans(draft.red.bans, raw.red_bans) } };
+  next.problems = draftProblems(next);
+
+  const moments = [...play.moments];
+  const answers = new Map(arr(raw.moments).map(obj).map((m) => [Number(m.clip), m]));
+  clipMoments(play).forEach(({ m, index }, i) => {
+    const a = answers.get(i + 2);
+    if (!a || !SEEN.includes(String(a.seen))) return;
+    const seen = String(a.seen) as Seen;
+    const level = Number(a.confidence);
+    const confidence = Number.isInteger(level) && level >= 1 && level <= 10 ? level : undefined;
+    const ar = text(a.what, 500);
+    // Nothing better was seen, so the first wording stays, with its verdict.
+    if (seen === 'right' || seen === 'not_shown' || !ar) {
+      moments[index] = { ...m, seen, confidence };
+      return;
+    }
+    const at = clock(a.at);
+    moments[index] = { ...m, at: at >= 0 && Math.abs(at - m.at) <= 60 ? at : m.at, ar, why: text(a.why, 500) || m.why, lesson: text(a.lesson, 500) || m.lesson, seen, confidence, was: m.ar };
+  });
+  return { draft: next, play: { ...play, moments, checked: true } };
 }
 
 /** A short reason that is safe to keep and show. */
