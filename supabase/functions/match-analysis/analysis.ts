@@ -118,8 +118,8 @@ export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[]
       model,
       background: true,
       input: [
-        // Bans stay on the screen, so few pictures are enough, but sharp ones.
-        clip(row.draft_start, row.game_start, 'ultra_high', 0.1),
+        // `high` is the sharpest that video has.
+        clip(row.draft_start, row.game_start, 'high', 0.5),
         ...clipMoments(row.play).map(({ m }) => clip(Math.max(row.game_start, row.game_start + m.at - 20), Math.min(row.game_end, row.game_start + m.at + 25), 'medium', 1)),
         { type: 'text', text: checkPrompt(row, heroes) },
       ],
