@@ -19,7 +19,7 @@
 | تطبيق الموبايل (أندرويد) | `apps/mobile` | Expo SDK 58، React Native 0.88، Expo Router، TanStack Query، expo-sqlite |
 | لوحة الأدمن | `apps/admin` | Next.js 16 (App Router + Server Actions)، Tailwind |
 | الكود المشترك + الداتا | `packages/shared` | أنواع TypeScript، Zod، الـ seed (`seed/mlbb-seed.json`، dataVersion 6) |
-| قاعدة البيانات | `supabase` | PostgreSQL migrations (001–065 حية، و066–067 مستنيين الموافقة)، RLS على كل جدول، اختبارات PGlite |
+| قاعدة البيانات | `supabase` | PostgreSQL migrations (001–067 حية)، RLS على كل جدول، اختبارات PGlite |
 
 ---
 
@@ -100,7 +100,7 @@
   - **اللايف وتحدي اللايف (1.3.0):** `app/live/[id].tsx`، `components/video/`، `features/community/LiveChallengeCard.tsx`، وصفحة `/challenges` في الأدمن.
 
 ### حالة القاعدة الحية
-- الـ migrations من **001 لحد 065** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
+- الـ migrations من **001 لحد 067** متطبقة على Supabase، ومتسجلة في `supabase_migrations.schema_migrations`.
 - مهام pg_cron الشغالة:
 
 | المهمة | التوقيت |
