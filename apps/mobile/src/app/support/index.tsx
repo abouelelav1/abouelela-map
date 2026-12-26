@@ -59,6 +59,7 @@ const ACTION_ERRORS: Record<SupportActionError, { ar: string; en: string }> = {
   ticket_closed: { ar: 'هذه التذكرة مغلقة.', en: 'This ticket is closed.' },
   payment_not_found: { ar: 'طلب الدفع المرتبط غير موجود.', en: 'Linked payment order not found.' },
   not_found: { ar: 'التذكرة غير موجودة.', en: 'Ticket not found.' },
+  picture_failed: { ar: 'الصورة ماترفعتش.', en: 'The picture could not be uploaded.' },
   unknown: { ar: 'حدث خطأ غير متوقع. حاول مجدداً.', en: 'Something went wrong. Try again.' },
 };
 

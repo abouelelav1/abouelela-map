@@ -1,9 +1,16 @@
-export const SUPPORT_CATEGORIES = ['account', 'verification', 'payment', 'tournament', 'bug', 'other'] as const;
+export const SUPPORT_CATEGORIES = ['account', 'verification', 'payment', 'tournament', 'bug', 'other', 'idea', 'design', 'skin'] as const;
+/** What the app's idea window sends (migration 065). */
+export const IDEA_CATEGORIES = ['idea', 'design', 'skin'] as const;
 export type SupportCategory = (typeof SUPPORT_CATEGORIES)[number];
 
 export const SUPPORT_STATUSES = ['open', 'in_progress', 'awaiting_user', 'resolved', 'closed'] as const;
 export type SupportStatus = (typeof SUPPORT_STATUSES)[number];
 export type SupportStatusFilter = SupportStatus | 'all';
+
+export const CATEGORY_LABELS: Record<SupportCategory, readonly [ar: string, en: string]> = {
+  account: ['الحساب', 'Account'], verification: ['التوثيق', 'Verification'], payment: ['المدفوعات', 'Payment'], tournament: ['البطولات', 'Tournament'], bug: ['مشكلة تقنية', 'Bug'], other: ['أخرى', 'Other'],
+  idea: ['اقتراح', 'Suggestion'], design: ['تصميم', 'Design'], skin: ['سكن باسم لاعب', 'Skin with a name'],
+};
 
 export const SUPPORT_PRIORITIES = ['low', 'normal', 'high', 'urgent'] as const;
 export type SupportPriority = (typeof SUPPORT_PRIORITIES)[number];

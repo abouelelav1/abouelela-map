@@ -41,6 +41,7 @@ const privacyAr: LegalDocument = {
       'لما تقدّم على تيم أو تدعي لاعب، الطرف التاني بس بيشوف اسمك وصورتك ورانكك وعدد مبارياتك الموثّق وأبطالك ورسالتك، حتى لو الكارت مخفي. رقمك في اللعبة والسيرفر بيظهروا له بعد القبول بس.',
       'المنشورات بعد الموافقة عليها والتعليقات بتظهر لكل الناس باسمك وصورتك، حتى لو الكارت مخفي. إحنا بنسجل إعجاباتك ومشاهداتك ومشاركاتك عشان العدادات، واللاعيبة بتشوف الأعداد بس.',
       'لقطات التوثيق وصور الإثبات خاصة: انت والمشرفين، وأطراف الماتش وحكامه لصور الماتش.',
+      'الأفكار والتصميمات اللي بتبعتها وصورها خاصة: انت والمشرفين بس.',
       'المشرفين يقدروا يشوفوا بيانات الحساب عشان الدعم ومراجعة البلاغات.',
     ] },
     { title: 'خدمات بنعتمد عليها', body: [
@@ -92,6 +93,7 @@ const privacyEn: LegalDocument = {
       'When you apply to a team or invite a player, only the other side sees your name, photo, rank, verified matches, heroes and message, even when your card is hidden. Your in-game ID and server are shown to that player only after "accepted".',
       'Approved posts, and comments, are shown to everyone with your name and photo, even when your card is hidden. We record your likes, views and shares for the counters; players see only the totals.',
       'Verification screenshots and proof images are private: you and moderators, plus the players and referees of the match for match images.',
+      'Ideas and designs you send, and their pictures, are private: only you and moderators.',
       'Moderators can see account data to give support and review reports.',
     ] },
     { title: 'Services we rely on', body: [

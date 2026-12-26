@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { BookOpen, LayoutGrid } from 'lucide-react-native';
+import { BookOpen, LayoutGrid, Lightbulb } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,9 @@ import { ModeCarousel } from '@/features/home/lobby/ModeCarousel';
 import { MyHeroes } from '@/features/home/lobby/MyHeroes';
 import { ToolPills } from '@/features/home/lobby/ToolPills';
 import { HomeSponsoredBanner } from '@/features/partners/HomeSponsoredBanner';
+import { useIdeaPrompt } from '@/features/support/useIdeaPrompt';
 import { useLocale } from '@/hooks/useLocale';
+import { useIdeaWindow } from '@/stores/ideaWindowStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { colors, fontSize, fontWeight, spacing } from '@/theme';
 
@@ -21,6 +23,8 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const isAr = useLocale().locale === 'ar';
   const { top } = useSafeAreaInsets();
+  const openIdeas = useIdeaWindow((s) => s.open);
+  useIdeaPrompt();
   const guideSeen = useSettingsStore((s) => s.guideSeen);
   return (
     <View style={styles.root}>
@@ -39,6 +43,10 @@ export default function HomeScreen() {
         <Pressable onPress={() => router.push('/guide')} accessibilityRole="link" style={({ pressed }) => [styles.all, !guideSeen && styles.guide, pressed && styles.pressed]}>
           <BookOpen size={16} color={colors.goldHighlight} />
           <Text style={styles.allText}>{isAr ? 'إزاي تستخدم التطبيق' : 'How to use the app'}</Text>
+        </Pressable>
+        <Pressable onPress={() => openIdeas()} accessibilityRole="button" style={({ pressed }) => [styles.all, pressed && styles.pressed]}>
+          <Lightbulb size={16} color={colors.goldHighlight} />
+          <Text style={styles.allText}>{isAr ? 'عندك فكرة أو تصميم؟' : 'Have an idea or a design?'}</Text>
         </Pressable>
         <Text style={styles.disclaimer}>{t('common.disclaimer')}</Text>
       </View>
