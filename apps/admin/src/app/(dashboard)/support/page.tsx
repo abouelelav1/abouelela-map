@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { StatKpiCard, StatusPill } from '@/components/EsportsUi';
 import { replySupportTicketAction, updateSupportTicketAction } from '@/features/support/actions';
 import {
+  CATEGORY_LABELS,
   parseSupportStatusFilter,
   SUPPORT_PRIORITIES,
   SUPPORT_STATUSES,
@@ -55,7 +56,8 @@ export default async function SupportAdminPage({
   const db = await createSupabaseServerClient();
   if (!db) redirect('/not-configured');
 
-  const loaded = await loadSupportDashboard(db, statusFilter);
+  const ideasOnly = sp.kind === 'ideas';
+  const loaded = await loadSupportDashboard(db, statusFilter, ideasOnly);
   if (!loaded.ok) {
     return (
       <div className="card p-6 text-sm text-danger">
@@ -65,7 +67,7 @@ export default async function SupportAdminPage({
   }
 
   const dashboard: SupportDashboardData = loaded.data;
-  const { tickets, messagesByTicket, authorNames, counts } = dashboard;
+  const { tickets, messagesByTicket, authorNames, counts, pictures } = dashboard;
 
   return (
     <div className="space-y-8">
@@ -102,8 +104,14 @@ export default async function SupportAdminPage({
 
       {/* Filter Bar */}
       <div className="flex flex-wrap gap-2">
+        <Link
+          href="/support?kind=ideas"
+          className={ideasOnly ? 'rounded-full border border-gold bg-primary/20 px-4 py-1.5 text-xs font-bold text-gold-hi' : 'rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-muted hover:text-ink'}
+        >
+          {isAr ? 'أفكار اللاعيبة' : 'Player ideas'}
+        </Link>
         {FILTER_TABS.map((tab) => {
-          const active = statusFilter === tab.key;
+          const active = !ideasOnly && statusFilter === tab.key;
           return (
             <Link
               key={tab.key}
@@ -136,7 +144,7 @@ export default async function SupportAdminPage({
                   <div>
                     <h2 className="font-display text-base font-bold text-ink">{ticket.subject}</h2>
                     <p className="mt-0.5 text-xs text-muted">
-                      {playerName} • <span className="ltr-term">{ticket.category}</span> •{' '}
+                      {playerName} • <span>{CATEGORY_LABELS[ticket.category]?.[isAr ? 0 : 1] ?? ticket.category}</span> •{' '}
                       <span className="ltr-term">{new Date(ticket.created_at).toLocaleString()}</span>
                     </p>
                     {ticket.related_payment_order_id || ticket.related_tournament_id ? (
@@ -204,6 +212,11 @@ export default async function SupportAdminPage({
                           <span className="ltr-term">{new Date(msg.created_at).toLocaleString()}</span>
                         </div>
                         <p className="whitespace-pre-wrap text-ink">{msg.body}</p>
+                        {msg.attachment_path && pictures.has(msg.attachment_path) ? (
+                          <a href={pictures.get(msg.attachment_path)} target="_blank" rel="noreferrer">
+                            <img src={pictures.get(msg.attachment_path)} alt={isAr ? 'الصورة المرفقة' : 'Attached picture'} className="mt-2 max-h-72 rounded-xl border border-line" />
+                          </a>
+                        ) : null}
                       </div>
                     ))
                   )}

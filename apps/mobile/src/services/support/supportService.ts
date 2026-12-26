@@ -100,7 +100,7 @@ export async function fetchSupportTicketThread(ticketId: string): Promise<Suppor
       .maybeSingle(),
     supabase
       .from('support_ticket_messages')
-      .select('id,ticket_id,author_id,is_staff,body,created_at')
+      .select('id,ticket_id,author_id,is_staff,body,attachment_path,created_at')
       .eq('ticket_id', ticketId)
       .order('created_at', { ascending: true }),
   ]);
@@ -115,6 +115,7 @@ export async function fetchSupportTicketThread(ticketId: string): Promise<Suppor
     authorId: String(m.author_id),
     isStaff: Boolean(m.is_staff),
     body: String(m.body ?? ''),
+    hasPicture: Boolean(m.attachment_path),
     createdAt: String(m.created_at ?? ''),
   }));
 
@@ -132,6 +133,8 @@ export async function createSupportTicket(
     body: string;
     relatedPaymentOrderId: string | null;
     relatedTournamentId: string | null;
+    /** The player's own upload in `idea-pictures`. */
+    attachmentPath?: string | null;
   },
 ): Promise<string> {
   const supabase = getSupabaseClient();
@@ -158,6 +161,7 @@ export async function createSupportTicket(
     ticket_id: ticketId,
     author_id: userId,
     body: input.body,
+    attachment_path: input.attachmentPath ?? null,
   });
   if (msgRes.error) throw new SupportActionFailure(mapSupportError(msgRes.error));
 

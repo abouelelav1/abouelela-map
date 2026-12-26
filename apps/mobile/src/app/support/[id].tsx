@@ -46,7 +46,8 @@ const ERRORS: Record<SupportActionError, { ar: string; en: string }> = {
   ticket_closed: { ar: 'التذكرة مغلقة ولا يمكن الرد عليها.', en: 'Ticket is closed.' },
   payment_not_found: { ar: 'طلب الدفع غير موجود.', en: 'Payment order not found.' },
   not_found: { ar: 'التذكرة غير موجودة.', en: 'Ticket not found.' },
-  unknown: { ar: 'حدث خطأ غير متوقع.', en: 'Unexpected error.' },
+  picture_failed: { ar: 'الصورة ماترفعتش.', en: 'The picture could not be uploaded.' },
+  unknown: { ar: 'حصلت مشكلة. جرّب تاني.', en: 'Unexpected error.' },
 };
 
 export default function SupportTicketThreadScreen() {
@@ -193,6 +194,7 @@ export default function SupportTicketThreadScreen() {
                       </Text>
                     </View>
                     <Text style={styles.msgBody}>{m.body}</Text>
+                    {m.hasPicture ? <Text style={styles.withPicture}>{isAr ? 'معاها صورة' : 'With a picture'}</Text> : null}
                   </View>
                 ))}
               </View>
@@ -269,6 +271,7 @@ const styles = StyleSheet.create({
   authorName: { color: colors.text, fontSize: fontSize.xs, fontWeight: fontWeight.black },
   staffName: { color: colors.goldHighlight },
   msgTime: { color: colors.textMuted, fontSize: 10 },
+  withPicture: { color: colors.goldHighlight, fontSize: fontSize.xs, textAlign: 'left', marginTop: 4 },
   msgBody: { color: colors.text, fontSize: fontSize.sm, lineHeight: 20, textAlign: 'left' },
   closedBar: {
     flexDirection: 'row',

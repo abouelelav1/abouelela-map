@@ -707,3 +707,9 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - **Blue:** the account is verified (once, for good, as in 055). **Green:** verified in this season, which is the missions' season: a quarter of the year in Cairo. When it ends the check turns blue until the player sends new screenshots and an admin approves them.
 - A verified player can renew from the verification screen; while that request waits, or if it is refused, he stays verified everywhere (before, a newer request hid the approval in the app).
 - Shown by the name on Home, the profile, the public card, the leaderboard, the games boards, posts, comments and squad posts. `get_account_marks` (migration 064) answers a whole list in one call; hidden profiles show none.
+
+## 2026-12-26: ideas from players (migration 065, waits for the owner)
+- A window on Home asks for a suggestion, a design, or a skin with the player's name. It opens by itself from the second day of use, at most once a month, and never after "do not show again". The foot of Home always opens it.
+- Each idea is a support ticket (`idea` / `design` / `skin`), so the thread, the reply alert and the limit of five open tickets are the existing ones. Pictures go to the private `idea-pictures` bucket (5 MB, five a day) and leave with the account.
+- Admin: Support has a "Player ideas" filter and shows the picture.
+- Order: apply 065 first, then merge. Without it the database refuses the new ticket kinds.

@@ -4,6 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { fail, mapDbError, ok, type Result } from '@/lib/db/errors';
 
+import { IDEA_CATEGORIES } from './domain/support';
 import type {
   SupportCategory,
   SupportPriority,
@@ -32,6 +33,7 @@ export interface SupportMessageRow {
   author_id: string;
   is_staff: boolean;
   body: string;
+  attachment_path: string | null;
   created_at: string;
 }
 
@@ -40,11 +42,14 @@ export interface SupportDashboardData {
   messagesByTicket: Map<string, SupportMessageRow[]>;
   authorNames: Map<string, string>;
   counts: Record<SupportStatus, number>;
+  /** Pictures of ideas, by path. The links work for ten minutes. */
+  pictures: Map<string, string>;
 }
 
 export async function loadSupportDashboard(
   db: SupabaseClient,
   statusFilter: SupportStatusFilter,
+  ideasOnly = false,
 ): Promise<Result<SupportDashboardData>> {
   let ticketsQuery = db
     .from('support_tickets')
@@ -55,6 +60,8 @@ export async function loadSupportDashboard(
   if (statusFilter !== 'all') {
     ticketsQuery = ticketsQuery.eq('status', statusFilter);
   }
+
+  if (ideasOnly) ticketsQuery = ticketsQuery.in('category', [...IDEA_CATEGORIES]);
 
   const [ticketsRes, allStatusesRes] = await Promise.all([
     ticketsQuery,
@@ -79,7 +86,7 @@ export async function loadSupportDashboard(
   const messagesRes = ticketIds.length
     ? await db
         .from('support_ticket_messages')
-        .select('id,ticket_id,author_id,is_staff,body,created_at')
+        .select('id,ticket_id,author_id,is_staff,body,attachment_path,created_at')
         .in('ticket_id', ticketIds)
         .order('created_at', { ascending: true })
     : { data: [] };
@@ -109,7 +116,12 @@ export async function loadSupportDashboard(
     ]),
   );
 
-  return ok({ tickets, messagesByTicket, authorNames, counts });
+  const ideas = new Set(tickets.filter((t) => (IDEA_CATEGORIES as readonly string[]).includes(t.category)).map((t) => t.id));
+  const paths = messages.flatMap((m) => (m.attachment_path && ideas.has(m.ticket_id) ? [m.attachment_path] : []));
+  const signed = paths.length ? (await db.storage.from('idea-pictures').createSignedUrls(paths, 600)).data : [];
+  const pictures = new Map((signed ?? []).flatMap((s) => (s.path && s.signedUrl ? [[s.path, s.signedUrl] as const] : [])));
+
+  return ok({ tickets, messagesByTicket, authorNames, counts, pictures });
 }
 
 export async function replyToSupportTicket(

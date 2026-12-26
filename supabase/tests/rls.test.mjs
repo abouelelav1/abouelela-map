@@ -2346,5 +2346,29 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('064: a hidden profile shows no check', !(numberOf(now) in (await marks())));
 }
 
+// =====================================================================================
+// MOBA PRO 065: ideas, designs and skins from players
+// =====================================================================================
+{
+  const [ME, OTHER] = [1, 2].map((n) => `00000000-0000-4000-8065-00000000000${n}`);
+  await db.exec(`insert into auth.users (id) values ('${ME}'), ('${OTHER}')`);
+  const up = (who, name) => as('authenticated', who, `insert into storage.objects (bucket_id, name, owner) values ('idea-pictures', '${name}', '${who}') returning id`);
+  const see = async (who) => (await as('authenticated', who, `select name from storage.objects where bucket_id = 'idea-pictures'`)).rows.length;
+  check('065: the bucket is private', (await db.query(`select public from storage.buckets where id = 'idea-pictures'`)).rows[0].public === false);
+  for (const kind of ['idea', 'design', 'skin']) await as('authenticated', ME, `insert into public.support_tickets (user_id, category, subject) values ('${ME}', '${kind}', 'My idea')`);
+  await expectError('065: other kinds are still refused', () => as('authenticated', ME, `insert into public.support_tickets (user_id, category, subject) values ('${ME}', 'poem', 'My idea')`));
+  await up(ME, `${ME}/1.png`);
+  await expectError('065: nobody uploads to the folder of another player', () => up(OTHER, `${ME}/2.png`));
+  check('065: the picture is seen by its owner and the team only', (await see(ME)) === 1 && (await see(ADMIN)) === 1 && (await see(OTHER)) === 0);
+  await expectError('065: guests cannot ask about uploads', () => as('anon', null, `select public.can_upload_idea_picture()`));
+  for (const n of [2, 3, 4, 5]) await up(ME, `${ME}/${n}.png`);
+  await expectError('065: five pictures a day', () => up(ME, `${ME}/6.png`));
+  await as('authenticated', ME, `select public.begin_account_deletion('DELETE')`);
+  await expectError('065: the account does not go before its pictures', () => as('authenticated', ME, `select public.delete_my_account('DELETE')`));
+  await as('authenticated', ME, `delete from storage.objects where bucket_id = 'idea-pictures'`);
+  await as('authenticated', ME, `select public.delete_my_account('DELETE')`);
+  check('065: then it goes', (await db.query(`select 1 from auth.users where id = '${ME}'`)).rows.length === 0);
+}
+
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
 check('RLS enabled on every table ' + JSON.stringify(rlsOff.rows), rlsOff.rows.length === 0);

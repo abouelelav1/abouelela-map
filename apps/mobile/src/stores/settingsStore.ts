@@ -3,6 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { NEW_IDEA_PROMPT, type IdeaPromptState } from '@/domain/support/ideas';
+
 /** What the player told us about himself, to start each page where he needs it. */
 export interface Interests {
   /** One of OFFICIAL_RANKS; 101 = all. */
@@ -24,6 +26,9 @@ interface SettingsState {
   liteEffects: boolean;
   /** The guide page was opened once, so Home stops offering it in a big card. */
   guideSeen: boolean;
+  /** When Home may offer the idea window by itself. */
+  ideaPrompt: IdeaPromptState;
+  setIdeaPrompt: (state: IdeaPromptState) => void;
   /** The account signed in on this phone, until it signs out: lets a known player in without a connection. */
   knownAccount: string | null;
   setKnownAccount: (userId: string | null) => void;
@@ -52,6 +57,8 @@ export const useSettingsStore = create<SettingsState>()(
       interests: null,
       liteEffects: false,
       guideSeen: false,
+      ideaPrompt: NEW_IDEA_PROMPT,
+      setIdeaPrompt: (ideaPrompt) => set({ ideaPrompt }),
       knownAccount: null,
       setKnownAccount: (knownAccount) => set({ knownAccount }),
       lastPatch: null,
@@ -69,7 +76,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'abouelela.settings.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen, knownAccount: state.knownAccount, lastPatch: state.lastPatch, devMode: state.devMode }),
+      partialize: (state) => ({ locale: state.locale, guestBannerDismissed: state.guestBannerDismissed, onboardingDone: state.onboardingDone, interests: state.interests, liteEffects: state.liteEffects, guideSeen: state.guideSeen, ideaPrompt: state.ideaPrompt, knownAccount: state.knownAccount, lastPatch: state.lastPatch, devMode: state.devMode }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

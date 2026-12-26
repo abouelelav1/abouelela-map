@@ -1,5 +1,8 @@
 export const SUPPORT_CATEGORIES = ['account', 'verification', 'payment', 'tournament', 'bug', 'other'] as const;
-export type SupportCategory = (typeof SUPPORT_CATEGORIES)[number];
+/** Tickets the idea window sends (migration 065). The support form does not offer them. */
+export const IDEA_KINDS = ['idea', 'design', 'skin'] as const;
+export type IdeaKind = (typeof IDEA_KINDS)[number];
+export type SupportCategory = (typeof SUPPORT_CATEGORIES)[number] | IdeaKind;
 
 export const SUPPORT_STATUSES = ['open', 'in_progress', 'awaiting_user', 'resolved', 'closed'] as const;
 export type SupportStatus = (typeof SUPPORT_STATUSES)[number];
@@ -22,6 +25,9 @@ export const SUPPORT_CATEGORY_LABELS: Record<SupportCategory, { ar: string; en: 
   tournament: { ar: 'البطولات', en: 'Tournament' },
   bug: { ar: 'مشكلة تقنية', en: 'Bug Report' },
   other: { ar: 'أخرى', en: 'Other' },
+  idea: { ar: 'اقتراح', en: 'Suggestion' },
+  design: { ar: 'تصميم', en: 'Design' },
+  skin: { ar: 'سكن باسمك', en: 'Skin with your name' },
 };
 
 export const SUPPORT_STATUS_LABELS: Record<SupportStatus, { ar: string; en: string }> = {
@@ -52,6 +58,7 @@ export interface SupportMessageItem {
   authorId: string;
   isStaff: boolean;
   body: string;
+  hasPicture: boolean;
   createdAt: string;
 }
 
@@ -73,6 +80,7 @@ export type SupportActionError =
   | 'ticket_closed'
   | 'payment_not_found'
   | 'not_found'
+  | 'picture_failed'
   | 'unknown';
 
 export function isTicketOpen(status: SupportStatus): boolean {
