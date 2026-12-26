@@ -106,6 +106,12 @@ function prompt(stage: Stage, row: MatchRow, heroes: readonly Hero[]): string {
   ].filter(Boolean).join('\n');
 }
 
+/** About 45 seconds round a moment. A clock misread past the end of the game still gives a real clip: the last seconds. */
+function clipOf(row: MatchRow, m: Moment): [from: number, to: number] {
+  const middle = Math.min(row.game_start + (m.t ?? m.at), row.game_end);
+  return [Math.max(row.game_start, middle - 20), Math.max(Math.min(row.game_end, middle + 25), row.game_start + 1)];
+}
+
 /** The body for Gemini's Interactions API. The draft is short and needs detail; the game is long and does not. */
 export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[], model: string): Record<string, unknown> {
   const clip = (from: number, to: number, resolution: string, fps: number) => ({
@@ -121,7 +127,7 @@ export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[]
       input: [
         // `high` is the sharpest that video has.
         clip(row.draft_start, row.game_start, 'high', 0.5),
-        ...clipMoments(row.play).map(({ m }) => clip(Math.max(row.game_start, row.game_start + (m.t ?? m.at) - 20), Math.min(row.game_end, row.game_start + (m.t ?? m.at) + 25), 'medium', 1)),
+        ...clipMoments(row.play).map(({ m }) => clip(...clipOf(row, m), 'medium', 1)),
         { type: 'text', text: checkPrompt(row, heroes) },
       ],
       response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMAS.check },
