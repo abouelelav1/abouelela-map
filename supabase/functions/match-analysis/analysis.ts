@@ -13,6 +13,8 @@ export interface MatchRow {
   draft: Draft | null;
   play: Play | null;
   tokens: number;
+  /** The last model asked. */
+  model: string | null;
   tries: number;
   updated_at: string;
 }
@@ -143,6 +145,12 @@ export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[]
     ],
     response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMAS[stage] },
   };
+}
+
+/** The model that answered last goes on; after a stumble (`tries`) the next one takes over. */
+export function modelFor(models: readonly string[], last: string | null, tries: number): string {
+  const at = models.indexOf(last ?? '');
+  return models[at < 0 ? 0 : (at + (tries > 0 ? 1 : 0)) % models.length]!;
 }
 
 /** The text of a finished answer. */

@@ -10,6 +10,7 @@ export interface VideoRow {
   interaction_id: string | null;
   samples: Sample[];
   batch: number;
+  model: string | null;
   tries: number;
   updated_at: string;
 }

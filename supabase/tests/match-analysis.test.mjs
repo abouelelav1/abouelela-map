@@ -1,5 +1,5 @@
 import { findGames, lengthOf, nextTimes, readScan, scanBody } from '../functions/match-analysis/scan.ts';
-import { answerText, applyCheck, askedSeconds, skillNotes, clock, parseDraft, parsePlay, reasonOf, requestBody } from '../functions/match-analysis/analysis.ts';
+import { answerText, applyCheck, askedSeconds, modelFor, skillNotes, clock, parseDraft, parsePlay, reasonOf, requestBody } from '../functions/match-analysis/analysis.ts';
 
 let failed = 0;
 const check = (name, ok) => {
@@ -33,6 +33,8 @@ const look = requestBody('check', { ...row, draft: good, play: first }, heroes, 
 check('the second look has the draft and a clip for each moment with a time', look.input.filter((x) => x.type === 'video').length === 3 && look.input[1].processing.start_offset === '588s' && look.input[2].processing.start_offset === '480s' && look.input.every((x) => x.type !== 'video' || ['low', 'medium', 'high'].includes(x.resolution)));
 const beyond = requestBody('check', { ...row, draft: good, play: { ...first, moments: [{ ...first.moments[0], at: 5000 }, { ...first.moments[0], at: 1420 }] } }, heroes, 'm').input.filter((x) => x.type === 'video').slice(1).map((x) => x.processing);
 check('a moment after the end of the game still gives a clip', beyond.length === 2 && beyond.every((x) => parseInt(x.end_offset, 10) > parseInt(x.start_offset, 10) && x.end_offset === '1900s'));
+const nextModel = (last, tries) => modelFor(['a', 'b', 'c'], last, tries);
+check('the model that worked goes on, and a stumble moves to the next', nextModel(null, 0) === 'a' && nextModel('b', 0) === 'b' && nextModel('b', 1) === 'c' && nextModel('c', 2) === 'a' && nextModel('gone', 1) === 'a');
 const known = parseDraft(answer(names.slice(0, 5), names.slice(5, 8).concat('Franco', 'Balmond')), heroes);
 const after = applyCheck(JSON.stringify({ blue_bans: [{ hero: 'Chou', sure: true }, { hero: 'Saber', sure: false }], red_bans: [{ hero: 'nobody', sure: true }], moments: [{ clip: 2, seen: 'partly', at: '2:20', what: 'new', why: '', lesson: 'x', confidence: 9 }, { clip: 3, seen: 'right', at: '9:00', what: 'other', confidence: 50 }] }), known, first, heroes);
 check('a ban stays only when both looks read it', after.draft.blue.bans[0].slug === null && applyCheck(JSON.stringify({ blue_bans: [{ hero: 'Ling', sure: true }, { hero: 'Miya', sure: false }], red_bans: [{ hero: 'Miya', sure: true }], moments: [] }), known, first, heroes).draft.blue.bans[0].slug === 'miya' && after.draft.red.bans[0].slug === null);
