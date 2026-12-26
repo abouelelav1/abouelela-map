@@ -936,7 +936,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_account_marks', 'get_match_lessons', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_account_marks', 'get_match_lessons', 'get_live_challenge', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2407,6 +2407,48 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   check('066: a deleted video can be added again', (await add(ADMIN, [V])) === 1);
   await db.exec(`update public.match_analyses set status = 'play', next_at = now() + interval '20 minutes', called_at = now() - interval '1 minute', updated_at = now() - interval '5 hours' where id = '${games[0].id}'; select public.match_analysis_tick()`);
   check('066: waiting for the quota is not a failure', (await db.query(`select status from public.match_analyses where id = '${games[0].id}'`)).rows[0].status === 'play');
+}
+
+// =====================================================================================
+// MOBA PRO 067: live challenges
+// =====================================================================================
+{
+  const [A, B, C] = [1, 2, 3].map((n) => `00000000-0000-4000-8067-00000000000${n}`);
+  await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}'), ('${C}')`);
+  const open = async (who = ADMIN, options = `'Us','Them',' '`, coins = 20) => (await as('authenticated', who, `select public.admin_open_live_challenge('Who wins this game?', array[${options}], ${coins}, 5) as id`)).rows[0].id;
+  const answer = (who, id, n) => as('authenticated', who, `select public.answer_live_challenge('${id}', ${n})`);
+  const see = async (who) => (await (who ? as('authenticated', who, 'select * from public.get_live_challenge()') : as('anon', null, 'select * from public.get_live_challenge()'))).rows[0];
+  const end = (who, id, n) => as('authenticated', who, `select public.admin_end_live_challenge('${id}', ${n}) as n`);
+  const coins = async (who) => (await db.query(`select coins_balance from public.wallets where user_id = '${who}'`)).rows[0]?.coins_balance ?? 0;
+  await expectError('067: players do not open challenges', () => open(A));
+  await expectError('067: one choice is not a question', () => open(ADMIN, `'Us',''`));
+  await expectError('067: the same choice twice is refused', () => open(ADMIN, `'Us','us'`));
+  await expectError('067: at most 50 Coins', () => open(ADMIN, `'Us','Them'`, 51));
+  const id = await open();
+  await expectError('067: one challenge at a time', () => open());
+  const before = [await coins(A), await coins(B)];
+  await answer(A, id, 1);
+  await answer(B, id, 2);
+  await expectError('067: an answer does not change', () => answer(A, id, 2));
+  await expectError('067: only a choice on the list', () => answer(C, id, 3));
+  await expectError('067: guests do not answer', () => as('anon', null, `select public.answer_live_challenge('${id}', 1)`));
+  const during = await see(A);
+  check('067: he sees his answer, and nobody sees the counts yet', during.my_choice === 1 && during.counts === null && during.correct === null && during.options.length === 2 && (await see(null)).my_choice === null);
+  check('067: answers of others are closed', (await as('authenticated', B, 'select * from public.live_challenge_answers')).rows.length === 0 && (await as('authenticated', B, 'select * from public.live_challenges')).rows.length === 0);
+  await expectError('067: players do not end it', () => end(A, id, 1));
+  check('067: the right answer is paid, once', (await end(ADMIN, id, 1)).rows[0].n === 1 && (await coins(A)) === before[0] + 20 && (await coins(B)) === before[1]);
+  await expectError('067: it is not paid twice', () => end(ADMIN, id, 1));
+  await expectError('067: no answer after the end', () => answer(C, id, 1));
+  const after = await see(B);
+  check('067: then everyone sees the result', after.correct === 1 && after.winners === 1 && after.counts.join() === '1,1');
+  const next = await open();
+  await answer(A, next, 1);
+  await db.exec(`update public.live_challenges set closes_at = now() - interval '1 second' where id = '${next}'`);
+  await expectError('067: no answer after the time', () => answer(B, next, 1));
+  await end(ADMIN, next, 'null');
+  check('067: a cancelled one pays nobody', (await coins(A)) === before[0] + 20);
+  await db.exec(`insert into public.live_challenges (question, options, coins, closes_at, status, correct, ended_at) select 'Old question', array['a','b'], 1, now(), 'settled', 1, now() from generate_series(1, 9)`);
+  await expectError('067: ten a day', () => open());
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);

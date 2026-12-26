@@ -15,6 +15,7 @@ import { BackHeader } from '@/components/layout/BackHeader';
 import { EmbeddedVideo } from '@/components/video/EmbeddedVideo';
 import { playableStream } from '@/domain/video/embed';
 import { openLink } from '@/features/community/actions';
+import { LiveChallengeCard } from '@/features/community/LiveChallengeCard';
 import { useLiveStreams } from '@/features/community/hooks';
 import { useLocale } from '@/hooks/useLocale';
 import { colors, fontSize, spacing } from '@/theme';
@@ -76,6 +77,8 @@ function Player({ stream }: { stream: LiveStream }) {
         </View>
         {wide ? null : (
           <View style={styles.page}>
+            {/* Not beside a YouTube player: its rules forbid rewards tied to watching. */}
+            {stream.platform === 'youtube' ? null : <LiveChallengeCard />}
             {stream.title && video.ratio ? <Text style={styles.title}>{stream.title}</Text> : null}
             <GradientButton variant={failed ? 'gold' : 'ghost'} label={isAr ? `افتحه على ${platform}` : `Open on ${platform}`} onPress={() => void openLink(stream.streamUrl, isAr)} />
           </View>

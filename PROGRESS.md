@@ -728,3 +728,10 @@ Owner update (overrides PRD v2 where they conflict): quality over speed, no fixe
 - `/live/[id]` plays YouTube and TikTok streams. TikTok has no official LIVE player, so its web page is shown; the button to TikTok is always there.
 - **No Coins for watching YouTube:** its developer policy (III.F.3.c) forbids rewards for views.
 - Merge after PR 90. OTA updates after this merge reach only 1.3.0 installs.
+
+## 2026-12-26: live challenges (migration 067, waits for the owner)
+- An admin opens one question with two to four choices and 1 to 50 Coins, for up to 60 minutes. Players answer once, free. When he gives the right answer the server pays the winners, once each. Ten a day at most; cancelling pays nobody.
+- Shown in Community > Live and under TikTok lives. Never beside a YouTube player (policy III.F.3.c).
+- Admin: `/challenges`. Counts stay hidden from players until the answers close.
+- `docs/release/`: the approvals list and one SQL file for 066 + 067. `STATUS.md` was rewritten and `HANDOFF.md` brought up to date.
+- Build APK takes a note that shows on expo.dev.

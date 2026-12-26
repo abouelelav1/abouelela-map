@@ -18,6 +18,7 @@ import { useHeroes } from '@/db';
 import { COMMUNITY_TABS, guidesPerHero, isCommunityTab, type CommunityTab } from '@/domain/community/rules';
 import { GuideCard } from '@/features/community/GuideCard';
 import { useCommunityFeed, useLiveStreams, useYoutubeGuides } from '@/features/community/hooks';
+import { LiveChallengeCard } from '@/features/community/LiveChallengeCard';
 import { LiveRow, LiveStrip } from '@/features/community/LiveStrip';
 import { Pills } from '@/features/community/parts';
 import { PatchNews } from '@/features/community/PatchNews';
@@ -38,6 +39,7 @@ type Item =
   | { type: 'post'; post: CommunityPost }
   | { type: 'videosHead' }
   | { type: 'video'; guide: YouTubeGuide }
+  | { type: 'challenge' }
   | { type: 'stream'; stream: LiveStream }
   | { type: 'heroRow'; heroes: Hero[] }
   | { type: 'heroFilter' }
@@ -87,7 +89,7 @@ export default function CommunityScreen() {
         return [...(perHero.size > 1 ? [{ type: 'heroFilter' } as const] : []), ...status(guides.query, list.length, 'videos'), ...list.map((guide): Item => ({ type: 'video', guide }))];
       }
       case 'live':
-        return [...status(streams.query, streams.items.length, 'live'), ...streams.items.map((stream): Item => ({ type: 'stream', stream }))];
+        return [{ type: 'challenge' }, ...status(streams.query, streams.items.length, 'live'), ...streams.items.map((stream): Item => ({ type: 'stream', stream }))];
       case 'heroes': {
         const q = normalizeSearchText(search);
         const list = (heroes.data ?? []).filter((h) => !q || normalizeSearchText(`${h.name.ar} ${h.name.en}`).includes(q));
@@ -142,6 +144,7 @@ export default function CommunityScreen() {
           : item.type === 'patchAll' ? <PatchView />
           : item.type === 'post' ? <PostCard post={item.post} />
           : item.type === 'video' ? <GuideCard guide={item.guide} hero={item.guide.heroId ? heroById.get(item.guide.heroId) : undefined} patch={guides.patch} />
+          : item.type === 'challenge' ? <LiveChallengeCard />
           : item.type === 'stream' ? <LiveRow stream={item.stream} sample={streams.sample} />
           : item.type === 'videosHead' ? <SectionHeader accent="#FF0000" title={isAr ? 'شروحات الأبطال • يوتيوب' : 'Hero guides • YouTube'} actionLabel={isAr ? 'عرض الكل' : 'See all'} onAction={() => setTab('videos')} />
           : item.type === 'heroSearch' ? <SearchBar value={search} onChangeText={setSearch} placeholder={isAr ? 'دوّر على بطل' : 'Search heroes'} />

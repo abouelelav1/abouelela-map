@@ -12,6 +12,10 @@ on:
         type: choice
         options: [github, expo]
         default: github
+      note:
+        description: What is in this version (shown on expo.dev)
+        type: string
+        default: MOBA PRO test build
 
 permissions:
   contents: read
@@ -26,6 +30,7 @@ jobs:
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       WHERE: ${{ inputs.where || 'github' }}
+      NOTE: ${{ inputs.note }}
     steps:
       - uses: actions/checkout@v4
 
@@ -54,7 +59,7 @@ jobs:
       - name: Build on Expo
         if: env.WHERE == 'expo'
         working-directory: apps/mobile
-        run: eas build --platform android --profile preview --non-interactive
+        run: eas build --platform android --profile preview --non-interactive --message "$NOTE"
 
       - name: Read the public app settings
         if: env.WHERE == 'github'
