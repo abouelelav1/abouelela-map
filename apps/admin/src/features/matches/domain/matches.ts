@@ -6,7 +6,7 @@ export interface Ban { hero: string; slug: string | null }
 export interface Pick extends Ban { player: string; lane: string }
 export interface Side { team: string; bans: Ban[]; picks: Pick[] }
 export interface Draft { blue: Side; red: Side; unsure: string[]; problems: string[] }
-export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string; seen?: 'right' | 'partly' | 'wrong' | 'not_shown'; confidence?: number; was?: string }
+export interface Moment { at: number; t?: number; kind: string; ar: string; why: string; lesson: string; seen?: 'right' | 'partly' | 'wrong' | 'not_shown'; confidence?: number; was?: string }
 export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[]; checked?: boolean }
 export type MatchStatus = 'queued' | 'draft' | 'play' | 'check' | 'review' | 'approved' | 'rejected' | 'failed';
 
@@ -27,6 +27,14 @@ export function showTime(seconds: number): string {
   const m = Math.floor((seconds % 3600) / 60);
   return h ? `${h}:${two(m)}:${two(seconds % 60)}` : `${m}:${two(seconds % 60)}`;
 }
+
+/** Every YouTube link in a pasted text, once each. */
+export function readVideoIds(text: string): string[] {
+  const ids = text.split(/[\s,<>"]+/).map((x) => (/youtu/i.test(x) ? parseYoutubeId(x) : null));
+  return [...new Set(ids.filter((x): x is string => Boolean(x)))];
+}
+export const MAX_VIDEOS = 30;
+export type VideoStatus = 'queued' | 'scan' | 'split' | 'failed';
 
 export type MatchError = 'bad_video' | 'bad_title' | 'bad_time' | 'bad_order' | 'bad_draft_length' | 'bad_game_length' | 'bad_source';
 export interface NewMatch { videoId: string; title: string; draftStart: number; gameStart: number; gameEnd: number; sourceUrl: string | null }

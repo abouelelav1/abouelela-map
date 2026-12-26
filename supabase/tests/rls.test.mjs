@@ -936,7 +936,7 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   const noPath = (await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')`)).rows.map((r) => r.proname);
   check('022: security definer functions pin search_path ' + JSON.stringify(noPath), noPath.length === 0);
-  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_account_marks', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
+  const ANON_OK = new Set(['device_has_room', 'get_training_leaderboard', 'get_player_names', 'get_group_standings', 'get_tournament_history', 'get_player_profile', 'search_community', 'is_admin', 'is_super_admin', 'current_admin_role', 'get_player_card', 'get_community_feed', 'get_community_comments', 'arcade_status', 'get_arcade_leaderboard', 'get_player_hero_levels', 'get_player_loadout', 'get_worn_borders', 'get_account_marks', 'get_match_lessons', 'get_xp_leaderboard', 'log_analytics_events', 'record_offer_click', 'mission_period_key']);
   const anonFns = (await db.query(`select distinct p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')`)).rows
     .map((r) => r.proname).filter((n) => !ANON_OK.has(n));
@@ -2277,11 +2277,9 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await review(ADMIN, false);
   await as('authenticated', ADMIN, `select public.admin_retry_match_analysis('${id}')`);
   check('061: a refused game can be read again', (await state()).status === 'queued' && (await state()).draft === null);
-  await db.exec(`update public.match_analyses set called_at = now() - interval '4 hours', updated_at = now() - interval '4 hours'`);
+  await db.exec(`update public.match_analyses set called_at = now() - interval '1 minute', updated_at = now() - interval '4 hours'`);
   await db.exec('select public.match_analysis_tick()');
   check('061: a stuck game fails', (await state()).status === 'failed');
-  for (let i = 0; i < 6; i += 1) await add(ADMIN, `ddddddddd0${i}`, 0, 100, 3700);
-  await expectError('061: the daily quota is kept', () => add(ADMIN, 'eeeeeeeeeee', 0, 100, 3700));
   await as('authenticated', ADMIN, `select public.admin_delete_match_analysis('${id}')`);
   check('061: a deleted game can be added again', Boolean((await add(ADMIN, 'abcdefghijk', 60, 480, 700)).rows[0].id));
 }
@@ -2368,6 +2366,47 @@ for (const [i, uid] of [cap, m2, m3, m4, m5, lone, cap2, n2, n3, n4, n5].entries
   await as('authenticated', ME, `delete from storage.objects where bucket_id = 'idea-pictures'`);
   await as('authenticated', ME, `select public.delete_my_account('DELETE')`);
   check('065: then it goes', (await db.query(`select 1 from auth.users where id = '${ME}'`)).rows.length === 0);
+}
+
+// =====================================================================================
+// MOBA PRO 066: whole videos in the queue, and lessons from approved games
+// =====================================================================================
+{
+  const A = '00000000-0000-4000-8066-000000000001';
+  const V = 'vvvvvvvvvvv';
+  await db.exec(`insert into auth.users (id) values ('${A}')`);
+  const add = async (who, ids) => (await as('authenticated', who, `select public.admin_add_match_videos(array[${ids.map((x) => `'${x}'`).join(',')}]) as n`)).rows[0].n;
+  await expectError('066: players do not add videos', () => add(A, [V]));
+  check('066: links are added once each', (await add(ADMIN, [V, 'wwwwwwwwwww', V])) === 2 && (await add(ADMIN, [V])) === 0);
+  await expectError('066: only video ids', () => add(ADMIN, ['https://a.b']));
+  check('066: players see no video', (await as('authenticated', A, 'select id from public.match_videos')).rows.length === 0);
+  await expectError('066: the secret is not readable', () => as('authenticated', ADMIN, 'select token from public.match_videos'));
+  const vid = (await db.query(`select id from public.match_videos where video_id = '${V}'`)).rows[0].id;
+  const split = `select public.match_video_split('${vid}', '[{"draft_start":100,"game_start":500,"game_end":1500},{"draft_start":2000,"game_start":2400,"game_end":3500}]') as n`;
+  await expectError('066: an admin does not split by hand', () => as('authenticated', ADMIN, split));
+  await db.exec(`update public.match_videos set status = 'scan', title = 'Cup final' where id = '${vid}'; insert into public.match_analyses (video_id, title, draft_start, game_start, game_end) values ('${V}', 'By hand', 90, 510, 1490)`);
+  const notes = async () => (await db.query(`select body from public.notifications where body ->> 'en' like '%Cup final%'`)).rows;
+  check('066: a game that is already there is not added twice', (await db.query(split)).rows[0].n === 1);
+  const games = (await db.query(`select id, title from public.match_analyses where video_id = '${V}' order by game_start`)).rows;
+  check('066: the new game carries the name of the video and its number', games.length === 2 && games[1].title === 'Cup final, game 2');
+  await db.exec(`update public.match_analyses set status = 'failed' where id = '${games[0].id}'`);
+  check('066: no notice while a game waits', (await notes()).length === 0);
+  await db.exec(`update public.match_analyses set status = 'review', draft = '{"blue":{"picks":[{"hero":"Chou","slug":"chou"}]},"red":{"picks":[{"hero":"Gloo","slug":"gloo"}]}}',
+    play = '{"moments":[{"at":100,"t":160,"kind":"fight","ar":"Gloo x","why":"w","lesson":"l"},{"at":-1,"kind":"fight","ar":"Chou","why":"w","lesson":"l"},{"at":5,"kind":"fight","ar":"Chou y","why":"w","lesson":"l2"}]}' where id = '${games[1].id}'`);
+  const owners = (await db.query(`select 1 from public.admin_roles where role = 'super_admin'`)).rows.length;
+  check('066: one notice when the video is done', owners > 0 && (await notes()).length === owners && (await notes())[0].body.en.includes('1 ready to review, 1 not'));
+  const lessons = async (hero = 'null') => (await as('anon', null, `select * from public.get_match_lessons(${hero}) where video_id = '${V}'`)).rows;
+  check('066: a reading nobody approved is not a lesson', (await lessons()).length === 0);
+  await as('authenticated', ADMIN, `select public.admin_review_match_analysis('${games[1].id}', true, '')`);
+  const all = await lessons();
+  check('066: approved moments with a time are lessons, for guests too', all.length === 2 && all[0].at_second === 2550 && all[1].at_second === 2395 && all[0].heroes.join() === 'gloo');
+  check('066: a hero finds the moments that name him', (await lessons(`'chou'`)).map((x) => x.lesson).join() === 'l2');
+  await db.exec(`update public.match_videos set status = 'failed' where id = '${vid}'`);
+  await as('authenticated', ADMIN, `select public.admin_change_match_video('${vid}', 'retry')`);
+  await as('authenticated', ADMIN, `select public.admin_change_match_video('${vid}', 'delete')`);
+  check('066: a deleted video can be added again', (await add(ADMIN, [V])) === 1);
+  await db.exec(`update public.match_analyses set status = 'play', next_at = now() + interval '20 minutes', called_at = now() - interval '1 minute', updated_at = now() - interval '5 hours' where id = '${games[0].id}'; select public.match_analysis_tick()`);
+  check('066: waiting for the quota is not a failure', (await db.query(`select status from public.match_analyses where id = '${games[0].id}'`)).rows[0].status === 'play');
 }
 
 const rlsOff = await db.query(`select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity`);
