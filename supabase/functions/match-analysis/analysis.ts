@@ -210,21 +210,14 @@ export function parsePlay(json: string): Play {
 
 const showClock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-/** Puts the second look into the reading: bans it is sure of, and each moment with its verdict. */
+/** Puts the second look into the reading: bans that both looks agree on, and each moment with its verdict. */
 export function applyCheck(json: string, draft: Draft, play: Play, heroes: readonly Hero[]): { draft: Draft; play: Play } {
   const raw = obj(JSON.parse(json));
   const names = new Map(heroes.map((h) => [key(h.name), h]));
-  const taken = new Set([...draft.blue.picks, ...draft.red.picks].flatMap((p) => (p.slug ? [p.slug] : [])));
+  // Small grey portraits invite guesses, also "sure" ones: a ban stays only when both looks read it on that side.
   const bans = (old: Ban[], v: unknown): Ban[] => {
-    const read = arr(v).slice(0, 5).map(obj);
-    return Array.from({ length: Math.max(old.length, read.length) }, (_, i): Ban => {
-      const hero = names.get(key(text(read[i]?.hero, 40)));
-      const now = hero && read[i]?.sure === true && !taken.has(hero.slug) ? { hero: hero.name, slug: hero.slug } : null;
-      const before = old[i]?.slug && !taken.has(old[i]!.slug!) ? old[i]! : null;
-      const kept = now ?? before ?? { hero: 'unknown', slug: null };
-      if (kept.slug) taken.add(kept.slug);
-      return kept;
-    });
+    const again = new Set(arr(v).map((b) => names.get(key(text(obj(b).hero, 40)))?.slug));
+    return old.map((b) => (b.slug && again.has(b.slug) ? b : { hero: 'unknown', slug: null }));
   };
   const next: Draft = { ...draft, blue: { ...draft.blue, bans: bans(draft.blue.bans, raw.blue_bans) }, red: { ...draft.red, bans: bans(draft.red.bans, raw.red_bans) } };
   next.problems = draftProblems(next);
