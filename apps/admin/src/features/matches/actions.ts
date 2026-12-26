@@ -6,8 +6,8 @@ import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth/session';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
-import { readDraft, validateMatch } from './domain/matches';
-import { addMatch, deleteMatch, loadHeroes, loadMatches, retryMatch, reviewMatch } from './repository';
+import { MAX_VIDEOS, readDraft, readVideoIds, validateMatch } from './domain/matches';
+import { addMatch, addVideos, changeVideo, deleteMatch, loadHeroes, loadMatches, retryMatch, reviewMatch } from './repository';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -28,6 +28,18 @@ export async function addMatchAction(fd: FormData): Promise<void> {
   const { db, text } = await start(fd);
   const parsed = validateMatch({ video: text('video'), title: text('title'), draftStart: text('draft_start'), gameStart: text('game_start'), gameEnd: text('game_end'), source: text('source') });
   finish(parsed.ok ? await addMatch(db, parsed.data) : parsed, 'added');
+}
+
+export async function addVideosAction(fd: FormData): Promise<void> {
+  const { db, text } = await start(fd);
+  const ids = readVideoIds(text('links'));
+  finish(!ids.length ? { ok: false, error: 'bad_video' } : ids.length > MAX_VIDEOS ? { ok: false, error: 'too_many' } : await addVideos(db, ids), 'videos_added');
+}
+
+export async function changeVideoAction(fd: FormData): Promise<void> {
+  const { db, text } = await start(fd);
+  const action = text('action') === 'delete' ? 'delete' : 'retry';
+  finish(UUID.test(text('id')) ? await changeVideo(db, text('id'), action) : { ok: false, error: 'not_found' }, action === 'delete' ? 'deleted' : 'retried');
 }
 
 export async function reviewMatchAction(fd: FormData): Promise<void> {

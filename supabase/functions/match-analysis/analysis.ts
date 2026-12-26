@@ -22,8 +22,9 @@ export interface Ban { hero: string; slug: string | null }
 export interface Side { team: string; bans: Ban[]; picks: Pick[] }
 export interface Draft { blue: Side; red: Side; unsure: string[]; problems: string[] }
 export type Seen = 'right' | 'partly' | 'wrong' | 'not_shown';
-/** `seen`, `confidence` and `was` come from the second look; `was` is the first wording when it changed. */
-export interface Moment { at: number; kind: string; ar: string; why: string; lesson: string; seen?: Seen; confidence?: number; was?: string }
+/** `t`: seconds into the clip of the game, when the video gives it; it differs from the game clock after a pause.
+ * `seen`, `confidence` and `was` come from the second look; `was` is the first wording when it changed. */
+export interface Moment { at: number; t?: number; kind: string; ar: string; why: string; lesson: string; seen?: Seen; confidence?: number; was?: string }
 export interface Play { winner: 'blue' | 'red' | 'unknown'; kills: { blue: number | null; red: number | null }; moments: Moment[]; lessons: string[]; unsure: string[]; checked?: boolean }
 export interface Skill { name?: string; description?: string }
 export interface Hero { slug: string; name: string; skills?: Skill[] | null }
@@ -43,7 +44,7 @@ const SCHEMAS: Record<Stage, unknown> = {
     winner: { type: 'string', enum: ['blue', 'red', 'unknown'] },
     blue_kills: { type: 'integer' },
     red_kills: { type: 'integer' },
-    moments: list(object({ at: { type: 'string', description: 'MM:SS on the in-game clock' }, kind: { type: 'string', enum: KINDS }, what: str, why: str, lesson: str })),
+    moments: list(object({ at: { type: 'string', description: 'MM:SS on the in-game clock' }, video: { type: 'string', description: 'MM:SS from the start of this clip' }, kind: { type: 'string', enum: KINDS }, what: str, why: str, lesson: str })),
     lessons: list(str),
     unsure: list(str),
   }),
@@ -98,11 +99,17 @@ function prompt(stage: Stage, row: MatchRow, heroes: readonly Hero[]): string {
     `This is one full game of Mobile Legends: Bang Bang from "${row.title}".`,
     row.draft ? `The draft, read earlier and possibly with mistakes: blue ${team(row.draft.blue)}. Red ${team(row.draft.red)}.` : '',
     'You are a coach who prepares lessons for Egyptian players. Find the 6 to 10 moments that decided the game.',
-    'For each: "at" is the in-game clock at the top of the screen; "what" is what happened; "why" is why it worked or failed (position, timing, vision, cooldowns, gold); "lesson" is what an ordinary player should do in ranked.',
+    'For each: "at" is the in-game clock at the top of the screen; "video" is how far into this clip it happens (it differs from the clock when the game was paused); "what" is what happened; "why" is why it worked or failed (position, timing, vision, cooldowns, gold); "lesson" is what an ordinary player should do in ranked.',
     'Write "what", "why", "lesson", "lessons" and "unsure" in simple Egyptian Arabic, with game terms such as Lord, Turtle, Buff, Gank and hero names in English letters.',
     skillNotes(row.draft, heroes),
     'Report only what is seen or heard in the video. No invented numbers. "lessons" is 3 to 5 short lessons from the whole game. If the end is not shown, the winner is "unknown". Put doubts in "unsure".',
   ].filter(Boolean).join('\n');
+}
+
+/** About 45 seconds round a moment. A clock misread past the end of the game still gives a real clip: the last seconds. */
+function clipOf(row: MatchRow, m: Moment): [from: number, to: number] {
+  const middle = Math.min(row.game_start + (m.t ?? m.at), row.game_end);
+  return [Math.max(row.game_start, middle - 20), Math.max(Math.min(row.game_end, middle + 25), row.game_start + 1)];
 }
 
 /** The body for Gemini's Interactions API. The draft is short and needs detail; the game is long and does not. */
@@ -120,7 +127,7 @@ export function requestBody(stage: Stage, row: MatchRow, heroes: readonly Hero[]
       input: [
         // `high` is the sharpest that video has.
         clip(row.draft_start, row.game_start, 'high', 0.5),
-        ...clipMoments(row.play).map(({ m }) => clip(Math.max(row.game_start, row.game_start + m.at - 20), Math.min(row.game_end, row.game_start + m.at + 25), 'medium', 1)),
+        ...clipMoments(row.play).map(({ m }) => clip(...clipOf(row, m), 'medium', 1)),
         { type: 'text', text: checkPrompt(row, heroes) },
       ],
       response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMAS.check },
@@ -151,6 +158,8 @@ export function answerText(interaction: unknown): string {
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+export const askedSeconds = (body: Record<string, unknown>): number =>
+  arr(body.input).map((c) => obj(obj(c).processing)).reduce((n, p) => n + (parseInt(text(p.end_offset, 9), 10) - parseInt(text(p.start_offset, 9), 10) || 0), 0);
 const texts = (v: unknown, count: number, max: number) => arr(v).map((x) => text(x, max)).filter(Boolean).slice(0, count);
 const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -192,6 +201,9 @@ export function clock(value: unknown): number {
   return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
 }
 
+/** The place in the clip, when it is believable: at the game clock or later, by the pauses. */
+const place = (at: number, t: number) => (at >= 0 && t > at && t - at <= 900 ? { t } : {});
+
 export function parsePlay(json: string): Play {
   const raw = obj(JSON.parse(json));
   const kills = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 200 ? (v as number) : null);
@@ -200,7 +212,7 @@ export function parsePlay(json: string): Play {
     kills: { blue: kills(raw.blue_kills), red: kills(raw.red_kills) },
     moments: arr(raw.moments)
       .map(obj)
-      .map((m) => ({ at: clock(m.at), kind: KINDS.includes(String(m.kind)) ? String(m.kind) : 'fight', ar: text(m.what, 500), why: text(m.why, 500), lesson: text(m.lesson, 500) }))
+      .map((m) => ({ at: clock(m.at), ...place(clock(m.at), clock(m.video)), kind: KINDS.includes(String(m.kind)) ? String(m.kind) : 'fight', ar: text(m.what, 500), why: text(m.why, 500), lesson: text(m.lesson, 500) }))
       .filter((m) => m.ar)
       .slice(0, 12),
     lessons: texts(raw.lessons, 6, 300),
@@ -237,7 +249,8 @@ export function applyCheck(json: string, draft: Draft, play: Play, heroes: reado
       return;
     }
     const at = clock(a.at);
-    moments[index] = { ...m, at: at >= 0 && Math.abs(at - m.at) <= 60 ? at : m.at, ar, why: text(a.why, 500) || m.why, lesson: text(a.lesson, 500) || m.lesson, seen, confidence, was: m.ar };
+    const shift = at >= 0 && Math.abs(at - m.at) <= 60 ? at - m.at : 0;
+    moments[index] = { ...m, at: m.at + shift, ...(m.t === undefined ? {} : { t: m.t + shift }), ar, why: text(a.why, 500) || m.why, lesson: text(a.lesson, 500) || m.lesson, seen, confidence, was: m.ar };
   });
   return { draft: next, play: { ...play, moments, checked: true } };
 }

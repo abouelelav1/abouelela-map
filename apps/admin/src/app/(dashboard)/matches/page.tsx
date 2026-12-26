@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
 
 import { StatusPill } from '@/components/EsportsUi';
-import { addMatchAction, deleteMatchAction, retryMatchAction, reviewMatchAction } from '@/features/matches/actions';
-import { isWaiting, LANES, showTime, type Hero, type MatchStatus, type Side } from '@/features/matches/domain/matches';
-import { loadHeroes, loadMatches, type MatchRow } from '@/features/matches/repository';
+import { addMatchAction, addVideosAction, changeVideoAction, deleteMatchAction, retryMatchAction, reviewMatchAction } from '@/features/matches/actions';
+import { isWaiting, LANES, showTime, type Hero, type MatchStatus, type Side, type VideoStatus } from '@/features/matches/domain/matches';
+import { loadHeroes, loadMatches, loadVideos, type MatchRow, type VideoRow } from '@/features/matches/repository';
 import { requireAdmin } from '@/lib/auth/session';
 import { getI18n } from '@/lib/i18n/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -30,7 +30,8 @@ const SEEN_TONE = { right: 'win', partly: 'gold', wrong: 'live', not_shown: 'mut
 const LANE: Record<string, Pair> = { exp: ['EXP', 'EXP'], gold: ['Gold', 'Gold'], mid: ['Mid', 'Mid'], jungle: ['Jungle', 'Jungle'], roam: ['Roam', 'Roam'], unknown: ['مش معروف', 'Unknown'] };
 const NOTICES: Record<string, Pair> = {
   added: ['الماتش اتضاف. التحليل بياخد كام دقيقة، وحدّث الصفحة تشوف النتيجة.', 'Added. It takes a few minutes; refresh to see the result.'],
-  approved: ['اتوافق عليه واتحفظ بالدرافت المتصحح.', 'Approved with the corrected draft.'],
+  videos_added: ['الفيديوهات دخلت الطابور. هتتقسم وتتحلل لوحدها، ويوصلك إشعار لما كل فيديو يخلص.', 'The videos are in the queue. They are split and read by themselves, and you get a notification when each one is done.'],
+  approved: ['اتوافق عليه، ودروسه ظهرت للاعيبة في المدرب الذكي.', 'Approved. Its lessons now show to players in the AI coach.'],
   rejected: ['اترفض.', 'Rejected.'],
   retried: ['هيتحلل تاني من الأول.', 'It will be read again.'],
   deleted: ['اتمسح.', 'Deleted.'],
@@ -44,7 +45,7 @@ const ERRORS: Record<string, Pair> = {
   bad_game_length: ['الجيم أطول من ساعة. ضيف كل جيم لوحده.', 'The game is over an hour. Add each game by itself.'],
   bad_source: ['لينك المصدر لازم يبدأ بـ https.', 'The source link must start with https.'],
   duplicate: ['الجيم ده مضاف قبل كده.', 'This game is already in the list.'],
-  daily_limit: ['وصلت لحد النهارده (7 ساعات فيديو). كمل بكرة.', 'Today’s limit is reached (7 hours of video). Continue tomorrow.'],
+  too_many: ['30 فيديو في المرة بالكتير.', '30 videos at a time at most.'],
   hero_twice: ['فيه بطل مكرر في الدرافت. صلحه الأول.', 'A hero is in the draft twice. Fix it first.'],
   unknown_hero: ['فيه بطل ناقص في الدرافت. اختاره الأول.', 'A hero is missing. Choose it first.'],
   picks_missing: ['لازم 5 أبطال لكل فريق.', 'Each team needs five heroes.'],
@@ -55,11 +56,13 @@ const ERRORS: Record<string, Pair> = {
 
 /** What stopped a reading, in words. */
 function trouble(error: string): Pair {
+  if (error === 'not_public') return ['الفيديو مش عام أو اتمسح.', 'The video is not public, or it was removed.'];
+  if (error === 'no_games') return ['مالقيناش جيمات فيه. لو فيه جيم، ضيفه بالتوقيت من تحت.', 'No games were found. If there is one, add it below with its times.'];
   if (error === 'no_key') return ['مفتاح جيمناي مش موجود. ضيف GEMINI_API_KEY في Supabase Secrets.', 'The Gemini key is missing. Add GEMINI_API_KEY to Supabase Secrets.'];
   if (error === 'no_draft') return ['مفيش درافت في الوقت اللي كتبته. امسح الجيم ده وضيفه بالتوقيت الصح.', 'There is no draft at the time you gave. Delete this game and add it with the right times.'];
   if (error === 'timeout') return ['جيمناي ماردش في 3 ساعات.', 'Gemini did not answer within 3 hours.'];
   if (error === 'bad_answer') return ['رد جيمناي مش مفهوم.', 'Gemini’s answer could not be read.'];
-  if (/\b429\b|quota|exhausted/i.test(error)) return ['خلصت حصة جيمناي المجانية دلوقتي.', 'The free Gemini quota is used up for now.'];
+  if (/\b429\b|quota|exhausted|rate limit|per day/i.test(error)) return ['خلصت حصة جيمناي المجانية دلوقتي.', 'The free Gemini quota is used up for now.'];
   if (/\b40[13]\b|api key/i.test(error)) return ['جيمناي رفض المفتاح.', 'Gemini refused the key.'];
   return ['جيمناي ماقدرش يقرا الفيديو. اتأكد إنه عام والتوقيت صح.', 'Gemini could not read the video. Check that it is public and the times are right.'];
 }
@@ -69,7 +72,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
   if (!db) redirect('/not-configured');
   const tr: Tr = (pair) => pair[locale === 'ar' ? 0 : 1];
   const sp = await searchParams;
-  const [loaded, heroes] = await Promise.all([loadMatches(db), loadHeroes(db)]);
+  const [loaded, heroes, videos] = await Promise.all([loadMatches(db), loadHeroes(db), loadVideos(db)]);
   if (!loaded.ok) return <div className="card p-6 text-sm text-danger">{tr(['مقدرناش نحمّل البيانات. حدّث الصفحة وجرّب تاني.', 'Could not load. Refresh and try again.'])}</div>;
   const notice = typeof sp.notice === 'string' ? NOTICES[sp.notice] : undefined;
 
@@ -77,13 +80,22 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
     <div className="space-y-6">
       <div className="page-head">
         <h1 className="text-2xl font-bold text-ink">{tr(['تحليل الماتشات', 'Match analysis'])}</h1>
-        <p className="mt-1 text-sm text-muted">{tr(['جيمناي بيتفرج على الجيم ويطلع الدرافت واللحظات المهمة. راجعه وصلحه قبل ما توافق. اللاعيبة مابيشوفوش أي حاجة من هنا.', 'Gemini watches the game and gives the draft and the key moments. Check and correct it before you approve. Players see nothing from here.'])}</p>
+        <p className="mt-1 text-sm text-muted">{tr(['جيمناي بيتفرج على الجيم ويطلع الدرافت واللحظات المهمة. راجعه وصلحه قبل ما توافق. اللاعيبة بيشوفوا اللحظات اللي وافقت عليها بس.', 'Gemini watches the game and gives the draft and the key moments. Check and correct it before you approve. Players see only the moments you approved.'])}</p>
       </div>
       {notice ? <div role="status" className="rounded-xl border border-success/40 bg-success/15 px-4 py-3 text-sm font-semibold text-success">{tr(notice)}</div> : null}
       {typeof sp.error === 'string' ? <div role="alert" className="rounded-xl border border-danger/40 bg-danger/15 px-4 py-3 text-sm font-semibold text-danger">{tr(ERRORS[sp.error] ?? ['حصلت مشكلة ومتحفظش حاجة.', 'Something went wrong and nothing was saved.'])}</div> : null}
 
-      <form action={addMatchAction} className="card space-y-3 p-5">
-        <h2 className="font-bold text-ink">{tr(['ضيف جيم', 'Add a game'])}</h2>
+      <form action={addVideosAction} className="card space-y-3 p-5">
+        <h2 className="font-bold text-ink">{tr(['ضيف فيديوهات كاملة', 'Add whole videos'])}</h2>
+        <label className={LABEL}>{tr(['لينكات يوتيوب، كل لينك في سطر', 'YouTube links, one on each line'])}<textarea name="links" required rows={4} dir="ltr" className={`mt-1 ${INPUT}`} /></label>
+        <p className="text-xs text-muted">{tr(['بنقسم الفيديو لجيمات ونحللها لوحدنا. لو حصة جيمناي المجانية خلصت، الطابور بيستنى ويكمل لوحده.', 'Each video is split into games and read by itself. When the free Gemini quota is used up, the queue waits and goes on.'])}</p>
+        <button type="submit" className="btn-gold text-xs">{tr(['ضيف للطابور', 'Add to the queue'])}</button>
+      </form>
+      {videos.length ? <ul className="card divide-y divide-line p-5">{videos.map((v) => <VideoLine key={v.id} row={v} tr={tr} />)}</ul> : null}
+
+      <details className="card p-5">
+      <summary className="cursor-pointer font-bold text-ink">{tr(['ضيف جيم واحد بالتوقيت', 'Add one game with its times'])}</summary>
+      <form action={addMatchAction} className="mt-4 space-y-3">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <label className={LABEL}>{tr(['لينك يوتيوب', 'YouTube link'])}<input name="video" type="url" required dir="ltr" className={`mt-1 ${INPUT}`} /></label>
           <label className={LABEL}>{tr(['اسم الماتش', 'Match name'])}<input name="title" required minLength={3} maxLength={140} placeholder="MPL ID S18 Final, game 7" className={`mt-1 ${INPUT}`} /></label>
@@ -97,10 +109,30 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
         <p className="text-xs text-muted">{tr(['التوقيت من الفيديو نفسه. لو الفيديو فيه كذا جيم، ضيف كل جيم لوحده.', 'Times are on the video itself. If it holds several games, add each one by itself.'])}</p>
         <button type="submit" className="btn-gold text-xs">{tr(['حلل', 'Analyse'])}</button>
       </form>
+      </details>
 
       {loaded.data.length === 0 ? <div className="card-plain p-6 text-sm text-muted">{tr(['لسه مفيش ماتشات.', 'No matches yet.'])}</div> : null}
       {loaded.data.map((row) => <MatchCard key={row.id} row={row} heroes={heroes} tr={tr} open={sp.open === row.id || row.status === 'review'} />)}
     </div>
+  );
+}
+
+const VIDEO_STATUS: Record<VideoStatus, Pair> = { queued: ['مستني دوره', 'Waiting its turn'], scan: ['بيتقسم لجيمات', 'Being split'], split: ['اتقسم', 'Split'], failed: ['ماكملش', 'Failed'] };
+const VIDEO_TONE = { queued: 'muted', scan: 'purple', split: 'win', failed: 'live' } as const satisfies Record<VideoStatus, string>;
+function VideoLine({ row, tr }: { row: VideoRow; tr: Tr }) {
+  const button = (action: 'retry' | 'delete', label: string) => <button type="submit" name="action" value={action} className={`px-3 py-2 text-xs font-semibold ${action === 'delete' ? 'text-danger' : 'text-gold-hi'}`}>{label}</button>;
+  return (
+    <li className="flex flex-wrap items-center gap-3 py-2 text-sm">
+      <a href={`https://www.youtube.com/watch?v=${row.video_id}`} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate font-semibold text-ink"><bdi>{row.title ?? row.video_id}</bdi></a>
+      {row.games ? <span className="text-xs text-muted">{tr([`${row.games} جيم`, `${row.games} games`])}</span> : null}
+      <StatusPill tone={VIDEO_TONE[row.status]}>{tr(VIDEO_STATUS[row.status])}</StatusPill>
+      <form action={changeVideoAction} className="flex">
+        <input type="hidden" name="id" value={row.id} />
+        {row.status === 'failed' ? button('retry', tr(['جرّب تاني', 'Try again'])) : null}
+        {button('delete', tr(['امسح', 'Delete']))}
+      </form>
+      {row.error ? <p className="w-full text-xs text-muted">{tr(trouble(row.error))}{row.status === 'failed' ? null : tr([' هنجرب تاني لوحدنا.', ' Trying again by itself.'])}</p> : null}
+    </li>
   );
 }
 
@@ -146,7 +178,7 @@ function MatchCard({ row, heroes, tr, open }: { row: MatchRow; heroes: Hero[]; t
                         <label className="flex items-center gap-2 font-semibold text-ink"><input type="checkbox" name="keep" value={i} defaultChecked={m.seen !== 'wrong' && m.seen !== 'not_shown'} />{tr(['احتفظ بيها', 'Keep'])}</label>
                         {m.seen ? <StatusPill tone={SEEN_TONE[m.seen]}>{tr(SEEN[m.seen]!)}</StatusPill> : null}
                         {m.confidence ? <span className="text-muted">{tr([`ثقته ${m.confidence} من 10`, `${m.confidence}/10 sure`])}</span> : null}
-                        {m.at >= 0 ? <a href={watch(row.game_start + Math.max(0, m.at - 10))} target="_blank" rel="noreferrer" className="font-semibold text-gold-hi">{tr(['شوفها', 'Watch'])}</a> : null}
+                        {m.at >= 0 ? <a href={watch(row.game_start + Math.max(0, (m.t ?? m.at) - 10))} target="_blank" rel="noreferrer" className="font-semibold text-gold-hi">{tr(['شوفها', 'Watch'])}</a> : null}
                       </div>
                       <p className="font-bold text-ink"><bdi className="text-gold-hi">{m.at >= 0 ? showTime(m.at) : '—'}</bdi> · {tr(KIND[m.kind] ?? [m.kind, m.kind])}: {m.ar}</p>
                       <p className="mt-1 text-muted">{tr(['ليه: ', 'Why: '])}{m.why}</p>

@@ -1,5 +1,6 @@
 import type { OptionKey } from '@abouelela/shared';
 
+import { parseLessons, type MatchLesson } from '@/domain/coach/lessons';
 import { mapCoachError, parseProgress, type CoachErrorCode, type CoachProgress } from '@/domain/coach/progress';
 import { getSupabaseClient } from '@/lib/supabase';
 
@@ -58,4 +59,11 @@ export async function fetchPlayerHeroLevels(playerNumber: number): Promise<Publi
   const { data, error } = await client().rpc('get_player_hero_levels', { p_player_number: playerNumber });
   if (error) throw new CoachError(mapCoachError(error.message));
   return (Array.isArray(data) ? (data as Record<string, unknown>[]) : []).map((r) => ({ heroId: String(r.hero_slug), level: String(r.level), score: Number(r.score) }));
+}
+
+/** Approved moments of real matches; with a hero, only those that name him. */
+export async function fetchMatchLessons(heroId: string | null, limit: number, offset: number): Promise<MatchLesson[]> {
+  const { data, error } = await client().rpc('get_match_lessons', { p_hero: heroId, p_limit: limit, p_offset: offset });
+  if (error) throw new CoachError(mapCoachError(error.message));
+  return parseLessons(data);
 }

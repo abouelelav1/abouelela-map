@@ -17,6 +17,7 @@ const s = (group: SectionGroup, key: string, href: string, ar: string, en: strin
 export const APP_SECTIONS = [
   s('play', 'draft', '/draft', 'مساعد الدرافت', 'Draft assistant'),
   s('play', 'coach', '/coach', 'المدرب الذكي', 'AI coach'),
+  s('learn', 'lessons', '/coach/lessons', 'دروس المحترفين', 'Pro match lessons'),
   s('play', 'arcade', '/arcade', 'ساحة الألعاب', 'Games arena'),
   s('play', 'retri', '/academy/train', 'تحدي الريتري', 'Retribution game'),
   s('play', 'community', '/community', 'المجتمع', 'Community'),
